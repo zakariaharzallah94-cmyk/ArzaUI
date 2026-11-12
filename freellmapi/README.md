@@ -28,6 +28,7 @@ Prérequis : **Node.js 20+**, et **Docker** (recommandé) ou git + npm.
 cd freellmapi
 cp .env.example .env     # puis remplis .env (voir ci-dessous)
 ./install.sh             # Docker si disponible, sinon build depuis GitHub
+./install.sh --agents    # idem + branche les outils de code installés
 ```
 
 `install.sh` :
@@ -35,7 +36,10 @@ cp .env.example .env     # puis remplis .env (voir ci-dessous)
 2. construit `freellmapi.config.json` à partir de `.env` (`generate-config.mjs`) ;
 3. démarre FreeLLMAPI (image Docker officielle, ou clone + build du dépôt GitHub dans `src/`) ;
 4. applique l'ordre de la chaîne de bascule (`apply-chain.mjs`) ;
-5. affiche la **clé unifiée** (`freellmapi-…`) à utiliser dans tes clients.
+5. affiche la **clé unifiée** (`freellmapi-…`) et l'enregistre dans `.unified-key` ;
+6. avec `--agents` : configure les outils de code trouvés sur ta machine (Codex, Aider,
+   OpenCode, Goose, Qwen Code, Crush, Kilo Code, Continue…). Leur config est sauvegardée
+   avant modification. Claude Code n'est volontairement **pas** touché (voir plus bas).
 
 Après avoir modifié `.env` : `./install.sh --apply`.
 
@@ -45,7 +49,8 @@ Après avoir modifié `.env` : `./install.sh --apply`.
 | --- | --- |
 | `PRIMARY_BASE_URL`, `PRIMARY_API_KEY`, `PRIMARY_MODEL` | Modèle principal, essayé en premier (tout endpoint compatible OpenAI). Laisse vide pour n'utiliser que du gratuit. |
 | `PRIMARY_RPM_LIMIT`, `PRIMARY_RPD_LIMIT`, `PRIMARY_TPD_LIMIT` | Facultatif. Bascule *avant* d'atteindre la vraie limite (par minute, par jour, tokens/jour). |
-| `GOOGLE_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `OPENROUTER_API_KEY`, `NVIDIA_API_KEY`, `MISTRAL_API_KEY`, `COHERE_API_KEY`, `ZHIPU_API_KEY` | Clés gratuites. Plus tu en mets, plus la réserve gratuite est grande. Au moins une est nécessaire. |
+| `<FOURNISSEUR>_API_KEY` (74 fournisseurs, ex. `GROQ_API_KEY`) | Clés gratuites. Chaque ligne de `.env.example` donne le lien pour créer la clé. Plus tu en mets, plus la réserve est grande. Plusieurs clés pour un même fournisseur : `GROQ_API_KEY=clé1,clé2` (FreeLLMAPI alterne entre elles). |
+| `ENABLE_KEYLESS` | `true` par défaut : active Kilo Gateway, OVH et AI Horde, qui marchent **sans aucune clé**. Filet de sécurité minimal (débit limité). |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Compte du tableau de bord (http://localhost:3001). |
 
 Exemple avec Claude (API Anthropic) en principal :
@@ -77,10 +82,21 @@ Chaque réponse indique quel modèle a servi la requête :
 - `X-Routed-Via: custom/claude-sonnet-5-5`, le principal a répondu ;
 - `X-Routed-Via: google/gemini-3.5-flash` + `X-Fallback-Trail: custom/... rate_limited`, bascule effectuée.
 
-**Claude Code / Cursor / Codex / Cline…** : FreeLLMAPI configure l'outil pour toi.
+### Limite Claude Code ou Codex atteinte
 
 ```bash
-npx freellmapi setup-claude --url http://localhost:3001 --api-key freellmapi-...
+./bin/claude-free     # Claude Code sur la réserve gratuite, pour cette session seulement
+./bin/codex-free      # pareil pour Codex CLI
+```
+
+Ta config habituelle n'est pas modifiée : dès que ta limite est réinitialisée, tu relances
+`claude` normalement. Ajoute `freellmapi/bin` à ton `PATH` pour taper juste `claude-free`.
+Pour forcer un modèle précis : `FREELLMAPI_MODEL=google/gemini-3.5-flash ./bin/claude-free`.
+
+### Autres outils (Cursor, Cline, Roo Code…)
+
+```bash
+npx freellmapi setup-cline --url http://localhost:3001 --api-key "$(cat .unified-key)"
 ```
 
 Liste complète : [agents pris en charge](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/02-supported-agents.md).
@@ -97,7 +113,7 @@ Liste complète : [agents pris en charge](https://github.com/tashfeenahmed/freel
   priorités à la chaîne *active* (profil « Default »). Les nouveaux modèles y sont ajoutés
   en dernier, si bien que le principal serait essayé en dernier. Le script corrige l'ordre
   via l'API du tableau de bord. Il est idempotent.
-- **Sécurité :** `.env` et `freellmapi.config.json` contiennent tes clés en clair. Ils
+- **Sécurité :** `.env`, `freellmapi.config.json` et `.unified-key` contiennent tes clés en clair. Ils
   sont exclus de git (`.gitignore`) et créés en `chmod 600`. Le serveur n'écoute que sur
   `127.0.0.1`.
 - Les offres gratuites sont faites pour un usage personnel. Respecte les conditions de

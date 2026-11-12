@@ -6,12 +6,22 @@
 #   ./install.sh --docker   → force Docker
 #   ./install.sh --node     → force Node.js (clone + build du dépôt GitHub)
 #   ./install.sh --apply    → régénère la config et réapplique la chaîne (après édition de .env)
+#   ./install.sh --agents   → en plus, branche les outils de code détectés
+#                             (Codex, Aider, OpenCode, Goose, Qwen Code, Crush…)
+#                             Combinable : ./install.sh --docker --agents
 set -euo pipefail
 cd "$(dirname "$0")"
 HERE="$PWD"
 REPO_URL="https://github.com/tashfeenahmed/freellmapi.git"
 SRC_DIR="$HERE/src"
-MODE="${1:-auto}"
+MODE=auto
+AGENTS=0
+for arg in "$@"; do
+  case "$arg" in
+    --agents) AGENTS=1 ;;
+    *) MODE="$arg" ;;
+  esac
+done
 
 info() { printf '\033[1;34m▸ %s\033[0m\n' "$*"; }
 die()  { printf '\033[1;31m✖ %s\033[0m\n' "$*" >&2; exit 1; }
@@ -88,16 +98,37 @@ const {token}=await (await fetch(b+"/api/auth/login",{method:"POST",headers:{"co
 const r=await (await fetch(b+"/api/settings/api-key",{headers:{authorization:"Bearer "+token}})).json();
 console.log(r.apiKey)})().catch(e=>{console.error(e.message);process.exit(1)})')"
 
+[ -n "$KEY" ] || die "Impossible de récupérer la clé unifiée."
+( umask 077; printf '%s' "$KEY" > .unified-key )
+
+# 5. Outils de code (option --agents) : seulement ceux installés sur la machine.
+#    Chaque configuration existante est sauvegardée avant modification.
+#    Claude Code n'est volontairement PAS reconfiguré : utilise bin/claude-free.
+if [ "$AGENTS" = 1 ]; then
+  for pair in codex:codex aider:aider opencode:opencode goose:goose qwen:qwen crush:crush \
+              kilocode:kilo hermes:hermes openclaw:openclaw pi:pi; do
+    bin="${pair%%:*}"; agent="${pair##*:}"
+    if command -v "$bin" >/dev/null; then
+      info "Configuration de $bin"
+      npx -y freellmapi "setup-$agent" --url "http://localhost:$PORT" --api-key "$KEY" \
+        || echo "  ⚠ échec pour $bin (ignoré)"
+    fi
+  done
+  [ -d "$HOME/.continue" ] && npx -y freellmapi setup-continue --url "http://localhost:$PORT" --api-key "$KEY" || true
+fi
+
 cat <<MSG
 
 ✅ FreeLLMAPI est prêt.
 
   Tableau de bord : http://localhost:$PORT   (identifiants : ADMIN_EMAIL / ADMIN_PASSWORD dans .env)
   Endpoint OpenAI : http://localhost:$PORT/v1
-  Clé unifiée     : $KEY
+  Clé unifiée     : $KEY   (aussi dans .unified-key)
 
-  Utilisez  model="auto"  : le modèle principal est essayé en premier, puis
+  Utilise  model="auto"  : le modèle principal est essayé en premier, puis
   bascule automatique vers les modèles gratuits dès qu'il atteint sa limite.
 
-  Claude Code :  npx freellmapi setup-claude --url http://localhost:$PORT --api-key $KEY
+  Limite Claude Code atteinte ?  →  $HERE/bin/claude-free
+  Limite Codex atteinte ?        →  $HERE/bin/codex-free
+  (astuce : ajoute $HERE/bin à ton PATH pour taper juste « claude-free »)
 MSG
