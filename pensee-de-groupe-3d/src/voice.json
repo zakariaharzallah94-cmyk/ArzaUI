@@ -1,0 +1,179 @@
+{
+ "chunks": [
+  {
+   "from": 2,
+   "to": 22,
+   "text": "Pourquoi les",
+   "sentence": "s0"
+  },
+  {
+   "from": 21,
+   "to": 40,
+   "text": "groupes les",
+   "sentence": "s0"
+  },
+  {
+   "from": 39,
+   "to": 63,
+   "text": "plus convaincus",
+   "sentence": "s0"
+  },
+  {
+   "from": 62,
+   "to": 83,
+   "text": "sont souvent",
+   "sentence": "s0"
+  },
+  {
+   "from": 82,
+   "to": 97,
+   "text": "les plus",
+   "sentence": "s0"
+  },
+  {
+   "from": 96,
+   "to": 124,
+   "text": "aveugles ?",
+   "sentence": "s0"
+  },
+  {
+   "from": 123,
+   "to": 151,
+   "text": "C'est la pensée",
+   "sentence": "s1a"
+  },
+  {
+   "from": 150,
+   "to": 176,
+   "text": "de groupe.",
+   "sentence": "s1a"
+  },
+  {
+   "from": 175,
+   "to": 197,
+   "text": "Ton cerveau",
+   "sentence": "s1b"
+  },
+  {
+   "from": 196,
+   "to": 220,
+   "text": "abandonne son",
+   "sentence": "s1b"
+  },
+  {
+   "from": 219,
+   "to": 247,
+   "text": "esprit critique",
+   "sentence": "s1b"
+  },
+  {
+   "from": 246,
+   "to": 274,
+   "text": "pour appartenir",
+   "sentence": "s1b"
+  },
+  {
+   "from": 273,
+   "to": 304,
+   "text": "au clan.",
+   "sentence": "s1b"
+  },
+  {
+   "from": 303,
+   "to": 330,
+   "text": "S'ils ne sont",
+   "sentence": "s2a"
+  },
+  {
+   "from": 329,
+   "to": 352,
+   "text": "pas d'accord,",
+   "sentence": "s2a"
+  },
+  {
+   "from": 351,
+   "to": 360,
+   "text": "ils",
+   "sentence": "s2a"
+  },
+  {
+   "from": 359,
+   "to": 387,
+   "text": "t'attaquent.",
+   "sentence": "s2a"
+  },
+  {
+   "from": 386,
+   "to": 413,
+   "text": "C'est l'attaque",
+   "sentence": "s2b"
+  },
+  {
+   "from": 412,
+   "to": 441,
+   "text": "ad hominem.",
+   "sentence": "s2b"
+  },
+  {
+   "from": 483,
+   "to": 491,
+   "text": "La",
+   "sentence": "s3"
+  },
+  {
+   "from": 490,
+   "to": 515,
+   "text": "métacognition,",
+   "sentence": "s3"
+  },
+  {
+   "from": 514,
+   "to": 541,
+   "text": "c'est oser se",
+   "sentence": "s3"
+  },
+  {
+   "from": 540,
+   "to": 557,
+   "text": "demander :",
+   "sentence": "s3"
+  },
+  {
+   "from": 556,
+   "to": 577,
+   "text": "et si mon",
+   "sentence": "s3"
+  },
+  {
+   "from": 576,
+   "to": 602,
+   "text": "groupe avait",
+   "sentence": "s3"
+  },
+  {
+   "from": 601,
+   "to": 619,
+   "text": "tort ?",
+   "sentence": "s3"
+  },
+  {
+   "from": 633,
+   "to": 654,
+   "text": "Enlève ta",
+   "sentence": "s4a"
+  },
+  {
+   "from": 653,
+   "to": 672,
+   "text": "bâche.",
+   "sentence": "s4a"
+  },
+  {
+   "from": 671,
+   "to": 698,
+   "text": "Abonne-toi.",
+   "sentence": "s4b"
+  }
+ ],
+ "parts": []
+}
