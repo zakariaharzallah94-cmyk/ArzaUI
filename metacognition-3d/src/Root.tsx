@@ -11,6 +11,6 @@ export const RemotionRoot: React.FC = () => (
     height={HEIGHT}
     fps={FPS}
     durationInFrames={DURATION}
-    defaultProps={{ subscribers: 640, musicSrc: null }}
+    defaultProps={{ subscribers: 135, musicSrc: null }}
   />
 );
