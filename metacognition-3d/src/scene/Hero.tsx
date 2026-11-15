@@ -13,8 +13,9 @@ import { EASE, INHALE, REACH, S1, S4, WRITE, lerpClamp } from '../timeline';
 type V = THREE.Vector3;
 const v = (x: number, y: number, z: number): V => new THREE.Vector3(x, y, z);
 
-const SKIN = '#0d0d0f';
-const SWEATER = '#e0a526';
+const SKIN = '#17171c';
+const SWEATER = '#f2b134';
+const SWEATER_DARK = '#d8952a';
 const UPPER = 0.32;
 const LOWER = 0.31;
 const UP = v(0, 1, 0);
@@ -57,11 +58,16 @@ const Arm: React.FC<{ shoulder: V; target: V; pole: V; pen?: boolean }> = ({
   const penQ = new THREE.Quaternion().setFromUnitVectors(UP, v(forearm.x * 0.4, -0.75, forearm.z * 0.4 + 0.5).normalize());
   return (
     <group>
-      <Limb a={shoulder} b={elbow} r={0.07} color={SWEATER} />
-      <Limb a={elbow} b={hand} r={0.06} color={SWEATER} />
-      <mesh position={hand}>
-        <sphereGeometry args={[0.062, 24, 24]} />
-        <meshStandardMaterial color={SKIN} roughness={0.55} />
+      <Limb a={shoulder} b={elbow} r={0.058} color={SWEATER} />
+      <Limb a={elbow} b={hand} r={0.052} color={SWEATER} />
+      {/* Poignet côtelé */}
+      <mesh position={hand.clone().lerp(elbow, 0.16)} quaternion={new THREE.Quaternion().setFromUnitVectors(v(0, 0, 1), forearm)}>
+        <torusGeometry args={[0.05, 0.016, 10, 24]} />
+        <meshStandardMaterial color={SWEATER_DARK} roughness={0.9} />
+      </mesh>
+      <mesh position={hand} scale={[1, 0.92, 1]}>
+        <sphereGeometry args={[0.056, 24, 24]} />
+        <meshPhysicalMaterial color={SKIN} roughness={0.45} sheen={1} sheenColor="#6d6d82" sheenRoughness={0.5} />
       </mesh>
       {pen ? (
         <mesh position={hand.clone().add(v(0, -0.035, 0.03))} quaternion={penQ}>
@@ -73,18 +79,44 @@ const Arm: React.FC<{ shoulder: V; target: V; pole: V; pen?: boolean }> = ({
   );
 };
 
+/** Œil : grand ovale blanc brillant, pupille sombre et deux reflets de lumière. */
 const Eye: React.FC<{ x: number; open: number; look: [number, number] }> = ({ x, open, look }) => (
-  <group position={[x, 0.05, 0.255]}>
-    <mesh scale={[0.072, 0.1 * open, 0.04]}>
+  <group position={[x, 0.0, 0.248]} rotation={[0, x * 1.2, 0]}>
+    <mesh scale={[0.082, 0.112 * open, 0.045]}>
       <sphereGeometry args={[1, 32, 24]} />
-      <meshPhysicalMaterial color="#ffffff" roughness={0.25} clearcoat={1} />
+      <meshPhysicalMaterial color="#ffffff" roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} />
     </mesh>
-    <mesh position={[look[0], look[1] * open, 0.032]} scale={[1, open, 1]}>
-      <sphereGeometry args={[0.032, 20, 16]} />
-      <meshStandardMaterial color="#050505" roughness={0.3} />
-    </mesh>
+    <group position={[look[0], look[1] * open, 0.03]} scale={[1, open, 1]}>
+      <mesh scale={[1, 1.12, 0.6]}>
+        <sphereGeometry args={[0.047, 24, 20]} />
+        <meshPhysicalMaterial color="#1b120d" roughness={0.15} clearcoat={1} />
+      </mesh>
+      {/* Reflets : c'est ce qui rend le regard vivant */}
+      <mesh position={[0.018, 0.024, 0.03]}>
+        <sphereGeometry args={[0.014, 12, 12]} />
+        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+      </mesh>
+      <mesh position={[-0.014, -0.018, 0.028]}>
+        <sphereGeometry args={[0.007, 10, 10]} />
+        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+      </mesh>
+    </group>
   </group>
 );
+
+/** Sourcil doux (gris anthracite, lisible sur la tête noire). */
+const Brow: React.FC<{ x: number; worry: number }> = ({ x, worry }) => {
+  const side = Math.sign(x);
+  return (
+    <mesh
+      position={[x, 0.145 + worry * 0.012, 0.25]}
+      rotation={[0.35, x * 1.1, side * (0.12 + worry * 0.28)]}
+    >
+      <capsuleGeometry args={[0.012, 0.075, 6, 12]} />
+      <meshStandardMaterial color="#55556a" roughness={0.6} />
+    </mesh>
+  );
+};
 
 /** Le brouillon : une feuille, puis les lignes d'écriture qui apparaissent (S4). */
 export const Paper: React.FC = () => {
@@ -151,6 +183,8 @@ export const Hero: React.FC = () => {
     lerpClamp(frame, [S4.from, S4.from + 45], [0, 0.35], EASE);
   const yaw = lerpClamp(frame, [S1.from + 200, S1.from + 260], [0, -0.12], EASE) - lerpClamp(frame, [400, 450], [0, -0.12], EASE);
 
+  const worry = 1 - lerpClamp(frame, [930, 1000], [0, 1], EASE);
+
   /* Clignements toutes les ~3,5 s (plus rapprochés quand il stresse). */
   const blinkPeriod = frame < 450 ? 70 : 105;
   const b = frame % blinkPeriod;
@@ -186,24 +220,68 @@ export const Hero: React.FC = () => {
       <mesh geometry={torso} position={[0, 0.92 + lift * 0.5, 0]} scale={[chest, 1, chest * 0.85]}>
         <meshStandardMaterial color={SWEATER} roughness={0.85} />
       </mesh>
-      {/* Col */}
-      <mesh position={[0, 1.31 + lift, 0.0]}>
-        <torusGeometry args={[0.1, 0.03, 12, 32]} />
-        <meshStandardMaterial color="#c58d1a" roughness={0.85} />
+      {/* Col + capuche repliée dans le dos */}
+      <mesh position={[0, 1.3 + lift, 0.0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.13, 0.038, 12, 32]} />
+        <meshStandardMaterial color={SWEATER_DARK} roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 1.25 + lift, -0.15]} rotation={[0.5, 0, 0]} scale={[1.1, 0.75, 0.55]}>
+        <sphereGeometry args={[0.18, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color={SWEATER_DARK} roughness={0.9} side={THREE.DoubleSide} />
+      </mesh>
+      {/* Cordons */}
+      {[-0.05, 0.05].map((x) => (
+        <group key={x}>
+          <mesh position={[x, 1.17 + lift, 0.175]}>
+            <cylinderGeometry args={[0.007, 0.007, 0.14, 8]} />
+            <meshStandardMaterial color="#f7f1e6" roughness={0.7} />
+          </mesh>
+          <mesh position={[x, 1.095 + lift, 0.18]}>
+            <sphereGeometry args={[0.012, 10, 10]} />
+            <meshStandardMaterial color="#f7f1e6" roughness={0.7} />
+          </mesh>
+        </group>
+      ))}
+      {/* Poche kangourou */}
+      <mesh position={[0, 0.82 + lift * 0.5, 0.168]} rotation={[-0.12, 0, 0]}>
+        <boxGeometry args={[0.24, 0.1, 0.012]} />
+        <meshStandardMaterial color={SWEATER_DARK} roughness={0.9} />
       </mesh>
 
       {/* Tête */}
       <group position={[0, 1.6 + lift, 0.03]} rotation={[pitch, yaw, 0]}>
-        <mesh>
-          <sphereGeometry args={[0.3, 48, 48]} />
-          <meshPhysicalMaterial color={SKIN} roughness={0.6} clearcoat={0.25} clearcoatRoughness={0.6} />
+        {/* Tête noire veloutée : le reflet doux sur les bords lui donne du volume */}
+        <mesh scale={[1.04, 0.97, 1]}>
+          <sphereGeometry args={[0.3, 64, 64]} />
+          <meshPhysicalMaterial
+            color={SKIN}
+            roughness={0.42}
+            sheen={1}
+            sheenColor="#7a7a92"
+            sheenRoughness={0.45}
+            clearcoat={0.35}
+            clearcoatRoughness={0.35}
+          />
         </mesh>
-        <Eye x={-0.105} open={open} look={look} />
-        <Eye x={0.105} open={open} look={look} />
-        {/* Petite bouche : soucieuse (arc vers le bas), puis sereine (sourire) */}
-        <mesh position={[0, -0.12, 0.262]} rotation={[0, 0, frame < 990 ? 0 : Math.PI]} scale={[1, 0.6, 1]}>
-          <torusGeometry args={[0.035, 0.008, 8, 24, Math.PI]} />
-          <meshStandardMaterial color="#e9e4da" roughness={0.6} />
+        <Eye x={-0.1} open={open} look={look} />
+        <Eye x={0.1} open={open} look={look} />
+        <Brow x={-0.105} worry={worry} />
+        <Brow x={0.105} worry={worry} />
+        {/* Joues roses */}
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.165, -0.085, 0.228]} rotation={[0, side * 0.62, 0]}>
+            <circleGeometry args={[0.038, 24]} />
+            <meshBasicMaterial color="#ff8fa8" transparent opacity={0.55} toneMapped={false} />
+          </mesh>
+        ))}
+        {/* Bouche : petite moue soucieuse, puis vrai sourire */}
+        <mesh
+          position={[0, frame < 990 ? -0.125 : -0.105, 0.272]}
+          rotation={[-0.25, 0, frame < 990 ? 0 : Math.PI]}
+          scale={frame < 990 ? [0.7, 0.45, 1] : [1, 0.75, 1]}
+        >
+          <torusGeometry args={[0.045, 0.011, 10, 28, Math.PI]} />
+          <meshStandardMaterial color="#f3ead8" roughness={0.5} />
         </mesh>
       </group>
 
