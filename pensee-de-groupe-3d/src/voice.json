@@ -2,178 +2,192 @@
  "chunks": [
   {
    "from": 2,
-   "to": 22,
+   "to": 17,
    "text": "Pourquoi les",
    "sentence": "s0"
   },
   {
-   "from": 21,
-   "to": 40,
+   "from": 16,
+   "to": 27,
    "text": "groupes les",
    "sentence": "s0"
   },
   {
-   "from": 39,
-   "to": 63,
+   "from": 26,
+   "to": 46,
    "text": "plus convaincus",
    "sentence": "s0"
   },
   {
-   "from": 62,
-   "to": 83,
+   "from": 45,
+   "to": 61,
    "text": "sont souvent",
    "sentence": "s0"
   },
   {
-   "from": 82,
-   "to": 97,
+   "from": 60,
+   "to": 69,
    "text": "les plus",
    "sentence": "s0"
   },
   {
-   "from": 96,
-   "to": 124,
+   "from": 68,
+   "to": 91,
    "text": "aveugles ?",
    "sentence": "s0"
   },
   {
    "from": 123,
-   "to": 151,
+   "to": 145,
    "text": "C'est la pensée",
    "sentence": "s1a"
   },
   {
-   "from": 150,
-   "to": 176,
+   "from": 144,
+   "to": 165,
    "text": "de groupe.",
    "sentence": "s1a"
   },
   {
-   "from": 175,
-   "to": 197,
+   "from": 164,
+   "to": 180,
    "text": "Ton cerveau",
    "sentence": "s1b"
   },
   {
-   "from": 196,
-   "to": 220,
+   "from": 179,
+   "to": 196,
    "text": "abandonne son",
    "sentence": "s1b"
   },
   {
-   "from": 219,
-   "to": 247,
+   "from": 195,
+   "to": 213,
    "text": "esprit critique",
    "sentence": "s1b"
   },
   {
-   "from": 246,
-   "to": 274,
+   "from": 212,
+   "to": 236,
    "text": "pour appartenir",
    "sentence": "s1b"
   },
   {
-   "from": 273,
-   "to": 304,
+   "from": 235,
+   "to": 253,
    "text": "au clan.",
    "sentence": "s1b"
   },
   {
    "from": 303,
-   "to": 330,
+   "to": 317,
    "text": "S'ils ne sont",
    "sentence": "s2a"
   },
   {
-   "from": 329,
-   "to": 352,
+   "from": 316,
+   "to": 340,
    "text": "pas d'accord,",
    "sentence": "s2a"
   },
   {
-   "from": 351,
-   "to": 360,
-   "text": "ils",
+   "from": 339,
+   "to": 362,
+   "text": "ils t'attaquent.",
    "sentence": "s2a"
   },
   {
-   "from": 359,
-   "to": 387,
-   "text": "t'attaquent.",
-   "sentence": "s2a"
-  },
-  {
-   "from": 386,
-   "to": 413,
+   "from": 361,
+   "to": 383,
    "text": "C'est l'attaque",
    "sentence": "s2b"
   },
   {
-   "from": 412,
-   "to": 441,
+   "from": 382,
+   "to": 408,
    "text": "ad hominem.",
    "sentence": "s2b"
   },
   {
    "from": 483,
-   "to": 491,
-   "text": "La",
+   "to": 518,
+   "text": "La métacognition,",
    "sentence": "s3"
   },
   {
-   "from": 490,
-   "to": 515,
-   "text": "métacognition,",
-   "sentence": "s3"
-  },
-  {
-   "from": 514,
-   "to": 541,
+   "from": 517,
+   "to": 534,
    "text": "c'est oser se",
    "sentence": "s3"
   },
   {
-   "from": 540,
-   "to": 557,
+   "from": 533,
+   "to": 558,
    "text": "demander :",
    "sentence": "s3"
   },
   {
-   "from": 556,
-   "to": 577,
+   "from": 557,
+   "to": 572,
    "text": "et si mon",
    "sentence": "s3"
   },
   {
-   "from": 576,
-   "to": 602,
+   "from": 571,
+   "to": 584,
    "text": "groupe avait",
    "sentence": "s3"
   },
   {
-   "from": 601,
-   "to": 619,
+   "from": 583,
+   "to": 600,
    "text": "tort ?",
    "sentence": "s3"
   },
   {
    "from": 633,
-   "to": 654,
+   "to": 648,
    "text": "Enlève ta",
    "sentence": "s4a"
   },
   {
-   "from": 653,
-   "to": 672,
+   "from": 647,
+   "to": 667,
    "text": "bâche.",
    "sentence": "s4a"
   },
   {
-   "from": 671,
-   "to": 698,
+   "from": 666,
+   "to": 688,
    "text": "Abonne-toi.",
    "sentence": "s4b"
   }
  ],
- "parts": []
+ "parts": [
+  {
+   "file": "voix/part0.mp3",
+   "from": 3,
+   "frames": 86
+  },
+  {
+   "file": "voix/part1.mp3",
+   "from": 123,
+   "frames": 128
+  },
+  {
+   "file": "voix/part2.mp3",
+   "from": 303,
+   "frames": 103
+  },
+  {
+   "file": "voix/part3.mp3",
+   "from": 483,
+   "frames": 115
+  },
+  {
+   "file": "voix/part4.mp3",
+   "from": 633,
+   "frames": 53
+  }
+ ]
 }

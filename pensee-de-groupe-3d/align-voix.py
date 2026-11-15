@@ -115,7 +115,8 @@ for i, s in enumerate(script):
         last = k == len(ws) - 1
         punct = re.search(r"[.?!:,]$", w[1]) is not None
         nxt_len = len(ws[k + 1][1]) if not last else 0
-        if last or punct or len(group) >= 3 or len(text) + nxt_len > 14:
+        tiny = len(text) <= 4 and not punct  # un mot isolé très court reste collé au suivant
+        if last or punct or len(group) >= 3 or (len(text) + nxt_len > 14 and not tiny):
             out["chunks"].append({"from": round(group[0][3]), "to": round(group[-1][4]), "text": text, "sentence": s["id"]})
             group = []
 ch = out["chunks"]
