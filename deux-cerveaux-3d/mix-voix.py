@@ -26,13 +26,15 @@ SEGMENTS = [
     (19.45, 21.20, 57.22),  # Abonne-toi pour enlever ta bâche.
 ]
 
+TEMPO = 1.22  # voix accélérée (plus dynamique), sans changer sa hauteur
+
 src, dst = sys.argv[1], sys.argv[2]
 parts, labels = [], []
 for i, (a, b, t) in enumerate(SEGMENTS):
     ms = int(t * 1000)
     parts.append(
-        f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,"
-        f"afade=t=out:st={b - a - 0.04:.3f}:d=0.04,adelay={ms}|{ms}[v{i}]"
+        f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={TEMPO},afade=t=in:d=0.02,"
+        f"afade=t=out:st={(b - a) / TEMPO - 0.04:.3f}:d=0.04,adelay={ms}|{ms}[v{i}]"
     )
     labels.append(f"[v{i}]")
 graph = (
