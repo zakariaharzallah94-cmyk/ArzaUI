@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts DeuxCerveaux out/deux-cerveaux.mp4 --gl=swangle"
+    "render": "remotion render src/index.ts DeuxCerveaux out/deux-cerveaux.mp4",
+    "render:sans-gpu": "REMOTION_DPR=0.55 remotion render src/index.ts DeuxCerveaux out/deux-cerveaux.mp4 --scale=0.75 --gl=swangle",
+    "voix": "python3 align-voix.py public/voix-off-dynamique.mp3"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

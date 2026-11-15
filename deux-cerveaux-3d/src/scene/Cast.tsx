@@ -19,7 +19,7 @@ import {
   ThinkingGears,
   VerifyPanel,
 } from './Fx3D';
-import { EASE, HERO_X, KEY, SOMN_X, lerpClamp, window01 } from '../timeline';
+import { EASE, HERO_X, KEY, SOMN_X, V as VOICE, lerpClamp, warp, window01 } from '../timeline';
 
 /* -------------------------------------------------------------------------- */
 /*  Petits outils d'animation par images clés                                   */
@@ -52,10 +52,14 @@ const kfV = (f: number, keys: VKey[]): V => {
   return out;
 };
 
+/* Frame vidéo courante : les oscillations (tremblements, balancements) gardent
+ * leur vitesse réelle même quand l'horloge d'animation est accélérée. */
+let RAW = 0;
+
 const REST_L: [number, number, number] = [-0.22, 0.98, 0.06];
 const REST_R: [number, number, number] = [0.22, 0.98, 0.06];
 const sway = (f: number, seed: number, amp = 0.012): V =>
-  v(Math.sin(f * 0.05 + seed) * amp, Math.sin(f * 0.07 + seed * 2) * amp, Math.sin(f * 0.04 + seed) * amp * 0.5);
+  v(Math.sin(RAW * 0.05 + seed) * amp, Math.sin(RAW * 0.07 + seed * 2) * amp, Math.sin(RAW * 0.04 + seed) * amp * 0.5);
 
 const blinkAt = (f: number, offset: number): number => {
   const t = (f + offset) % 96;
@@ -94,7 +98,7 @@ const somnPose = (f: number): Pose => {
   const btnPress = btn.clone().add(v(0, 0, -0.035 * press));
   const fistR: [number, number, number] = [0.17, 1.33, 0.22];
   const fistL: [number, number, number] = [-0.17, 1.3, 0.2];
-  const scribble = v(0.1 * Math.sin(f * 0.85), DESK_TOP + 0.14, DESK_Z - 0.02 + 0.07 * Math.sin(f * 0.13));
+  const scribble = v(0.1 * Math.sin(RAW * 0.85), DESK_TOP + 0.14, DESK_Z - 0.02 + 0.07 * Math.sin(RAW * 0.13));
   const crossR: [number, number, number] = [-0.1, 1.22, 0.17];
   const crossL: [number, number, number] = [0.1, 1.26, 0.15];
 
@@ -130,7 +134,7 @@ const somnPose = (f: number): Pose => {
   rHand = rHand.lerp(scribble, study);
 
   // Tremblement de colère
-  const jitter = v(Math.sin(f * 2.1) * 0.02, Math.sin(f * 2.7) * 0.02, 0).multiplyScalar(shake);
+  const jitter = v(Math.sin(RAW * 2.1) * 0.02, Math.sin(RAW * 2.7) * 0.02, 0).multiplyScalar(shake);
   rHand.add(jitter);
   lHand.add(jitter.clone().multiplyScalar(-1));
   rHand.add(sway(f, 1));
@@ -142,13 +146,13 @@ const somnPose = (f: number): Pose => {
     lean: kf(f, [[780, 0], [805, 0.22], [1170, 0.22], [1190, 0], [1320, 0], [1335, 0.2], [1440, 0.2], [1490, -0.06]]),
     headPitch:
       kf(f, [[290, 0], [320, -0.12], [740, -0.12], [780, 0], [805, 0.38], [1170, 0.38], [1190, 0], [1450, 0], [1500, 0.32]]) +
-      Math.sin(f * 0.04) * 0.04,
-    headYaw: Math.sin(f * 0.031) * 0.06,
-    headRoll: Math.sin(f * 0.023) * 0.05,
-    chest: 1 + Math.sin(f * 0.08) * 0.008,
+      Math.sin(RAW * 0.04) * 0.04,
+    headYaw: Math.sin(RAW * 0.031) * 0.06,
+    headRoll: Math.sin(RAW * 0.023) * 0.05,
+    chest: 1 + Math.sin(RAW * 0.08) * 0.008,
     lHand,
     rHand,
-    mouth: Math.max(shout * (0.6 + 0.4 * Math.abs(Math.sin(f * 0.6))), window01(f, 335, 350, 720, 745) * 0.45),
+    mouth: Math.max(shout * (0.6 + 0.4 * Math.abs(Math.sin(RAW * 0.6))), window01(f, 335, 350, 720, 745) * 0.45),
     shake,
   };
 };
@@ -184,16 +188,16 @@ const heroPose = (f: number): Pose => {
   const within = p * SHEET_LINES.length - line;
   const penX = SHEET_POS[0] - 0.095 + 0.19 * SHEET_LINES[line] * within;
   const penZ = DESK_Z - 0.11 + line * 0.042;
-  const write = v(penX + 0.03, DESK_TOP + 0.14 + Math.abs(Math.sin(f * 1.3)) * 0.008, penZ + 0.02);
+  const write = v(penX + 0.03, DESK_TOP + 0.14 + Math.abs(Math.sin(RAW * 1.3)) * 0.008, penZ + 0.02);
   const writing = window01(f, KEY.heroWrite - 15, KEY.heroWrite, 1160, 1180);
 
   let rHand = kfV(f, [
-    [365, REST_R],
-    [395, chin],
+    [500, REST_R],
+    [520, chin],
     [600, chin],
     [630, REST_R],
-    [1460, REST_R],
-    [1490, chin],
+    [1560, REST_R],
+    [1582, chin],
     [1640, chin],
     [1665, REST_R],
     [1688, [0.05, 1.73, 0.17]],
@@ -205,8 +209,8 @@ const heroPose = (f: number): Pose => {
   rHand = rHand.lerp(write, writing);
 
   let lHand = kfV(f, [
-    [365, REST_L],
-    [395, elbowRest],
+    [500, REST_L],
+    [520, elbowRest],
     [600, elbowRest],
     [630, REST_L],
     // Ferme le livre
@@ -221,14 +225,14 @@ const heroPose = (f: number): Pose => {
     [1065, [-0.2, DESK_TOP + 0.05, DESK_Z - 0.05]],
     [1165, [-0.2, DESK_TOP + 0.05, DESK_Z - 0.05]],
     [1190, REST_L],
-    [1460, REST_L],
-    [1490, elbowRest],
+    [1560, REST_L],
+    [1582, elbowRest],
     [1640, elbowRest],
     [1665, REST_L],
   ]);
-  if (f > 1045 && f < 1060) lHand.add(v(Math.sin(f * 1.4) * 0.015, 0, 0));
+  if (f > 1045 && f < 1060) lHand.add(v(Math.sin(RAW * 1.4) * 0.015, 0, 0));
   // Inspiration : les bras s'ouvrent légèrement
-  const inhale = window01(f, KEY.heroInhale, KEY.heroInhale + 40, 1470, 1520);
+  const inhale = window01(f, KEY.heroInhale, KEY.heroInhale + 30, 1555, 1595);
   lHand.add(v(-0.08, 0.04, 0).multiplyScalar(inhale));
   rHand.add(v(0.08, 0.04, 0).multiplyScalar(inhale * (1 - writing)));
   rHand.add(sway(f, 3, 0.008));
@@ -240,14 +244,14 @@ const heroPose = (f: number): Pose => {
   return {
     rotY: heroRotY(f),
     lean: kf(f, [[780, 0], [800, 0.08], [905, 0.2], [1165, 0.2], [1190, 0]]),
-    headPitch: kf(f, [[290, 0], [320, -0.1], [360, -0.1], [390, 0.05], [600, 0.05], [740, -0.05], [780, 0], [800, 0.3], [1165, 0.34], [1190, 0], [1690, -0.05]]),
-    headRoll: kf(f, [[360, 0], [395, 0.3], [600, 0.3], [630, 0], [1460, 0], [1495, 0.22], [1640, 0.22], [1665, 0]]) + Math.sin(f * 0.03) * 0.03,
-    headYaw: verdictShake + Math.sin(f * 0.027) * 0.05,
-    chest: 1 + Math.sin(f * 0.08) * 0.008 + inhale * 0.11,
+    headPitch: kf(f, [[290, 0], [320, -0.1], [498, -0.1], [520, 0.05], [600, 0.05], [740, -0.05], [780, 0], [800, 0.3], [1165, 0.34], [1190, 0], [1690, -0.05]]),
+    headRoll: kf(f, [[498, 0], [520, 0.3], [600, 0.3], [630, 0], [1560, 0], [1585, 0.22], [1640, 0.22], [1665, 0]]) + Math.sin(RAW * 0.03) * 0.03,
+    headYaw: verdictShake + Math.sin(RAW * 0.027) * 0.05,
+    chest: 1 + Math.sin(RAW * 0.08) * 0.008 + inhale * 0.11,
     lHand,
     rHand,
     glow: lerpClamp(f, [1650, 1700], [1.25, 0.75]) + window01(f, KEY.heroVerdict, KEY.heroVerdict + 15, 640, 700) * 0.7 + inhale * 1.0 + window01(f, 1140, 1155, 1175, 1200) * 0.6 + flare * 1.1,
-    blink: blinkAt(f, 17),
+    blink: blinkAt(RAW, 17),
   };
 };
 
@@ -268,14 +272,14 @@ const angryState = (f: number): { pos: [number, number, number]; pose: Pose; vis
   const rotY = kf(f, [
     [1285, 0],
     [1300, -0.7],
-    [1380, -0.7],
-    [1400, 0.7],
+    [1490, -0.7],
+    [1503, 0.7],
     [1630, 0.7],
     [1645, Math.PI],
   ]);
-  const anger = Math.min(lerpClamp(f, [1205, 1240], [0.4, 1]), lerpClamp(f, [1545, 1600], [1, 0.15]));
-  const pointL = window01(f, 1290, 1305, 1380, 1395);
-  const pointR = window01(f, 1395, 1410, 1550, 1590);
+  const anger = Math.min(lerpClamp(f, [1205, 1240], [0.4, 1]), lerpClamp(f, [1596, 1638], [1, 0.15]));
+  const pointL = window01(f, 1290, 1302, 1486, 1498);
+  const pointR = window01(f, 1500, 1512, 1600, 1632);
   const hip: [number, number, number] = [0.19, 1.0, -0.03];
   const hipL: [number, number, number] = [-0.19, 1.0, -0.03];
 
@@ -284,8 +288,8 @@ const angryState = (f: number): { pos: [number, number, number]; pose: Pose; vis
   lHand = lHand.lerp(v(-0.1, 1.46, 0.56), pointL).lerp(v(...hipL), pointR);
   rHand = rHand.lerp(v(...hip), pointL).lerp(v(0.1, 1.46, 0.56), pointR);
   // Doigt qui s'agite en accusant
-  lHand.add(v(0, Math.sin(f * 0.9) * 0.025 * pointL, 0));
-  rHand.add(v(0, Math.sin(f * 0.9) * 0.025 * pointR, 0));
+  lHand.add(v(0, Math.sin(RAW * 0.9) * 0.025 * pointL, 0));
+  rHand.add(v(0, Math.sin(RAW * 0.9) * 0.025 * pointR, 0));
 
   const lFoot = v(-0.13, 0.05 + Math.max(0, Math.sin(ph)) * 0.08 * step, 0.02 + Math.sin(ph) * 0.16 * step);
   const rFoot = v(0.13, 0.05 + Math.max(0, -Math.sin(ph)) * 0.08 * step, 0.02 - Math.sin(ph) * 0.16 * step);
@@ -300,12 +304,12 @@ const angryState = (f: number): { pos: [number, number, number]; pose: Pose; vis
       rotY,
       lean: 0.08 * anger,
       headPitch: -0.05,
-      headRoll: kf(f, [[1550, 0], [1600, 0.18]]),
+      headRoll: kf(f, [[1596, 0], [1634, 0.18]]),
       lHand,
       rHand,
       lFoot,
       rFoot,
-      mouth: shout * (0.55 + 0.45 * Math.abs(Math.sin(f * 0.55))),
+      mouth: shout * (0.55 + 0.45 * Math.abs(Math.sin(RAW * 0.55))),
       anger,
       shake: anger * 0.6,
     },
@@ -317,7 +321,9 @@ const angryState = (f: number): { pos: [number, number, number]; pose: Pose; vis
 /* -------------------------------------------------------------------------- */
 
 export const Cast: React.FC = () => {
-  const f = useCurrentFrame();
+  const raw = useCurrentFrame();
+  RAW = raw;
+  const f = warp(raw);
 
   const somn = somnPose(f);
   const hero = heroPose(f);
@@ -330,24 +336,24 @@ export const Cast: React.FC = () => {
   const press = window01(f, KEY.share - 2, KEY.share + 2, KEY.share + 6, KEY.share + 12);
   const stamp = lerpClamp(f, [KEY.heroVerdict + 25, KEY.heroVerdict + 38], [0, 1]);
   const somnAnger = window01(f, KEY.somnAngry, KEY.somnAngry + 15, 735, 750) + window01(f, 1320, 1335, 1460, 1490);
-  const heroAnger = window01(f, KEY.somnAngry + 5, KEY.somnAngry + 18, 405, 440) * 0.75;
+  const heroAnger = window01(f, KEY.somnAngry + 5, KEY.somnAngry + 18, 664, 690) * 0.75;
   const verify = window01(f, KEY.heroScan, KEY.heroScan + 20, 715, 738);
   const verdict = lerpClamp(f, [KEY.heroVerdict, KEY.heroVerdict + 18], [0, 1]);
 
   /* --- Situation 2 --- */
   const desks = Math.min(lerpClamp(f, [KEY.propsIn, KEY.propsIn + 25], [0, 1]), lerpClamp(f, [KEY.propsOut, KEY.propsOut + 15], [1, 0]));
-  const highlights = Math.floor(lerpClamp(f, [805, 1150], [0, 18], null));
+  const highlights = Math.floor(lerpClamp(f, [805, 848], [0, 18], null));
   const heroClose = lerpClamp(f, [858, 886], [0, 1]);
   const heroBookSlide = lerpClamp(f, [886, 905], [0, 1]);
   const sheetIn = lerpClamp(f, [895, 915], [0, 1]);
   const gauges = window01(f, 790, 815, 1170, 1192);
-  const somnMem = 0.1 + Math.sin(f * 0.35) * 0.01;
-  const heroMem = 0.1 + 0.7 * lerpClamp(f, [935, 1150], [0, 1]);
+  const somnMem = 0.1 + Math.sin(raw * 0.35) * 0.01;
+  const heroMem = 0.1 + 0.12 * lerpClamp(f, [935, 1075], [0, 1], null) + 0.58 * lerpClamp(f, [1075, 1150], [0, 1]);
   const sweat = window01(f, 940, 960, 1140, 1160);
 
   /* --- Situation 3 --- */
   const gears = window01(f, KEY.gear, KEY.gear + 25, 1630, 1655);
-  const doubt = window01(f, 1490, 1510, 1630, 1655);
+  const doubt = window01(f, 1588, 1598, 1634, 1655);
   const somnShout = window01(f, 1325, 1335, 1435, 1450);
 
   /* --- Conclusion : le bandeau arraché s'envole --- */
@@ -357,7 +363,7 @@ export const Cast: React.FC = () => {
   bandPos.y += Math.sin(fly * Math.PI) * 0.25;
 
   /* --- Intro : étiquettes --- */
-  const labels = window01(f, 70, 95, 215, 235);
+  const labels = window01(raw, VOICE.hook2.from - 4, VOICE.hook2.from + 5, VOICE.hook3.to, VOICE.hook3.to + 8);
 
   const somnPos: [number, number, number] = [SOMN_X, 0, 0];
   const heroPos: [number, number, number] = [HERO_X, 0, 0];
@@ -366,41 +372,41 @@ export const Cast: React.FC = () => {
 
   return (
     <group>
-      <Stickman look="somn" position={somnPos} pose={somn} band="eyes" frame={f} />
-      <Stickman look="hero" position={heroPos} pose={hero} band={ripped ? null : 'forehead'} frame={f} />
-      {angry.visible ? <Stickman look="angry" position={angry.pos} pose={angry.pose} frame={f} /> : null}
+      <Stickman look="somn" position={somnPos} pose={somn} band="eyes" frame={raw} />
+      <Stickman look="hero" position={heroPos} pose={hero} band={ripped ? null : 'forehead'} frame={raw} />
+      {angry.visible ? <Stickman look="angry" position={angry.pos} pose={angry.pose} frame={raw} /> : null}
 
       {/* Lumière portée par le Héros */}
       <pointLight position={[HERO_X, 1.3, 0.35]} color={CYAN} intensity={(hero.glow ?? 1.4) * 0.9} distance={2.6} decay={2} />
 
       {/* Intro : qui est qui */}
-      <FaceCamera frame={f} position={[SOMN_X, 2.02, 0]} scale={labels}>
+      <FaceCamera frame={raw} position={[SOMN_X, 2.02, 0]} scale={labels}>
         <SyncText fontSize={0.06} color="#9a9a9a" letterSpacing={0.06}>
           PILOTE AUTOMATIQUE
         </SyncText>
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X, 2.02, 0]} scale={labels}>
+      <FaceCamera frame={raw} position={[HERO_X, 2.02, 0]} scale={labels}>
         <SyncText fontSize={0.06} color={CYAN} letterSpacing={0.06}>
           MÉTACOGNITIF
         </SyncText>
       </FaceCamera>
 
       {/* ---------------- Situation 1 : l'info choquante ---------------- */}
-      <NewsScreen frame={f} appear={screenIn} news={news} shared={shared} stamp={stamp} press={press} />
+      <NewsScreen frame={raw} appear={screenIn} news={news} shared={shared} stamp={stamp} press={press} />
       {[
         [SOMN_X - 0.2, 1.98, 0.05, 2.1, 0],
         [SOMN_X + 0.17, 2.08, 0.05, 1.7, 2],
         [SOMN_X - 0.02, 2.26, 0.0, 2.4, 4],
       ].map(([x, y, z, s, seed]) => (
-        <FaceCamera key={seed} frame={f} position={[x, y, z]} scale={s}>
-          <AngerMark frame={f} amount={somnAnger} seed={seed} />
+        <FaceCamera key={seed} frame={raw} position={[x, y, z]} scale={s}>
+          <AngerMark frame={raw} amount={somnAnger} seed={seed} />
         </FaceCamera>
       ))}
-      <FaceCamera frame={f} position={[HERO_X + 0.16, 2.0, 0.05]} scale={1.8}>
-        <AngerMark frame={f} amount={heroAnger} seed={7} />
+      <FaceCamera frame={raw} position={[HERO_X + 0.16, 2.0, 0.05]} scale={1.8}>
+        <AngerMark frame={raw} amount={heroAnger} seed={7} />
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X - 0.05, 2.17, 0.05]} scale={0.9}>
-        <VerifyPanel frame={f} amount={verify} verdict={verdict} />
+      <FaceCamera frame={raw} position={[HERO_X - 0.05, 2.17, 0.05]} scale={0.9}>
+        <VerifyPanel frame={raw} amount={verify} verdict={verdict} />
       </FaceCamera>
 
       {/* ---------------- Situation 2 : l'étude ---------------- */}
@@ -413,14 +419,14 @@ export const Cast: React.FC = () => {
       </Desk>
       {desks > 0.5 ? <Pen at={somnHand} color="#d9ff00" thick /> : null}
       {f > 905 && f < 1180 ? <Pen at={heroHand} color="#e8fbff" /> : null}
-      <FaceCamera frame={f} position={[SOMN_X, 2.06, 0.05]} scale={gauges}>
-        <MemoryGauge value={somnMem} color="#ff4d4d" amount={1} alarm={f * 0.01} />
+      <FaceCamera frame={raw} position={[SOMN_X, 2.06, 0.05]} scale={gauges}>
+        <MemoryGauge value={somnMem} color="#ff4d4d" amount={1} alarm={raw * 0.01} />
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X, 2.06, 0.05]} scale={gauges}>
+      <FaceCamera frame={raw} position={[HERO_X, 2.06, 0.05]} scale={gauges}>
         <MemoryGauge value={heroMem} color={CYAN} amount={1} />
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X, 1.6, 0.02]}>
-        <Sweat frame={f} amount={sweat} />
+      <FaceCamera frame={raw} position={[HERO_X, 1.6, 0.02]}>
+        <Sweat frame={raw} amount={sweat} />
       </FaceCamera>
 
       {/* ---------------- Situation 3 : le conflit ---------------- */}
@@ -429,28 +435,28 @@ export const Cast: React.FC = () => {
             [-0.14, 2.0, 0],
             [0.15, 2.1, 2],
           ].map(([dx, y, seed]) => (
-            <FaceCamera key={seed} frame={f} position={[angry.pos[0] + dx, y, angry.pos[2]]} scale={1.9}>
-              <AngerMark frame={f} amount={angry.anger} seed={seed + 11} />
+            <FaceCamera key={seed} frame={raw} position={[angry.pos[0] + dx, y, angry.pos[2]]} scale={1.9}>
+              <AngerMark frame={raw} amount={angry.anger} seed={seed + 11} />
             </FaceCamera>
           ))
         : null}
       {angry.visible ? (
-        <FaceCamera frame={f} position={[angry.pos[0], 1.55, angry.pos[2] + 0.25]}>
-          <ShoutLines frame={f} amount={angry.shout} />
+        <FaceCamera frame={raw} position={[angry.pos[0], 1.55, angry.pos[2] + 0.25]}>
+          <ShoutLines frame={raw} amount={angry.shout} />
         </FaceCamera>
       ) : null}
-      <FaceCamera frame={f} position={[SOMN_X + 0.2, 1.62, 0.18]}>
-        <ShoutLines frame={f} amount={somnShout} />
+      <FaceCamera frame={raw} position={[SOMN_X + 0.2, 1.62, 0.18]}>
+        <ShoutLines frame={raw} amount={somnShout} />
       </FaceCamera>
-      <FaceCamera frame={f} position={[SOMN_X + 0.05, 2.05, 0.05]} scale={somnShout}>
+      <FaceCamera frame={raw} position={[SOMN_X + 0.05, 2.05, 0.05]} scale={somnShout}>
         <SyncText fontSize={0.12} color={RED}>
           !!!
         </SyncText>
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X, 2.1, 0.0]}>
-        <ThinkingGears frame={f} amount={gears} />
+      <FaceCamera frame={raw} position={[HERO_X, 2.1, 0.0]}>
+        <ThinkingGears frame={raw} amount={gears} />
       </FaceCamera>
-      <FaceCamera frame={f} position={[HERO_X - 0.02, 2.36, 0.0]} scale={doubt}>
+      <FaceCamera frame={raw} position={[HERO_X - 0.02, 2.36, 0.0]} scale={doubt}>
         <SyncText fontSize={0.06} color={CYAN} letterSpacing={0.03}>
           {"ET SI J'AVAIS TORT ?"}
         </SyncText>
@@ -462,7 +468,7 @@ export const Cast: React.FC = () => {
       {/* ---------------- Conclusion : le bandeau s'envole ---------------- */}
       {ripped && fly < 1 ? (
         <group position={bandPos} rotation={[fly * 5, fly * 7, fly * 3]} scale={1 - fly * 0.6}>
-          <Blindfold onForehead flutter={f * 0.4} />
+          <Blindfold onForehead flutter={raw * 0.4} />
         </group>
       ) : null}
     </group>

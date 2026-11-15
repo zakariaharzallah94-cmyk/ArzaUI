@@ -5,11 +5,11 @@ import { useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import { Bloom, DepthOfField, EffectComposer, ToneMapping } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
-import { AbsoluteFill, Html5Audio, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Cast } from './scene/Cast';
 import { Dust } from './scene/Fx3D';
-import { CYAN, Caption, Captions, FilmLook, RED, RoadTo1000, YELLOW } from './Overlays';
-import { HERO_X, KEY, OUTRO, SOMN_X, cameraAt } from './timeline';
+import { CutFlash, FilmLook, RoadTo1000, WordCaptions } from './Overlays';
+import { CHUNKS, HERO_X, KEY, SECTION_STARTS, SOMN_X, V, VOICE_PARTS, cameraAt, unwarp } from './timeline';
 
 /* -------------------------------------------------------------------------- */
 /*  Caméra + post-traitement                                                   */
@@ -36,15 +36,17 @@ const FrameDriver: React.FC = () => {
   return null;
 };
 
+const FX = process.env.REMOTION_FX ?? 'all';
+
 const Effects: React.FC = () => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera);
   const { focus } = cameraAt(frame);
   return (
     <EffectComposer camera={camera} multisampling={0} enableNormalPass={false}>
-      <DepthOfField target={focus} worldFocusRange={1.3} bokehScale={4.5} resolutionScale={0.5} />
+      {FX === 'bloom' ? <></> : <DepthOfField target={focus} worldFocusRange={1.3} bokehScale={4.5} resolutionScale={0.5} />}
       {/* Seuls les matériaux très lumineux (le Héros, les symboles) dépassent le seuil */}
-      <Bloom intensity={1.0} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
+      {FX === 'dof' ? <></> : <Bloom intensity={1.0} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />}
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     </EffectComposer>
   );
@@ -99,12 +101,18 @@ const Spot: React.FC<{ x: number; z?: number; color: string; intensity: number }
 
 const CAMERA_PROPS = { fov: 36, near: 0.05, far: 40, position: [0, 1.68, 1.55] as [number, number, number] };
 const GL_PROPS = { antialias: true, powerPreference: 'high-performance' as const };
+/*
+ * Résolution interne de la 3D. Sans carte graphique (rendu logiciel), c'est elle
+ * qui coûte le plus : REMOTION_DPR=0.6 divise le temps de rendu par ~3.
+ * Sur une machine avec GPU, laisser 1.
+ */
+const DPR = Number(process.env.REMOTION_DPR ?? 1);
 
 const Scene3D: React.FC = () => {
   const { width, height } = useVideoConfig();
   const frame = useCurrentFrame();
   return (
-    <ThreeCanvas width={width} height={height} camera={CAMERA_PROPS} gl={GL_PROPS}>
+    <ThreeCanvas width={width} height={height} camera={CAMERA_PROPS} gl={GL_PROPS} dpr={DPR}>
       {/* Doit rester le premier enfant : il passe avant le rendu final de Remotion. */}
       <FrameDriver />
       <color attach="background" args={['#111111']} />
@@ -131,38 +139,10 @@ const Scene3D: React.FC = () => {
 
       <Dust frame={frame} />
       <Cast />
-      <Effects />
+      {process.env.REMOTION_FX === "0" ? null : <Effects />}
     </ThreeCanvas>
   );
 };
-
-/* -------------------------------------------------------------------------- */
-/*  Textes (frames absolues)                                                   */
-/* -------------------------------------------------------------------------- */
-
-const TEXTS: Caption[] = [
-  // Hook
-  { from: 10, to: 72, parts: [{ t: 'La' }, { t: 'métacognition,', c: CYAN }] },
-  { from: 72, to: 128, parts: [{ t: "ce n'est pas un" }, { t: 'mot compliqué.', c: YELLOW }] },
-  { from: 128, to: 183, parts: [{ t: "C'est juste" }, { t: 'la différence', c: YELLOW }] },
-  { from: 183, to: 238, parts: [{ t: 'entre ces' }, { t: 'deux cerveaux.', c: CYAN }] },
-  // Situation 1
-  { from: 300, to: 420, parts: [{ t: 'Le premier' }, { t: 'réagit.', c: RED }] },
-  { from: 500, to: 590, parts: [{ t: 'Le second' }, { t: 'se demande :' }] },
-  { from: 590, to: 740, parts: [{ t: '« Est-ce que' }, { t: "c'est vrai ? »", c: CYAN }] },
-  // Situation 2
-  { from: 790, to: 900, parts: [{ t: 'Le premier' }, { t: 'relit bêtement.', c: RED }] },
-  { from: 925, to: 1010, parts: [{ t: 'Le second' }, { t: 'se teste', c: CYAN }] },
-  { from: 1010, to: 1095, parts: [{ t: 'pour voir' }, { t: "ce qu'il a" }] },
-  { from: 1095, to: 1195, parts: [{ t: 'vraiment' }, { t: 'retenu.', c: YELLOW }] },
-  // Situation 3
-  { from: 1300, to: 1420, parts: [{ t: 'Le premier défend' }, { t: 'son ego.', c: RED }] },
-  { from: 1450, to: 1530, parts: [{ t: 'Le second' }, { t: 'doute', c: CYAN }] },
-  { from: 1530, to: 1645, parts: [{ t: 'de sa propre' }, { t: 'réalité.', c: CYAN }] },
-  // Conclusion
-  { from: 1655, to: 1715, parts: [{ t: "C'est ça," }, { t: "l'éveil.", c: CYAN }] },
-  { from: 1715, to: 1800, parts: [{ t: 'Abonne-toi pour' }, { t: 'enlever ta bâche.', c: YELLOW }] },
-];
 
 /* -------------------------------------------------------------------------- */
 /*  Composition principale                                                     */
@@ -171,7 +151,7 @@ const TEXTS: Caption[] = [
 export type DeuxCerveauxProps = {
   /** Nombre d'abonnés affiché dans la jauge ROAD TO 1000. */
   subscribers: number;
-  /** Musique de fond facultative, ex. staticFile('piano.mp3'). */
+  /** Musique de fond facultative, ex. staticFile('musique.mp3'). */
   musicSrc: string | null;
 };
 
@@ -181,11 +161,12 @@ const SFX = {
   click: 'https://remotion.media/switch.wav',
 };
 
-const GAUGE_AT = OUTRO.from + 45;
-const PRESS_AT = 95; // frame locale de la jauge où le bouton passe à « ABONNÉ »
+/* La jauge arrive sur « Alors, t'es lequel ? » ; le bouton est cliqué à la fin de la dernière phrase. */
+const GAUGE_AT = V.o2.from;
+const PRESS_AT = V.o3.to - GAUGE_AT + 10;
 
 const Sfx: React.FC<{ at: number; src: string; volume: number; trim?: number }> = ({ at, src, volume, trim }) => (
-  <Sequence from={at} durationInFrames={90} name={`Son · ${src.split('/').pop()}`}>
+  <Sequence from={Math.max(at, 0)} durationInFrames={90} name={`Son · ${src.split('/').pop()}`}>
     <Html5Audio src={src} volume={volume} trimBefore={trim} />
   </Sequence>
 );
@@ -194,21 +175,31 @@ export const DeuxCerveaux: React.FC<DeuxCerveauxProps> = ({ subscribers, musicSr
   <AbsoluteFill style={{ backgroundColor: '#111111' }}>
     <Scene3D />
     <FilmLook />
+    <CutFlash frames={SECTION_STARTS.slice(1)} />
 
-    {musicSrc ? <Html5Audio src={musicSrc} volume={0.25} /> : null}
-    <Sfx at={235} src={SFX.whoosh} volume={0.3} />
-    <Sfx at={KEY.share} src={SFX.click} volume={1.4} trim={3} />
-    <Sfx at={KEY.heroVerdict + 25} src={SFX.ding} volume={0.3} />
-    <Sfx at={745} src={SFX.whoosh} volume={0.25} />
-    <Sfx at={1150} src={SFX.ding} volume={0.3} />
-    <Sfx at={1195} src={SFX.whoosh} volume={0.25} />
-    <Sfx at={KEY.ripBand} src={SFX.whoosh} volume={0.35} />
-    <Sfx at={GAUGE_AT + PRESS_AT} src={SFX.click} volume={1.5} trim={3} />
+    {musicSrc ? <Html5Audio src={musicSrc} volume={0.22} /> : null}
 
-    <Captions captions={TEXTS} />
+    {/* Voix off : une piste par partie, enchaînées sans temps mort */}
+    {VOICE_PARTS.map((part) => (
+      <Sequence key={part.file} from={part.from} name={`Voix · ${part.file}`}>
+        <Html5Audio src={staticFile(part.file)} volume={1} />
+      </Sequence>
+    ))}
+
+    {/* Bruitages : un souffle à chaque nouvelle situation, un son sur chaque temps fort */}
+    {SECTION_STARTS.slice(1).map((at) => (
+      <Sfx key={at} at={at - 3} src={SFX.whoosh} volume={0.22} />
+    ))}
+    <Sfx at={unwarp(KEY.share)} src={SFX.click} volume={1.2} trim={3} />
+    <Sfx at={unwarp(KEY.heroVerdict + 25)} src={SFX.ding} volume={0.22} />
+    <Sfx at={unwarp(1148)} src={SFX.ding} volume={0.22} />
+    <Sfx at={unwarp(KEY.ripBand) - 2} src={SFX.whoosh} volume={0.3} />
+    <Sfx at={GAUGE_AT + PRESS_AT} src={SFX.click} volume={1.3} trim={3} />
+
+    <WordCaptions chunks={CHUNKS} />
 
     <Sequence from={GAUGE_AT} name="Jauge ROAD TO 1000 + CTA">
-      <RoadTo1000 subscribers={subscribers} goal={1000} fillAt={[5, 40]} buttonAt={22} pressAt={PRESS_AT} />
+      <RoadTo1000 subscribers={subscribers} goal={1000} fillAt={[4, 28]} buttonAt={10} pressAt={PRESS_AT} />
     </Sequence>
   </AbsoluteFill>
 );

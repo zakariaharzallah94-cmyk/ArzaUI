@@ -10,7 +10,7 @@ const browser = await openBrowser('chrome', { browserExecutable: '/opt/pw-browse
 const composition = await selectComposition({ serveUrl, id: 'DeuxCerveaux', puppeteerInstance: browser });
 for (const frame of frames) {
   const t = Date.now();
-  await renderStill({ serveUrl, composition, frame, output: `${outDir}/f${String(frame).padStart(4, '0')}.jpg`, imageFormat: 'jpeg', onBrowserLog: (l) => { if (String(l.text).includes('SYNCDBG') || l.type === 'error') console.log('LOG', l.text.slice(0, 200)); }, scale: 0.4, puppeteerInstance: browser, timeoutInMilliseconds: 240000, chromiumOptions: { gl: 'swangle' } });
+  await renderStill({ serveUrl, composition, frame, output: `${outDir}/f${String(frame).padStart(4, '0')}.jpg`, imageFormat: 'jpeg', onBrowserLog: (l) => { if (String(l.text).includes('SYNCDBG') || l.type === 'error') console.log('LOG', l.text.slice(0, 200)); }, scale: 0.4, envVariables: { REMOTION_DPR: "0.55" }, puppeteerInstance: browser, timeoutInMilliseconds: 240000, chromiumOptions: { gl: 'swangle' } });
   console.log('frame', frame, Date.now() - t, 'ms');
 }
 await browser.close({ silent: true });

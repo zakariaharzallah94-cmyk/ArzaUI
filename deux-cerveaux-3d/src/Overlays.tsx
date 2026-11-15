@@ -10,60 +10,83 @@ export const CYAN = '#19E6FF';
 export const RED = '#FF4D4D';
 
 /* -------------------------------------------------------------------------- */
-/*  Sous-titres de la série : MAJUSCULES grasses, en haut (~20 %), mot-clé en couleur */
+/*  Sous-titres : 2 à 4 mots à la fois, calés mot par mot sur la voix            */
 /* -------------------------------------------------------------------------- */
 
-type Part = { t: string; c?: string };
-export type Caption = { from: number; to: number; parts: Part[] };
+export type Chunk = { from: number; to: number; text: string };
 
-const CaptionCard: React.FC<{ parts: Part[]; duration: number }> = ({ parts, duration }) => {
+const plain = (w: string) =>
+  w
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9'-]/g, '');
+
+/* Mots-clés en couleur : rouge = pilote automatique, cyan = métacognition, jaune = repères. */
+const KEYWORDS: [string, RegExp][] = [
+  [RED, /^(reagit|s'enerve|s'emballe|partage|choquante|betement|bloquee|ego|crie|t'accuse)$/],
+  [CYAN, /^(metacognition|s'arrete|vrai|source|teste|retenu|grimpe|quatre-vingts|inspiration|doute|tort|l'eveil)$/],
+  [YELLOW, /^(cerveaux|situations?|verdict|verifiee|dix|lequel|abonne-toi|bache)$/],
+];
+const colorOf = (word: string): string | undefined => KEYWORDS.find(([, re]) => re.test(plain(word)))?.[0];
+
+const ChunkCard: React.FC<{ text: string; duration: number }> = ({ text, duration }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 12 });
-  const exit = lerpClamp(frame, [duration - 6, duration], [1, 0]);
+  // Entrée « pop » en 4 images : le texte claque sur le mot prononcé.
+  const pop = lerpClamp(frame, [0, 4], [0, 1], EASE);
+  const exit = lerpClamp(frame, [duration - 2, duration], [1, 0], null);
   return (
-    <AbsoluteFill style={{ alignItems: 'center', paddingTop: 330, paddingLeft: 70, paddingRight: 70 }}>
+    <AbsoluteFill style={{ alignItems: 'center', paddingTop: 330, paddingLeft: 60, paddingRight: 60 }}>
       <div
         style={{
           fontFamily,
           fontWeight: 900,
-          fontSize: 86,
-          lineHeight: 1.08,
+          fontSize: 92,
+          lineHeight: 1.06,
           letterSpacing: -1,
           textAlign: 'center',
           textTransform: 'uppercase',
+          textWrap: 'balance',
           color: '#FFFFFF',
           WebkitTextStroke: '3px rgba(0,0,0,0.85)',
           paintOrder: 'stroke fill',
           textShadow: '0 6px 24px rgba(0,0,0,0.75), 0 2px 4px rgba(0,0,0,0.9)',
-          opacity: Math.min(enter, exit),
-          transform: `translateY(${(1 - enter) * 28}px) scale(${0.94 + enter * 0.06})`,
-          filter: `blur(${(1 - enter) * 6}px)`,
+          opacity: Math.min(pop * 1.5, 1) * exit,
+          transform: `scale(${1.22 - pop * 0.22}) rotate(${(1 - pop) * -1.5}deg)`,
         }}
       >
-        {parts.map((p, i) => (
-          <span key={i} style={{ color: p.c ?? '#FFFFFF', textShadow: p.c ? `0 0 28px ${p.c}66, 0 6px 24px rgba(0,0,0,0.8)` : undefined }}>
-            {p.t}
-            {i < parts.length - 1 ? ' ' : ''}
-          </span>
-        ))}
+        {text.split(' ').map((w, i) => {
+          const c = /^situation /i.test(text) ? YELLOW : colorOf(w);
+          return (
+            <span key={i} style={{ color: c ?? '#FFFFFF', textShadow: c ? `0 0 28px ${c}66, 0 6px 24px rgba(0,0,0,0.8)` : undefined }}>
+              {w}{' '}
+            </span>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
 };
 
-export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => (
+export const WordCaptions: React.FC<{ chunks: Chunk[] }> = ({ chunks }) => (
   <>
-    {captions.map((c) => (
-      <Sequence key={c.from} from={c.from} durationInFrames={c.to - c.from} name={`Texte · ${c.parts.map((p) => p.t).join(' ')}`}>
-        <CaptionCard parts={c.parts} duration={c.to - c.from} />
+    {chunks.map((c) => (
+      <Sequence key={c.from} from={c.from} durationInFrames={Math.max(c.to - c.from, 1)} name={`Texte · ${c.text}`}>
+        <ChunkCard text={c.text} duration={Math.max(c.to - c.from, 1)} />
       </Sequence>
     ))}
   </>
 );
 
+/* Flash blanc très bref à chaque changement de situation. */
+export const CutFlash: React.FC<{ frames: number[] }> = ({ frames }) => {
+  const frame = useCurrentFrame();
+  const opacity = frames.reduce((acc, at) => Math.max(acc, frame >= at && frame < at + 7 ? 0.38 * (1 - (frame - at) / 7) : 0), 0);
+  return <AbsoluteFill style={{ backgroundColor: '#ffffff', opacity, pointerEvents: 'none' }} />;
+};
+
 /* -------------------------------------------------------------------------- */
-/*  S4 : jauge ROAD TO 1000 + CTA d'abonnement                                 */
+/*  Jauge ROAD TO 1000 + CTA d'abonnement                                      */
 /* -------------------------------------------------------------------------- */
 
 /* Jauge courte : remplissage, puis bouton, puis clic « ABONNÉ » (frames locales). */
