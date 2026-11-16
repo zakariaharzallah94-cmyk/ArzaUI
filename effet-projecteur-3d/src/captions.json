@@ -1,0 +1,53 @@
+{
+ "tempo": 1.0,
+ "cards": [
+  {
+   "id": "c1",
+   "kind": "top",
+   "after": null,
+   "from": 4,
+   "to": 101,
+   "display": "ET SI PERSONNE NE TE *REGARDAIT* VRAIMENT ?"
+  },
+  {
+   "id": "c2",
+   "kind": "top",
+   "after": null,
+   "from": 156,
+   "to": 246,
+   "display": "TU CROIS QUE *TOUT LE MONDE* TE JUGE."
+  },
+  {
+   "id": "c3",
+   "kind": "top",
+   "after": null,
+   "from": 302,
+   "to": 353,
+   "display": "C'EST L'*EFFET PROJECTEUR.*"
+  },
+  {
+   "id": "c4",
+   "kind": "top",
+   "after": "c3",
+   "from": 352,
+   "to": 460,
+   "display": "TON CERVEAU CROIT ÊTRE LE *CENTRE DU MONDE.*"
+  },
+  {
+   "id": "c5",
+   "kind": "top",
+   "after": null,
+   "from": 490,
+   "to": 609,
+   "display": "ILS SONT TROP OCCUPÉS À FLIPPER SUR LEUR *PROPRE TACHE.*"
+  },
+  {
+   "id": "c6",
+   "kind": "cta",
+   "after": null,
+   "from": 610,
+   "to": 720,
+   "display": "TAPE *1* SI TU AS DÉJÀ EU PEUR DU REGARD DES AUTRES 👇"
+  }
+ ]
+}
