@@ -1,0 +1,101 @@
+{
+ "tempo": 1.5500000000000005,
+ "cards": [
+  {
+   "id": "c1",
+   "kind": "top",
+   "after": null,
+   "from": 2,
+   "to": 66,
+   "display": "TON CERVEAU VA TE FAIRE PRENDRE LA *PIRE DÉCISION* DE TA VIE."
+  },
+  {
+   "id": "c2",
+   "kind": "top",
+   "after": null,
+   "from": 65,
+   "to": 103,
+   "display": "PRÊT À TESTER TA *LOGIQUE* ?"
+  },
+  {
+   "id": "c3",
+   "kind": "top",
+   "after": null,
+   "from": 102,
+   "to": 139,
+   "display": "UN *TRAIN* ARRIVE."
+  },
+  {
+   "id": "c4",
+   "kind": "top",
+   "after": null,
+   "from": 138,
+   "to": 202,
+   "display": "TU PEUX TIRER LE *LEVIER* POUR LE DÉVIER."
+  },
+  {
+   "id": "c5",
+   "kind": "top",
+   "after": null,
+   "from": 201,
+   "to": 242,
+   "display": "GAUCHE : *5 INCONNUS.*"
+  },
+  {
+   "id": "c6",
+   "kind": "top",
+   "after": null,
+   "from": 241,
+   "to": 303,
+   "display": "DROITE : *1 PERSONNE* QUI COMPTE BEAUCOUP POUR TOI."
+  },
+  {
+   "id": "c7",
+   "kind": "top",
+   "after": null,
+   "from": 302,
+   "to": 363,
+   "display": "PEU IMPORTE TON CHOIX, TON *ÉMOTION* A DÉJÀ VOTÉ."
+  },
+  {
+   "id": "c8",
+   "kind": "top",
+   "after": null,
+   "from": 362,
+   "to": 407,
+   "display": "C'EST L'EFFET DE LA *VICTIME IDENTIFIABLE* :"
+  },
+  {
+   "id": "c9",
+   "kind": "top",
+   "after": "c8",
+   "from": 406,
+   "to": 465,
+   "display": "UNE PERSONNE QU'ON CONNAÎT PÈSE PLUS LOURD QUE *5 INCONNUS.*"
+  },
+  {
+   "id": "c10",
+   "kind": "choice1",
+   "after": null,
+   "from": 466,
+   "to": 597,
+   "display": "TAPE *1* → TU TIRES LE LEVIER"
+  },
+  {
+   "id": "c11",
+   "kind": "choice2",
+   "after": null,
+   "from": 503,
+   "to": 597,
+   "display": "TAPE *2* → TU NE FAIS RIEN"
+  },
+  {
+   "id": "c12",
+   "kind": "bottom",
+   "after": null,
+   "from": 541,
+   "to": 597,
+   "display": "JE RÉVÈLE LE *VRAI PIÈGE* DEMAIN À 18H."
+  }
+ ]
+}
