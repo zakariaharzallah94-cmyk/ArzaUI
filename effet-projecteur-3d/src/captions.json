@@ -14,7 +14,7 @@
    "kind": "top",
    "after": null,
    "from": 156,
-   "to": 246,
+   "to": 238,
    "display": "TU CROIS QUE *TOUT LE MONDE* TE JUGE."
   },
   {
@@ -22,15 +22,15 @@
    "kind": "top",
    "after": null,
    "from": 302,
-   "to": 353,
+   "to": 351,
    "display": "C'EST L'*EFFET PROJECTEUR.*"
   },
   {
    "id": "c4",
    "kind": "top",
    "after": "c3",
-   "from": 352,
-   "to": 460,
+   "from": 350,
+   "to": 445,
    "display": "TON CERVEAU CROIT ÊTRE LE *CENTRE DU MONDE.*"
   },
   {
