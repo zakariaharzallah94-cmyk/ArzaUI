@@ -13,13 +13,13 @@ REMOTION_LAYER=overlay npx remotion render src/index.ts EffetProjecteur out/couc
 # 2. Superposition (la 3D est remise à 1080x1920) + audio brut.
 ffmpeg -v error -y -i out/couche-3d.mp4 -i out/couche-textes.mov -filter_complex \
   "[0:v]scale=1080:1920:flags=lanczos[bg];[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]" \
-  -map "[v]" -map 1:a -frames:v 720 -c:v libx264 -crf 17 -preset medium -r 30 -c:a pcm_s16le out/brut.mov
+  -map "[v]" -map 1:a -frames:v $(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])") -c:v libx264 -crf 17 -preset medium -r 30 -c:a pcm_s16le out/brut.mov
 
 # 3. Normalisation à -14 LUFS par un gain constant (le silence de l'arrêt du temps reste un silence).
 LUFS=$(ffmpeg -hide_banner -i out/brut.mov -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
 GAIN=$(python3 -c "print(round(-14 - ($LUFS), 2))")
 echo "mesuré : $LUFS LUFS -> gain $GAIN dB"
-ffmpeg -v error -y -i out/brut.mov -c:v copy -af "volume=${GAIN}dB,alimiter=limit=0.89:level=false,apad" -t 24 \
+ffmpeg -v error -y -i out/brut.mov -c:v copy -af "volume=${GAIN}dB,alimiter=limit=0.89:level=false,apad" -t $(python3 -c "import json;print(json.load(open('src/voice.json'))['duration']/30)") \
   -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/effet-projecteur.mp4
 rm -f out/brut.mov
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration -of compact out/effet-projecteur.mp4

@@ -1,8 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Montserrat';
-import captions from '../captions.json';
-import { BRAND_RED, lerp } from '../timeline';
+import { BRAND_RED, CHUNKS, lerp } from '../timeline';
 
 const { fontFamily } = loadFont('normal', { weights: ['800', '900'], subsets: ['latin', 'latin-ext'] });
 
@@ -12,8 +11,7 @@ const { fontFamily } = loadFont('normal', { weights: ['800', '900'], subsets: ['
  * Les instants viennent de src/captions.json (calés sur la voix par align-voix.py).
  */
 
-type Card = { id: string; kind: string; after?: string | null; from: number; to: number; display: string };
-const CARDS = captions.cards as Card[];
+type Chunk = { from: number; to: number; text: string; kind: string; sentence: string };
 
 const Rich: React.FC<{ text: string }> = ({ text }) => (
   <>
@@ -30,8 +28,8 @@ const base = (size: number): React.CSSProperties => ({
   fontWeight: 900,
   fontSize: size,
   color: '#FFFFFF',
-  lineHeight: 1.1,
-  letterSpacing: -0.5,
+  lineHeight: 1.04,
+  letterSpacing: -1,
   textAlign: 'center',
   textTransform: 'uppercase',
   textWrap: 'balance',
@@ -40,47 +38,42 @@ const base = (size: number): React.CSSProperties => ({
   textShadow: '0 6px 26px rgba(0,0,0,0.9)',
 });
 
-const useAppear = (duration: number) => {
+const plain = (t: string) => t.replace(/\*/g, '');
+
+/*
+ * Sous-titres TikTok : 1 à 3 mots, gros, qui « claquent » pile sur le mot prononcé
+ * (spring damping 200 très court : arrivée en zoom + légère rotation).
+ */
+const WordCard: React.FC<{ text: string; duration: number }> = ({ text, duration }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 6 });
-  const exit = lerp(frame, [duration - 5, duration], [1, 0], null);
-  return { opacity: Math.min(enter, exit), transform: `translateY(${(1 - enter) * 26}px)` };
-};
-
-const plain = (t: string) => t.replace(/\*/g, '');
-const sizeFor = (chars: number) => (chars <= 30 ? 90 : chars <= 50 ? 78 : chars <= 80 ? 66 : 58);
-
-const TopCard: React.FC<{ card: Card; duration: number }> = ({ card, duration }) => {
-  const style = useAppear(duration);
-  const before = card.after ? CARDS.find((c) => c.id === card.after) : undefined;
-  const size = sizeFor(plain(card.display).length + (before ? plain(before.display).length : 0));
+  const pop = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 5 });
+  const exit = lerp(frame, [duration - 2, duration], [1, 0], null);
+  const longest = Math.max(...plain(text).split(' ').map((w) => w.length));
+  const size = Math.min(118, Math.floor(960 / (longest * 0.74)));
   return (
-    <AbsoluteFill style={{ alignItems: 'center', paddingTop: 240, paddingLeft: 56, paddingRight: 56 }}>
-      {before ? (
-        <div style={{ ...base(size), marginBottom: size * 0.3 }}>
-          <Rich text={before.display} />
-        </div>
-      ) : null}
-      <div style={{ ...base(size), ...style }}>
-        <Rich text={card.display} />
+    <AbsoluteFill style={{ alignItems: 'center', paddingTop: 300, paddingLeft: 50, paddingRight: 50 }}>
+      <div style={{ ...base(size), opacity: Math.min(pop * 2, 1) * exit, transform: `scale(${1.4 - pop * 0.4}) rotate(${(1 - pop) * -3}deg)` }}>
+        <Rich text={text} />
       </div>
     </AbsoluteFill>
   );
 };
 
-/* Appel à l'action : gros, avec l'emoji qui rebondit vers les commentaires. */
-const CtaCard: React.FC<{ card: Card; duration: number }> = ({ card, duration }) => {
+/* Appel à l'action : un bloc, l'emoji rebondit vers les commentaires. */
+const CtaCard: React.FC<{ text: string; duration: number }> = ({ text, duration }) => {
   const frame = useCurrentFrame();
-  const style = useAppear(duration);
-  const [text, emoji] = [card.display.replace('👇', '').trim(), card.display.includes('👇') ? '👇' : ''];
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 7 });
+  const exit = lerp(frame, [duration - 3, duration], [1, 0], null);
+  const body = text.replace('👇', '').trim();
   return (
     <AbsoluteFill style={{ alignItems: 'center', paddingTop: 230, paddingLeft: 50, paddingRight: 50 }}>
-      <div style={{ ...style, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={base(80)}>
-          <Rich text={text} />
+      <div style={{ opacity: Math.min(pop * 2, 1) * exit, transform: `scale(${1.25 - pop * 0.25})`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={base(82)}>
+          <Rich text={body} />
         </div>
-        {emoji ? <div style={{ fontSize: 96, marginTop: 6, transform: `translateY(${Math.abs(Math.sin(frame * 0.18)) * 18}px)` }}>{emoji}</div> : null}
+        {text.includes('👇') ? <div style={{ fontSize: 100, marginTop: 4, transform: `translateY(${Math.abs(Math.sin(frame * 0.2)) * 20}px)` }}>👇</div> : null}
       </div>
     </AbsoluteFill>
   );
@@ -88,11 +81,11 @@ const CtaCard: React.FC<{ card: Card; duration: number }> = ({ card, duration })
 
 export const Captions: React.FC = () => (
   <>
-    {CARDS.map((card) => {
-      const duration = Math.max(card.to - card.from, 1);
+    {CHUNKS.map((c: Chunk) => {
+      const duration = Math.max(c.to - c.from, 1);
       return (
-        <Sequence key={card.id} from={card.from} durationInFrames={duration} name={`Texte · ${plain(card.display)}`}>
-          {card.kind === 'top' ? <TopCard card={card} duration={duration} /> : <CtaCard card={card} duration={duration} />}
+        <Sequence key={c.from} from={c.from} durationInFrames={duration} name={`Texte · ${plain(c.text)}`}>
+          {c.kind === 'cta' ? <CtaCard text={c.text} duration={duration} /> : <WordCard text={c.text} duration={duration} />}
         </Sequence>
       );
     })}

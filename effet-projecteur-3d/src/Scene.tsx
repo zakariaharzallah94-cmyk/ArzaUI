@@ -6,7 +6,7 @@ import { Bloom, DepthOfField, EffectComposer, ToneMapping, Vignette } from '@rea
 import { ToneMappingMode } from 'postprocessing';
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ClayPerson, ClayPose, Sweat, v } from './components/Clay';
-import { BG, CROWD, KEY, Person, S3, S4, S5, cameraAt, dofAt, heroSpot, heroZ, lerp, walking, window01 } from './timeline';
+import { BG, CROWD, KEY, Person, S3, S4, S5, cameraVideo, dofAt, heroSpot, heroZ, lerp, walking, warp, window01 } from './timeline';
 
 /*
  * La scène 3D : une pièce plongée dans le noir, des personnages en pâte à
@@ -20,7 +20,7 @@ const CameraRig: React.FC = () => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const advance = useThree((s) => s.advance);
   useLayoutEffect(() => {
-    const { pos, target, fov } = cameraAt(frame);
+    const { pos, target, fov } = cameraVideo(frame);
     camera.position.set(...pos);
     camera.lookAt(...target);
     camera.fov = fov;
@@ -55,8 +55,8 @@ const WaitForEffects: React.FC = () => {
 const Effects: React.FC = () => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera);
-  const { focus } = cameraAt(frame);
-  const { range, bokeh } = dofAt(frame);
+  const { focus } = cameraVideo(frame);
+  const { range, bokeh } = dofAt(warp(frame));
   return (
     <EffectComposer camera={camera} multisampling={0} enableNormalPass={false}>
       <DepthOfField target={focus} worldFocusRange={range} bokehScale={bokeh} resolutionScale={0.5} />
@@ -220,7 +220,8 @@ const DPR = Number(process.env.REMOTION_DPR ?? 1);
 
 export const Scene: React.FC = () => {
   const { width, height } = useVideoConfig();
-  const frame = useCurrentFrame();
+  // Toute l'animation suit l'horloge d'animation (warp), calée sur la voix.
+  const frame = warp(useCurrentFrame());
   const z = heroZ(frame);
   const spot = heroSpot(frame);
   const stain = lerp(frame, [KEY.stain, KEY.stain + 26], [0, 1]);

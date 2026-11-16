@@ -110,3 +110,71 @@ export const dofAt = (frame: number) => {
   const wide = window01(frame, KEY.dezoom, KEY.dezoom + 20, S5.from - 1, S5.from);
   return { range: 0.9 + wide * 8, bokeh: 4.5 - wide * 3 };
 };
+
+/* -------------------------------------------------------------------------- */
+/*  Version TikTok « dynamique » : la voix donne le tempo                       */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * src/voice.json (align-dyn.py) : durée réelle de la vidéo, sous-titres mot par
+ * mot, coupes, coups de zoom, et la correspondance frame vidéo -> frame
+ * d'animation. L'animation ci-dessus reste écrite sur son horloge 0–720 ;
+ * warp() y projette chaque frame vidéo, sans temps mort.
+ */
+import voice from './voice.json';
+
+export const VIDEO_DURATION: number = voice.duration;
+export const CHUNKS: { from: number; to: number; text: string; kind: string; sentence: string }[] = voice.chunks;
+export const SENTENCES = voice.sentences as Record<string, { from: number; to: number }>;
+export const CUTS: number[] = voice.cuts;
+export const PUNCHES: number[] = voice.punches;
+const ANCHORS = voice.anchors as [number, number][];
+
+const remap = (x: number, from: 0 | 1, to: 0 | 1): number => {
+  if (x <= ANCHORS[0][from]) return ANCHORS[0][to];
+  for (let i = 1; i < ANCHORS.length; i++) {
+    if (x <= ANCHORS[i][from]) {
+      const a = ANCHORS[i - 1];
+      const b = ANCHORS[i];
+      return a[to] + ((x - a[from]) / Math.max(b[from] - a[from], 1e-6)) * (b[to] - a[to]);
+    }
+  }
+  return ANCHORS[ANCHORS.length - 1][to];
+};
+/** Frame vidéo -> frame d'animation. */
+export const warp = (videoFrame: number): number => remap(videoFrame, 0, 1);
+/** Frame d'animation -> frame vidéo. */
+export const unwarp = (animFrame: number): number => Math.round(remap(animFrame, 1, 0));
+
+/* Variantes de plan : à chaque coupe, un autre angle sur la même action. */
+type Variant = { orbit?: number; dolly?: number; up?: number };
+const VARIANTS: Variant[] = [{}, { dolly: 0.24 }, { orbit: 0.5, dolly: 0.05 }, { dolly: -0.16, up: 0.18 }, { orbit: -0.45, dolly: 0.14 }];
+
+/** Caméra en temps vidéo : plan de base + angle de la coupe + coups de zoom sur les mots-clés. */
+export const cameraVideo = (videoFrame: number): { pos: Vec3; target: Vec3; focus: Vec3; fov: number } => {
+  const base = cameraAt(warp(videoFrame));
+  let idx = 0;
+  for (let i = 0; i < CUTS.length; i++) if (CUTS[i] <= videoFrame) idx = i;
+  // Pendant le dézoom brutal, on garde le mouvement pur (pas de variante).
+  // Plans « purs » : la tache qui apparaît (on doit la voir) et le dézoom brutal.
+  const inDezoom =
+    (videoFrame >= SENTENCES.c5.from && videoFrame < SENTENCES.c5.from + 22) || (videoFrame >= SENTENCES.c2.from && videoFrame < SENTENCES.c2.from + 26);
+  const vr = inDezoom ? {} : VARIANTS[idx % VARIANTS.length];
+  const [tx, ty, tz] = base.target;
+  let dx = base.pos[0] - tx;
+  let dz = base.pos[2] - tz;
+  const a = vr.orbit ?? 0;
+  [dx, dz] = [dx * Math.cos(a) + dz * Math.sin(a), -dx * Math.sin(a) + dz * Math.cos(a)];
+  let pos: Vec3 = [tx + dx, base.pos[1] + (vr.up ?? 0), tz + dz];
+  // Petit « snap » d'entrée de plan : la caméra arrive 4 % trop loin et se pose en 6 frames.
+  const t = videoFrame - CUTS[idx];
+  const snap = idx > 0 && !inDezoom ? 0.04 * Math.exp(-t / 2.5) : 0;
+  let punch = 0;
+  for (const p of PUNCHES) {
+    const d = videoFrame - p;
+    if (d >= 0 && d < 16) punch += 0.08 * Math.sin(Math.min(d / 4, 1) * Math.PI * 0.5) * Math.exp(-Math.max(d - 4, 0) / 5);
+  }
+  const k = (vr.dolly ?? 0) - snap + punch;
+  pos = [pos[0] + (tx - pos[0]) * k, pos[1] + (ty - pos[1]) * k, pos[2] + (tz - pos[2]) * k];
+  return { pos, target: base.target, focus: base.focus, fov: base.fov };
+};

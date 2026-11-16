@@ -1,0 +1,238 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 61
+  },
+  "c2": {
+   "from": 66,
+   "to": 111
+  },
+  "c3": {
+   "from": 116,
+   "to": 149
+  },
+  "c4": {
+   "from": 154,
+   "to": 210
+  },
+  "c5": {
+   "from": 215,
+   "to": 279
+  },
+  "c6": {
+   "from": 284,
+   "to": 351
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 29,
+   "text": "ET SI PERSONNE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 29,
+   "to": 38,
+   "text": "NE TE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 38,
+   "to": 49,
+   "text": "*REGARDAIT*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 49,
+   "to": 66,
+   "text": "VRAIMENT ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 66,
+   "to": 78,
+   "text": "TU CROIS QUE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 78,
+   "to": 90,
+   "text": "*TOUT* *LE* *MONDE*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 90,
+   "to": 116,
+   "text": "TE JUGE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 116,
+   "to": 129,
+   "text": "C'EST *L'EFFET*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 129,
+   "to": 154,
+   "text": "*PROJECTEUR.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 154,
+   "to": 170,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 170,
+   "to": 186,
+   "text": "CROIT ÊTRE LE",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 186,
+   "to": 199,
+   "text": "*CENTRE* *DU*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 199,
+   "to": 215,
+   "text": "*MONDE.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 215,
+   "to": 226,
+   "text": "ILS SONT TROP",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 226,
+   "to": 239,
+   "text": "OCCUPÉS À",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 239,
+   "to": 260,
+   "text": "FLIPPER SUR LEUR",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 260,
+   "to": 284,
+   "text": "*PROPRE* *TACHE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 284,
+   "to": 403,
+   "text": "TAPE *1* SI TU AS DÉJÀ EU PEUR DU REGARD DES AUTRES 👇",
+   "kind": "cta",
+   "sentence": "c6"
+  }
+ ],
+ "duration": 403,
+ "punches": [
+  40,
+  80,
+  118,
+  131,
+  188,
+  201,
+  262
+ ],
+ "cuts": [
+  0,
+  29,
+  66,
+  90,
+  116,
+  154,
+  186,
+  215,
+  239,
+  284,
+  324,
+  364
+ ],
+ "anchors": [
+  [
+   0,
+   34
+  ],
+  [
+   61,
+   116
+  ],
+  [
+   66,
+   146
+  ],
+  [
+   78,
+   162
+  ],
+  [
+   78,
+   174
+  ],
+  [
+   111,
+   216
+  ],
+  [
+   116,
+   302
+  ],
+  [
+   210,
+   440
+  ],
+  [
+   215,
+   452
+  ],
+  [
+   239,
+   500
+  ],
+  [
+   279,
+   560
+  ],
+  [
+   284,
+   604
+  ],
+  [
+   296,
+   616
+  ],
+  [
+   403,
+   720
+  ]
+ ]
+}

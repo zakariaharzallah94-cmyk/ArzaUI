@@ -1,4 +1,7 @@
-"""Bande-son de « L'effet projecteur » (public/sfx.wav, 24 s), par synthèse, déterministe.
+"""Bande-son de « L'effet projecteur » (public/sfx.wav), par synthèse, déterministe.
+
+La durée et l'instant de chaque événement viennent de src/voice.json (version
+dynamique calée sur la voix) : les frames d'animation sont converties en frames vidéo.
 
 - nappe sombre et tendue, qui s'éteint quand le projecteur s'éteint ;
 - pas feutrés pendant la marche (0–4 s) ;
@@ -9,14 +12,27 @@
 """
 import wave
 
+import json
+
 import numpy as np
 
 SR = 48000
 FPS = 30
-N = SR * 24
+V = json.load(open("src/voice.json"))
+DUR = V["duration"] / 30
+N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(5)
-f2s = lambda f: f / FPS
+ANCH = V["anchors"]
+
+
+def f2s(anim_frame):
+    """Frame d'animation -> secondes de vidéo."""
+    return float(np.interp(anim_frame, [a[1] for a in ANCH], [a[0] for a in ANCH])) / FPS
+
+
+def v2s(video_frame):
+    return video_frame / FPS
 
 
 def ramp(a, b):
@@ -48,7 +64,7 @@ drone *= (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t)) * ramp(0, 1.2) * (1 - ramp(f
 steps = np.zeros(N)
 for k in range(8):
     d = env_t(0.18)
-    place(steps, lowpass(rng.normal(size=d.size), 40) * np.exp(-d * 30) * 2.2, 0.15 + k * (2 * np.pi / 0.3 / FPS) / 2)
+    place(steps, lowpass(rng.normal(size=d.size), 40) * np.exp(-d * 30) * 2.2, f2s(34 + k * (np.pi / 0.3)))
 
 # Clac du projecteur qui s'allume.
 def clack():
@@ -74,17 +90,17 @@ def thump(freq, amp):
 heart = np.zeros(N)
 at = f2s(170)
 while at < f2s(650):
-    frame = at * FPS
-    bpm = 150 if frame < 450 else 150 - (frame - 450) / 200 * 90
-    amp = min((frame - 170) / 30, 1) * (1 if frame < 600 else max(0, (650 - frame) / 50))
+    frame = float(np.interp(at * FPS, [x[0] for x in ANCH], [x[1] for x in ANCH]))  # frame d'animation
+    bpm = 160 if frame < 450 else 160 - (frame - 450) / 200 * 90
+    amp = min((frame - 170) / 20, 1) * (1 if frame < 600 else max(0, (650 - frame) / 50))
     place(heart, thump(58, amp), at)
-    place(heart, thump(50, amp * 0.7), at + 0.13)
+    place(heart, thump(50, amp * 0.7), at + 0.12)
     at += 60 / bpm
 
 # Dézoom : grondement sourd qui monte puis s'ouvre.
 d = env_t(1.6)
 rumble = lowpass(rng.normal(size=d.size), 260) * 9 * np.minimum(d / 0.08, 1) * np.exp(-d * 2.2)
-place(heart, rumble, f2s(452))
+place(heart, rumble, v2s(V["sentences"]["c5"]["from"]))
 
 # Respiration apaisée : inspiration puis longue expiration (bruit filtré).
 d = env_t(2.4)
@@ -96,7 +112,7 @@ place(spots, breath * 0.5, f2s(640))
 mix = drone * 0.16 + steps * 0.25 + spots * 0.45 + heart * 0.9
 mix = np.tanh(mix * 1.2)
 mix = mix / np.max(np.abs(mix)) * 0.85
-mix *= 1 - ramp(f2s(716), f2s(720))
+mix *= 1 - ramp(DUR - 0.15, DUR)
 with wave.open("public/sfx.wav", "wb") as w:
     w.setnchannels(1)
     w.setsampwidth(2)
