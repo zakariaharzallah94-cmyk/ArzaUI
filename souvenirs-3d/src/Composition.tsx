@@ -200,12 +200,30 @@ const Sfx: React.FC<{ at: number; src: string; volume: number; trim?: number }> 
   </Sequence>
 );
 
-export const Souvenirs: React.FC<SouvenirsProps> = ({ subscribers, musicSrc }) => (
-  <AbsoluteFill style={{ backgroundColor: '#0D0D0D' }}>
-    <Scene3D />
-    <FilmLook />
-    <CutFlash frames={[SECTION_STARTS[1], KEY.shatter]} />
+/*
+ * Rendu en deux couches (facultatif) : REMOTION_LAYER=3d ne rend que la scène,
+ * REMOTION_LAYER=overlay ne rend que les textes, la jauge et le son sur fond
+ * transparent. Sans variable, tout est rendu d'un coup.
+ */
+const LAYER = process.env.REMOTION_LAYER ?? 'all';
+const SHOW_3D = LAYER !== 'overlay';
+const SHOW_OVERLAY = LAYER !== '3d';
 
+export const Souvenirs: React.FC<SouvenirsProps> = ({ subscribers, musicSrc }) => (
+  <AbsoluteFill style={{ backgroundColor: SHOW_3D ? '#0D0D0D' : 'transparent' }}>
+    {SHOW_3D ? (
+      <>
+        <Scene3D />
+        <FilmLook />
+        <CutFlash frames={[SECTION_STARTS[1], KEY.shatter]} />
+      </>
+    ) : null}
+    {SHOW_OVERLAY ? <Overlay subscribers={subscribers} musicSrc={musicSrc} /> : null}
+  </AbsoluteFill>
+);
+
+const Overlay: React.FC<SouvenirsProps> = ({ subscribers, musicSrc }) => (
+  <AbsoluteFill>
     {musicSrc ? <Html5Audio src={musicSrc} volume={0.22} /> : null}
     {VOICE_PARTS.map((part) => (
       <Sequence key={part.file} from={part.from} name={`Voix · ${part.file}`}>
