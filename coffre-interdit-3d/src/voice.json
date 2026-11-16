@@ -2,320 +2,341 @@
  "sentences": {
   "a1": {
    "from": 4,
-   "to": 125,
+   "to": 124,
    "text": "Deux potes tombent sur un coffre interdit au fond d'une forêt."
   },
   "b1": {
    "from": 148,
-   "to": 252,
+   "to": 267,
    "text": "Dedans ? Pas d'or... mais le cheat code ultime du cerveau."
   },
   "b2": {
-   "from": 261,
-   "to": 493,
+   "from": 278,
+   "to": 492,
    "text": "La métacognition : le pouvoir de sortir de sa tête pour observer ses propres pensées, comme un joueur regarde son écran."
   },
   "c1": {
    "from": 516,
-   "to": 564,
+   "to": 575,
    "text": "Soudain, la gravité lâche."
   },
   "c2": {
-   "from": 573,
-   "to": 608,
+   "from": 588,
+   "to": 622,
    "text": "Un monstre surgit."
   },
   "c3": {
-   "from": 618,
-   "to": 744,
+   "from": 648,
+   "to": 765,
    "text": "Tom est paralysé par la terreur... mais Léo reste d'un calme glacé."
   },
   "c4": {
-   "from": 753,
-   "to": 902,
+   "from": 779,
+   "to": 910,
    "text": "Il regarde sa peur de l'extérieur, donc elle n'a plus aucun contrôle sur lui."
   },
   "d1": {
    "from": 925,
-   "to": 973,
+   "to": 976,
    "text": "Deux choix pour survivre."
   },
   "d2": {
-   "from": 982,
-   "to": 1100,
+   "from": 989,
+   "to": 1088,
    "text": "A : il partage sa vision mentale avec Tom pour fuir ensemble."
   },
   "d3": {
    "from": 1110,
-   "to": 1199,
+   "to": 1185,
    "text": "B : il affronte seul le monstre de la panique."
   },
   "d4": {
-   "from": 1208,
-   "to": 1265,
+   "from": 1198,
+   "to": 1249,
    "text": "Écris A ou B en commentaire."
   },
   "d5": {
-   "from": 1275,
-   "to": 1323,
+   "from": 1262,
+   "to": 1318,
    "text": "La suite, demain à 18 h."
   }
  },
  "chunks": [
   {
    "from": 3,
-   "to": 41,
+   "to": 36,
    "text": "Deux potes tombent",
    "sentence": "a1"
   },
   {
-   "from": 40,
-   "to": 70,
+   "from": 35,
+   "to": 64,
    "text": "sur un coffre",
    "sentence": "a1"
   },
   {
-   "from": 69,
-   "to": 104,
+   "from": 63,
+   "to": 102,
    "text": "interdit au fond",
    "sentence": "a1"
   },
   {
-   "from": 103,
-   "to": 133,
+   "from": 101,
+   "to": 132,
    "text": "d'une forêt.",
    "sentence": "a1"
   },
   {
    "from": 147,
-   "to": 161,
+   "to": 176,
    "text": "Dedans ?",
    "sentence": "b1"
   },
   {
-   "from": 160,
-   "to": 178,
+   "from": 175,
+   "to": 187,
    "text": "Pas d'or...",
    "sentence": "b1"
   },
   {
-   "from": 177,
-   "to": 217,
+   "from": 186,
+   "to": 222,
    "text": "mais le cheat code",
    "sentence": "b1"
   },
   {
-   "from": 216,
-   "to": 261,
+   "from": 221,
+   "to": 278,
    "text": "ultime du cerveau.",
    "sentence": "b1"
   },
   {
-   "from": 260,
-   "to": 294,
+   "from": 277,
+   "to": 321,
    "text": "La métacognition :",
    "sentence": "b2"
   },
   {
-   "from": 293,
-   "to": 323,
+   "from": 320,
+   "to": 340,
    "text": "le pouvoir de",
    "sentence": "b2"
   },
   {
-   "from": 322,
-   "to": 360,
+   "from": 339,
+   "to": 370,
    "text": "sortir de sa tête",
    "sentence": "b2"
   },
   {
-   "from": 359,
-   "to": 396,
+   "from": 369,
+   "to": 398,
    "text": "pour observer ses",
    "sentence": "b2"
   },
   {
-   "from": 395,
-   "to": 426,
+   "from": 397,
+   "to": 435,
    "text": "propres pensées,",
    "sentence": "b2"
   },
   {
-   "from": 425,
-   "to": 458,
+   "from": 434,
+   "to": 459,
    "text": "comme un joueur",
    "sentence": "b2"
   },
   {
-   "from": 457,
-   "to": 501,
+   "from": 458,
+   "to": 500,
    "text": "regarde son écran.",
    "sentence": "b2"
   },
   {
    "from": 515,
-   "to": 538,
+   "to": 545,
    "text": "Soudain, la",
    "sentence": "c1"
   },
   {
-   "from": 537,
-   "to": 573,
+   "from": 544,
+   "to": 588,
    "text": "gravité lâche.",
    "sentence": "c1"
   },
   {
-   "from": 572,
-   "to": 618,
+   "from": 587,
+   "to": 630,
    "text": "Un monstre surgit.",
    "sentence": "c2"
   },
   {
-   "from": 617,
-   "to": 652,
+   "from": 647,
+   "to": 688,
    "text": "Tom est paralysé",
    "sentence": "c3"
   },
   {
-   "from": 651,
-   "to": 682,
+   "from": 687,
+   "to": 708,
    "text": "par la terreur...",
    "sentence": "c3"
   },
   {
-   "from": 681,
-   "to": 713,
+   "from": 707,
+   "to": 732,
    "text": "mais Léo reste",
    "sentence": "c3"
   },
   {
-   "from": 712,
-   "to": 753,
+   "from": 731,
+   "to": 779,
    "text": "d'un calme glacé.",
    "sentence": "c3"
   },
   {
-   "from": 752,
-   "to": 792,
+   "from": 778,
+   "to": 817,
    "text": "Il regarde sa peur",
    "sentence": "c4"
   },
   {
-   "from": 791,
-   "to": 820,
+   "from": 816,
+   "to": 838,
    "text": "de l'extérieur,",
    "sentence": "c4"
   },
   {
-   "from": 819,
-   "to": 857,
+   "from": 837,
+   "to": 870,
    "text": "donc elle n'a plus",
    "sentence": "c4"
   },
   {
-   "from": 856,
-   "to": 894,
+   "from": 869,
+   "to": 904,
    "text": "aucun contrôle sur",
    "sentence": "c4"
   },
   {
-   "from": 893,
-   "to": 910,
+   "from": 903,
+   "to": 925,
    "text": "lui.",
    "sentence": "c4"
   },
   {
    "from": 924,
-   "to": 957,
+   "to": 951,
    "text": "Deux choix pour",
    "sentence": "d1"
   },
   {
-   "from": 956,
-   "to": 982,
+   "from": 950,
+   "to": 989,
    "text": "survivre.",
    "sentence": "d1"
   },
   {
-   "from": 981,
-   "to": 988,
+   "from": 988,
+   "to": 1002,
    "text": "A :",
    "sentence": "d2"
   },
   {
-   "from": 987,
-   "to": 1016,
+   "from": 1001,
+   "to": 1023,
    "text": "il partage sa",
    "sentence": "d2"
   },
   {
-   "from": 1015,
-   "to": 1045,
+   "from": 1022,
+   "to": 1047,
    "text": "vision mentale",
    "sentence": "d2"
   },
   {
-   "from": 1044,
-   "to": 1084,
+   "from": 1046,
+   "to": 1079,
    "text": "avec Tom pour fuir",
    "sentence": "d2"
   },
   {
-   "from": 1083,
-   "to": 1110,
+   "from": 1078,
+   "to": 1096,
    "text": "ensemble.",
    "sentence": "d2"
   },
   {
    "from": 1109,
-   "to": 1115,
+   "to": 1128,
    "text": "B :",
    "sentence": "d3"
   },
   {
-   "from": 1114,
-   "to": 1149,
+   "from": 1127,
+   "to": 1151,
    "text": "il affronte seul",
    "sentence": "d3"
   },
   {
-   "from": 1148,
-   "to": 1185,
+   "from": 1150,
+   "to": 1172,
    "text": "le monstre de la",
    "sentence": "d3"
   },
   {
-   "from": 1184,
-   "to": 1208,
+   "from": 1171,
+   "to": 1198,
    "text": "panique.",
    "sentence": "d3"
   },
   {
-   "from": 1207,
-   "to": 1237,
+   "from": 1197,
+   "to": 1225,
    "text": "Écris A ou B",
    "sentence": "d4"
   },
   {
-   "from": 1236,
-   "to": 1275,
+   "from": 1224,
+   "to": 1262,
    "text": "en commentaire.",
    "sentence": "d4"
   },
   {
-   "from": 1274,
-   "to": 1293,
+   "from": 1261,
+   "to": 1276,
    "text": "La suite,",
    "sentence": "d5"
   },
   {
-   "from": 1292,
-   "to": 1331,
+   "from": 1275,
+   "to": 1326,
    "text": "demain à 18 h.",
    "sentence": "d5"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "file": "voix/part0.mp3",
+   "from": 4,
+   "frames": 128
+  },
+  {
+   "file": "voix/part1.mp3",
+   "from": 146,
+   "frames": 354
+  },
+  {
+   "file": "voix/part2.mp3",
+   "from": 514,
+   "frames": 395
+  },
+  {
+   "file": "voix/part3.mp3",
+   "from": 923,
+   "frames": 401
+  }
+ ],
  "sections": [
   {
    "from": 0,
