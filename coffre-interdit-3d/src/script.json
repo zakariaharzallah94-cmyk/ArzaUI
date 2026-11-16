@@ -1,0 +1,14 @@
+[
+  { "id": "a1", "section": 0, "text": "Deux potes tombent sur un coffre interdit au fond d'une forêt." },
+  { "id": "b1", "section": 1, "text": "Dedans ? Pas d'or... mais le cheat code ultime du cerveau." },
+  { "id": "b2", "section": 1, "text": "La métacognition : le pouvoir de sortir de sa tête pour observer ses propres pensées, comme un joueur regarde son écran." },
+  { "id": "c1", "section": 2, "text": "Soudain, la gravité lâche." },
+  { "id": "c2", "section": 2, "text": "Un monstre surgit." },
+  { "id": "c3", "section": 2, "text": "Tom est paralysé par la terreur... mais Léo reste d'un calme glacé." },
+  { "id": "c4", "section": 2, "text": "Il regarde sa peur de l'extérieur, donc elle n'a plus aucun contrôle sur lui." },
+  { "id": "d1", "section": 3, "text": "Deux choix pour survivre." },
+  { "id": "d2", "section": 3, "text": "A : il partage sa vision mentale avec Tom pour fuir ensemble." },
+  { "id": "d3", "section": 3, "text": "B : il affronte seul le monstre de la panique." },
+  { "id": "d4", "section": 3, "text": "Écris A ou B en commentaire." },
+  { "id": "d5", "section": 3, "text": "La suite, demain à 18 h." }
+]
