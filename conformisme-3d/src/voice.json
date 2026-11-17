@@ -1,0 +1,371 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 80
+  },
+  "c2": {
+   "from": 85,
+   "to": 153
+  },
+  "c3": {
+   "from": 158,
+   "to": 202
+  },
+  "c4": {
+   "from": 207,
+   "to": 264
+  },
+  "c5": {
+   "from": 269,
+   "to": 300
+  },
+  "c6": {
+   "from": 305,
+   "to": 354
+  },
+  "c7": {
+   "from": 359,
+   "to": 469
+  },
+  "c8": {
+   "from": 474,
+   "to": 573
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 18,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 18,
+   "to": 42,
+   "text": "DÉTESTE ÊTRE LE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 42,
+   "to": 56,
+   "text": "*SEUL* À PENSER",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 56,
+   "to": 85,
+   "text": "*DIFFÉREMMENT.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 85,
+   "to": 105,
+   "text": "REGARDE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 105,
+   "to": 122,
+   "text": "LA LIGNE *B*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 122,
+   "to": 142,
+   "text": "EST *IDENTIQUE* AU",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 142,
+   "to": 158,
+   "text": "MODÈLE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 158,
+   "to": 171,
+   "text": "MAIS TOUT LE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 171,
+   "to": 191,
+   "text": "GROUPE MONTRE LA",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 191,
+   "to": 207,
+   "text": "*A.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 207,
+   "to": 221,
+   "text": "ILS ONT TOUS",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 221,
+   "to": 240,
+   "text": "*TORT.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 240,
+   "to": 256,
+   "text": "VAS-TU *OSER* LEUR",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 256,
+   "to": 269,
+   "text": "DIRE ?",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 269,
+   "to": 277,
+   "text": "C'EST LE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 277,
+   "to": 305,
+   "text": "*CONFORMISME.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 305,
+   "to": 320,
+   "text": "TU RENIES TES",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 320,
+   "to": 336,
+   "text": "*YEUX* POUR ÊTRE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 336,
+   "to": 359,
+   "text": "*ACCEPTÉ.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 359,
+   "to": 367,
+   "text": "EN 1951,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 367,
+   "to": 382,
+   "text": "SOLOMON *ASCH* L'A",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 382,
+   "to": 392,
+   "text": "PROUVÉ :",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 392,
+   "to": 408,
+   "text": "*3* *PERSONNES*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 408,
+   "to": 433,
+   "text": "*SUR* *4* ONT",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 433,
+   "to": 451,
+   "text": "CÉDÉ AU MOINS",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 451,
+   "to": 474,
+   "text": "UNE FOIS.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 474,
+   "to": 488,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 496,
+   "to": 511,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 511,
+   "to": 538,
+   "text": "TU AURAIS CÉDÉ,",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 538,
+   "to": 555,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 555,
+   "to": 579,
+   "text": "AURAIS RÉSISTÉ.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 618,
+ "punches": [
+  44,
+  58,
+  107,
+  124,
+  193,
+  223,
+  242,
+  279,
+  322,
+  338,
+  369,
+  394,
+  410,
+  498,
+  540
+ ],
+ "cuts": [
+  0,
+  42,
+  85,
+  122,
+  158,
+  191,
+  221,
+  256,
+  305,
+  336,
+  359,
+  382,
+  408,
+  433,
+  474,
+  496,
+  514,
+  538,
+  554
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   80,
+   118
+  ],
+  [
+   85,
+   128
+  ],
+  [
+   122,
+   168
+  ],
+  [
+   158,
+   196
+  ],
+  [
+   202,
+   236
+  ],
+  [
+   207,
+   248
+  ],
+  [
+   264,
+   300
+  ],
+  [
+   269,
+   305
+  ],
+  [
+   305,
+   335
+  ],
+  [
+   354,
+   380
+  ],
+  [
+   359,
+   386
+  ],
+  [
+   382,
+   410
+  ],
+  [
+   433,
+   440
+  ],
+  [
+   469,
+   452
+  ],
+  [
+   474,
+   456
+  ],
+  [
+   618,
+   600
+  ]
+ ]
+}
