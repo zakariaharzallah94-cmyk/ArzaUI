@@ -1,0 +1,307 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 80
+  },
+  "c2": {
+   "from": 85,
+   "to": 153
+  },
+  "c3": {
+   "from": 158,
+   "to": 202
+  },
+  "c4": {
+   "from": 207,
+   "to": 264
+  },
+  "c5": {
+   "from": 269,
+   "to": 300
+  },
+  "c6": {
+   "from": 305,
+   "to": 354
+  },
+  "c8": {
+   "from": 359,
+   "to": 458
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 18,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 18,
+   "to": 42,
+   "text": "DÉTESTE ÊTRE LE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 42,
+   "to": 56,
+   "text": "*SEUL* À PENSER",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 56,
+   "to": 85,
+   "text": "*DIFFÉREMMENT.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 85,
+   "to": 105,
+   "text": "REGARDE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 105,
+   "to": 122,
+   "text": "LA LIGNE *B*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 122,
+   "to": 142,
+   "text": "EST *IDENTIQUE* AU",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 142,
+   "to": 158,
+   "text": "MODÈLE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 158,
+   "to": 171,
+   "text": "MAIS TOUT LE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 171,
+   "to": 191,
+   "text": "GROUPE MONTRE LA",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 191,
+   "to": 207,
+   "text": "*A.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 207,
+   "to": 221,
+   "text": "ILS ONT TOUS",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 221,
+   "to": 240,
+   "text": "*TORT.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 240,
+   "to": 256,
+   "text": "VAS-TU *OSER* LEUR",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 256,
+   "to": 269,
+   "text": "DIRE ?",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 269,
+   "to": 277,
+   "text": "C'EST LE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 277,
+   "to": 305,
+   "text": "*CONFORMISME.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 305,
+   "to": 320,
+   "text": "TU RENIES TES",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 320,
+   "to": 336,
+   "text": "*YEUX* POUR ÊTRE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 336,
+   "to": 359,
+   "text": "*ACCEPTÉ.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 359,
+   "to": 373,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 381,
+   "to": 396,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 396,
+   "to": 423,
+   "text": "TU AURAIS CÉDÉ,",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 423,
+   "to": 440,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 440,
+   "to": 464,
+   "text": "AURAIS RÉSISTÉ.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 540,
+ "punches": [
+  44,
+  58,
+  107,
+  124,
+  193,
+  223,
+  242,
+  279,
+  322,
+  338,
+  383,
+  425
+ ],
+ "cuts": [
+  0,
+  42,
+  85,
+  122,
+  158,
+  191,
+  221,
+  256,
+  305,
+  336,
+  359,
+  381,
+  399,
+  423,
+  439
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   80,
+   118
+  ],
+  [
+   85,
+   128
+  ],
+  [
+   122,
+   168
+  ],
+  [
+   158,
+   196
+  ],
+  [
+   202,
+   236
+  ],
+  [
+   207,
+   248
+  ],
+  [
+   264,
+   300
+  ],
+  [
+   269,
+   305
+  ],
+  [
+   300,
+   372
+  ],
+  [
+   305,
+   386
+  ],
+  [
+   320,
+   410
+  ],
+  [
+   336,
+   432
+  ],
+  [
+   354,
+   452
+  ],
+  [
+   359,
+   456
+  ],
+  [
+   540,
+   600
+  ]
+ ]
+}

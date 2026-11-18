@@ -1,0 +1,44 @@
+[
+ {
+  "id": "c1",
+  "kind": "top",
+  "spoken": "Ton cerveau déteste être le seul à penser différemment.",
+  "display": "TON CERVEAU DÉTESTE ÊTRE LE *SEUL* À PENSER *DIFFÉREMMENT.*"
+ },
+ {
+  "id": "c2",
+  "kind": "top",
+  "spoken": "Regarde. La ligne B est identique au modèle.",
+  "display": "REGARDE. LA LIGNE *B* EST *IDENTIQUE* AU MODÈLE."
+ },
+ {
+  "id": "c3",
+  "kind": "top",
+  "spoken": "Mais tout le groupe montre la A.",
+  "display": "MAIS TOUT LE GROUPE MONTRE LA *A.*"
+ },
+ {
+  "id": "c4",
+  "kind": "top",
+  "spoken": "Ils ont tous tort. Vas-tu oser leur dire ?",
+  "display": "ILS ONT TOUS *TORT.* VAS-TU *OSER* LEUR DIRE ?"
+ },
+ {
+  "id": "c5",
+  "kind": "top",
+  "spoken": "C'est le conformisme.",
+  "display": "C'EST LE *CONFORMISME.*"
+ },
+ {
+  "id": "c6",
+  "kind": "top",
+  "spoken": "Tu renies tes yeux pour être accepté.",
+  "display": "TU RENIES TES *YEUX* POUR ÊTRE *ACCEPTÉ.*"
+ },
+ {
+  "id": "c8",
+  "kind": "top",
+  "spoken": "Et toi ? Tape un si tu aurais cédé, deux si tu aurais résisté.",
+  "display": "ET TOI ? TAPE *1* SI TU AURAIS CÉDÉ, *2* SI TU AURAIS RÉSISTÉ."
+ }
+]
