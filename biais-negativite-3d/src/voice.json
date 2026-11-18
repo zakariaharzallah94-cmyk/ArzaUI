@@ -1,0 +1,376 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 62
+  },
+  "c2": {
+   "from": 67,
+   "to": 124
+  },
+  "c3": {
+   "from": 129,
+   "to": 203
+  },
+  "c4": {
+   "from": 208,
+   "to": 257
+  },
+  "c5": {
+   "from": 262,
+   "to": 310
+  },
+  "c6": {
+   "from": 315,
+   "to": 367
+  },
+  "c7": {
+   "from": 372,
+   "to": 440
+  },
+  "c8": {
+   "from": 445,
+   "to": 559
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 19,
+   "text": "POURQUOI UNE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 19,
+   "to": 35,
+   "text": "*SEULE* *CRITIQUE*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 35,
+   "to": 50,
+   "text": "RUINE TA",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 50,
+   "to": 67,
+   "text": "*JOURNÉE* ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 67,
+   "to": 94,
+   "text": "*DIX* COMPLIMENTS.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 94,
+   "to": 109,
+   "text": "ET UNE SEULE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 109,
+   "to": 129,
+   "text": "*CRITIQUE.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 129,
+   "to": 136,
+   "text": "TU NE VOIS",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 136,
+   "to": 159,
+   "text": "PLUS *QU'ELLE.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 159,
+   "to": 175,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 175,
+   "to": 190,
+   "text": "*IGNORE* LES",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 190,
+   "to": 208,
+   "text": "COMPLIMENTS.",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 208,
+   "to": 227,
+   "text": "ELLE *GROSSIT,*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 227,
+   "to": 242,
+   "text": "JUSQU'À",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 242,
+   "to": 262,
+   "text": "*T'ÉCRASER.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 262,
+   "to": 286,
+   "text": "C'EST LE *BIAIS*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 286,
+   "to": 315,
+   "text": "*DE* *NÉGATIVITÉ.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 315,
+   "to": 339,
+   "text": "LE NÉGATIF PÈSE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 339,
+   "to": 356,
+   "text": "*5* *FOIS* PLUS",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 356,
+   "to": 372,
+   "text": "LOURD.",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 372,
+   "to": 378,
+   "text": "POUR TON",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 378,
+   "to": 397,
+   "text": "CERVEAU,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 397,
+   "to": 416,
+   "text": "UN *DANGER* COMPTE",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 416,
+   "to": 430,
+   "text": "PLUS QU'UN",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 430,
+   "to": 445,
+   "text": "*PLAISIR.*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 445,
+   "to": 459,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 467,
+   "to": 485,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 485,
+   "to": 508,
+   "text": "TU RUMINES",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 508,
+   "to": 520,
+   "text": "ENCORE,",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 520,
+   "to": 533,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 533,
+   "to": 552,
+   "text": "AS APPRIS À",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 552,
+   "to": 565,
+   "text": "LÂCHER.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 604,
+ "punches": [
+  21,
+  52,
+  69,
+  111,
+  138,
+  177,
+  210,
+  244,
+  264,
+  288,
+  341,
+  399,
+  432,
+  469,
+  522
+ ],
+ "cuts": [
+  0,
+  35,
+  67,
+  94,
+  129,
+  159,
+  190,
+  227,
+  262,
+  286,
+  315,
+  339,
+  372,
+  397,
+  430,
+  467,
+  485,
+  508,
+  525,
+  533
+ ],
+ "anchors": [
+  [
+   0,
+   8
+  ],
+  [
+   62,
+   104
+  ],
+  [
+   67,
+   108
+  ],
+  [
+   109,
+   128
+  ],
+  [
+   124,
+   150
+  ],
+  [
+   129,
+   156
+  ],
+  [
+   203,
+   296
+  ],
+  [
+   208,
+   300
+  ],
+  [
+   242,
+   352
+  ],
+  [
+   257,
+   372
+  ],
+  [
+   262,
+   378
+  ],
+  [
+   315,
+   412
+  ],
+  [
+   339,
+   424
+  ],
+  [
+   367,
+   446
+  ],
+  [
+   372,
+   450
+  ],
+  [
+   440,
+   474
+  ],
+  [
+   445,
+   478
+  ],
+  [
+   604,
+   600
+  ]
+ ]
+}
