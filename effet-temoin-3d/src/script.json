@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Si tu fais un malaise dans la rue...", "display": "SI TU FAIS UN *MALAISE* DANS LA *RUE...*"},
+ {"id": "c2", "kind": "top", "spoken": "Dix personnes te regardent. Aucune ne bouge.", "display": "*10* PERSONNES TE REGARDENT. *AUCUNE* NE BOUGE."},
+ {"id": "c3", "kind": "top", "spoken": "Dans leur tête, une seule pensée : quelqu'un d'autre va le faire.", "display": "DANS LEUR TÊTE, UNE SEULE PENSÉE : *QUELQU'UN D'AUTRE* VA LE FAIRE."},
+ {"id": "c4", "kind": "top", "spoken": "C'est l'effet témoin.", "display": "C'EST L'*EFFET TÉMOIN.*"},
+ {"id": "c5", "kind": "top", "spoken": "Tu lèves la main. Et la foule recule.", "display": "TU LÈVES LA *MAIN.* ET LA FOULE *RECULE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Plus il y a de monde, moins on agit. C'est la dilution de responsabilité.", "display": "PLUS IL Y A DE *MONDE,* MOINS ON *AGIT.* C'EST LA *DILUTION* DE *RESPONSABILITÉ.*"},
+ {"id": "c7", "kind": "top", "spoken": "Le remède : désigne une personne. Toi, appelle les secours !", "display": "LE REMÈDE : DÉSIGNE *UNE* PERSONNE. *TOI,* APPELLE LES *SECOURS !*"},
+ {"id": "c8", "kind": "top", "spoken": "Et toi ? Tape un si tu interviens, deux si tu gèles.", "display": "ET TOI ? TAPE *1* SI TU INTERVIENS, *2* SI TU GÈLES."}
+]
