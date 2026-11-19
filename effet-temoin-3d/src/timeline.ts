@@ -130,13 +130,13 @@ export const cameraAt = (f: number): { pos: Vec3; target: Vec3; focus: Vec3; fov
     const from = orbit([head[0], head[1] + 0.3, head[2]], 0.45, 0.16, 2.6);
     const tgt: Vec3 = [0, 0.75, 0.25];
     const t = lerp(f, [D.from + 24, E.from], [0, 1], null);
-    return { pos: mix3(from, orbit(tgt, -0.55 - 0.15 * t, 0.42, 5.2), s), target: mix3([head[0], head[1] + 0.3, head[2]], tgt, s), focus: [0, 0.4, 0.2], fov: 46 };
+    return { pos: mix3(from, orbit(tgt, -0.55 - 0.15 * t, 0.78, 5.6), s), target: mix3([head[0], head[1] + 0.3, head[2]], tgt, s), focus: [0, 0.4, 0.2], fov: 46 };
   }
   // Le remède, puis la caméra se fige : plan large en plongée, de quoi lire les boutons.
   const s = springAt(f, E.from, 30);
-  const from = orbit([0, 0.75, 0.25], -0.7, 0.42, 5.2);
+  const from = orbit([0, 0.75, 0.25], -0.7, 0.78, 5.6);
   const tgt: Vec3 = [0, 0.1, 0.45];
-  return { pos: mix3(from, orbit(tgt, -0.25, 0.78, 6.6), s), target: mix3([0, 0.75, 0.25], tgt, s), focus: [0, 0.3, 0.3], fov: 46 };
+  return { pos: mix3(from, orbit(tgt, -0.25, 0.92, 6.6), s), target: mix3([0, 0.75, 0.25], tgt, s), focus: [0, 0.3, 0.3], fov: 46 };
 };
 
 export const dofAt = (f: number) => {

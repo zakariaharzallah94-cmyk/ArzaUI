@@ -1,341 +1,403 @@
 {
- "duration": 720,
  "sentences": {
   "c1": {
    "from": 3,
-   "to": 110
+   "to": 46
   },
   "c2": {
-   "from": 124,
-   "to": 290
+   "from": 51,
+   "to": 127
   },
   "c3": {
-   "from": 302,
-   "to": 395
+   "from": 132,
+   "to": 237
   },
   "c4": {
-   "from": 400,
-   "to": 445
+   "from": 242,
+   "to": 267
   },
   "c5": {
-   "from": 452,
-   "to": 515
+   "from": 272,
+   "to": 332
   },
   "c6": {
-   "from": 520,
-   "to": 596
+   "from": 337,
+   "to": 451
   },
   "c7": {
-   "from": 602,
-   "to": 650
+   "from": 456,
+   "to": 572
   },
   "c8": {
-   "from": 656,
-   "to": 700
+   "from": 577,
+   "to": 670
   }
  },
  "chunks": [
   {
-   "from": 3,
-   "to": 29,
-   "text": "SI TU",
+   "from": 2,
+   "to": 16,
+   "text": "SI TU FAIS",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 29,
-   "to": 56,
-   "text": "FAIS UN",
+   "from": 16,
+   "to": 31,
+   "text": "UN *MALAISE* DANS",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 56,
-   "to": 83,
-   "text": "*MALAISE* DANS",
-   "kind": "word",
-   "sentence": "c1"
-  },
-  {
-   "from": 83,
-   "to": 110,
+   "from": 31,
+   "to": 51,
    "text": "LA *RUE...*",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 124,
-   "to": 165,
-   "text": "*10* PERSONNES",
+   "from": 51,
+   "to": 74,
+   "text": "*10* PERSONNES TE",
    "kind": "word",
    "sentence": "c2"
   },
   {
-   "from": 165,
-   "to": 207,
-   "text": "TE REGARDENT.",
+   "from": 74,
+   "to": 98,
+   "text": "REGARDENT.",
    "kind": "word",
    "sentence": "c2"
   },
   {
-   "from": 207,
-   "to": 248,
-   "text": "*AUCUNE* NE",
+   "from": 98,
+   "to": 132,
+   "text": "*AUCUNE* NE BOUGE.",
    "kind": "word",
    "sentence": "c2"
   },
   {
-   "from": 248,
-   "to": 290,
-   "text": "BOUGE.",
-   "kind": "word",
-   "sentence": "c2"
-  },
-  {
-   "from": 302,
-   "to": 317,
-   "text": "DANS LEUR",
+   "from": 132,
+   "to": 157,
+   "text": "DANS LEUR TÊTE,",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 317,
-   "to": 333,
-   "text": "TÊTE, UNE",
+   "from": 157,
+   "to": 166,
+   "text": "UNE SEULE",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 333,
-   "to": 348,
-   "text": "SEULE PENSÉE",
+   "from": 166,
+   "to": 190,
+   "text": "PENSÉE :",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 348,
-   "to": 364,
-   "text": ": *QUELQU'UN",
+   "from": 190,
+   "to": 205,
+   "text": "*QUELQU'UN*",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 364,
-   "to": 379,
-   "text": "D'AUTRE* VA",
+   "from": 205,
+   "to": 233,
+   "text": "*D'AUTRE* VA LE",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 379,
-   "to": 395,
-   "text": "LE FAIRE.",
+   "from": 233,
+   "to": 242,
+   "text": "FAIRE.",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 400,
-   "to": 422,
-   "text": "C'EST L'*EFFET",
+   "from": 242,
+   "to": 251,
+   "text": "C'EST *L'EFFET*",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 422,
-   "to": 445,
-   "text": "TÉMOIN.*",
+   "from": 251,
+   "to": 272,
+   "text": "*TÉMOIN.*",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 452,
-   "to": 467,
-   "text": "TU LÈVES",
+   "from": 272,
+   "to": 285,
+   "text": "TU LÈVES LA",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 467,
-   "to": 483,
-   "text": "LA *MAIN.*",
+   "from": 285,
+   "to": 289,
+   "text": "*MAIN.*",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 483,
-   "to": 499,
-   "text": "ET LA",
+   "from": 289,
+   "to": 314,
+   "text": "ET LA FOULE",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 499,
-   "to": 515,
-   "text": "FOULE *RECULE.*",
+   "from": 314,
+   "to": 337,
+   "text": "*RECULE.*",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 520,
-   "to": 530,
-   "text": "PLUS IL",
+   "from": 337,
+   "to": 350,
+   "text": "PLUS IL Y",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 530,
-   "to": 541,
-   "text": "Y A",
+   "from": 350,
+   "to": 366,
+   "text": "A DE *MONDE,*",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 541,
-   "to": 552,
-   "text": "DE *MONDE,*",
+   "from": 366,
+   "to": 396,
+   "text": "MOINS ON *AGIT.*",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 552,
-   "to": 563,
-   "text": "MOINS ON",
+   "from": 396,
+   "to": 405,
+   "text": "C'EST LA",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 563,
-   "to": 574,
-   "text": "*AGIT.* C'EST",
+   "from": 405,
+   "to": 423,
+   "text": "*DILUTION* DE",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 574,
-   "to": 585,
-   "text": "LA *DILUTION*",
+   "from": 423,
+   "to": 456,
+   "text": "*RESPONSABILITÉ.*",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 585,
-   "to": 596,
-   "text": "DE *RESPONSABILITÉ.*",
-   "kind": "word",
-   "sentence": "c6"
-  },
-  {
-   "from": 602,
-   "to": 610,
-   "text": "LE REMÈDE",
+   "from": 456,
+   "to": 481,
+   "text": "LE REMÈDE :",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 610,
-   "to": 618,
-   "text": ": DÉSIGNE",
+   "from": 495,
+   "to": 527,
+   "text": "DÉSIGNE *UNE*",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 618,
-   "to": 626,
-   "text": "*UNE* PERSONNE.",
+   "from": 527,
+   "to": 537,
+   "text": "PERSONNE.",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 626,
-   "to": 634,
-   "text": "*TOI,* APPELLE",
+   "from": 537,
+   "to": 544,
+   "text": "*TOI,*",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 634,
-   "to": 642,
-   "text": "LES *SECOURS",
+   "from": 544,
+   "to": 561,
+   "text": "APPELLE LES",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 642,
-   "to": 650,
-   "text": "!*",
+   "from": 561,
+   "to": 577,
+   "text": "*SECOURS* !",
    "kind": "word",
    "sentence": "c7"
   },
   {
-   "from": 656,
-   "to": 663,
-   "text": "ET TOI",
+   "from": 577,
+   "to": 601,
+   "text": "ET TOI ?",
    "kind": "word",
    "sentence": "c8"
   },
   {
-   "from": 663,
-   "to": 670,
-   "text": "? TAPE",
+   "from": 601,
+   "to": 617,
+   "text": "TAPE *1* SI",
    "kind": "word",
    "sentence": "c8"
   },
   {
-   "from": 670,
-   "to": 678,
-   "text": "*1* SI",
-   "kind": "word",
-   "sentence": "c8"
-  },
-  {
-   "from": 678,
-   "to": 685,
+   "from": 617,
+   "to": 646,
    "text": "TU INTERVIENS,",
    "kind": "word",
    "sentence": "c8"
   },
   {
-   "from": 685,
-   "to": 692,
-   "text": "*2* SI",
+   "from": 646,
+   "to": 663,
+   "text": "*2* SI TU",
    "kind": "word",
    "sentence": "c8"
   },
   {
-   "from": 692,
-   "to": 700,
-   "text": "TU GÈLES.",
+   "from": 663,
+   "to": 678,
+   "text": "GÈLES.",
    "kind": "word",
    "sentence": "c8"
   }
  ],
+ "duration": 720,
+ "punches": [
+  18,
+  33,
+  53,
+  100,
+  192,
+  207,
+  244,
+  253,
+  287,
+  316,
+  352,
+  368,
+  407,
+  425,
+  497,
+  539,
+  563,
+  603,
+  648
+ ],
  "cuts": [
   0,
-  56,
-  124,
-  207,
-  302,
-  333,
-  364,
-  400,
-  452,
-  483,
-  520,
-  541,
-  563,
-  585,
-  610,
-  626,
-  642,
-  663,
-  678,
-  692
+  31,
+  74,
+  98,
+  132,
+  157,
+  190,
+  233,
+  272,
+  314,
+  337,
+  366,
+  396,
+  423,
+  456,
+  495,
+  527,
+  561,
+  601,
+  617,
+  646,
+  657
  ],
- "punches": [],
  "anchors": [
   [
    0,
-   0
+   4
+  ],
+  [
+   46,
+   112
+  ],
+  [
+   51,
+   124
+  ],
+  [
+   127,
+   296
+  ],
+  [
+   132,
+   302
+  ],
+  [
+   190,
+   326
+  ],
+  [
+   242,
+   400
+  ],
+  [
+   267,
+   446
+  ],
+  [
+   272,
+   452
+  ],
+  [
+   285,
+   470
+  ],
+  [
+   314,
+   500
+  ],
+  [
+   332,
+   516
+  ],
+  [
+   337,
+   520
+  ],
+  [
+   451,
+   596
+  ],
+  [
+   456,
+   602
+  ],
+  [
+   537,
+   622
+  ],
+  [
+   572,
+   650
+  ],
+  [
+   577,
+   656
   ],
   [
    720,

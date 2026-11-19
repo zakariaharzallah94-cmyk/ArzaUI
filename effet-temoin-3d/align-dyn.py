@@ -20,7 +20,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 FPS = 30
-TEMPO = 1.1  # voix légèrement accélérée (hauteur conservée)
+TEMPO = 1.04  # voix à peine accélérée : elle remplit les 24 s sans blanc
 LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
 GAP = 5  # frames de respiration entre deux phrases
 CTA_HOLD = 45  # la fin reste à l'écran le temps du clic sur ABONNÉ
@@ -121,7 +121,7 @@ ch = out["chunks"]
 for k, c in enumerate(ch):
     if c["kind"] == "word":
         nxt = ch[k + 1]["from"] if k + 1 < len(ch) else duration
-        c["to"] = nxt if nxt - c["to"] < 14 else c["to"] + 6
+        c["to"] = nxt if nxt - c["to"] < 20 else c["to"] + 8
 # Mots-clés (*…*) : un coup de zoom quand ils tombent.
 out["punches"] = [c["from"] + 2 for c in ch if c["kind"] == "word" and "*" in c["text"]]
 # Coupes de caméra : une à chaque groupe de mots, au moins 26 frames d'écart (~0,9 s).
