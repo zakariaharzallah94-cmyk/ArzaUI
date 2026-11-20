@@ -1,12 +1,12 @@
-"""Bande-son du « Biais de confirmation » (public/sfx.wav), par synthèse, déterministe.
+"""Bande-son de « L'erreur fondamentale d'attribution » (public/sfx.wav), par synthèse, déterministe.
 
 Durée et instants calés sur src/voice.json (les frames d'animation sont converties
 en frames vidéo) :
-- bourdonnement chaud de la sphère rouge, qui pulse quand il la serre ;
-- cascade de petites bulles quand les faits apparaissent ;
-- souffle + « bloop » à chaque poussée (les bulles bleues chassées) ;
-- carillon qui monte quand les rouges se rapprochent ; nappe sourde pendant l'aura ;
-- éclatement cristallin de la sphère, « pop » des boutons, scintillement de la bannière.
+- scintillement du miroir quand le reflet sourit ;
+- écran partagé : moteurs au ralenti, klaxons lointains, petit sifflement « innocent » ;
+- pas de course du pote, « tampon » de chaque étiquette ;
+- l'hologramme du cerveau, une note grave (moi) et une note aiguë (les autres) ;
+- « pop » des boutons, scintillement de la bannière.
 """
 import json
 import wave
@@ -53,45 +53,47 @@ def bell(freq, amp, d=0.9, decay=5):
     return (np.sin(2 * np.pi * freq * x) + 0.3 * np.sin(2 * np.pi * freq * 2.01 * x)) * np.exp(-x * decay) * np.minimum(x / 0.004, 1) * amp
 
 
-def bloop(freq, amp):
-    x = seg(0.16)
-    return np.sin(2 * np.pi * (freq * (1 + 1.2 * x / 0.16)) * x) * np.exp(-x * 26) * np.minimum(x / 0.003, 1) * amp
+def thump(freq, amp, d=0.25, decay=18):
+    x = seg(d)
+    return np.sin(2 * np.pi * (freq + 30 * np.exp(-x * 30)) * x) * np.exp(-x * decay) * np.minimum(x / 0.004, 1) * amp
 
 
-# La sphère : bourdonnement chaud qui pulse au rythme où il la serre, jusqu'à l'éclatement.
-pulse = 0.75 + 0.25 * np.sin(2 * np.pi * (0.32 * FPS / (2 * np.pi)) * t)
-hum = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(110, 1, 0), (220, 0.35, 0.6), (164.8, 0.3, 1.2)]) * pulse
-hum *= ramp(0, 0.2) * (1 - ramp(f2s(464), f2s(468)))
-# Nappe sourde, rouge, pendant le zoom et l'aura.
-dark = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(55, 1, 0.2), (58.3, 0.7, 1.3), (82.4, 0.4, 2.2)])
-dark *= ramp(f2s(290), f2s(330)) * (1 - ramp(f2s(464), f2s(500)))
+room = lowpass(rng.normal(size=N), 300) * 2.5 * ramp(0, 0.3)
+# Écran partagé : moteurs au ralenti (graves qui tremblent), seulement pendant les panneaux.
+split_env = ramp(f2s(122), f2s(132)) * (1 - ramp(f2s(292), f2s(302)))
+engine = (np.sin(2 * np.pi * 38 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) + 0.4 * np.sin(2 * np.pi * 76 * t)) * split_env
+# Nappe douce pendant le cerveau et la fin.
+pad = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(110, 1, 0), (164.8, 0.5, 0.7), (220, 0.3, 1.4)])
+pad *= ramp(f2s(300), f2s(330)) * (1 - 0.4 * ramp(f2s(452), f2s(480)))
 
 fx = np.zeros(N)
-for k in range(42):  # les faits apparaissent
-    place(fx, bloop(500 + (k * 37) % 600, 0.14), f2s(122 + (k % 12) * 1.5) + (k // 12) * 0.03)
-for at in [186, 222, 246, 268, 288]:  # les poussées
-    x = seg(0.45)
-    sweep = lowpass(rng.normal(size=x.size), 6) * np.sin(np.pi * np.clip(x / 0.45, 0, 1)) ** 2 * 1.2
-    place(fx, sweep, f2s(at - 4))
-    for m in range(4):
-        place(fx, bloop(380 + 90 * m, 0.22), f2s(at) + 0.05 * m)
-for k, fr in enumerate([523.3, 659.3, 784, 1046.5]):  # les rouges se rapprochent
-    place(fx, bell(fr, 0.1, 1.2, 3), f2s(214) + k * 0.18)
-# Éclatement : un « crac » cristallin, une gerbe de clochettes et un grave qui retombe.
-x = seg(0.6)
-crack = (rng.normal(size=x.size) - lowpass(rng.normal(size=x.size), 8)) * np.exp(-x * 14) * 0.5
-place(fx, crack, f2s(464))
-for k in range(9):
-    place(fx, bell(1400 + 260 * k, 0.07, 0.8, 7), f2s(464) + 0.02 * k)
-x = seg(1.2)
-place(fx, np.sin(2 * np.pi * (70 - 30 * x / 1.2) * x) * np.exp(-x * 3) * 0.9, f2s(464))
+for k, fr in enumerate([1318.5, 1568, 1975.5, 2637]):  # le reflet sourit
+    place(fx, bell(fr, 0.09, 0.8, 5), f2s(64) + 0.07 * k)
+for at, fr in [(150, 415), (196, 370)]:  # klaxons lointains
+    x = seg(0.35)
+    horn = (np.sign(np.sin(2 * np.pi * fr * x)) * 0.3 + np.sin(2 * np.pi * fr * 1.26 * x) * 0.3) * np.minimum(x / 0.02, 1) * np.exp(-np.maximum(x - 0.25, 0) * 30)
+    place(fx, lowpass(horn, 6) * 0.35, f2s(at))
+for k, fr in enumerate([1046.5, 1396.9]):  # sifflement innocent
+    x = seg(0.22)
+    place(fx, np.sin(2 * np.pi * fr * x * (1 + 0.02 * np.sin(2 * np.pi * 7 * x))) * np.minimum(x / 0.03, 1) * np.exp(-x * 6) * 0.12, f2s(156) + 0.25 * k)
+at = f2s(206)
+while at < f2s(250):  # le pote court
+    place(fx, thump(90, 0.35, 0.12, 40), at)
+    at += 0.21
+for at, fr in [(170, 300), (252, 220)]:  # « tampon » des étiquettes
+    place(fx, thump(fr / 3, 0.9, 0.25, 22), f2s(at))
+    place(fx, bell(fr * 4, 0.08, 0.3, 14), f2s(at))
+x = seg(0.9)
+place(fx, np.sin(2 * np.pi * (500 + 800 * x / 0.9) * x) * np.exp(-x * 3) * 0.1, f2s(308))  # hologramme
+place(fx, bell(392, 0.22, 1.2, 3), f2s(330))  # « moi = circonstances »
+place(fx, bell(784, 0.18, 1.2, 3) + bell(830.6, 0.1, 1.2, 3), f2s(372))  # « les autres = personnalité »
 for k, fr in enumerate([478, 486]):  # les boutons
     x = seg(0.18)
     place(fx, np.sin(2 * np.pi * (520 + k * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
 for k, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
     place(fx, bell(fr, 0.08, 0.7, 6), f2s(520) + 0.06 * k)
 
-mix = hum * 0.05 + dark * 0.12 + fx * 0.55
+mix = room * 0.03 + engine * 0.07 + pad * 0.04 + fx * 0.6
 mix = np.tanh(mix * 1.2)
 mix = mix / np.max(np.abs(mix)) * 0.85
 mix *= 1 - ramp(DUR - 0.15, DUR)

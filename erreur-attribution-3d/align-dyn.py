@@ -20,7 +20,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 FPS = 30
-TEMPO = 1.09  # voix légèrement accélérée (hauteur conservée)
+TEMPO = 1.075  # voix légèrement accélérée (hauteur conservée)
 LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
 GAP = 5  # frames de respiration entre deux phrases
 CTA_HOLD = 45  # la fin reste à l'écran le temps du clic sur ABONNÉ
