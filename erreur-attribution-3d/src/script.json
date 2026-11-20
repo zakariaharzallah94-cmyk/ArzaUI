@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Ton cerveau est un hypocrite.", "display": "TON CERVEAU EST UN *HYPOCRITE.*"},
+ {"id": "c2", "kind": "top", "spoken": "Et il te le cache bien.", "display": "ET IL TE LE *CACHE* BIEN."},
+ {"id": "c3", "kind": "top", "spoken": "Toi, coincé dans les bouchons ? C'est pas ta faute.", "display": "TOI, COINCÉ DANS LES *BOUCHONS ?* C'EST PAS TA *FAUTE.*"},
+ {"id": "c4", "kind": "top", "spoken": "Ton pote en retard ? Il est mal organisé.", "display": "TON POTE EN *RETARD ?* IL EST *MAL ORGANISÉ.*"},
+ {"id": "c5", "kind": "top", "spoken": "Pour toi, ce sont les circonstances. Pour les autres, c'est leur personnalité.", "display": "POUR TOI, CE SONT LES *CIRCONSTANCES.* POUR LES AUTRES, C'EST LEUR *PERSONNALITÉ.*"},
+ {"id": "c6", "kind": "top", "spoken": "C'est l'erreur fondamentale d'attribution.", "display": "C'EST L'*ERREUR FONDAMENTALE* D'*ATTRIBUTION.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si tu es hypocrite, deux si tu es parfait.", "display": "ET TOI ? TAPE *1* SI TU ES HYPOCRITE, *2* SI TU ES PARFAIT."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]

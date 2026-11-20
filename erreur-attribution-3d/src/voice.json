@@ -1,0 +1,307 @@
+{
+ "duration": 600,
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 60
+  },
+  "c2": {
+   "from": 64,
+   "to": 112
+  },
+  "c3": {
+   "from": 122,
+   "to": 200
+  },
+  "c4": {
+   "from": 206,
+   "to": 296
+  },
+  "c5": {
+   "from": 302,
+   "to": 396
+  },
+  "c6": {
+   "from": 402,
+   "to": 446
+  },
+  "c7": {
+   "from": 452,
+   "to": 515
+  },
+  "c8": {
+   "from": 520,
+   "to": 570
+  }
+ },
+ "chunks": [
+  {
+   "from": 3,
+   "to": 22,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 22,
+   "to": 41,
+   "text": "EST UN",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 41,
+   "to": 60,
+   "text": "*HYPOCRITE.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 64,
+   "to": 80,
+   "text": "ET IL",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 80,
+   "to": 96,
+   "text": "TE LE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 96,
+   "to": 112,
+   "text": "*CACHE* BIEN.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 122,
+   "to": 137,
+   "text": "TOI, COINCÉ",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 137,
+   "to": 153,
+   "text": "DANS LES",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 153,
+   "to": 168,
+   "text": "*BOUCHONS ?*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 168,
+   "to": 184,
+   "text": "C'EST PAS",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 184,
+   "to": 200,
+   "text": "TA *FAUTE.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 206,
+   "to": 224,
+   "text": "TON POTE",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 224,
+   "to": 242,
+   "text": "EN *RETARD",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 242,
+   "to": 260,
+   "text": "?* IL",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 260,
+   "to": 278,
+   "text": "EST *MAL",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 278,
+   "to": 296,
+   "text": "ORGANISÉ.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 302,
+   "to": 317,
+   "text": "POUR TOI,",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 317,
+   "to": 333,
+   "text": "CE SONT",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 333,
+   "to": 349,
+   "text": "LES *CIRCONSTANCES.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 349,
+   "to": 364,
+   "text": "POUR LES",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 364,
+   "to": 380,
+   "text": "AUTRES, C'EST",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 380,
+   "to": 396,
+   "text": "LEUR *PERSONNALITÉ.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 402,
+   "to": 424,
+   "text": "C'EST L'*ERREUR",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 424,
+   "to": 446,
+   "text": "FONDAMENTALE* D'*ATTRIBUTION.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 452,
+   "to": 461,
+   "text": "ET TOI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 461,
+   "to": 470,
+   "text": "? TAPE",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 470,
+   "to": 479,
+   "text": "*1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 479,
+   "to": 488,
+   "text": "TU ES",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 488,
+   "to": 497,
+   "text": "HYPOCRITE, *2*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 497,
+   "to": 506,
+   "text": "SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 506,
+   "to": 515,
+   "text": "ES PARFAIT.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 520,
+   "to": 536,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 536,
+   "to": 553,
+   "text": "POUR *PIRATER*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 553,
+   "to": 570,
+   "text": "TON CERVEAU.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "cuts": [
+  0,
+  41,
+  80,
+  122,
+  153,
+  184,
+  224,
+  260,
+  302,
+  333,
+  364,
+  402,
+  452,
+  470,
+  488,
+  506,
+  536
+ ],
+ "punches": [],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   600,
+   600
+  ]
+ ]
+}
