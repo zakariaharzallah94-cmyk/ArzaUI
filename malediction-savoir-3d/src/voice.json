@@ -1,0 +1,378 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 89
+  },
+  "c2": {
+   "from": 94,
+   "to": 151
+  },
+  "c3": {
+   "from": 156,
+   "to": 197
+  },
+  "c4": {
+   "from": 202,
+   "to": 251
+  },
+  "c5": {
+   "from": 256,
+   "to": 299
+  },
+  "c6": {
+   "from": 304,
+   "to": 375
+  },
+  "c7": {
+   "from": 380,
+   "to": 502
+  },
+  "c8": {
+   "from": 507,
+   "to": 561
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 22,
+   "text": "ET SI PLUS",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 22,
+   "to": 31,
+   "text": "TU ES",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 31,
+   "to": 54,
+   "text": "*INTELLIGENT,*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 54,
+   "to": 72,
+   "text": "MOINS TU SAVAIS",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 72,
+   "to": 94,
+   "text": "*EXPLIQUER* ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 94,
+   "to": 103,
+   "text": "IL VEUT",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 103,
+   "to": 118,
+   "text": "EXPLIQUER UN",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 118,
+   "to": 134,
+   "text": "TRUC *SIMPLE* À",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 134,
+   "to": 156,
+   "text": "SON POTE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 156,
+   "to": 174,
+   "text": "MAIS TOUT SORT",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 174,
+   "to": 202,
+   "text": "EN *ÉQUATIONS.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 202,
+   "to": 218,
+   "text": "IL A *OUBLIÉ*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 218,
+   "to": 230,
+   "text": "CE QUE C'ÉTAIT",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 230,
+   "to": 239,
+   "text": "DE *NE* *PAS*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 239,
+   "to": 256,
+   "text": "*SAVOIR.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 256,
+   "to": 265,
+   "text": "C'EST LA",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 265,
+   "to": 286,
+   "text": "*MALÉDICTION* *DU*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 286,
+   "to": 304,
+   "text": "*SAVOIR.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 304,
+   "to": 321,
+   "text": "TON CERVEAU NE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 321,
+   "to": 331,
+   "text": "PEUT PLUS",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 331,
+   "to": 350,
+   "text": "*REDESCENDRE* AU",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 350,
+   "to": 359,
+   "text": "NIVEAU DU",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 359,
+   "to": 380,
+   "text": "*DÉBUTANT.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 380,
+   "to": 408,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 408,
+   "to": 424,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 424,
+   "to": 452,
+   "text": "UN PROF T'A",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 452,
+   "to": 465,
+   "text": "PERDU,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 465,
+   "to": 475,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 475,
+   "to": 484,
+   "text": "FAIS ÇA À",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 484,
+   "to": 507,
+   "text": "TES POTES.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 507,
+   "to": 525,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 525,
+   "to": 546,
+   "text": "POUR *PIRATER* TON",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 546,
+   "to": 565,
+   "text": "CERVEAU.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 606,
+ "punches": [
+  33,
+  74,
+  120,
+  176,
+  204,
+  232,
+  241,
+  267,
+  288,
+  333,
+  361,
+  410,
+  467,
+  509,
+  527
+ ],
+ "cuts": [
+  0,
+  22,
+  54,
+  94,
+  118,
+  156,
+  202,
+  230,
+  256,
+  286,
+  321,
+  350,
+  380,
+  408,
+  452,
+  475,
+  507,
+  546,
+  587
+ ],
+ "anchors": [
+  [
+   0,
+   6
+  ],
+  [
+   89,
+   112
+  ],
+  [
+   94,
+   120
+  ],
+  [
+   151,
+   146
+  ],
+  [
+   156,
+   150
+  ],
+  [
+   174,
+   170
+  ],
+  [
+   197,
+   210
+  ],
+  [
+   202,
+   214
+  ],
+  [
+   251,
+   296
+  ],
+  [
+   256,
+   300
+  ],
+  [
+   299,
+   350
+  ],
+  [
+   304,
+   356
+  ],
+  [
+   331,
+   372
+  ],
+  [
+   375,
+   446
+  ],
+  [
+   380,
+   452
+  ],
+  [
+   507,
+   520
+  ],
+  [
+   606,
+   600
+  ]
+ ]
+}

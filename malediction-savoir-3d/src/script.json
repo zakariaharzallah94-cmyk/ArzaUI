@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Et si plus tu es intelligent, moins tu savais expliquer ?", "display": "ET SI PLUS TU ES *INTELLIGENT,* MOINS TU SAVAIS *EXPLIQUER ?*"},
+ {"id": "c2", "kind": "top", "spoken": "Il veut expliquer un truc simple à son pote.", "display": "IL VEUT EXPLIQUER UN TRUC *SIMPLE* À SON POTE."},
+ {"id": "c3", "kind": "top", "spoken": "Mais tout sort en équations.", "display": "MAIS TOUT SORT EN *ÉQUATIONS.*"},
+ {"id": "c4", "kind": "top", "spoken": "Il a oublié ce que c'était de ne pas savoir.", "display": "IL A *OUBLIÉ* CE QUE C'ÉTAIT DE *NE PAS SAVOIR.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est la malédiction du savoir.", "display": "C'EST LA *MALÉDICTION DU SAVOIR.*"},
+ {"id": "c6", "kind": "top", "spoken": "Ton cerveau ne peut plus redescendre au niveau du débutant.", "display": "TON CERVEAU NE PEUT PLUS *REDESCENDRE* AU NIVEAU DU *DÉBUTANT.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si un prof t'a perdu, deux si tu fais ça à tes potes.", "display": "ET TOI ? TAPE *1* SI UN PROF T'A PERDU, *2* SI TU FAIS ÇA À TES POTES."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]
