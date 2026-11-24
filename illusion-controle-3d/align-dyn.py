@@ -20,7 +20,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 FPS = 30
-TEMPO = 1.07  # voix à peine accélérée : 20 s pile
+TEMPO = 0.94  # voix un poil ralentie : elle remplit les 20 s
 LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
 GAP = 5  # frames de respiration entre deux phrases
 CTA_HOLD = 45  # la fin reste à l'écran le temps du clic sur ABONNÉ
@@ -38,7 +38,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", 
 audio = np.frombuffer(raw, dtype=np.float32)
 total = len(audio) / 16000
 segs, _ = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4).transcribe(
-    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="La malédiction du savoir. Équations. Tape un, tape deux.")
+    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="L'illusion de contrôle. Incontrôlable. Tape un, tape deux.")
 heard = [(norm(w.word), float(w.start), float(w.end)) for s in segs for w in s.words]
 heard = [h for h in heard if h[0]]
 
@@ -146,24 +146,21 @@ def at(sid, needle=None):
 
 
 S = out["sentences"]
-KEY_REVERSE = 214
 # Correspondance frame vidéo -> frame d'animation (src/timeline.ts).
 out["anchors"] = [
-    [0, 6],  # face à face, son cerveau brille déjà
-    [S["c1"]["to"], 112],
-    [S["c2"]["from"], 120],  # il se met à expliquer
-    [S["c2"]["to"], 146],
-    [S["c3"]["from"], 150],  # tout sort en équations
-    [at("c3", "quation"), 170],
-    [S["c3"]["to"], 210],
-    [S["c4"]["from"], KEY_REVERSE],  # contrechamp : l'ami submergé recule
+    [0, 6],  # la tempête tourne déjà, il tire sur les fils
+    [S["c1"]["to"], 60],
+    [S["c2"]["from"], 64],
+    [S["c2"]["to"], 116],
+    [S["c3"]["from"], 120],  # gros plan sur les mains
+    [S["c3"]["to"], 206],
+    [S["c4"]["from"], 212],  # il s'emmêle
     [S["c4"]["to"], 296],
-    [S["c5"]["from"], 300],  # zoom sur le cerveau
+    [S["c5"]["from"], 300],  # il lâche un fil, l'objet tombe
     [S["c5"]["to"], 350],
-    [S["c6"]["from"], 356],  # l'aura l'isole
-    [at("c6", "redescendre"), 372],  # plan large
+    [S["c6"]["from"], 356],  # hologramme du cerveau
     [S["c6"]["to"], 446],
-    [S["c7"]["from"], 452],  # il baisse les bras
+    [S["c7"]["from"], 452],  # il lâche tout, s'assoit
     [S["c8"]["from"], 520],  # la bannière
     [duration, 600],
 ]

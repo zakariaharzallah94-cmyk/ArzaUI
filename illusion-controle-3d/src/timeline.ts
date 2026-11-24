@@ -24,6 +24,7 @@ export const KEY = {
   gone: 340, //     il a disparu
   exhale: 316, //   il souffle
   holo: 362, //     hologramme du cerveau
+  holoCam: 389, //  la caméra monte sur l'hologramme (sur une coupe)
   letGo: 452, //    il lâche tous les fils
   sit: 462, //      il s'assoit
   buttons: 486, //  les boutons
@@ -218,19 +219,19 @@ export const cameraAt = (f: number): { pos: Vec3; target: Vec3; focus: Vec3; fov
     const s = springAt(f, KEY.tangle, 30);
     return { pos: mix3([-1.1, 0.75, 2.2], [-0.8, 0.7, 1.85], s), target: [0, 1.55, 0], focus: [0, 1.5, 0.2], fov: 50 };
   }
-  if (f < KEY.holo - 6) {
+  if (f < KEY.holoCam) {
     // Il lâche un fil : plan moyen, l'objet tombe.
     const s = springAt(f, C.from, 30);
-    return { pos: mix3([0.35, 1.35, 2.9], [0.25, 1.3, 2.55], s), target: [0.1, 1.15, 0], focus: [0, 1.5, 0.2], fov: 46 };
+    return { pos: mix3([0.4, 1.45, 3.1], [0.3, 1.42, 2.75], s), target: [0.12, 1.32, 0], focus: [0, 1.5, 0.2], fov: 46 };
   }
   if (f < KEY.letGo) {
     // Hologramme du cerveau au-dessus de sa tête.
-    const s = springAt(f, KEY.holo - 6, 40);
+    const s = springAt(f, KEY.holoCam, 40);
     return { pos: mix3([0.1, 1.95, 2.4], [0.05, 2.0, 1.8], s), target: [0, 1.98, 0], focus: [0, 2.2, 0], fov: 44 };
   }
   // La caméra recule ; il s'assoit, calme, les objets flottent autour de lui.
   const s = springAt(f, KEY.letGo, 50);
-  return { pos: mix3([0.05, 1.8, 2.3], [0, 1.15, 4.3], s), target: mix3([0, 1.85, 0], [0, 0.6, 0], s), focus: [0, 0.9, 0.2], fov: 44 };
+  return { pos: mix3([0.05, 2.0, 1.8], [0, 1.15, 4.3], s), target: mix3([0, 1.98, 0], [0, 0.6, 0], s), focus: [0, 0.9, 0.2], fov: 44 };
 };
 
 export const dofAt = (f: number) => {
@@ -274,7 +275,7 @@ export const cameraVideo = (videoFrame: number): { pos: Vec3; target: Vec3; focu
   let idx = 0;
   for (let i = 0; i < CUTS.length; i++) if (CUTS[i] <= videoFrame) idx = i;
   // Plans « purs » : l'objet qui tombe, et la fin (la caméra recule ; boutons et bannière à lire).
-  const pure = (videoFrame >= unwarp(KEY.release) - 4 && videoFrame < unwarp(KEY.gone)) || videoFrame >= SENTENCES.c7.from;
+  const pure = (videoFrame >= unwarp(KEY.release) - 4 && videoFrame < unwarp(KEY.gone)) || videoFrame >= Math.max(...CUTS.filter((c) => c <= SENTENCES.c7.from));
   const vr = pure ? {} : VARIANTS[idx % VARIANTS.length];
   const [tx, ty, tz] = base.target;
   let dx = base.pos[0] - tx;

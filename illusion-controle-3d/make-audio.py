@@ -1,11 +1,11 @@
-"""Bande-son de « La malédiction du savoir » (public/sfx.wav), par synthèse, déterministe.
+"""Bande-son de « L'illusion de contrôle » (public/sfx.wav), par synthèse, déterministe.
 
 Instants calés sur src/voice.json (frames d'animation converties en frames vidéo) :
-- nappe sombre ; bourdonnement aigu du cerveau qui brille ;
-- chaque symbole qui sort de sa bouche : un petit « zip » ; points d'interrogation : trois « pop » ;
-- l'ami recule : deux coups sourds ; zoom : souffle qui monte ;
-- l'aura : nappe blanche, lumineuse ; il comprend : extinction qui descend ;
-- les symboles disparaissent (scintillement), « pop » des boutons, carillon de la bannière.
+- tempête : souffle qui tourbillonne, puis s'apaise ; cœur rapide quand il s'épuise ;
+- chaque coup sec sur un fil : « twang » de corde tendue ;
+- il lâche un fil : claquement, l'objet tombe (sifflement), touche le sol, s'évapore (scintillement) ;
+- il souffle ; hologramme : nappe cristalline + tic-tac de l'engrenage qui tourne à vide ;
+- il s'assoit : nappe calme ; « pop » des boutons, carillon de la bannière.
 """
 import json
 import wave
@@ -62,45 +62,63 @@ def blip(freq, amp, d=0.14):
     return np.sign(np.sin(2 * np.pi * freq * x)) * 0.5 * np.exp(-x * 20) * np.minimum(x / 0.003, 1) * amp
 
 
-KEY = dict(talk=132, emit=148, emitEnd=292, confused=176, recoil1=186, recoil2=238, zoom=300, aura=356, wide=366, realize=452, vanish=458, buttons=480, banner=520)
-NSYM = 24
+KEY = dict(tangle=212, release=306, land=326, gone=340, exhale=316, holo=362, letGo=452, sit=462, buttons=486, banner=520)
+FPS_ANIM = 30
 
+
+def yanks():
+    out, f, n = [], 4, 0
+    while f < 300:
+        out.append(f)
+        f += 11 if f < 120 else 9 if f < 212 else 7
+        n += 1
+    return out
+
+
+wind = lowpass(rng.normal(size=N), 30) - lowpass(rng.normal(size=N), 300)
+wind *= (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t)) * ramp(0, 0.2)
+wind *= 1 + 0.6 * ramp(f2s(KEY["tangle"]), f2s(280))
+wind *= 1 - 0.55 * ramp(f2s(KEY["release"]), f2s(KEY["release"] + 30)) - 0.35 * ramp(f2s(KEY["letGo"]), f2s(KEY["letGo"] + 40))
 dark = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(55, 1, 0.2), (58.3, 0.7, 1.3), (82.4, 0.4, 2.2)])
-dark *= ramp(0, 0.4) * (1 - 0.5 * ramp(f2s(KEY["aura"]), f2s(KEY["aura"] + 20)) * (1 - ramp(f2s(KEY["realize"]), f2s(KEY["realize"] + 20))))
-# Le cerveau qui brille : bourdonnement aigu, avec un léger trémolo ; plus fort dans l'aura.
-hum = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(880, 1, 0), (1320, 0.5, 1), (1764, 0.25, 2)]) * (0.75 + 0.25 * np.sin(2 * np.pi * 5 * t))
-hum *= ramp(0, 0.3) * (1 + 1.5 * ramp(f2s(KEY["zoom"]), f2s(KEY["zoom"] + 16))) * (1 - ramp(f2s(KEY["realize"]), f2s(KEY["realize"] + 10)))
-# L'aura : nappe blanche lumineuse (accord aigu + souffle filtré).
-glow = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(523.3, 1, 0.3), (659.3, 0.8, 1.1), (784, 0.7, 2.0), (1046.5, 0.4, 0.7)])
-glow = glow + lowpass(rng.normal(size=N), 4) * 0.8
-glow *= ramp(f2s(KEY["aura"]), f2s(KEY["aura"] + 24)) * (1 - ramp(f2s(KEY["realize"]), f2s(KEY["realize"] + 6)))
+dark *= ramp(0, 0.4) * (1 - 0.7 * ramp(f2s(KEY["letGo"]), f2s(KEY["letGo"] + 30)))
+calm = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(196, 1, 0.1), (246.9, 0.7, 0.7), (293.7, 0.6, 1.9), (392, 0.3, 0.4)])
+calm *= ramp(f2s(KEY["sit"]), f2s(KEY["sit"] + 40)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
 
 fx = np.zeros(N)
-step = (KEY["emitEnd"] - KEY["emit"]) / (NSYM - 1)
-for i in range(NSYM):  # les symboles qui sortent
-    x = seg(0.12)
-    f0 = 700 + 60 * (i % 5)
-    place(fx, np.sin(2 * np.pi * np.cumsum(f0 + 2600 * x / 0.12) / SR) * np.exp(-x * 26) * 0.16, f2s(KEY["emit"] + i * step))
-for k in range(3):  # points d'interrogation
-    x = seg(0.2)
-    place(fx, np.sin(2 * np.pi * np.cumsum(300 + 500 * np.exp(-x * 25)) / SR) * np.exp(-x * 14) * 0.35, f2s(KEY["confused"] + 9 * k))
-for at in (KEY["recoil1"], KEY["recoil2"]):  # il recule
-    place(fx, thump(60, 1.0, 0.5, 9), f2s(at))
-x = seg(0.9)  # zoom sur le cerveau
-place(fx, lowpass(rng.normal(size=x.size), 8) * (x / 0.9) ** 2 * 0.9, f2s(KEY["zoom"]) - 0.85)
-a, b = f2s(KEY["realize"]), f2s(KEY["realize"] + 30)  # il comprend : extinction
+heart = np.zeros(N)
+at = f2s(10)
+while at < f2s(KEY["exhale"]):  # cœur rapide
+    place(heart, thump(54, 0.8, 0.25, 15), at)
+    place(heart, thump(48, 0.5, 0.25, 15), at + 0.13)
+    at += 0.62
+for k, y in enumerate(yanks()):  # twang de chaque fil
+    x = seg(0.35)
+    fr = 180 + 70 * (k % 4) + 30 * (y > KEY["tangle"])
+    place(fx, (np.sin(2 * np.pi * fr * x) + 0.4 * np.sin(2 * np.pi * fr * 2.02 * x) + 0.2 * np.sin(2 * np.pi * fr * 3.01 * x)) * np.exp(-x * 11) * np.minimum(x / 0.002, 1) * 0.16, f2s(y))
+x = seg(0.12)  # il lâche : le fil claque
+place(fx, (rng.normal(size=x.size) - lowpass(rng.normal(size=x.size), 4)) * np.exp(-x * 40) * 0.6, f2s(KEY["release"]))
+a, b = f2s(KEY["release"]), f2s(KEY["land"])
 x = seg(b - a)
-place(fx, np.sin(2 * np.pi * np.cumsum(900 * np.exp(-x * 3)) / SR) * np.exp(-x * 2.5) * 0.22, a)
-place(fx, thump(48, 1.2, 0.8, 5), a)
-for k, fr in enumerate([2093, 1568, 1318.5, 1046.5]):  # les symboles disparaissent
-    place(fx, bell(fr, 0.06, 0.6, 7), f2s(KEY["vanish"]) + 0.07 * k)
+place(fx, np.sin(2 * np.pi * np.cumsum(1400 - 900 * x / (b - a)) / SR) * 0.06 * np.minimum(x / 0.05, 1), a)  # il tombe
+place(fx, thump(70, 0.9, 0.4, 12), b)  # il touche le sol
+for k, fr in enumerate([2093, 2637, 3136]):  # il s'évapore
+    place(fx, bell(fr, 0.05, 0.6, 7), b + 0.08 + 0.07 * k)
+x = seg(1.1)  # il souffle
+place(fx, lowpass(rng.normal(size=x.size), 14) * np.sin(np.pi * x / 1.1) ** 2 * 0.35, f2s(KEY["exhale"]))
+holo = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(1046.5, 1, 0), (1568, 0.5, 1), (2093, 0.25, 2)]) * (0.7 + 0.3 * np.sin(2 * np.pi * 4 * t))
+holo *= ramp(f2s(KEY["holo"]), f2s(KEY["holo"] + 12)) * (1 - ramp(f2s(KEY["sit"] + 10), f2s(KEY["sit"] + 30)))
+at = f2s(KEY["holo"] + 6)
+while at < f2s(KEY["sit"] + 10):  # tic-tac de l'engrenage qui tourne à vide
+    x = seg(0.03)
+    place(fx, np.sin(2 * np.pi * 3200 * x) * np.exp(-x * 160) * 0.12, at)
+    at += 0.11
 for k, fr in enumerate([KEY["buttons"], KEY["buttons"] + 8]):  # les boutons
     x = seg(0.18)
     place(fx, np.sin(2 * np.pi * (520 + k * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
 for k, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
     place(fx, bell(fr, 0.08, 0.7, 6), f2s(KEY["banner"]) + 0.06 * k)
 
-mix = dark * 0.12 + hum * 0.012 + glow * 0.03 + fx * 0.6
+mix = wind * 0.5 + dark * 0.1 + calm * 0.03 + holo * 0.01 + fx * 0.6 + heart * 0.55
 mix = np.tanh(mix * 1.2)
 mix = mix / np.max(np.abs(mix)) * 0.85
 mix *= 1 - ramp(DUR - 0.15, DUR)

@@ -1,1 +1,340 @@
-{"duration": 600, "sentences": {"c7": {"from": 452, "to": 520}}, "chunks": [], "cuts": [0, 120, 212, 300, 356, 452], "punches": [], "anchors": [[0, 0], [600, 600]]}
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 61
+  },
+  "c2": {
+   "from": 66,
+   "to": 118
+  },
+  "c3": {
+   "from": 123,
+   "to": 181
+  },
+  "c4": {
+   "from": 186,
+   "to": 248
+  },
+  "c5": {
+   "from": 253,
+   "to": 303
+  },
+  "c6": {
+   "from": 308,
+   "to": 362
+  },
+  "c7": {
+   "from": 367,
+   "to": 495
+  },
+  "c8": {
+   "from": 500,
+   "to": 554
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 23,
+   "text": "POURQUOI TU ES",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 23,
+   "to": 41,
+   "text": "*ÉPUISÉ*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 41,
+   "to": 66,
+   "text": "MENTALEMENT ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 66,
+   "to": 80,
+   "text": "TU TIRES SUR",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 80,
+   "to": 100,
+   "text": "*TOUS* *LES* *FILS*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 100,
+   "to": 123,
+   "text": "EN MÊME TEMPS.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 123,
+   "to": 135,
+   "text": "TU ESSAIES DE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 135,
+   "to": 150,
+   "text": "*CONTRÔLER*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 150,
+   "to": 186,
+   "text": "*L'INCONTRÔLABLE.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 186,
+   "to": 200,
+   "text": "ET PLUS TU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 200,
+   "to": 223,
+   "text": "*TIRES,*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 223,
+   "to": 232,
+   "text": "PLUS TU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 232,
+   "to": 253,
+   "text": "*T'EMMÊLES.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 253,
+   "to": 269,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 269,
+   "to": 289,
+   "text": "*L'ILLUSION* *DE*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 289,
+   "to": 308,
+   "text": "*CONTRÔLE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 308,
+   "to": 328,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 328,
+   "to": 350,
+   "text": "*DÉTESTE* LE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 350,
+   "to": 367,
+   "text": "*CHAOS.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 367,
+   "to": 384,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 397,
+   "to": 414,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 414,
+   "to": 443,
+   "text": "TU STRESSES POUR",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 443,
+   "to": 463,
+   "text": "TOUT,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 463,
+   "to": 473,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 473,
+   "to": 500,
+   "text": "LÂCHES PRISE.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 500,
+   "to": 519,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 519,
+   "to": 530,
+   "text": "POUR LA",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 530,
+   "to": 543,
+   "text": "*TECHNIQUE* DE",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 543,
+   "to": 558,
+   "text": "DEMAIN.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 600,
+ "punches": [
+  25,
+  82,
+  137,
+  152,
+  202,
+  234,
+  271,
+  291,
+  330,
+  352,
+  399,
+  465,
+  502,
+  532
+ ],
+ "cuts": [
+  0,
+  23,
+  66,
+  100,
+  123,
+  150,
+  186,
+  223,
+  253,
+  289,
+  328,
+  350,
+  397,
+  443,
+  473,
+  500,
+  530,
+  580
+ ],
+ "anchors": [
+  [
+   0,
+   6
+  ],
+  [
+   61,
+   60
+  ],
+  [
+   66,
+   64
+  ],
+  [
+   118,
+   116
+  ],
+  [
+   123,
+   120
+  ],
+  [
+   181,
+   206
+  ],
+  [
+   186,
+   212
+  ],
+  [
+   248,
+   296
+  ],
+  [
+   253,
+   300
+  ],
+  [
+   303,
+   350
+  ],
+  [
+   308,
+   356
+  ],
+  [
+   362,
+   446
+  ],
+  [
+   367,
+   452
+  ],
+  [
+   500,
+   520
+  ],
+  [
+   600,
+   600
+  ]
+ ]
+}
