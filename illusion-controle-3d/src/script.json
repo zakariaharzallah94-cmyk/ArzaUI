@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Pourquoi tu es épuisé mentalement ?", "display": "POURQUOI TU ES *ÉPUISÉ* MENTALEMENT ?"},
+ {"id": "c2", "kind": "top", "spoken": "Tu tires sur tous les fils en même temps.", "display": "TU TIRES SUR *TOUS LES FILS* EN MÊME TEMPS."},
+ {"id": "c3", "kind": "top", "spoken": "Tu essaies de contrôler l'incontrôlable.", "display": "TU ESSAIES DE *CONTRÔLER* L'*INCONTRÔLABLE.*"},
+ {"id": "c4", "kind": "top", "spoken": "Et plus tu tires, plus tu t'emmêles.", "display": "ET PLUS TU *TIRES,* PLUS TU T'*EMMÊLES.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'illusion de contrôle.", "display": "C'EST L'*ILLUSION DE CONTRÔLE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Ton cerveau déteste le chaos.", "display": "TON CERVEAU *DÉTESTE* LE *CHAOS.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si tu stresses pour tout, deux si tu lâches prise.", "display": "ET TOI ? TAPE *1* SI TU STRESSES POUR TOUT, *2* SI TU LÂCHES PRISE."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour la technique de demain.", "display": "ET *ABONNE-TOI* POUR LA *TECHNIQUE* DE DEMAIN."}
+]
