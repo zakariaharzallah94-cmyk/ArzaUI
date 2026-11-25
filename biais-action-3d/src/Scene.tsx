@@ -134,7 +134,7 @@ const Thought: React.FC<{ frame: number }> = ({ frame }) => {
   const s = springAt(frame, KEY.label, 16) * (1 - springAt(frame, KEY.resume + 4, 12));
   const h = keeperHead(frame);
   return (
-    <GatedHtml id="pensee" position={[h[0] + 0.1, h[1] + 0.48, h[2]]} visible={s > 0.01}>
+    <GatedHtml id="pensee" position={[h[0] + 0.1, h[1] + 0.48, h[2]]} visible={s > 0.01 && frame < KEY.resume}>
       <Tag text="JE SUIS RESTÉ AU CENTRE" color="#0b8fa6" s={s} size={54} />
     </GatedHtml>
   );

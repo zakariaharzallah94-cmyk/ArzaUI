@@ -120,7 +120,12 @@ export const GatedHtml: React.FC<{ id: string; position: Vec3; visible: boolean;
         });
         return;
       }
-      if (++tries < 1800) raf = requestAnimationFrame(check);
+      // Hors champ (drei le masque) : on n'attend pas indéfiniment.
+      if (++tries < 240) raf = requestAnimationFrame(check);
+      else if (handle.current !== null) {
+        continueRender(handle.current);
+        handle.current = null;
+      }
     };
     raf = requestAnimationFrame(check);
     return () => cancelAnimationFrame(raf);
