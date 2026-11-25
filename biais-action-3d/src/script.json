@@ -1,0 +1,9 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Pourquoi ton cerveau te force à faire des choses inutiles ?", "display": "POURQUOI TON CERVEAU TE FORCE À FAIRE DES CHOSES *INUTILES ?*"},
+ {"id": "c2", "kind": "top", "spoken": "Le ballon arrive. Tu paniques, tu plonges.", "display": "LE BALLON ARRIVE. TU *PANIQUES,* TU *PLONGES.*"},
+ {"id": "c3", "kind": "top", "spoken": "Ton cerveau préfère faire un mauvais choix que de ne rien faire.", "display": "TON CERVEAU PRÉFÈRE FAIRE UN *MAUVAIS CHOIX* QUE DE *NE RIEN FAIRE.*"},
+ {"id": "c4", "kind": "top", "spoken": "C'est le biais de l'action.", "display": "C'EST LE *BIAIS DE L'ACTION.*"},
+ {"id": "c5", "kind": "top", "spoken": "L'inaction te terrifie.", "display": "L'*INACTION* TE *TERRIFIE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Et toi ? Tape un si tu paniques et agis vite, deux si tu prends du recul.", "display": "ET TOI ? TAPE *1* SI TU PANIQUES ET AGIS VITE, *2* SI TU PRENDS DU RECUL."},
+ {"id": "c7", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]
