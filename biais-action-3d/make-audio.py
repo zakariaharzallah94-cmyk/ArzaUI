@@ -1,11 +1,10 @@
-"""Bande-son de « L'illusion de contrôle » (public/sfx.wav), par synthèse, déterministe.
+"""Bande-son du « Biais de l'action » (public/sfx.wav), par synthèse, déterministe.
 
 Instants calés sur src/voice.json (frames d'animation converties en frames vidéo) :
-- tempête : souffle qui tourbillonne, puis s'apaise ; cœur rapide quand il s'épuise ;
-- chaque coup sec sur un fil : « twang » de corde tendue ;
-- il lâche un fil : claquement, l'objet tombe (sifflement), touche le sol, s'évapore (scintillement) ;
-- il souffle ; hologramme : nappe cristalline + tic-tac de l'engrenage qui tourne à vide ;
-- il s'assoit : nappe calme ; « pop » des boutons, carillon de la bannière.
+- stade lointain (rumeur étouffée), ballon au ralenti (souffle grave qui tourne) ;
+- panique : cœur qui s'emballe, tension qui monte ; plongée : souffle + choc au sol ;
+- temps figé : tout s'étouffe, une onde cristalline ; calme : nappe douce ;
+- reprise : le ballon dans le filet ; « pop » des boutons, carillon de la bannière.
 """
 import json
 import wave
@@ -62,63 +61,50 @@ def blip(freq, amp, d=0.14):
     return np.sign(np.sin(2 * np.pi * freq * x)) * 0.5 * np.exp(-x * 20) * np.minimum(x / 0.003, 1) * amp
 
 
-KEY = dict(tangle=212, release=306, land=326, gone=340, exhale=316, holo=362, letGo=452, sit=462, buttons=486, banner=520)
-FPS_ANIM = 30
+KEY = dict(panic=138, dive=196, freeze=300, calm=360, label=372, resume=452, getUp=454, buttons=486, banner=520)
 
-
-def yanks():
-    out, f, n = [], 4, 0
-    while f < 300:
-        out.append(f)
-        f += 11 if f < 120 else 9 if f < 212 else 7
-        n += 1
-    return out
-
-
-wind = lowpass(rng.normal(size=N), 30) - lowpass(rng.normal(size=N), 300)
-wind *= (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t)) * ramp(0, 0.2)
-wind *= 1 + 0.6 * ramp(f2s(KEY["tangle"]), f2s(280))
-wind *= 1 - 0.55 * ramp(f2s(KEY["release"]), f2s(KEY["release"] + 30)) - 0.35 * ramp(f2s(KEY["letGo"]), f2s(KEY["letGo"] + 40))
-dark = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(55, 1, 0.2), (58.3, 0.7, 1.3), (82.4, 0.4, 2.2)])
-dark *= ramp(0, 0.4) * (1 - 0.7 * ramp(f2s(KEY["letGo"]), f2s(KEY["letGo"] + 30)))
-calm = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(196, 1, 0.1), (246.9, 0.7, 0.7), (293.7, 0.6, 1.9), (392, 0.3, 0.4)])
-calm *= ramp(f2s(KEY["sit"]), f2s(KEY["sit"] + 40)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
+still = 1 - ramp(f2s(KEY["freeze"]), f2s(KEY["freeze"] + 8)) * (1 - ramp(f2s(KEY["resume"]), f2s(KEY["resume"] + 16)))
+crowd = lowpass(rng.normal(size=N), 60) - lowpass(rng.normal(size=N), 600)
+crowd *= (0.8 + 0.2 * np.sin(2 * np.pi * 0.23 * t)) * ramp(0, 0.4) * (0.25 + 0.75 * still)
+# Ballon au ralenti : souffle grave modulé par sa rotation.
+roll = lowpass(rng.normal(size=N), 120) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.6 * t)) * still
+roll *= ramp(0, 0.3) * (1 - ramp(f2s(KEY["resume"] + 30), f2s(KEY["resume"] + 40)))
+tension = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(73.4, 1, 0.2), (77.8, 0.8, 1.3), (110, 0.5, 2.2)])
+tension *= ramp(f2s(KEY["panic"]), f2s(KEY["dive"])) * still
+calmpad = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(220, 1, 0.1), (277.2, 0.7, 0.7), (329.6, 0.6, 1.9), (440, 0.3, 0.4)])
+calmpad *= ramp(f2s(KEY["calm"]), f2s(KEY["calm"] + 50)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
 
 fx = np.zeros(N)
 heart = np.zeros(N)
-at = f2s(10)
-while at < f2s(KEY["exhale"]):  # cœur rapide
-    place(heart, thump(54, 0.8, 0.25, 15), at)
-    place(heart, thump(48, 0.5, 0.25, 15), at + 0.13)
-    at += 0.62
-for k, y in enumerate(yanks()):  # twang de chaque fil
-    x = seg(0.35)
-    fr = 180 + 70 * (k % 4) + 30 * (y > KEY["tangle"])
-    place(fx, (np.sin(2 * np.pi * fr * x) + 0.4 * np.sin(2 * np.pi * fr * 2.02 * x) + 0.2 * np.sin(2 * np.pi * fr * 3.01 * x)) * np.exp(-x * 11) * np.minimum(x / 0.002, 1) * 0.16, f2s(y))
-x = seg(0.12)  # il lâche : le fil claque
-place(fx, (rng.normal(size=x.size) - lowpass(rng.normal(size=x.size), 4)) * np.exp(-x * 40) * 0.6, f2s(KEY["release"]))
-a, b = f2s(KEY["release"]), f2s(KEY["land"])
+at, step = f2s(20), 0.95
+while at < f2s(KEY["freeze"]):  # le cœur s'emballe
+    place(heart, thump(54, 0.9, 0.3, 13), at)
+    place(heart, thump(48, 0.6, 0.3, 13), at + 0.14)
+    step = 0.95 if at < f2s(KEY["panic"]) else max(0.42, step * 0.93)
+    at += step
+x = seg(0.45)  # la plongée
+place(fx, lowpass(rng.normal(size=x.size), 6) * np.sin(np.pi * x / 0.45) ** 2 * 0.9, f2s(KEY["dive"]) - 0.05)
+place(fx, thump(62, 1.3, 0.5, 9), f2s(KEY["dive"] + 14))
+x = seg(0.7)  # le ballon passe là où il était
+place(fx, lowpass(rng.normal(size=x.size), 10) * np.sin(np.pi * x / 0.7) ** 2 * 0.5, f2s(KEY["freeze"]) - 0.55)
+a, b = f2s(KEY["freeze"]) - 0.25, f2s(KEY["freeze"]) + 0.6  # le temps se fige : onde descendante puis cristal
 x = seg(b - a)
-place(fx, np.sin(2 * np.pi * np.cumsum(1400 - 900 * x / (b - a)) / SR) * 0.06 * np.minimum(x / 0.05, 1), a)  # il tombe
-place(fx, thump(70, 0.9, 0.4, 12), b)  # il touche le sol
-for k, fr in enumerate([2093, 2637, 3136]):  # il s'évapore
-    place(fx, bell(fr, 0.05, 0.6, 7), b + 0.08 + 0.07 * k)
-x = seg(1.1)  # il souffle
-place(fx, lowpass(rng.normal(size=x.size), 14) * np.sin(np.pi * x / 1.1) ** 2 * 0.35, f2s(KEY["exhale"]))
-holo = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(1046.5, 1, 0), (1568, 0.5, 1), (2093, 0.25, 2)]) * (0.7 + 0.3 * np.sin(2 * np.pi * 4 * t))
-holo *= ramp(f2s(KEY["holo"]), f2s(KEY["holo"] + 12)) * (1 - ramp(f2s(KEY["sit"] + 10), f2s(KEY["sit"] + 30)))
-at = f2s(KEY["holo"] + 6)
-while at < f2s(KEY["sit"] + 10):  # tic-tac de l'engrenage qui tourne à vide
-    x = seg(0.03)
-    place(fx, np.sin(2 * np.pi * 3200 * x) * np.exp(-x * 160) * 0.12, at)
-    at += 0.11
+place(fx, np.sin(2 * np.pi * np.cumsum(500 * np.exp(-x * 3) + 60) / SR) * np.exp(-x * 2.2) * 0.25, a)
+for k, fr in enumerate([1568, 2093, 2637]):
+    place(fx, bell(fr, 0.06, 1.2, 2.5), f2s(KEY["freeze"]) + 0.05 * k)
+for k, fr in enumerate([1046.5, 1318.5, 1568, 2093]):  # « JE SUIS RESTÉ AU CENTRE »
+    place(fx, bell(fr, 0.07, 1.0, 4), f2s(KEY["label"]) + 0.06 * k)
+x = seg(0.5)  # reprise du temps
+place(fx, lowpass(rng.normal(size=x.size), 8) * (x / 0.5) ** 2 * 0.5, f2s(KEY["resume"]) - 0.45)
+x = seg(0.4)  # le ballon dans le filet
+place(fx, (lowpass(rng.normal(size=x.size), 3) * np.exp(-x * 9)) * 0.5 + thump(90, 0.4, 0.4, 14)[: x.size], f2s(KEY["resume"] + 22))
 for k, fr in enumerate([KEY["buttons"], KEY["buttons"] + 8]):  # les boutons
     x = seg(0.18)
     place(fx, np.sin(2 * np.pi * (520 + k * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
 for k, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
     place(fx, bell(fr, 0.08, 0.7, 6), f2s(KEY["banner"]) + 0.06 * k)
 
-mix = wind * 0.5 + dark * 0.1 + calm * 0.03 + holo * 0.01 + fx * 0.6 + heart * 0.55
+mix = crowd * 0.9 + roll * 0.25 + tension * 0.07 + calmpad * 0.03 + fx * 0.6 + heart * 0.6
 mix = np.tanh(mix * 1.2)
 mix = mix / np.max(np.abs(mix)) * 0.85
 mix *= 1 - ramp(DUR - 0.15, DUR)
