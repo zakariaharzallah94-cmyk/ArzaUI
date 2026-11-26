@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Ton cerveau t'a menti toute ton enfance.", "display": "TON CERVEAU T'A *MENTI* TOUTE TON *ENFANCE.*"},
+ {"id": "c2", "kind": "top", "spoken": "Tu te souviens de : Luke, je suis ton père ?", "display": "TU TE SOUVIENS DE : « LUKE, JE SUIS TON PÈRE » ?"},
+ {"id": "c3", "kind": "top", "spoken": "Mais la vraie réplique, c'est : Non, je suis ton père.", "display": "MAIS LA *VRAIE* RÉPLIQUE, C'EST : « *NON,* JE SUIS TON PÈRE »."},
+ {"id": "c4", "kind": "top", "spoken": "Tu es sûr de ce que tu as entendu ?", "display": "TU ES *SÛR* DE CE QUE TU AS *ENTENDU ?*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'effet Mandela.", "display": "C'EST L'*EFFET MANDELA.*"},
+ {"id": "c6", "kind": "top", "spoken": "Ton cerveau réécrit tes souvenirs pour combler les trous.", "display": "TON CERVEAU *RÉÉCRIT* TES SOUVENIRS POUR *COMBLER LES TROUS.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si tu t'es fait avoir, deux si tu étais au courant.", "display": "ET TOI ? TAPE *1* SI TU T'ES FAIT AVOIR, *2* SI TU ÉTAIS AU COURANT."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]

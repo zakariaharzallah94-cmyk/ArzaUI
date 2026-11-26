@@ -1,0 +1,385 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 61
+  },
+  "c2": {
+   "from": 66,
+   "to": 136
+  },
+  "c3": {
+   "from": 141,
+   "to": 236
+  },
+  "c4": {
+   "from": 241,
+   "to": 278
+  },
+  "c5": {
+   "from": 283,
+   "to": 312
+  },
+  "c6": {
+   "from": 317,
+   "to": 390
+  },
+  "c7": {
+   "from": 395,
+   "to": 500
+  },
+  "c8": {
+   "from": 505,
+   "to": 560
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 21,
+   "text": "TON CERVEAU T'A",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 21,
+   "to": 43,
+   "text": "*MENTI* TOUTE TON",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 43,
+   "to": 66,
+   "text": "*ENFANCE.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 66,
+   "to": 82,
+   "text": "TU TE SOUVIENS",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 82,
+   "to": 115,
+   "text": "DE : « LUKE,",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 115,
+   "to": 127,
+   "text": "JE SUIS TON",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 127,
+   "to": 141,
+   "text": "PÈRE » ?",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 141,
+   "to": 154,
+   "text": "MAIS LA *VRAIE*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 154,
+   "to": 173,
+   "text": "RÉPLIQUE,",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 173,
+   "to": 207,
+   "text": "C'EST : « *NON,*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 207,
+   "to": 225,
+   "text": "JE SUIS TON",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 225,
+   "to": 241,
+   "text": "PÈRE ».",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 241,
+   "to": 254,
+   "text": "TU ES *SÛR*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 254,
+   "to": 261,
+   "text": "DE CE QUE",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 261,
+   "to": 266,
+   "text": "TU AS",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 266,
+   "to": 283,
+   "text": "*ENTENDU* ?",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 283,
+   "to": 298,
+   "text": "C'EST *L'EFFET*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 298,
+   "to": 317,
+   "text": "*MANDELA.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 317,
+   "to": 334,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 334,
+   "to": 350,
+   "text": "*RÉÉCRIT* TES",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 350,
+   "to": 368,
+   "text": "SOUVENIRS POUR",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 368,
+   "to": 381,
+   "text": "*COMBLER* *LES*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 381,
+   "to": 395,
+   "text": "*TROUS.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 395,
+   "to": 413,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 413,
+   "to": 433,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 433,
+   "to": 443,
+   "text": "TU T'ES FAIT",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 443,
+   "to": 461,
+   "text": "AVOIR,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 461,
+   "to": 479,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 479,
+   "to": 487,
+   "text": "ÉTAIS AU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 487,
+   "to": 505,
+   "text": "COURANT.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 505,
+   "to": 522,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 522,
+   "to": 545,
+   "text": "POUR *PIRATER* TON",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 545,
+   "to": 565,
+   "text": "CERVEAU.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 605,
+ "punches": [
+  23,
+  45,
+  143,
+  175,
+  243,
+  268,
+  285,
+  300,
+  336,
+  370,
+  383,
+  415,
+  463,
+  507,
+  524
+ ],
+ "cuts": [
+  0,
+  43,
+  66,
+  115,
+  141,
+  173,
+  207,
+  241,
+  266,
+  283,
+  298,
+  317,
+  334,
+  368,
+  395,
+  433,
+  461,
+  487,
+  505,
+  522,
+  545,
+  585
+ ],
+ "anchors": [
+  [
+   0,
+   6
+  ],
+  [
+   61,
+   114
+  ],
+  [
+   66,
+   120
+  ],
+  [
+   82,
+   126
+  ],
+  [
+   136,
+   172
+  ],
+  [
+   141,
+   176
+  ],
+  [
+   173,
+   182
+  ],
+  [
+   236,
+   236
+  ],
+  [
+   241,
+   240
+  ],
+  [
+   278,
+   296
+  ],
+  [
+   283,
+   300
+  ],
+  [
+   312,
+   350
+  ],
+  [
+   317,
+   356
+  ],
+  [
+   334,
+   372
+  ],
+  [
+   390,
+   446
+  ],
+  [
+   395,
+   452
+  ],
+  [
+   505,
+   520
+  ],
+  [
+   605,
+   600
+  ]
+ ]
+}
