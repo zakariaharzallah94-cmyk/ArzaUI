@@ -1,10 +1,11 @@
-"""Bande-son du « Biais de l'action » (public/sfx.wav), par synthèse, déterministe.
+"""Bande-son de « L'effet Mandela » (public/sfx.wav), par synthèse, déterministe.
 
 Instants calés sur src/voice.json (frames d'animation converties en frames vidéo) :
-- stade lointain (rumeur étouffée), ballon au ralenti (souffle grave qui tourne) ;
-- panique : cœur qui s'emballe, tension qui monte ; plongée : souffle + choc au sol ;
-- temps figé : tout s'étouffe, une onde cristalline ; calme : nappe douce ;
-- reprise : le ballon dans le filet ; « pop » des boutons, carillon de la bannière.
+- télé qui grésille (souffle blanc filtré, bourdonnement à 60 Hz) ;
+- « pop » de chaque bulle ; choc (accord grave) quand la vraie réplique apparaît ; la bulle barrée ;
+- le cerveau bogue : courtes coupures numériques propres, cliquetis de disque dur ;
+- les fils se reconnectent (petites étincelles), accord qui se résout ;
+- « pop » des boutons, carillon de la bannière.
 """
 import json
 import wave
@@ -61,50 +62,48 @@ def blip(freq, amp, d=0.14):
     return np.sign(np.sin(2 * np.pi * freq * x)) * 0.5 * np.exp(-x * 20) * np.minimum(x / 0.003, 1) * amp
 
 
-KEY = dict(panic=138, dive=196, freeze=300, calm=360, label=372, resume=452, getUp=454, buttons=486, banner=520)
+KEY = dict(side=82, bubbleL=126, bubbleR=182, wrong=242, brain=304, rewire=372, stable=410, turn=452, buttons=486, banner=520)
+GLITCHES = [(310, 322), (332, 338), (348, 360), (366, 371), (382, 386)]
 
-still = 1 - ramp(f2s(KEY["freeze"]), f2s(KEY["freeze"] + 8)) * (1 - ramp(f2s(KEY["resume"]), f2s(KEY["resume"] + 16)))
-crowd = lowpass(rng.normal(size=N), 60) - lowpass(rng.normal(size=N), 600)
-crowd *= (0.8 + 0.2 * np.sin(2 * np.pi * 0.23 * t)) * ramp(0, 0.4) * (0.25 + 0.75 * still)
-# Ballon au ralenti : souffle grave modulé par sa rotation.
-roll = lowpass(rng.normal(size=N), 120) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.6 * t)) * still
-roll *= ramp(0, 0.3) * (1 - ramp(f2s(KEY["resume"] + 30), f2s(KEY["resume"] + 40)))
-tension = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(73.4, 1, 0.2), (77.8, 0.8, 1.3), (110, 0.5, 2.2)])
-tension *= ramp(f2s(KEY["panic"]), f2s(KEY["dive"])) * still
-calmpad = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(220, 1, 0.1), (277.2, 0.7, 0.7), (329.6, 0.6, 1.9), (440, 0.3, 0.4)])
-calmpad *= ramp(f2s(KEY["calm"]), f2s(KEY["calm"] + 50)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
+tvmask = 1 - 0.75 * ramp(f2s(300), f2s(310)) * (1 - 0) - 0.15 * ramp(f2s(KEY["turn"]), f2s(KEY["turn"] + 20))
+hiss = (rng.normal(size=N) - lowpass(rng.normal(size=N), 3)) * (0.85 + 0.15 * np.sin(2 * np.pi * 7 * t)) * tvmask * ramp(0, 0.1)
+hum = (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t)) * tvmask
+dark = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(55, 1, 0.2), (58.3, 0.7, 1.3), (82.4, 0.4, 2.2)]) * ramp(0, 0.4)
+resolve = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(261.6, 1, 0.1), (329.6, 0.7, 0.7), (392, 0.6, 1.9), (523.3, 0.3, 0.4)])
+resolve *= ramp(f2s(KEY["stable"]), f2s(KEY["stable"] + 30)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
 
 fx = np.zeros(N)
-heart = np.zeros(N)
-at, step = f2s(20), 0.95
-while at < f2s(KEY["freeze"]):  # le cœur s'emballe
-    place(heart, thump(54, 0.9, 0.3, 13), at)
-    place(heart, thump(48, 0.6, 0.3, 13), at + 0.14)
-    step = 0.95 if at < f2s(KEY["panic"]) else max(0.42, step * 0.93)
-    at += step
-x = seg(0.45)  # la plongée
-place(fx, lowpass(rng.normal(size=x.size), 6) * np.sin(np.pi * x / 0.45) ** 2 * 0.9, f2s(KEY["dive"]) - 0.05)
-place(fx, thump(62, 1.3, 0.5, 9), f2s(KEY["dive"] + 14))
-x = seg(0.7)  # le ballon passe là où il était
-place(fx, lowpass(rng.normal(size=x.size), 10) * np.sin(np.pi * x / 0.7) ** 2 * 0.5, f2s(KEY["freeze"]) - 0.55)
-a, b = f2s(KEY["freeze"]) - 0.25, f2s(KEY["freeze"]) + 0.6  # le temps se fige : onde descendante puis cristal
-x = seg(b - a)
-place(fx, np.sin(2 * np.pi * np.cumsum(500 * np.exp(-x * 3) + 60) / SR) * np.exp(-x * 2.2) * 0.25, a)
-for k, fr in enumerate([1568, 2093, 2637]):
-    place(fx, bell(fr, 0.06, 1.2, 2.5), f2s(KEY["freeze"]) + 0.05 * k)
-for k, fr in enumerate([1046.5, 1318.5, 1568, 2093]):  # « JE SUIS RESTÉ AU CENTRE »
-    place(fx, bell(fr, 0.07, 1.0, 4), f2s(KEY["label"]) + 0.06 * k)
-x = seg(0.5)  # reprise du temps
-place(fx, lowpass(rng.normal(size=x.size), 8) * (x / 0.5) ** 2 * 0.5, f2s(KEY["resume"]) - 0.45)
-x = seg(0.4)  # le ballon dans le filet
-place(fx, (lowpass(rng.normal(size=x.size), 3) * np.exp(-x * 9)) * 0.5 + thump(90, 0.4, 0.4, 14)[: x.size], f2s(KEY["resume"] + 22))
-for k, fr in enumerate([KEY["buttons"], KEY["buttons"] + 8]):  # les boutons
+for k in (KEY["bubbleL"], KEY["bubbleR"]):  # « pop » des bulles
+    x = seg(0.2)
+    place(fx, np.sin(2 * np.pi * np.cumsum(260 + 420 * np.exp(-x * 30)) / SR) * np.exp(-x * 16) * 0.5, f2s(k))
+x = seg(1.4)  # choc : la vraie réplique
+place(fx, (np.sin(2 * np.pi * 55 * x) + 0.6 * np.sin(2 * np.pi * 82.4 * x) + 0.4 * np.sin(2 * np.pi * 116.5 * x)) * np.exp(-x * 2.2) * np.minimum(x / 0.01, 1) * 0.5, f2s(KEY["bubbleR"]) + 0.05)
+x = seg(0.3)  # la bulle barrée
+place(fx, np.sign(np.sin(2 * np.pi * 180 * x)) * np.exp(-x * 12) * 0.18, f2s(KEY["wrong"]))
+place(fx, np.sign(np.sin(2 * np.pi * 140 * x)) * np.exp(-x * 12) * 0.18, f2s(KEY["wrong"]) + 0.12)
+for i, (a0, a1) in enumerate(GLITCHES):  # le bug : coupures numériques propres
+    s0, s1 = f2s(a0), f2s(a1)
+    x = seg(s1 - s0)
+    fr = 900 + 300 * (i % 3)
+    stut = (np.floor(x * 40) % 2) * 0.6 + 0.4
+    place(fx, np.sign(np.sin(2 * np.pi * fr * x)) * stut * 0.07 * np.minimum(x / 0.005, 1) * np.minimum((s1 - s0 - x) / 0.01, 1), s0)
+at = f2s(KEY["brain"])
+k = 0
+while at < f2s(KEY["stable"]):  # cliquetis de disque dur
+    x = seg(0.025)
+    place(fx, np.sin(2 * np.pi * (2600 + 400 * (k % 3)) * x) * np.exp(-x * 200) * 0.14, at)
+    at += 0.09 + 0.07 * ((k * 7) % 5) / 5
+    k += 1
+for i in range(7):  # les fils se reconnectent
+    x = seg(0.12)
+    place(fx, (rng.normal(size=x.size) - lowpass(rng.normal(size=x.size), 3)) * np.exp(-x * 40) * 0.25 + np.sin(2 * np.pi * (1200 + 150 * i) * x) * np.exp(-x * 30) * 0.12, f2s(KEY["rewire"] + i * 5 + 9))
+for k2, fr in enumerate([KEY["buttons"], KEY["buttons"] + 8]):  # les boutons
     x = seg(0.18)
-    place(fx, np.sin(2 * np.pi * (520 + k * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
-for k, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
-    place(fx, bell(fr, 0.08, 0.7, 6), f2s(KEY["banner"]) + 0.06 * k)
+    place(fx, np.sin(2 * np.pi * (520 + k2 * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
+for k2, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
+    place(fx, bell(fr, 0.08, 0.7, 6), f2s(KEY["banner"]) + 0.06 * k2)
 
-mix = crowd * 0.9 + roll * 0.25 + tension * 0.07 + calmpad * 0.03 + fx * 0.6 + heart * 0.6
+mix = hiss * 0.05 + hum * 0.02 + dark * 0.1 + resolve * 0.03 + fx * 0.6
 mix = np.tanh(mix * 1.2)
 mix = mix / np.max(np.abs(mix)) * 0.85
 mix *= 1 - ramp(DUR - 0.15, DUR)
