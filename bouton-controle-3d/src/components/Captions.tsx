@@ -81,7 +81,7 @@ const CtaCard: React.FC<{ text: string; duration: number }> = ({ text, duration 
 
 export const Captions: React.FC = () => (
   <>
-    {CHUNKS.map((c: Chunk) => {
+    {CHUNKS.filter((c: Chunk) => c.kind !== 'title').map((c: Chunk) => {
       const duration = Math.max(c.to - c.from, 1);
       return (
         <Sequence key={c.from} from={c.from} durationInFrames={duration} name={`Texte · ${plain(c.text)}`}>

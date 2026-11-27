@@ -30,7 +30,6 @@ export const PRESSES: number[] = (() => {
     f += gap;
     gap = Math.max(6.5, gap * 0.9);
   }
-  out.push(402); // une dernière fois, en macro
   return out;
 })();
 
@@ -85,7 +84,7 @@ export const BUTTON_AT: Vec3 = [PEDESTAL[0], BUTTON_TOP, PEDESTAL[2]];
 export const SEATED: Vec3 = [0, 0, -1.4];
 export const SEAT_HIP = 0.55;
 export const PLUG: Vec3 = [1.92, 0.035, -2.78];
-export const SOCKET: Vec3 = [2.3, 0.26, GLASS_Z + 0.03];
+export const SOCKET: Vec3 = [2.3, 0.26, GLASS_Z + 0.075];
 /** Plan 4 : debout à la fenêtre, de trois quarts vers la vitre. */
 export const STAND: Vec3 = [0.3, 0, -2.6];
 export const STAND_ROT = Math.atan2(-0.8, -0.6);
@@ -199,8 +198,9 @@ export const PLAN_VIDEO = { p1: S.c2.from, p2: S.c4.from, p3: S.c6.from, p4: S.c
 /*  Caméra : travellings lents, plans fixes, mises au point                      */
 /* -------------------------------------------------------------------------- */
 
-type Cam = { pos: Vec3; target: Vec3; focus: Vec3; fov: number; range?: number };
-const FACE: Vec3 = [SEATED[0], 1.42, SEATED[2] - 0.08];
+type Cam = { pos: Vec3; target: Vec3; focus: Vec3; fov: number; range?: number; bokeh?: number };
+/** Tête du personnage assis, penché vers le bouton. */
+const FACE: Vec3 = [SEATED[0], 1.33, SEATED[2] - 0.22];
 
 const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
   const u = Math.min(t / Math.max(len, 1), 1);
@@ -210,29 +210,30 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     case 'wideBack': // plan large, statique : de dos, le bouton, la ville sous la pluie
       return { pos: [0.95, 1.6, 1.15], target: [0.05, 1.1, -2.5], focus: [0.05, 1.2, -1.6], fov: 42, range: 3.5 };
     case 'windowDrops': // gouttes sur la vitre, la ville floue derrière
-      return { pos: [-1.25, 1.52, -2.72], target: [-0.6, 1.25, -7], focus: [-1.2, 1.45, GLASS_Z], fov: 40, range: 0.6 };
+      return { pos: [-2.1, 1.42, -1.0], target: [0.2, 1.1, -2.2], focus: [0, 1.3, -1.6], fov: 42, range: 1.2 };
     case 'wideHigh': // plan large en hauteur, statique
       return { pos: [-1.55, 2.35, 0.25], target: [0.1, 0.95, -2.1], focus: [0, 1.1, -1.6], fov: 44, range: 3 };
     case 'travelButton': // travelling avant lent : net sur le bouton, son visage flou derrière
-      return { pos: mix3([0.4, 1.22, -3.0], [0.28, 1.19, -2.68], u), target: [0.04, 1.12, -1.7], focus: BUTTON_AT, fov: 40, range: 0.35 };
+      return { pos: mix3([0.68, 1.2, -2.9], [0.55, 1.18, -2.62], u), target: [0.0, 1.2, -1.6], focus: BUTTON_AT, fov: 40, range: 0.35 };
     case 'face': // gros plan sur son visage paniqué (mise au point qui passe du bouton au visage)
-      return { pos: mix3([0.3, 1.42, -2.55], [0.24, 1.42, -2.38], u), target: [FACE[0] + 0.02, FACE[1] - 0.03, FACE[2]], focus: mix3(BUTTON_AT, FACE, lerp(t, [0, 12], [0, 1])), fov: 38, range: 0.4 };
+      return { pos: mix3([0.46, 1.42, -2.85], [0.4, 1.41, -2.7], u), target: [FACE[0] + 0.03, FACE[1] - 0.02, FACE[2]], focus: mix3(BUTTON_AT, FACE, lerp(t, [0, 12], [0, 1])), fov: 38, range: 0.4 };
     case 'outside': // à travers la vitre : les gouttes au premier plan
       return { pos: mix3([0.7, 1.38, -3.75], [0.6, 1.35, -3.6], u), target: [0.05, 1.2, -1.6], focus: [0.05, 1.2, -1.6], fov: 38, range: 1.2 };
     case 'insertPress': // insert : la main qui frappe le bouton
-      return { pos: mix3([0.5, 1.16, -1.72], [0.42, 1.14, -1.74], u), target: [0.05, 1.06, -1.85], focus: BUTTON_AT, fov: 38, range: 0.3 };
+      return { pos: mix3([0.6, 1.07, -2.2], [0.54, 1.07, -2.14], u), target: [0.05, 1.12, -1.85], focus: BUTTON_AT, fov: 36, range: 0.35 };
     case 'macroTop': {
       // macro extrême, vue du dessus : micro-rayures sur le métal
-      const h = mixN(1.34, 1.24, lerp(f, [390, 440], [0, 1]));
-      return { pos: [BUTTON_AT[0] + 0.01, h, BUTTON_AT[2] + 0.035], target: BUTTON_AT, focus: BUTTON_AT, fov: 40, range: 0.12 };
+      const h = mixN(1.42, 1.36, lerp(f, [390, 440], [0, 1]));
+      return { pos: [BUTTON_AT[0] + 0.01, h, BUTTON_AT[2] - 0.03], target: BUTTON_AT, focus: BUTTON_AT, fov: 40, range: 0.25 };
     }
     case 'whipOut': {
       // on recule d'un coup (ressort rapide) : le câble ne mène nulle part
       const s = springAt(f, KEY.whip, 10);
       return {
-        pos: mix3([BUTTON_AT[0] + 0.01, 1.24, BUTTON_AT[2] + 0.035], [0.25, 3.05, 0.35], s),
-        target: mix3(BUTTON_AT, [0.85, 0.35, -2.25], s),
-        focus: mix3(BUTTON_AT, [0.9, 0.4, -2.2], s),
+        pos: mix3([BUTTON_AT[0] + 0.01, 1.36, BUTTON_AT[2] - 0.03], [0.75, 2.95, 0.05], s),
+        target: mix3(BUTTON_AT, [1.2, 0.25, -2.45], s),
+        focus: mix3(BUTTON_AT, [1.1, 0.3, -2.35], s),
+        bokeh: 2,
         fov: mixN(40, 52, s),
         range: mixN(0.12, 4, s),
       };
@@ -240,7 +241,7 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     case 'plug': // au ras du sol : la prise, posée à côté de la prise murale
       return { pos: mix3([1.3, 0.2, -2.15], [1.38, 0.19, -2.25], u), target: [PLUG[0] + 0.1, 0.08, PLUG[2] - 0.1], focus: PLUG, fov: 40, range: 0.6 };
     case 'frozenFront': // face à lui : il fixe le bouton, figé
-      return { pos: [-0.35, 1.38, -2.95], target: [0, 1.28, -1.55], focus: FACE, fov: 42, range: 0.8 };
+      return { pos: [-0.5, 1.78, -3.05], target: [0, 1.2, -1.6], focus: FACE, fov: 46, range: 0.8 };
     case 'window':
     case 'windowCta': {
       // plan moyen, fixe : debout à la fenêtre, la lumière du matin sur le visage

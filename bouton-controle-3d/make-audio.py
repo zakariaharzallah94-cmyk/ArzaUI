@@ -1,13 +1,12 @@
-"""Bande-son de « L'effet Mandela » (public/sfx.wav), par synthèse, déterministe.
+"""Effets sonores du court-métrage « Ton cerveau te ment » (public/sfx/*.wav), par synthèse, déterministe.
 
-Instants calés sur src/voice.json (frames d'animation converties en frames vidéo) :
-- télé qui grésille (souffle blanc filtré, bourdonnement à 60 Hz) ;
-- « pop » de chaque bulle ; choc (accord grave) quand la vraie réplique apparaît ; la bulle barrée ;
-- le cerveau bogue : courtes coupures numériques propres, cliquetis de disque dur ;
-- les fils se reconnectent (petites étincelles), accord qui se résout ;
-- « pop » des boutons, carillon de la bannière.
+Chaque son est un fichier séparé, placé dans la timeline par une <Sequence> de Composition.tsx :
+shutter (obturateur), subdrop (basse sourde), rain (pluie légère), room (ambiance de pièce),
+heartbeat (cœur qui s'accélère, durée du plan 2), click (clic métallique), ui (bips d'interface),
+whoosh (dézoom), breath (souffle relâché), drop (le bouton tombe), morning (matin calme), pad (nappe qui monte).
 """
 import json
+import os
 import wave
 
 import numpy as np
@@ -15,25 +14,40 @@ import numpy as np
 SR = 48000
 FPS = 30
 V = json.load(open("src/voice.json"))
+S = V["sentences"]
 DUR = V["duration"] / FPS
-N = int(SR * DUR)
-ANCH = V["anchors"]
-t = np.arange(N) / SR
-rng = np.random.default_rng(3)
+rng = np.random.default_rng(11)
+os.makedirs("public/sfx", exist_ok=True)
 
 
-def f2s(anim_frame):
-    return float(np.interp(anim_frame, [a[1] for a in ANCH], [a[0] for a in ANCH])) / FPS
-
-
-def ramp(a, b):
-    return np.clip((t - a) / max(b - a, 1e-6), 0, 1)
+def seg(d):
+    return np.arange(int(d * SR)) / SR
 
 
 def lowpass(x, k):
     c = np.cumsum(np.insert(x, 0, 0.0))
     y = (c[k:] - c[:-k]) / k
     return np.pad(y, (k // 2, len(x) - len(y) - k // 2))
+
+
+def noise(n):
+    return rng.normal(size=n)
+
+
+def env(x, a, d):
+    return np.minimum(x / max(a, 1e-4), 1) * np.exp(-x * d)
+
+
+def save(name, y, peak=0.9):
+    y = np.asarray(y, dtype=np.float64)
+    m = np.max(np.abs(y)) or 1
+    y = y / m * peak
+    with wave.open(f"public/sfx/{name}.wav", "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+    print("ok", name, f"{len(y) / SR:.2f} s")
 
 
 def place(buf, s, at):
@@ -43,73 +57,80 @@ def place(buf, s, at):
         buf[i:j] += s[: j - i]
 
 
-def seg(d):
-    return np.arange(int(d * SR)) / SR
+# Obturateur d'appareil photo : deux claquements secs + souffle bref.
+x = seg(0.35)
+sh = np.zeros_like(x)
+for at, a in [(0.0, 1.0), (0.085, 0.7)]:
+    xx = seg(0.06)
+    place(sh, (noise(xx.size) - lowpass(noise(xx.size), 3)) * env(xx, 0.0005, 90) * a + np.sin(2 * np.pi * 2400 * xx) * env(xx, 0.0005, 120) * 0.4 * a, at)
+save("shutter", sh)
 
+# Basse sourde qui tombe (60 -> 28 Hz).
+x = seg(2.6)
+f = 28 + 34 * np.exp(-x * 2.2)
+save("subdrop", np.sin(2 * np.pi * np.cumsum(f) / SR) * env(x, 0.01, 1.3) + 0.25 * np.sin(4 * np.pi * np.cumsum(f) / SR) * env(x, 0.01, 2))
 
-def bell(freq, amp, d=0.9, decay=5):
-    x = seg(d)
-    return (np.sin(2 * np.pi * freq * x) + 0.3 * np.sin(2 * np.pi * freq * 2.01 * x)) * np.exp(-x * decay) * np.minimum(x / 0.004, 1) * amp
+# Pluie légère (toute la durée) : bruit filtré + gouttes.
+x = seg(DUR)
+r = (lowpass(noise(x.size), 4) - lowpass(noise(x.size), 60)) * 0.6
+for k in range(int(DUR * 22)):
+    at = rng.uniform(0, DUR)
+    xx = seg(0.03)
+    place(r, np.sin(2 * np.pi * rng.uniform(1800, 4200) * xx) * env(xx, 0.0003, 200) * rng.uniform(0.05, 0.25), at)
+save("rain", r * (0.9 + 0.1 * np.sin(2 * np.pi * 0.13 * x)), 0.7)
 
+# Ambiance de pièce : souffle grave + léger bourdonnement.
+x = seg(DUR)
+save("room", lowpass(noise(x.size), 220) * 3 + 0.08 * np.sin(2 * np.pi * 50 * x) + 0.04 * np.sin(2 * np.pi * 100 * x), 0.5)
 
-def thump(freq, amp, d=0.3, decay=14):
-    x = seg(d)
-    return np.sin(2 * np.pi * (freq + 30 * np.exp(-x * 30)) * x) * np.exp(-x * decay) * np.minimum(x / 0.004, 1) * amp
+# Cœur qui s'accélère pendant le plan 2.
+d2 = (S["c6"]["from"] - S["c4"]["from"]) / FPS + 0.3
+x = seg(d2)
+hb = np.zeros_like(x)
+at, step = 0.0, 0.95
+while at < d2:
+    for off, fr, a in [(0, 54, 1.0), (0.14, 46, 0.65)]:
+        xx = seg(0.32)
+        place(hb, np.sin(2 * np.pi * (fr + 25 * np.exp(-xx * 30)) * xx) * env(xx, 0.004, 13) * a, at + off)
+    at += step
+    step = max(0.42, step * 0.93)
+save("heartbeat", hb)
 
+# Clic métallique.
+x = seg(0.2)
+save("click", (noise(x.size) - lowpass(noise(x.size), 2)) * env(x, 0.0003, 160) * 0.8 + np.sin(2 * np.pi * 3100 * x) * env(x, 0.0003, 60) * 0.5 + np.sin(2 * np.pi * 820 * x) * env(x, 0.0005, 45) * 0.35)
 
-def blip(freq, amp, d=0.14):
-    x = seg(d)
-    return np.sign(np.sin(2 * np.pi * freq * x)) * 0.5 * np.exp(-x * 20) * np.minimum(x / 0.003, 1) * amp
+# Bips d'interface rouge (discrets).
+x = seg(0.6)
+ui = np.zeros_like(x)
+for k in range(3):
+    xx = seg(0.07)
+    place(ui, np.sign(np.sin(2 * np.pi * 1320 * xx)) * env(xx, 0.002, 30) * 0.5, k * 0.16)
+save("ui", ui, 0.6)
 
+# Whoosh du dézoom.
+x = seg(1.0)
+save("whoosh", lowpass(noise(x.size), 5) * np.sin(np.pi * np.clip(x / 0.9, 0, 1)) ** 2 + lowpass(noise(x.size), 18) * np.sin(np.pi * np.clip(x / 0.9, 0, 1)) ** 4 * 2)
 
-KEY = dict(side=82, bubbleL=126, bubbleR=182, wrong=242, brain=304, rewire=372, stable=410, turn=452, buttons=486, banner=520)
-GLITCHES = [(310, 322), (332, 338), (348, 360), (366, 371), (382, 386)]
+# Souffle relâché (expiration).
+x = seg(1.6)
+save("breath", lowpass(noise(x.size), 12) * np.sin(np.pi * x / 1.6) ** 2 * (1 - 0.3 * x / 1.6), 0.7)
 
-tvmask = 1 - 0.75 * ramp(f2s(300), f2s(310)) * (1 - 0) - 0.15 * ramp(f2s(KEY["turn"]), f2s(KEY["turn"] + 20))
-hiss = (rng.normal(size=N) - lowpass(rng.normal(size=N), 3)) * (0.85 + 0.15 * np.sin(2 * np.pi * 7 * t)) * tvmask * ramp(0, 0.1)
-hum = (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t)) * tvmask
-dark = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(55, 1, 0.2), (58.3, 0.7, 1.3), (82.4, 0.4, 2.2)]) * ramp(0, 0.4)
-resolve = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(261.6, 1, 0.1), (329.6, 0.7, 0.7), (392, 0.6, 1.9), (523.3, 0.3, 0.4)])
-resolve *= ramp(f2s(KEY["stable"]), f2s(KEY["stable"] + 30)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
+# Le bouton tombe : choc métallique + rebonds.
+x = seg(1.2)
+dr = np.zeros_like(x)
+for at, a in [(0.0, 1.0), (0.22, 0.4), (0.36, 0.15)]:
+    xx = seg(0.5)
+    place(dr, (np.sin(2 * np.pi * 95 * xx) * env(xx, 0.001, 18) + 0.5 * np.sin(2 * np.pi * 1450 * xx) * env(xx, 0.001, 22) + 0.3 * np.sin(2 * np.pi * 2330 * xx) * env(xx, 0.001, 30)) * a, at)
+save("drop", dr)
 
-fx = np.zeros(N)
-for k in (KEY["bubbleL"], KEY["bubbleR"]):  # « pop » des bulles
-    x = seg(0.2)
-    place(fx, np.sin(2 * np.pi * np.cumsum(260 + 420 * np.exp(-x * 30)) / SR) * np.exp(-x * 16) * 0.5, f2s(k))
-x = seg(1.4)  # choc : la vraie réplique
-place(fx, (np.sin(2 * np.pi * 55 * x) + 0.6 * np.sin(2 * np.pi * 82.4 * x) + 0.4 * np.sin(2 * np.pi * 116.5 * x)) * np.exp(-x * 2.2) * np.minimum(x / 0.01, 1) * 0.5, f2s(KEY["bubbleR"]) + 0.05)
-x = seg(0.3)  # la bulle barrée
-place(fx, np.sign(np.sin(2 * np.pi * 180 * x)) * np.exp(-x * 12) * 0.18, f2s(KEY["wrong"]))
-place(fx, np.sign(np.sin(2 * np.pi * 140 * x)) * np.exp(-x * 12) * 0.18, f2s(KEY["wrong"]) + 0.12)
-for i, (a0, a1) in enumerate(GLITCHES):  # le bug : coupures numériques propres
-    s0, s1 = f2s(a0), f2s(a1)
-    x = seg(s1 - s0)
-    fr = 900 + 300 * (i % 3)
-    stut = (np.floor(x * 40) % 2) * 0.6 + 0.4
-    place(fx, np.sign(np.sin(2 * np.pi * fr * x)) * stut * 0.07 * np.minimum(x / 0.005, 1) * np.minimum((s1 - s0 - x) / 0.01, 1), s0)
-at = f2s(KEY["brain"])
-k = 0
-while at < f2s(KEY["stable"]):  # cliquetis de disque dur
-    x = seg(0.025)
-    place(fx, np.sin(2 * np.pi * (2600 + 400 * (k % 3)) * x) * np.exp(-x * 200) * 0.14, at)
-    at += 0.09 + 0.07 * ((k * 7) % 5) / 5
-    k += 1
-for i in range(7):  # les fils se reconnectent
-    x = seg(0.12)
-    place(fx, (rng.normal(size=x.size) - lowpass(rng.normal(size=x.size), 3)) * np.exp(-x * 40) * 0.25 + np.sin(2 * np.pi * (1200 + 150 * i) * x) * np.exp(-x * 30) * 0.12, f2s(KEY["rewire"] + i * 5 + 9))
-for k2, fr in enumerate([KEY["buttons"], KEY["buttons"] + 8]):  # les boutons
-    x = seg(0.18)
-    place(fx, np.sin(2 * np.pi * (520 + k2 * 140) * x) * np.exp(-x * 22) * 0.6, f2s(fr))
-for k2, fr in enumerate([1046.5, 1318.5, 1568]):  # la bannière
-    place(fx, bell(fr, 0.08, 0.7, 6), f2s(KEY["banner"]) + 0.06 * k2)
+# Matin calme : souffle doux de ville lointaine.
+d4 = DUR - S["c9"]["from"] / FPS + 0.5
+x = seg(d4)
+save("morning", lowpass(noise(x.size), 80) * 2 * np.minimum(x / 1.5, 1), 0.35)
 
-mix = hiss * 0.05 + hum * 0.02 + dark * 0.1 + resolve * 0.03 + fx * 0.6
-mix = np.tanh(mix * 1.2)
-mix = mix / np.max(np.abs(mix)) * 0.85
-mix *= 1 - ramp(DUR - 0.15, DUR)
-with wave.open("public/sfx.wav", "wb") as w:
-    w.setnchannels(1)
-    w.setsampwidth(2)
-    w.setframerate(SR)
-    w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print("ok public/sfx.wav")
+# Nappe musicale qui monte doucement (accord majeur, chaud).
+x = seg(d4)
+pad = sum(a * np.sin(2 * np.pi * fr * x + p) for fr, a, p in [(130.8, 1, 0.1), (164.8, 0.8, 0.7), (196, 0.7, 1.9), (261.6, 0.5, 0.4), (329.6, 0.3, 1.1)])
+pad *= (0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * x)) * np.clip(x / (d4 * 0.75), 0, 1) ** 1.5
+save("pad", pad, 0.6)

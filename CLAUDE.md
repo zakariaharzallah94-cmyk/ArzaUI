@@ -22,7 +22,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 
 ## Identité ARZA
 - Couleurs : **rouge et noir** (rouge de marque `#FF2B2B`, fond `#0D0D0D`). Mots-clés en rouge. Rim light cyan `#29E6FF`.
-- Jauge **ROAD TO 1000** aux couleurs rouge et noir, avec le nombre d'abonnés actuel : **158**.
+- Jauge **ROAD TO 1000** aux couleurs rouge et noir, avec le nombre d'abonnés actuel : **178** (à mettre à jour quand l'utilisateur le donne).
 - Fin standard : 2 boutons `<Html>` (1 = rouge, 2 = blanc), bannière rouge avec reflet (texte donné par le brief,
   par défaut « ABONNE-TOI POUR PIRATER TON CERVEAU 🧠 »), jauge qui démarre ~1 s après « Et toi ? ».
 - Pas de glitch, pas de flash agressif, pas de violence montrée. **Exception** : si le brief demande un glitch,
