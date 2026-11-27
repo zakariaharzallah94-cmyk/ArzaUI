@@ -50,8 +50,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
      (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
   Sur une machine avec GPU : `npm run render`.
 - Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que la moitié fautive.
-- **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`), pas sur GitHub. Le dépôt refuse les push
-  (403) et l'utilisateur a dit de laisser tomber git : on commite en local, on ne relance pas de push en boucle.
+- **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`). Ensuite commit + `git push` de la branche
+  (le dépôt est sauvegardé sur GitHub ; les vidéos de `out/` ne sont pas versionnées).
 - Voix : ElevenLabs (voix « Paul » RAFNgKBJ8SavtpwF6uUV, `eleven_v4`, **1 seule prise**), alignée mot par mot avec
   faster-whisper (`align-dyn.py`). Si ElevenLabs est saturé : relance programmée 1–2 min plus tard (`send_later`) ;
   en dernier recours voix locale (piper `fr_FR-tom-medium`), remplacée dès que possible.
