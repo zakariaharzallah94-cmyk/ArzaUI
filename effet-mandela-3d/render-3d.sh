@@ -5,7 +5,7 @@
 set -euo pipefail
 ID=$(grep -o 'id="[^"]*"' src/Root.tsx | head -1 | cut -d'"' -f2)
 DUR=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
-HALF=$((DUR / 2))
+HALF=300  # coupure fixe (≈ milieu d'une vidéo de 20 s)
 if [ "$1" = 1 ]; then RANGE="0-$((HALF - 1))"; N=$HALF; else RANGE="$HALF-$((DUR - 1))"; N=$((DUR - HALF)); fi
 OUT=out/part$1.mp4
 if [ -f "$OUT" ] && [ "$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$OUT" | tr -d ,)" = "$N" ]; then
