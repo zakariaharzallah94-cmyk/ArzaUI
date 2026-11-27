@@ -3,10 +3,14 @@
 set -euo pipefail
 DUR=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
 for p in out/part1.mp4 out/part2.mp4; do [ -f "$p" ] || { echo "manque $p"; exit 1; }; done
-printf "file 'part1.mp4'\nfile 'part2.mp4'\n" > out/parts.txt
-ffmpeg -v error -y -f concat -safe 0 -i out/parts.txt -c copy out/couche-3d.mp4
+# Les deux moitiés sont décodées puis réencodées (presque sans perte) : robuste même si leurs encodages diffèrent.
+ffmpeg -v error -y -i out/part1.mp4 -i out/part2.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" -map "[v]" \
+  -c:v libx264 -crf 8 -preset medium -pix_fmt yuv420p out/couche-3d.mp4
 GOT=$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/couche-3d.mp4 | tr -d ,)
 [ "$GOT" = "$DUR" ] || { echo "couche 3D : $GOT images au lieu de $DUR"; exit 1; }
+# Image figée plus d'1,5 s dans la couche 3D = assemblage raté (ou plan vraiment immobile) : on prévient.
+FREEZE=$(ffmpeg -i out/couche-3d.mp4 -vf freezedetect=n=0.0005:d=1.5 -map 0:v -f null - 2>&1 | grep -c freeze_start || true)
+[ "$FREEZE" = 0 ] || echo "ATTENTION : $FREEZE passage(s) figé(s) > 1,5 s dans la couche 3D, vérifier la planche"
 ./assemble.sh
 FINAL=$(ls -t out/*.mp4 | grep -v 'couche\|part' | head -1)
 mkdir -p out/planche
