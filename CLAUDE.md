@@ -44,10 +44,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - `<Html>` de drei : toujours via `GatedHtml` (`common.tsx`) — montage différé + `delayRender` par frame.
   Il abandonne l'attente au bout de ~240 rAF : un `<Html>` hors champ ne doit plus jamais bloquer le rendu.
   Masquer soi-même un `<Html>` qui sort du champ à une coupe (`visible={… && frame < KEY.x}`).
-- **Rendu** (une tâche de fond est coupée au bout de 2 h ; une moitié prend ~1 h) :
-  1. `./render-3d.sh 1` puis `./render-3d.sh 2` (chacun en tâche de fond, `timeout` 7 200 000 ms) ;
-  2. `./finish.sh` : assemble les moitiés, rend la couche textes + audio (ProRes 4444) via `assemble.sh`,
-     fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
+- **Rendu** (une tâche de fond est coupée au bout de 2 h ; un morceau de 300 images prend ~1 h) :
+  1. `./render-3d.sh 1`, puis `2` (puis `3` au-delà de 600 images), chacun en tâche de fond, `timeout` 7 200 000 ms ;
+  2. `./finish.sh` : assemble les morceaux (réencodés, robuste), alerte si image figée, rend la couche textes + audio
+     (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
   Sur une machine avec GPU : `npm run render`.
 - Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que la moitié fautive.
 - **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`), pas sur GitHub. Le dépôt refuse les push
@@ -61,6 +61,15 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Projet modèle le plus récent : **`effet-mandela-3d/`** (copier `align-dyn.py`, `assemble.sh`, `render-3d.sh`,
   `finish.sh`, `make-audio.py`, `stills.mjs`, `src/common.tsx`, `src/components/`, puis réécrire `timeline.ts`,
   `Scene.tsx`, `script.json`). `node_modules` : lien dur `cp -al ../effet-pygmalion-3d/node_modules node_modules`.
+
+## Production quotidienne (demandée par l'utilisateur)
+- Une nouvelle vidéo **chaque jour avant 17h50 (heure de Paris)**, du même style et **meilleure que la précédente**.
+  Une tâche programmée relance cette session à 13h14 (Paris) : il faut ~4 h (scène + planche ~1 h, rendu ~2,5–3 h).
+- Sujet : brief de l'utilisateur s'il y en a un, sinon le premier sujet non fait de `SUJETS.md`.
+- `JOURNAL.md` : après chaque vidéo, noter ce qui est mieux, les défauts restants et l'objectif du lendemain ;
+  la vidéo suivante corrige d'abord ces défauts.
+- Agents d'aide (`.claude/agents/`) : `scenariste-arza` (sujet + script + mise en scène) et `critique-planche`
+  (relit la planche d'images et liste les défauts avec corrections). Toujours faire critiquer la planche avant le rendu.
 
 ## Leçons (défauts déjà rencontrés — à vérifier sur chaque planche)
 - **Lumière** : contre-jour cyan vu de dos = nuque « brûlée » (l'atténuer quand la caméra est derrière) ;

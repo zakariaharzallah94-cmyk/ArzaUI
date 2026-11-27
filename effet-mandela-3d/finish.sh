@@ -2,9 +2,14 @@
 # Assemble les deux moitiés, puis la couche textes + audio (assemble.sh), et fabrique une planche de contrôle.
 set -euo pipefail
 DUR=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
-for p in out/part1.mp4 out/part2.mp4; do [ -f "$p" ] || { echo "manque $p"; exit 1; }; done
-# Les deux moitiés sont décodées puis réencodées (presque sans perte) : robuste même si leurs encodages diffèrent.
-ffmpeg -v error -y -i out/part1.mp4 -i out/part2.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[v]" -map "[v]" \
+# Morceaux de 300 images : part1, part2, (part3…), décodés puis réencodés presque sans perte (robuste).
+NP=$(( (DUR + 299) / 300 ))
+INPUTS=(); LABELS=""
+for k in $(seq 1 "$NP"); do
+  [ -f "out/part$k.mp4" ] || { echo "manque out/part$k.mp4 (./render-3d.sh $k)"; exit 1; }
+  INPUTS+=(-i "out/part$k.mp4"); LABELS="$LABELS[$((k - 1)):v]"
+done
+ffmpeg -v error -y "${INPUTS[@]}" -filter_complex "${LABELS}concat=n=$NP:v=1:a=0[v]" -map "[v]" \
   -c:v libx264 -crf 8 -preset medium -pix_fmt yuv420p out/couche-3d.mp4
 GOT=$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv=p=0 out/couche-3d.mp4 | tr -d ,)
 [ "$GOT" = "$DUR" ] || { echo "couche 3D : $GOT images au lieu de $DUR"; exit 1; }

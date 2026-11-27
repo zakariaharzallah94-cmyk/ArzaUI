@@ -1,0 +1,12 @@
+[
+ {"id": "c1", "kind": "title", "spoken": "Ton cerveau te ment.", "display": "TON CERVEAU TE *MENT.*"},
+ {"id": "c2", "kind": "top", "spoken": "Tu penses que tout dépend de toi.", "display": "TU PENSES QUE *TOUT* DÉPEND DE *TOI.*"},
+ {"id": "c3", "kind": "top", "spoken": "Que si tu contrôles tout, rien ne pourra t'arriver.", "display": "QUE SI TU *CONTRÔLES* TOUT, RIEN NE POURRA T'ARRIVER."},
+ {"id": "c4", "kind": "top", "spoken": "Alors tu appuies. Encore. Et encore.", "display": "ALORS TU *APPUIES.* ENCORE. ET *ENCORE.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'illusion du contrôle.", "display": "C'EST L'*ILLUSION DU CONTRÔLE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Mais regarde de plus près.", "display": "MAIS *REGARDE* DE PLUS PRÈS."},
+ {"id": "c7", "kind": "top", "pause": 15, "spoken": "Le bouton n'est relié à rien.", "display": "LE BOUTON N'EST RELIÉ À *RIEN.*"},
+ {"id": "c8", "kind": "top", "spoken": "Ton cerveau déteste ne rien pouvoir faire.", "display": "TON CERVEAU *DÉTESTE* NE *RIEN POUVOIR FAIRE.*"},
+ {"id": "c9", "kind": "top", "spoken": "Alors respire. Lâche prise.", "display": "ALORS RESPIRE. *LÂCHE PRISE.*"},
+ {"id": "c10", "kind": "top", "spoken": "Et abonne-toi pour enlever la bâche.", "display": "ET *ABONNE-TOI* POUR ENLEVER LA *BÂCHE.*"}
+]

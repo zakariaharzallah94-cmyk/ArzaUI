@@ -1,0 +1,355 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 39
+  },
+  "c2": {
+   "from": 49,
+   "to": 98
+  },
+  "c3": {
+   "from": 108,
+   "to": 187
+  },
+  "c4": {
+   "from": 197,
+   "to": 284
+  },
+  "c5": {
+   "from": 294,
+   "to": 338
+  },
+  "c6": {
+   "from": 348,
+   "to": 384
+  },
+  "c7": {
+   "from": 409,
+   "to": 456
+  },
+  "c8": {
+   "from": 466,
+   "to": 538
+  },
+  "c9": {
+   "from": 548,
+   "to": 614
+  },
+  "c10": {
+   "from": 624,
+   "to": 677
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 39,
+   "text": "TON CERVEAU TE *MENT.*",
+   "kind": "title",
+   "sentence": "c1"
+  },
+  {
+   "from": 49,
+   "to": 65,
+   "text": "TU PENSES QUE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 65,
+   "to": 87,
+   "text": "*TOUT* DÉPEND DE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 87,
+   "to": 108,
+   "text": "*TOI.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 108,
+   "to": 121,
+   "text": "QUE SI TU",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 121,
+   "to": 150,
+   "text": "*CONTRÔLES* TOUT,",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 150,
+   "to": 168,
+   "text": "RIEN NE POURRA",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 168,
+   "to": 197,
+   "text": "T'ARRIVER.",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 197,
+   "to": 211,
+   "text": "ALORS TU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 211,
+   "to": 239,
+   "text": "*APPUIES.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 239,
+   "to": 252,
+   "text": "ENCORE.",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 252,
+   "to": 294,
+   "text": "ET *ENCORE.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 294,
+   "to": 306,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 306,
+   "to": 322,
+   "text": "*L'ILLUSION* *DU*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 322,
+   "to": 348,
+   "text": "*CONTRÔLE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 348,
+   "to": 367,
+   "text": "MAIS *REGARDE* DE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 367,
+   "to": 388,
+   "text": "PLUS PRÈS.",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 409,
+   "to": 429,
+   "text": "LE BOUTON N'EST",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 429,
+   "to": 466,
+   "text": "RELIÉ À *RIEN.*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 466,
+   "to": 486,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 486,
+   "to": 509,
+   "text": "*DÉTESTE* NE",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 509,
+   "to": 522,
+   "text": "*RIEN* *POUVOIR*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 522,
+   "to": 548,
+   "text": "*FAIRE.*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 548,
+   "to": 594,
+   "text": "ALORS RESPIRE.",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 594,
+   "to": 624,
+   "text": "*LÂCHE* *PRISE.*",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 624,
+   "to": 641,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 641,
+   "to": 662,
+   "text": "POUR ENLEVER LA",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 662,
+   "to": 681,
+   "text": "*BÂCHE.*",
+   "kind": "word",
+   "sentence": "c10"
+  }
+ ],
+ "duration": 750,
+ "punches": [
+  67,
+  89,
+  123,
+  213,
+  254,
+  308,
+  324,
+  350,
+  431,
+  488,
+  511,
+  524,
+  596,
+  626,
+  664
+ ],
+ "cuts": [
+  0,
+  49,
+  87,
+  108,
+  121,
+  150,
+  197,
+  239,
+  294,
+  322,
+  348,
+  409,
+  466,
+  509,
+  548,
+  594,
+  624,
+  662,
+  704
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   39,
+   28
+  ],
+  [
+   49,
+   32
+  ],
+  [
+   108,
+   104
+  ],
+  [
+   187,
+   176
+  ],
+  [
+   197,
+   182
+  ],
+  [
+   294,
+   300
+  ],
+  [
+   338,
+   384
+  ],
+  [
+   348,
+   390
+  ],
+  [
+   384,
+   440
+  ],
+  [
+   409,
+   470
+  ],
+  [
+   456,
+   515
+  ],
+  [
+   466,
+   520
+  ],
+  [
+   538,
+   566
+  ],
+  [
+   548,
+   572
+  ],
+  [
+   594,
+   606
+  ],
+  [
+   624,
+   650
+  ],
+  [
+   750,
+   750
+  ]
+ ]
+}
