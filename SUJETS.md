@@ -13,7 +13,7 @@
 - Erreur fondamentale d'attribution (`erreur-attribution-3d/`)
 - Effet Pygmalion (`effet-pygmalion-3d/`)
 - Malédiction du savoir (`malediction-savoir-3d/`)
-- Illusion de contrôle (`illusion-controle-3d/`, version court-métrage `bouton-controle-3d/`)
+- Illusion de contrôle (`illusion-controle-3d/`, court-métrage « Ton cerveau te ment » `bouton-controle-3d/`)
 - Biais de l'action (`biais-action-3d/`)
 - Effet Mandela (`effet-mandela-3d/`)
 
