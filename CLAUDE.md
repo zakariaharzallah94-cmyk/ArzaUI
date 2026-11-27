@@ -1,30 +1,87 @@
 # ArzaUI — vidéos TikTok ARZA (métacognition)
 
 Règles à appliquer à CHAQUE nouvelle vidéo, sans qu'on ait à les redemander.
+Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « Leçons » plus bas.
 
 ## Rythme TikTok (le plus important)
 - **La voix donne le tempo.** Pas de durée fixe imposée si elle crée des blancs : les phrases s'enchaînent
   (≈ 5 frames entre deux phrases), et l'animation est calée sur la voix (horloge `warp()`).
-  Si le brief impose une durée, on remplit avec la voix, jamais avec du silence.
+  Si le brief impose une durée, on remplit avec la voix (`TEMPO` 0,94–1,07 dans `align-dyn.py`), jamais avec du silence.
 - **Hook dès la frame 0** : action déjà en cours, texte à l'écran à la frame 2–3, voix à la frame 3.
-- **Un plan toutes les ~0,8 à 1,5 s.** Coupe franche à chaque groupe de mots (≥ 22 frames d'écart),
-  avec un autre angle à chaque coupe (orbite, rapprochement, plongée).
-- **Coups de zoom** brefs sur chaque mot-clé, **petit « snap »** d'entrée de plan.
+  Le visage du héros (ou l'objet du hook) doit être lisible dès la 1re image : rien devant lui, pas de flou au premier plan.
+- **Un plan toutes les ~0,8 à 1,5 s.** Coupe franche à chaque groupe de mots (≥ 22 frames d'écart) **et à chaque
+  début de phrase**, avec un autre angle à chaque coupe (orbite, rapprochement, plongée).
+  Tout changement de plan « de base » (`cameraAt`) doit tomber pile sur une coupe (vérifier avec `unwarp`).
+- **Coups de zoom** brefs sur chaque mot-clé, **petit « snap »** d'entrée de plan ; atténués (×0,15–0,25) sur les plans
+  à lire (bulles, boutons) pour ne pas couper le texte.
 - **Sous-titres mot par mot** : 1 à 3 mots à la fois, gros (Montserrat 900, majuscules, contour noir),
   qui claquent pile sur le mot prononcé (spring damping 200, 5 frames). Mots-clés en couleur de marque.
+  Beaucoup regardent sans le son : le texte doit raconter l'histoire à lui seul.
 - **Son sur chaque coupe** (souffle très léger) et sur chaque temps fort. Voix + bande-son à **-14 LUFS**.
 - Vérifier une planche d'images clés avant chaque rendu complet ; corriger cadrage et lisibilité.
 
 ## Identité ARZA
-- Couleurs : **rouge et noir** (rouge de marque `#FF2B2B`, fond `#0D0D0D`). Mots-clés en rouge.
+- Couleurs : **rouge et noir** (rouge de marque `#FF2B2B`, fond `#0D0D0D`). Mots-clés en rouge. Rim light cyan `#29E6FF`.
 - Jauge **ROAD TO 1000** aux couleurs rouge et noir, avec le nombre d'abonnés actuel : **158**.
-- Pas de glitch, pas de flash agressif, pas de violence montrée.
+- Fin standard : 2 boutons `<Html>` (1 = rouge, 2 = blanc), bannière rouge avec reflet (texte donné par le brief,
+  par défaut « ABONNE-TOI POUR PIRATER TON CERVEAU 🧠 »), jauge qui démarre ~1 s après « Et toi ? ».
+- Pas de glitch, pas de flash agressif, pas de violence montrée. **Exception** : si le brief demande un glitch,
+  il reste propre et local (tranches décalées, léger décalage rouge/cyan, scintillement) — jamais plein écran.
+- Personnages : pâte à modeler lisse (`components/Clay.tsx`, matière satinée), ambiance « Cali » sombre et cinéma.
+
+## Qualité d'image (acquise, à garder)
+- Couche 3D en **pleine résolution** (`--scale=1`), `--crf=12`.
+- Ombres douces (`ThreeCanvas shadows` + `<Shadowed>`), projecteur zénithal `castShadow` 2048.
+- Post-traitement : N8AO (occlusion), DepthOfField, Bloom, ToneMapping ACES, SMAA, Vignette.
+- Grain de film léger ajouté dans ffmpeg (graine fixe), export final ~35 Mb/s (`-crf 14 -maxrate 35M -preset slow -tune film`).
+- Pas de flou de mouvement (rendu ×3 plus long sans GPU).
 
 ## Technique (machine sans GPU)
 - Remotion 4 + React Three Fiber. Animation 100 % déterministe (`useCurrentFrame`, `interpolate` borné,
-  `random(seed)` de Remotion, jamais `Math.random`).
-- Rendu en deux couches : `REMOTION_LAYER=3d` (scène, `--scale=0.75 --gl=swangle`) puis `REMOTION_LAYER=overlay`
-  (textes + audio, ProRes 4444 transparent), assemblés avec `assemble.sh`. Sur une machine avec GPU, `npm run render`.
-- Voix : ElevenLabs (voix « Paul » RAFNgKBJ8SavtpwF6uUV), alignée mot par mot avec faster-whisper.
-  Si ElevenLabs est saturé : voix de secours locale (piper `fr_FR-tom-medium`), remplacée dès que possible.
-- Projet modèle le plus récent : `effet-projecteur-3d/` (`align-dyn.py`, `timeline.ts` avec `warp`/`cameraVideo`).
+  `spring` damping 200, `random(seed)` de Remotion ou `hash()` entier ; jamais `Math.random`, jamais d'animation CSS).
+- Textures dessinées (bruit de télé, texte de bulles, ballon…) : canvas/DataTexture calculés depuis la frame, police
+  système `Inter` 900 (toujours disponible, contrairement à Montserrat dans le canvas 3D).
+- `<Html>` de drei : toujours via `GatedHtml` (`common.tsx`) — montage différé + `delayRender` par frame.
+  Il abandonne l'attente au bout de ~240 rAF : un `<Html>` hors champ ne doit plus jamais bloquer le rendu.
+  Masquer soi-même un `<Html>` qui sort du champ à une coupe (`visible={… && frame < KEY.x}`).
+- **Rendu** (une tâche de fond est coupée au bout de 2 h ; une moitié prend ~1 h) :
+  1. `./render-3d.sh 1` puis `./render-3d.sh 2` (chacun en tâche de fond, `timeout` 7 200 000 ms) ;
+  2. `./finish.sh` : assemble les moitiés, rend la couche textes + audio (ProRes 4444) via `assemble.sh`,
+     fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
+  Sur une machine avec GPU : `npm run render`.
+- Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que la moitié fautive.
+- **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`), pas sur GitHub. Le dépôt refuse les push
+  (403) et l'utilisateur a dit de laisser tomber git : on commite en local, on ne relance pas de push en boucle.
+- Voix : ElevenLabs (voix « Paul » RAFNgKBJ8SavtpwF6uUV, `eleven_v4`, **1 seule prise**), alignée mot par mot avec
+  faster-whisper (`align-dyn.py`). Si ElevenLabs est saturé : relance programmée 1–2 min plus tard (`send_later`) ;
+  en dernier recours voix locale (piper `fr_FR-tom-medium`), remplacée dès que possible.
+- `align-dyn.py` : la ponctuation isolée (« , : , ? ») ne décale plus le calage ; ancres `[frame vidéo, frame d'animation]`
+  sur chaque début/fin de phrase et sur les mots-clés (`at("c3", "mot")`). La phrase CTA « Et toi ? » s'appelle
+  `CTA_FROM` dans `timeline.ts` (son id dépend du nombre de phrases : penser à `Mandela.tsx`/jauge).
+- Projet modèle le plus récent : **`effet-mandela-3d/`** (copier `align-dyn.py`, `assemble.sh`, `render-3d.sh`,
+  `finish.sh`, `make-audio.py`, `stills.mjs`, `src/common.tsx`, `src/components/`, puis réécrire `timeline.ts`,
+  `Scene.tsx`, `script.json`). `node_modules` : lien dur `cp -al ../effet-pygmalion-3d/node_modules node_modules`.
+
+## Leçons (défauts déjà rencontrés — à vérifier sur chaque planche)
+- **Lumière** : contre-jour cyan vu de dos = nuque « brûlée » (l'atténuer quand la caméra est derrière) ;
+  visage trop blanc si une lumière ponctuelle est à < 1 m (écran, hologramme) ; couleurs « ternes » trop sombres.
+- **Cadrage vertical** : à 3 m avec fov 44, on ne voit que ~1,2 m de large. Deux personnages ou deux bulles :
+  reculer (fov 46–50, 3,5–4,5 m) et vérifier que rien ne sort du cadre. Zone haute (~0–25 %) = sous-titres :
+  pas de visage ni d'étiquette dedans. Zone basse (~80–100 %) = jauge : boutons et bannière au-dessus.
+- **Fin (CTA)** : recette qui marche → caméra ~3,3 m, cible y≈1,4, boutons `<Html>` à y≈1,2 juste devant le héros.
+  Personnage assis plus bas → abaisser la cible de la caméra, pas les boutons.
+- **Objets / câbles** : rien ne doit passer devant le visage au hook ni pendant les plans clés ; un câble ou un fil
+  qui traverse le visage se fait passer par derrière / par le sol ; les antennes et objets au premier plan se raccourcissent.
+- **Flou** : un objet très proche de la caméra (ballon du hook) devient une tache floue → l'éloigner ou le sortir du focus.
+- **Auras / hologrammes** (sphère « fresnel » additive) : les garder discrètes une fois l'émotion passée (sinon le
+  personnage a l'air transparent). Changement de couleur d'aura : `interpolate` + `Color.lerp`, jamais de saut.
+- **Mouvements** : orbite de caméra autour du sujet plutôt que mélange linéaire de positions (qui traverse le personnage).
+- **Durée de rendu** : ~2 h en tout ; prévenir l'utilisateur de l'attente et donner des nouvelles.
+- **Brief ambigu** (ex. « JE SUIS RESTÉ AU CENTRE » alors qu'il a plongé) : choisir l'interprétation la plus claire
+  à l'écran (ici : repère cyan là où il était) et le dire en une phrase à la livraison.
+
+## Bonnes pratiques Remotion (skill officiel `remotion-best-practices`)
+- Mouvement seulement avec `useCurrentFrame()` + `interpolate()`/`spring()` ; jamais de `transition`/`animation` CSS.
+- Conversions secondes → frames avec `fps` de `useVideoConfig()` ; fichiers dans `public/` + `staticFile()`.
+- Garder `useCurrentFrame()` dans le plus petit composant qui en a besoin (moins de re-rendus).
+- Polices Google via `@remotion/google-fonts` (déjà le cas pour Montserrat) ; paquets Remotion à la même version exacte.
