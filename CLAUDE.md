@@ -50,7 +50,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
      (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
   Sur une machine avec GPU : `npm run render`.
 - Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que la moitié fautive.
-- **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`). Ensuite commit + `git push` de la branche
+- **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`, affichage `render`), **plus la copie légère
+  `*-tiktok.mp4`** (~20 Mo, faite par `finish.sh`) en pièce jointe (`display: attach`) pour que l'utilisateur l'enregistre. Ensuite commit + `git push` de la branche
   (le dépôt est sauvegardé sur GitHub ; les vidéos de `out/` ne sont pas versionnées).
 - Voix : ElevenLabs (voix « Paul » RAFNgKBJ8SavtpwF6uUV, `eleven_v4`, **1 seule prise**), alignée mot par mot avec
   faster-whisper (`align-dyn.py`). Si ElevenLabs est saturé : relance programmée 1–2 min plus tard (`send_later`) ;
