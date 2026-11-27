@@ -3,105 +3,48 @@
  "captions": [
   {
    "from": 21,
-   "to": 45,
-   "text": "BAH VOILÀ"
-  },
-  {
-   "from": 46,
    "to": 55,
-   "text": "J'ME DIS"
+   "text": "BAH VOILÀ, J'ME DIS"
   },
   {
    "from": 55,
-   "to": 74,
-   "text": "T'ES EN TRAIN"
+   "to": 77,
+   "text": "T'ES EN TRAIN DE JOUER"
   },
   {
-   "from": 74,
-   "to": 84,
-   "text": "DE JOUER À UN JEU"
-  },
-  {
-   "from": 84,
-   "to": 89,
-   "text": "OÙ FAUT"
-  },
-  {
-   "from": 89,
-   "to": 99,
-   "text": "*PÉTER* 💨"
+   "from": 78,
+   "to": 100,
+   "text": "À UN JEU OÙ FAUT *PÉTER*"
   },
   {
    "from": 100,
-   "to": 109,
-   "text": "MAIS T'ES"
-  },
-  {
-   "from": 109,
    "to": 122,
-   "text": "*FOU* OU QUOI ?! 😭"
+   "text": "MAIS T'ES FOU OU QUOI ?!"
   },
   {
    "from": 124,
    "to": 153,
-   "text": "IL EST *DRÔLE* 😂"
+   "text": "IL EST DRÔLE"
   },
   {
    "from": 154,
    "to": 183,
-   "text": "*OH NON* 😭"
+   "text": "OH NON"
   },
   {
    "from": 190,
-   "to": 198,
-   "text": "OUAIS"
-  },
-  {
-   "from": 198,
    "to": 213,
-   "text": "JE TE CASSE"
+   "text": "OUAIS JE TE CASSE"
   },
   {
    "from": 213,
    "to": 240,
-   "text": "LES *C•UILLES* 💀"
-  },
-  {
-   "from": 241,
-   "to": 280,
-   "text": "😭😭😭"
+   "text": "LES C•UILLES"
   },
   {
    "from": 293,
    "to": 323,
-   "text": "*ALLEZ* !"
-  }
- ],
- "hits": [
-  {
-   "at": 32,
-   "kind": "laugh",
-   "sfx": "boom"
-  },
-  {
-   "at": 89,
-   "kind": "zoom",
-   "sfx": "fart"
-  },
-  {
-   "at": 109,
-   "kind": "zoom",
-   "sfx": "boom"
-  },
-  {
-   "at": 156,
-   "kind": "shake",
-   "sfx": "boom"
-  },
-  {
-   "at": 213,
-   "kind": "zoom",
-   "sfx": "boom"
+   "text": "ALLEZ !"
   }
  ],
  "cuts": [
@@ -109,5 +52,23 @@
   153,
   183,
   280
+ ],
+ "zooms": [
+  {
+   "from": 25,
+   "to": 53
+  },
+  {
+   "from": 109,
+   "to": 122
+  },
+  {
+   "from": 154,
+   "to": 183
+  },
+  {
+   "from": 213,
+   "to": 240
+  }
  ]
 }

@@ -90,6 +90,15 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Brief ambigu** (ex. « JE SUIS RESTÉ AU CENTRE » alors qu'il a plongé) : choisir l'interprétation la plus claire
   à l'écran (ici : repère cyan là où il était) et le dire en une phrase à la livraison.
 
+## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
+- Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,
+  pas de secousses. L'utilisateur a trouvé la version « pleine d'effets sonores » nulle.
+- Son d'origine seul (compressé puis normalisé à −14 LUFS), blancs coupés (`prep.py`, liste `KEEP`), passage en 1080×1920.
+- Quelques zooms **doux** sur la facecam pendant les vraies réactions (fou rire, « oh non »), entrée/sortie lissées.
+- Sous-titres sobres par petites phrases (2 à 5 mots), Montserrat 900 blanc contour noir, centrés à la jonction
+  facecam / jeu, un seul mot-clé en jaune au maximum ; petit titre en haut les 2–3 premières secondes, en minuscules.
+- Vérifier la transcription (voix basse = erreurs) et demander à l'utilisateur les phrases douteuses.
+
 ## Bonnes pratiques Remotion (skill officiel `remotion-best-practices`)
 - Mouvement seulement avec `useCurrentFrame()` + `interpolate()`/`spring()` ; jamais de `transition`/`animation` CSS.
 - Conversions secondes → frames avec `fps` de `useVideoConfig()` ; fichiers dans `public/` + `staticFile()`.
