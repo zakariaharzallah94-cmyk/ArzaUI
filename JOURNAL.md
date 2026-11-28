@@ -3,6 +3,17 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Pub ARZA — 3D Blender (`pub-arza-blender/`) — 28/11
+- Mieux : premier vrai rendu Blender / Cycles (lumière volumétrique, reflets sur sol laqué, cerveau à sillons lumineux,
+  logo ARZA 3D avec balayage de lumière), 7 plans calés sur la voix, carrousel des vraies vidéos de la chaîne,
+  bulles de demandes, compteur 10 000, carte de fin avec bouton pressé. Bande-son faite maison, −14 LUFS.
+- Défauts rencontrés : plan du carrousel presque noir (vignettes sombres sans bord, cartes trop espacées, titre hors champ),
+  teinte violette à l'encodage (fondu « screen » appliqué en YUV), script de rendu arrêté par un `grep` vide
+  (`pipefail`). Corrigés : liseré rouge + vignettes recadrées et éclaircies, fond rouge doux, `format=gbrp` avant le
+  bloom, `|| true` après le filtre du log.
+- À faire ensuite : vérifier chaque plan sur une image test **en pleine définition** avant de lancer le rendu complet ;
+  le logo officiel de l'utilisateur (PNG) à mettre à la place du texte 3D s'il en a un.
+
 ## Effet Dunning-Kruger (`dunning-kruger-3d/`) — 28/11 (production quotidienne, livrée à 14h36)
 - Mieux qu'hier : idée visuelle forte (la courbe devient le décor : montagne d'argile + crête néon qui se dessine),
   visages bien exposés (aucune source à < 1 m), pas d'objet flou en premier plan, crête au vrai rouge de marque

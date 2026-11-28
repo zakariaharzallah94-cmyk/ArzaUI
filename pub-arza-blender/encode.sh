@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 N=$(ls frames/f_*.png | wc -l)
 [ "$N" -ge 510 ] || { echo "il manque des images ($N/510)"; exit 1; }
 ffmpeg -v error -y -framerate 30 -i frames/f_%04d.png -i audio/mix.wav -filter_complex \
-  "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0.0,split[a][b];[b]curves=all='0/0 0.6/0 1/1',gblur=sigma=28[glow];[a][glow]blend=all_mode=screen:all_opacity=0.35,noise=c0s=4:c0f=t+u:all_seed=7,fade=t=out:st=16.75:d=0.25,format=yuv420p[v]" \
+  "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0.0,format=gbrp,split[a][b];[b]curves=all='0/0 0.6/0 1/1',gblur=sigma=28[glow];[a][glow]blend=all_mode=screen:all_opacity=0.35,noise=c0s=4:c0f=t+u:all_seed=7,fade=t=out:st=16.75:d=0.25,format=yuv420p[v]" \
   -map "[v]" -map 1:a -c:v libx264 -crf 15 -maxrate 30M -bufsize 60M -preset slow -tune film -profile:v high -c:a pcm_s16le -shortest out/brut.mov
 LUFS=$(ffmpeg -hide_banner -i out/brut.mov -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
 GAIN=$(python3 -c "print(round(-14 - ($LUFS), 2))")
