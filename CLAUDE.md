@@ -63,6 +63,16 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   `finish.sh`, `make-audio.py`, `stills.mjs`, `src/common.tsx`, `src/components/`, puis réécrire `timeline.ts`,
   `Scene.tsx`, `script.json`). `node_modules` : lien dur `cp -al ../effet-pygmalion-3d/node_modules node_modules`.
 
+## Blender (installé le 28/11, à la demande de l'utilisateur)
+- Blender 5.2.5 LTS dans `/opt/blender` (`blender` dans le PATH). Si absent (machine neuve) : `tools/install-blender.sh`.
+- Sans GPU : **Cycles sur CPU** (vraie lumière volumétrique, ombres douces, matière argile avec subsurface).
+  Mesures (`tools/blender-test.py`) : 1080×1920 à 32 échantillons ≈ 50 s/image ; **720×1280 à 16 échantillons +
+  débruiteur ≈ 11 s/image**, puis agrandi en 1080×1920 (lanczos) quasi identique → ~2 h pour 600 images, comme le
+  pipeline actuel. Rendre par morceaux (tâches de fond ≤ 2 h).
+- EEVEE fonctionne via Mesa logiciel (~28 s/image) mais avec du grain en damier : à éviter.
+- Autre usage : modéliser de meilleurs décors / objets dans Blender (Python `bpy`) et les exporter en `.glb`
+  (`bpy.ops.export_scene.gltf`) pour les charger dans les scènes React Three Fiber (aucun coût de rendu en plus).
+
 ## Production quotidienne (demandée par l'utilisateur)
 - Une nouvelle vidéo **chaque jour avant 17h50 (heure de Paris)**, du même style et **meilleure que la précédente**.
   Une tâche programmée relance cette session à 13h14 (Paris) : il faut ~4 h (scène + planche ~1 h, rendu ~2,5–3 h).
