@@ -1,0 +1,11 @@
+[
+ {"id": "c1", "kind": "title", "spoken": "Arrête de t'entêter.", "display": "ARRÊTE DE T'*ENTÊTER.*"},
+ {"id": "c2", "kind": "top", "spoken": "Tu as déjà investi. Alors tu continues.", "display": "TU AS DÉJÀ *INVESTI.* ALORS TU *CONTINUES.*"},
+ {"id": "c3", "kind": "top", "spoken": "Même si tu t'épuises pour rien.", "display": "MÊME SI TU T'*ÉPUISES* POUR *RIEN.*"},
+ {"id": "c4", "kind": "top", "spoken": "Tu cours, tu paniques… mais tu t'enfonces.", "display": "TU COURS, TU *PANIQUES…* MAIS TU T'*ENFONCES.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est le biais des coûts irrécupérables.", "display": "C'EST LE *BIAIS DES COÛTS IRRÉCUPÉRABLES.*"},
+ {"id": "c6", "kind": "top", "spoken": "Ton cerveau préfère s'enfoncer que d'admettre la perte.", "display": "TON CERVEAU PRÉFÈRE *S'ENFONCER* QUE D'ADMETTRE LA *PERTE.*"},
+ {"id": "c7", "kind": "top", "pause": 15, "spoken": "Pourtant, la sortie est juste là.", "display": "POURTANT, LA *SORTIE* EST JUSTE *LÀ.*"},
+ {"id": "c8", "kind": "top", "spoken": "Lâche prise.", "display": "*LÂCHE PRISE.*"},
+ {"id": "c9", "kind": "top", "spoken": "Et abonne-toi pour enlever la bâche.", "display": "ET *ABONNE-TOI* POUR ENLEVER LA *BÂCHE.*"}
+]
