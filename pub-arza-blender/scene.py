@@ -270,58 +270,110 @@ kf(sweep.data, "energy", 212, 0.0)
 kf(sweep, "location", 176, (-3, -2.9, 0.5))
 kf(sweep, "location", 212, (3, -2.9, 0.5))
 
+# Fond des postes B, C, D : grand mur sombre avec une lueur rouge douce derrière le sujet (sinon le plan est noir),
+# plus des poussières lumineuses comme au poste A.
+def backdrop(x, strength=1.0):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, 3.6, 2.4), rotation=(math.radians(90), 0, 0))
+    p = bpy.context.object
+    p.scale = (9, 6, 1)
+    m = bpy.data.materials.new(f"fond-{x}")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sub = nt.nodes.new("ShaderNodeVectorMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = (0.5, 0.42, 0)
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = (2.4, 1.9, 1)
+    gr = nt.nodes.new("ShaderNodeTexGradient")
+    gr.gradient_type = "SPHERICAL"
+    rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.interpolation = "EASE"
+    rp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    rp.color_ramp.elements[1].color = (0.5, 0.018, 0.02, 1)
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Strength"].default_value = strength
+    nt.links.new(tc.outputs["Generated"], sub.inputs[0])
+    nt.links.new(sub.outputs[0], mul.inputs[0])
+    nt.links.new(mul.outputs[0], gr.inputs["Vector"])
+    nt.links.new(gr.outputs["Fac"], rp.inputs["Fac"])
+    nt.links.new(rp.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    p.data.materials.append(m)
+    p.visible_shadow = False
+    for i in range(45):
+        px, py, pz = x + random.uniform(-1.8, 1.8), random.uniform(-2.6, 1.5), random.uniform(0.2, 3.0)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.004, 0.008), location=(px, py, pz))
+        d = bpy.context.object
+        d.data.materials.append(dust_m)
+        d.visible_shadow = False
+        kf(d, "location", 1, (px, py, pz))
+        kf(d, "location", 510, (px + random.uniform(-0.25, 0.25), py + random.uniform(-0.2, 0.2), pz + random.uniform(0.05, 0.3)))
+
+
 # =========================================================================== POSTE B : carrousel des vidéos (x = 10)
 B = (10, 0, 0)
+backdrop(B[0], 0.55)
 spot((B[0], -2.5, 6), (B[0], 0, 1.4), 1200, 45)
 area((B[0], 3, 2), (-100, 0, 0), 120, 3, (1, 0.1, 0.08))
 cards = []
 thumbs = ["mandela", "dunning", "action", "bouton", "illusion", "malediction"]
-for k, name in enumerate(thumbs):
-    img = os.path.join(HERE, "textures", f"{name}.jpg")
-    cm = mat(f"vignette-{name}", rough=0.35, coat=0.6, image=img, emis_strength=2.6)
+NCARD, RC, CW, CH = 10, 1.45, 0.71, 0.95
+rim_m = mat("liseré", base=(0, 0, 0, 1), emis=RED, emis_strength=2.5)
+back_m = mat("dos-carte", base=(0.01, 0.01, 0.01, 1), rough=0.2, coat=1)
+for k in range(NCARD):
+    name = thumbs[k % len(thumbs)]
+    img = os.path.join(HERE, "textures", f"c_{name}.jpg")
+    cm = bpy.data.materials.get(f"vignette-{name}") or mat(f"vignette-{name}", rough=0.35, coat=0.6, image=img, emis_strength=2.2)
     bpy.ops.mesh.primitive_plane_add(size=1)
     c = bpy.context.object
-    c.scale = (0.56, 1.0, 1)
+    c.scale = (CW, CH, 1)
     c.data.materials.append(cm)
     cards.append(c)
-    # cadre noir légèrement plus grand, derrière
-    bpy.ops.mesh.primitive_cube_add(size=1)
-    fr_ = bpy.context.object
-    fr_.scale = (1.05, 1.03, 0.02)
-    fr_.parent = c
-    fr_.location = (0, 0, -0.015)
-    fr_.data.materials.append(mat(f"cadre-{k}", base=(0.01, 0.01, 0.01, 1), rough=0.2, coat=1))
-pivot = empty("carrousel", (B[0], 0.3, 1.35))
+    # liseré rouge lumineux (2 cm) puis dos noir, derrière la vignette
+    for depth, grow, m_ in ((-0.014, 0.03, rim_m), (-0.032, 0.0, back_m)):
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        fr_ = bpy.context.object
+        fr_.scale = (1 + grow / CW, 1 + grow / CH, 0.012)
+        fr_.parent = c
+        fr_.location = (0, 0, depth)
+        fr_.data.materials.append(m_)
+pivot = empty("carrousel", (B[0], 0.3, 1.4))
 for k, c in enumerate(cards):
-    a = k / len(cards) * math.tau
+    a = k / NCARD * math.tau
     c.parent = pivot
-    c.location = (math.sin(a) * 1.9, -math.cos(a) * 1.9, 0)
+    c.location = (math.sin(a) * RC, -math.cos(a) * RC, 0)
     c.rotation_euler = (math.radians(90), 0, a)
-kf(pivot, "rotation_euler", 216, (0, 0, math.radians(-35)))
-kf(pivot, "rotation_euler", 276, (0, 0, math.radians(35)))
-meta = text("MÉTACOGNITION", 0.2, (B[0], -2.2, 2.75), 0.02, word_m)
+kf(pivot, "rotation_euler", 216, (0, 0, math.radians(-27)))
+kf(pivot, "rotation_euler", 276, (0, 0, math.radians(27)))
+meta = text("MÉTACOGNITION", 0.11, (B[0], -1.4, 2.2), 0.02, word_r)
 pop(meta, 222)
 
 # =========================================================================== POSTE C : les demandes en commentaire (x = 20)
 C = (20, 0, 0)
+backdrop(C[0], 0.55)
 spot((C[0], -2.5, 6), (C[0], 0, 1.4), 1100, 45)
 area((C[0] + 2, 2.5, 2), (-100, 0, 40), 110, 2, (1, 0.1, 0.08))
-bubble_m = mat("bulle", base=(0.92, 0.92, 0.94, 1), rough=0.35, coat=0.5, emis=WHITE, emis_strength=0.15)
+bubble_m = mat("bulle", base=(0.92, 0.92, 0.94, 1), rough=0.35, coat=0.5, emis=WHITE, emis_strength=0.25)
+bubble_r = mat("bulle-rouge", base=(0.6, 0.02, 0.02, 1), rough=0.25, coat=1, emis=RED, emis_strength=1.2)
 txt_dark = mat("texte-bulle", base=(0.02, 0.02, 0.02, 1), rough=0.5)
 
 
-def bubble(loc, w, h, body, size, fr):
+def bubble(loc, w, h, body, size, fr, bm=None, tm=None):
+    bm, tm = bm or bubble_m, tm or txt_dark
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
     b = bpy.context.object
     b.scale = (w, 0.08, h)
     bv = b.modifiers.new("arrondi", "BEVEL")
     bv.width = min(w, h) * 0.45
     bv.segments = 8
-    b.data.materials.append(bubble_m)
+    b.data.materials.append(bm)
     bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.12, depth=0.08, location=(loc[0] - w * 0.3, loc[1], loc[2] - h * 0.55), rotation=(math.radians(90), 0, math.radians(180)))
     tail = bpy.context.object
-    tail.data.materials.append(bubble_m)
-    t = text(body, size, (loc[0], loc[1] - 0.05, loc[2]), 0.01, txt_dark)
+    tail.data.materials.append(bm)
+    t = text(body, size, (loc[0], loc[1] - 0.05, loc[2]), 0.01, tm)
     for o in (b, tail, t):
         s0 = tuple(o.scale)
         kf(o, "scale", fr - 1, (0.001, 0.001, 0.001))
@@ -329,12 +381,13 @@ def bubble(loc, w, h, body, size, fr):
         kf(o, "scale", fr + 8, s0)
 
 
-bubble((C[0], 0, 2.05), 1.6, 0.45, "TU VEUX UN SUJET ?", 0.15, 280)
+bubble((C[0], 0, 2.05), 1.6, 0.45, "TU VEUX UN SUJET ?", 0.15, 280, bubble_r, word_m)
 for k, (body, loc) in enumerate([("LE STRESS ?", (C[0] - 0.45, 0.1, 1.35)), ("LA PROCRASTINATION ?", (C[0] + 0.1, 0.15, 0.85)), ("LES RÊVES ?", (C[0] - 0.35, 0.2, 0.38))]):
     bubble(loc, 0.3 + 0.052 * len(body), 0.3, body, 0.095, 300 + 12 * k)
 
 # =========================================================================== POSTE D : objectif 10 000 (x = 30)
 D = (30, 0, 0)
+backdrop(D[0], 0.35)
 spot((D[0], -2.5, 6), (D[0], 0, 1.4), 1000, 45)
 area((D[0], 2.5, 2.4), (-100, 0, 0), 150, 3, (1, 0.1, 0.08))
 goal = text("10 000", 0.62, (D[0], -0.3, 1.55), 0.1, logo_m)
@@ -348,7 +401,7 @@ bpy.ops.curve.primitive_bezier_circle_add(radius=1.25, location=(D[0], 0, 1.5), 
 arc = bpy.context.object
 arc.data.bevel_depth = 0.035
 arc.data.bevel_resolution = 4
-arc_m = mat("arc", base=(0, 0, 0, 1), emis=RED, emis_strength=6.0)
+arc_m = mat("arc", base=(0, 0, 0, 1), emis=RED, emis_strength=3.5)
 arc.data.materials.append(arc_m)
 kf(arc.data, "bevel_factor_end", 356, 0.0)
 kf(arc.data, "bevel_factor_end", 405, 1.0)
@@ -429,10 +482,10 @@ kf(c3, "location", 151, (0.3, -6.9, 1.35))
 kf(c3, "location", 215, (0.05, -6.3, 1.25))
 cams.append((151, c3))
 # 4 : carrousel
-f4 = empty("vise4", (B[0], 0.3, 1.45))
-c4 = camera("plan4", 28, 5.0, f4)
-kf(c4, "location", 216, (B[0] - 0.25, -4.1, 1.2))
-kf(c4, "location", 275, (B[0] + 0.2, -3.7, 1.3))
+f4 = empty("vise4", (B[0], -1.15, 1.6))
+c4 = camera("plan4", 28, 5.6, f4)
+kf(c4, "location", 216, (B[0] - 0.3, -3.25, 1.3))
+kf(c4, "location", 275, (B[0] + 0.15, -3.0, 1.4))
 cams.append((216, c4))
 # 5 : bulles
 f5 = empty("vise5", (C[0], 0, 1.3))
