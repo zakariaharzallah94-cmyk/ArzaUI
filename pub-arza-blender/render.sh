@@ -4,5 +4,5 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 case "$1" in 1) S=1; E=170 ;; 2) S=171; E=340 ;; 3) S=341; E=510 ;; esac
-blender -b arza.blend -s "$S" -e "$E" -a 2>&1 | grep -E "Fra:[0-9]+ .*Finished|Error" | tail -3
+blender -b arza.blend -s "$S" -e "$E" -a 2>&1 | grep -E "Saved|Error" | tail -3 || true
 echo "ok morceau $1 ($S-$E)"
