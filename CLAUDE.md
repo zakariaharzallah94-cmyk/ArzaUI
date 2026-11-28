@@ -73,6 +73,13 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Autre usage : modéliser de meilleurs décors / objets dans Blender (Python `bpy`) et les exporter en `.glb`
   (`bpy.ops.export_scene.gltf`) pour les charger dans les scènes React Three Fiber (aucun coût de rendu en plus).
 
+## Autres logiciels 3D (demandés le 28/11)
+- **Godot 4.7.2** installé (`godot`, script `tools/install-godot.sh`) : moteur de jeu libre ; utile pour des prototypes
+  interactifs, pas meilleur que Blender pour nos vidéos.
+- **Unreal Engine** : impossible ici (téléchargement Linux derrière un compte Epic, 40–100 Go alors que le disque
+  n'a que quelques Go libres, rendu qui exige une vraie carte graphique). À installer sur le PC de l'utilisateur.
+- **Roblox Studio** : uniquement Windows / macOS (Linux non supporté officiellement), compte Roblox requis : impossible ici.
+
 ## Production quotidienne (demandée par l'utilisateur)
 - Une nouvelle vidéo **chaque jour avant 17h50 (heure de Paris)**, du même style et **meilleure que la précédente**.
   Une tâche programmée relance cette session à 13h14 (Paris) : il faut ~4 h (scène + planche ~1 h, rendu ~2,5–3 h).
