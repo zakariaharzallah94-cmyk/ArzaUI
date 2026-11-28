@@ -140,7 +140,7 @@ export const cameraAt = (f: number): { pos: Vec3; target: Vec3; focus: Vec3; fov
     // Le sommet vide, le drapeau « EXPERT » renversé : la caméra tourne lentement autour.
     const az = lerp(f, [KEY.travel, D.from], [0.55, -0.25]);
     const c: Vec3 = [PEAK_X - 0.2, heightAt(PEAK_X) + 0.5, 0];
-    return { pos: [c[0] + Math.sin(az) * 5.2, c[1] + 1.5, Math.cos(az) * 5.2], target: [c[0], c[1] + 0.3, 0], focus: [PEAK_X - 0.35, heightAt(PEAK_X) + 0.6, 0], fov: 44 };
+    return { pos: [c[0] + Math.sin(az) * 5.2, c[1] + 1.5, Math.cos(az) * 5.2], target: [c[0], heightAt(PEAK_X) + 0.25, 0], focus: [PEAK_X - 0.35, heightAt(PEAK_X) + 0.6, 0], fov: 44 };
   }
   // Il se relève et nous regarde : de face, de quoi lire boutons et bannière.
   const s = springAt(f, D.from, 30);

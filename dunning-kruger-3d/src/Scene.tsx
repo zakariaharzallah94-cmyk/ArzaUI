@@ -155,7 +155,7 @@ const Mountain: React.FC<{ frame: number }> = ({ frame }) => {
         <meshPhysicalMaterial color="#23242c" roughness={0.6} sheen={0.5} sheenColor="#ffffff" clearcoat={0.08} />
       </mesh>
       <mesh geometry={crest}>
-        <meshBasicMaterial color={new THREE.Color(BRAND_RED).multiplyScalar(2.6)} toneMapped={false} />
+        <meshBasicMaterial color={new THREE.Color(BRAND_RED).multiplyScalar(1.35)} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -251,7 +251,7 @@ const Labels: React.FC<{ frame: number }> = ({ frame }) => {
   const pro = springAt(frame, C.from + 6, 14) * (1 - springAt(frame, D.from - 10, 10));
   return (
     <>
-      <GatedHtml id="mont" position={[PEAK_X + 1.05, heightAt(PEAK_X) + 1.0, 0]} visible={stupid > 0.02 && frame < KEY.travel}>
+      <GatedHtml id="mont" position={[PEAK_X + 1.05, heightAt(PEAK_X) + 1.0, 0]} visible={stupid > 0.02 && (frame < KEY.fall - 6 || (frame >= C.from && frame < KEY.travel))}>
         <Tag text="MONT STUPIDE" color={BRAND_RED} s={stupid} size={44} />
       </GatedHtml>
       <GatedHtml id="vallee" position={[VALLEY_X + 0.1, heightAt(VALLEY_X) - 0.55, DEPTH / 2 + 0.2]} visible={doubt > 0.02 && frame < KEY.travel}>
@@ -466,8 +466,8 @@ export const Scene: React.FC = () => {
         ) : null}
       </Shadowed>
       <Dizzy frame={frame} head={head} />
-      <GatedHtml id="doute" position={[ex - 0.05, ey + 2.2, 0]} visible={springAt(frame, KEY.expert + 6, 12) > 0.02 && frame >= KEY.valley && frame < C.from}>
-        <Tag text="?" color="#3a3f52" s={springAt(frame, KEY.expert + 6, 12)} size={60} />
+      <GatedHtml id="doute" position={[ex - 0.42, ey + 1.75, 0.1]} visible={springAt(frame, KEY.expert + 6, 12) > 0.02 && frame >= KEY.valley && frame < C.from}>
+        <Tag text="?" color="#0b8fa6" s={springAt(frame, KEY.expert + 6, 12)} size={84} />
       </GatedHtml>
       <Axes frame={frame} />
       <Labels frame={frame} />
