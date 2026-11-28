@@ -16,9 +16,9 @@
 - Illusion de contrôle (`illusion-controle-3d/`, court-métrage « Ton cerveau te ment » `bouton-controle-3d/`)
 - Biais de l'action (`biais-action-3d/`)
 - Effet Mandela (`effet-mandela-3d/`)
+- Effet Dunning-Kruger (`dunning-kruger-3d/`)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
-1. Effet Dunning-Kruger (le débutant trop sûr de lui, l'expert qui doute)
 2. Coûts irrécupérables (continuer un projet raté « parce qu'on a déjà trop investi »)
 3. Effet de halo (une qualité visible colore tout le reste)
 4. Effet Zeigarnik (les tâches inachevées qui tournent en boucle dans la tête)

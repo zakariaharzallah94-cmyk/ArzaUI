@@ -3,6 +3,16 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Effet Dunning-Kruger (`dunning-kruger-3d/`) — 28/11 (production quotidienne, livrée à 14h36)
+- Mieux qu'hier : idée visuelle forte (la courbe devient le décor : montagne d'argile + crête néon qui se dessine),
+  visages bien exposés (aucune source à < 1 m), pas d'objet flou en premier plan, crête au vrai rouge de marque
+  (néon non tonemappé à ×1,35), relecture par l'agent critique avant le rendu (6/10 -> corrections).
+- Défauts : dans le plan large C, « MONT STUPIDE » et « LA VRAIE EXPERTISE » se chevauchent ; l'expert est un peu
+  coupé à droite dans le plan de la vallée ; extrémités plates du décor visibles dans les plans larges ; sous-titre
+  long qui déborde pendant son « pop » d'entrée (« SOUVENT LEUR »).
+- À faire ensuite : étiquettes placées pour ne jamais se chevaucher dans les plans larges ; prolonger les décors
+  hors cadre ; limiter le « pop » des sous-titres pour les mots longs (taille calculée avec l'échelle d'entrée).
+
 ## Ton cerveau te ment — court-métrage (`bouton-controle-3d/`) — 27/11
 - Mieux : vrai décor (bureau d'architecte, bibliothèque, baie vitrée, ville, pluie et gouttes sur la vitre), rayons de
   lumière et poussière, mises au point par plan, effets sonores séparés placés dans des <Sequence> par plan, silence

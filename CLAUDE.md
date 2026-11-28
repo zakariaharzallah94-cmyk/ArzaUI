@@ -83,6 +83,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Objets / câbles** : rien ne doit passer devant le visage au hook ni pendant les plans clés ; un câble ou un fil
   qui traverse le visage se fait passer par derrière / par le sol ; les antennes et objets au premier plan se raccourcissent.
 - **Flou** : un objet très proche de la caméra (ballon du hook) devient une tache floue → l'éloigner ou le sortir du focus.
+- **Néons** : un matériau émissif rouge avec `toneMapped={false}` et une couleur ×2 ou plus vire à l'orange saumon
+  (bloom) ; garder ×1,2–1,4 pour le vrai `#FF2B2B`.
 - **Auras / hologrammes** (sphère « fresnel » additive) : les garder discrètes une fois l'émotion passée (sinon le
   personnage a l'air transparent). Changement de couleur d'aura : `interpolate` + `Color.lerp`, jamais de saut.
 - **Mouvements** : orbite de caméra autour du sujet plutôt que mélange linéaire de positions (qui traverse le personnage).
