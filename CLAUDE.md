@@ -21,8 +21,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Vérifier une planche d'images clés avant chaque rendu complet ; corriger cadrage et lisibilité.
 
 ## Identité ARZA
-- Couleurs : **rouge et noir** (rouge de marque `#FF2B2B`, fond `#0D0D0D`). Mots-clés en rouge. Rim light cyan `#29E6FF`.
-- Jauge **ROAD TO 1000** aux couleurs rouge et noir, avec le nombre d'abonnés actuel : **178** (à mettre à jour quand l'utilisateur le donne).
+- **Depuis le 30/11 : style « studio premium »** (section plus bas). Palette **selon le sujet** (choix de l'utilisateur) :
+  **Indigo Pop** par défaut, **Nuit & Or** pour les sujets sombres ou dramatiques. Mots-clés sur une pastille de la
+  couleur d'accent de la palette. (Jusqu'au 29/11 : rouge `#FF2B2B` et noir `#0D0D0D` — ne plus l'utiliser.)
+- Jauge **ROAD TO 1000** (version « verre » aux couleurs de la palette), avec le nombre d'abonnés actuel : **178** (à mettre à jour quand l'utilisateur le donne).
 - Fin standard : 2 boutons `<Html>` (1 = rouge, 2 = blanc), bannière rouge avec reflet (texte donné par le brief,
   par défaut « ABONNE-TOI POUR PIRATER TON CERVEAU 🧠 »), jauge qui démarre ~1 s après « Et toi ? ».
 - Pas de glitch, pas de flash agressif, pas de violence montrée. **Exception** : si le brief demande un glitch,
@@ -124,8 +126,12 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Motion design 2D : police Outfit 800/900, titre qui monte derrière un masque + soulignement tracé à la main,
   sous-titres mot par mot avec mot-clé sur une pastille de la couleur d'accent, jauge « verre » (dégradé, compteur,
   bouton qui se valide), ouverture en cercle.
-- Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Palette choisie : à confirmer par
-  l'utilisateur** (recommandation : Indigo Pop). Les sujets sombres peuvent prendre Nuit & Or.
+- Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
+  sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
+- Pour la vidéo du jour : partir de `couts-irrecuperables-3d/` pour la chaîne (align-dyn, render-3d, finish, assemble,
+  make-audio, Composition à <Sequence>) et remplacer la scène par le studio de `studio-premium/` (Studio, theme, ClayV2),
+  les sous-titres par ceux à pastille (police Outfit) et la jauge par la jauge « verre ». Les décors restent possibles
+  (posés dans le studio, aux couleurs de la palette).
 
 ## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
 - Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,
