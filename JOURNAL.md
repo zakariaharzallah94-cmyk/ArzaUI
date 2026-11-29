@@ -3,7 +3,7 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
-## L'effet de halo (`effet-halo-3d/`) — préparée le 29/11 au soir pour le 30/11 (1re vidéo « studio premium », Indigo Pop)
+## L'effet de halo (`effet-halo-3d/`) — préparée le 29/11 au soir pour le 30/11, livrée le 30/11 à 0h27 (1re vidéo « studio premium », Indigo Pop, 26,7 s, −14,3 LUFS)
 - Mieux : nouveau style complet (studio cyclo indigo, éclairage photo produit, personnages v2 très expressifs, auréole
   dorée avec bloom), moment « tout devient doré » (le studio entier passe à l'or), l'or qui « déteint » sur A (sweat,
   pantalon, baskets), motion design 2D **accroché aux personnages** (projection 3D -> écran : cartes, bulles, badges,
