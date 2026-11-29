@@ -128,10 +128,16 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   bouton qui se valide), ouverture en cercle.
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
-- Pour la vidéo du jour : partir de `couts-irrecuperables-3d/` pour la chaîne (align-dyn, render-3d, finish, assemble,
-  make-audio, Composition à <Sequence>) et remplacer la scène par le studio de `studio-premium/` (Studio, theme, ClayV2),
-  les sous-titres par ceux à pastille (police Outfit) et la jauge par la jauge « verre ». Les décors restent possibles
-  (posés dans le studio, aux couleurs de la palette).
+- **Projet modèle du style premium : `effet-halo-3d/`** (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+  puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
+  `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../effet-halo-3d/node_modules node_modules`.
+- Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
+  (Overlay.tsx) place l'élément, l'agrandit selon la distance et le garde à 36 px des bords (`w` = largeur estimée).
+  Vérifier les positions avant le rendu (script de projection) : rien dans les 25 % du haut (sous-titres) ni sous 75 %.
+- Sous-titres : un mot-clé de plusieurs mots (*EFFET DE HALO*) reste en un seul groupe et une seule pastille ;
+  la ponctuation finale orpheline (« : », « . ») est retirée ; le mot reste blanc à contour tant que la pastille s'ouvre.
+- Deux personnages côte à côte en vertical : à ~0,8 m l'un de l'autre, caméra à 3,7–4 m (fov 44), bras écartés ≤ 0,32 m.
+- Les décors restent possibles (posés dans le studio, aux couleurs de la palette).
 
 ## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
 - Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,

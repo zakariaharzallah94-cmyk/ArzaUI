@@ -18,9 +18,9 @@
 - Effet Mandela (`effet-mandela-3d/`)
 - Effet Dunning-Kruger (`dunning-kruger-3d/`)
 - Coûts irrécupérables (`couts-irrecuperables-3d/`, brief de l'utilisateur : l'escalator qui descend)
+- Effet de halo (`effet-halo-3d/`, 1re vidéo du style studio premium)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
-3. Effet de halo (une qualité visible colore tout le reste)
 4. Effet Zeigarnik (les tâches inachevées qui tournent en boucle dans la tête)
 5. Biais du survivant (on ne voit que ceux qui ont réussi)
 6. Effet d'ancrage (le premier chiffre entendu fixe tout)

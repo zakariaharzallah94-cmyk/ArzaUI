@@ -3,6 +3,18 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## L'effet de halo (`effet-halo-3d/`) — préparée le 29/11 au soir pour le 30/11 (1re vidéo « studio premium », Indigo Pop)
+- Mieux : nouveau style complet (studio cyclo indigo, éclairage photo produit, personnages v2 très expressifs, auréole
+  dorée avec bloom), moment « tout devient doré » (le studio entier passe à l'or), l'or qui « déteint » sur A (sweat,
+  pantalon, baskets), motion design 2D **accroché aux personnages** (projection 3D -> écran : cartes, bulles, badges,
+  pastilles qui suivent la caméra et ne sortent jamais du cadre), sous-titres Outfit avec mot-clé sur pastille (mots-clés
+  de plusieurs mots regroupés), musique pop douce baissée sous la voix + bruitages (pop, scintillement, ding, « uh-oh »),
+  fin variée (3 angles), critique 7/10 -> corrections appliquées avant le rendu.
+- Défauts : voix de secours (piper) — ElevenLabs toujours à 36 crédits ; quelques groupes de sous-titres très courts
+  (« C'EST », « SUR », « SAIS » : 5–7 images) ; le plan « golden » garde un léger effet filtre jaune.
+- À faire ensuite : garder ce niveau ; pour les mots isolés très courts, les rattacher au groupe suivant dans `align-dyn.py` ;
+  essayer un décor léger posé dans le studio quand le sujet s'y prête (objets en pâte brillante aux couleurs de la palette).
+
 ## Coûts irrécupérables (`couts-irrecuperables-3d/`) — 29/11 (dernière vidéo en rouge et noir)
 - Mieux : un vrai décor (parc d'attractions abandonné : grande roue, manège sous bâche, guirlandes à moitié mortes,
   flaques), un accessoire qui raconte l'histoire (le ticket « N° 000178 » qu'il serre puis lâche), un escalator qui
