@@ -17,9 +17,9 @@
 - Biais de l'action (`biais-action-3d/`)
 - Effet Mandela (`effet-mandela-3d/`)
 - Effet Dunning-Kruger (`dunning-kruger-3d/`)
+- Coûts irrécupérables (`couts-irrecuperables-3d/`, brief de l'utilisateur : l'escalator qui descend)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
-2. Coûts irrécupérables (continuer un projet raté « parce qu'on a déjà trop investi »)
 3. Effet de halo (une qualité visible colore tout le reste)
 4. Effet Zeigarnik (les tâches inachevées qui tournent en boucle dans la tête)
 5. Biais du survivant (on ne voit que ceux qui ont réussi)
