@@ -106,8 +106,26 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   personnage a l'air transparent). Changement de couleur d'aura : `interpolate` + `Color.lerp`, jamais de saut.
 - **Mouvements** : orbite de caméra autour du sujet plutôt que mélange linéaire de positions (qui traverse le personnage).
 - **Durée de rendu** : ~2 h en tout ; prévenir l'utilisateur de l'attente et donner des nouvelles.
+- **Visages** : une douce lumière de face (point chaud #ffd2b0 à ~1,2 m devant la tête) évite les visages colorés
+  par les néons ; inserts de main : caméra à > 1 m avec focale serrée (de près, le bras devient une grosse forme floue).
+- **Disque / git** : il n'y a pas de `node_modules` à versionner — `.gitignore` à la racine (node_modules/, out/) ; ne jamais
+  faire `git add` d'un nouveau dossier sans vérifier. Après livraison, supprimer `out/couche-textes.mov` et `out/part*.mp4`.
 - **Brief ambigu** (ex. « JE SUIS RESTÉ AU CENTRE » alors qu'il a plongé) : choisir l'interprétation la plus claire
   à l'écran (ici : repère cyan là où il était) et le dire en une phrase à la livraison.
+
+## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
+- La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,
+  projet d'essai `studio-premium/` (à copier comme modèle pour la 3D : `src/Studio.tsx`, `src/theme.ts`, `src/components/ClayV2.tsx`).
+- Studio : fond arrondi (cyclo, pas d'horizon), halo peint derrière le personnage, softbox chaude qui projette des
+  ombres douces, grand panneau de face (RectAreaLight), contre-jours colorés, ombres de contact (`ContactShadows`),
+  tone mapping NEUTRAL (couleurs fidèles), bloom léger, formes 3D brillantes qui flottent (motion design).
+- Personnage v2 (`ClayV2`) : cheveux, oreilles, nez, joues, yeux avec reflet, sweat à capuche (cordons, écusson), mains
+  avec pouce, baskets. Même cinématique inverse que `Clay`.
+- Motion design 2D : police Outfit 800/900, titre qui monte derrière un masque + soulignement tracé à la main,
+  sous-titres mot par mot avec mot-clé sur une pastille de la couleur d'accent, jauge « verre » (dégradé, compteur,
+  bouton qui se valide), ouverture en cercle.
+- Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Palette choisie : à confirmer par
+  l'utilisateur** (recommandation : Indigo Pop). Les sujets sombres peuvent prendre Nuit & Or.
 
 ## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
 - Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,

@@ -3,6 +3,17 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Coûts irrécupérables (`couts-irrecuperables-3d/`) — 29/11 (dernière vidéo en rouge et noir)
+- Mieux : un vrai décor (parc d'attractions abandonné : grande roue, manège sous bâche, guirlandes à moitié mortes,
+  flaques), un accessoire qui raconte l'histoire (le ticket « N° 000178 » qu'il serre puis lâche), un escalator qui
+  descend en continu (marches, mains courantes qui défilent), une révélation par la lumière (silence, « ding », la porte
+  chaude s'allume juste à côté), lumière de face douce sur les visages (fini les visages tout rouges), critique de la
+  planche appliquée avant le rendu (têtes hors de la zone des sous-titres, inserts lisibles), 21 plans.
+- Défauts : voix de secours (piper) car ElevenLabs n'a plus que 36 crédits ; l'insert « main sur la rampe » reste
+  moyen (bras très présent) ; la tête vue de dos, éclairée par la lune, paraît blanche en plongée (révélation).
+- À faire ensuite : passer au nouveau style « studio premium » (`studio-premium/`, demandé par l'utilisateur le 29/11) ;
+  inserts de main : caméra à plus de 1 m avec focale serrée plutôt que tout près ; recharger ElevenLabs.
+
 ## Pub ARZA — 3D Blender (`pub-arza-blender/`) — 28/11
 - Mieux : premier vrai rendu Blender / Cycles (lumière volumétrique, reflets sur sol laqué, cerveau à sillons lumineux,
   logo ARZA 3D avec balayage de lumière), 7 plans calés sur la voix, carrousel des vraies vidéos de la chaîne,
