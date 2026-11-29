@@ -166,7 +166,7 @@ out["anchors"] = [
     [S["c7"]["from"], 440],  # silence 0,5 s, « ding » : la sortie s'allume, juste à côté
     [S["c7"]["to"], 540],
     [S["c8"]["from"], 548],  # « lâche prise » : il lâche la rampe et le ticket
-    [at("c8", "prise"), 566],
+    [S["c8"]["from"] + 12, 566],
     [S["c8"]["to"], 596],
     [S["c9"]["from"], 604],  # il passe la porte du côté de la sortie ; bannière
     [duration, 750],

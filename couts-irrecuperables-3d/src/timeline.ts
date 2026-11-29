@@ -236,32 +236,32 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     case 'wideFront': {
       // Plan d'ensemble, en contre-plongée depuis le bas : l'escalator immense, lui au milieu, l'enseigne en haut.
       const c = slope(heroS(f) + 2.6);
-      return { pos: mix3([0.8, c[1] + 1.55, c[2]], [0.65, c[1] + 1.45, c[2] + 0.15], u), target: [0, hp[1] + 1.45, hp[2] + 0.5], focus: head, fov: 50, range: 2.2 };
+      return { pos: mix3([0.5, c[1] + 1.45, c[2]], [0.4, c[1] + 1.38, c[2] + 0.15], u), target: [0, hp[1] + 1.3, hp[2] + 0.3], focus: head, fov: 42, range: 2.2 };
     }
     case 'ticket': {
       // Insert : la main gauche qui serre le ticket déchiré.
-      const hand: Vec3 = [hp[0] + 0.24, hp[1] + 1.08, hp[2] - 0.16];
-      return { pos: mix3([hand[0] + 0.78, hand[1] + 0.22, hand[2] - 0.72], [hand[0] + 0.72, hand[1] + 0.2, hand[2] - 0.66], u), target: [hand[0], hand[1] + 0.05, hand[2] + 0.05], focus: hand, fov: 36, range: 0.5 };
+      const tk: Vec3 = [hp[0] + 0.3, hp[1] + 1.12, hp[2] - 0.23];
+      return { pos: mix3([tk[0] + 0.13, tk[1] + 0.12, tk[2] - 0.38], [tk[0] + 0.12, tk[1] + 0.11, tk[2] - 0.34], u), target: tk, focus: tk, fov: 30, range: 0.15 };
     }
     case 'sideRun':
       // De profil, à travers la vitre de la balustrade : il court, les marches défilent vers le bas.
-      return { pos: mix3([2.7, hp[1] + 1.15, hp[2] + 0.2], [2.55, hp[1] + 1.1, hp[2] + 0.05], u), target: [0, hp[1] + 0.95, hp[2] - 0.1], focus: chest, fov: 46, range: 1.6 };
+      return { pos: mix3([2.7, hp[1] + 1.15, hp[2] + 0.2], [2.55, hp[1] + 1.1, hp[2] + 0.05], u), target: [0, hp[1] + 1.35, hp[2] - 0.1], focus: chest, fov: 46, range: 1.6 };
     case 'feet':
       // Au ras des marches : ses pieds, les marches qui descendent.
       return { pos: mix3([0.35, hp[1] + 0.34, hp[2] + 1.15], [0.3, hp[1] + 0.32, hp[2] + 1.0], u), target: [0, hp[1] + 0.3, hp[2] - 0.15], focus: [0, hp[1] + 0.2, hp[2]], fov: 48, range: 0.8 };
     case 'highWide':
       // Plongée, très large : il est minuscule dans le parc abandonné.
-      return { pos: mix3([-4.6, 7.2, 3.2], [-4.3, 7.0, 2.9], u), target: [0.2, 1.2, -1.6], focus: chest, fov: 46, range: 6 };
+      return { pos: mix3([-4.6, 7.2, 3.2], [-4.3, 7.0, 2.9], u), target: [0, hp[1] + 1.0, hp[2]], focus: chest, fov: 46, range: 6 };
     case 'backTrack': {
       // Travelling arrière : la caméra recule devant lui (en haut de la pente), son visage paniqué.
       const back = mixN(1.25, 2.15, u);
       const cs = heroS(f) + back;
       const p = slope(cs);
-      return { pos: [0.18, p[1] + 1.55, p[2]], target: [0, head[1] - 0.12, head[2]], focus: head, fov: 42, range: 1.2 };
+      return { pos: [0.18, p[1] + 1.55, p[2]], target: [0, head[1] + 0.05, head[2]], focus: head, fov: 42, range: 1.2 };
     }
     case 'sink':
       // De côté, plus bas : il recule malgré lui par rapport à la balustrade.
-      return { pos: mix3([-2.7, hp[1] + 1.15, hp[2] - 0.7], [-2.6, hp[1] + 1.1, hp[2] - 0.55], u), target: [0, hp[1] + 1.05, hp[2] + 0.1], focus: chest, fov: 48, range: 1.5 };
+      return { pos: mix3([-2.7, hp[1] + 1.15, hp[2] - 0.7], [-2.6, hp[1] + 1.1, hp[2] - 0.55], u), target: [0, hp[1] + 1.45, hp[2] + 0.1], focus: chest, fov: 48, range: 1.5 };
     case 'faceClose': {
       // Gros plan : sueur, lumière rouge de l'enseigne.
       const c = slope(heroS(f) + 1.55);
@@ -270,12 +270,12 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     case 'orbitWide': {
       // Orbite lente de trois quarts : l'escalator, l'enseigne « ENCORE UN TOUR ».
       const az = mixN(-0.5, -0.32, u);
-      return { pos: orbit([0, 0, hp[2]], 5.0, az, hp[1] + 2.4), target: [0.3, hp[1] + 1.9, hp[2] - 2.8], focus: chest, fov: 50, range: 3 };
+      return { pos: orbit([0, 0, hp[2]], 5.0, az, hp[1] + 2.4), target: [0.2, hp[1] + 1.1, hp[2] - 1.2], focus: chest, fov: 50, range: 3 };
     }
     case 'macroHand': {
       // Macro : la main droite crispée sur la rampe en caoutchouc qui glisse.
-      const hand: Vec3 = [-0.56, hp[1] + 1.02, hp[2] - 0.06];
-      return { pos: mix3([hand[0] - 0.95, hand[1] + 0.3, hand[2] - 0.55], [hand[0] - 0.9, hand[1] + 0.28, hand[2] - 0.5], u), target: [hand[0] + 0.05, hand[1] + 0.02, hand[2]], focus: hand, fov: 34, range: 0.45 };
+      const hand: Vec3 = [-0.6, hp[1] + 1.1, hp[2] - 0.06];
+      return { pos: mix3([hand[0] - 1.3, hand[1] + 0.35, hand[2] - 1.0], [hand[0] - 1.22, hand[1] + 0.33, hand[2] - 0.94], u), target: [hand[0] + 0.2, hand[1] + 0.3, hand[2]], focus: hand, fov: 36, range: 0.7 };
     }
     case 'faceFront': {
       const c = slope(heroS(f) + 2.0);
@@ -283,17 +283,17 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     }
     case 'behindLow':
       // Depuis le bas, derrière lui : la pente interminable devant lui.
-      return { pos: mix3([0.15, hp[1] + 0.75, hp[2] + 2.0], [0.12, hp[1] + 0.72, hp[2] + 1.8], u), target: [0, hp[1] + 1.8, hp[2] - 3.0], focus: chest, fov: 50, range: 2.5 };
+      return { pos: mix3([0.15, hp[1] + 0.75, hp[2] + 2.0], [0.12, hp[1] + 0.72, hp[2] + 1.8], u), target: [0, hp[1] + 2.2, hp[2] - 3.0], focus: chest, fov: 50, range: 2.5 };
     case 'still':
       // Silence : de profil, il s'arrête, essoufflé ; la sortie encore dans le noir.
-      return { pos: [3.6, PLAT_Y + 1.45, GATE_Z + 1.2], target: [0.4, PLAT_Y + 1.1, GATE_Z - 0.2], focus: chest, fov: 46, range: 1.6 };
+      return { pos: [2.5, PLAT_Y + 1.7, GATE_Z - 2.3], target: [0, hp[1] + 1.4, hp[2]], focus: head, fov: 44, range: 1.4 };
     case 'reveal':
       // La sortie s'allume : plan large côté palier, la lumière chaude, le portillon qui s'ouvre.
       // Plongée dans son dos, le long du palier : lui en bas, le portillon qui s'ouvre, la porte éclairée en haut.
-      return { pos: mix3([-1.35, hp[1] + 3.2, GATE_Z + 0.4], [-1.2, hp[1] + 3.0, GATE_Z + 0.35], u), target: [2.7, PLAT_Y + 0.45, GATE_Z], focus: [1.2, PLAT_Y + 0.6, GATE_Z], fov: 50, range: 3.5 };
+      return { pos: mix3([-2.45, hp[1] + 3.0, GATE_Z + 0.35], [-2.3, hp[1] + 2.9, GATE_Z + 0.3], u), target: [2.7, PLAT_Y + 1.6, GATE_Z], focus: [2.5, PLAT_Y + 1.2, GATE_Z], fov: 50, range: 5 };
     case 'overShoulder':
       // Contre-plongée depuis le palier : lui, encadré par le portillon ouvert, dans la lumière chaude.
-      return { pos: mix3([1.75, PLAT_Y + 0.5, GATE_Z - 1.1], [1.65, PLAT_Y + 0.52, GATE_Z - 1.0], u), target: [0.05, PLAT_Y + 1.3, GATE_Z + 0.05], focus: chest, fov: 48, range: 1.5 };
+      return { pos: mix3([1.8, PLAT_Y + 0.62, GATE_Z + 0.08], [1.7, PLAT_Y + 0.64, GATE_Z + 0.05], u), target: [0, PLAT_Y + 1.65, GATE_Z], focus: head, fov: 46, range: 1.2 };
     case 'faceWarm':
       // Son visage éclairé par la lumière chaude : il comprend.
       return { pos: [head[0] + 0.85, head[1] + 0.02, head[2] - 0.72], target: [head[0], head[1] + 0.02, head[2]], focus: head, fov: 38, range: 0.6 };
@@ -304,7 +304,7 @@ const shotCam = (id: ShotId, t: number, len: number, f: number): Cam => {
     }
     case 'stepOut':
       // Il passe le portillon : plan moyen depuis le palier.
-      return { pos: mix3([3.4, PLAT_Y + 1.5, GATE_Z - 1.6], [3.3, PLAT_Y + 1.48, GATE_Z - 1.4], u), target: [0.9, PLAT_Y + 1.05, GATE_Z], focus: chest, fov: 46, range: 1.6 };
+      return { pos: mix3([3.4, PLAT_Y + 1.5, GATE_Z - 1.6], [3.3, PLAT_Y + 1.48, GATE_Z - 1.4], u), target: [0.9, PLAT_Y + 1.5, GATE_Z], focus: chest, fov: 46, range: 1.6 };
     case 'cta':
     case 'cta2': {
       // Fin : face à lui, dans la lumière chaude ; derrière lui, l'escalator rouge qu'il a quitté.

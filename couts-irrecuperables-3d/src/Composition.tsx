@@ -72,7 +72,7 @@ const Intro: React.FC = () => {
         </div>
       ) : null}
       {/* Flash blanc d'une seule image */}
-      <AbsoluteFill style={{ backgroundColor: '#fff', opacity: frame === 0 ? 0.92 : 0 }} />
+      <AbsoluteFill style={{ backgroundColor: '#fff', opacity: lerp(frame, [0, 3], [0.6, 0]) }} />
     </AbsoluteFill>
   );
 };

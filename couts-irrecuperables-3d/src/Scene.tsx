@@ -139,7 +139,7 @@ const useTextures = () =>
     const neon = canvasTex(1024, 256, (ctx) => {
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, 1024, 256);
-      ctx.font = '900 150px Inter, sans-serif';
+      ctx.font = '900 112px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.shadowColor = BRAND_RED;
@@ -240,7 +240,7 @@ varying vec3 vDir;
 void main() {
   float h = clamp(vDir.y, -0.1, 1.0);
   vec3 top = vec3(0.012, 0.014, 0.026);
-  vec3 hor = vec3(0.075, 0.03, 0.038);
+  vec3 hor = vec3(0.12, 0.045, 0.06);
   vec3 c = mix(hor, top, smoothstep(0.0, 0.45, h));
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -310,7 +310,7 @@ const bulbOn = (i: number, vf: number) => {
 
 const FerrisWheel: React.FC<{ vf: number }> = ({ vf }) => {
   const R = 8.5;
-  const C: Vec3 = [-9.5, 10.2, -26];
+  const C: Vec3 = [-7.5, 9.2, -19];
   return (
     <group position={C}>
       <mesh>
@@ -337,7 +337,7 @@ const FerrisWheel: React.FC<{ vf: number }> = ({ vf }) => {
             </group>
             {[0.25, 0.5, 0.75].map((q) => (
               <group key={q} position={[Math.cos(a + (q * Math.PI * 2) / 16) * (R + 0.18), Math.sin(a + (q * Math.PI * 2) / 16) * (R + 0.18), 0.1]}>
-                <Bulb on={bulbOn(k * 3 + q * 4, vf) * 0.8} r={0.11} />
+                <Bulb on={bulbOn(k * 3 + q * 4, vf) * 1.3} r={0.12} />
               </group>
             ))}
           </group>
@@ -436,7 +436,7 @@ const StringLights: React.FC<{ vf: number }> = ({ vf }) => {
           const on = bulbOn(li * 20 + k, vf);
           return (
             <group key={`${li}-${k}`} position={[A[0] + (B[0] - A[0]) * t, H - 0.1 - sag, A[2] + (B[2] - A[2]) * t]}>
-              <Bulb on={on * 0.9} r={0.07} />
+              <Bulb on={on * 1.25} r={0.075} />
             </group>
           );
         });
@@ -570,7 +570,7 @@ const Escalator: React.FC<{ f: number; vf: number; tx: Tx; p: number }> = ({ f, 
   // L'enseigne grésille un peu pendant la panique (jamais de flash).
   const flick = p > 0.3 && hash(Math.floor(vf / 2) * 7 + 3) > 0.8 ? 0.55 : 1;
   const signZ = TOP[2] - 1.1;
-  const signY = TOP[1] + 2.45;
+  const signY = TOP[1] + 1.9;
   return (
     <>
       {/* Caisson sous les marches */}
@@ -598,18 +598,18 @@ const Escalator: React.FC<{ f: number; vf: number; tx: Tx; p: number }> = ({ f, 
         </mesh>
       ))}
       {/* Portique et enseigne « ENCORE UN TOUR » */}
-      {[-1.15, 1.15].map((x) => (
-        <mesh key={x} position={[x, TOP[1] + 1.4, signZ]}>
-          <boxGeometry args={[0.12, 2.8, 0.12]} />
+      {[-0.85, 0.85].map((x) => (
+        <mesh key={x} position={[x, TOP[1] + 1.1, signZ]}>
+          <boxGeometry args={[0.1, 2.2, 0.1]} />
           <Iron />
         </mesh>
       ))}
       <mesh position={[0, signY, signZ - 0.05]}>
-        <boxGeometry args={[2.5, 0.64, 0.08]} />
+        <boxGeometry args={[1.8, 0.48, 0.08]} />
         <meshStandardMaterial color="#0c0c0e" roughness={0.6} />
       </mesh>
       <mesh position={[0, signY, signZ]}>
-        <planeGeometry args={[2.32, 0.58]} />
+        <planeGeometry args={[1.62, 0.405]} />
         <meshStandardMaterial map={tx.neon} emissiveMap={tx.neon} emissive="#ffffff" emissiveIntensity={1.3 * flick} transparent toneMapped={false} color="#000" />
       </mesh>
       <pointLight position={[0, signY - 0.3, signZ + 0.6]} color={BRAND_RED} intensity={(2 + 3 * p) * flick} distance={9} decay={1.6} />
@@ -755,7 +755,7 @@ const Dust: React.FC<{ vf: number; tx: Tx; warm: number }> = ({ vf, tx, warm }) 
 
 const TAN = Math.tan(THETA);
 
-const heroPose = (f: number): ClayPose => {
+const heroPose = (f: number, holdTicket = false): ClayPose => {
   const ph = runPhase(f);
   const r = running(f);
   const p = panic(f);
@@ -774,10 +774,10 @@ const heroPose = (f: number): ClayPose => {
   const rFoot = foot(1, ph + Math.PI);
   // Bras : balancier opposé aux jambes ; la main droite agrippe la rampe pendant la panique.
   const swing = (0.18 * r + 0.1 * walk) * Math.sin(ph);
-  const lHand = v(-0.24, 1.02 + 0.06 * r, 0.16 - swing);
+  const lHand = v(-0.24, 1.02 + 0.06 * r, 0.16 - (holdTicket ? 0 : swing));
   const grab = f >= KEY.grab && f < KEY.release ? springAt(f, KEY.grab, 6) * (1 - springAt(f, KEY.release, 8)) : 0;
   const rFree = v(0.24, 1.02 + 0.06 * r, 0.16 + swing);
-  const rRail = v(0.56, 1.02, 0.06);
+  const rRail = v(0.6, 1.1, 0.06);
   const rHand = rFree.clone().lerp(rRail, grab);
   // Le ticket : la main gauche s'ouvre à « lâche prise » (elle s'écarte un peu).
   const drop = springAt(f, KEY.drop, 10);
@@ -820,8 +820,8 @@ const Ticket: React.FC<{ f: number; pose: ClayPose; tx: Tx }> = ({ f, pose, tx }
   // Position de départ (repère monde) : main gauche au moment du lâcher.
   const start: Vec3 = [pos[0] + 0.26, pos[1] + 1.0, pos[2] - 0.2];
   const t = f - KEY.drop;
-  const FALL = 18;
-  const sLand = heroS(KEY.drop) - 0.2;
+  const FALL = 26;
+  const sLand = heroS(KEY.drop) + 0.05;
   const land = slope(sLand);
   const landY = land[1] + RISE + 0.005;
   let p: Vec3;
@@ -853,7 +853,7 @@ const Banner: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
   const ban = springAt(f, KEY.banner, 18);
   const shine = ((f - KEY.banner) * 0.025) % 1.6;
   const shot = shotAt(vf).id;
-  const at: Vec3 = [ARRIVE_X + 0.45, PLAT_Y + 0.95, GATE_Z];
+  const at: Vec3 = [ARRIVE_X + 0.45, PLAT_Y + 1.1, GATE_Z];
   return (
     <GatedHtml id="banniere" position={at} visible={ban > 0.001 && (shot === 'cta' || shot === 'cta2')}>
       <div
@@ -897,10 +897,10 @@ export const Scene: React.FC = () => {
   const shot = shotAt(vf).id;
   const p = panic(f);
   const L = exitLight(f);
-  const pose = heroPose(f);
+  const pose = heroPose(f, shot === 'ticket');
   const { pos, rotY } = heroPlacement(f);
   const sweat = window01(f, 230, 250, KEY.drop, KEY.drop + 20);
-  const behind = shot === 'behindLow' || shot === 'overShoulder' || shot === 'sideRun' ? 1 : 0;
+  const behind = ['behindLow', 'orbitWide', 'reveal', 'feet', 'highWide', 'sideRun', 'wideFront'].includes(shot) ? 1 : 0;
   const head: Vec3 = [pos[0], pos[1] + 0.9 + 0.8 * Math.cos(pose.lean ?? 0), pos[2]];
   const fwd = 0.8 * Math.sin(pose.lean ?? 0);
 
@@ -908,7 +908,7 @@ export const Scene: React.FC = () => {
     <ThreeCanvas width={width} height={height} camera={CAMERA_PROPS} gl={GL_PROPS} dpr={DPR} shadows>
       <CameraRig cam={cameraVideo} />
       <color attach="background" args={[BG]} />
-      <fog attach="fog" args={['#0a0a10', 12, 62]} />
+      <fog attach="fog" args={['#0c0b12', 14, 75]} />
       <Sky />
       <Moon tx={tx} />
 
@@ -916,10 +916,10 @@ export const Scene: React.FC = () => {
       <ambientLight intensity={0.05} color="#9fb3ff" />
       <hemisphereLight args={['#33406a', '#120c0c', 0.5]} />
       <spotLight
-        position={[-7, 13, 7]}
+        position={[-7, 13, -5]}
         angle={0.45}
         penumbra={0.6}
-        intensity={420}
+        intensity={280}
         distance={40}
         decay={1.6}
         color="#9db4ff"
@@ -931,12 +931,12 @@ export const Scene: React.FC = () => {
         shadow-radius={3}
       />
       {/* Projecteur zénithal sur le héros (rouge pendant la panique, éteint quand la sortie s'allume) */}
-      <spotLight position={[pos[0], pos[1] + 4.2, pos[2] + 0.4]} angle={0.42} penumbra={0.8} intensity={(18 + 8 * p) * (1 - 0.9 * L)} distance={8} decay={1.6} color={new THREE.Color('#d9e2ff').lerp(new THREE.Color('#ff4a4a'), p * 0.45)} target-position={[pos[0], pos[1], pos[2]]} />
+      <spotLight position={[pos[0], pos[1] + 4.2, pos[2] + 0.4]} angle={0.42} penumbra={0.8} intensity={(18 + 8 * p) * (1 - 0.9 * L) * (1 - 0.55 * behind)} distance={8} decay={1.6} color={new THREE.Color('#d9e2ff').lerp(new THREE.Color('#ff4a4a'), p * 0.45)} target-position={[pos[0], pos[1], pos[2]]} />
       {/* Douce lumière de face sur le visage (peau naturelle, pas toute rouge) */}
-      <pointLight position={[head[0] + Math.sin(rotY) * 1.2, head[1] + 0.35, head[2] + Math.cos(rotY) * 1.2]} color="#ffe6d0" intensity={1.8 * (1 - 0.5 * L)} distance={2.6} decay={2} />
+      <pointLight position={[head[0] + Math.sin(rotY) * 1.2, head[1] + 0.35, head[2] + Math.cos(rotY) * 1.2]} color="#ffd2b0" intensity={2.1 * (1 - 0.5 * L)} distance={2.6} decay={2} />
       {/* Contre-jour cyan (atténué quand la caméra est derrière lui) */}
-      <pointLight position={[pos[0] - 1.0, pos[1] + 1.9, pos[2] + 1.0]} color={CYAN} intensity={(2.2 - 1.2 * behind) * (1 - 0.6 * L)} distance={2.6} decay={2} />
-      <pointLight position={[pos[0] + 1.0, pos[1] + 1.7, pos[2] + 1.0]} color={CYAN} intensity={(1.4 - 0.8 * behind) * (1 - 0.6 * L)} distance={2.4} decay={2} />
+      <pointLight position={[pos[0] - 1.0, pos[1] + 1.9, pos[2] + 1.0]} color={CYAN} intensity={2.2 * (1 - 0.7 * behind) * (1 - 0.6 * L)} distance={2.6} decay={2} />
+      <pointLight position={[pos[0] + 1.0, pos[1] + 1.7, pos[2] + 1.0]} color={CYAN} intensity={1.4 * (1 - 0.7 * behind) * (1 - 0.6 * L)} distance={2.4} decay={2} />
       {/* Réverbères du parc (un qui grésille) */}
       <pointLight position={[-6.5, 4.0, -6]} color="#ffb066" intensity={6} distance={9} decay={1.8} />
       <pointLight position={[7.2, 4.0, -5]} color="#ffb066" intensity={4 * (hash(Math.floor(vf / 4) * 3) > 0.25 ? 1 : 0.4)} distance={8} decay={1.8} />
