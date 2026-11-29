@@ -1,0 +1,411 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 117
+  },
+  "c2": {
+   "from": 122,
+   "to": 224
+  },
+  "c3": {
+   "from": 229,
+   "to": 316
+  },
+  "c4": {
+   "from": 321,
+   "to": 414
+  },
+  "c5": {
+   "from": 419,
+   "to": 518
+  },
+  "c6": {
+   "from": 523,
+   "to": 609
+  },
+  "c7": {
+   "from": 614,
+   "to": 722
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 32,
+   "text": "TU LE TROUVES",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 32,
+   "to": 60,
+   "text": "*INTELLIGENT.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 73,
+   "to": 93,
+   "text": "IL N'A ENCORE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 93,
+   "to": 122,
+   "text": "*RIEN* *DIT.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 122,
+   "to": 131,
+   "text": "UN BEAU",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 131,
+   "to": 146,
+   "text": "*SOURIRE,*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 146,
+   "to": 154,
+   "text": "DE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 154,
+   "to": 173,
+   "text": "*L'ASSURANCE…* ET",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 173,
+   "to": 194,
+   "text": "TON CERVEAU LUI",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 194,
+   "to": 208,
+   "text": "COLLE UNE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 208,
+   "to": 229,
+   "text": "*AURÉOLE.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 229,
+   "to": 254,
+   "text": "*INTELLIGENT,*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 254,
+   "to": 268,
+   "text": "*HONNÊTE,*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 268,
+   "to": 290,
+   "text": "*COMPÉTENT* :",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 290,
+   "to": 301,
+   "text": "TOUT DEVIENT",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 301,
+   "to": 321,
+   "text": "*DORÉ.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 321,
+   "to": 345,
+   "text": "*MÊME* *RÉPONSE,*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 345,
+   "to": 377,
+   "text": "SANS LE SOURIRE…",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 377,
+   "to": 396,
+   "text": "ET LÀ,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 396,
+   "to": 419,
+   "text": "TU *DOUTES.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 419,
+   "to": 432,
+   "text": "C'EST *L'EFFET*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 432,
+   "to": 459,
+   "text": "*DE* *HALO* :",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 459,
+   "to": 470,
+   "text": "UNE SEULE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 470,
+   "to": 489,
+   "text": "QUALITÉ DÉTEINT",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 489,
+   "to": 508,
+   "text": "SUR *TOUT* *LE*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 508,
+   "to": 523,
+   "text": "*RESTE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 523,
+   "to": 538,
+   "text": "AVANT DE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 538,
+   "to": 555,
+   "text": "*JUGER,*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 555,
+   "to": 570,
+   "text": "DEMANDE-TOI :",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 570,
+   "to": 592,
+   "text": "QU'EST-CE QUE JE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 592,
+   "to": 597,
+   "text": "SAIS",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 597,
+   "to": 614,
+   "text": "*VRAIMENT* ?",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 614,
+   "to": 802,
+   "text": "ET TOI ? TU T'ES DÉJÀ FAIT AVOIR PAR UNE *PREMIÈRE IMPRESSION ?* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 802,
+ "punches": [
+  34,
+  95,
+  133,
+  156,
+  210,
+  231,
+  256,
+  270,
+  303,
+  323,
+  398,
+  421,
+  434,
+  491,
+  510,
+  540,
+  599
+ ],
+ "cuts": [
+  0,
+  32,
+  73,
+  122,
+  146,
+  173,
+  208,
+  229,
+  254,
+  290,
+  321,
+  345,
+  377,
+  419,
+  459,
+  489,
+  523,
+  555,
+  592,
+  614,
+  654,
+  694
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   32,
+   30
+  ],
+  [
+   93,
+   62
+  ],
+  [
+   117,
+   92
+  ],
+  [
+   122,
+   96
+  ],
+  [
+   154,
+   128
+  ],
+  [
+   208,
+   175
+  ],
+  [
+   224,
+   200
+  ],
+  [
+   229,
+   205
+  ],
+  [
+   254,
+   228
+  ],
+  [
+   268,
+   246
+  ],
+  [
+   301,
+   268
+  ],
+  [
+   316,
+   300
+  ],
+  [
+   321,
+   305
+  ],
+  [
+   345,
+   335
+  ],
+  [
+   396,
+   372
+  ],
+  [
+   414,
+   400
+  ],
+  [
+   419,
+   405
+  ],
+  [
+   489,
+   470
+  ],
+  [
+   518,
+   500
+  ],
+  [
+   523,
+   505
+  ],
+  [
+   597,
+   575
+  ],
+  [
+   609,
+   600
+  ],
+  [
+   614,
+   606
+  ],
+  [
+   802,
+   750
+  ]
+ ]
+}

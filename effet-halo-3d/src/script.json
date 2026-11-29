@@ -1,0 +1,9 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Tu le trouves intelligent. Il n'a encore rien dit.", "display": "TU LE TROUVES *INTELLIGENT.* IL N'A ENCORE *RIEN DIT.*"},
+ {"id": "c2", "kind": "top", "spoken": "Un beau sourire, de l'assurance… et ton cerveau lui colle une auréole.", "display": "UN BEAU *SOURIRE,* DE L'*ASSURANCE…* ET TON CERVEAU LUI COLLE UNE *AURÉOLE.*"},
+ {"id": "c3", "kind": "top", "spoken": "Intelligent, honnête, compétent : tout devient doré.", "display": "*INTELLIGENT,* *HONNÊTE,* *COMPÉTENT :* TOUT DEVIENT *DORÉ.*"},
+ {"id": "c4", "kind": "top", "spoken": "Même réponse, sans le sourire… et là, tu doutes.", "display": "*MÊME RÉPONSE,* SANS LE SOURIRE… ET LÀ, TU *DOUTES.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'effet de halo : une seule qualité déteint sur tout le reste.", "display": "C'EST L'*EFFET DE HALO :* UNE SEULE QUALITÉ DÉTEINT SUR *TOUT LE RESTE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Avant de juger, demande-toi : qu'est-ce que je sais vraiment ?", "display": "AVANT DE *JUGER,* DEMANDE-TOI : QU'EST-CE QUE JE SAIS *VRAIMENT ?*"},
+ {"id": "c7", "kind": "cta", "spoken": "Et toi ? Tu t'es déjà fait avoir par une première impression ?", "display": "ET TOI ? TU T'ES DÉJÀ FAIT AVOIR PAR UNE *PREMIÈRE IMPRESSION ?* 👇"}
+]
