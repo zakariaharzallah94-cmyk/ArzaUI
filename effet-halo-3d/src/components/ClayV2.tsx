@@ -248,7 +248,7 @@ export const ClayV2: React.FC<{ position: [number, number, number]; rotY?: numbe
             <meshStandardMaterial color="#5a2222" roughness={0.6} />
           </mesh>
         ) : (
-          <mesh position={[0, -0.092 - smile * 0.006, 0.215]} rotation={[0.15, 0, smile >= 0 ? Math.PI : 0]} scale={[1, 0.5 + Math.abs(smile) * 0.4, 1]}>
+          <mesh position={[0, -0.092 - smile * 0.006, 0.215]} rotation={[0.15, 0, smile >= 0 ? Math.PI : 0]} scale={[1, Math.abs(smile) < 0.15 ? 0.1 + 3 * Math.abs(smile) : 0.5 + Math.abs(smile) * 0.4, 1]}>
             <torusGeometry args={[0.03, 0.0085, 8, 24, Math.PI]} />
             <meshStandardMaterial color="#5a2222" roughness={0.6} />
           </mesh>

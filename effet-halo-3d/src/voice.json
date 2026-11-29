@@ -172,15 +172,15 @@
   },
   {
    "from": 419,
-   "to": 432,
-   "text": "C'EST *L'EFFET*",
+   "to": 426,
+   "text": "C'EST",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 432,
+   "from": 426,
    "to": 459,
-   "text": "*DE* *HALO* :",
+   "text": "*L'EFFET* *DE* *HALO* :",
    "kind": "word",
    "sentence": "c5"
   },
@@ -200,15 +200,15 @@
   },
   {
    "from": 489,
-   "to": 508,
-   "text": "SUR *TOUT* *LE*",
+   "to": 495,
+   "text": "SUR",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 508,
+   "from": 495,
    "to": 523,
-   "text": "*RESTE.*",
+   "text": "*TOUT* *LE* *RESTE.*",
    "kind": "word",
    "sentence": "c5"
   },
@@ -275,10 +275,8 @@
   303,
   323,
   398,
-  421,
-  434,
-  491,
-  510,
+  428,
+  497,
   540,
   599
  ],
@@ -380,7 +378,7 @@
    405
   ],
   [
-   489,
+   495,
    470
   ],
   [

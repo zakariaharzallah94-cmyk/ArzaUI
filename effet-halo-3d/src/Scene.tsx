@@ -18,12 +18,14 @@ import {
   Vec3,
   auraGold,
   bScale,
+  HEIGHT,
   cameraVideo,
   haloIn,
   haloLift,
   hash,
   lerp,
   popAt,
+  project,
   springAt,
   studioGold,
   warp,
@@ -135,16 +137,29 @@ const useDot = () =>
     return t;
   }, []);
 
-const Glossy: React.FC<{ color: string }> = ({ color }) => <meshPhysicalMaterial color={color} roughness={0.18} clearcoat={1} clearcoatRoughness={0.08} metalness={0.05} />;
+const Glossy: React.FC<{ color: string }> = ({ color }) => <meshPhysicalMaterial color={color} emissive={color} emissiveIntensity={0.2} roughness={0.18} clearcoat={1} clearcoatRoughness={0.08} metalness={0.05} />;
 
 /** Formes « motion design » qui flottent derrière les personnages. */
-const Floaters: React.FC<{ f: number; gold: number }> = ({ f, gold }) => {
+const FLOAT_AT: Vec3[] = [
+  [-1.7, 1.95, -1.6],
+  [1.45, 2.15, -1.2],
+  [1.35, 0.75, -0.6],
+  [-1.3, 0.85, -0.4],
+  [-1.75, 1.45, -2.0],
+  [1.9, 1.5, -2.2],
+];
+const Floaters: React.FC<{ f: number; vf: number; gold: number }> = ({ f, vf, gold }) => {
   const bob = (k: number) => 0.07 * Math.sin(f * 0.045 + k * 1.7);
-  const pop = (k: number) => popAt(f, 2 + k * 4, 18);
+  // Une forme qui passerait dans la zone des sous-titres (haut de l'image) se fait toute petite.
+  const pop = (k: number) => {
+    const p = project(FLOAT_AT[k], vf);
+    const clear = lerp(p.y / HEIGHT, [0.22, 0.3], [0, 1], null);
+    return popAt(f, 2 + k * 4, 18) * clear;
+  };
   const c = (base: string) => hex(base, GOLD, gold * 0.85);
   return (
     <>
-      <mesh position={[-1.35, 2.35 + bob(0), -1.4]} rotation={[0.9, f * 0.01, 0.4]} scale={pop(0)}>
+      <mesh position={[-1.7, 1.95 + bob(0), -1.6]} rotation={[0.9, f * 0.01, 0.4]} scale={pop(0)}>
         <torusGeometry args={[0.22, 0.075, 32, 64]} />
         <Glossy color={c(P.accent2)} />
       </mesh>
@@ -253,7 +268,7 @@ const poseA = (f: number): PoseV2 => {
   rHand = rHand.lerp(v(0.26, 1.42, 0.22), present); // il présente sa réponse
   lHand = lHand.lerp(v(-0.32, 1.05, 0.22), shrug);
   rHand = rHand.lerp(v(0.32, 1.05, 0.22), shrug);
-  rHand = rHand.lerp(v(0.28 + 0.06 * Math.sin(f * 0.5), 1.58, 0.12), wave);
+  lHand = lHand.lerp(v(-0.28 - 0.06 * Math.sin(f * 0.5), 1.58, 0.12), wave);
   const smile = lerp(f, [0, KEY.smile - 4, KEY.smile + 6], [0.55, 0.55, 1]) * (1 - 0.6 * surprised) * (1 - 0.35 * shrug);
   return {
     lHand,
@@ -279,25 +294,25 @@ const poseB = (f: number): PoseV2 => {
   const wave = window01(f, KEY.cta + 10, KEY.cta + 16, KEY.cta + 56, KEY.cta + 66);
   const lookA = window01(f, KEY.aura, KEY.aura + 10, KEY.lift + 20, KEY.lift + 32);
   const breathe = 0.5 + 0.5 * Math.sin(f * 0.1 + 1.3);
-  let lHand = v(-0.25, 0.88, 0.1);
-  let rHand = v(0.27, 0.86 + 0.01 * breathe, 0.06);
-  lHand = lHand.lerp(v(-0.26, 1.42, 0.22), answer);
-  rHand = rHand.lerp(v(0.17, 1.86, 0.06), scratch);
+  let lHand = v(-0.27, 0.86 + 0.01 * breathe, 0.06);
+  let rHand = v(0.25, 0.88, 0.1);
+  rHand = rHand.lerp(v(0.26, 1.42, 0.22), answer);
   lHand = lHand.lerp(v(-0.32, 1.05, 0.22), shrug);
   rHand = rHand.lerp(v(0.32, 1.05, 0.22), shrug);
-  lHand = lHand.lerp(v(-0.28 - 0.06 * Math.sin(f * 0.5), 1.58, 0.12), wave);
+  rHand = rHand.lerp(v(0.28 + 0.06 * Math.sin(f * 0.5), 1.58, 0.12), wave);
   const doubt = springAt(f, KEY.doubt, 10) * (1 - springAt(f, KEY.equal, 14));
+  void scratch;
   return {
     lHand,
     rHand,
     lean: 0.05 - 0.03 * shrug,
     headPitch: 0.08 - 0.04 * shrug,
     headYaw: -0.1 - 0.45 * lookA,
-    headRoll: -0.04 - 0.12 * scratch + 0.08 * shrug,
-    gaze: [-0.2 - 0.6 * lookA - 0.3 * doubt, -0.1 * doubt],
+    headRoll: -0.03 + 0.08 * shrug,
+    gaze: [-0.15 - 0.6 * lookA, 0.05],
     blink: blinkAt(f, 31),
-    brows: -0.55 * doubt + 0.4 * shrug,
-    smile: -0.05 - 0.3 * doubt + 0.65 * springAt(f, KEY.equal, 14),
+    brows: 0.05 + 0.4 * shrug,
+    smile: -0.06 * doubt + 0.65 * springAt(f, KEY.equal, 14),
     mouthOpen: 0,
     breathe,
   };
@@ -342,7 +357,7 @@ export const Scene: React.FC = () => {
       <fog attach="fog" args={[hex(P.bgTop, '#8a5a0e', gold * 0.6), 9, 26]} />
       <mesh geometry={cyclo} material={glowMat} renderOrder={1} />
       <mesh geometry={cyclo} receiveShadow>
-        <meshStandardMaterial color={hex(P.bg, '#e0a21c', gold * 0.75)} roughness={0.95} metalness={0} side={THREE.DoubleSide} />
+        <meshStandardMaterial color={hex(P.bg, '#e0a21c', gold * 0.55)} roughness={0.95} metalness={0} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Éclairage de photo produit */}
@@ -351,7 +366,7 @@ export const Scene: React.FC = () => {
         position={[-2.6, 4.6, 3.2]}
         angle={0.6}
         penumbra={1}
-        intensity={62}
+        intensity={62 * (1 - 0.25 * gold)}
         distance={14}
         decay={1.6}
         color={keyColor}
@@ -376,7 +391,7 @@ export const Scene: React.FC = () => {
             <ClayV2 position={[0, 0, 0]} rotY={-0.16} pose={pb} look={lookB} />
           </group>
         ) : null}
-        <Floaters f={f} gold={gold} />
+        <Floaters f={f} vf={vf} gold={gold} />
       </Shadowed>
       <Halo f={f} head={headA} tex={dot} />
       <GoldDust f={f} amount={Math.max(gold, aura, window01(f, KEY.lift, KEY.lift + 4, KEY.lift + 30, KEY.lift + 46))} tex={dot} />

@@ -168,13 +168,13 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
   const u = Math.min(t / Math.max(len, 1), 1);
   switch (id) {
     case 'hookA': // plan taille, A souriant ; de la place à droite pour la carte
-      return { pos: mix3([AX + 0.35, 1.58, 2.7], [AX + 0.33, 1.57, 2.45], u), target: [AX + 0.2, 1.56, 0], focus: A_HEAD, fov: 40, range: 1.2 };
+      return { pos: mix3([AX + 0.12, 1.58, 2.35], [AX + 0.1, 1.57, 2.2], u), target: [AX, 1.56, 0], focus: A_HEAD, fov: 40, range: 1.2 };
     case 'cardA': // trois quarts depuis la droite : la carte et son visage
       return { pos: mix3([AX + 0.85, 1.76, 2.6], [AX + 0.82, 1.74, 2.42], u), target: [AX + 0.2, 1.68, 0], focus: A_HEAD, fov: 38, range: 1 };
     case 'silent': // plan rapproché : il n'a rien dit (bulle vide)
       return { pos: mix3([AX + 0.12, 1.72, 2.55], [AX + 0.12, 1.72, 2.38], u), target: [AX + 0.12, 1.72, 0], focus: A_HEAD, fov: 36, range: 0.8 };
     case 'smile': // gros plan : le sourire
-      return { pos: mix3([AX + 0.08, 1.62, 1.62], [AX + 0.07, 1.62, 1.5], u), target: [AX + 0.03, 1.68, 0], focus: A_HEAD, fov: 34, range: 0.5 };
+      return { pos: mix3([AX + 0.04, 1.62, 1.8], [AX + 0.04, 1.62, 1.72], u), target: [AX, 1.68, 0], focus: A_HEAD, fov: 34, range: 0.5 };
     case 'pose': // contre-plongée, plan en pied : l'assurance
       return { pos: mix3([AX + 0.3, 0.55, 2.95], [AX + 0.34, 0.6, 2.75], u), target: [AX + 0.05, 1.3, 0], focus: A_HEAD, fov: 44, range: 1.5 };
     case 'haloDrop': // l'auréole tombe sur sa tête
@@ -182,14 +182,14 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'cards1': {
       // orbite lente autour de lui, les cartes à côté
       const az = mixN(0.45, 0.28, u);
-      return { pos: orbit([AX, 0, 0], 2.75, az, 1.7), target: [AX + 0.28, 1.68, 0], focus: A_HEAD, fov: 40, range: 1.2 };
+      return { pos: orbit([AX, 0, 0], 3.0, az, 1.7), target: [AX + 0.2, 1.68, 0], focus: A_HEAD, fov: 40, range: 1.2 };
     }
     case 'cards3':
       return { pos: mix3([AX + 0.45, 1.62, 2.75], [AX + 0.43, 1.62, 2.6], u), target: [AX + 0.25, 1.68, 0], focus: A_HEAD, fov: 40, range: 1.2 };
     case 'golden': // plan large : tout le studio devient doré
-      return { pos: mix3([AX + 0.05, 1.45, 3.7], [AX + 0.05, 1.45, 3.5], u), target: [AX + 0.1, 1.4, 0], focus: A_HEAD, fov: 44, range: 2 };
+      return { pos: mix3([AX + 0.05, 1.45, 3.2], [AX + 0.05, 1.45, 3.05], u), target: [AX + 0.15, 1.42, 0], focus: A_HEAD, fov: 44, range: 2 };
     case 'answerA': // même réponse : A (bulle « 2 + 2 = 4 », coche dorée)
-      return { pos: mix3([AX + 0.25, 1.7, 2.65], [AX + 0.25, 1.7, 2.5], u), target: [AX + 0.25, 1.72, 0], focus: A_HEAD, fov: 40, range: 1 };
+      return { pos: mix3([AX + 0.19, 1.7, 2.65], [AX + 0.19, 1.7, 2.5], u), target: [AX + 0.19, 1.72, 0], focus: A_HEAD, fov: 40, range: 1 };
     case 'answerB': // … B, sans le sourire
       return { pos: mix3([BX + 0.2, 1.66, 2.6], [BX + 0.2, 1.66, 2.45], u), target: [BX + 0.2, 1.68, 0.05], focus: B_HEAD, fov: 40, range: 1 };
     case 'doubtB': // plan rapproché sur B : on doute
@@ -197,9 +197,9 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'twoShot': // plan large : les deux, côte à côte
       return { pos: mix3([0.01, 1.48, 3.75], [0.01, 1.47, 3.55], u), target: [0.01, 1.38, 0], focus: [0, 1.5, 0], fov: 44, range: 2.5 };
     case 'goldWave': // l'or déteint sur A
-      return { pos: mix3([AX - 0.55, 1.52, 2.75], [AX - 0.5, 1.5, 2.6], u), target: [AX, 1.6, 0], focus: A_HEAD, fov: 42, range: 1.4 };
+      return { pos: mix3([AX - 0.55, 1.52, 2.75], [AX - 0.5, 1.5, 2.6], u), target: [AX, 1.7, 0], focus: A_HEAD, fov: 42, range: 1.4 };
     case 'wideGold': // plongée large : A doré, B normal
-      return { pos: mix3([0.45, 2.85, 3.85], [0.4, 2.75, 3.65], u), target: [0.02, 1.0, 0], focus: [0, 1.4, 0], fov: 44, range: 3 };
+      return { pos: mix3([0.45, 2.85, 3.85], [0.4, 2.75, 3.65], u), target: [0.02, 1.25, 0], focus: [0, 1.4, 0], fov: 44, range: 3 };
     case 'haloLift': // contre-plongée : l'auréole s'envole
       return { pos: mix3([AX + 0.15, 1.25, 2.05], [AX + 0.14, 1.27, 1.95], u), target: [AX, 1.9, 0], focus: A_HEAD, fov: 42, range: 1.2 };
     case 'equal': // même réponse, même note
@@ -207,8 +207,10 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'cta':
     case 'cta2':
     case 'cta3': {
-      const az = id === 'cta' ? mixN(0.1, 0.04, u) : id === 'cta2' ? mixN(-0.08, -0.13, u) : mixN(0.02, -0.02, u);
-      return { pos: orbit([0.01, 0, 0], 3.7, az, 1.58), target: [0.01, 1.5, 0], focus: [0, 1.55, 0], fov: 44, range: 2.2 };
+      // Trois angles différents (orbite ±0,25 rad, hauteur 1,45 / 1,9 / 1,6), même distance.
+      const az = id === 'cta' ? mixN(0.25, 0.2, u) : id === 'cta2' ? mixN(-0.25, -0.3, u) : mixN(0.03, -0.03, u);
+      const h = id === 'cta' ? 1.45 : id === 'cta2' ? 1.9 : 1.6;
+      return { pos: orbit([0.01, 0, 0], 3.7, az, h), target: [0.01, 1.5, 0], focus: [0, 1.55, 0], fov: 44, range: 2.2 };
     }
   }
 };
@@ -217,7 +219,7 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
 export const cameraVideo = (videoFrame: number): Cam => {
   const { id, t, len } = shotAt(videoFrame);
   const base = shotCam(id, t, len);
-  const soft = ['silent', 'answerA', 'answerB', 'doubtB', 'equal', 'cta', 'cta2', 'cta3', 'cards1', 'cards3', 'cardA'].includes(id) ? 0.2 : 1;
+  const soft = ['silent', 'answerA', 'answerB', 'doubtB', 'equal', 'cta', 'cta2', 'cta3', 'cards1', 'cards3', 'cardA', 'golden'].includes(id) ? 0.2 : 1;
   let punch = 0;
   for (const p of PUNCHES) {
     const d = videoFrame - p;

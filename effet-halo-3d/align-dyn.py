@@ -119,7 +119,11 @@ for i, s in enumerate(script):
         punct = re.search(r"[.?!:,]\*?$", w["text"]) is not None
         plain = text.replace("*", "")
         nxt_len = len(ws[k + 1]["text"]) if not last else 0
-        if last or punct or len(group) >= 3 or len(plain) + nxt_len > 15:
+        is_kw = "*" in w["text"]
+        nxt_kw = (not last) and "*" in ws[k + 1]["text"]
+        in_span = is_kw and nxt_kw and not punct and len(group) < 4
+        span_starts = (not last) and nxt_kw and not is_kw and k + 2 < len(ws) and "*" in ws[k + 2]["text"]
+        if last or punct or span_starts or (not in_span and (len(group) >= 3 or len(plain) + nxt_len > 15)):
             out["chunks"].append({"from": max(round(group[0]["f0"]) - 1, 0), "to": round(group[-1]["f1"]), "text": text, "kind": "word", "sentence": s["id"]})
             group = []
 ch = out["chunks"]
