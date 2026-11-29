@@ -137,7 +137,7 @@ export const ClayPerson: React.FC<ClayProps> = ({ position, rotY = 0, pose, skin
       <Limb a={hipR} b={legR.joint} r={0.085} color={pants} />
       <Limb a={legR.joint} b={legR.end} r={0.078} color={pants} />
       {[legL.end, legR.end].map((f, i) => (
-        <mesh key={i} position={[f.x, 0.055, f.z + 0.05]} scale={[1, 0.6, 1.5]}>
+        <mesh key={i} position={[f.x, f.y - 0.015, f.z + 0.05]} scale={[1, 0.6, 1.5]}>
           <sphereGeometry args={[0.09, 20, 14]} />
           <Clay color="#1a1b1f" />
         </mesh>

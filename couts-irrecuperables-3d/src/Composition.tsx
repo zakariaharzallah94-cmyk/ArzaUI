@@ -3,10 +3,10 @@ import { AbsoluteFill, Html5Audio as Audio, Sequence, spring, staticFile, useCur
 import { loadFont } from '@remotion/google-fonts/Montserrat';
 import { Captions, RoadTo1000 } from './components/Captions';
 import { Scene } from './Scene';
-import { BG, BRAND_RED, CHUNKS, CUTS, KEY, PLAN_VIDEO, PRESSES, SENTENCES, VIDEO_DURATION, lerp, unwarp } from './timeline';
+import { BG, BRAND_RED, CHUNKS, CUTS, KEY, PLAN_VIDEO, SENTENCES, VIDEO_DURATION, lerp, runPhase, running, unwarp, warp } from './timeline';
 
 /*
- * « Ton cerveau te ment » — court-métrage 3D, 25 s.
+ * « Coûts irrécupérables » — court-métrage 3D, 25 s.
  * Une <Sequence> par plan du brief (intro, plans 1 à 4), chacune avec ses effets sonores ;
  * la scène 3D (un seul canvas, caméra par plan) et les sous-titres mot par mot sont globaux.
  * REMOTION_LAYER permet le rendu en deux couches sur une machine sans GPU
@@ -19,9 +19,21 @@ export type FilmProps = { subscribers: number };
 
 const sfx = (name: string) => staticFile(`sfx/${name}.wav`);
 const S = SENTENCES;
-/** Silence total (0,5 s) juste avant la révélation. */
-const SILENCE = { from: S.c6.to, to: S.c7.from };
+/** Silence total (~0,5 s) entre « …la perte. » et le « ding ». */
+const SILENCE = { from: S.c6.to, to: unwarp(KEY.ding) - 1 };
 const ducked = (absFrame: number) => (absFrame >= SILENCE.from - 2 && absFrame < SILENCE.to ? 0 : 1);
+
+/** Pas sur les marches : une frappe à chaque demi-foulée (frames vidéo), tant qu'il court. */
+const STEPS: number[] = (() => {
+  const out: number[] = [];
+  let last = Math.floor(runPhase(warp(PLAN_VIDEO.p1)) / Math.PI);
+  for (let vf = PLAN_VIDEO.p1; vf < SILENCE.from; vf++) {
+    const k = Math.floor(runPhase(warp(vf)) / Math.PI);
+    if (k !== last && running(warp(vf)) > 0.5) out.push(vf);
+    last = k;
+  }
+  return out;
+})();
 
 /* -------------------------------------------------------------------------- */
 /*  Intro : flash (1 frame), puis punch-in sur écran noir                        */
@@ -33,7 +45,7 @@ const Intro: React.FC = () => {
   const title = CHUNKS.find((c) => c.kind === 'title');
   const punch = spring({ frame: frame - 1, fps, config: { damping: 200 }, durationInFrames: 6 });
   const push = 1 + 0.04 * (frame / 45);
-  const parts = (title?.text ?? 'TON CERVEAU TE *MENT.*').split('*');
+  const parts = (title?.text ?? "ARRÊTE DE T'*ENTÊTER.*").split('*');
   return (
     <AbsoluteFill style={{ backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
       {frame >= 1 ? (
@@ -41,7 +53,7 @@ const Intro: React.FC = () => {
           style={{
             fontFamily,
             fontWeight: 900,
-            fontSize: 132,
+            fontSize: 128,
             lineHeight: 1.02,
             letterSpacing: -2,
             color: '#fff',
@@ -71,11 +83,9 @@ const Intro: React.FC = () => {
 
 export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
   const frame = useCurrentFrame();
-  const p1 = PLAN_VIDEO.p1;
-  const p2 = PLAN_VIDEO.p2;
-  const p3 = PLAN_VIDEO.p3;
-  const p4 = PLAN_VIDEO.p4;
-  const gaugeFrom = S.c10.from; // après la chute du bouton (sinon la jauge la cache)
+  const { p1, p2, p3, p4 } = PLAN_VIDEO;
+  const ding = unwarp(KEY.ding) - 1;
+  const gaugeFrom = S.c9.from + 30; // ~1 s après le début de l'appel à l'action
   return (
     <AbsoluteFill style={{ backgroundColor: LAYER === 'overlay' ? 'transparent' : BG }}>
       {LAYER !== 'overlay' ? <Scene /> : null}
@@ -88,45 +98,49 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
             <Audio src={sfx('subdrop')} volume={1} />
           </Sequence>
 
-          {/* PLAN 1 — L'ILLUSION : pluie légère + ambiance de la pièce */}
-          <Sequence from={p1} durationInFrames={p2 - p1} name="Plan 1 · l'illusion">
-            <Audio src={sfx('rain')} volume={(f) => 0.5 * lerp(f, [0, 10], [0, 1])} />
-            <Audio src={sfx('room')} volume={0.5} />
+          {/* Ambiance de tout le film (sauf la fin) : vent dans le parc, moteur de l'escalator — coupés pendant le silence */}
+          <Sequence from={p1} durationInFrames={p4 + 40 - p1} name="Ambiance · parc et escalator">
+            <Audio src={sfx('wind')} volume={(f) => 0.45 * ducked(f + p1) * lerp(f, [0, 10], [0, 1])} />
+            <Audio src={sfx('hum')} volume={(f) => 0.55 * ducked(f + p1) * lerp(f + p1, [p4, p4 + 40], [1, 0.3])} />
           </Sequence>
 
-          {/* PLAN 2 — LA PANIQUE : cœur qui s'accélère, clic métallique à chaque pression */}
-          <Sequence from={p2} durationInFrames={p3 - p2} name="Plan 2 · la panique">
-            <Audio src={sfx('rain')} trimBefore={p2 - p1} volume={0.5} />
-            <Audio src={sfx('room')} trimBefore={p2 - p1} volume={0.5} />
-            <Audio src={sfx('heartbeat')} volume={0.95} />
-            <Sequence from={unwarp(KEY.ui) - p2} name="Interface rouge">
-              <Audio src={sfx('ui')} volume={0.35} />
-            </Sequence>
-          </Sequence>
-          {PRESSES.map((pf) => (
-            <Sequence key={pf} from={unwarp(pf) - 1} durationInFrames={12} name="Clic">
-              <Audio src={sfx('click')} volume={0.85} />
+          {/* PLANS 1-2 — IL S'ACHARNE : pas sur le métal à chaque foulée */}
+          {STEPS.map((sf) => (
+            <Sequence key={sf} from={sf} durationInFrames={10} name="Pas">
+              <Audio src={sfx('step')} volume={sf < p2 ? 0.35 : 0.5} />
             </Sequence>
           ))}
 
-          {/* PLAN 3 — LA RÉVÉLATION : macro, silence total 0,5 s, whoosh du dézoom */}
-          <Sequence from={p3} durationInFrames={p4 - p3} name="Plan 3 · la révélation">
-            <Audio src={sfx('rain')} trimBefore={p3 - p1} volume={(f) => 0.35 * ducked(f + p3) * lerp(f + p3, [SILENCE.to, SILENCE.to + 12], [0.4, 1])} />
-            <Audio src={sfx('room')} trimBefore={p3 - p1} volume={(f) => 0.5 * ducked(f + p3)} />
-            <Sequence from={SILENCE.to - p3 - 3} name="Whoosh · dézoom">
-              <Audio src={sfx('whoosh')} volume={1} />
+          {/* PLAN 2 — LA PANIQUE : cœur qui s'accélère */}
+          <Sequence from={p2} durationInFrames={SILENCE.from - p2} name="Plan 2 · la panique">
+            <Audio src={sfx('heartbeat')} volume={(f) => 0.95 * lerp(f, [0, 20], [0.4, 1])} />
+          </Sequence>
+
+          {/* PLAN 3 — SILENCE, PUIS « DING » : la sortie s'allume, juste à côté */}
+          <Sequence from={p3} durationInFrames={p4 - p3} name="Plan 3 · la sortie">
+            <Sequence from={ding - p3} name="Ding">
+              <Audio src={sfx('ding')} volume={0.8} />
+            </Sequence>
+            <Sequence from={ding - p3 + 2} name="Ambiance chaude">
+              <Audio src={sfx('warm')} volume={0.45} />
+              <Audio src={sfx('pad')} volume={0.75} />
             </Sequence>
           </Sequence>
 
-          {/* PLAN 4 — L'ACCEPTATION : souffle relâché, le bouton tombe, nappe qui monte */}
-          <Sequence from={p4} name="Plan 4 · l'acceptation">
-            <Audio src={sfx('morning')} volume={0.5} />
-            <Audio src={sfx('pad')} volume={0.8} />
-            <Sequence from={unwarp(KEY.sigh) - p4} name="Soupir">
-              <Audio src={sfx('breath')} volume={0.9} />
+          {/* PLAN 4 — LÂCHE PRISE : le ticket tombe, souffle relâché, il passe de l'autre côté */}
+          <Sequence from={p4} name="Plan 4 · lâcher prise">
+            <Sequence from={unwarp(KEY.drop) - p4} name="Le ticket tombe">
+              <Audio src={sfx('paper')} volume={0.8} />
             </Sequence>
-            <Sequence from={unwarp(KEY.drop) - p4 + 9} name="Le bouton tombe">
-              <Audio src={sfx('drop')} volume={0.9} />
+            <Sequence from={unwarp(KEY.drop) - p4 + 8} name="Soupir">
+              <Audio src={sfx('breath')} volume={0.8} />
+            </Sequence>
+            <Sequence from={unwarp(KEY.walk) - p4} name="Pas vers la sortie">
+              {[0, 9, 18, 27].map((d) => (
+                <Sequence key={d} from={d} durationInFrames={10}>
+                  <Audio src={sfx('step')} volume={0.25} />
+                </Sequence>
+              ))}
             </Sequence>
           </Sequence>
 
@@ -137,7 +151,7 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
             .filter((c) => c !== p1 && (c < SILENCE.from - 4 || c > SILENCE.to + 4))
             .map((c) => (
               <Sequence key={c} from={c - 2} durationInFrames={30} name="Son · coupe">
-                <Audio src="https://remotion.media/whoosh.wav" volume={0.06} />
+                <Audio src={sfx('whoosh')} volume={0.05} />
               </Sequence>
             ))}
           <Sequence from={gaugeFrom} name="Jauge ROAD TO 1000">

@@ -1,0 +1,339 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 52
+  },
+  "c2": {
+   "from": 58,
+   "to": 151
+  },
+  "c3": {
+   "from": 157,
+   "to": 209
+  },
+  "c4": {
+   "from": 215,
+   "to": 287
+  },
+  "c5": {
+   "from": 293,
+   "to": 377
+  },
+  "c6": {
+   "from": 383,
+   "to": 476
+  },
+  "c7": {
+   "from": 497,
+   "to": 563
+  },
+  "c8": {
+   "from": 569,
+   "to": 594
+  },
+  "c9": {
+   "from": 600,
+   "to": 656
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 52,
+   "text": "ARRÊTE DE T'*ENTÊTER.*",
+   "kind": "title",
+   "sentence": "c1"
+  },
+  {
+   "from": 58,
+   "to": 82,
+   "text": "TU AS DÉJÀ",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 82,
+   "to": 116,
+   "text": "*INVESTI.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 116,
+   "to": 132,
+   "text": "ALORS TU",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 132,
+   "to": 157,
+   "text": "*CONTINUES.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 157,
+   "to": 177,
+   "text": "MÊME SI TU",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 177,
+   "to": 197,
+   "text": "*T'ÉPUISES* POUR",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 197,
+   "to": 215,
+   "text": "*RIEN.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 215,
+   "to": 240,
+   "text": "TU COURS,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 240,
+   "to": 253,
+   "text": "TU *PANIQUES…*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 253,
+   "to": 262,
+   "text": "MAIS TU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 262,
+   "to": 293,
+   "text": "*T'ENFONCES.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 293,
+   "to": 330,
+   "text": "C'EST LE *BIAIS*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 330,
+   "to": 343,
+   "text": "*DES* *COÛTS*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 343,
+   "to": 383,
+   "text": "*IRRÉCUPÉRABLES.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 383,
+   "to": 401,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 401,
+   "to": 415,
+   "text": "PRÉFÈRE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 415,
+   "to": 437,
+   "text": "*S'ENFONCER* QUE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 437,
+   "to": 457,
+   "text": "D'ADMETTRE LA",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 457,
+   "to": 480,
+   "text": "*PERTE.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 497,
+   "to": 520,
+   "text": "POURTANT,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 520,
+   "to": 544,
+   "text": "LA *SORTIE* EST",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 544,
+   "to": 569,
+   "text": "JUSTE *LÀ.*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 569,
+   "to": 600,
+   "text": "*LÂCHE* *PRISE.*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 600,
+   "to": 619,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 619,
+   "to": 641,
+   "text": "POUR ENLEVER LA",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 641,
+   "to": 661,
+   "text": "*BÂCHE.*",
+   "kind": "word",
+   "sentence": "c9"
+  }
+ ],
+ "duration": 750,
+ "punches": [
+  84,
+  134,
+  179,
+  199,
+  242,
+  264,
+  295,
+  332,
+  345,
+  417,
+  459,
+  522,
+  546,
+  571,
+  602,
+  643
+ ],
+ "cuts": [
+  0,
+  58,
+  82,
+  116,
+  157,
+  197,
+  215,
+  240,
+  262,
+  293,
+  330,
+  383,
+  415,
+  437,
+  497,
+  520,
+  544,
+  569,
+  600,
+  640,
+  680
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   52,
+   28
+  ],
+  [
+   58,
+   32
+  ],
+  [
+   157,
+   110
+  ],
+  [
+   209,
+   196
+  ],
+  [
+   215,
+   202
+  ],
+  [
+   293,
+   290
+  ],
+  [
+   383,
+   350
+  ],
+  [
+   476,
+   418
+  ],
+  [
+   497,
+   440
+  ],
+  [
+   563,
+   540
+  ],
+  [
+   569,
+   548
+  ],
+  [
+   569,
+   566
+  ],
+  [
+   594,
+   596
+  ],
+  [
+   600,
+   604
+  ],
+  [
+   750,
+   750
+  ]
+ ]
+}

@@ -20,9 +20,9 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 FPS = 30
-TEMPO = 0.9  # voix posée (court-métrage) : elle remplit les 25 s
+TEMPO = 1.06  # voix locale (piper) un peu lente : légèrement accélérée
 LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
-GAP = 10  # respiration entre deux phrases (style cinéma)
+GAP = 6  # les phrases s'enchaînent (rythme TikTok)
 CTA_HOLD = 45
 MIN_FRAMES = 750  # 25 s  # la fin reste à l'écran le temps du clic sur ABONNÉ
 src = sys.argv[1]
@@ -39,7 +39,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", 
 audio = np.frombuffer(raw, dtype=np.float32)
 total = len(audio) / 16000
 segs, _ = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4).transcribe(
-    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="L'illusion du contrôle. Lâche prise. Enlever la bâche.")
+    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="Le biais des coûts irrécupérables. Lâche prise. Enlever la bâche.")
 heard = [(norm(w.word), float(w.start), float(w.end)) for s in segs for w in s.words]
 heard = [h for h in heard if h[0]]
 
@@ -154,23 +154,21 @@ def at(sid, needle=None):
 S = out["sentences"]
 # Correspondance frame vidéo -> frame d'animation (src/timeline.ts).
 out["anchors"] = [
-    [0, 0],  # flash, puis « TON CERVEAU TE MENT. » sur écran noir
+    [0, 0],  # flash, puis « ARRÊTE DE T'ENTÊTER. » sur écran noir
     [S["c1"]["to"], 28],
-    [S["c2"]["from"], 32],  # plan 1 : plan large, de dos
-    [S["c3"]["from"], 104],
-    [S["c3"]["to"], 176],
-    [S["c4"]["from"], 182],  # plan 2 : il appuie
-    [S["c5"]["from"], 300],
-    [S["c5"]["to"], 384],
-    [S["c6"]["from"], 390],  # plan 3 : macro, vue du dessus
-    [S["c6"]["to"], 440],
-    [S["c7"]["from"], 470],  # silence, puis on recule d'un coup : le bouton n'est relié à rien
-    [S["c7"]["to"], 515],
-    [S["c8"]["from"], 520],
-    [S["c8"]["to"], 566],
-    [S["c9"]["from"], 572],  # plan 4 : à la fenêtre, le matin
-    [at("c9", "che"), 606],  # « lâche prise » : il lâche le bouton
-    [S["c10"]["from"], 650],
+    [S["c2"]["from"], 32],  # plan 1 : il monte l'escalator qui descend, ticket déchiré en main
+    [S["c3"]["from"], 110],
+    [S["c3"]["to"], 196],
+    [S["c4"]["from"], 202],  # plan 2 : panique, sueur, il s'enfonce
+    [S["c5"]["from"], 290],
+    [S["c6"]["from"], 350],
+    [S["c6"]["to"], 418],
+    [S["c7"]["from"], 440],  # silence 0,5 s, « ding » : la sortie s'allume, juste à côté
+    [S["c7"]["to"], 540],
+    [S["c8"]["from"], 548],  # « lâche prise » : il lâche la rampe et le ticket
+    [at("c8", "prise"), 566],
+    [S["c8"]["to"], 596],
+    [S["c9"]["from"], 604],  # il passe la porte du côté de la sortie ; bannière
     [duration, 750],
 ]
 json.dump(out, open("src/voice.json", "w"), ensure_ascii=False, indent=1)
