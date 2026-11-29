@@ -12,7 +12,8 @@ et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger 
   fin variée (3 angles), critique 7/10 -> corrections appliquées avant le rendu.
 - Défauts : voix de secours (piper) — ElevenLabs toujours à 36 crédits ; quelques groupes de sous-titres très courts
   (« C'EST », « SUR », « SAIS » : 5–7 images) ; le plan « golden » garde un léger effet filtre jaune.
-- À faire ensuite : garder ce niveau ; pour les mots isolés très courts, les rattacher au groupe suivant dans `align-dyn.py` ;
+- À faire ensuite : garder ce niveau (mots isolés très courts : réglé le soir même dans le modèle, `align-dyn.py`
+  rattache un groupe resté < 10 images au groupe suivant de la phrase, ≤ 4 mots, zoom gardé sur le mot-clé) ;
   essayer un décor léger posé dans le studio quand le sujet s'y prête (objets en pâte brillante aux couleurs de la palette).
 
 ## Coûts irrécupérables (`couts-irrecuperables-3d/`) — 29/11 (dernière vidéo en rouge et noir)

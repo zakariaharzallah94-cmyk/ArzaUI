@@ -126,13 +126,35 @@ for i, s in enumerate(script):
         if last or punct or span_starts or (not in_span and (len(group) >= 3 or len(plain) + nxt_len > 15)):
             out["chunks"].append({"from": max(round(group[0]["f0"]) - 1, 0), "to": round(group[-1]["f1"]), "text": text, "kind": "word", "sentence": s["id"]})
             group = []
+
+
+# Groupe trop bref à l'écran (< 10 images, ex. « C'EST », « SUR », « SAIS » devant un mot-clé) : illisible, il est
+# rattaché au groupe suivant de la même phrase s'il reste ≤ 4 mots (le mot-clé garde sa pastille ; le coup de zoom
+# reste sur le mot-clé grâce à "kw"). Jamais à travers une fin de phrase.
+def nwords(t):
+    return len([x for x in t.split() if re.search(r"\w", x)])
+
+
+merged = []
+for c in out["chunks"]:
+    p = merged[-1] if merged else None
+    if (p and p["kind"] == "word" and c["kind"] == "word" and p["sentence"] == c["sentence"]
+            and c["from"] - p["from"] < 10 and not re.search(r"[.?!]\*?$", p["text"])
+            and nwords(p["text"] + " " + c["text"]) <= 4):
+        if "*" in c["text"] and "*" not in p["text"]:
+            p["kw"] = c["from"]
+        p["text"] += " " + c["text"]
+        p["to"] = c["to"]
+    else:
+        merged.append(c)
+out["chunks"] = merged
 ch = out["chunks"]
 for k, c in enumerate(ch):
     if c["kind"] == "word":
         nxt = ch[k + 1]["from"] if k + 1 < len(ch) else duration
         c["to"] = nxt if nxt - c["to"] < 20 else c["to"] + 8
 # Mots-clés (*…*) : un coup de zoom quand ils tombent.
-out["punches"] = [c["from"] + 2 for c in ch if c["kind"] == "word" and "*" in c["text"]]
+out["punches"] = [c.get("kw", c["from"]) + 2 for c in ch if c["kind"] == "word" and "*" in c["text"]]
 # Coupes de caméra : une à chaque groupe de mots, au moins 26 frames d'écart (~0,9 s).
 cuts, last = [0], 0
 for c in ch:

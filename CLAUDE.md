@@ -136,6 +136,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   Vérifier les positions avant le rendu (script de projection) : rien dans les 25 % du haut (sous-titres) ni sous 75 %.
 - Sous-titres : un mot-clé de plusieurs mots (*EFFET DE HALO*) reste en un seul groupe et une seule pastille ;
   la ponctuation finale orpheline (« : », « . ») est retirée ; le mot reste blanc à contour tant que la pastille s'ouvre.
+  Un groupe qui resterait < 10 images à l'écran (« C'EST », « SUR ») est rattaché au suivant (`align-dyn.py`, ≤ 4 mots).
 - Deux personnages côte à côte en vertical : à ~0,8 m l'un de l'autre, caméra à 3,7–4 m (fov 44), bras écartés ≤ 0,32 m.
 - Les décors restent possibles (posés dans le studio, aux couleurs de la palette).
 
