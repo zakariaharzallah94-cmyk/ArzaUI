@@ -3,6 +3,20 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Effet Zeigarnik (`effet-zeigarnik-3d/`) — 30/11 (production quotidienne ; Indigo Pop)
+- Mieux : une histoire en 3 décors posés dans le studio (le café : serveur + client + mange-debout ; la chambre de nuit :
+  lit, oreillers, lampe de chevet, lune et étoiles ; le lit vu du dessus pour l'endormissement), une seule métaphore visuelle
+  qui raconte tout sans le son (boucle ouverte = pas fini, boucle fermée = fini : liste de commandes cochée et barrée,
+  FINI / PAS FINI, tâches qui tournent avec une traîne, boucles qui se ferment quand il écrit), lumière qui raconte
+  (jour → nuit bleutée → aube), **voix resserrée** (pauses > 0,26 s raccourcies : 29 s → 24,9 s, plus aucun blanc),
+  fin plus courte (16 %), **fin en boucle** (fondu jaune = début de l'ouverture), **vrais bruitages** (Kenney CC0 : pièces,
+  tintements de verre, tampon, horloge, couette, papier), sous-titres sans article en fin de groupe, critique 7/10 →
+  13 corrections avant le rendu, **crash test** de rétention SCORE_ICI.
+- Défauts : voix de secours (connecteur ElevenLabs à reconnecter + crédits) ; le moment « le client paie… et pouf » reste
+  très rapide (0,8 s) car la voix l'enchaîne vite ; plans de nuit un peu sombres sur téléphone en plein jour.
+- À faire ensuite : accroche « situation vécue » ou mini-test (voir SUJETS.md) ; lancer `tools/audit-retention.py` avant
+  chaque envoi (viser ≥ 90) ; essayer les emoji animés Noto (Lottie) et les surlignages dessinés (`@remotion/rough-notation`).
+
 ## L'effet de halo (`effet-halo-3d/`) — préparée le 29/11 au soir pour le 30/11, livrée le 30/11 à 0h27 (1re vidéo « studio premium », Indigo Pop, 26,7 s, −14,3 LUFS)
 - Mieux : nouveau style complet (studio cyclo indigo, éclairage photo produit, personnages v2 très expressifs, auréole
   dorée avec bloom), moment « tout devient doré » (le studio entier passe à l'or), l'or qui « déteint » sur A (sweat,
