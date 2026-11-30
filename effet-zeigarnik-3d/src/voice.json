@@ -2,31 +2,31 @@
  "sentences": {
   "c1": {
    "from": 3,
-   "to": 139
+   "to": 120
   },
   "c2": {
-   "from": 144,
-   "to": 208
+   "from": 125,
+   "to": 189
   },
   "c3": {
-   "from": 213,
-   "to": 329
+   "from": 194,
+   "to": 304
   },
   "c4": {
-   "from": 334,
-   "to": 476
+   "from": 309,
+   "to": 425
   },
   "c5": {
-   "from": 481,
-   "to": 600
+   "from": 430,
+   "to": 530
   },
   "c6": {
-   "from": 605,
-   "to": 697
+   "from": 535,
+   "to": 621
   },
   "c7": {
-   "from": 702,
-   "to": 791
+   "from": 626,
+   "to": 698
   }
  },
  "chunks": [
@@ -39,249 +39,249 @@
   },
   {
    "from": 33,
-   "to": 58,
+   "to": 52,
    "text": "UN CROISSANT,",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 58,
-   "to": 76,
+   "from": 52,
+   "to": 65,
    "text": "UN JUS :",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 76,
-   "to": 111,
+   "from": 65,
+   "to": 92,
    "text": "IL RETIENT TOUT,",
    "kind": "word",
    "sentence": "c1"
   },
   {
-   "from": 111,
-   "to": 144,
+   "from": 92,
+   "to": 125,
    "text": "SANS *RIEN* *NOTER.*",
    "kind": "word",
    "sentence": "c1",
-   "kw": 117
+   "kw": 98
   },
   {
-   "from": 144,
-   "to": 167,
+   "from": 125,
+   "to": 148,
    "text": "LE CLIENT PAIE…",
    "kind": "word",
    "sentence": "c2"
   },
   {
-   "from": 167,
-   "to": 182,
+   "from": 148,
+   "to": 163,
    "text": "ET *POUF* :",
    "kind": "word",
    "sentence": "c2"
   },
   {
-   "from": 182,
-   "to": 213,
+   "from": 163,
+   "to": 194,
    "text": "IL A *TOUT* *OUBLIÉ.*",
    "kind": "word",
    "sentence": "c2",
-   "kw": 188
+   "kw": 169
   },
   {
-   "from": 213,
-   "to": 260,
+   "from": 194,
+   "to": 235,
    "text": "C'EST *L'EFFET* *ZEIGARNIK* :",
    "kind": "word",
    "sentence": "c3",
-   "kw": 222
+   "kw": 203
   },
   {
-   "from": 260,
-   "to": 276,
+   "from": 235,
+   "to": 251,
    "text": "CE QUI N'EST",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 276,
-   "to": 287,
+   "from": 251,
+   "to": 262,
    "text": "PAS FINI",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 287,
-   "to": 307,
+   "from": 262,
+   "to": 281,
    "text": "*RESTE* *OUVERT*",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 307,
-   "to": 334,
+   "from": 281,
+   "to": 309,
    "text": "DANS TA TÊTE.",
    "kind": "word",
    "sentence": "c3"
   },
   {
-   "from": 334,
-   "to": 363,
+   "from": 309,
+   "to": 334,
    "text": "VOILÀ POURQUOI,",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 363,
-   "to": 383,
+   "from": 334,
+   "to": 346,
    "text": "*LA* *NUIT,*",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 383,
-   "to": 412,
+   "from": 346,
+   "to": 368,
    "text": "TES RÉVISIONS,",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 412,
-   "to": 436,
+   "from": 368,
+   "to": 385,
    "text": "CE MESSAGE,",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 436,
-   "to": 446,
+   "from": 385,
+   "to": 395,
    "text": "CE DOSSIER…",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 446,
-   "to": 457,
+   "from": 395,
+   "to": 406,
    "text": "TOURNENT",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 457,
-   "to": 481,
+   "from": 406,
+   "to": 430,
    "text": "*EN* *BOUCLE.*",
    "kind": "word",
    "sentence": "c4"
   },
   {
-   "from": 481,
-   "to": 504,
+   "from": 430,
+   "to": 447,
    "text": "L'ASTUCE :",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 504,
-   "to": 525,
+   "from": 447,
+   "to": 469,
    "text": "NOTE JUSTE LA",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 525,
-   "to": 571,
+   "from": 469,
+   "to": 501,
    "text": "*PROCHAINE* *ÉTAPE.*",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 571,
-   "to": 582,
+   "from": 501,
+   "to": 512,
    "text": "QUOI,",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 582,
-   "to": 605,
+   "from": 512,
+   "to": 535,
    "text": "ET *QUAND.*",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 605,
-   "to": 638,
+   "from": 535,
+   "to": 562,
    "text": "POUR TON CERVEAU,",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 638,
-   "to": 657,
+   "from": 562,
+   "to": 581,
    "text": "C'EST *PRÉVU* :",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 657,
-   "to": 671,
+   "from": 581,
+   "to": 595,
    "text": "IL TE LAISSE",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 671,
-   "to": 702,
+   "from": 595,
+   "to": 626,
    "text": "ENFIN *DORMIR.*",
    "kind": "word",
    "sentence": "c6"
   },
   {
-   "from": 702,
-   "to": 871,
+   "from": 626,
+   "to": 748,
    "text": "ET TOI ? TU *NOTES,* OU TU GARDES TOUT *EN TÊTE ?* 👇",
    "kind": "cta",
    "sentence": "c7"
   }
  ],
- "duration": 871,
+ "duration": 748,
  "punches": [
   4,
-  119,
-  169,
-  190,
-  224,
-  289,
-  365,
-  459,
-  527,
-  584,
-  640,
-  673
+  100,
+  150,
+  171,
+  205,
+  264,
+  336,
+  408,
+  471,
+  514,
+  564,
+  597
  ],
  "cuts": [
   0,
   33,
-  58,
-  111,
-  144,
-  167,
-  213,
-  260,
-  287,
+  65,
+  92,
+  125,
+  148,
+  194,
+  235,
+  262,
+  309,
   334,
-  363,
-  412,
-  436,
-  481,
-  504,
-  571,
-  605,
-  638,
-  671,
-  702,
-  742,
-  782
+  368,
+  395,
+  430,
+  469,
+  501,
+  535,
+  562,
+  595,
+  626,
+  674,
+  722
  ],
  "anchors": [
   [
@@ -293,127 +293,127 @@
    22
   ],
   [
-   62,
+   57,
    38
   ],
   [
-   82,
+   71,
    48
   ],
   [
-   126,
+   106,
    62
   ],
   [
-   139,
+   120,
    92
   ],
   [
-   144,
+   125,
    96
   ],
   [
-   159,
+   140,
    108
   ],
   [
-   168,
+   149,
    150
   ],
   [
-   192,
+   173,
    172
   ],
   [
-   208,
+   189,
    200
   ],
   [
-   213,
+   194,
    205
   ],
   [
-   232,
+   213,
    214
   ],
   [
-   281,
+   256,
    248
   ],
   [
-   297,
+   271,
    266
   ],
   [
-   329,
+   304,
    300
   ],
   [
-   334,
+   309,
    305
   ],
   [
-   393,
+   356,
    326
   ],
   [
-   416,
+   372,
    346
   ],
   [
-   439,
+   389,
    364
   ],
   [
-   447,
+   396,
    388
   ],
   [
-   476,
+   425,
    430
   ],
   [
-   481,
+   430,
    436
   ],
   [
-   505,
+   448,
    452
   ],
   [
-   572,
+   502,
    486
   ],
   [
-   591,
+   521,
    502
   ],
   [
-   600,
+   530,
    520
   ],
   [
-   605,
+   535,
    526
   ],
   [
-   641,
+   566,
    552
   ],
   [
-   682,
+   606,
    578
   ],
   [
-   697,
+   621,
    600
   ],
   [
-   702,
+   626,
    606
   ],
   [
-   871,
+   748,
    750
   ]
  ]

@@ -23,8 +23,9 @@ FPS = 30
 TEMPO = 1.07  # voix locale (piper) : légèrement accélérée, rythme TikTok
 LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
 GAP = 5  # les phrases s'enchaînent (rythme TikTok)
-CTA_HOLD = 80  # la fin reste à l'écran : boutons, bannière, jauge qui se valide
+CTA_HOLD = 50  # la fin reste à l'écran (boutons, bannière, jauge qui se valide) — courte : on décroche quand l'histoire est finie
 MIN_FRAMES = 0
+MAX_PAUSE = 0.26  # blanc maximal gardé tel quel à l'intérieur d'une phrase (au-delà : raccourci)
 src = sys.argv[1]
 script = json.load(open("src/script.json"))
 
@@ -87,21 +88,43 @@ for i, s in enumerate(script):
     nxt = [w for w in words if w["s"] == i + 1]
     t0 = max(ws[0]["t0"] - 0.04, 0)
     t1 = min(ws[-1]["t1"] + 0.12, nxt[0]["t0"] - 0.02 if nxt else total)
-    dur = (t1 - t0) / TEMPO
+    # Blancs à l'intérieur de la phrase (« : », virgules) raccourcis : une pause > MAX_PAUSE ne garde que ~0,15 s.
+    # Les points de suspension (« … ») sont des silences voulus (chute, suspense) : on les garde.
+    segs, a = [], t0
+    for k in range(len(ws) - 1):
+        gap = ws[k + 1]["t0"] - ws[k]["t1"]
+        if gap > MAX_PAUSE and not re.search(r"(…|\.\.\.)\*?$", ws[k]["text"]):
+            segs.append((a, ws[k]["t1"] + 0.09))
+            a = ws[k + 1]["t0"] - 0.06
+    segs.append((a, t1))
+
+    def squeeze(t):
+        """Temps source -> temps dans la phrase raccourcie (secondes depuis t0)."""
+        acc = 0.0
+        for sa, sb in segs:
+            if t <= sb:
+                return acc + max(t - sa, 0.0)
+            acc += sb - sa
+        return acc
+
+    dur = squeeze(t1) / TEMPO
     cursor += s.get("pause", 0)  # silence voulu avant cette phrase (frames)
     start = cursor
     ms = round(start / FPS * 1000)
-    parts.append(f"[0:a]atrim={t0:.3f}:{t1:.3f},asetpts=PTS-STARTPTS,atempo={TEMPO},afade=t=in:d=0.015,afade=t=out:st={max(dur - 0.04, 0):.3f}:d=0.04,adelay={ms}|{ms}[v{i}]")
+    for j, (sa, sb) in enumerate(segs):
+        parts.append(f"[0:a]atrim={sa:.3f}:{sb:.3f},asetpts=PTS-STARTPTS[p{i}_{j}]")
+    joined = "".join(f"[p{i}_{j}]" for j in range(len(segs)))
+    parts.append(f"{joined}concat=n={len(segs)}:v=0:a=1,atempo={TEMPO},afade=t=in:d=0.015,afade=t=out:st={max(dur - 0.04, 0):.3f}:d=0.04,adelay={ms}|{ms}[v{i}]")
     labels.append(f"[v{i}]")
     for w in ws:
-        w["f0"] = start + (w["t0"] - t0) / TEMPO * FPS
-        w["f1"] = start + (w["t1"] - t0) / TEMPO * FPS
+        w["f0"] = start + squeeze(w["t0"]) / TEMPO * FPS
+        w["f1"] = start + squeeze(w["t1"]) / TEMPO * FPS
     end = start + round(dur * FPS)
     out["sentences"][s["id"]] = {"from": start, "to": end}
     cursor = end + GAP
 duration = max(out["sentences"][script[-1]["id"]]["to"] + CTA_HOLD, MIN_FRAMES)
 out["duration"] = duration
-graph = ";".join(parts) + ";" + "".join(labels) + f"amix=inputs={len(parts)}:normalize=0,apad,atrim=0:{duration / FPS:.3f},aresample=48000[a]"
+graph = ";".join(parts) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0,apad,atrim=0:{duration / FPS:.3f},aresample=48000[a]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", graph, "-map", "[a]", "-ac", "1", "public/voice.wav"], check=True)
 
 # Sous-titres : 1 à 3 mots, coupés sur la ponctuation. Le CTA final reste un bloc.
@@ -163,7 +186,7 @@ for c in ch:
         last = c["from"]
 # Pendant l'appel à l'action, on change encore de plan toutes les ~1,3 s.
 last_from = out["sentences"][script[-1]["id"]]["from"]
-cuts += [last_from + 40, last_from + 80]
+cuts += [last_from + 48, last_from + 96]
 cuts += [v["from"] for v in out["sentences"].values()]  # une coupe à chaque phrase
 cuts = sorted(set(cuts))
 out["cuts"] = [c for k, c in enumerate(cuts) if k == 0 or c - cuts[k - 1] >= 12]

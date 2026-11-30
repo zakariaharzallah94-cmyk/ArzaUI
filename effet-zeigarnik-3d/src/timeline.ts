@@ -251,8 +251,8 @@ export const SHOTS: { from: number; id: ShotId }[] = [
   { from: chunkAt('c6', 'prévu'), id: 'prevu' },
   { from: chunkAt('c6', 'dormir'), id: 'sleep' },
   { from: S.c7.from, id: 'cta' },
-  { from: S.c7.from + 66, id: 'cta2' },
-  { from: S.c7.from + 128, id: 'cta3' },
+  { from: S.c7.from + 42, id: 'cta2' },
+  { from: S.c7.from + 84, id: 'cta3' },
 ];
 export const CUTS: number[] = SHOTS.map((s) => s.from);
 export const shotAt = (vf: number) => {
@@ -309,9 +309,9 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'write': // il écrit
       return { pos: mix3([0.35, 1.5, 1.1], [0.33, 1.49, 1.0], u), target: [0, 1.22, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1.1 };
     case 'writeClose': // de face : le post-it devant lui
-      return { pos: mix3([0.05, 1.46, 0.85], [0.05, 1.45, 0.76], u), target: [0, 1.2, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1 };
+      return { pos: mix3([0.05, 1.5, 0.95], [0.05, 1.49, 0.86], u), target: [0, 1.28, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1 };
     case 'quoi':
-      return { pos: mix3([-0.3, 1.5, 1.0], [-0.28, 1.49, 0.9], u), target: [0, 1.22, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1.1 };
+      return { pos: mix3([-0.3, 1.52, 1.05], [-0.28, 1.51, 0.95], u), target: [0, 1.27, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1.1 };
     case 'release': // « c'est prévu » : les boucles se ferment
       return { pos: mix3([0.3, 1.6, 1.3], [0.29, 1.59, 1.2], u), target: [0.02, 1.32, -0.55], focus: SIT_HEAD, fov: 42, range: 1.4 };
     case 'prevu': // plan large : le jour se lève, tout est calme

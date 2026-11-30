@@ -140,6 +140,29 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Deux personnages côte à côte en vertical : à ~0,8 m l'un de l'autre, caméra à 3,7–4 m (fov 44), bras écartés ≤ 0,32 m.
 - Les décors restent possibles (posés dans le studio, aux couleurs de la palette).
 
+## Boîte à outils (installée le 30/11, à la demande de l'utilisateur : « utilise tout, installe tout »)
+- **Crash test de rétention** : `python3 tools/audit-retention.py out/<video>.mp4 <dossier-projet>` → note /100 + défauts
+  + graphique `<video>-audit.png` (accroche, coupes, zones mortes, blancs de voix, sous-titres trop brefs, longueur de la
+  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : halo 83, coûts irrécupérables 70, Mandela 82.
+- **Voix sans blancs** (`align-dyn.py`) : une pause > 0,26 s à l'intérieur d'une phrase est raccourcie (`MAX_PAUSE`) ;
+  les « … » restent (silences voulus). Fin courte : `CTA_HOLD = 50` (l'appel à l'action ≤ 18 % de la vidéo).
+- **Bruitages réels CC0** : `assets/sfx-kenney/` (packs Kenney, domaine public, usage commercial OK) : pluck/drop (pop),
+  glass (boucle qui se ferme), confirmation (succès), question (« ??? »), tick (horloge), handleCoins (paiement),
+  impactPunch (tampon), cloth (couette), bookFlip (papier), jingles PIZZI/STEEL (dénouement). Copier ceux qu'on utilise
+  dans `public/sfx-k/` et les jouer avec `<At name="k:nom" />` (Composition.tsx). Ne pas utiliser le dossier `wow/` de
+  soundcn (sons d'un jeu commercial, sous droits).
+- **Skills Remotion officiels** dans `.claude/skills/` (remotion-best-practices, remotion-markup : light leaks
+  `@remotion/effects`, surlignages dessinés `@remotion/rough-notation`, transitions, Lottie, sfx…). Les lire avant
+  d'ajouter un effet.
+- **Connecteurs** (état au 30/11) : ElevenLabs = à reconnecter par l'utilisateur (droits) + recharger des crédits (voix
+  Paul) ; OpusClip = offre gratuite, pas d'accès API (pas de score de viralité) ; Composio/YouTube = connecté (recherche
+  de la niche, stats des Shorts) ; Composio/TikTok = demande une appli développeur TikTok côté utilisateur ; musique
+  générée (vidIQ, ElevenLabs Music) = à connecter ; Adobe Enhance Speech = demande une fenêtre interactive.
+- **Leçons de la niche** (49 Shorts FR « psychologie / biais » les plus vus depuis juin 2025) : les situations vécues à la
+  2e personne marchent le mieux (« Quand ton crush te dit salut », « Pourquoi tu bâilles quand ton pote bâille »), les
+  tests interactifs retiennent (« Dis la couleur, pas le mot », « Ne pense surtout pas à un ours blanc »), et les formats
+  très courts (6–16 s) sont les plus vus. → Accroche = une situation vécue ou un mini-test ; viser 18–25 s.
+
 ## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
 - Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,
   pas de secousses. L'utilisateur a trouvé la version « pleine d'effets sonores » nulle.
