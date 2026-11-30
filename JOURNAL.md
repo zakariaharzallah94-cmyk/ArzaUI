@@ -11,9 +11,13 @@ et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger 
   (jour → nuit bleutée → aube), **voix resserrée** (pauses > 0,26 s raccourcies : 29 s → 24,9 s, plus aucun blanc),
   fin plus courte (16 %), **fin en boucle** (fondu jaune = début de l'ouverture), **vrais bruitages** (Kenney CC0 : pièces,
   tintements de verre, tampon, horloge, couette, papier), sous-titres sans article en fin de groupe, critique 7/10 →
-  13 corrections avant le rendu, **crash test** de rétention SCORE_ICI.
+  13 corrections avant le rendu, **crash test** de rétention **96/100** (halo : 83 ; accroche : texte frame 2, voix frame 5, 6 événements
+  en 3 s ; 24 plans de 1,04 s en moyenne ; plus long blanc de voix 0,33 s ; −14,2 LUFS), couverture TikTok faite automatiquement.
 - Défauts : voix de secours (connecteur ElevenLabs à reconnecter + crédits) ; le moment « le client paie… et pouf » reste
-  très rapide (0,8 s) car la voix l'enchaîne vite ; plans de nuit un peu sombres sur téléphone en plein jour.
+  très rapide (0,8 s) car la voix l'enchaîne vite ; plans de nuit un peu sombres sur téléphone en plein jour ;
+  seul défaut du crash test : un plan de 2,9 s (le post-it : 3 coupes au même téléobjectif, vues comme un seul plan → changer
+  vraiment d'angle) ; le post-it 2D cachait la bouche (vu sur la planche finale, descendu sous le menton avant l'envoi) ;
+  rendu 3D plus lent que prévu (1 h 54 pour 748 images, ~45 min par morceau de 300) → lancer le rendu avant 14h30.
 - À faire ensuite : accroche « situation vécue » ou mini-test (voir SUJETS.md) ; lancer `tools/audit-retention.py` avant
   chaque envoi (viser ≥ 90) ; essayer les emoji animés Noto (Lottie) et les surlignages dessinés (`@remotion/rough-notation`).
 

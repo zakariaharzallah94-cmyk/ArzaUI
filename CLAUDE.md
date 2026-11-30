@@ -144,7 +144,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 ## Boîte à outils (installée le 30/11, à la demande de l'utilisateur : « utilise tout, installe tout »)
 - **Crash test de rétention** : `python3 tools/audit-retention.py out/<video>.mp4 <dossier-projet>` → note /100 + défauts
   + graphique `<video>-audit.png` (accroche, coupes, zones mortes, blancs de voix, sous-titres trop brefs, longueur de la
-  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : halo 83, coûts irrécupérables 70, Mandela 82.
+  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : Zeigarnik 96, halo 83, coûts irrécupérables 70, Mandela 82.
 - **Voix sans blancs** (`align-dyn.py`) : une pause > 0,26 s à l'intérieur d'une phrase est raccourcie (`MAX_PAUSE`) ;
   les « … » restent (silences voulus). Fin courte : `CTA_HOLD = 50` (l'appel à l'action ≤ 18 % de la vidéo).
 - **Bruitages réels CC0** : `assets/sfx-kenney/` (packs Kenney, domaine public, usage commercial OK) : pluck/drop (pop),

@@ -386,7 +386,7 @@ const Attached: React.FC = () => {
   const sticky = popAt(f, KEY.write, 16);
   if (['write', 'writeClose', 'quoi'].includes(shot) && sticky > 0.01) {
     els.push(
-      <div key="sticky" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.64, transform: 'translate(-50%, -50%)' }}>
+      <div key="sticky" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.705, transform: 'translate(-50%, -50%)' }}>
         <Sticky s={sticky} f={f} />
       </div>,
     );
