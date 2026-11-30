@@ -19,9 +19,9 @@
 - Effet Dunning-Kruger (`dunning-kruger-3d/`)
 - Coûts irrécupérables (`couts-irrecuperables-3d/`, brief de l'utilisateur : l'escalator qui descend)
 - Effet de halo (`effet-halo-3d/`, 1re vidéo du style studio premium)
+- Effet Zeigarnik (`effet-zeigarnik-3d/`, le serveur qui oublie tout dès qu'on paie ; boucles ouvertes ; post-it)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
-4. Effet Zeigarnik (les tâches inachevées qui tournent en boucle dans la tête)
 5. Biais du survivant (on ne voit que ceux qui ont réussi)
 6. Effet d'ancrage (le premier chiffre entendu fixe tout)
 7. Aversion à la perte (perdre 10 € fait plus mal que gagner 10 € ne fait plaisir)
@@ -38,3 +38,13 @@
 18. Effet Ikea (on surestime ce qu'on a construit soi-même)
 19. Effet Benjamin Franklin (demander un service crée de la sympathie)
 20. Effet de dotation (ce qui est à moi vaut plus cher)
+
+## Accroches conseillées (leçons de la niche, 30/11 : situation vécue à la 2e personne ou mini-test interactif)
+- Biais du survivant : « Il a quitté l'école à 16 ans et il est milliardaire. Toi aussi, tu devrais ? » (le cimetière des
+  autres apparaît derrière lui).
+- Effet d'ancrage : mini-test — « Retiens ce chiffre : 1 299. Maintenant, combien coûte ce t-shirt ? » (le prix « raisonnable »
+  à 49 € paraît donné).
+- Aversion à la perte : « Tu préfères gagner 10 € ou ne pas en perdre 10 ? » (deux boutons à l'écran, on vote).
+- Effet Barnum : « Ce texte te décrit parfaitement. » puis la même phrase pour tout le monde (les commentaires adorent).
+- Biais d'optimisme : « Ça n'arrive qu'aux autres… » (il traverse sans regarder ; le spectateur voit la voiture, pas lui).
+- Effet de cadrage : « 90 % de survie ou 10 % de mortalité : lequel tu choisis ? »

@@ -24,6 +24,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Depuis le 30/11 : style « studio premium »** (section plus bas). Palette **selon le sujet** (choix de l'utilisateur) :
   **Indigo Pop** par défaut, **Nuit & Or** pour les sujets sombres ou dramatiques. Mots-clés sur une pastille de la
   couleur d'accent de la palette. (Jusqu'au 29/11 : rouge `#FF2B2B` et noir `#0D0D0D` — ne plus l'utiliser.)
+- **Fin en boucle** : les dernières images se fondent dans la couleur d'accent d'où part l'ouverture en cercle (TikTok rejoue sans couture).
 - Jauge **ROAD TO 1000** (version « verre » aux couleurs de la palette), avec le nombre d'abonnés actuel : **178** (à mettre à jour quand l'utilisateur le donne).
 - Fin standard : 2 boutons `<Html>` (1 = rouge, 2 = blanc), bannière rouge avec reflet (texte donné par le brief,
   par défaut « ABONNE-TOI POUR PIRATER TON CERVEAU 🧠 »), jauge qui démarre ~1 s après « Et toi ? ».
@@ -128,9 +129,9 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   bouton qui se valide), ouverture en cercle.
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
-- **Projet modèle du style premium : `effet-halo-3d/`** (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+- **Projet modèle du style premium : `effet-zeigarnik-3d/`** (le plus récent : bruitages Kenney, voix resserrée, fin en boucle, décors café/chambre, poses assis/couché ; avant : `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
-  `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../effet-halo-3d/node_modules node_modules`.
+  `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../effet-zeigarnik-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
   (Overlay.tsx) place l'élément, l'agrandit selon la distance et le garde à 36 px des bords (`w` = largeur estimée).
   Vérifier les positions avant le rendu (script de projection) : rien dans les 25 % du haut (sous-titres) ni sous 75 %.
