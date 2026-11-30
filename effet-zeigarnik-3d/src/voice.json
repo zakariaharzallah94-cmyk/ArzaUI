@@ -85,8 +85,7 @@
    "to": 194,
    "text": "IL A *TOUT* *OUBLIÉ.*",
    "kind": "word",
-   "sentence": "c2",
-   "kw": 169
+   "sentence": "c2"
   },
   {
    "from": 194,
@@ -182,15 +181,15 @@
   },
   {
    "from": 447,
-   "to": 469,
-   "text": "NOTE JUSTE LA",
+   "to": 461,
+   "text": "NOTE JUSTE",
    "kind": "word",
    "sentence": "c5"
   },
   {
-   "from": 469,
+   "from": 461,
    "to": 501,
-   "text": "*PROCHAINE* *ÉTAPE.*",
+   "text": "LA *PROCHAINE* *ÉTAPE.*",
    "kind": "word",
    "sentence": "c5"
   },
@@ -249,12 +248,12 @@
   4,
   100,
   150,
-  171,
+  165,
   205,
   264,
   336,
   408,
-  471,
+  463,
   514,
   564,
   597
@@ -274,7 +273,7 @@
   368,
   395,
   430,
-  469,
+  461,
   501,
   535,
   562,

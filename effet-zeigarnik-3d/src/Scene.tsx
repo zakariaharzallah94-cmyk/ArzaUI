@@ -20,6 +20,7 @@ import {
   KEY,
   P,
   RINGS,
+  SENTENCES,
   TABLE,
   Vec3,
   cameraVideo,
@@ -177,7 +178,7 @@ const Floaters: React.FC<{ f: number; vf: number; dim: number }> = ({ f, vf, dim
   return (
     <>
       <mesh position={[-1.7, 1.95 + bob(0), -1.6]} rotation={[0.9, f * 0.01, 0.4]} scale={pop(0)}>
-        <torusGeometry args={[0.22, 0.075, 32, 64]} />
+        <capsuleGeometry args={[0.1, 0.24, 16, 32]} />
         <Glossy color={P.accent2} />
       </mesh>
       <mesh position={[1.45, 2.15 + bob(1), -1.2]} rotation={[0.3, 0.4, 0.9 + f * 0.006]} scale={pop(1)}>
@@ -196,8 +197,8 @@ const Floaters: React.FC<{ f: number; vf: number; dim: number }> = ({ f, vf, dim
         <boxGeometry args={[0.22, 0.22, 0.22]} />
         <Glossy color={P.accent3} />
       </mesh>
-      <mesh position={[1.9, 1.5 + bob(5), -2.2]} rotation={[0.6, f * 0.012, 0]} scale={pop(5)}>
-        <torusGeometry args={[0.15, 0.055, 24, 48]} />
+      <mesh position={[1.9, 1.5 + bob(5), -2.2]} rotation={[0.6, f * 0.012, 0.3]} scale={pop(5)}>
+        <boxGeometry args={[0.2, 0.2, 0.2]} />
         <Glossy color={P.accent} />
       </mesh>
     </>
@@ -212,7 +213,7 @@ const Floaters: React.FC<{ f: number; vf: number; dim: number }> = ({ f, vf, dim
  * Anneau ouvert (comme un chargement qui ne finit jamais) : arc de 0,72 tour qui tourne sur lui-même ;
  * close 0 -> 1 le referme (tour complet) ; burst le fait éclater. Toujours tourné vers la caméra.
  */
-const OpenRing: React.FC<{ at: Vec3; color: string; r: number; close: number; burst: number; s: number; spin: number; cam: Vec3; glow: number; tex: THREE.Texture }> = ({ at, color, r, close, burst, s, spin, cam, glow, tex }) => {
+const OpenRing: React.FC<{ at: Vec3; color: string; r: number; close: number; burst: number; s: number; spin: number; cam: Vec3; glow: number; tex: THREE.Texture; ghost?: number }> = ({ at, color, r, close, burst, s, spin, cam, glow, tex, ghost }) => {
   const arc = Math.PI * 2 * (0.72 + 0.28 * close);
   const tube = r * 0.16;
   const q = useMemo(() => new THREE.Quaternion(), []);
@@ -221,6 +222,16 @@ const OpenRing: React.FC<{ at: Vec3; color: string; r: number; close: number; bu
   const scale = s * (1 + 0.35 * burst) * (1 - burst);
   if (scale < 0.005) return null;
   const end: Vec3 = [Math.cos(arc) * r, Math.sin(arc) * r, 0];
+  if (ghost !== undefined) {
+    return (
+      <group position={at} quaternion={q} scale={scale}>
+        <mesh rotation={[0, 0, spin]}>
+          <torusGeometry args={[r, tube, 12, 64, arc]} />
+          <meshBasicMaterial color={color} transparent opacity={ghost} depthWrite={false} toneMapped={false} />
+        </mesh>
+      </group>
+    );
+  }
   return (
     <group position={at} quaternion={q} scale={scale}>
       <group rotation={[0, 0, spin]}>
@@ -263,6 +274,32 @@ const Burst: React.FC<{ at: Vec3; t: number; color: string; tex: THREE.Texture; 
     </>
   );
 };
+
+/** Lune et étoiles peintes sur le fond arrondi (la nuit). */
+const STARS: Vec3[] = [
+  [-0.4, 1.9, -4.95],
+  [0.9, 2.15, -5.0],
+  [1.6, 1.55, -4.75],
+  [-1.9, 1.75, -4.85],
+  [0.35, 1.45, -4.7],
+  [-0.95, 2.3, -5.05],
+];
+const NightSky: React.FC<{ fade: number; tex: THREE.Texture; f: number }> = ({ fade, tex, f }) => (
+  <>
+    <mesh position={[-1.15, 1.6, -4.7]}>
+      <circleGeometry args={[0.26, 48]} />
+      <meshBasicMaterial color="#eef2ff" transparent opacity={fade} toneMapped={false} />
+    </mesh>
+    <sprite position={[-1.15, 1.6, -4.68]} scale={[1.6, 1.6, 1]}>
+      <spriteMaterial map={tex} color="#c9d6ff" transparent opacity={0.55 * fade} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+    </sprite>
+    {STARS.map((p, i) => (
+      <sprite key={i} position={p} scale={[0.12, 0.12, 1]}>
+        <spriteMaterial map={tex} color="#ffffff" transparent opacity={fade * (0.55 + 0.45 * Math.sin(f * 0.15 + i * 1.7))} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </sprite>
+    ))}
+  </>
+);
 
 /* -------------------------------------------------------------------------- */
 /*  Décors : le café, la chambre                                                */
@@ -330,7 +367,7 @@ const Bed: React.FC<{ n: number; lying: boolean }> = ({ n, lying }) => (
           <Clay color="#ffffff" rough={0.85} />
         </RoundedBox>
         <RoundedBox args={[1.12, 0.46, 1.5]} radius={0.18} smoothness={5} position={[0, 0.72, 0.38]}>
-          <Clay color="#a394ff" rough={0.75} />
+          <Clay color="#6a5cff" rough={0.75} />
         </RoundedBox>
         <RoundedBox args={[1.13, 0.1, 0.16]} radius={0.045} smoothness={4} position={[0, 0.93, -0.32]}>
           <Clay color="#fbf8f3" rough={0.8} />
@@ -340,10 +377,10 @@ const Bed: React.FC<{ n: number; lying: boolean }> = ({ n, lying }) => (
       <>
         {/* Deux oreillers debout contre la tête de lit, derrière son dos */}
         <RoundedBox args={[0.78, 0.5, 0.16]} radius={0.07} smoothness={4} position={[0, 0.82, -1.0]} rotation={[-0.22, 0, 0]}>
-          <Clay color="#ffffff" rough={0.85} />
+          <Clay color="#ff9a8a" rough={0.85} />
         </RoundedBox>
         <RoundedBox args={[0.6, 0.4, 0.15]} radius={0.06} smoothness={4} position={[0.05, 0.78, -0.88]} rotation={[-0.3, 0, 0.05]}>
-          <Clay color="#dff7f0" rough={0.85} />
+          <Clay color="#6ff0cf" rough={0.85} />
         </RoundedBox>
         {/* Table de chevet + petite lampe allumée */}
         <RoundedBox args={[0.42, 0.5, 0.38]} radius={0.04} smoothness={3} position={[0.86, 0.25, -0.85]}>
@@ -359,7 +396,7 @@ const Bed: React.FC<{ n: number; lying: boolean }> = ({ n, lying }) => (
         </mesh>
         {/* Couette sur les jambes */}
         <RoundedBox args={[1.12, 0.36, 1.62]} radius={0.16} smoothness={5} position={[0, 0.7, 0.26]}>
-          <Clay color="#a394ff" rough={0.75} />
+          <Clay color="#6a5cff" rough={0.75} />
         </RoundedBox>
         <RoundedBox args={[1.13, 0.1, 0.16]} radius={0.045} smoothness={4} position={[0, 0.86, -0.5]}>
           <Clay color="#fbf8f3" rough={0.8} />
@@ -454,7 +491,7 @@ const blinkAt = (f: number, seed: number) => {
 /** Le serveur : plateau levé (main gauche), se tape la tempe (« sans rien noter »), puis tête vide. */
 const poseWaiter = (f: number): { pose: PoseV2; tray: V3 } => {
   const tap = window01(f, KEY.tap - 6, KEY.tap, KEY.tap + 22, KEY.tap + 32);
-  const take = window01(f, KEY.pay + 2, KEY.pay + 10, KEY.close + 4, KEY.close + 14);
+  const take = window01(f, KEY.pay + 2, KEY.pay + 10, KEY.poof - 4, KEY.poof + 6);
   const blank = springAt(f, KEY.blank - 2, 8);
   const proud = 1 - springAt(f, KEY.close, 10);
   const chin = window01(f, KEY.proud - 4, KEY.proud + 4, KEY.tap - 8, KEY.tap - 2);
@@ -486,7 +523,7 @@ const poseWaiter = (f: number): { pose: PoseV2; tray: V3 } => {
 
 /** Le client : sourit, tend sa carte. */
 const poseClient = (f: number): { pose: PoseV2; card: V3; cardOn: number } => {
-  const pay = window01(f, KEY.pay - 6, KEY.pay + 2, KEY.close + 2, KEY.close + 12);
+  const pay = window01(f, KEY.pay - 6, KEY.pay + 2, KEY.poof - 4, KEY.poof + 4);
   const breathe = 0.5 + 0.5 * Math.sin(f * 0.1 + 1.3);
   let lHand = v(-0.24, 1.04, 0.24); // main posée sur la table
   lHand = lHand.lerp(v(-0.46, 1.28, 0.36), pay);
@@ -500,7 +537,7 @@ const poseClient = (f: number): { pose: PoseV2; card: V3; cardOn: number } => {
 
 /** Assis dans son lit, la nuit : yeux grands ouverts vers les boucles ; il écrit la prochaine étape ; soulagé. */
 const poseSit = (f: number): { pose: PoseV2; pad: V3; pen: V3; padOn: number } => {
-  const write = window01(f, KEY.astuce + 2, KEY.write - 2, KEY.sleep - 6, KEY.sleep + 2);
+  const write = window01(f, KEY.astuce + 2, KEY.write - 2, KEY.quand + 20, KEY.quand + 30);
   const worry = window01(f, KEY.night, KEY.night + 8, KEY.write - 8, KEY.write);
   const relief = springAt(f, KEY.release, 14);
   const breathe = 0.5 + 0.5 * Math.sin(f * 0.08);
@@ -585,8 +622,8 @@ export const Scene: React.FC = () => {
   const n = nightAt(vf);
   const d = dawnAt(vf);
   const cam = cameraVideo(vf).pos;
-  glowMat.uniforms.uColor.value.copy(col(hex(P.halo, '#3d3ab8', n), P.halo, d));
-  glowMat.uniforms.uOpacity.value = 0.6 - 0.15 * n;
+  glowMat.uniforms.uColor.value.copy(col(hex(P.halo, '#3d3ab8', n), '#ffb98f', d));
+  glowMat.uniforms.uOpacity.value = 0.6 - 0.15 * n + 0.15 * d;
 
   const waiter = poseWaiter(f);
   const client = poseClient(f);
@@ -623,11 +660,11 @@ export const Scene: React.FC = () => {
         shadow-radius={8}
       />
       <rectAreaLight position={[1.8, 1.9, 2.8]} width={2.6} height={2.4} intensity={2.3 - 1.1 * n * (1 - d)} color={tri(P.fill, '#4a5fd6', P.fill, n, d)} onUpdate={(l) => l.lookAt(0, 1.2, 0)} />
-      <spotLight position={[2.2, 2.6, -2.4]} angle={0.6} penumbra={1} intensity={(30 - 12 * n) * (lying ? 0.15 : 1)} distance={8} decay={1.6} color={tri(P.rim, '#7f9dff', P.rim, n, d)} target-position={[0, 1.3, 0]} />
-      <spotLight position={[-2.4, 2.2, -2.2]} angle={0.6} penumbra={1} intensity={16 * (lying ? 0.2 : 1)} distance={8} decay={1.6} color={tri(P.rim, '#6f7dff', P.rim, n, d)} target-position={[-0.5, 1.2, 0]} />
+      <spotLight position={[2.2, 2.6, -2.4]} angle={0.6} penumbra={1} intensity={(30 - 3 * n) * (lying ? 0.15 : 1)} distance={8} decay={1.6} color={tri(P.rim, '#7f9dff', P.rim, n, d)} target-position={[0, 1.3, 0]} />
+      <spotLight position={[-2.4, 2.2, -2.2]} angle={0.6} penumbra={1} intensity={(16 + 8 * n * (1 - d)) * (lying ? 0.2 : 1)} distance={8} decay={1.6} color={tri(P.rim, '#6f7dff', P.rim, n, d)} target-position={[-0.5, 1.2, 0]} />
       <spotLight position={[0, 0.6, -1.4]} angle={0.75} penumbra={1} intensity={40 - 22 * n * (1 - d)} distance={10} decay={1.4} color={tri(P.fill, '#2f35a8', P.fill, n, d)} target-position={[0, 2.4, -5.2]} />
       {/* Lumière douce sur le visage couché (lune, puis aube) — à plus d'1 m pour ne pas brûler la peau */}
-      {set === 'bed' ? <pointLight position={lying ? [0.15, 2.05, -0.5] : [0.1, 1.75, 0.55]} color={lying ? '#ffdcc0' : hex('#c9d4ff', '#ffd2b0', d)} intensity={lying ? 1.7 : 1.0 + 0.2 * d} distance={3} decay={2} /> : null}
+      {set === 'bed' ? <pointLight position={lying ? [0.15, 2.05, -0.5] : [0.1, 1.75, 0.55]} color={lying ? '#ffdcc0' : '#ffd2b0'} intensity={lying ? 1.7 : 1.3} distance={3} decay={2} /> : null}
       {set === 'bed' && !lying ? <pointLight position={[0.82, 0.86, -0.82]} color="#ffb86b" intensity={0.9 * (1 - 0.6 * d)} distance={2.4} decay={2} /> : null}
 
       <Shadowed>
@@ -637,10 +674,12 @@ export const Scene: React.FC = () => {
               <ClayV2 position={[0, 0, 0]} pose={waiter.pose} look={LOOK_WAITER} />
               <WaiterKit tray={waiter.tray} trayOn={1} />
             </group>
-            <group position={B_CAFE} rotation={[0, -0.32, 0]}>
-              <ClayV2 position={[0, 0, 0]} pose={client.pose} look={LOOK_B} />
-              <PayCard at={client.card} s={client.cardOn} />
-            </group>
+            {vf < SENTENCES.c3.from ? (
+              <group position={B_CAFE} rotation={[0, -0.32, 0]}>
+                <ClayV2 position={[0, 0, 0]} pose={client.pose} look={LOOK_B} />
+                <PayCard at={client.card} s={client.cardOn} />
+              </group>
+            ) : null}
             <BistroTable />
           </>
         ) : null}
@@ -666,10 +705,17 @@ export const Scene: React.FC = () => {
       {rings.map(({ r, st }, i) => (
         <React.Fragment key={r.id}>
           <OpenRing at={st.at} color={r.color} r={r.size} close={st.close} burst={st.burst} s={st.s} spin={st.spin} cam={cam} glow={ringGlow + 0.6 * st.close} tex={dot} />
+          {r.orbit !== undefined && st.trail > 0.02
+            ? [1, 2].map((k) => {
+                const g = ringState(r, f - k * 2.2, vf);
+                return <OpenRing key={k} at={g.at} color={r.color} r={r.size * (1 - 0.08 * k)} close={0} burst={0} s={g.s} spin={g.spin} cam={cam} glow={ringGlow} tex={dot} ghost={st.trail * (k === 1 ? 0.3 : 0.15)} />;
+              })
+            : null}
           <Burst at={st.at} t={st.burst} color={r.color} tex={dot} seed={i + 1} />
           {n > 0.3 ? <pointLight position={st.at} color={r.color} intensity={0.18 * st.s * n} distance={1.4} decay={2} /> : null}
         </React.Fragment>
       ))}
+      {n > 0 && d < 0.99 ? <NightSky fade={1 - d} tex={dot} f={f} /> : null}
       <ContactShadows position={[0, 0.002, 0]} scale={6} blur={2.6} opacity={0.5 - 0.2 * n} far={2.2} resolution={1024} color="#000000" />
       <Effects />
       <WaitForEffects />

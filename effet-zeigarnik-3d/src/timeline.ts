@@ -17,13 +17,13 @@ export const FPS = 30;
 export const P = PALETTES.indigo;
 
 export const KEY = {
-  list: 2, //       « deux cafés » : la liste des commandes apparaît (anneaux ouverts + étiquettes)
+  list: 0, //       « deux cafés » : la liste des commandes apparaît (anneaux ouverts + étiquettes)
   croissant: 22,
   jus: 38,
   proud: 48, //     « il retient tout » : fier, plateau levé
   tap: 62, //       « sans rien noter » : l'index sur la tempe
-  pay: 98, //       « le client paie » : la carte
-  close: 104, //    les boucles se ferment (ding), puis le tampon « PAYÉ » sur « paie »
+  pay: 96, //       « le client paie » : la carte
+  close: 100, //    les boucles se ferment (ding), puis le tampon « PAYÉ »
   poof: 150, //     « pouf » : elles éclatent
   blank: 172, //    « tout oublié » : tête vide
   zeig: 214, //     « effet Zeigarnik » : une boucle fermée, une ouverte
@@ -142,15 +142,15 @@ const PINK = '#ff7ab6';
 const LIST_X = A_CAFE[0] + 0.42;
 export const RINGS: Ring[] = [
   // Le café : la liste des commandes, à droite de sa tête.
-  { id: 'o1', set: 'cafe', label: '2 CAFÉS', color: YEL, size: 0.075, base: [LIST_X, 1.9, 0.12], inAt: KEY.list, closeAt: KEY.close, burstAt: KEY.poof },
-  { id: 'o2', set: 'cafe', label: '1 CROISSANT', color: MINT, size: 0.075, base: [LIST_X, 1.72, 0.12], inAt: KEY.croissant, closeAt: KEY.close + 2, burstAt: KEY.poof + 2 },
-  { id: 'o3', set: 'cafe', label: '1 JUS', color: PINK, size: 0.075, base: [LIST_X, 1.54, 0.12], inAt: KEY.jus, closeAt: KEY.close + 4, burstAt: KEY.poof + 4 },
+  { id: 'o1', set: 'cafe', label: '2 CAFÉS', color: YEL, size: 0.075, base: [LIST_X, 1.82, 0.12], inAt: KEY.list, closeAt: KEY.close, burstAt: KEY.poof },
+  { id: 'o2', set: 'cafe', label: '1 CROISSANT', color: MINT, size: 0.075, base: [LIST_X, 1.65, 0.12], inAt: KEY.croissant, closeAt: KEY.close + 2, burstAt: KEY.poof + 2 },
+  { id: 'o3', set: 'cafe', label: '1 JUS', color: PINK, size: 0.075, base: [LIST_X, 1.48, 0.12], inAt: KEY.jus, closeAt: KEY.close + 4, burstAt: KEY.poof + 4 },
   // L'effet : une boucle fermée s'efface, une boucle ouverte reste.
   { id: 'fini', set: 'cafe', label: 'FINI', color: MINT, size: 0.11, base: [A_CAFE[0] + 0.42, 1.92, 0.12], inAt: KEY.zeig - 2, closeAt: KEY.done, burstAt: KEY.done + 16 },
-  { id: 'pasfini', set: 'cafe', label: 'PAS FINI', color: PINK, size: 0.11, base: [A_CAFE[0] + 0.4, 1.6, 0.12], inAt: KEY.zeig + 4 },
+  { id: 'pasfini', set: 'cafe', label: 'PAS FINI', color: PINK, size: 0.11, base: [A_CAFE[0] + 0.4, 1.6, 0.12], inAt: KEY.zeig - 2 },
   // La nuit : ses tâches à lui tournent au-dessus de son visage.
-  { id: 't1', set: 'bed', label: '📚 RÉVISER', color: YEL, size: 0.085, base: [0, 0, 0], inAt: KEY.task1, orbit: 0 },
-  { id: 't2', set: 'bed', label: '💬 RÉPONDRE À SAM', color: MINT, size: 0.085, base: [0, 0, 0], inAt: KEY.task2, orbit: 1 },
+  { id: 't1', set: 'bed', label: '📚 RÉVISIONS', color: YEL, size: 0.085, base: [0, 0, 0], inAt: KEY.task1, orbit: 0 },
+  { id: 't2', set: 'bed', label: '💬 CE MESSAGE', color: MINT, size: 0.085, base: [0, 0, 0], inAt: KEY.task2, orbit: 1 },
   { id: 't3', set: 'bed', label: '📁 LE DOSSIER', color: PINK, size: 0.085, base: [0, 0, 0], inAt: KEY.task3, orbit: 2 },
 ];
 
@@ -180,11 +180,14 @@ export const ringState = (r: Ring, f: number, vf: number) => {
     const k = r.orbit;
     const a = orbitAngle(f, k);
     // Orbite inclinée : devant lui, elle passe AU-DESSUS de sa tête (jamais devant le visage).
-    const o: Vec3 = [SIT_HEAD[0] + Math.cos(a) * 0.44, SIT_HEAD[1] + 0.2 + 0.24 * Math.sin(a), SIT_HEAD[2] + Math.sin(a) * 0.3];
+    const low = 0.12 * lerp(f, [KEY.astuce, KEY.write], [0, 1]);
+    const o: Vec3 = [SIT_HEAD[0] + Math.cos(a) * 0.38, SIT_HEAD[1] + 0.2 - low + 0.22 * Math.sin(a), SIT_HEAD[2] + Math.sin(a) * 0.26];
     const slot: Vec3 = [SLOTS[k][0], SLOTS[k][1] + 0.02 * Math.sin(f * 0.07 + k * 2), SLOTS[k][2]];
     // En colonne tant qu'il les « liste », puis en orbite autour de sa tête.
     go = lerp(f, [KEY.loop - 4 + k * 2, KEY.loop + 10 + k * 2], [0, 1]);
     at = mix3(slot, o, go);
+    // Pendant qu'il écrit la prochaine étape, les boucles se calment : plus petites.
+    s *= 1 - 0.4 * lerp(f, [KEY.write, KEY.quand + 10], [0, 1]);
     // « C'est prévu » : chaque boucle se ferme sur place, puis s'efface doucement.
     const done = springAt(f, KEY.release + k * 4, 8);
     closeN = Math.max(closeN, done);
@@ -192,7 +195,8 @@ export const ringState = (r: Ring, f: number, vf: number) => {
   }
   const spinSpeed = r.orbit !== undefined ? 0.11 + 0.12 * lerp(f, [KEY.loop - 6, KEY.loop + 10], [0, 1]) * (1 - lerp(f, [KEY.quoi, KEY.quand + 14], [0, 1])) : 0.11;
   void vf;
-  return { at, s, close: closeN, burst, spin: -f * spinSpeed * (1 - closeN), go };
+  const trail = r.orbit !== undefined ? lerp(f, [KEY.loop - 6, KEY.loop + 10], [0, 1]) * (1 - lerp(f, [KEY.quoi, KEY.quand + 14], [0, 1])) : 0;
+  return { at, s, close: closeN, burst, spin: -f * spinSpeed * (1 - closeN), go, trail };
 };
 
 /* -------------------------------------------------------------------------- */
@@ -233,7 +237,7 @@ export const SHOTS: { from: number; id: ShotId }[] = [
   { from: chunkAt('c1', 'noter'), id: 'tap' },
   { from: S.c2.from, id: 'pay' },
   { from: chunkAt('c2', 'pouf'), id: 'poof' },
-  { from: chunkAt('c2', 'oubli'), id: 'blank' },
+  { from: Math.max(chunkAt('c2', 'oubli'), chunkAt('c2', 'pouf') + 22), id: 'blank' },
   { from: S.c3.from, id: 'zeig' },
   { from: chunkAt('c3', "n'est"), id: 'zeigOpen' },
   { from: chunkAt('c3', 'ouvert'), id: 'zeigClose' },
@@ -273,7 +277,7 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
   const u = Math.min(t / Math.max(len, 1), 1);
   switch (id) {
     case 'hook': // plan poitrine du serveur, la liste des commandes à droite de sa tête
-      return { pos: mix3([AX + 0.17, 1.72, 2.25], [AX + 0.17, 1.72, 2.1], u), target: [AX + 0.17, 1.7, 0], focus: A_HEAD, fov: 40, range: 1.2 };
+      return { pos: mix3([AX + 0.17, 1.72, 2.5], [AX + 0.17, 1.72, 2.35], u), target: [AX + 0.17, 1.68, 0], focus: A_HEAD, fov: 40, range: 1.2 };
     case 'list': // trois quarts depuis la droite : la liste et son visage
       return { pos: mix3([AX + 0.95, 1.8, 2.3], [AX + 0.9, 1.79, 2.15], u), target: [AX + 0.2, 1.7, 0], focus: A_HEAD, fov: 40, range: 1.2 };
     case 'proud': // contre-plongée : fier, le plateau levé
@@ -281,9 +285,9 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'tap': // gros plan : l'index sur la tempe
       return { pos: mix3([AX + 0.6, 1.72, 1.85], [AX + 0.56, 1.72, 1.75], u), target: [AX + 0.1, 1.68, 0], focus: A_HEAD, fov: 38, range: 0.8 };
     case 'pay': // plan large : le client tend sa carte, « PAYÉ », les boucles se ferment
-      return { pos: mix3([0.22, 1.7, 3.6], [0.22, 1.68, 3.42], u), target: [0.22, 1.5, 0], focus: [0.1, 1.6, 0], fov: 44, range: 2.4 };
+      return { pos: mix3([0.19, 1.7, 3.9], [0.19, 1.68, 3.72], u), target: [0.19, 1.5, 0], focus: [0.1, 1.6, 0], fov: 44, range: 2.4 };
     case 'poof': // les boucles éclatent
-      return { pos: mix3([AX + 0.38, 1.86, 1.95], [AX + 0.38, 1.86, 1.85], u), target: [AX + 0.3, 1.8, 0], focus: [LIST_X, 1.8, 0.12], fov: 40, range: 1 };
+      return { pos: mix3([AX + 0.3, 1.8, 2.3], [AX + 0.3, 1.8, 2.2], u), target: [AX + 0.22, 1.72, 0], focus: [LIST_X, 1.7, 0.12], fov: 44, range: 1.2 };
     case 'blank': // gros plan : tête vide
       return { pos: mix3([AX + 0.1, 1.66, 1.78], [AX + 0.1, 1.66, 1.68], u), target: [AX + 0.12, 1.72, 0], focus: A_HEAD, fov: 36, range: 0.6 };
     case 'zeig': // l'effet : une boucle fermée (qui s'efface), une ouverte
@@ -291,7 +295,7 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'zeigOpen': // trois quarts depuis la gauche : il regarde la boucle ouverte
       return { pos: mix3([AX - 0.7, 1.7, 2.0], [AX - 0.65, 1.7, 1.9], u), target: [AX + 0.3, 1.68, 0], focus: [AX + 0.2, 1.66, 0.06], fov: 38, range: 1.1 };
     case 'zeigClose': // la boucle ouverte, de près, qui tourne à côté de sa tête
-      return { pos: mix3([AX + 0.36, 1.66, 1.75], [AX + 0.36, 1.66, 1.65], u), target: [AX + 0.24, 1.66, 0], focus: [AX + 0.4, 1.6, 0.12], fov: 38, range: 0.8 };
+      return { pos: mix3([AX + 0.3, 1.66, 2.0], [AX + 0.3, 1.66, 1.9], u), target: [AX + 0.2, 1.66, 0], focus: [AX + 0.4, 1.6, 0.12], fov: 40, range: 0.9 };
     case 'nightWide': // la chambre, la nuit : assis dans son lit, yeux grands ouverts
       return { pos: mix3([0.22, 1.6, 1.4], [0.21, 1.58, 1.28], u), target: [0.08, 1.26, -0.6], focus: SIT_HEAD, fov: 44, range: 1.6 };
     case 'nightMoon': // gros plan, légère contre-plongée : il n'arrive pas à dormir
@@ -303,21 +307,21 @@ const shotCam = (id: ShotId, t: number, len: number): Cam => {
     case 'nightTask3':
       return { pos: mix3([0.3, 1.74, 1.38], [0.29, 1.73, 1.28], u), target: [0.2, 1.42, -0.62], focus: SIT_HEAD, fov: 40, range: 1.2 };
     case 'loop': // un peu au-dessus : les boucles tournent autour de sa tête, de plus en plus vite
-      return { pos: mix3([0.05, 2.05, 1.45], [0.05, 2.02, 1.35], u), target: [0, 1.45, -0.7], focus: SIT_HEAD, fov: 42, range: 1.4 };
+      return { pos: mix3([0.05, 2.08, 1.75], [0.05, 2.05, 1.65], u), target: [0, 1.42, -0.7], focus: SIT_HEAD, fov: 42, range: 1.4 };
     case 'astuce': // l'astuce : il attrape le bloc-notes
       return { pos: mix3([-0.35, 1.5, 1.25], [-0.33, 1.49, 1.15], u), target: [0.0, 1.26, -0.5], focus: SIT_HEAD, fov: 42, range: 1.2 };
     case 'write': // il écrit
-      return { pos: mix3([0.35, 1.5, 1.1], [0.33, 1.49, 1.0], u), target: [0, 1.22, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1.1 };
+      return { pos: mix3([0.55, 1.62, 1.7], [0.53, 1.61, 1.6], u), target: [0, 1.3, -0.5], focus: [0, 1.25, -0.45], fov: 27, range: 1.1 };
     case 'writeClose': // de face : le post-it devant lui
-      return { pos: mix3([0.05, 1.5, 0.95], [0.05, 1.49, 0.86], u), target: [0, 1.28, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1 };
+      return { pos: mix3([0.06, 1.62, 1.75], [0.06, 1.61, 1.65], u), target: [0, 1.31, -0.5], focus: [0, 1.25, -0.45], fov: 26, range: 1 };
     case 'quoi':
-      return { pos: mix3([-0.3, 1.52, 1.05], [-0.28, 1.51, 0.95], u), target: [0, 1.27, -0.45], focus: [0, 1.25, -0.45], fov: 40, range: 1.1 };
+      return { pos: mix3([-0.5, 1.62, 1.7], [-0.48, 1.61, 1.6], u), target: [0, 1.3, -0.5], focus: [0, 1.25, -0.45], fov: 27, range: 1.1 };
     case 'release': // « c'est prévu » : les boucles se ferment
       return { pos: mix3([0.3, 1.6, 1.3], [0.29, 1.59, 1.2], u), target: [0.02, 1.32, -0.55], focus: SIT_HEAD, fov: 42, range: 1.4 };
     case 'prevu': // plan large : le jour se lève, tout est calme
       return { pos: mix3([0.25, 1.62, 1.65], [0.24, 1.6, 1.52], u), target: [0.06, 1.26, -0.6], focus: SIT_HEAD, fov: 44, range: 1.8 };
     case 'sleep': // vu du dessus : il dort, apaisé
-      return { pos: mix3([0.0, 2.5, -0.52], [0.0, 2.42, -0.54], u), target: [0, 0.8, -0.86], focus: LIE_HEAD, fov: 36, range: 0.8 };
+      return { pos: mix3([0.0, 2.5, -0.44], [0.0, 2.42, -0.46], u), target: [0, 0.8, -0.76], focus: LIE_HEAD, fov: 36, range: 0.8 };
     case 'cta':
     case 'cta2':
     case 'cta3': {

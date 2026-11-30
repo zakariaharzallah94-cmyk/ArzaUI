@@ -58,8 +58,8 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
           {/* 2. Le client paie (pièces), les boucles se ferment (tintements), tampon, pouf, tête vide */}
           <At at={unwarp(KEY.pay)} name="k:handleCoins" vol={0.5} />
           <At at={unwarp(KEY.close)} name="k:glass_002" vol={0.45} />
-          <At at={unwarp(KEY.close + 4)} name="k:glass_001" vol={0.4} />
-          <At at={unwarp(KEY.close + 10)} name="k:impactPunch_medium_000" vol={0.55} />
+          <At at={unwarp(KEY.close) + 3} name="k:glass_001" vol={0.4} />
+          <At at={unwarp(KEY.close + 4)} name="k:impactPunch_medium_000" vol={0.55} />
           <At at={unwarp(KEY.poof)} name="poof" vol={0.7} />
           <At at={unwarp(KEY.blank)} name="k:question_002" vol={0.5} />
           {/* 3. L'effet : une boucle se ferme, l'autre reste ouverte */}
@@ -99,7 +99,8 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
           ))}
         </>
       ) : null}
-      <AbsoluteFill style={{ backgroundColor: '#000', opacity: lerp(frame, [VIDEO_DURATION - 5, VIDEO_DURATION - 1], [0, 1]) }} />
+      {/* Fin en boucle : on finit dans le jaune d'où part l'ouverture en cercle (TikTok rejoue la vidéo sans couture) */}
+      <AbsoluteFill style={{ backgroundColor: P.accent, opacity: lerp(frame, [VIDEO_DURATION - 6, VIDEO_DURATION - 1], [0, 1]) }} />
     </AbsoluteFill>
   );
 };

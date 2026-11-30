@@ -25,6 +25,7 @@ LEAD = 3  # la voix démarre à la frame 3 : le hook parle tout de suite
 GAP = 5  # les phrases s'enchaînent (rythme TikTok)
 CTA_HOLD = 50  # la fin reste à l'écran (boutons, bannière, jauge qui se valide) — courte : on décroche quand l'histoire est finie
 MIN_FRAMES = 0
+FUNCTION_WORDS = {"le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "ce", "cet", "cette", "ces", "ton", "ta", "tes", "mon", "ma", "mes", "son", "sa", "ses", "au", "aux", "a", "en", "et", "sur", "pour", "par", "dans", "qui", "que", "qu", "il", "tu", "je"}
 MAX_PAUSE = 0.26  # blanc maximal gardé tel quel à l'intérieur d'une phrase (au-delà : raccourci)
 src = sys.argv[1]
 script = json.load(open("src/script.json"))
@@ -145,8 +146,16 @@ for i, s in enumerate(script):
         is_kw = "*" in w["text"]
         nxt_kw = (not last) and "*" in ws[k + 1]["text"]
         in_span = is_kw and nxt_kw and not punct and len(group) < 4
-        span_starts = (not last) and nxt_kw and not is_kw and k + 2 < len(ws) and "*" in ws[k + 2]["text"]
-        if last or punct or span_starts or (not in_span and (len(group) >= 3 or len(plain) + nxt_len > 15)):
+        nxt2_kw = k + 2 < len(ws) and "*" in ws[k + 2]["text"]
+        # Jamais un petit mot (article, déterminant, préposition) en fin de groupe : « NOTE JUSTE LA » se lirait « là ».
+        # On coupe AVANT lui quand il précède un mot-clé : « NOTE JUSTE » / « LA PROCHAINE ÉTAPE ».
+        dangling = (not last) and not punct and norm(w["text"]) in FUNCTION_WORDS
+        pre_dangle = (not last) and not is_kw and norm(ws[k + 1]["text"]) in FUNCTION_WORDS and nxt2_kw and len(group) >= 1
+        span_starts = (not last) and nxt_kw and not is_kw and not dangling and nxt2_kw
+        cut = last or punct or span_starts or pre_dangle or (not in_span and (len(group) >= 3 or len(plain) + nxt_len > 15))
+        if dangling and not (last or punct):
+            cut = False
+        if cut:
             out["chunks"].append({"from": max(round(group[0]["f0"]) - 1, 0), "to": round(group[-1]["f1"]), "text": text, "kind": "word", "sentence": s["id"]})
             group = []
 

@@ -39,7 +39,7 @@ type Chunk = (typeof CHUNKS)[number];
 const Word: React.FC<{ w: string; key_: boolean; t: number; size: number }> = ({ w, key_, t, size }) => {
   const s = springAt(t, 0, 6);
   const pill = key_ ? springAt(t, 0, 5) : 0;
-  const onPill = key_ && pill >= 0.6;
+  const onPill = key_ && pill >= 0.97;
   return (
     <span
       style={{
@@ -126,13 +126,15 @@ const CtaCaption: React.FC<{ c: Chunk; vf: number }> = ({ c, vf }) => {
     <AbsoluteFill style={{ alignItems: 'center', paddingTop: 230, fontFamily, textAlign: 'center' }}>
       <div style={{ fontSize: 132, fontWeight: 900, color: '#fff', letterSpacing: -2, transform: `scale(${0.6 + 0.4 * s1})`, opacity: Math.min(s1 * 2, 1), WebkitTextStroke: `11px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW }}>ET TOI ?</div>
       <div style={{ marginTop: 6, fontSize: 52, fontWeight: 800, color: '#fff', opacity: s2, transform: `translateY(${(1 - s2) * 20}px)`, WebkitTextStroke: `6px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW, padding: '0 60px' }}>{line}</div>
-      {kw ? (
-        <div style={{ position: 'relative', isolation: 'isolate', marginTop: 10, fontSize: 62, fontWeight: 900, color: INK, padding: '2px 22px', opacity: Math.min(pill * 2, 1) }}>
-          <span style={{ position: 'absolute', inset: 0, borderRadius: 18, background: `linear-gradient(180deg, #ffe37a, ${P.accent})`, transform: `scaleX(${pill}) rotate(-1.5deg)`, transformOrigin: 'left center', zIndex: -1, boxShadow: '0 12px 28px rgba(20,10,70,0.35)' }} />
-          {kw}
-        </div>
-      ) : null}
-      <div style={{ fontSize: 70, marginTop: 4, opacity: pill, transform: `translateY(${Math.abs(Math.sin(t * 0.18)) * 12}px)` }}>👇</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
+        {kw ? (
+          <div style={{ position: 'relative', isolation: 'isolate', fontSize: 62, fontWeight: 900, color: INK, padding: '2px 22px', opacity: Math.min(pill * 2, 1) }}>
+            <span style={{ position: 'absolute', inset: 0, borderRadius: 18, background: `linear-gradient(180deg, #ffe37a, ${P.accent})`, transform: `scaleX(${pill}) rotate(-1.5deg)`, transformOrigin: 'left center', zIndex: -1, boxShadow: '0 12px 28px rgba(20,10,70,0.35)' }} />
+            {kw}
+          </div>
+        ) : null}
+        <div style={{ fontSize: 62, opacity: pill, transform: `translateY(${Math.abs(Math.sin(t * 0.18)) * 10}px)` }}>👇</div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -168,11 +170,13 @@ const Anchored: React.FC<{ at: Vec3; vf: number; base?: number; w?: number; minS
   if (!p.visible) return null;
   const s = Math.min(Math.max(base / p.depth, minS), maxS);
   let x = p.x + dx * s;
+  const yy = p.y / HEIGHT;
+  const right = yy > 0.45 && yy < 0.85 ? 130 : 36; // icônes TikTok (j'aime, commentaires) à droite
   if (align === 'left') {
-    if (w) x = Math.min(Math.max(x, 36), WIDTH - 36 - w * s);
+    if (w) x = Math.min(Math.max(x, 36), WIDTH - right - w * s);
   } else if (w) {
-    const half = (w * s) / 2 + 36;
-    x = Math.min(Math.max(x, half), WIDTH - half);
+    const half = (w * s) / 2;
+    x = Math.min(Math.max(x, half + 36), WIDTH - right - half);
   }
   return (
     <div style={{ position: 'absolute', left: x, top: p.y + dy * s, transform: `${align === 'left' ? 'translate(0, -50%)' : 'translate(-50%, -50%)'} scale(${s})`, transformOrigin: align === 'left' ? 'left center' : 'center' }}>
@@ -286,7 +290,7 @@ const Sticky: React.FC<{ s: number; f: number }> = ({ s, f }) => {
         const lab = lerp(f, [l.at - 2, l.at + 2], [0, 1]);
         return (
           <div key={l.label} style={{ marginTop: 6, opacity: lab }}>
-            <div style={{ fontSize: 28, fontWeight: 800, opacity: 0.55, letterSpacing: 2 }}>{l.label}</div>
+            <div style={{ fontSize: 40, fontWeight: 800, opacity: 0.85, letterSpacing: 2 }}>{l.label}</div>
             <div style={{ fontSize: 52, fontWeight: 900, lineHeight: 1.05, minHeight: 56, whiteSpace: 'nowrap' }}>{l.text.slice(0, n)}</div>
           </div>
         );
@@ -332,25 +336,27 @@ const Attached: React.FC = () => {
     if (!showLabel) continue;
     const out = isOrder || r.id === 'fini' ? st.burst : 0;
     const label = r.id === 'pasfini' ? 'PAS FINI…' : r.label;
-    const below = r.id === 'pasfini' && shot === 'zeigClose';
+    const above = r.id === 'pasfini' && shot === 'zeigClose';
+    const size = isTask ? 50 : 56;
+    const tight = ['tap', 'nightTask1', 'nightTask2', 'nightTask3', 'zeigClose'].includes(shot);
     els.push(
       <Anchored
         key={r.id}
-        at={below ? [st.at[0], st.at[1] - r.size * 1.9, st.at[2]] : [st.at[0] + r.size * 1.5, st.at[1], st.at[2]]}
+        at={above ? [st.at[0], st.at[1] + r.size * 2.1, st.at[2]] : [st.at[0] + r.size * 2.3, st.at[1], st.at[2]]}
         vf={vf}
         base={2.5}
-        minS={0.82}
-        maxS={1.2}
-        w={label.length * 35 + (st.close > 0.05 ? 100 : 56)}
-        align={below ? 'center' : 'left'}
+        minS={shot === 'pay' ? 0.6 : 0.8}
+        maxS={tight ? 1.0 : 1.15}
+        w={label.length * 0.62 * size + 56 + (st.close > 0.05 ? size + 12 : 0)}
+        align={above ? 'center' : 'left'}
       >
-        <RingLabel label={label} color={r.color} s={st.s} done={r.id === 'pasfini' ? 0 : st.close} out={out} size={isTask ? 50 : 56} strike={isOrder} />
+        <RingLabel label={label} color={r.color} s={r.id === 'fini' ? st.s * st.close : st.s} done={r.id === 'pasfini' ? 0 : st.close} out={out} size={size} strike={isOrder} />
       </Anchored>,
     );
   }
 
   // Tampon « PAYÉ » sur la liste.
-  const stamp = popAt(f, KEY.close + 10, 10) * (1 - lerp(f, [KEY.poof - 2, KEY.poof + 6], [0, 1]));
+  const stamp = popAt(f, KEY.close + 4, 6) * (1 - lerp(f, [KEY.poof, KEY.poof + 6], [0, 1]));
   if (['pay', 'poof'].includes(shot) && stamp > 0.01) {
     els.push(
       <Anchored key="stamp" at={[A_CAFE[0] + 0.66, 1.8, 0.2]} vf={vf} base={3.6} minS={0.9} w={300}>
@@ -371,7 +377,7 @@ const Attached: React.FC = () => {
   const clock = popAt(f, KEY.loop - 4, 14);
   if (shot === 'loop' && clock > 0.01) {
     els.push(
-      <div key="clock" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.7, transform: 'translate(-50%, -50%)' }}>
+      <div key="clock" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.305, transform: 'translate(-50%, -50%)' }}>
         <Clock s={clock} f={f} />
       </div>,
     );
