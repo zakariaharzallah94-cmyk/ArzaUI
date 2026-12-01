@@ -113,6 +113,17 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   par les néons ; inserts de main : caméra à > 1 m avec focale serrée (de près, le bras devient une grosse forme floue).
 - **Disque / git** : il n'y a pas de `node_modules` à versionner — `.gitignore` à la racine (node_modules/, out/) ; ne jamais
   faire `git add` d'un nouveau dossier sans vérifier. Après livraison, supprimer `out/couche-textes.mov` et `out/part*.mp4`.
+- **Cadrage calculé** (01/12) : `aim(pos, sujet, yFrac, fov)` place la tête à 40–46 % de la hauteur ; gros plan = caméra à
+  ~2 m (fov 32–36), jamais à 1 m (la tête déborde dans les sous-titres) ; deux personnages = caméra dans l'axe ou à 3,5–4 m.
+  `npx ts-node -T -O '{"module":"commonjs","moduleResolution":"node","resolveJsonModule":true,"esModuleInterop":true}' check-cams.ts`
+  donne la position à l'écran des têtes et des objets pour chaque plan : à lancer avant toute planche. Une caméra « derrière »
+  un objet (azimut > 1,3 rad) finit dans le dos d'un personnage.
+- **Tore three.js** : vertical par défaut ; un bandeau, une auréole ou un anneau horizontal = `rotation={[Math.PI / 2, 0, 0]}`.
+- **Sous-titres** : dans `display`, `mot~` = ne jamais couper après, `mot|` = couper après (align-dyn.py) ; durée imposée :
+  `TEMPO=1.035 python3 align-dyn.py public/voix-brute.wav` (0,94–1,07).
+- **Couche 2D** : rendue seulement par `finish.sh` → ses défauts se corrigent pendant le rendu 3D ; la vérifier seule avec
+  `LAYER=overlay node stills.mjs out/x <frames…>` (quelques secondes par image). Arrêter un rendu 3D qui vient de démarrer
+  plutôt que de garder un défaut 3D.
 - **Brief ambigu** (ex. « JE SUIS RESTÉ AU CENTRE » alors qu'il a plongé) : choisir l'interprétation la plus claire
   à l'écran (ici : repère cyan là où il était) et le dire en une phrase à la livraison.
 
@@ -129,9 +140,9 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   bouton qui se valide), ouverture en cercle.
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
-- **Projet modèle du style premium : `effet-zeigarnik-3d/`** (le plus récent : bruitages Kenney, voix resserrée, fin en boucle, décors café/chambre, poses assis/couché ; avant : `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+- **Projet modèle du style premium : `biais-survivant-3d/`** (le plus récent, 1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
-  `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../effet-zeigarnik-3d/node_modules node_modules`.
+  `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
   (Overlay.tsx) place l'élément, l'agrandit selon la distance et le garde à 36 px des bords (`w` = largeur estimée).
   Vérifier les positions avant le rendu (script de projection) : rien dans les 25 % du haut (sous-titres) ni sous 75 %.

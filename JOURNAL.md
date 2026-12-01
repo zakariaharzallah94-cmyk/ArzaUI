@@ -3,6 +3,21 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Le biais du survivant (`biais-survivant-3d/`) — 01/12 (brief : « storytelling, bon hook, 1 min » ; Nuit & Or)
+- Mieux : **premier vrai récit** (60,0 s pile, la voix remplit la minute : `TEMPO` 1,035) en deux époques reliées par un
+  objet fil rouge (la maquette d'avion de 1943 revient sur sa table), avec un retournement (« blindez là où il n'y a aucun
+  trou ») ; deux nouveaux personnages (le général : képi, médailles, moustache ; Abraham Wald : lunettes, nœud papillon) ;
+  tout se comprend sans le son (tampon « 1943 », impacts qui criblent la maquette, tableau « impacts comptés », plaques
+  de blindage qui volent vers les moteurs, places vides sur la carte, impacts qui virent au vert, cartes du fil d'actu,
+  mur de cartes grises, polaroïd « A. Wald · 1943 ») ; **musique à vrais instruments** (tension → doré → doux → feutré) ;
+  objets Kenney (table d'appoint, lampe, plante, tapis, livres) ; **cadrages calculés** (`aim()` + `check-cams.ts` : têtes à 40–46 %, jamais
+  sous les sous-titres) ; découpage des sous-titres maîtrisé (repères `~` et `|`) ; critique 7/10 → 20 corrections.
+- Défauts : SCORE_ICI ; voix de secours (ElevenLabs toujours déconnecté) ; 1 min = rendu 3D de ~5 h (6 morceaux) ;
+  quelques plans d'objets se ressemblent encore (maquette au téléobjectif).
+- À faire ensuite : garder le format récit quand le brief le demande, sinon revenir à 20–30 s (les formats courts sont
+  les plus vus) ; préparer les caméras avec `check-cams.ts` dès le premier jet (gain de 2 planches) ; lancer la critique
+  avant tout rendu (elle a trouvé le bandeau de képi vertical : un tore three.js est vertical par défaut).
+
 ## Effet Zeigarnik (`effet-zeigarnik-3d/`) — 30/11 (production quotidienne ; Indigo Pop)
 - Mieux : une histoire en 3 décors posés dans le studio (le café : serveur + client + mange-debout ; la chambre de nuit :
   lit, oreillers, lampe de chevet, lune et étoiles ; le lit vu du dessus pour l'endormissement), une seule métaphore visuelle
