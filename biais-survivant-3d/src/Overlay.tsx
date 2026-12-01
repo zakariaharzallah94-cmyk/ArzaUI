@@ -499,7 +499,7 @@ const Feed: React.FC = () => {
   const badge = f >= KEY.million - 2 ? '→ MILLIONNAIRE 💸' : '';
   const hl = lerp(f, [KEY.seize - 2, KEY.seize + 6], [0, 1]);
   const ghosts = lerp(f, [KEY.milliers - 4, KEY.milliers + 30], [0, 1]);
-  const dim = lerp(f, [KEY.personne - 2, KEY.personne + 10], [0, 1]);
+  const dim = lerp(f, [KEY.personne - 2, KEY.personne + 10], [0, 1.5]); // la grille s'efface : son visage reste lisible
   const els: React.ReactNode[] = [];
   // Les milliers d'autres : une grille de cartes grises, sans couleur, sans vues.
   if (ghosts > 0.001 && ['milliers', 'lache', 'personne'].includes(shot)) {
@@ -542,7 +542,7 @@ const Feed: React.FC = () => {
   const nobody = popAt(f, KEY.personne + 2, 14);
   if (shot === 'personne' && nobody > 0.01) {
     els.push(
-      <div key="cam" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.56, transform: `translate(-50%, -50%) scale(${0.5 + 0.5 * nobody})`, opacity: Math.min(nobody * 2, 1) }}>
+      <div key="cam" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.69, transform: `translate(-50%, -50%) scale(${(0.5 + 0.5 * nobody) * 0.85})`, opacity: Math.min(nobody * 2, 1) }}>
         <div style={{ position: 'relative', width: 300, height: 300, borderRadius: 150, background: 'rgba(12,16,40,0.85)', border: '6px solid rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 150, boxShadow: '0 24px 60px rgba(5,8,25,0.6)' }}>
           🎥
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
