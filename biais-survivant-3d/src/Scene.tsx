@@ -971,7 +971,6 @@ export const Scene: React.FC = () => {
       {set === 'room' ? (
         <>
           <pointLight position={[SIDE_AT[0] + 0.16, 0.95, SIDE_AT[2] - 0.05]} color="#ffb86b" intensity={1.6} distance={2.6} decay={2} />
-          {hero.phoneOn ? <pointLight position={[HERO_SIT[0], 0.98, HERO_SIT[2] + 0.18]} color="#8fc8ff" intensity={0.35 * (1 - springAt(f, KEY.alors, 10))} distance={0.9} decay={2} /> : null}
           <RoomGhosts f={f} tex={dot} />
         </>
       ) : null}

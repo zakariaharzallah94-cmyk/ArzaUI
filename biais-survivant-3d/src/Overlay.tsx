@@ -324,27 +324,6 @@ const Attached: React.FC = () => {
       </Anchored>,
     );
   }
-  // On compte zone par zone (les moteurs : zéro, en doré).
-  if (['count', 'tail', 'nothing', 'engines'].includes(shot)) {
-    const zones: { z: keyof typeof ZONES; label: string; at: number; color: string }[] = [
-      { z: 'ailes', label: `AILES ×${COUNTS.ailes}`, at: KEY.ailes, color: '#ff5a4e' },
-      { z: 'queue', label: `QUEUE ×${COUNTS.queue}`, at: KEY.queue, color: '#ff5a4e' },
-      { z: 'fuselage', label: `FUSELAGE ×${COUNTS.fuselage}`, at: KEY.fuselage, color: '#ff5a4e' },
-      { z: 'moteurs', label: `MOTEURS ×${COUNTS.moteurs}`, at: KEY.moteurs4, color: P.accent },
-    ];
-    zones.forEach((zz) => {
-      const s = popAt(f, zz.at, 12);
-      if (s < 0.01) return;
-      const p = ZONES[zz.z];
-      els.push(
-        <Anchored key={zz.z} at={at([p[0], p[1] + 0.09, p[2]])} vf={vf} base={1.3} w={zz.label.length * 30 + 60} maxS={1.1}>
-          <Chip color={zz.color} s={s} size={46} dark={zz.z === 'moteurs'}>
-            {zz.label}
-          </Chip>
-        </Anchored>,
-      );
-    });
-  }
   // « On renforce là où ils sont touchés » : le blindage sur les ailes ; « non » ; les moteurs.
   if (shot === 'touches' || shot === 'renforce') {
     els.push(
@@ -427,6 +406,37 @@ const Attached: React.FC = () => {
   return <AbsoluteFill>{els}</AbsoluteFill>;
 };
 
+
+/** Tableau de comptage (écran) : les impacts zone par zone ; les moteurs : zéro, en doré. */
+const TALLY: { label: string; n: number; at: number; gold?: boolean }[] = [
+  { label: 'AILES', n: COUNTS.ailes, at: KEY.ailes },
+  { label: 'QUEUE', n: COUNTS.queue, at: KEY.queue },
+  { label: 'FUSELAGE', n: COUNTS.fuselage, at: KEY.fuselage },
+  { label: 'MOTEURS', n: COUNTS.moteurs, at: KEY.moteurs4, gold: true },
+];
+const Tally: React.FC = () => {
+  const vf = useCurrentFrame();
+  const f = warp(vf);
+  const shot = shotAt(vf).id;
+  if (!['count', 'tail', 'nothing', 'engines'].includes(shot)) return null;
+  const s = popAt(f, KEY.compte, 12);
+  return (
+    <div style={{ position: 'absolute', left: 40, top: HEIGHT * 0.3, width: 400, padding: '22px 26px', borderRadius: 30, background: 'rgba(12,16,40,0.82)', border: '3px solid rgba(255,255,255,0.18)', boxShadow: '0 20px 44px rgba(5,8,25,0.5)', transform: `translateX(${(1 - s) * -60}px)`, opacity: Math.min(s * 2, 1), fontFamily, color: '#ffffff' }}>
+      <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: 3, opacity: 0.7, marginBottom: 8 }}>IMPACTS COMPTÉS</div>
+      {TALLY.map((r) => {
+        const k = popAt(f, r.at, 10);
+        if (k < 0.01) return null;
+        return (
+          <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, fontSize: 44, fontWeight: 900, opacity: Math.min(k * 2, 1), transform: `translateX(${(1 - k) * -30}px)` }}>
+            <span style={{ color: r.gold ? P.accent : '#ffffff' }}>{r.label}</span>
+            <span style={{ padding: '0 16px', borderRadius: 14, background: r.gold ? GOLD : '#ff5a4e', color: r.gold ? INK : '#ffffff' }}>{r.n}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Le fil d'actu : la réussite qu'on voit partout, les milliers qu'on ne voit pas */
 /* -------------------------------------------------------------------------- */
@@ -440,8 +450,8 @@ const Card: React.FC<{ text: string; badge: string; avatar: string; name: string
         width: 680,
         padding: '26px 30px',
         borderRadius: 34,
-        background: g ? `rgba(70,78,110,${0.55 + 0.2 * (1 - g)})` : '#ffffff',
-        border: g ? '4px dashed rgba(200,210,240,0.45)' : `5px solid ${P.accent}`,
+        background: g ? 'rgba(92,102,140,0.78)' : '#ffffff',
+        border: g ? '5px dashed rgba(215,224,250,0.7)' : `5px solid ${P.accent}`,
         boxShadow: g ? 'none' : '0 26px 60px rgba(5,8,25,0.55)',
         transform: `scale(${scale * (0.5 + 0.5 * s)}) rotate(${rot}deg)`,
         opacity: Math.min(s * 2, 1),
@@ -492,14 +502,14 @@ const Feed: React.FC = () => {
   const dim = lerp(f, [KEY.personne - 2, KEY.personne + 10], [0, 1]);
   const els: React.ReactNode[] = [];
   // Les milliers d'autres : une grille de cartes grises, sans couleur, sans vues.
-  if (ghosts > 0.001) {
+  if (ghosts > 0.001 && ['milliers', 'lache', 'personne'].includes(shot)) {
     const cols = 4;
-    for (let k = 0; k < 20; k++) {
+    for (let k = 0; k < 24; k++) {
       const c = k % cols;
       const r = Math.floor(k / cols);
-      const s = lerp(ghosts, [k / 24, k / 24 + 0.2], [0, 1]);
+      const s = lerp(ghosts, [k / 30, k / 30 + 0.2], [0, 1]);
       els.push(
-        <div key={`g${k}`} style={{ position: 'absolute', left: 30 + c * 262, top: HEIGHT * 0.3 + r * 196, transform: 'translate(0, 0)', opacity: 1 - 0.5 * dim }}>
+        <div key={`g${k}`} style={{ position: 'absolute', left: 30 + c * 262, top: HEIGHT * 0.28 + r * 186, opacity: 1 - 0.45 * dim }}>
           <Card text="J'AI LÂCHÉ L'ÉCOLE" badge={GREY_LINES[k % GREY_LINES.length]} avatar="🙂" name="@anonyme" views="👁 0" s={s} grey={1} scale={0.36} />
         </div>,
       );
@@ -634,6 +644,7 @@ const Gauge: React.FC<{ subs: number }> = ({ subs }) => {
 export const Overlay: React.FC<{ subscribers: number }> = ({ subscribers }) => (
   <AbsoluteFill>
     <Attached />
+    <Tally />
     <Feed />
     <Buttons />
     <Gauge subs={subscribers} />

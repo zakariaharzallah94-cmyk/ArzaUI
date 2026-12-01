@@ -507,7 +507,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'personne': // il baisse le téléphone
       return shot([0, 1.42, 1.9], [0, 1.42, 1.78], H, u, 40, 0.4, 0.5, H, 1.4);
     case 'alors': // il pose le téléphone, se tourne vers la maquette
-      return shot([-0.45, 1.35, 1.75], [-0.4, 1.35, 1.65], H, u, 40, 0.4, 0.4, H, 1.5);
+      return shot([0.75, 1.4, 2.1], [0.7, 1.4, 2.0], H, u, 42, 0.4, 0.36, H, 1.6);
     case 'reussite': // le téléphone posé à côté de la maquette
       return obj(mix3(toy, [SIDE_AT[0] - 0.05, SIDE_TOP, SIDE_AT[2] + 0.06], 0.5), 1.0, 0.3, 0.38, 26, u, 0.56);
     case 'question': // la maquette : la question de Wald
