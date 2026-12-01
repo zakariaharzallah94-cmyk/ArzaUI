@@ -13,6 +13,7 @@ import { KenneyProp } from './kit-3d';
 import {
   A_CTA,
   CHAIR_AT,
+  CTA_FROM,
   ENGINES,
   GEN_AT,
   GEN_ROT,
@@ -366,10 +367,10 @@ const UP = new THREE.Vector3(0, 1, 0);
  * Bombardier quadrimoteur stylisé (repère : nez +z, ailes selon x, centre du fuselage à l'origine).
  * ghost = opacité d'un avion fantôme (disparu) : tout en verre bleuté, sans impacts.
  */
-const Bomber: React.FC<{ f: number; ghost?: number; withHoles?: boolean; withPlates?: boolean; tex: THREE.Texture }> = ({ f, ghost, withHoles, withPlates, tex }) => {
+const Bomber: React.FC<{ f: number; ghost?: number; withHoles?: boolean; withPlates?: boolean; tex: THREE.Texture; gold?: number }> = ({ f, ghost, withHoles, withPlates, tex, gold }) => {
   const holeQ = useMemo(() => HOLES.map((h) => new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(...h.n).normalize())), []);
   if (ghost !== undefined && ghost < 0.01) return null;
-  const glow = ghost === undefined ? engineGlow(f) : { gold: 0, red: 0 };
+  const glow = ghost !== undefined ? { gold: 0, red: 0 } : gold !== undefined ? { gold, red: 0 } : engineGlow(f);
   const pulse = 0.65 + 0.35 * Math.sin(f * 0.35);
   // Matière (fonction, pas composant : sinon React recréerait les matériaux à chaque image).
   const mat = (color: string, rough?: number, e?: string, g?: number) =>
@@ -854,13 +855,13 @@ const RoomGhosts: React.FC<{ f: number; tex: THREE.Texture }> = ({ f, tex }) => 
   return (
     <>
       {[
-        [-0.75, 1.95, -0.9],
-        [-0.3, 2.2, -1.2],
-        [0.35, 2.15, -1.1],
-        [0.8, 1.9, -0.85],
+        [-0.72, 1.72, -0.95],
+        [-0.28, 1.9, -1.25],
+        [0.34, 1.86, -1.15],
+        [0.78, 1.68, -0.9],
       ].map((p, i) => (
-        <group key={i} position={[p[0], p[1] + 0.04 * Math.sin(f * 0.06 + i), p[2]]} rotation={[0.1, 0.6 + i * 0.7 + f * 0.008, 0.1]} scale={0.5}>
-          <Bomber f={f} ghost={o * 0.3} tex={tex} />
+        <group key={i} position={[p[0], p[1] + 0.04 * Math.sin(f * 0.06 + i), p[2]]} rotation={[0.1, 0.6 + i * 0.7 + f * 0.008, 0.1]} scale={0.55}>
+          <Bomber f={f} ghost={o * 0.45} tex={tex} />
         </group>
       ))}
     </>
@@ -947,7 +948,7 @@ export const Scene: React.FC = () => {
                   <meshStandardMaterial color="#c9a04a" metalness={0.8} roughness={0.3} />
                 </mesh>
                 <group position={TOY_AT} rotation={[0, -0.7, 0.05]} scale={TOY_SCALE}>
-                  <Bomber f={f} tex={dot} />
+                  <Bomber f={f} tex={dot} gold={window01(f, KEY.question - 4, KEY.question + 6, CTA_FROM - 6, CTA_FROM)} />
                 </group>
               </>
             ) : null}

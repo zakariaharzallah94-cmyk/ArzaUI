@@ -19,12 +19,12 @@ FREEZE=$(ffmpeg -i out/couche-3d.mp4 -vf freezedetect=n=0.0005:d=1.5 -map 0:v -f
 ./assemble.sh
 FINAL=$(ls -t out/*.mp4 | grep -v 'couche\|part\|tiktok' | head -1)
 mkdir -p out/planche
-i=0; for t in 0.3 2.5 4.5 6.5 8.5 10 11.5 13 15.5 $(python3 -c "print(round($DUR/30-0.3,2))"); do
+i=0; for t in $(python3 -c "d=$DUR/30;print(' '.join(str(round(0.3+k*(d-0.6)/9,2)) for k in range(10)))"); do
   ffmpeg -v error -y -ss "$t" -i "$FINAL" -frames:v 1 -vf scale=270:480 out/planche/k$i.png; i=$((i+1)); done
 ffmpeg -v error -y -i out/planche/k%d.png -vf tile=5x2 out/planche.png
 ffmpeg -i "$FINAL" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
 # Copie légère (~20 Mo) facile à enregistrer sur le téléphone et à poster sur TikTok.
 LIGHT="${FINAL%.mp4}-tiktok.mp4"
-ffmpeg -v error -y -i "$FINAL" -c:v libx264 -crf 19 -maxrate 12M -bufsize 24M -preset slow -profile:v high -pix_fmt yuv420p \
+ffmpeg -v error -y -i "$FINAL" -c:v libx264 -crf 21 -maxrate 8M -bufsize 16M -preset slow -profile:v high -pix_fmt yuv420p \
   -c:a aac -b:a 192k -movflags +faststart "$LIGHT"
 echo "vidéo : $FINAL  légère : $LIGHT  planche : out/planche.png"
