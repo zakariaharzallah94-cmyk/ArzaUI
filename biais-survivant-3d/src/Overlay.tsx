@@ -522,12 +522,16 @@ const Feed: React.FC = () => {
     for (let k = 0; k < 20; k++) {
       const c = k % cols;
       const r = Math.floor(k / cols);
-      const cx = 30 + c * 262 + 122;
-      const cy = HEIGHT * 0.24 + r * 176 + 65;
-      if (Math.hypot(cx - head.x, cy - head.y) < headR + 60) continue;
+      // Centre réel de la carte (elle est réduite ×0,36 autour de son propre centre : ~245 × 120–150 px à l'écran).
+      const cx = WIDTH / 2 + (c - 1.5) * 262;
+      const cy = HEIGHT * 0.24 + 165 + r * 176; // 1re rangée à ~30 % (sous les sous-titres), dernière à ~73 %
+      // Rien devant le visage : on saute toute carte dont le rectangle touche la tête (cheveux compris) + une marge.
+      const dx = Math.max(Math.abs(cx - head.x) - 124, 0);
+      const dy = Math.max(Math.abs(cy - head.y) - 78, 0);
+      if (Math.hypot(dx, dy) < headR * 1.08 + 24) continue;
       const s = lerp(ghosts, [k / 25, k / 25 + 0.2], [0, 1]);
       els.push(
-        <div key={`g${k}`} style={{ position: 'absolute', left: 30 + c * 262, top: HEIGHT * 0.24 + r * 176, opacity: 1 - 0.45 * dim }}>
+        <div key={`g${k}`} style={{ position: 'absolute', left: cx, top: cy, transform: 'translate(-50%, -50%)', opacity: 1 - 0.45 * dim }}>
           <Card text="J'AI LÂCHÉ L'ÉCOLE" badge={GREY_LINES[k % GREY_LINES.length]} avatar="🙂" name="@anonyme" views="👁 0" s={s} grey={1} scale={0.36} />
         </div>,
       );

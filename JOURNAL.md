@@ -11,9 +11,14 @@ et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger 
   de blindage qui volent vers les moteurs, places vides sur la carte, impacts qui virent au vert, cartes du fil d'actu,
   mur de cartes grises, polaroïd « A. Wald · 1943 ») ; **musique à vrais instruments** (tension → doré → doux → feutré) ;
   objets Kenney (table d'appoint, lampe, plante, tapis, livres) ; **cadrages calculés** (`aim()` + `check-cams.ts` : têtes à 40–46 %, jamais
-  sous les sous-titres) ; découpage des sous-titres maîtrisé (repères `~` et `|`) ; critique 7/10 → 20 corrections.
-- Défauts : SCORE_ICI ; voix de secours (ElevenLabs toujours déconnecté) ; 1 min = rendu 3D de ~5 h (6 morceaux) ;
-  quelques plans d'objets se ressemblent encore (maquette au téléobjectif).
+  sous les sous-titres) ; découpage des sous-titres maîtrisé (repères `~` et `|`) ; critique 7/10 → 20 corrections ;
+  **crash test 97/100** (record ; Zeigarnik 96) : texte et voix frame 2, 7 événements en 3 s, 54 plans de 1,11 s en
+  moyenne, plus long blanc 0,37 s (le « … » voulu du hook), fin 9 %, −14,3 LUFS, plan le plus sombre 80/255.
+- Défauts : voix de secours (ElevenLabs toujours déconnecté) ; 1 min = rendu 3D de ~5 h (6 morceaux, et la session
+  est restée inactive 9 h la nuit entre deux morceaux → lancer tous les morceaux d'une traite) ; quelques plans d'objets
+  se ressemblent encore (maquette au téléobjectif) ; à la fin, le visage du héros est un peu pâle (lumière de face trop
+  forte) ; sur la planche finale, des cartes grises 2D passaient devant le visage (46–49 s : la carte réduite ×0,36
+  n'était pas où le calcul la croyait) → corrigé avant l'envoi en ne refaisant que la couche 2D.
 - À faire ensuite : garder le format récit quand le brief le demande, sinon revenir à 20–30 s (les formats courts sont
   les plus vus) ; préparer les caméras avec `check-cams.ts` dès le premier jet (gain de 2 planches) ; lancer la critique
   avant tout rendu (elle a trouvé le bandeau de képi vertical : un tore three.js est vertical par défaut).
