@@ -836,11 +836,12 @@ const GhostRing: React.FC<{ f: number; tex: THREE.Texture }> = ({ f, tex }) => {
   if (o < 0.01) return null;
   return (
     <>
-      {Array.from({ length: 6 }, (_, i) => {
-        const a = (i / 6) * Math.PI * 2 + f * 0.01;
-        const p: Vec3 = [PLANE_BASE[0] + Math.sin(a) * 0.72, PLANE_BASE[1] + 0.18 + 0.12 * Math.sin(i * 2.1 + f * 0.05), PLANE_BASE[2] + Math.cos(a) * 0.5 - 0.15];
+      {Array.from({ length: 5 }, (_, i) => {
+        // Au-dessus de la table, entre les deux hommes (jamais devant leurs bustes).
+        const a = (i / 5) * Math.PI * 2 + f * 0.012;
+        const p: Vec3 = [PLANE_BASE[0] + Math.sin(a) * 0.4, PLANE_BASE[1] + 0.36 + 0.1 * Math.sin(i * 2.1 + f * 0.05), PLANE_BASE[2] + Math.cos(a) * 0.32];
         return (
-          <group key={i} position={p} rotation={[0, a + Math.PI / 2, 0.15 * Math.sin(f * 0.07 + i)]} scale={0.62}>
+          <group key={i} position={p} rotation={[0, a + Math.PI / 2, 0.15 * Math.sin(f * 0.07 + i)]} scale={0.42}>
             <Bomber f={f} ghost={o * (0.22 + 0.08 * hash(i))} tex={tex} />
           </group>
         );
