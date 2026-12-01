@@ -10,6 +10,7 @@ Mesures (règles de CLAUDE.md + bonnes pratiques TikTok 2026) :
 - « zones mortes » : ≥ 1,2 s sans coupe, sans changement de sous-titre et avec très peu de mouvement ;
 - voix : plus long blanc pendant le récit (cible < 0,35 s) ; sous-titres : couverture, groupes trop brefs (< 10 frames) ;
 - densité d'accroche : événements (coupes + sous-titres) dans les 3 premières secondes ;
+- lumière : plan le plus sombre (sur téléphone en plein jour, < 60/255 = illisible) ;
 - fin : durée de l'appel à l'action (cible ≤ 18 % de la vidéo) ; son : LUFS intégré (−14) et vrai pic.
 Sortie : texte (note /100 + défauts) et PNG <video>-audit.png (mouvement, coupes, sous-titres, voix).
 """
@@ -110,6 +111,17 @@ def main():
     if long_story:
         issues.append("plans > 2 s pendant le récit : " + ", ".join(f"{t:.1f} s ({s:.1f} s)" for t, s in long_story))
         score -= min(12, 4 * len(long_story))
+
+    # --- Lumière : sur un téléphone en plein jour, un plan sombre se lit mal (jour ≈ 100–120/255) ----------------
+    lum = np.mean(g, axis=(1, 2))
+    bounds = cut_f + [n]
+    shot_lum = [(bounds[i] / FPS, float(np.mean(lum[bounds[i]: max(bounds[i + 1], bounds[i] + 1)]))) for i in range(len(cut_f))]
+    darkest = min(shot_lum, key=lambda x: x[1])
+    notes.append(f"luminosité : plan le plus sombre à {darkest[0]:.1f} s ({darkest[1]:.0f}/255 ; un plan de jour ≈ 100–120)")
+    too_dark = [(t, l) for t, l in shot_lum if l < 60 and t * FPS < story_end]
+    if too_dark:
+        issues.append("plans trop sombres pour un téléphone en plein jour (< 60/255) : " + ", ".join(f"{t:.1f} s ({l:.0f})" for t, l in too_dark))
+        score -= min(6, 3 * len(too_dark))
 
     # --- Zones mortes (pas de coupe, pas de nouveau sous-titre, peu de mouvement) -------------------------------
     events = np.zeros(n, bool)

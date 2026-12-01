@@ -164,6 +164,29 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   tests interactifs retiennent (« Dis la couleur, pas le mot », « Ne pense surtout pas à un ours blanc »), et les formats
   très courts (6–16 s) sont les plus vus. → Accroche = une situation vécue ou un mini-test ; viser 18–25 s.
 
+## Kit vidéo (installé le 01/12, à la demande de l'utilisateur : « installe tout ce qui est favorable »)
+- **Machine neuve** : `bash tools/install-video-kit.sh` réinstalle tout (outils système, Python, Node, polices, voix piper,
+  node_modules du modèle), en ~3 min, relançable sans risque. Blender / Godot : leurs propres scripts.
+- **Effets 2D prêts** (`effet-zeigarnik-3d/src/kit.tsx`, démo `npm run kit` → `out/kit-*.png`) : `LottieEmoji` (emoji
+  animés Noto, copier `assets/lottie-noto/<code>.json` dans `public/lottie/`, créditer « Google Noto, CC BY 4.0 »),
+  `Surligne` / `Souligne` / `Entoure` (feutre dessiné à la main, `@remotion/rough-notation`), `FlecheDessinee`
+  (`@remotion/paths`), `Rayons` (`@remotion/starburst`), `FlashLumiere` (light leak chaud), `flotte` (bruit de Perlin).
+  Aussi installés à la même version (4.0.543) : transitions (`TransitionSeries`, fade/slide/wipe), shapes, layout-utils
+  (`fitText`), animation-utils, captions, media-utils, gif, fonts, motion-blur, effects. Tout est piloté par la frame.
+- **Objets 3D** : `assets/models-kenney/` (CC0 : 140 meubles, 200 aliments) via `KenneyProp` (`src/kit-3d.tsx`,
+  démo `npm run kit3d`) : taille en mètres, recentré, finition pâte satinée, `recolor` par matière. **Jamais de
+  `<Suspense>` à soi dans `<ThreeCanvas>`** (le sien attend le chargement ; sinon image vide). HDRI de studio CC0 :
+  `assets/hdri/` (`<Environment files=… environmentIntensity={0.4} />`, reflets). Outils : `gltfjsx`, `gltf-transform`.
+- **Musique à vrais instruments** : `python3 tools/make-music.py public/sfx/music.wav --duree 25 --parties
+  "doux@0,nuit@10.3,dore@18.4"` (fluidsynth + soundfont General MIDI FluidR3 ; humeurs doux / nuit / dore / tension,
+  changement calé sur la mesure, −20 LUFS). À préférer à la musique synthétique de `make-audio.py`.
+- **Polices** : `assets/fonts/` (21 TTF libres : Outfit, TikTok Sans, Fredoka, Poppins, Rubik, Baloo 2, Titan One,
+  Lilita One, Luckiest Guy, Bebas Neue, Anton, Archivo Black) installées sur la machine → utilisables dans le canvas 3D.
+- **Son et analyse** : sox, rubberband (étirement sans changer la hauteur), pedalboard (EQ, compression, réverbération
+  de qualité), pyloudnorm, mediainfo, OpenCV + PySceneDetect ; yt-dlp (vidéos de référence) ; potrace (dessin → SVG).
+- Le crash test signale aussi le **plan le plus sombre** (téléphone en plein jour : < 60/255 = trop sombre ; la nuit de
+  Zeigarnik descend à 69).
+
 ## Clips de live (vidéos de l'utilisateur, style comptes de clips de streamers FR) — projet `clip-live/`
 - Ce n'est pas le style ARZA : **pas de bruitages ajoutés** (ni boom, ni whoosh, ni pop, ni mèmes), pas d'emojis qui surgissent,
   pas de secousses. L'utilisateur a trouvé la version « pleine d'effets sonores » nulle.
