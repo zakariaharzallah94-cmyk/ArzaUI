@@ -212,6 +212,21 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   facecam / jeu, un seul mot-clé en jaune au maximum ; petit titre en haut les 2–3 premières secondes, en minuscules.
 - Vérifier la transcription (voix basse = erreurs) et demander à l'utilisateur les phrases douteuses.
 
+## Animation 2D rétro années 1950 (demandée le 01/12) — projet `gardien-phare-2d/`
+- Ce n'est pas le style ARZA (ni 3D, ni pâte à modeler, ni studio). Rôle : directeur artistique + monteur.
+- Style, **mot pour mot dans chaque prompt d'image ou de vidéo** : « Nostalgic hand-drawn 2D animation inspired by classic
+  1940s–1950s fairy-tale films and traditional Japanese animation. Delicate pencil outlines, hand-painted watercolor
+  backgrounds, soft film grain, warm faded colors, expressive characters, poetic atmosphere, fluid animation, vertical 9:16. »
+  Interdits : 3D, rendu photo, personnages ou logos existants, texte dans l'image. Une image hors style se refait.
+- Outils : ElevenLabs (images clés, animation des plans, voix off française) en **prévenant avant chaque génération
+  coûteuse** ; Python + ffmpeg pour le montage (Ken Burns, parallaxe, grain, vignettage, fondus, sous-titres) ;
+  **ne rien installer**. Le skill « video-making » demandé n'existe pas dans la session (cherché le 01/12).
+- Étapes, **avec l'OK de l'utilisateur entre chacune** : 1 sujet/durée/voix → 2 mini-scénario (accroche en 2 s, twist)
+  → 3 fiche perso fixe réutilisée dans chaque prompt → 4 images clés une par une → 5 animation de chaque plan (vidéo
+  ElevenLabs ou zoom/pan lent + grain en Python, 24 fps) → 6 voix off puis montage → 7 export MP4 1080×1920 envoyé en fichier.
+- Choix de l'utilisateur pour le 1er film : « Le gardien du phare », au moins 60 s avec **30 à 40 plans**, voix off oui.
+  Scénario et avancement : `gardien-phare-2d/SCENARIO.md`. Réponses courtes, montrer les résultats.
+
 ## Bonnes pratiques Remotion (skill officiel `remotion-best-practices`)
 - Mouvement seulement avec `useCurrentFrame()` + `interpolate()`/`spring()` ; jamais de `transition`/`animation` CSS.
 - Conversions secondes → frames avec `fps` de `useVideoConfig()` ; fichiers dans `public/` + `staticFile()`.
