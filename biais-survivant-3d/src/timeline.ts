@@ -133,7 +133,7 @@ export const WALD_AT: Vec3 = [0.66, 0, -0.8];
 export const WALD_ROT = -0.36;
 export const GEN_HEAD: Vec3 = [-0.66, 1.64, -0.8];
 export const WALD_HEAD: Vec3 = [0.66, 1.64, -0.8];
-export const LAMP_AT: Vec3 = [0, 2.02, -0.12];
+export const LAMP_AT: Vec3 = [0, 2.22, -0.12];
 
 /** La maquette : centre du fuselage, posée sur un pied ; nez vers l'avant droit. */
 export const PLANE_BASE: Vec3 = [0, TABLE_TOP + 0.13, -0.1];

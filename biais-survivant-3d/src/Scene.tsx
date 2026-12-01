@@ -739,7 +739,7 @@ const poseGeneral = (f: number): PoseV2 => {
 /** Abraham Wald : montre les moteurs (hook) ; sourit (« raison ») ; secoue la tête, « non », montre les moteurs. */
 const poseWald = (f: number): PoseV2 => {
   const breathe = 0.5 + 0.5 * Math.sin(f * 0.1);
-  const hook = window01(f, -10, 0, KEY.y1943 - 10, KEY.y1943 - 2);
+  const hook = window01(f, 24, 32, KEY.y1943 - 10, KEY.y1943 - 2); // le geste démarre au 2e plan (au hook, le bras passerait flou devant)
   const shake = window01(f, KEY.secoue - 2, KEY.secoue + 4, KEY.non - 2, KEY.non + 2);
   const finger = window01(f, KEY.non - 3, KEY.non + 2, KEY.renforcez, KEY.renforcez + 4);
   const point = Math.max(hook, window01(f, KEY.renforcez - 2, KEY.renforcez + 5, KEY.regardent, KEY.regardent + 8), window01(f, KEY.fragile - 4, KEY.fragile + 4, KEY.ils, KEY.ils + 8));
@@ -961,7 +961,7 @@ export const Scene: React.FC = () => {
       {set === 'qg' ? (
         <>
           <PendantLamp tex={dot} />
-          <pointLight position={[LAMP_AT[0], LAMP_AT[1] - 0.15, LAMP_AT[2]]} color="#ffc98a" intensity={3.2} distance={3.2} decay={2} />
+          <pointLight position={[LAMP_AT[0], LAMP_AT[1] - 0.15, LAMP_AT[2]]} color="#ffc98a" intensity={4.4} distance={3.4} decay={2} />
           {MISSING.map((i) => {
             const g = ghostTokenState(i, f);
             return g.o > 0.01 ? <Token key={i} at={g.at} yaw={-Math.PI / 2} ghost={g.o * 0.55} /> : null;
