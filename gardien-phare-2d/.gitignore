@@ -1,0 +1,4 @@
+img-test/
+out/
+*.wav
+__pycache__/

@@ -226,6 +226,14 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   ElevenLabs ou zoom/pan lent + grain en Python, 24 fps) → 6 voix off puis montage → 7 export MP4 1080×1920 envoyé en fichier.
 - Choix de l'utilisateur pour le 1er film : « Le gardien du phare », au moins 60 s avec **30 à 40 plans**, voix off oui.
   Scénario et avancement : `gardien-phare-2d/SCENARIO.md`. Réponses courtes, montrer les résultats.
+- Chaîne prête (01/12) : `shots.py` (fiche perso + 35 prompts), `montage.py` (Ken Burns + parallaxe, flamme, faisceau,
+  pluie, éclairs doux, brume, vagues, sépia qui garde le rouge, grain « en deux », sous-titres FreeSerif italique),
+  `timing.py` (voix → plans + sous-titres, faster-whisper sur un tableau numpy : PyAV refuse `metadata_errors`),
+  `son.py` (prep voix, musique `make-music.py` nuit/tension, ambiances synthétisées, −14 LUFS, mux). Rendu ~1,2 s/image
+  par processus → 4 parts en parallèle (~8 min pour 67 s).
+- ElevenLabs (01/12) : les outils « creative » marchent mais le compte est au forfait gratuit **épuisé** (36 crédits
+  restants sur 10 000) ; `estimate_only` est gratuit ; la vidéo IA exige un forfait payant ; `account_get_usage` refuse
+  (droits). Toute génération payante attend l'accord explicite de l'utilisateur (refusée sinon).
 
 ## Bonnes pratiques Remotion (skill officiel `remotion-best-practices`)
 - Mouvement seulement avec `useCurrentFrame()` + `interpolate()`/`spring()` ; jamais de `transition`/`animation` CSS.

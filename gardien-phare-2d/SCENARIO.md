@@ -1,6 +1,18 @@
 # Le gardien du phare — animation 2D rétro (années 1950), TikTok 9:16, ≥ 60 s, 35 plans
 
-Statut : étape 2 (scénario) — brouillon en attente de l'OK de l'utilisateur.
+Statut (01/12, 21 h) : scénario validé (« Fait la vidéo »), fiche perso écrite (`shots.py`), moteur de montage, calage
+et son prêts et testés de bout en bout avec des images factices. **Bloqué : compte ElevenLabs à 36 crédits sur 10 000**
+(images ≈ 100–200 crédits chacune, voix ≈ 900 ; vidéo IA réservée aux forfaits payants). Flux ElevenLabs du projet :
+« Le gardien du phare (2D rétro) » (PQXUC04iXYyesc8b5oGC), avec 3 nœuds de test de la fiche perso (seedream, gpt, nano).
+
+## Reprise (dès que les crédits sont là)
+1. Fiche perso : lancer les 3 nœuds de test, garder le meilleur modèle, puis 35 nœuds image (9:16, 2K) avec la fiche
+   branchée en référence (`refs` de `shots.py`), une prise chacun ; refaire toute image hors style.
+   Télécharger dans `img/P01.png` … `img/P35.png`.
+2. Voix : Paul (RAFNgKBJ8SavtpwF6uUV), `eleven_v4`, une prise, texte = `python3 shots.py voice`.
+   `python3 son.py prep voix-brute.mp3` puis `python3 timing.py voix.wav --offset 0`.
+3. Régler `PARAMS` (montage.py : flamme, faisceau, horizon, vapeur) d'après les images ; `python3 montage.py --stills …`.
+4. Rendu en 4 parts parallèles (`--part k/4`, ~8 min), concat, `python3 son.py mix`, `python3 son.py mux`.
 
 ## Style (mot pour mot dans chaque prompt d'image ou de vidéo)
 Nostalgic hand-drawn 2D animation inspired by classic 1940s–1950s fairy-tale films and traditional Japanese animation. Delicate pencil outlines, hand-painted watercolor backgrounds, soft film grain, warm faded colors, expressive characters, poetic atmosphere, fluid animation, vertical 9:16.
