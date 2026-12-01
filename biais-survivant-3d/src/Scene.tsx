@@ -378,7 +378,7 @@ const Bomber: React.FC<{ f: number; ghost?: number; withHoles?: boolean; withPla
     ) : (
       <Clay color={color} rough={rough} emissive={e} glow={g} />
     );
-  const engColor = glow.red > 0.01 ? '#ff6b5c' : '#c9cdd6';
+  const engColor = glow.red > 0.01 ? '#ff6b5c' : glow.gold > 0.05 ? hex('#c9cdd6', '#f2b544', Math.min(glow.gold * 1.2, 1)) : '#c9cdd6';
   const engE = glow.red > 0.01 ? '#ff3b3b' : '#f2b544';
   const engG = glow.red > 0.01 ? 1.2 * glow.red * pulse : 0.9 * glow.gold * pulse;
   return (
@@ -543,11 +543,12 @@ const Spot: React.FC<{ at: Vec3; hot: number }> = ({ at, hot }) => {
 /*  Personnages et accessoires                                                   */
 /* -------------------------------------------------------------------------- */
 
+/** Moustache : deux boudins presque horizontaux sous le nez, pointes légèrement tombantes. */
 const Mustache: React.FC<{ color: string; w?: number }> = ({ color, w = 1 }) => (
   <>
     {[-1, 1].map((s) => (
-      <mesh key={s} position={[s * 0.034 * w, -0.062, 0.222]} rotation={[0, 0, s * -0.35]}>
-        <capsuleGeometry args={[0.013, 0.038 * w, 6, 12]} />
+      <mesh key={s} position={[s * 0.03 * w, -0.06, 0.226]} rotation={[0, s * -0.35, s * (Math.PI / 2 - 0.28)]}>
+        <capsuleGeometry args={[0.0125, 0.042 * w, 6, 12]} />
         <Clay color={color} rough={0.6} />
       </mesh>
     ))}
