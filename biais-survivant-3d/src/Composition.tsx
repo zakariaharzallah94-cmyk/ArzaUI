@@ -78,7 +78,7 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
           {/* 10. Le biais du survivant ; les fantômes s'effacent */}
           <At at={K.biais} name="k:jingles_STEEL00" vol={0.4} />
           <At at={K.biais + 4} name="sparkle" vol={0.35} />
-          <At at={K.oublie} name="chime" vol={0.25} len={70} />
+          <At at={K.disparu - 4} name="chime" vol={0.25} len={70} />
           {/* 11–13. Aujourd'hui : le fil d'actu, la réussite, les milliers d'autres */}
           <At at={K.toi} name="k:switch_002" vol={0.4} />
           <At at={K.mec} name="k:pluck_002" vol={0.45} />

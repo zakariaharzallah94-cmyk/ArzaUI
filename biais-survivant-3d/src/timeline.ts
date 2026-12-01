@@ -260,7 +260,7 @@ export const spotBlink = (f: number) => window01(f, KEY.jamais - 4, KEY.jamais +
 
 /** Avions fantômes (ceux qui ont disparu) en cercle autour de la survivante, puis effacés (« on oublie »). */
 export const ghostRing = (f: number) =>
-  window01(f, KEY.biais - 4, KEY.biais + 14, KEY.oublie, KEY.oublie + 26);
+  window01(f, KEY.biais - 4, KEY.biais + 14, KEY.disparu - 4, KEY.disparu + 22);
 
 /** Aujourd'hui : sa chambre. Fauteuil (assise à 0,45 m), table d'appoint avec la lampe et la maquette. */
 export const CHAIR_AT: Vec3 = [0, 0, -0.32];
@@ -401,7 +401,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
   const u = Math.min(t / Math.max(len, 1), 1);
   const PL = planePose(vf).at;
   const eng = planeToWorld(ENGINES[2], vf);
-  const engs = mix3(planeToWorld(ENGINES[1], vf), eng, 0.5);
+  const engs = mix3(eng, planeToWorld(ENGINES[3], vf), 0.5);
   const wingL = planeToWorld([-0.3, 0, 0.03], vf);
   const tail = planeToWorld([0, 0.05, -0.29], vf);
   const toy = TOY_AT;
@@ -411,7 +411,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
   switch (id) {
     /* --- 1943 : la salle de crise --- */
     case 'hook': // dans l'axe Wald -> maquette : la maquette criblée devant, Wald derrière (contre-plongée)
-      return obj(PL, 1.55, -0.5, 0.42, 32, u, 0.6, 0.12);
+      return obj(PL, 1.55, -0.08, 0.62, 32, u, 0.6, 0.12);
     case 'hookWide': // les deux hommes de part et d'autre de la table
       return shot([-0.5, 1.55, 3.3], [-0.42, 1.55, 3.18], HEADS_MID, u, 44, 0.38, 0.5, PL, 2.6);
     case 'engine': // téléobjectif : un moteur sans aucun trou (doré)
@@ -429,13 +429,13 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'holes': // la maquette se crible d'impacts
       return obj(PL, 1.3, -0.65, 0.48, 34, u);
     case 'count': // on compte : les ailes
-      return obj(wingL, 1.1, -0.6, 0.5, 30, u, 0.58);
+      return obj(wingL, 1.15, 0.15, 0.3, 30, u, 0.58);
     case 'tail': // la queue, le fuselage
       return obj(mix3(tail, PL, 0.3), 1.05, -1.1, 0.45, 32, u, 0.56);
     case 'nothing': // on glisse le long de l'aile jusqu'aux moteurs
       return shot(add(eng, [0.95, 0.5, 0.8]), add(eng, [0.68, 0.38, 0.66]), eng, u, 30, 0.56);
     case 'engines': // téléobjectif : les moteurs, intacts
-      return obj(engs, 1.15, 0.35, 0.28, 24, u, 0.56);
+      return obj(engs, 1.15, 0.7, 0.25, 26, u, 0.56);
     case 'generals': // contre-plongée : les généraux sont formels
       return face(G, GEN_ROT, 2.1, 0.15, -0.55, 36, u, 0.44);
     case 'renforce': // il montre les ailes : les plaques de blindage se posent
@@ -449,11 +449,11 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'non': // « renforcez les moteurs » : les plaques s'envolent vers les moteurs
       return shot([-1.35, 1.5, 1.4], [-1.25, 1.5, 1.3], Wd, u, 44, 0.34, 0.55, PL, 2.2);
     case 'moteurs': // les moteurs blindés, dorés
-      return obj(engs, 1.15, 0.6, 0.32, 24, u, 0.56);
+      return obj(engs, 1.15, 1.1, 0.45, 26, u, 0.56);
     case 'stare': // les généraux le dévisagent
       return shot([-0.35, 1.6, 3.2], [-0.3, 1.6, 3.08], HEADS_MID, u, 44, 0.4, 0.5, G, 2.4);
     case 'stare2': // le général, sourcils levés
-      return face(G, GEN_ROT, 2.0, 0.22, 0, 34, u, 0.45);
+      return face(G, GEN_ROT, 2.4, 0.22, 0, 34, u, 0.5);
     case 'fou': // Wald, imperturbable
       return face(Wd, WALD_ROT, 1.9, -0.2, 0.02, 32, u, 0.45);
     case 'because': // plongée sur le terrain : 5 avions garés, 3 places vides
@@ -463,11 +463,11 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'never': // ils s'effacent : jamais rentrés
       return shot([-0.35, 1.85, 1.05], [-0.3, 1.8, 1.0], SPOTS[2], u, 34, 0.58, 0.5, SPOTS[2], 0.9);
     case 'counted': // ils ne sont pas dans les comptes
-      return shot([0, 1.35, 2.4], [0, 1.35, 2.28], HEADS_MID, u, 42, 0.38, 0.5, PL, 2.2);
+      return shot([0, 1.45, 3.5], [0, 1.45, 3.38], HEADS_MID, u, 48, 0.38, 0.5, PL, 2.6);
     case 'holesNot': // les trous ne montrent pas…
       return obj(PL, 1.3, -0.25 - 0.15 * u, 0.55, 32, 0, 0.56);
     case 'fragile': // … où l'avion est fragile : les moteurs en alerte
-      return obj(engs, 1.2, 0.45, 0.3, 24, u, 0.56);
+      return obj(engs, 1.2, 0.9, 0.15, 26, u, 0.56);
     case 'ils': // les impacts, de près
       return obj(wingL, 1.15, -0.7, 0.45, 30, u, 0.58);
     case 'touche': // ils virent au vert : touché… mais rentré
@@ -475,11 +475,11 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'rentrer': // la maquette décolle : elle rentre quand même
       return obj(PL, 1.35, 0.85, 0.12, 30, u, 0.52);
     case 'biais': // contre-plongée : la survivante, entourée des avions disparus
-      return shot([0, 1.0, 2.0], [0, 1.0, 1.88], add(PL, [0, 0.15, 0]), u, 40, 0.52, 0.5, PL, 1.8);
+      return obj(add(PL, [0, 0.15, 0]), 1.6, 0, 0.9, 40, u, 0.5);
     case 'lecons': // les deux hommes autour de la survivante
       return shot([0, 1.85, 3.6], [0, 1.83, 3.45], HEADS_MID, u, 42, 0.38, 0.5, PL, 3);
     case 'restes': // la survivante brille
-      return obj(PL, 1.1, 0.5, 0.32, 30, u, 0.54);
+      return obj(PL, 1.1, -1.2, 0.1, 30, u, 0.54);
     case 'oublie': // on recule : les fantômes s'effacent dans le noir
       return shot([0, 2.0, 2.6], [0, 2.4, 3.8], PL, u, 40, 0.68, 0.5, PL, 2.6);
 
@@ -509,9 +509,9 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'alors': // il pose le téléphone, se tourne vers la maquette
       return shot([0.75, 1.4, 2.1], [0.7, 1.4, 2.0], H, u, 42, 0.4, 0.36, H, 1.6);
     case 'reussite': // le téléphone posé à côté de la maquette
-      return obj(mix3(toy, [SIDE_AT[0] - 0.05, SIDE_TOP, SIDE_AT[2] + 0.06], 0.5), 1.0, 0.3, 0.38, 26, u, 0.56);
+      return obj(mix3(toy, [SIDE_AT[0] - 0.05, SIDE_TOP, SIDE_AT[2] + 0.06], 0.5), 1.0, 1.0, 0.55, 26, u, 0.56);
     case 'question': // la maquette : la question de Wald
-      return obj(toy, 0.95, -0.42, 0.2, 24, u, 0.52);
+      return obj(toy, 0.95, 1.5, 0.15, 24, u, 0.52);
     case 'ou': // il réfléchit
       return face(H, 0, 1.95, -0.3, 0.02, 32, u, 0.46);
     case 'revenus': // les avions fantômes au-dessus de lui

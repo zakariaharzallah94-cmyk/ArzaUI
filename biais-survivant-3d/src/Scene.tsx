@@ -515,6 +515,14 @@ const Token: React.FC<{ at: Vec3; yaw: number; ghost?: number }> = ({ at, yaw, g
         <boxGeometry args={[0.05, 0.005, 0.016]} />
         {m}
       </mesh>
+      {ghost !== undefined
+        ? [-1, 1].map((sd) => (
+            <mesh key={sd} position={[sd * 0.04, 0.006, 0.01]}>
+              <sphereGeometry args={[0.009, 10, 8]} />
+              <meshBasicMaterial color="#ff5a4e" transparent opacity={Math.min(ghost * 1.6, 1)} depthWrite={false} toneMapped={false} />
+            </mesh>
+          ))
+        : null}
     </group>
   );
 };
@@ -566,7 +574,7 @@ const OfficerCap: React.FC = () => (
       <sphereGeometry args={[0.27, 32, 16]} />
       <Clay color="#6f6a3e" rough={0.55} />
     </mesh>
-    <mesh position={[0, 0.012, 0]}>
+    <mesh position={[0, 0.012, 0]} rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[0.238, 0.016, 10, 48]} />
       <meshStandardMaterial color="#f2b544" metalness={0.75} roughness={0.3} />
     </mesh>
