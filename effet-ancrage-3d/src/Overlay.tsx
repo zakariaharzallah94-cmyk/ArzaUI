@@ -4,59 +4,56 @@ import { loadFont } from '@remotion/google-fonts/Outfit';
 import { LottieEmoji } from './kit';
 import {
   CHUNKS,
-  COUNTS,
   CTA_FROM,
-  ENGINES,
-  GEN_HEAD,
   HEIGHT,
   HERO_HEAD,
-  HOLES,
   KEY,
   P,
-  PLANE_BASE,
-  SPOTS,
-  TABLE_TOP,
-  TOY_AT,
+  PLATE_AT,
+  TEE_CENTER,
   VIDEO_DURATION,
   Vec3,
-  WALD_HEAD,
+  WHEEL_CENTER,
+  WHEEL_R,
   WIDTH,
-  ZONES,
   cameraVideo,
-  holeState,
   lerp,
-  planeToWorld,
   popAt,
   project,
+  setAt,
   shotAt,
   springAt,
+  tagPos,
+  tagPrice,
   warp,
+  wheelStopped,
   window01,
 } from './timeline';
 
 const { fontFamily } = loadFont('normal', { weights: ['700', '800', '900'], subsets: ['latin', 'latin-ext'] });
 
 /*
- * Motion design 2D (studio premium, Nuit & Or) : sous-titres mot par mot (mot-clé sur pastille dorée), tampon « 1943 »,
- * étiquettes accrochées à la maquette (compteur d'impacts, zones, « 0 trou », « fragile »), emoji animés Noto,
- * le fil d'actu (la réussite, puis les milliers de cartes grises), et la fin : « Et toi ? », 2 boutons, bannière, jauge.
+ * Motion design 2D (studio premium, Indigo Pop) : sous-titres mot par mot (mot-clé sur pastille), le prix écrit sur
+ * l'étiquette (« ? € », « 25 € » au feutre, compteur qui grimpe, 199 € barré), « TON PRIX ? » + minuteur, « ≠ » tracé
+ * à la main, titre « EFFET D'ANCRAGE », étiquette fantôme 25 €, polaroïd Tversky & Kahneman, cercle autour du 65,
+ * pastille 79 € et tampon −60 %, emoji animés Noto, et la fin : « Et toi ? », 2 boutons, bannière, jauge.
  */
 
 const INK = '#1a1f3d';
 const STROKE = 'rgba(8,12,34,0.6)';
 const SHADOW = '0 10px 30px rgba(5,8,25,0.5)';
 const GOLD = `linear-gradient(180deg, #ffe08a, ${P.accent})`;
-export const BUTTONS: [string, string] = ['LES GAGNANTS 🏆', 'LES DISPARUS ✈️'];
+export const BUTTONS: [string, string] = ['MOINS DE 50 € 👕', 'PLUS DE 50 € ⚓'];
 
 /* -------------------------------------------------------------------------- */
-/*  Ouverture : cercle doré qui s'ouvre sur la maquette                         */
+/*  Ouverture : cercle qui s'ouvre sur la plaque « 1 299 »                       */
 /* -------------------------------------------------------------------------- */
 
 const CircleReveal: React.FC = () => {
   const vf = useCurrentFrame();
   if (vf > 10) return null;
   const r = lerp(vf, [0, 9], [30, 120]);
-  const c = project(PLANE_BASE, 0);
+  const c = project(PLATE_AT, 0);
   return <AbsoluteFill style={{ background: P.accent, WebkitMaskImage: `radial-gradient(circle at ${(c.x / WIDTH) * 100}% ${(c.y / HEIGHT) * 100}%, transparent ${r}%, black ${r + 0.4}%)` }} />;
 };
 
@@ -244,22 +241,23 @@ const Chip: React.FC<{ children: React.ReactNode; color: string; s: number; size
   );
 };
 
-/** Tampon « 1943 » (encre rouge) qui s'abat sur la carte. */
-const Stamp: React.FC<{ s: number; text: string }> = ({ s, text }) => (
+/** Tampon (encre rouge) qui s'abat. */
+const Stamp: React.FC<{ s: number; text: string; size?: number }> = ({ s, text, size = 96 }) => (
   <div
     style={{
       padding: '6px 30px',
       borderRadius: 14,
       border: '8px solid #e0483a',
       color: '#e0483a',
-      background: 'rgba(255,248,236,0.88)',
+      background: 'rgba(255,248,236,0.9)',
       fontFamily,
       fontWeight: 900,
-      fontSize: 96,
-      letterSpacing: 8,
+      fontSize: size,
+      letterSpacing: 4,
       transform: `rotate(-10deg) scale(${2.2 - 1.2 * s})`,
       opacity: Math.min(s * 3, 1),
       boxShadow: '0 14px 32px rgba(5,8,25,0.4)',
+      whiteSpace: 'nowrap',
     }}
   >
     {text}
@@ -273,313 +271,162 @@ const Emoji: React.FC<{ code: string; s: number; size?: number }> = ({ code, s, 
     </div>
   ) : null;
 
+/** Pixels par mètre au point p (pour écrire « sur » un objet 3D à la bonne taille). */
+const pxPerM = (p: Vec3, vf: number) => {
+  const { fov } = cameraVideo(vf);
+  const q = project(p, vf);
+  return { q, k: HEIGHT / (2 * Math.max(q.depth, 0.05) * Math.tan((fov * Math.PI) / 360)) };
+};
+
+/** Le prix écrit sur l'étiquette (il suit l'étiquette 3D). */
+const TagPrice: React.FC = () => {
+  const vf = useCurrentFrame();
+  const f = warp(vf);
+  if (setAt(vf) === 'cta') return null;
+  const { text, hand, strike } = tagPrice(f);
+  if (!text) return null;
+  const tag = tagPos(f);
+  const { q, k } = pxPerM([tag[0], tag[1] - 0.015, tag[2]], vf);
+  if (!q.visible || k < 260) return null; // trop petit pour être lu : on n'écrit rien
+  const size = 0.068 * k;
+  const pop = hand ? popAt(f, KEY.tete, 10) : 1;
+  return (
+    <div style={{ position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%, -50%) rotate(${hand ? -6 : 0}deg) scale(${0.6 + 0.4 * pop})`, fontFamily, fontWeight: hand ? 800 : 900, fontStyle: hand ? 'italic' : 'normal', fontSize: size, color: hand ? '#2457d6' : INK, whiteSpace: 'nowrap', letterSpacing: -1 }}>
+      {text}
+      {strike > 0 ? (
+        <div style={{ position: 'absolute', left: '-8%', top: '52%', width: `${116 * strike}%`, height: size * 0.13, borderRadius: size, background: '#ff3b4e', transform: 'rotate(-9deg)', transformOrigin: 'left center' }} />
+      ) : null}
+    </div>
+  );
+};
+
+/** Tracé à la main (SVG) : le trait se dessine de 0 à 1. */
+const Drawn: React.FC<{ d: string; w: number; h: number; p: number; color?: string; stroke?: number }> = ({ d, w, h, p, color = '#ffd166', stroke = 16 }) => (
+  <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ overflow: 'visible', filter: 'drop-shadow(0 8px 14px rgba(5,8,25,0.45))' }}>
+    <path d={d} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(Math.max(p, 0), 1)} />
+  </svg>
+);
+
+const At: React.FC<{ x: number; y: number; children: React.ReactNode }> = ({ x, y, children }) => (
+  <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -50%)' }}>{children}</div>
+);
+/** Garde un point dans la zone libre (sous les sous-titres, au-dessus de la légende TikTok). */
+const safe = (x: number, y: number, half = 140) => ({ x: Math.min(Math.max(x, half + 36), WIDTH - half - 130), y: Math.min(Math.max(y, HEIGHT * 0.3), HEIGHT * 0.74) });
+
 const Attached: React.FC = () => {
   const vf = useCurrentFrame();
   const f = warp(vf);
   const shot = shotAt(vf).id;
   const els: React.ReactNode[] = [];
-  const at = (p: Vec3) => planeToWorld(p, vf);
-
-  // Hook : « aucun trou » sur le moteur.
-  if (shot === 'engine') {
-    els.push(
-      <Anchored key="zero" at={at([ENGINES[2][0] + 0.1, 0.06, ENGINES[2][2] + 0.02])} vf={vf} base={1.4} w={330} align="left">
-        <Chip color={P.accent} s={popAt(f, KEY.aucun, 12)}>✓ 0 TROU</Chip>
-      </Anchored>,
-    );
+  const tag = tagPos(f);
+  const head = project(HERO_HEAD, vf);
+  // ✨ à l'impact, près de la plaque
+  const spark = window01(f, 3, 7, 26, 34);
+  if (spark > 0.01) {
+    const p = project(PLATE_AT, vf);
+    const c = safe(p.x + 170, p.y - 60, 90);
+    els.push(<At key="spark" x={c.x} y={c.y}><Emoji code="2728" s={spark} size={170} /></At>);
   }
-  // 1943 : le tampon sur la carte.
-  if (shot === 'room') {
-    els.push(
-      <Anchored key="stamp" at={[-0.38, TABLE_TOP, 0.12]} vf={vf} base={3.8} minS={0.9} w={420}>
-        <Stamp s={popAt(f, KEY.y1943 + 2, 7)} text="1943" />
-      </Anchored>,
-    );
-  }
-  if (shot === 'wald') {
-    els.push(
-      <Anchored key="maths" at={[WALD_HEAD[0] + 0.05, WALD_HEAD[1] - 0.42, WALD_HEAD[2] + 0.2]} vf={vf} base={1.6} w={540}>
-        <Chip color={P.accent3} s={popAt(f, KEY.maths + 2, 12)}>🎓 ABRAHAM WALD</Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'general') {
-    els.push(
-      <Anchored key="army" at={[GEN_HEAD[0] - 0.05, GEN_HEAD[1] - 0.42, GEN_HEAD[2] + 0.2]} vf={vf} base={1.6} w={360}>
-        <Chip color="#8f8a55" s={popAt(f, KEY.armee - 6, 12)}>🎖️ L'ARMÉE</Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'raison') {
-    els.push(
-      <Anchored key="ok" at={[WALD_HEAD[0] - 0.32, WALD_HEAD[1] + 0.05, WALD_HEAD[2] + 0.1]} vf={vf} base={2.0} w={240} minS={0.9} maxS={1.1}>
-        <Emoji code="2705" s={popAt(f, KEY.raison, 12)} size={230} />
-      </Anchored>,
-    );
-  }
-  // Les impacts : compteur qui monte pendant qu'ils criblent la maquette.
-  if (shot === 'holes') {
-    const n = HOLES.filter((h) => holeState(h, f).s > 0.5).length;
-    els.push(
-      <Anchored key="count" at={at([0.32, 0.22, -0.1])} vf={vf} base={1.4} w={420}>
-        <Chip color="#ff5a4e" s={popAt(f, KEY.cribles - 4, 10)}>💥 IMPACTS : {n}</Chip>
-      </Anchored>,
-    );
-  }
-  // « On renforce là où ils sont touchés » : le blindage sur les ailes ; « non » ; les moteurs.
-  if (shot === 'touches' || shot === 'renforce') {
-    els.push(
-      <Anchored key="armor" at={at([-0.36, 0.12, 0.03])} vf={vf} base={1.4} w={420}>
-        <Chip color="#aeb7c9" s={popAt(f, KEY.renforce + 4, 12)}>🛡️ BLINDAGE</Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'non') {
-    els.push(
-      <Anchored key="no" at={at([-0.36, 0.16, 0.03])} vf={vf} base={2.4} w={240} minS={0.9} maxS={1.1}>
-        <Emoji code="274c" s={popAt(f, KEY.non, 10) * (1 - lerp(f, [KEY.renforcez + 8, KEY.renforcez + 14], [0, 1]))} size={230} />
-      </Anchored>,
-    );
-  }
-  if (shot === 'moteurs') {
-    els.push(
-      <Anchored key="yes" at={at([0.2, 0.16, 0.08])} vf={vf} base={1.1} w={510}>
-        <Chip color={P.accent} s={popAt(f, KEY.moteurs6, 12)} dark>
-          🛡️ BLINDAGE ICI
-        </Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'stare2') {
-    els.push(
-      <Anchored key="monocle" at={[GEN_HEAD[0] + 0.36, GEN_HEAD[1] + 0.12, GEN_HEAD[2] + 0.1]} vf={vf} base={1.0} w={200}>
-        <Emoji code="1f9d0" s={popAt(f, KEY.regardent + 2, 12)} size={190} />
-      </Anchored>,
-    );
-  }
-  // Le terrain : 5 rentrés, 3 jamais rentrés.
-  if (['never', 'counted'].includes(shot)) {
-    els.push(
-      <Anchored key="missing" at={[SPOTS[5][0], TABLE_TOP + 0.12, SPOTS[5][2]]} vf={vf} base={1.8} w={560}>
-        <Chip color="#ff8a5c" s={popAt(f, KEY.jamais + 2, 12)} dark>
-          ✗ 3 JAMAIS RENTRÉS
-        </Chip>
-      </Anchored>,
-      <Anchored key="back" at={[SPOTS[1][0] - 0.05, TABLE_TOP + 0.12, SPOTS[1][2]]} vf={vf} base={1.8} w={380} dy={70}>
-        <Chip color="#5ff2c8" s={popAt(f, KEY.jamais + 10, 12)}>
-          ✓ 5 RENTRÉS
-        </Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'fragile') {
-    els.push(
-      <Anchored key="fragile" at={at([0.2, 0.14, 0.1])} vf={vf} base={1.1} w={380}>
-        <Chip color="#ff5a4e" s={popAt(f, KEY.fragile, 12)} dark>
-          ⚠️ FRAGILE ICI
-        </Chip>
-      </Anchored>,
-    );
-  }
-  if (['touche', 'rentrer'].includes(shot)) {
-    els.push(
-      <Anchored key="survive" at={at([-0.3, 0.16, 0.0])} vf={vf} base={1.4} w={760}>
-        <Chip color="#5ff2c8" s={popAt(f, KEY.touche9 + 4, 12)}>
-          ✓ TOUCHÉ… MAIS RENTRÉ
-        </Chip>
-      </Anchored>,
-    );
-  }
-  if (shot === 'biais') {
-    els.push(
-      <Anchored key="spark" at={[PLANE_BASE[0] + 0.22, PLANE_BASE[1] + 0.42, PLANE_BASE[2]]} vf={vf} base={1.6} w={200}>
-        <Emoji code="2728" s={popAt(f, KEY.biais + 4, 12)} size={170} />
-      </Anchored>,
-    );
-  }
-  if (shot === 'question') {
-    const ph = popAt(f, KEY.question + 2, 14);
-    els.push(
-      <Anchored key="polaroid" at={[TOY_AT[0] - 0.12, TOY_AT[1] + 0.12, TOY_AT[2] + 0.04]} vf={vf} base={1.2} w={320} minS={1.05} maxS={1.25}>
-        <div style={{ padding: '16px 16px 52px', background: '#fbf6ea', borderRadius: 6, boxShadow: '0 22px 50px rgba(5,8,25,0.55)', transform: `rotate(-7deg) scale(${0.5 + 0.5 * ph})`, opacity: Math.min(ph * 2, 1), position: 'relative' }}>
-          <Img src={staticFile('wald-1943.jpg')} style={{ width: 260, height: 295, display: 'block', filter: 'contrast(1.05)' }} />
-          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 10, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 30, color: '#3b2a18', letterSpacing: 1 }}>A. WALD · 1943</div>
-        </div>
-      </Anchored>,
-    );
-  }
-  if (shot === 'ou' || shot === 'revenus') {
-    els.push(
-      <Anchored key="think" at={[HERO_HEAD[0] + 0.32, HERO_HEAD[1] + 0.12, HERO_HEAD[2] + 0.05]} vf={vf} base={1.0} w={200}>
-        <Emoji code="1f914" s={popAt(f, KEY.ou + 2, 12)} size={170} />
-      </Anchored>,
-    );
-  }
-  void window01;
-  return <AbsoluteFill>{els}</AbsoluteFill>;
-};
-
-
-/** Tableau de comptage (écran) : les impacts zone par zone ; les moteurs : zéro, en doré. */
-const TALLY: { label: string; n: number; at: number; gold?: boolean }[] = [
-  { label: 'AILES', n: COUNTS.ailes, at: KEY.ailes },
-  { label: 'QUEUE', n: COUNTS.queue, at: KEY.queue },
-  { label: 'FUSELAGE', n: COUNTS.fuselage, at: KEY.fuselage },
-  { label: 'MOTEURS', n: COUNTS.moteurs, at: KEY.moteurs4, gold: true },
-];
-const Tally: React.FC = () => {
-  const vf = useCurrentFrame();
-  const f = warp(vf);
-  const shot = shotAt(vf).id;
-  if (!['count', 'tail', 'nothing', 'engines'].includes(shot)) return null;
-  const s = popAt(f, KEY.compte, 12);
-  return (
-    <div style={{ position: 'absolute', left: 40, top: HEIGHT * 0.3, width: 400, padding: '22px 26px', borderRadius: 30, background: 'rgba(12,16,40,0.82)', border: '3px solid rgba(255,255,255,0.18)', boxShadow: '0 20px 44px rgba(5,8,25,0.5)', transform: `translateX(${(1 - s) * -60}px)`, opacity: Math.min(s * 2, 1), fontFamily, color: '#ffffff' }}>
-      <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: 3, opacity: 0.7, marginBottom: 8 }}>IMPACTS COMPTÉS</div>
-      {TALLY.map((r) => {
-        const k = popAt(f, r.at, 10);
-        if (k < 0.01) return null;
-        return (
-          <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, fontSize: 44, fontWeight: 900, opacity: Math.min(k * 2, 1), transform: `translateX(${(1 - k) * -30}px)` }}>
-            <span style={{ color: r.gold ? P.accent : '#ffffff' }}>{r.label}</span>
-            <span style={{ padding: '0 16px', borderRadius: 14, background: r.gold ? GOLD : '#ff5a4e', color: r.gold ? INK : '#ffffff' }}>{r.n}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
-/* -------------------------------------------------------------------------- */
-/*  Le fil d'actu : la réussite qu'on voit partout, les milliers qu'on ne voit pas */
-/* -------------------------------------------------------------------------- */
-
-const Card: React.FC<{ text: string; badge: string; avatar: string; name: string; views: string; s: number; grey?: number; scale?: number; rot?: number; hl?: number }> = ({ text, badge, avatar, name, views, s, grey = 0, scale = 1, rot = 0, hl = 0 }) => {
-  if (s < 0.01) return null;
-  const g = grey;
-  return (
-    <div
-      style={{
-        width: 680,
-        padding: '26px 30px',
-        borderRadius: 34,
-        background: g ? 'rgba(92,102,140,0.78)' : '#ffffff',
-        border: g ? '5px dashed rgba(215,224,250,0.7)' : `5px solid ${P.accent}`,
-        boxShadow: g ? 'none' : '0 26px 60px rgba(5,8,25,0.55)',
-        transform: `scale(${scale * (0.5 + 0.5 * s)}) rotate(${rot}deg)`,
-        opacity: Math.min(s * 2, 1),
-        fontFamily,
-        color: g ? 'rgba(225,230,250,0.75)' : INK,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ width: 74, height: 74, borderRadius: 40, background: g ? 'rgba(160,170,200,0.5)' : GOLD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 44 }}>{avatar}</div>
-        <div style={{ fontWeight: 800, fontSize: 34, opacity: 0.85 }}>{name}</div>
-      </div>
-      <div style={{ marginTop: 18, fontWeight: 900, fontSize: 46, lineHeight: 1.1 }}>
-        {hl > 0 ? (
-          <>
-            {text.split('À\u00a016\u00a0ANS')[0]}
-            <span style={{ background: `rgba(242,181,68,${0.75 * hl})`, borderRadius: 10, padding: '0 8px', whiteSpace: 'nowrap' }}>À 16 ANS</span>
-            {text.split('À\u00a016\u00a0ANS')[1]}
-          </>
-        ) : (
-          text
-        )}
-      </div>
-      {badge ? (
-        <div style={{ display: 'inline-block', marginTop: 16, padding: '8px 22px', borderRadius: 24, background: g ? 'rgba(160,170,200,0.35)' : GOLD, fontWeight: 900, fontSize: 44, color: g ? 'rgba(235,238,250,0.85)' : INK }}>{badge}</div>
-      ) : null}
-      <div style={{ marginTop: 16, fontWeight: 800, fontSize: 30, opacity: 0.7 }}>{views}</div>
-    </div>
-  );
-};
-
-const SUCCESS = [
-  { text: "J'AI TOUT PLAQUÉ À\u00a019\u00a0ANS", badge: '→ 10 K€ / MOIS', avatar: '🤑', name: '@max.libre', views: '👁 8,1 M', x: 0.27, y: 0.29, rot: -8 },
-  { text: 'PAS DE DIPLÔME', badge: '→ PROPRIO À 22 ANS', avatar: '🏠', name: '@sarah.invest', views: '👁 5,6 M', x: 0.73, y: 0.29, rot: 7 },
-];
-const GREY_LINES = ['→ GALÈRE', '→ 0 VUE', '→ RETOUR CHEZ SES PARENTS', '→ ON NE SAIT PAS', '→ PETITS BOULOTS', '→ ABANDONNÉ'];
-
-const Feed: React.FC = () => {
-  const vf = useCurrentFrame();
-  const f = warp(vf);
-  const shot = shotAt(vf).id;
-  if (!['feed', 'seize', 'devenu', 'million', 'partout', 'milliers', 'lache', 'galerent', 'personne'].includes(shot)) return null;
-  const close = ['seize'].includes(shot);
-  const main = popAt(f, KEY.mec, 14) * (1 - lerp(f, [KEY.milliers - 2, KEY.milliers + 8], [0, 1]));
-  const badge = f >= KEY.million - 2 ? '→ MILLIONNAIRE 💸' : '';
-  const hl = lerp(f, [KEY.seize - 2, KEY.seize + 6], [0, 1]);
-  const ghosts = lerp(f, [KEY.milliers - 4, KEY.milliers + 30], [0, 1]);
-  const dim = lerp(f, [KEY.personne - 2, KEY.personne + 10], [0, 1.5]); // la grille s'efface : son visage reste lisible
-  const els: React.ReactNode[] = [];
-  // Les milliers d'autres : une grille de cartes grises, sans couleur, sans vues.
-  if (ghosts > 0.001 && ['milliers', 'lache', 'personne'].includes(shot)) {
-    const cols = 4;
-    const head = project(HERO_HEAD, vf);
-    const cam = cameraVideo(vf);
-    const headR = (0.26 * (HEIGHT / 2)) / Math.tan((cam.fov * Math.PI) / 360) / Math.max(head.depth, 0.1);
-    for (let k = 0; k < 20; k++) {
-      const c = k % cols;
-      const r = Math.floor(k / cols);
-      // Centre réel de la carte (elle est réduite ×0,36 autour de son propre centre : ~245 × 120–150 px à l'écran).
-      const cx = WIDTH / 2 + (c - 1.5) * 262;
-      const cy = HEIGHT * 0.24 + 165 + r * 176; // 1re rangée à ~30 % (sous les sous-titres), dernière à ~73 %
-      // Rien devant le visage : on saute toute carte dont le rectangle touche la tête (cheveux compris) + une marge.
-      const dx = Math.max(Math.abs(cx - head.x) - 124, 0);
-      const dy = Math.max(Math.abs(cy - head.y) - 78, 0);
-      if (Math.hypot(dx, dy) < headR * 1.08 + 24) continue;
-      const s = lerp(ghosts, [k / 25, k / 25 + 0.2], [0, 1]);
-      els.push(
-        <div key={`g${k}`} style={{ position: 'absolute', left: cx, top: cy, transform: 'translate(-50%, -50%)', opacity: 1 - 0.45 * dim }}>
-          <Card text="J'AI LÂCHÉ L'ÉCOLE" badge={GREY_LINES[k % GREY_LINES.length]} avatar="🙂" name="@anonyme" views="👁 0" s={s} grey={1} scale={0.36} />
-        </div>,
-      );
+  // 🤔 / 🤯 / 😍 près de la tête, du côté opposé à l'ancre
+  const emo: [string, number][] = [
+    ['1f914', window01(f, KEY.combien - 2, KEY.combien + 6, KEY.tete + 6, KEY.tete + 14)],
+    ['1f92f', window01(f, KEY.accroche + 2, KEY.accroche + 8, KEY.effet - 6, KEY.effet)],
+    ['1f60d', window01(f, KEY.donne - 2, KEY.donne + 6, KEY.cta - 6, KEY.cta)],
+  ];
+  for (const [code, s] of emo) {
+    if (s > 0.01 && head.visible && ['think', 'yank', 'happy', 'tag', 'seventy'].includes(shot)) {
+      const hk = pxPerM(HERO_HEAD, vf).k;
+      const c = safe(head.x - Math.max(230, 0.3 * hk), head.y - Math.max(40, 0.12 * hk), 100);
+      els.push(<At key={code} x={c.x} y={c.y}><Emoji code={code} s={s} size={180} /></At>);
     }
   }
-  // Partout : d'autres réussites autour de lui.
-  SUCCESS.forEach((c, i) => {
-    const s = popAt(f, KEY.partout + i * 3, 12) * (1 - lerp(f, [KEY.milliers - 2, KEY.milliers + 8], [0, 1]));
-    if (s < 0.01) return;
+  // « TON PRIX ? » + minuteur autour de l'étiquette
+  const timer = window01(f, KEY.reponds - 2, KEY.reponds + 4, KEY.tete + 10, KEY.tete + 16);
+  if (timer > 0.01 && shot === 'tag') {
+    const { q, k } = pxPerM(tag, vf);
+    const r = 0.2 * k;
+    const fill = lerp(f, [KEY.reponds, KEY.reponds + 30], [0, 1], null);
     els.push(
-      <div key={`s${i}`} style={{ position: 'absolute', left: WIDTH * c.x, top: HEIGHT * c.y, transform: 'translate(-50%, -50%)' }}>
-        <Card {...c} s={s} scale={0.56} />
-      </div>,
+      <At key="timer" x={q.x} y={q.y}>
+        <svg width={r * 2 + 40} height={r * 2 + 40} style={{ opacity: timer, overflow: 'visible' }}>
+          <circle cx={r + 20} cy={r + 20} r={r} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={14} />
+          <circle cx={r + 20} cy={r + 20} r={r} fill="none" stroke="#ffd166" strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - fill} transform={`rotate(-90 ${r + 20} ${r + 20})`} />
+        </svg>
+      </At>,
     );
-  });
-  // La réussite qu'il regarde.
-  if (main > 0.01) {
+    const c = safe(q.x, q.y - r - 70, 200);
+    els.push(<At key="tonprix" x={c.x} y={c.y}><Chip color="#ffd166" s={popAt(f, KEY.reponds, 12)} size={52}>TON PRIX ?</Chip></At>);
+  }
+  // « ≠ » tracé entre la plaque et le t-shirt
+  if (shot === 'side') {
+    const a = project(PLATE_AT, vf);
+    const b = project(TEE_CENTER, vf);
+    const c = safe((a.x + b.x) / 2, (a.y + b.y) / 2, 110);
+    const p = lerp(f, [KEY.chiffre3, KEY.chiffre3 + 14], [0, 1]);
+    els.push(<At key="neq" x={c.x} y={c.y}><Drawn w={200} h={200} p={p} stroke={20} d="M 30 80 L 170 80 M 30 130 L 170 130 M 140 30 L 60 180" /></At>);
+  }
+  // titre « EFFET D'ANCRAGE » (zone 60–70 %), soulignement tracé
+  const title = window01(f, KEY.effet - 2, KEY.effet + 8, KEY.eloignes - 16, KEY.eloignes - 8);
+  if (title > 0.01) {
+    const rise = springAt(f, KEY.effet - 2, 12);
     els.push(
-      <div key="main" style={{ position: 'absolute', left: WIDTH / 2 - (shot === 'partout' ? 0 : 0), top: HEIGHT * (close ? 0.74 : 0.66), transform: 'translate(-50%, -50%)' }}>
-        <Card text={"J'AI QUITTÉ L'ÉCOLE À\u00a016\u00a0ANS"} badge={badge} avatar="😎" name="@lucas.success" views="❤️ 1,2 M   👁 12,4 M" s={main} scale={shot === 'partout' ? 0.62 : close ? 0.82 : 0.95} hl={hl} />
-        {f >= KEY.million - 2 && shot !== 'partout' ? (
-          <div style={{ position: 'absolute', right: -40, top: -70, opacity: Math.min(main * 2, 1) }}>
-            <LottieEmoji code="1f4b8" size={170} />
-          </div>
-        ) : null}
+      <div key="title" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.71, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(title * 2, 1) }}>
+        <div style={{ overflow: 'hidden', padding: '0 20px' }}>
+          <div style={{ transform: `translateY(${(1 - rise) * 110}%)`, fontFamily, fontWeight: 900, fontSize: 104, color: '#ffffff', letterSpacing: -2, WebkitTextStroke: `9px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW }}>EFFET D'ANCRAGE</div>
+        </div>
+        <Drawn w={700} h={50} p={lerp(f, [KEY.effet + 6, KEY.effet + 20], [0, 1])} stroke={16} d="M 20 30 C 200 10, 480 44, 680 18" />
       </div>,
     );
   }
-  // Personne ne les filme.
-  const nobody = popAt(f, KEY.personne + 2, 14);
-  if (shot === 'personne' && nobody > 0.01) {
+  // étiquette fantôme « 25 € » (pointillés) là où il pensait, flèche jusqu'au prix bloqué
+  const ghost = window01(f, KEY.trop - 10, KEY.trop - 2, KEY.tversky - 6, KEY.tversky);
+  if (ghost > 0.01 && shot === 'tug') {
+    const g = project([0.6, 1.1, -0.05], vf);
+    const t2 = project(tag, vf);
     els.push(
-      <div key="cam" style={{ position: 'absolute', left: WIDTH / 2, top: HEIGHT * 0.69, transform: `translate(-50%, -50%) scale(${(0.5 + 0.5 * nobody) * 0.85})`, opacity: Math.min(nobody * 2, 1) }}>
-        <div style={{ position: 'relative', width: 300, height: 300, borderRadius: 150, background: 'rgba(12,16,40,0.85)', border: '6px solid rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 150, boxShadow: '0 24px 60px rgba(5,8,25,0.6)' }}>
-          🎥
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <LottieEmoji code="274c" size={250} loop={false} />
-          </div>
-        </div>
+      <div key="ghost" style={{ position: 'absolute', left: g.x, top: g.y, transform: 'translate(-50%, -50%)', opacity: ghost, padding: '14px 22px', borderRadius: 18, border: '6px dashed rgba(255,255,255,0.85)', fontFamily, fontWeight: 800, fontStyle: 'italic', fontSize: 58, color: '#ffffff', textShadow: SHADOW }}>25 €</div>,
+    );
+    const x1 = g.x + 10;
+    const y1 = g.y - 60;
+    const x2 = t2.x - 10;
+    const y2 = t2.y + 80;
+    els.push(
+      <svg key="arrow" width={WIDTH} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0, opacity: ghost, overflow: 'visible' }}>
+        <path d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke="#ffd166" strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lerp(f, [KEY.trop - 8, KEY.trop + 4], [0, 1])} />
+      </svg>,
+    );
+  }
+  // polaroïd Tversky & Kahneman (1974)
+  const pol = window01(f, KEY.montre - 4, KEY.montre + 8, KEY.prix - 6, KEY.prix);
+  if (pol > 0.01 && ['wheelClose', 'wheelStop'].includes(shot)) {
+    const s = popAt(f, KEY.montre - 4, 14);
+    els.push(
+      <div key="pol" style={{ position: 'absolute', left: 56, top: HEIGHT * 0.6, width: 330, padding: '16px 16px 18px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `rotate(-5deg) scale(${0.6 + 0.4 * s})`, transformOrigin: 'left top', opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
+        <div style={{ height: 150, borderRadius: 4, background: 'linear-gradient(160deg, #3c2f9e, #1d1660)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 88 }}>🎡</div>
+        <div style={{ marginTop: 10, fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.1 }}>TVERSKY &amp; KAHNEMAN</div>
+        <div style={{ fontSize: 28, fontWeight: 800, color: '#e0483a' }}>1974</div>
       </div>,
     );
+  }
+  // cercle tracé autour du 65
+  if (wheelStopped(f) && shot === 'wheelStop') {
+    const p = project([WHEEL_CENTER[0], WHEEL_CENTER[1] + WHEEL_R * 0.78, WHEEL_CENTER[2] + 0.06], vf);
+    els.push(<At key="c65" x={p.x} y={p.y}><Drawn w={230} h={170} p={lerp(f, [KEY.roue + 2, KEY.roue + 14], [0, 1])} stroke={12} color="#ff3b4e" d="M 115 12 C 210 10, 226 150, 110 158 C 10 160, 4 30, 120 18" /></At>);
+  }
+  // 79 € sur une pastille + tampon −60 %
+  const s79 = popAt(f, KEY.n79 - 2, 14) * (f < KEY.cta ? 1 : 0);
+  if (s79 > 0.01 && ['seventy', 'happy'].includes(shot)) {
+    const { q, k } = pxPerM(tag, vf);
+    const c = shot === 'seventy' ? safe(q.x + 0.05 * k, q.y + 0.24 * k, 160) : { x: WIDTH * 0.7, y: HEIGHT * 0.72 };
+    els.push(<At key="p79" x={c.x} y={c.y}><Chip color="#ffd166" s={s79} size={86}>79 €</Chip></At>);
+    const st = popAt(f, KEY.n79 + 12, 10);
+    if (st > 0.01 && shot === 'seventy') {
+      const c2 = safe(q.x - 0.2 * k, q.y - 0.2 * k, 150);
+      els.push(<At key="m60" x={c2.x} y={c2.y}><Stamp s={st} text="−60 %" size={70} /></At>);
+    }
   }
   return <AbsoluteFill>{els}</AbsoluteFill>;
 };
-
-/* -------------------------------------------------------------------------- */
-/*  Fin : boutons, bannière, jauge « verre »                                    */
-/* -------------------------------------------------------------------------- */
 
 const Buttons: React.FC = () => {
   const vf = useCurrentFrame();
@@ -666,8 +513,7 @@ const Gauge: React.FC<{ subs: number }> = ({ subs }) => {
 export const Overlay: React.FC<{ subscribers: number }> = ({ subscribers }) => (
   <AbsoluteFill>
     <Attached />
-    <Tally />
-    <Feed />
+    <TagPrice />
     <Buttons />
     <Gauge subs={subscribers} />
     <Captions />

@@ -104,7 +104,7 @@ const useTeeGeometry = () =>
   }, []);
 
 /** Portant chromé avec un seul t-shirt sur cintre et une étiquette qui pend (le prix est écrit en 2D). */
-export const Rack: React.FC<{ tee: string; tagSwing?: number; tagGlow?: number }> = ({ tee, tagSwing = 0, tagGlow = 0 }) => {
+export const Rack: React.FC<{ tee: string; tagSwing?: number }> = ({ tee, tagSwing = 0 }) => {
   const g = useTeeGeometry();
   return (
     <group>
@@ -136,19 +136,9 @@ export const Rack: React.FC<{ tee: string; tagSwing?: number; tagGlow?: number }
         </mesh>
       ))}
       {/* le t-shirt */}
-      <mesh geometry={g} position={[0, 1.5, 0]} castShadow receiveShadow>
+      <mesh geometry={g} position={[0, 1.5, 0]} rotation={[0, 0, tagSwing * 0.3]} castShadow receiveShadow>
         <meshPhysicalMaterial color={tee} roughness={0.75} sheen={0.8} sheenRoughness={0.5} sheenColor="#ffffff" />
       </mesh>
-      {/* étiquette (carte crème au bout d'un fil, sous la manche droite) */}
-      <group position={[0.27, 1.32, 0.05]} rotation={[0, 0, 0.12 + tagSwing]}>
-        <mesh position={[0, -0.05, 0]}>
-          <cylinderGeometry args={[0.0025, 0.0025, 0.1, 6]} />
-          <meshStandardMaterial color="#3a3a3a" />
-        </mesh>
-        <RoundedBox args={[0.13, 0.17, 0.006]} radius={0.012} smoothness={3} position={[0, -0.18, 0]} castShadow>
-          <meshPhysicalMaterial color="#fff6e0" emissive="#f2b544" emissiveIntensity={tagGlow} roughness={0.6} />
-        </RoundedBox>
-      </group>
     </group>
   );
 };

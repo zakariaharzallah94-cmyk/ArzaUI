@@ -41,7 +41,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", 
 audio = np.frombuffer(raw, dtype=np.float32)
 total = len(audio) / 16000
 segs, _ = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4).transcribe(
-    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="Blindez les avions. En 1943, Abraham Wald. Le biais du survivant. Ce mec qui a lâché l'école à 16 ans.")
+    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="Retiens ce chiffre : 1 299. Ce t-shirt, il coûte combien ? L effet d ancrage. Tversky et Kahneman. 199… et 79.")
 heard = [(norm(w.word), float(w.start), float(w.end)) for s in segs for w in s.words]
 heard = [h for h in heard if h[0]]
 

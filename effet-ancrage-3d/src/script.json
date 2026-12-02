@@ -1,17 +1,9 @@
 [
- {"id": "c1", "kind": "top", "spoken": "Blindez les avions… là où il n'y a aucun trou.", "display": "*BLINDEZ* LES AVIONS… LÀ OÙ IL N'Y~ A| *AUCUN TROU.*"},
- {"id": "c2", "kind": "top", "spoken": "En 1943, un mathématicien donne ce conseil à l'armée. Et il a raison.", "display": "EN *1943,* UN MATHÉMATICIEN DONNE CE CONSEIL À L'ARMÉE. ET IL A *RAISON.*"},
- {"id": "c3", "kind": "top", "spoken": "Les avions rentrent de mission, criblés d'impacts.", "display": "LES AVIONS RENTRENT DE MISSION, *CRIBLÉS D'IMPACTS.*"},
- {"id": "c4", "kind": "top", "spoken": "On les compte : les ailes, la queue, le fuselage… mais presque rien sur les moteurs.", "display": "ON LES *COMPTE :* LES AILES, LA QUEUE, LE FUSELAGE… MAIS PRESQUE~ RIEN SUR *LES MOTEURS.*"},
- {"id": "c5", "kind": "top", "spoken": "Les généraux sont formels : on renforce là où ils sont touchés !", "display": "LES GÉNÉRAUX SONT FORMELS : ON RENFORCE LÀ OÙ ILS SONT~ *TOUCHÉS !*"},
- {"id": "c6", "kind": "top", "spoken": "Abraham Vald secoue la tête : non. Renforcez les moteurs.", "display": "*ABRAHAM WALD* SECOUE LA TÊTE : NON.~ RENFORCEZ *LES MOTEURS.*"},
- {"id": "c7", "kind": "top", "spoken": "Les généraux le regardent comme s'il était fou.", "display": "LES GÉNÉRAUX| LE REGARDENT COMME S'IL ÉTAIT *FOU.*"},
- {"id": "c8", "kind": "top", "spoken": "Parce que les avions touchés aux moteurs… ne sont jamais rentrés pour qu'on les compte.", "display": "PARCE QUE LES AVIONS TOUCHÉS AUX MOTEURS… *NE SONT JAMAIS RENTRÉS* POUR QU'ON LES COMPTE."},
- {"id": "c9", "kind": "top", "spoken": "Les trous ne montrent pas où l'avion est fragile. Ils montrent où il peut être touché… et rentrer quand même.", "display": "LES TROUS~ NE~ MONTRENT~ PAS| OÙ L'AVION EST~ *FRAGILE.* ILS MONTRENT| OÙ IL PEUT| ÊTRE TOUCHÉ… ET *RENTRER QUAND MÊME.*"},
- {"id": "c10", "kind": "top", "spoken": "C'est le biais du survivant : on tire des leçons de ceux qui sont restés… et on oublie ceux qui ont disparu.", "display": "C'EST~ LE| *BIAIS DU SURVIVANT :* ON TIRE DES LEÇONS| DE CEUX QUI~ SONT~ RESTÉS… ET ON OUBLIE| *CEUX QUI ONT DISPARU.*"},
- {"id": "c11", "kind": "top", "spoken": "Et toi, tu le fais tous les jours.", "display": "ET TOI, TU LE FAIS *TOUS LES JOURS.*"},
- {"id": "c12", "kind": "top", "spoken": "Ce mec qui a lâché l'école à 16 ans et qui est devenu millionnaire ? Tu le vois partout.", "display": "CE MEC| QUI A~ LÂCHÉ~ L'ÉCOLE| À *16 ANS*| ET QUI EST~ DEVENU| *MILLIONNAIRE ?* TU LE VOIS *PARTOUT.*"},
- {"id": "c13", "kind": "top", "spoken": "Les milliers d'autres qui ont lâché l'école et qui galèrent ? Personne ne les filme.", "display": "LES~ *MILLIERS*~ D'AUTRES| QUI ONT~ LÂCHÉ~ L'ÉCOLE| ET QUI GALÈRENT ? *PERSONNE NE LES FILME.*"},
- {"id": "c14", "kind": "top", "spoken": "Alors avant de copier une réussite, pose la question de Vald : où sont ceux qui ne sont pas revenus ?", "display": "ALORS AVANT| DE COPIER UNE *RÉUSSITE,* POSE~ LA| *QUESTION DE WALD :* OÙ SONT~ CEUX~ QUI| *NE SONT PAS REVENUS ?*"},
- {"id": "c15", "kind": "cta", "spoken": "Et toi ? Tu copies les gagnants, ou tu cherches ceux qui ont disparu ?", "display": "ET TOI ? TU COPIES LES GAGNANTS, OU TU CHERCHES *CEUX QUI ONT DISPARU ?* 👇"}
+ {"id": "c1", "kind": "top", "spoken": "Retiens ce chiffre : mille-deux-cent-quatre-vingt-dix-neuf.", "display": "RETIENS CE CHIFFRE : *1 299.*"},
+ {"id": "c2", "kind": "top", "spoken": "Ce t-shirt, il coûte combien ? Réponds vite dans ta tête.", "display": "CE T-SHIRT, IL COÛTE *COMBIEN ?* RÉPONDS VITE| *DANS TA TÊTE.*"},
+ {"id": "c3", "kind": "top", "spoken": "Ce chiffre n'a aucun rapport… mais ton cerveau s'y est déjà accroché.", "display": "CE CHIFFRE N'A *AUCUN RAPPORT…* MAIS TON CERVEAU| S'Y EST DÉJÀ| *ACCROCHÉ.*"},
+ {"id": "c4", "kind": "top", "spoken": "C'est l'effet d'ancrage : tu pars du premier chiffre, et tu t'en éloignes trop peu.", "display": "C'EST L'*EFFET D'ANCRAGE :* TU PARS DU *PREMIER CHIFFRE,* ET TU T'EN~ ÉLOIGNES| *TROP PEU.*"},
+ {"id": "c5", "kind": "top", "spoken": "Tversky et Kahnémane l'ont montré avec une simple roue de loterie.", "display": "*TVERSKY ET KAHNEMAN* L'ONT MONTRÉ AVEC UNE~ SIMPLE| *ROUE DE LOTERIE.*"},
+ {"id": "c6", "kind": "top", "spoken": "Le prix barré, c'est une ancre : cent-quatre-vingt-dix-neuf… et soixante-dix-neuf te paraît donné.", "display": "LE *PRIX BARRÉ,* C'EST UNE *ANCRE :* 199€… ET 79€ TE PARAÎT~ *DONNÉ.*"},
+ {"id": "c7", "kind": "cta", "spoken": "Et toi ? Tu avais dit combien ? Écris-le en commentaire.", "display": "ET TOI ? TU AVAIS DIT *COMBIEN ?* ÉCRIS-LE EN *COMMENTAIRE* 👇"}
 ]

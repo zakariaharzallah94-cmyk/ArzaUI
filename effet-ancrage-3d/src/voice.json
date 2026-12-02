@@ -1,0 +1,643 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 71
+  },
+  "c2": {
+   "from": 76,
+   "to": 185
+  },
+  "c3": {
+   "from": 190,
+   "to": 300
+  },
+  "c4": {
+   "from": 305,
+   "to": 424
+  },
+  "c5": {
+   "from": 429,
+   "to": 534
+  },
+  "c6": {
+   "from": 539,
+   "to": 681
+  },
+  "c7": {
+   "from": 686,
+   "to": 779
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 40,
+   "text": "RETIENS CE CHIFFRE :",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 40,
+   "to": 76,
+   "text": "*1* *299.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 76,
+   "to": 107,
+   "text": "CE T-SHIRT,",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 107,
+   "to": 122,
+   "text": "IL COÛTE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 122,
+   "to": 135,
+   "text": "*COMBIEN* ?",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 135,
+   "to": 158,
+   "text": "RÉPONDS VITE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 158,
+   "to": 190,
+   "text": "*DANS* *TA* *TÊTE.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 190,
+   "to": 218,
+   "text": "CE CHIFFRE N'A",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 218,
+   "to": 237,
+   "text": "*AUCUN* *RAPPORT…*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 237,
+   "to": 260,
+   "text": "MAIS TON CERVEAU",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 260,
+   "to": 281,
+   "text": "S'Y EST DÉJÀ",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 281,
+   "to": 305,
+   "text": "*ACCROCHÉ.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 305,
+   "to": 315,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 315,
+   "to": 340,
+   "text": "*L'EFFET* *D'ANCRAGE* :",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 340,
+   "to": 347,
+   "text": "TU PARS",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 347,
+   "to": 377,
+   "text": "DU *PREMIER* *CHIFFRE,*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 377,
+   "to": 405,
+   "text": "ET TU T'EN ÉLOIGNES",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 405,
+   "to": 429,
+   "text": "*TROP* *PEU.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 429,
+   "to": 463,
+   "text": "*TVERSKY* *ET* *KAHNEMAN*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 463,
+   "to": 486,
+   "text": "L'ONT MONTRÉ",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 486,
+   "to": 508,
+   "text": "AVEC UNE SIMPLE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 508,
+   "to": 539,
+   "text": "*ROUE* *DE* *LOTERIE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 539,
+   "to": 568,
+   "text": "LE *PRIX* *BARRÉ,*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 568,
+   "to": 595,
+   "text": "C'EST UNE *ANCRE* :",
+   "kind": "word",
+   "sentence": "c6",
+   "kw": 576
+  },
+  {
+   "from": 595,
+   "to": 654,
+   "text": "199€… ET 79€",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 654,
+   "to": 686,
+   "text": "TE PARAÎT *DONNÉ.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 686,
+   "to": 829,
+   "text": "ET TOI ? TU AVAIS DIT *COMBIEN ?* ÉCRIS-LE EN *COMMENTAIRE* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 829,
+ "punches": [
+  42,
+  124,
+  160,
+  220,
+  283,
+  317,
+  349,
+  407,
+  431,
+  510,
+  541,
+  578,
+  656
+ ],
+ "cuts": [
+  0,
+  40,
+  76,
+  107,
+  135,
+  158,
+  190,
+  218,
+  260,
+  305,
+  340,
+  377,
+  405,
+  429,
+  463,
+  486,
+  508,
+  539,
+  568,
+  595,
+  654,
+  686,
+  734,
+  782
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   829,
+   829
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "RETIENS",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "CE",
+   "f": 18
+  },
+  {
+   "s": "c1",
+   "t": "CHIFFRE :",
+   "f": 23
+  },
+  {
+   "s": "c1",
+   "t": "*1*",
+   "f": 41
+  },
+  {
+   "s": "c1",
+   "t": "*299.*",
+   "f": 54
+  },
+  {
+   "s": "c2",
+   "t": "CE",
+   "f": 77
+  },
+  {
+   "s": "c2",
+   "t": "T-SHIRT,",
+   "f": 89
+  },
+  {
+   "s": "c2",
+   "t": "IL",
+   "f": 108
+  },
+  {
+   "s": "c2",
+   "t": "COÛTE",
+   "f": 113
+  },
+  {
+   "s": "c2",
+   "t": "*COMBIEN* ?",
+   "f": 123
+  },
+  {
+   "s": "c2",
+   "t": "RÉPONDS",
+   "f": 136
+  },
+  {
+   "s": "c2",
+   "t": "VITE",
+   "f": 151
+  },
+  {
+   "s": "c2",
+   "t": "*DANS*",
+   "f": 159
+  },
+  {
+   "s": "c2",
+   "t": "*TA*",
+   "f": 168
+  },
+  {
+   "s": "c2",
+   "t": "*TÊTE.*",
+   "f": 173
+  },
+  {
+   "s": "c3",
+   "t": "CE",
+   "f": 191
+  },
+  {
+   "s": "c3",
+   "t": "CHIFFRE",
+   "f": 201
+  },
+  {
+   "s": "c3",
+   "t": "N'A",
+   "f": 212
+  },
+  {
+   "s": "c3",
+   "t": "*AUCUN*",
+   "f": 219
+  },
+  {
+   "s": "c3",
+   "t": "*RAPPORT…*",
+   "f": 228
+  },
+  {
+   "s": "c3",
+   "t": "MAIS",
+   "f": 238
+  },
+  {
+   "s": "c3",
+   "t": "TON",
+   "f": 245
+  },
+  {
+   "s": "c3",
+   "t": "CERVEAU",
+   "f": 249
+  },
+  {
+   "s": "c3",
+   "t": "S'Y",
+   "f": 261
+  },
+  {
+   "s": "c3",
+   "t": "EST",
+   "f": 268
+  },
+  {
+   "s": "c3",
+   "t": "DÉJÀ",
+   "f": 274
+  },
+  {
+   "s": "c3",
+   "t": "*ACCROCHÉ.*",
+   "f": 282
+  },
+  {
+   "s": "c4",
+   "t": "C'EST",
+   "f": 306
+  },
+  {
+   "s": "c4",
+   "t": "*L'EFFET*",
+   "f": 316
+  },
+  {
+   "s": "c4",
+   "t": "*D'ANCRAGE* :",
+   "f": 326
+  },
+  {
+   "s": "c4",
+   "t": "TU",
+   "f": 341
+  },
+  {
+   "s": "c4",
+   "t": "PARS",
+   "f": 343
+  },
+  {
+   "s": "c4",
+   "t": "DU",
+   "f": 348
+  },
+  {
+   "s": "c4",
+   "t": "*PREMIER*",
+   "f": 353
+  },
+  {
+   "s": "c4",
+   "t": "*CHIFFRE,*",
+   "f": 362
+  },
+  {
+   "s": "c4",
+   "t": "ET",
+   "f": 378
+  },
+  {
+   "s": "c4",
+   "t": "TU",
+   "f": 384
+  },
+  {
+   "s": "c4",
+   "t": "T'EN",
+   "f": 388
+  },
+  {
+   "s": "c4",
+   "t": "ÉLOIGNES",
+   "f": 394
+  },
+  {
+   "s": "c4",
+   "t": "*TROP*",
+   "f": 406
+  },
+  {
+   "s": "c4",
+   "t": "*PEU.*",
+   "f": 412
+  },
+  {
+   "s": "c5",
+   "t": "*TVERSKY*",
+   "f": 430
+  },
+  {
+   "s": "c5",
+   "t": "*ET*",
+   "f": 446
+  },
+  {
+   "s": "c5",
+   "t": "*KAHNEMAN*",
+   "f": 453
+  },
+  {
+   "s": "c5",
+   "t": "L'ONT",
+   "f": 464
+  },
+  {
+   "s": "c5",
+   "t": "MONTRÉ",
+   "f": 476
+  },
+  {
+   "s": "c5",
+   "t": "AVEC",
+   "f": 487
+  },
+  {
+   "s": "c5",
+   "t": "UNE",
+   "f": 493
+  },
+  {
+   "s": "c5",
+   "t": "SIMPLE",
+   "f": 500
+  },
+  {
+   "s": "c5",
+   "t": "*ROUE*",
+   "f": 509
+  },
+  {
+   "s": "c5",
+   "t": "*DE*",
+   "f": 519
+  },
+  {
+   "s": "c5",
+   "t": "*LOTERIE.*",
+   "f": 522
+  },
+  {
+   "s": "c6",
+   "t": "LE",
+   "f": 540
+  },
+  {
+   "s": "c6",
+   "t": "*PRIX*",
+   "f": 544
+  },
+  {
+   "s": "c6",
+   "t": "*BARRÉ,*",
+   "f": 551
+  },
+  {
+   "s": "c6",
+   "t": "C'EST",
+   "f": 569
+  },
+  {
+   "s": "c6",
+   "t": "UNE",
+   "f": 577
+  },
+  {
+   "s": "c6",
+   "t": "*ANCRE* :",
+   "f": 582
+  },
+  {
+   "s": "c6",
+   "t": "199€…",
+   "f": 596
+  },
+  {
+   "s": "c6",
+   "t": "ET",
+   "f": 613
+  },
+  {
+   "s": "c6",
+   "t": "79€",
+   "f": 630
+  },
+  {
+   "s": "c6",
+   "t": "TE",
+   "f": 655
+  },
+  {
+   "s": "c6",
+   "t": "PARAÎT",
+   "f": 662
+  },
+  {
+   "s": "c6",
+   "t": "*DONNÉ.*",
+   "f": 672
+  },
+  {
+   "s": "c7",
+   "t": "ET",
+   "f": 687
+  },
+  {
+   "s": "c7",
+   "t": "TOI ?",
+   "f": 690
+  },
+  {
+   "s": "c7",
+   "t": "TU",
+   "f": 701
+  },
+  {
+   "s": "c7",
+   "t": "AVAIS",
+   "f": 705
+  },
+  {
+   "s": "c7",
+   "t": "DIT",
+   "f": 715
+  },
+  {
+   "s": "c7",
+   "t": "*COMBIEN* ?",
+   "f": 720
+  },
+  {
+   "s": "c7",
+   "t": "ÉCRIS-LE",
+   "f": 734
+  },
+  {
+   "s": "c7",
+   "t": "EN",
+   "f": 753
+  },
+  {
+   "s": "c7",
+   "t": "*COMMENTAIRE*",
+   "f": 756
+  }
+ ]
+}
