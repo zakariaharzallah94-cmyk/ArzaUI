@@ -69,6 +69,7 @@ export const KEY = {
   aucun: W('c3', 'aucun'),
   cerveau: W('c3', 'cerveau'),
   accroche: W('c3', 'accroché'),
+  hookOn: W('c3', 'accroché') - 9,
   effet: W('c4', 'effet'),
   premier: W('c4', 'premier'),
   eloignes: W('c4', 'éloignes'),
@@ -115,7 +116,7 @@ export const teeSwing = (f: number) => 0.12 * Math.sin((f - KEY.plant) * 0.32) *
 /** L'étiquette (son jugement) : au t-shirt, puis arrachée vers l'ancre (« accroché »), il tire : elle ne descend qu'un peu. */
 const TAG_REST: Vec3 = [0.6, 1.1, -0.05];
 const TAG_UP: Vec3 = [0.74, 1.3, -0.36];
-const TAG_MID: Vec3 = [0.68, 1.15, -0.24];
+export const TAG_MID: Vec3 = [0.68, 1.15, -0.24];
 export const tagPos = (f: number): Vec3 => {
   const up = lerp(f, [KEY.accroche - 2, KEY.accroche + 14], [0, 1], Easing.bezier(0.3, 1.4, 0.5, 1));
   const down = lerp(f, [KEY.eloignes - 4, KEY.trop - 2], [0, 1]);
@@ -124,9 +125,9 @@ export const tagPos = (f: number): Vec3 => {
   const jolt = KEY.trop <= f ? 0.02 * Math.sin((f - KEY.trop) * 1.2) * Math.exp(-(f - KEY.trop) / 6) : 0;
   return [p[0] + sway, p[1] + jolt, p[2]];
 };
-export const tagHooked = (f: number) => f >= KEY.accroche;
+export const tagHooked = (f: number) => f >= KEY.hookOn;
 /** La chaîne jaillit de l'anneau vers l'étiquette (« cerveau » -> « accroché »). */
-export const chainReach = (f: number) => lerp(f, [KEY.cerveau, KEY.accroche], [0, 1], Easing.bezier(0.6, 0, 0.9, 0.6));
+export const chainReach = (f: number) => lerp(f, [KEY.cerveau - 10, KEY.hookOn], [0, 1], Easing.bezier(0.6, 0, 0.9, 0.6));
 
 /** Prix lu sur l'étiquette (texte 2D) et son état. */
 export const tagPrice = (f: number): { text: string; hand: boolean; strike: number } => {
@@ -172,20 +173,20 @@ const C = (sid: string, needle: string) => CHUNKS.find((c) => c.sentence === sid
 export type ShotId =
   | 'hook' | 'startle' | 'tee' | 'think' | 'tag' | 'side' | 'shrug' | 'hookup' | 'yank'
   | 'wide4' | 'vertical' | 'tug' | 'stuck' | 'wheel' | 'wheelClose' | 'wheelStop'
-  | 'rack2' | 'flip' | 'seventy' | 'happy' | 'cta' | 'cta2' | 'cta3';
+  | 'rack2' | 'flip' | 'seventy' | 'seventy2' | 'happy' | 'cta' | 'cta2' | 'cta3';
 
 export const SHOTS: { from: number; id: ShotId }[] = [
   { from: 0, id: 'hook' },
   { from: C('c1', '1'), id: 'startle' },
   { from: S.c2.from, id: 'tee' },
   { from: C('c2', 'combien'), id: 'think' },
-  { from: C('c2', 'réponds'), id: 'tag' },
+  { from: C('c2', 'dans'), id: 'tag' },
   { from: S.c3.from, id: 'side' },
   { from: C('c3', 'aucun'), id: 'shrug' },
-  { from: C('c3', 'cerveau'), id: 'hookup' },
+  { from: C('c3', "s'y"), id: 'hookup' },
   { from: C('c3', 'accroché'), id: 'yank' },
   { from: S.c4.from, id: 'wide4' },
-  { from: C('c4', 'effet'), id: 'vertical' },
+  { from: C('c4', 'tu pars'), id: 'vertical' },
   { from: C('c4', 'éloignes'), id: 'tug' },
   { from: C('c4', 'trop'), id: 'stuck' },
   { from: S.c5.from, id: 'wheel' },
@@ -194,6 +195,7 @@ export const SHOTS: { from: number; id: ShotId }[] = [
   { from: S.c6.from, id: 'rack2' },
   { from: C('c6', 'ancre'), id: 'flip' },
   { from: C('c6', '199'), id: 'seventy' },
+  { from: KEY.n79, id: 'seventy2' },
   { from: C('c6', 'donné'), id: 'happy' },
   { from: S.c7.from, id: 'cta' },
   { from: S.c7.from + 44, id: 'cta2' },
@@ -250,17 +252,17 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'hook': // contre-plongée : l'ancre s'abat, la plaque « 1 299 » en grand dès la 1re image
       return obj(PLATE_AT, 1.9, 0.42, -0.12, 40, u, 0.5, 0.1);
     case 'startle': // il sursaute et lève les yeux vers l'ancre (à sa gauche)
-      return face(HERO_HEAD, heroRot(vf), 2.0, -0.42, 0.04, 36, u, 0.45);
+      return face(HERO_HEAD, heroRot(vf), 2.4, -0.42, 0.04, 36, u, 0.46);
     case 'tee': // le t-shirt qui se balance, l'étiquette « ? € », l'ancre en flou derrière
-      return obj([TEE_CENTER[0] + 0.14, 1.18, TEE_CENTER[2]], 2.1, 0.2, 0.08, 36, u, 0.5);
+      return obj([TEE_CENTER[0] + 0.14, 1.18, TEE_CENTER[2]], 2.1, 0.2, 0.08, 36, u, 0.58);
     case 'think': // il réfléchit (main au menton)
-      return face(H, rot, 2.0, -0.32, -0.02, 34, u, 0.43);
+      return face(H, rot, 2.4, -0.32, -0.02, 34, u, 0.46);
     case 'tag': // l'étiquette, depuis la gauche, légère plongée
-      return obj(tag, 1.05, -0.62, 0.32, 30, u, 0.5);
+      return obj(tag, 1.4, -0.62, 0.32, 30, u, 0.5);
     case 'side': // la plaque et le t-shirt côte à côte (aucun rapport)
-      return shot([-1.2, 1.45, 2.35], [-1.12, 1.45, 2.25], [0.62, 1.38, -0.4], u, 40, 0.48);
+      return shot([-1.2, 2.3, 2.35], [-1.12, 2.3, 2.25], [0.62, 1.38, -0.4], u, 40, 0.48);
     case 'shrug': // il hausse les épaules
-      return face(H, rot, 2.2, -0.12, -0.08, 36, u, 0.43);
+      return face(H, rot, 2.4, -0.12, -0.08, 36, u, 0.46);
     case 'hookup': // macro latérale : la chaîne jaillit et se ferme sur l'étiquette
       return obj(TAG_REST, 1.2, 0.42, 0.1, 30, u, 0.55);
     case 'yank': // contre-plongée : l'étiquette arrachée monte vers l'ancre, il tend le bras
@@ -270,23 +272,25 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'vertical': // plan vertical serré : la plaque en haut, la chaîne, l'étiquette en bas
       return obj(mix3(PLATE_AT, tag, 0.55), 2.05, 0.34, 0.02, 32, u, 0.45);
     case 'tug': // il tire de tout son poids
-      return shot([1.55, 1.25, 2.1], [1.48, 1.25, 2.0], mix3(H, tag, 0.45), u, 42, 0.45);
+      return obj(TAG_MID, 1.8, -0.25, 0.1, 34, u, 0.52);
     case 'stuck': // bloqué à 99 € : dépité
-      return face(H, rot, 2.0, -0.2, 0, 34, u, 0.43);
+      return face(H, rot, 2.4, -0.2, 0, 34, u, 0.46);
     case 'wheel': // il lance la roue d'une pichenette
-      return shot([-0.55, 1.4, 2.3], [-0.6, 1.4, 2.2], mix3(WHEEL_CENTER, H, 0.45), u, 40, 0.45);
+      return shot([-0.95, 1.35, 3.4], [-1.0, 1.35, 3.3], mix3(WHEEL_CENTER, H, 0.5), u, 46, 0.5);
     case 'wheelClose': // la roue tourne
       return obj(WHEEL_CENTER, 1.35, 0.05, 0.04, 30, u, 0.5);
     case 'wheelStop': // arrêt sur 65
-      return obj([WHEEL_CENTER[0], WHEEL_CENTER[1] + WHEEL_R * 0.78, WHEEL_CENTER[2]], 1.1, 0.28, 0.06, 26, u, 0.46);
+      return obj([WHEEL_CENTER[0], WHEEL_CENTER[1] + WHEEL_R * 0.78, WHEEL_CENTER[2]], 1.35, 0.28, 0.06, 26, u, 0.56);
     case 'rack2': // retour au portant, depuis la droite : l'étiquette affiche 199 € barré
       return obj(tag, 1.5, 0.22, 0.1, 34, u, 0.5);
     case 'flip': // la plaque de l'ancre se retourne : 199 € barré
       return obj(PLATE_AT, 1.3, 0.22, -0.04, 30, u, 0.45);
-    case 'seventy': // 79 € sur une pastille : une affaire
+    case 'seventy': // 199 € barré
       return obj(tag, 1.15, -0.28, 0.08, 30, u, 0.5);
+    case 'seventy2': // 79 € sur une pastille : une affaire (2e angle)
+      return obj(tag, 1.0, -0.45, 0.2, 30, u, 0.5);
     case 'happy': // yeux brillants
-      return face(H, rot, 1.9, -0.28, 0, 32, u, 0.43);
+      return face(H, rot, 2.6, -0.28, 0, 32, u, 0.46);
     case 'cta':
     case 'cta2':
     case 'cta3': {
@@ -298,7 +302,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
 };
 
 /** Plans « à lire » (étiquettes, plaque, roue) : coups de zoom atténués. */
-const SOFT: ShotId[] = ['hook', 'tee', 'tag', 'hookup', 'vertical', 'wheelClose', 'wheelStop', 'rack2', 'flip', 'seventy', 'cta', 'cta2', 'cta3'];
+const SOFT: ShotId[] = ['hook', 'tee', 'tag', 'hookup', 'vertical', 'wheelClose', 'wheelStop', 'rack2', 'flip', 'seventy', 'seventy2', 'cta', 'cta2', 'cta3'];
 
 /** Caméra en temps vidéo : petit « snap » d'entrée de plan, coups de zoom sur les mots-clés, secousse à l'impact. */
 export const cameraVideo = (videoFrame: number): Cam => {

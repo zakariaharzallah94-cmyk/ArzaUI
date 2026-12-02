@@ -291,7 +291,7 @@ const useWheelTex = () =>
 const GiantAnchor: React.FC<{ f: number; front: THREE.Texture; back: THREE.Texture }> = ({ f, front, back }) => {
   const drop = anchorDrop(f);
   const flip = plateFlip(f);
-  const glow = 0.1 + 0.35 * window01(f, KEY.effet - 4, KEY.effet + 6, KEY.eloignes - 6, KEY.eloignes + 4) + 0.3 * window01(f, KEY.n1299 - 2, KEY.n1299 + 4, KEY.n1299 + 16, KEY.n1299 + 26);
+  const glow = 0.1 + 0.35 * window01(f, KEY.effet - 4, KEY.effet + 6, KEY.eloignes - 6, KEY.eloignes + 4) + 0.3 * window01(f, 8, 14, 30, 40);
   return (
     <group position={[ANCHOR_AT[0], ANCHOR_TOP + drop, ANCHOR_AT[2]]} rotation={[0, -0.18, 0.04]}>
       <group scale={ANCHOR_SCALE}>
@@ -512,7 +512,7 @@ export const Scene: React.FC = () => {
       <spotLight position={[-2.4, 2.2, -2.2]} angle={0.6} penumbra={1} intensity={20} distance={8} decay={1.6} color={P.rim} target-position={[-0.6, 1.2, 0]} />
       <spotLight position={[0, 0.6, -1.4]} angle={0.75} penumbra={1} intensity={45} distance={10} decay={1.4} color={P.fill} target-position={[0, 2.4, -5.2]} />
       {/* reflet qui balaie l'or de l'ancre */}
-      <pointLight position={[ANCHOR_AT[0] - 0.9 + 1.8 * lerp(f, [KEY.n1299 - 4, KEY.n1299 + 18], [0, 1]), 2.1, ANCHOR_AT[2] + 1.0]} color="#fff4d6" intensity={2.2} distance={3} decay={2} />
+      <pointLight position={[ANCHOR_AT[0] - 0.9 + 1.8 * lerp(f, [10, 34], [0, 1]), 2.1, ANCHOR_AT[2] + 1.0]} color="#fff4d6" intensity={2.2} distance={3} decay={2} />
       {/* douce lumière de face (réduite à la fin : le visage restait pâle) */}
       <pointLight position={cta ? [0, 1.85, 1.0] : [HERO_AT[0] + 0.25, 1.85, HERO_AT[2] + 0.75]} color="#ffd2b0" intensity={cta ? 1.3 : 2.0} distance={4} decay={2} />
 
@@ -531,7 +531,7 @@ export const Scene: React.FC = () => {
         <GiantAnchor f={f} front={front} back={back} />
         {f >= KEY.cerveau - 1 && !cta ? <Chain a={ringNow} b={chainEnd} sag={taut} link={0.075} glow={0.12} /> : null}
         {f < KEY.cerveau - 1 ? <Chain a={[ringNow[0], ringNow[1], ringNow[2] - 0.06]} b={[ringNow[0] + 0.32, ringNow[1] - 0.3, ringNow[2] - 0.16]} sag={0.08} link={0.075} /> : null}
-        {!cta ? <PriceTag at={tag} tilt={teeSwing(f) * 0.6 + (tagHooked(f) ? 0.05 * Math.sin(f * 0.3) * Math.exp(-(f - KEY.accroche) / 20) : 0)} glow={tagGlow} /> : null}
+        {!cta ? <PriceTag at={tag} tilt={teeSwing(f) * 0.6 + (tagHooked(f) ? 0.05 * Math.sin(f * 0.3) * Math.exp(-(f - KEY.hookOn) / 20) : 0)} glow={tagGlow} /> : null}
         {!cta ? (
           <group position={HERO_AT} rotation={[0, heroRot(f), 0]}>
             <ClayV2 position={[0, 0, 0]} pose={poseHero(f)} look={LOOK_HERO} />

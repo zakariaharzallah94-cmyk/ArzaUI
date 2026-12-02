@@ -52,7 +52,7 @@ export const Composition: React.FC<FilmProps> = ({ subscribers }) => {
           {/* 3. « aucun rapport », la chaîne jaillit et se ferme sur l'étiquette, le prix grimpe */}
           <At at={K.aucun} name="k:pluck_001" vol={0.35} />
           <At at={K.cerveau} name="k:chips-collide-1" vol={0.45} />
-          <At at={K.accroche} name="k:click_002" vol={0.6} len={14} />
+          <At at={K.hookOn} name="k:click_002" vol={0.6} len={14} />
           <At at={K.accroche + 2} name="lift" vol={0.4} />
           {[0, 1, 2, 3].map((k) => (
             <At key={`c${k}`} at={K.accroche + 2 + k * 4} name="k:tick_001" vol={0.35} len={10} />

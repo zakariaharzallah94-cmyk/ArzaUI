@@ -10,7 +10,9 @@ import {
   KEY,
   P,
   PLATE_AT,
+  TAG_MID,
   TEE_CENTER,
+  WHEEL_AT,
   VIDEO_DURATION,
   Vec3,
   WHEEL_CENTER,
@@ -334,18 +336,19 @@ const Attached: React.FC = () => {
     ['1f60d', window01(f, KEY.donne - 2, KEY.donne + 6, KEY.cta - 6, KEY.cta)],
   ];
   for (const [code, s] of emo) {
-    if (s > 0.01 && head.visible && ['think', 'yank', 'happy', 'tag', 'seventy'].includes(shot)) {
+    const inFrame = head.visible && head.x > 150 && head.x < WIDTH - 150 && head.y > HEIGHT * 0.28 && head.y < HEIGHT * 0.7;
+    if (s > 0.01 && inFrame && ['think', 'yank', 'happy', 'tag', 'seventy'].includes(shot)) {
       const hk = pxPerM(HERO_HEAD, vf).k;
       const c = safe(head.x - Math.max(230, 0.3 * hk), head.y - Math.max(40, 0.12 * hk), 100);
       els.push(<At key={code} x={c.x} y={c.y}><Emoji code={code} s={s} size={180} /></At>);
     }
   }
   // « TON PRIX ? » + minuteur autour de l'étiquette
-  const timer = window01(f, KEY.reponds - 2, KEY.reponds + 4, KEY.tete + 10, KEY.tete + 16);
+  const timer = window01(f, KEY.reponds + 20, KEY.reponds + 26, KEY.tete + 10, KEY.tete + 16);
   if (timer > 0.01 && shot === 'tag') {
     const { q, k } = pxPerM(tag, vf);
-    const r = 0.2 * k;
-    const fill = lerp(f, [KEY.reponds, KEY.reponds + 30], [0, 1], null);
+    const r = 0.18 * k;
+    const fill = lerp(f, [KEY.reponds + 22, KEY.reponds + 46], [0, 1], null);
     els.push(
       <At key="timer" x={q.x} y={q.y}>
         <svg width={r * 2 + 40} height={r * 2 + 40} style={{ opacity: timer, overflow: 'visible' }}>
@@ -355,7 +358,7 @@ const Attached: React.FC = () => {
       </At>,
     );
     const c = safe(q.x, q.y - r - 70, 200);
-    els.push(<At key="tonprix" x={c.x} y={c.y}><Chip color="#ffd166" s={popAt(f, KEY.reponds, 12)} size={52}>TON PRIX ?</Chip></At>);
+    els.push(<At key="tonprix" x={c.x} y={c.y}><Chip color="#ffd166" s={popAt(f, KEY.reponds + 22, 12)} size={52}>TON PRIX ?</Chip></At>);
   }
   // « ≠ » tracé entre la plaque et le t-shirt
   if (shot === 'side') {
@@ -366,22 +369,22 @@ const Attached: React.FC = () => {
     els.push(<At key="neq" x={c.x} y={c.y}><Drawn w={200} h={200} p={p} stroke={20} d="M 30 80 L 170 80 M 30 130 L 170 130 M 140 30 L 60 180" /></At>);
   }
   // titre « EFFET D'ANCRAGE » (zone 60–70 %), soulignement tracé
-  const title = window01(f, KEY.effet - 2, KEY.effet + 8, KEY.eloignes - 16, KEY.eloignes - 8);
+  const title = window01(f, KEY.effet + 22, KEY.effet + 30, KEY.eloignes - 25, KEY.eloignes - 17);
   if (title > 0.01) {
-    const rise = springAt(f, KEY.effet - 2, 12);
+    const rise = springAt(f, KEY.effet + 22, 12);
     els.push(
       <div key="title" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.71, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(title * 2, 1) }}>
         <div style={{ overflow: 'hidden', padding: '0 20px' }}>
           <div style={{ transform: `translateY(${(1 - rise) * 110}%)`, fontFamily, fontWeight: 900, fontSize: 104, color: '#ffffff', letterSpacing: -2, WebkitTextStroke: `9px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW }}>EFFET D'ANCRAGE</div>
         </div>
-        <Drawn w={700} h={50} p={lerp(f, [KEY.effet + 6, KEY.effet + 20], [0, 1])} stroke={16} d="M 20 30 C 200 10, 480 44, 680 18" />
+        <Drawn w={700} h={50} p={lerp(f, [KEY.effet + 28, KEY.effet + 42], [0, 1])} stroke={16} d="M 20 30 C 200 10, 480 44, 680 18" />
       </div>,
     );
   }
   // étiquette fantôme « 25 € » (pointillés) là où il pensait, flèche jusqu'au prix bloqué
-  const ghost = window01(f, KEY.trop - 10, KEY.trop - 2, KEY.tversky - 6, KEY.tversky);
+  const ghost = window01(f, KEY.eloignes - 12, KEY.eloignes - 6, KEY.trop - 3, KEY.trop - 1);
   if (ghost > 0.01 && shot === 'tug') {
-    const g = project([0.6, 1.1, -0.05], vf);
+    const g = project([TAG_MID[0], 0.9, TAG_MID[2]], vf);
     const t2 = project(tag, vf);
     els.push(
       <div key="ghost" style={{ position: 'absolute', left: g.x, top: g.y, transform: 'translate(-50%, -50%)', opacity: ghost, padding: '14px 22px', borderRadius: 18, border: '6px dashed rgba(255,255,255,0.85)', fontFamily, fontWeight: 800, fontStyle: 'italic', fontSize: 58, color: '#ffffff', textShadow: SHADOW }}>25 €</div>,
@@ -392,7 +395,7 @@ const Attached: React.FC = () => {
     const y2 = t2.y + 80;
     els.push(
       <svg key="arrow" width={WIDTH} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0, opacity: ghost, overflow: 'visible' }}>
-        <path d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke="#ffd166" strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lerp(f, [KEY.trop - 8, KEY.trop + 4], [0, 1])} />
+        <path d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke="#ffd166" strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - lerp(f, [KEY.eloignes - 6, KEY.eloignes + 6], [0, 1])} />
       </svg>,
     );
   }
@@ -410,17 +413,21 @@ const Attached: React.FC = () => {
   }
   // cercle tracé autour du 65
   if (wheelStopped(f) && shot === 'wheelStop') {
-    const p = project([WHEEL_CENTER[0], WHEEL_CENTER[1] + WHEEL_R * 0.78, WHEEL_CENTER[2] + 0.06], vf);
+    const p = project([WHEEL_AT[0] + 0.065 * Math.sin(0.35), WHEEL_CENTER[1] + WHEEL_R * 0.78, WHEEL_AT[2] + 0.065 * Math.cos(0.35)], vf);
     els.push(<At key="c65" x={p.x} y={p.y}><Drawn w={230} h={170} p={lerp(f, [KEY.roue + 2, KEY.roue + 14], [0, 1])} stroke={12} color="#ff3b4e" d="M 115 12 C 210 10, 226 150, 110 158 C 10 160, 4 30, 120 18" /></At>);
   }
   // 79 € sur une pastille + tampon −60 %
   const s79 = popAt(f, KEY.n79 - 2, 14) * (f < KEY.cta ? 1 : 0);
-  if (s79 > 0.01 && ['seventy', 'happy'].includes(shot)) {
+  if (s79 > 0.01 && ['seventy', 'seventy2', 'happy'].includes(shot)) {
     const { q, k } = pxPerM(tag, vf);
-    const c = shot === 'seventy' ? safe(q.x + 0.05 * k, q.y + 0.24 * k, 160) : { x: WIDTH * 0.7, y: HEIGHT * 0.72 };
-    els.push(<At key="p79" x={c.x} y={c.y}><Chip color="#ffd166" s={s79} size={86}>79 €</Chip></At>);
+    const c = shot !== 'happy' ? safe(q.x + 0.05 * k, q.y + 0.24 * k, 220) : { x: WIDTH * 0.7, y: HEIGHT * 0.72 };
+    els.push(
+      <At key="p79" x={c.x} y={c.y}>
+        <div style={{ padding: '10px 40px', borderRadius: 60, background: '#ffd166', border: '5px solid #ffffff', boxShadow: '0 18px 36px rgba(5,8,25,0.5)', fontFamily, fontWeight: 900, fontSize: shot === 'happy' ? 96 : 130, color: INK, whiteSpace: 'nowrap', transform: `rotate(-8deg) scale(${0.5 + 0.5 * s79})`, opacity: Math.min(s79 * 2, 1) }}>79 €</div>
+      </At>,
+    );
     const st = popAt(f, KEY.n79 + 12, 10);
-    if (st > 0.01 && shot === 'seventy') {
+    if (st > 0.01 && shot !== 'happy') {
       const c2 = safe(q.x - 0.2 * k, q.y - 0.2 * k, 150);
       els.push(<At key="m60" x={c2.x} y={c2.y}><Stamp s={st} text="−60 %" size={70} /></At>);
     }
