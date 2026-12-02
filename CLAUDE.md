@@ -145,6 +145,9 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   bouton qui se valide), ouverture en cercle.
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
+- **En copiant un projet modèle** : renommer la composition partout (`src/Root.tsx`, `stills.mjs`, `assemble.sh`,
+  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `effet-ancrage-3d/`
+  (27,6 s, ancre/chaîne/étiquette, roue de loterie 3D en texture canvas, prix écrits sur un objet 3D via `pxPerM`).
 - **Projet modèle du style premium : `biais-survivant-3d/`** (le plus récent, 1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
   `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
@@ -160,7 +163,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 ## Boîte à outils (installée le 30/11, à la demande de l'utilisateur : « utilise tout, installe tout »)
 - **Crash test de rétention** : `python3 tools/audit-retention.py out/<video>.mp4 <dossier-projet>` → note /100 + défauts
   + graphique `<video>-audit.png` (accroche, coupes, zones mortes, blancs de voix, sous-titres trop brefs, longueur de la
-  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : biais du survivant 97 (1 min), Zeigarnik 96, halo 83, coûts irrécupérables 70, Mandela 82.
+  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : effet d'ancrage 91, biais du survivant 97 (1 min), Zeigarnik 96, halo 83, coûts irrécupérables 70, Mandela 82.
 - **Voix sans blancs** (`align-dyn.py`) : une pause > 0,26 s à l'intérieur d'une phrase est raccourcie (`MAX_PAUSE`) ;
   les « … » restent (silences voulus). Fin courte : `CTA_HOLD = 50` (l'appel à l'action ≤ 18 % de la vidéo).
 - **Bruitages réels CC0** : `assets/sfx-kenney/` (packs Kenney, domaine public, usage commercial OK) : pluck/drop (pop),

@@ -6,7 +6,7 @@ set -euo pipefail
 CHROME=${CHROME:-/opt/pw-browsers/chromium}
 
 # 1. Couche textes + audio, fond transparent, pleine résolution.
-REMOTION_LAYER=overlay npx remotion render src/index.ts BiaisSurvivant out/couche-textes.mov \
+REMOTION_LAYER=overlay npx remotion render src/index.ts EffetAncrage out/couche-textes.mov \
   --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png \
   --concurrency=4 --browser-executable="$CHROME" --log=error
 
@@ -20,6 +20,6 @@ LUFS=$(ffmpeg -hide_banner -i out/brut.mov -af ebur128 -f null - 2>&1 | grep -E 
 GAIN=$(python3 -c "print(round(-14 - ($LUFS), 2))")
 echo "mesuré : $LUFS LUFS -> gain $GAIN dB"
 ffmpeg -v error -y -i out/brut.mov -c:v copy -af "volume=${GAIN}dB,alimiter=limit=0.89:level=false,apad" -t $(python3 -c "import json;print(json.load(open('src/voice.json'))['duration']/30)") \
-  -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/biais-survivant.mp4
+  -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/effet-ancrage.mp4
 rm -f out/brut.mov
-ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration -of compact out/biais-survivant.mp4
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration -of compact out/effet-ancrage.mp4

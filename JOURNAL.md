@@ -3,6 +3,26 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## L'effet d'ancrage (`effet-ancrage-3d/`) — 02/12 (production quotidienne ; Indigo Pop ; 27,6 s)
+- Mieux : **retour au format court** (27,6 s, l'objectif noté hier) avec une **accroche mini-test** (« Retiens ce
+  chiffre : 1 299. Ce t-shirt, il coûte combien ? ») ; **une seule métaphore qui se lit sans le son** : une ancre dorée
+  géante gravée « 1 299 » s'abat dans le studio, sa chaîne s'accroche à l'étiquette de prix (son jugement) et la tire
+  vers le haut (25 € → 129 €), il tire de tout son poids et elle ne redescend qu'à 99 € ; la plaque se retourne en
+  « 199 € » barré, puis « 79 € » sur une grosse pastille ; science nommée (Tversky & Kahneman 1974, roue truquée arrêtée
+  sur 65, en 3D) ; chaque plan d'objet a **son propre angle** (contre-plongée sur la plaque, macro de l'étiquette, plan
+  vertical plaque/chaîne/étiquette, roue de face) ; prix écrits « sur » l'étiquette 3D à la bonne taille (pixels par
+  mètre au point projeté) ; tracés à la main (≠, soulignement du titre, cercle sur le 65), minuteur « TON PRIX ? »,
+  emoji Noto ; **lumière de face réduite à la fin** (le visage n'est plus pâle) ; critique 6,5/10 → 10 corrections
+  avant le rendu ; **crash test 91/100** (texte frame 2, voix frame 1, 24 plans de 1,15 s, fin 17 %, −14,3 LUFS,
+  plan le plus sombre 90/255) ; rendu 3D d'une traite (3 morceaux, ~1 h 40 en tout).
+- Défauts : voix de secours (ElevenLabs : 36 crédits, la prise de Paul est refusée faute de crédits) ; trois blancs de
+  voix de 0,37–0,40 s (fins de phrases de la voix locale) ; le prix 2D ne suit pas la perspective quand l'étiquette
+  tourne (léger flottement en plan rasant) ; les noms du modèle restaient dans `assemble.sh`/`package.json`
+  (BiaisSurvivant) → `finish.sh` a échoué une fois.
+- À faire ensuite : en copiant le modèle, remplacer aussi le nom de la composition dans `assemble.sh`, `package.json`
+  et `stills.mjs` ; écrire les prix/chiffres qui tournent avec l'objet dans une texture 3D (canvas) plutôt qu'en 2D ;
+  viser 92+ au crash test en resserrant les fins de phrases (pause ≤ 0,3 s).
+
 ## Le biais du survivant (`biais-survivant-3d/`) — 01/12 (brief : « storytelling, bon hook, 1 min » ; Nuit & Or)
 - Mieux : **premier vrai récit** (60,0 s pile, la voix remplit la minute : `TEMPO` 1,035) en deux époques reliées par un
   objet fil rouge (la maquette d'avion de 1943 revient sur sa table), avec un retournement (« blindez là où il n'y a aucun

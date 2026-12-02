@@ -21,10 +21,11 @@
 - Effet de halo (`effet-halo-3d/`, 1re vidéo du style studio premium)
 - Effet Zeigarnik (`effet-zeigarnik-3d/`, le serveur qui oublie tout dès qu'on paie ; boucles ouvertes ; post-it)
 - Biais du survivant (`biais-survivant-3d/`, 1 min en storytelling : Abraham Wald et les avions de 1943, puis le fil d'actu qui ne montre que les gagnants)
+- Effet d'ancrage (`effet-ancrage-3d/`, 02/12 : l'ancre « 1 299 » dont la chaîne tire le prix du t-shirt ; roue de Tversky & Kahneman ; prix barré)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
 5. ~~Biais du survivant~~ (fait le 01/12)
-6. Effet d'ancrage (le premier chiffre entendu fixe tout)
+6. ~~Effet d'ancrage~~ (fait le 02/12)
 7. Aversion à la perte (perdre 10 € fait plus mal que gagner 10 € ne fait plaisir)
 8. Effet Barnum (l'horoscope qui « me décrit parfaitement »)
 9. Biais d'optimisme (« ça n'arrive qu'aux autres »)

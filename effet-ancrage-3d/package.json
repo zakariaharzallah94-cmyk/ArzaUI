@@ -1,9 +1,9 @@
 {
-  "name": "biais-survivant",
+  "name": "effet-ancrage",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts BiaisSurvivant out/biais-survivant.mp4 --gl=angle",
+    "render": "remotion render src/index.ts EffetAncrage out/effet-ancrage.mp4 --gl=angle",
     "audio": "python3 make-audio.py",
     "voix": "python3 align-voix.py public/voix-brute.mp3",
     "kit": "for f in 20 60 95; do npx remotion still src/kit-index.ts KitDemo out/kit-$f.png --frame=$f --browser-executable=${CHROME:-/opt/pw-browsers/chromium} --log=error; done",

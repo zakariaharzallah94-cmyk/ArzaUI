@@ -1,9 +1,44 @@
 [
- {"id": "c1", "kind": "top", "spoken": "Retiens ce chiffre : mille-deux-cent-quatre-vingt-dix-neuf.", "display": "RETIENS CE CHIFFRE : *1 299.*"},
- {"id": "c2", "kind": "top", "spoken": "Ce t-shirt, il coûte combien ? Réponds vite dans ta tête.", "display": "CE T-SHIRT, IL COÛTE *COMBIEN ?* RÉPONDS VITE| *DANS TA TÊTE.*"},
- {"id": "c3", "kind": "top", "spoken": "Ce chiffre n'a aucun rapport… mais ton cerveau s'y est déjà accroché.", "display": "CE CHIFFRE N'A *AUCUN RAPPORT…* MAIS TON CERVEAU| S'Y EST DÉJÀ| *ACCROCHÉ.*"},
- {"id": "c4", "kind": "top", "spoken": "C'est l'effet d'ancrage : tu pars du premier chiffre, et tu t'en éloignes trop peu.", "display": "C'EST L'*EFFET D'ANCRAGE :* TU PARS DU *PREMIER CHIFFRE,* ET TU T'EN~ ÉLOIGNES| *TROP PEU.*"},
- {"id": "c5", "kind": "top", "spoken": "Tversky et Kahnémane l'ont montré avec une simple roue de loterie.", "display": "*TVERSKY ET KAHNEMAN* L'ONT MONTRÉ AVEC UNE~ SIMPLE| *ROUE DE LOTERIE.*"},
- {"id": "c6", "kind": "top", "spoken": "Le prix barré, c'est une ancre : cent-quatre-vingt-dix-neuf… et soixante-dix-neuf te paraît donné.", "display": "LE *PRIX BARRÉ,* C'EST UNE *ANCRE :* 199€… ET 79€ TE PARAÎT~ *DONNÉ.*"},
- {"id": "c7", "kind": "cta", "spoken": "Et toi ? Tu avais dit combien ? Écris-le en commentaire.", "display": "ET TOI ? TU AVAIS DIT *COMBIEN ?* ÉCRIS-LE EN *COMMENTAIRE* 👇"}
+ {
+  "id": "c1",
+  "kind": "top",
+  "spoken": "Retiens ce chiffre : mille-deux-cent-quatre-vingt-dix-neuf.",
+  "display": "RETIENS CE CHIFFRE : *1 299.*"
+ },
+ {
+  "id": "c2",
+  "kind": "top",
+  "spoken": "Ce t-shirt, il coûte combien ? Réponds vite dans ta tête.",
+  "display": "CE T-SHIRT, IL COÛTE *COMBIEN ?* RÉPONDS VITE| *DANS TA TÊTE.*"
+ },
+ {
+  "id": "c3",
+  "kind": "top",
+  "spoken": "Ce chiffre n'a aucun rapport… mais ton cerveau s'y est déjà accroché.",
+  "display": "CE CHIFFRE N'A *AUCUN RAPPORT…* MAIS TON CERVEAU| S'Y EST DÉJÀ| *ACCROCHÉ.*"
+ },
+ {
+  "id": "c4",
+  "kind": "top",
+  "spoken": "C'est l'effet d'ancrage : tu pars du premier chiffre, et tu t'en éloignes trop peu.",
+  "display": "C'EST L'*EFFET D'ANCRAGE :* TU PARS~ DU| *PREMIER CHIFFRE,* ET TU T'EN~ ÉLOIGNES| *TROP PEU.*"
+ },
+ {
+  "id": "c5",
+  "kind": "top",
+  "spoken": "Tversky et Kahnémane l'ont montré avec une simple roue de loterie.",
+  "display": "*TVERSKY ET KAHNEMAN* L'ONT MONTRÉ AVEC UNE~ SIMPLE| *ROUE DE LOTERIE.*"
+ },
+ {
+  "id": "c6",
+  "kind": "top",
+  "spoken": "Le prix barré, c'est une ancre : cent-quatre-vingt-dix-neuf… et soixante-dix-neuf te paraît donné.",
+  "display": "LE *PRIX BARRÉ,* C'EST UNE *ANCRE :* 199€… ET 79€ TE PARAÎT~ *DONNÉ.*"
+ },
+ {
+  "id": "c7",
+  "kind": "cta",
+  "spoken": "Et toi ? Tu avais dit combien ? Écris-le en commentaire.",
+  "display": "ET TOI ? TU AVAIS DIT *COMBIEN ?* ÉCRIS-LE EN *COMMENTAIRE* 👇"
+ }
 ]
