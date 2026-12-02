@@ -235,6 +235,27 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   restants sur 10 000) ; `estimate_only` est gratuit ; la vidéo IA exige un forfait payant ; `account_get_usage` refuse
   (droits). Toute génération payante attend l'accord explicite de l'utilisateur (refusée sinon).
 
+## Film 3D Blender « Le gardien du phare » (02/12) — projet `gardien-phare-3d/`
+- Choix de l'utilisateur (01/12, après le scénario 2D) : **en 3D, avec Blender (« plus réaliste »)** et **voix locale gratuite**
+  (piper `fr_FR-tom-medium`, `--length_scale 1.16 --sentence_silence 0.38`, ~72 s). ElevenLabs était à 36 crédits.
+- Chaîne : `lib3d.py` (matières, primitives, personnages), `scene.py` (décors + 35 plans, rendu d'images fixes
+  `P##.png` + profondeur `D##.png` + `meta.json` des positions à l'écran), `montage.py` (parallaxe par la profondeur,
+  faisceau/flamme/vapeur/vagues posés grâce à `meta.json`, sépia qui garde le rouge, sous-titres), `timing.py`, `son.py`.
+  `blender -b --factory-startup -P scene.py -- --shots 1-35 --scale 0.25 --samples 10 --out renders/test` = planche
+  (~7 min) ; final `--scale 1.0 --samples 20` (1242×2208) ≈ 2,8 min par plan → rendre par moitiés (tâches ≤ 2 h).
+- **Personnages en métaballes** (corps d'un seul tenant, style marionnette d'animation en volume) avec cinématique
+  directe maison (`Person.set(...)`, poses en degrés) ; tête et visage en maillages (yeux, paupières, sourcils, bouche
+  en arc), tête ×1,28 pour la lisibilité. Une ELLIPSOID de métaballe : `size_x/y/z` = facteurs d'échelle (pas des
+  longueurs) ; rayon visible ≈ 0,575 × `radius` (seuil 0,6, raideur 2). Les personnages regardent −Y au repos :
+  `facing(a, b)` donne l'angle ; `portrait(p, dist, az, el)` cadre dans le repère de la tête (gros plan ≈ 0,9–1,2 m).
+- Pièges Blender 5.2 (Cycles CPU) : sans caustiques, **une vitre bloque toute lumière** → matière vitre transparente
+  pour les rayons d'ombre (Light Path « Is Shadow Ray ») ; les lampes se voient à travers le verre → `visible_camera`,
+  `visible_transmission`, `visible_glossy` à False ; la mer « Ocean » générée part d'un coin (−80…+400 m pour
+  160 m × 3) → décaler l'objet ; un ciel maison (dégradé + soleil + étoiles + nuages) évite les noms de paramètres du
+  ciel physique qui changent ; profondeur = émission 0,2/distance en vue « Raw », 16 bits, demi-résolution.
+- Salle de la lanterne (rayon 1,75 m, lentille 0,5 m au centre) : placer les personnages sur l'anneau libre (`ring()`),
+  caméra le long de la tangente ; sinon la lentille ou l'autre personnage bouche le cadre. En gros plan, cacher l'autre.
+
 ## Bonnes pratiques Remotion (skill officiel `remotion-best-practices`)
 - Mouvement seulement avec `useCurrentFrame()` + `interpolate()`/`spring()` ; jamais de `transition`/`animation` CSS.
 - Conversions secondes → frames avec `fps` de `useVideoConfig()` ; fichiers dans `public/` + `staticFile()`.
