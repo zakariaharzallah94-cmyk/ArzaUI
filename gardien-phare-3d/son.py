@@ -270,8 +270,8 @@ def mux():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', final], check=True)
     light = final.replace('.mp4', '-tiktok.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-c:v', 'libx264', '-crf', '21', '-maxrate', '9M',
-                    '-bufsize', '18M', '-preset', 'slow', '-tune', 'film', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', final, '-c:v', 'libx264', '-crf', '23', '-maxrate', '6M',
+                    '-bufsize', '12M', '-preset', 'slow', '-tune', 'film', '-pix_fmt', 'yuv420p', '-c:a', 'aac',
                     '-b:a', '192k', '-movflags', '+faststart', light], check=True)
     for p in (final, light):
         size = os.path.getsize(p) / 1e6

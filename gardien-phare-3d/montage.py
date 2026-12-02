@@ -52,7 +52,7 @@ for _k, _m in META.items():
         _p['horizon'] = min(max(_m['horizon'], 0.05), 0.95)
     PARAMS[int(_k)] = _p
 for _n, _extra in {19: dict(strikes=[0.25, 1.15]), 21: dict(strikes=[0.15], flash=0.35), 3: dict(glow_at=(0.5, 0.45)),
-                   30: dict(sub_y=0.2)}.items():
+                   30: dict(sub_y=0.2), 1: dict(sub_y=0.81)}.items():
     PARAMS.setdefault(_n, {}).update(_extra)
 DISSOLVE = {10: 10, 13: 10, 35: 12}  # plan -> nombre d'images de fondu enchaîné à son entrée
 KEYWORDS = {'jules': (232, 96, 76), 'lumière': (247, 200, 120), 'phare': (247, 200, 120)}
@@ -484,6 +484,7 @@ def main():
     ap.add_argument('--stills', default='')
     ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'video-muette.mp4'))
     ap.add_argument('--part', default='', help='k/n : ne rendre que la k-ième part sur n (rendu en parallèle)')
+    ap.add_argument('--frames', default='', help='a:b : ne rendre que les images a à b-1')
     args = ap.parse_args()
     images = Images(RENDERS)
     timing = load_timing()
@@ -502,6 +503,9 @@ def main():
         k, n = (int(x) for x in args.part.split('/'))
         a, b = total * (k - 1) // n, total * k // n
         out_path = args.out.replace('.mp4', f'-part{k}.mp4')
+    if args.frames:  # plage d'images a:b (pour refaire un passage)
+        a, b = (int(x) for x in args.frames.split(':'))
+        out_path = args.out.replace('.mp4', f'-f{a}-{b}.mp4')
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
            '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '24M', '-bufsize', '48M', '-tune', 'film', '-pix_fmt', 'yuv420p', out_path]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
