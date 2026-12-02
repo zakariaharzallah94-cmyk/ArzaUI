@@ -120,7 +120,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   un objet (azimut > 1,3 rad) finit dans le dos d'un personnage.
 - **Tore three.js** : vertical par défaut ; un bandeau, une auréole ou un anneau horizontal = `rotation={[Math.PI / 2, 0, 0]}`.
 - **Sous-titres** : dans `display`, `mot~` = ne jamais couper après, `mot|` = couper après (align-dyn.py) ; durée imposée :
-  `TEMPO=1.035 python3 align-dyn.py public/voix-brute.wav` (0,94–1,07).
+  `TEMPO=1.035 python3 align-dyn.py public/voix-brute.wav` (0,94–1,07). Si la 3D est déjà rendue, relancer `align-dyn.py`
+  réécrit aussi les `punches` (coups de zoom 3D) : remettre les anciens dans `voice.json`, ne garder que les nouveaux `chunks`.
 - **Couche 2D** : rendue seulement par `finish.sh` → ses défauts se corrigent pendant le rendu 3D ; la vérifier seule avec
   `LAYER=overlay node stills.mjs out/x <frames…>` (quelques secondes par image). Arrêter un rendu 3D qui vient de démarrer
   plutôt que de garder un défaut 3D. `FMT=png` donne des PNG transparents à poser sur la 3D déjà rendue
@@ -148,7 +149,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **En copiant un projet modèle** : renommer la composition partout (`src/Root.tsx`, `stills.mjs`, `assemble.sh`,
   `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `effet-ancrage-3d/`
   (27,6 s, ancre/chaîne/étiquette, roue de loterie 3D en texture canvas, prix écrits sur un objet 3D via `pxPerM`).
-- **Projet modèle du style premium : `biais-survivant-3d/`** (le plus récent, 1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+- **Projet modèle du style premium : `effet-ancrage-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
   `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
