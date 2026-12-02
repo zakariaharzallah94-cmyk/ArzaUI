@@ -51,7 +51,8 @@ for _k, _m in META.items():
     if 'horizon' in _m:
         _p['horizon'] = min(max(_m['horizon'], 0.05), 0.95)
     PARAMS[int(_k)] = _p
-for _n, _extra in {19: dict(strikes=[0.25, 1.15]), 21: dict(strikes=[0.15]), 3: dict(glow_at=(0.5, 0.45))}.items():
+for _n, _extra in {19: dict(strikes=[0.25, 1.15]), 21: dict(strikes=[0.15], flash=0.35), 3: dict(glow_at=(0.5, 0.45)),
+                   30: dict(sub_y=0.2)}.items():
     PARAMS.setdefault(_n, {}).update(_extra)
 DISSOLVE = {10: 10, 13: 10, 35: 12}  # plan -> nombre d'images de fondu enchaîné à son entrée
 KEYWORDS = {'jules': (232, 96, 76), 'lumière': (247, 200, 120), 'phare': (247, 200, 120)}
@@ -272,7 +273,7 @@ def fx_rain(img, frame_idx):
     return np.clip(img * (1 - 0.18 * layer[..., None]) + layer[..., None] * np.float32((0.78, 0.84, 0.95)) * 0.30, 0, 1)
 
 
-def fx_lightning(img, local_t, strikes):
+def fx_lightning(img, local_t, strikes, flash=1.0):
     env = 0.0
     for s in strikes:
         d = local_t - s
@@ -280,6 +281,7 @@ def fx_lightning(img, local_t, strikes):
             dd = d - off
             if 0 <= dd < 0.6:
                 env = max(env, a * (dd / 0.04 if dd < 0.04 else math.exp(-(dd - 0.04) / 0.10)))
+    env *= flash
     if env <= 0:
         return img
     return np.clip(img * (1 + 0.55 * env) + np.float32((0.70, 0.78, 0.95)) * 0.20 * env, 0, 1)
@@ -446,7 +448,7 @@ def shot_frame(images, shot, local_t, dur, frame_idx):
     if 'rain' in fx:
         img = fx_rain(img, frame_idx)
     if 'lightning' in fx:
-        img = fx_lightning(img, local_t, prm.get('strikes', [0.3]))
+        img = fx_lightning(img, local_t, prm.get('strikes', [0.3]), prm.get('flash', 1.0))
     if 'darken' in fx:
         img = img * (1.0 - 0.72 * float(smooth(0.15, 0.85, u)))
     img = bloom(img, 0.35 if 'glow' in fx or 'flame' in fx else 0.12)

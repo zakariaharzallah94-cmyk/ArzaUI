@@ -158,7 +158,7 @@ def shadow_transparent(mat):
 
 for _m in ('glass', 'lace'):
     shadow_transparent(M[_m])
-M['lace'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.45
+M['lace'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.3
 
 # lentille de Fresnel : anneaux lumineux (force réglée par plan)
 LENS = bpy.data.materials.new('lentille')
@@ -929,9 +929,11 @@ def shot(n):
             pj = ring(0, 1.05)
             j = cast('jules', pj, 0, arm_R=(30, 10, -20), elbow_R=100, curl_R=30, thumb_R=10,
                      lids=45, brows=16, smile=0.15, gaze=(0, -10))
-            cp = portrait(j, dist=0.95, az=18, el=-4, lens=45, fstop=2.8, local=(0, -0.08, -0.08))
-            pp = j.head_point((-0.11, -0.2, -0.27))
+            cp = portrait(j, dist=0.85, az=10, el=-6, lens=50, fstop=2.8, local=(-0.03, -0.24, -0.3))
+            pp = j.head_point((-0.03, -0.24, -0.3))
             photo_prop('photo', PHOTO_PATH, pp, (0, 0, facing(pp, cp)), size=(0.16, 0.2), coll=COL['props'])
+            fx_light('photo_l', 'AREA', 3, (1.0, 0.8, 0.6), pp + (cp - pp).normalized() * 0.5 + Vector((0.2, 0, 0.25)), pp,
+                     size=0.3)
             face_light(j, energy=5)
     elif n == 10:  # souvenir : Jules à 20 ans pousse la barque, ciel d'orage
         show('ext', 'village')
@@ -1064,7 +1066,7 @@ def shot(n):
                  elbow_R=30, curl_L=60, curl_R=60, lids=8, brows=22, browz=0.006, smile=-0.6, gaze=(14, -6))
         cp = portrait(e, dist=1.5, az=14, el=4, lens=34, fstop=5.6, local=(0, -0.05, 0.0), aim=(0, 0, -0.12))
         h = e.head_point((0, -0.1, 0.1))
-        fx_light('eclair', 'AREA', 700, (0.7, 0.8, 1.0), h + (cp - h).normalized() * 1.6 + Vector((0.6, 0, 0.8)), h, size=1.5)
+        fx_light('eclair', 'AREA', 450, (0.7, 0.8, 1.0), h + (cp - h).normalized() * 1.6 + Vector((0.6, 0, 0.8)), h, size=1.5)
         exposure(0.5)
     elif n in (22, 23, 24):  # les mains : allumette ratée / la main jeune / la flamme
         lantern_room(sky='storm', lamp=0.0, haze=0.0)
@@ -1083,7 +1085,7 @@ def shot(n):
         tgt = (box_pos + m_pos) / 2 if n < 24 else m_pos
         camera(tgt + Vector((-0.42, 0.10, 0.16)), tgt, lens=50, fstop=2.4)
         fx_light('lueur', 'AREA', 14 if n < 24 else 4, (0.45, 0.55, 0.85), tgt + Vector((0.2, -0.9, 0.7)), tgt, size=0.8)
-        exposure(0.6 if n < 24 else 0.1)
+        exposure(1.0 if n < 24 else 0.1)
     elif n == 26:  # au loin, une barque tourne vers la lumière
         show('ext', 'village')
         set_sky('storm')
