@@ -242,6 +242,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 ## Film 3D Blender « Le gardien du phare » (02/12) — projet `gardien-phare-3d/`
 - Choix de l'utilisateur (01/12, après le scénario 2D) : **en 3D, avec Blender (« plus réaliste »)** et **voix locale gratuite**
   (piper `fr_FR-tom-medium`, `--length_scale 1.16 --sentence_silence 0.38`, ~72 s). ElevenLabs était à 36 crédits.
+- **Sans musique** (demande de l'utilisateur, 02/12) : `python3 son.py mix` puis `python3 son.py mux` ne mélangent plus que
+  la voix et les ambiances (mer, pluie, vent, tonnerre, allumettes, pas, tic-tac, pellicule) ; `mix --avec-musique` la remet.
 - Chaîne : `lib3d.py` (matières, primitives, personnages), `scene.py` (décors + 35 plans, rendu d'images fixes
   `P##.png` + profondeur `D##.png` + `meta.json` des positions à l'écran), `montage.py` (parallaxe par la profondeur,
   faisceau/flamme/vapeur/vagues posés grâce à `meta.json`, sépia qui garde le rouge, sous-titres), `timing.py`, `son.py`.

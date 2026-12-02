@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Son du « Gardien du phare » : voix, musique à vrais instruments, ambiances et bruitages, mixage à -14 LUFS.
+"""Son du « Gardien du phare » : voix, ambiances et bruitages, mixage à -14 LUFS.
+Sans musique depuis le 02/12 (demande de l'utilisateur) ; `mix --avec-musique` la remet.
 
   python3 son.py prep <voix-brute.mp3|wav>   -> voix.wav (48 kHz mono, démarre à 0,08 s, pauses > 0,9 s réduites)
   python3 timing.py voix.wav --offset 0      -> timing.json
-  python3 son.py mix                         -> musique.wav (si absente) + out/mix.wav
+  python3 son.py mix [--avec-musique]        -> out/mix.wav (+ musique.wav avec l'option)
   python3 son.py mux                         -> out/gardien-phare.mp4 (+ copie légère -tiktok.mp4)
 
 Ambiances synthétisées (aucun fichier sous droits) : mer, pluie, vent, tonnerre, allumette, pas dans l'escalier,
-crépitement de pellicule ; tic-tac Kenney (CC0). La musique (tools/make-music.py, FluidR3 GM, licence MIT) passe
+crépitement de pellicule ; tic-tac Kenney (CC0). Avec --avec-musique, la musique (tools/make-music.py, FluidR3 GM, licence MIT) passe
 du feutré (« nuit ») à la tension pendant la tempête, puis revient au feutré pour la révélation.
 """
 import json
@@ -194,26 +195,27 @@ def mix():
     spans = tm['shots']
     n = int(dur * SR)
     start = {s['n']: spans[i][0] for i, s in enumerate(S.SHOTS)}
-    music_path = os.path.join(ROOT, 'musique.wav')
-    if '--keep-music' not in sys.argv or not os.path.exists(music_path):  # la musique suit le calage du moment
-        parts = f"nuit@0,tension@{start[19]:.2f},nuit@{start[27]:.2f}"
-        subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'make-music.py'), music_path, '--duree',
-                        f'{dur + 0.5:.2f}', '--parties', parts, '--bpm', '72'], check=True)
     voice = load(os.path.join(ROOT, 'voix.wav'))[:n]
     voice = np.pad(voice, (0, n - len(voice)))
-    music_y, msr = sf.read(music_path, always_2d=True)
-    if msr != SR:
-        music_y = signal.resample_poly(music_y, SR, msr, axis=0)
-    music = np.zeros((n, 2), np.float32)
-    m = music_y[:n].astype(np.float32)
-    music[:len(m), :m.shape[1]] = m if m.shape[1] == 2 else np.repeat(m, 2, 1)
-    # la musique s'efface sous la voix (enveloppe lissée de la voix)
-    env = np.abs(voice)
-    env = signal.sosfilt(signal.butter(1, 3, 'lp', fs=SR, output='sos'), env)
-    env = np.clip(env / (env.max() + 1e-6) * 3, 0, 1)[:, None]
-    music *= (1 - 0.40 * env) * db(-6)
     t = np.arange(n) / SR
-    music *= np.clip((dur - t) / 1.2, 0, 1)[:, None]  # la musique s'éteint avec l'image
+    music = np.zeros((n, 2), np.float32)
+    if '--avec-musique' in sys.argv:  # 02/12 : musique retirée à la demande de l'utilisateur
+        music_path = os.path.join(ROOT, 'musique.wav')
+        if '--keep-music' not in sys.argv or not os.path.exists(music_path):  # la musique suit le calage du moment
+            parts = f"nuit@0,tension@{start[19]:.2f},nuit@{start[27]:.2f}"
+            subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'make-music.py'), music_path, '--duree',
+                            f'{dur + 0.5:.2f}', '--parties', parts, '--bpm', '72'], check=True)
+        music_y, msr = sf.read(music_path, always_2d=True)
+        if msr != SR:
+            music_y = signal.resample_poly(music_y, SR, msr, axis=0)
+        m = music_y[:n].astype(np.float32)
+        music[:len(m)] = m[:, :2] if m.shape[1] >= 2 else np.repeat(m, 2, 1)
+        # la musique s'efface sous la voix (enveloppe lissée de la voix)
+        env = np.abs(voice)
+        env = signal.sosfilt(signal.butter(1, 3, 'lp', fs=SR, output='sos'), env)
+        env = np.clip(env / (env.max() + 1e-6) * 3, 0, 1)[:, None]
+        music *= (1 - 0.40 * env) * db(-6)
+        music *= np.clip((dur - t) / 1.2, 0, 1)[:, None]  # la musique s'éteint avec l'image
     # ambiances
     amb = np.zeros((n, 2), np.float32)
     amb += sea(n) * shot_curve(spans, EXTERIOR, n) * db(-20)
