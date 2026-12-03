@@ -47,12 +47,16 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - `<Html>` de drei : toujours via `GatedHtml` (`common.tsx`) — montage différé + `delayRender` par frame.
   Il abandonne l'attente au bout de ~240 rAF : un `<Html>` hors champ ne doit plus jamais bloquer le rendu.
   Masquer soi-même un `<Html>` qui sort du champ à une coupe (`visible={… && frame < KEY.x}`).
-- **Rendu** (une tâche de fond est coupée au bout de 2 h ; un morceau de 300 images prend ~1 h) :
-  1. `./render-3d.sh 1`, puis `2` (puis `3` au-delà de 600 images), chacun en tâche de fond, `timeout` 7 200 000 ms ;
-  2. `./finish.sh` : assemble les morceaux (réencodés, robuste), alerte si image figée, rend la couche textes + audio
-     (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
+- **Rendu** (une tâche de fond est coupée au bout de 2 h ; ~6,5 s par image, soit ~16 min pour 150 images) :
+  1. **Morceaux de 150 images** (depuis le 03/12 : la machine a redémarré en plein rendu) — une seule tâche de fond,
+     `timeout` 7 200 000 ms : `export CHUNK=150 && (for k in 1 2 3 4 5; do ./render-3d.sh $k || exit 1; done) > out/render.log 2>&1`
+     (un morceau = `ok out/partK.mp4` dans le log). Après un redémarrage, relancer la même commande : les morceaux
+     complets sont sautés, on ne perd qu'un morceau (~16 min). Au-delà de ~1 000 images, deux tâches de fond.
+  2. `CHUNK=150 ./finish.sh` (**même** `CHUNK`) : assemble les morceaux (réencodés, robuste), alerte si image figée, rend
+     la couche textes + audio (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
   Sur une machine avec GPU : `npm run render`.
-- Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que la moitié fautive.
+- Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que le morceau fautif
+  (supprimer `out/partK.mp4` puis relancer la boucle).
 - **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`, affichage `render`), **plus la copie légère
   `*-tiktok.mp4`** (~20 Mo, faite par `finish.sh`) en pièce jointe (`display: attach`) pour que l'utilisateur l'enregistre. Ensuite commit + `git push` de la branche
   (le dépôt est sauvegardé sur GitHub ; les vidéos de `out/` ne sont pas versionnées).
