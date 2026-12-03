@@ -5,7 +5,7 @@
 set -euo pipefail
 ID=$(grep -o 'id="[^"]*"' src/Root.tsx | head -1 | cut -d'"' -f2)
 DUR=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
-CHUNK=300
+CHUNK=${CHUNK:-300}  # CHUNK=150 : morceaux plus courts (moins de perte si la machine redémarre)
 K=$1
 START=$(((K - 1) * CHUNK))
 END=$((K * CHUNK < DUR ? K * CHUNK : DUR))

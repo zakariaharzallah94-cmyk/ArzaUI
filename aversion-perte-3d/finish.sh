@@ -3,7 +3,8 @@
 set -euo pipefail
 DUR=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
 # Morceaux de 300 images : part1, part2, (part3…), décodés puis réencodés presque sans perte (robuste).
-NP=$(( (DUR + 299) / 300 ))
+CHUNK=${CHUNK:-300}
+NP=$(( (DUR + CHUNK - 1) / CHUNK ))
 INPUTS=(); LABELS=""
 for k in $(seq 1 "$NP"); do
   [ -f "out/part$k.mp4" ] || { echo "manque out/part$k.mp4 (./render-3d.sh $k)"; exit 1; }
