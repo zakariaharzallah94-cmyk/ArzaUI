@@ -1,0 +1,603 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 114
+  },
+  "c2": {
+   "from": 118,
+   "to": 191
+  },
+  "c3": {
+   "from": 195,
+   "to": 275
+  },
+  "c4": {
+   "from": 279,
+   "to": 338
+  },
+  "c5": {
+   "from": 342,
+   "to": 461
+  },
+  "c6": {
+   "from": 465,
+   "to": 578
+  },
+  "c7": {
+   "from": 582,
+   "to": 617
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 15,
+   "text": "PILE,",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 15,
+   "to": 49,
+   "text": "TU GAGNES *15* *EUROS.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 49,
+   "to": 71,
+   "text": "FACE,",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 71,
+   "to": 86,
+   "text": "TU EN PERDS",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 86,
+   "to": 100,
+   "text": "*10.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 100,
+   "to": 118,
+   "text": "TU JOUES ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 118,
+   "to": 147,
+   "text": "LA PLUPART *REFUSENT…*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 147,
+   "to": 171,
+   "text": "ALORS QUE LE PARI",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 171,
+   "to": 195,
+   "text": "EST *GAGNANT.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 195,
+   "to": 213,
+   "text": "PARCE QU'UNE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 213,
+   "to": 223,
+   "text": "*PERTE*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 223,
+   "to": 244,
+   "text": "PÈSE *DEUX* *FOIS*",
+   "kind": "word",
+   "sentence": "c3",
+   "kw": 232
+  },
+  {
+   "from": 244,
+   "to": 258,
+   "text": "PLUS LOURD",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 258,
+   "to": 279,
+   "text": "QU'UN GAIN.",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 279,
+   "to": 293,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 293,
+   "to": 342,
+   "text": "*L'AVERSION* *À* *LA* *PERTE.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 342,
+   "to": 379,
+   "text": "*KAHNEMAN* *ET* *TVERSKY*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 379,
+   "to": 405,
+   "text": "L'ONT MESURÉ :",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 405,
+   "to": 441,
+   "text": "POUR RISQUER *10* *EUROS,*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 441,
+   "to": 465,
+   "text": "ON EN VEUT *20.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 465,
+   "to": 497,
+   "text": "AVANT DE REFUSER,",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 497,
+   "to": 513,
+   "text": "DEMANDE-TOI :",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 513,
+   "to": 533,
+   "text": "C'EST *MAUVAIS…*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 533,
+   "to": 549,
+   "text": "OU J'AI JUSTE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 549,
+   "to": 582,
+   "text": "*PEUR* *DE* *PERDRE* ?",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 582,
+   "to": 667,
+   "text": "ET TOI ? TU JOUES OU *PAS ?* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 667,
+ "punches": [
+  17,
+  88,
+  120,
+  173,
+  215,
+  234,
+  295,
+  344,
+  407,
+  443,
+  515,
+  551
+ ],
+ "cuts": [
+  0,
+  49,
+  71,
+  100,
+  118,
+  147,
+  171,
+  195,
+  223,
+  258,
+  279,
+  293,
+  342,
+  379,
+  405,
+  441,
+  465,
+  497,
+  533,
+  582,
+  630,
+  678
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   667,
+   667
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "PILE,",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 16
+  },
+  {
+   "s": "c1",
+   "t": "GAGNES",
+   "f": 19
+  },
+  {
+   "s": "c1",
+   "t": "*15*",
+   "f": 29
+  },
+  {
+   "s": "c1",
+   "t": "*EUROS.*",
+   "f": 36
+  },
+  {
+   "s": "c1",
+   "t": "FACE,",
+   "f": 50
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 72
+  },
+  {
+   "s": "c1",
+   "t": "EN",
+   "f": 72
+  },
+  {
+   "s": "c1",
+   "t": "PERDS",
+   "f": 77
+  },
+  {
+   "s": "c1",
+   "t": "*10.*",
+   "f": 87
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 101
+  },
+  {
+   "s": "c1",
+   "t": "JOUES ?",
+   "f": 105
+  },
+  {
+   "s": "c2",
+   "t": "LA",
+   "f": 119
+  },
+  {
+   "s": "c2",
+   "t": "PLUPART",
+   "f": 124
+  },
+  {
+   "s": "c2",
+   "t": "*REFUSENT…*",
+   "f": 132
+  },
+  {
+   "s": "c2",
+   "t": "ALORS",
+   "f": 148
+  },
+  {
+   "s": "c2",
+   "t": "QUE",
+   "f": 152
+  },
+  {
+   "s": "c2",
+   "t": "LE",
+   "f": 159
+  },
+  {
+   "s": "c2",
+   "t": "PARI",
+   "f": 163
+  },
+  {
+   "s": "c2",
+   "t": "EST",
+   "f": 172
+  },
+  {
+   "s": "c2",
+   "t": "*GAGNANT.*",
+   "f": 177
+  },
+  {
+   "s": "c3",
+   "t": "PARCE",
+   "f": 196
+  },
+  {
+   "s": "c3",
+   "t": "QU'UNE",
+   "f": 206
+  },
+  {
+   "s": "c3",
+   "t": "*PERTE*",
+   "f": 214
+  },
+  {
+   "s": "c3",
+   "t": "PÈSE",
+   "f": 224
+  },
+  {
+   "s": "c3",
+   "t": "*DEUX*",
+   "f": 233
+  },
+  {
+   "s": "c3",
+   "t": "*FOIS*",
+   "f": 237
+  },
+  {
+   "s": "c3",
+   "t": "PLUS",
+   "f": 245
+  },
+  {
+   "s": "c3",
+   "t": "LOURD",
+   "f": 251
+  },
+  {
+   "s": "c3",
+   "t": "QU'UN",
+   "f": 259
+  },
+  {
+   "s": "c3",
+   "t": "GAIN.",
+   "f": 266
+  },
+  {
+   "s": "c4",
+   "t": "C'EST",
+   "f": 280
+  },
+  {
+   "s": "c4",
+   "t": "*L'AVERSION*",
+   "f": 294
+  },
+  {
+   "s": "c4",
+   "t": "*À*",
+   "f": 308
+  },
+  {
+   "s": "c4",
+   "t": "*LA*",
+   "f": 315
+  },
+  {
+   "s": "c4",
+   "t": "*PERTE.*",
+   "f": 318
+  },
+  {
+   "s": "c5",
+   "t": "*KAHNEMAN*",
+   "f": 343
+  },
+  {
+   "s": "c5",
+   "t": "*ET*",
+   "f": 359
+  },
+  {
+   "s": "c5",
+   "t": "*TVERSKY*",
+   "f": 368
+  },
+  {
+   "s": "c5",
+   "t": "L'ONT",
+   "f": 380
+  },
+  {
+   "s": "c5",
+   "t": "MESURÉ :",
+   "f": 385
+  },
+  {
+   "s": "c5",
+   "t": "POUR",
+   "f": 406
+  },
+  {
+   "s": "c5",
+   "t": "RISQUER",
+   "f": 410
+  },
+  {
+   "s": "c5",
+   "t": "*10*",
+   "f": 420
+  },
+  {
+   "s": "c5",
+   "t": "*EUROS,*",
+   "f": 426
+  },
+  {
+   "s": "c5",
+   "t": "ON",
+   "f": 442
+  },
+  {
+   "s": "c5",
+   "t": "EN",
+   "f": 445
+  },
+  {
+   "s": "c5",
+   "t": "VEUT",
+   "f": 448
+  },
+  {
+   "s": "c5",
+   "t": "*20.*",
+   "f": 453
+  },
+  {
+   "s": "c6",
+   "t": "AVANT",
+   "f": 466
+  },
+  {
+   "s": "c6",
+   "t": "DE",
+   "f": 474
+  },
+  {
+   "s": "c6",
+   "t": "REFUSER,",
+   "f": 480
+  },
+  {
+   "s": "c6",
+   "t": "DEMANDE-TOI :",
+   "f": 498
+  },
+  {
+   "s": "c6",
+   "t": "C'EST",
+   "f": 514
+  },
+  {
+   "s": "c6",
+   "t": "*MAUVAIS…*",
+   "f": 529
+  },
+  {
+   "s": "c6",
+   "t": "OU",
+   "f": 534
+  },
+  {
+   "s": "c6",
+   "t": "J'AI",
+   "f": 540
+  },
+  {
+   "s": "c6",
+   "t": "JUSTE",
+   "f": 546
+  },
+  {
+   "s": "c6",
+   "t": "*PEUR*",
+   "f": 550
+  },
+  {
+   "s": "c6",
+   "t": "*DE*",
+   "f": 561
+  },
+  {
+   "s": "c6",
+   "t": "*PERDRE* ?",
+   "f": 566
+  },
+  {
+   "s": "c7",
+   "t": "ET",
+   "f": 583
+  },
+  {
+   "s": "c7",
+   "t": "TOI ?",
+   "f": 585
+  },
+  {
+   "s": "c7",
+   "t": "TU",
+   "f": 597
+  },
+  {
+   "s": "c7",
+   "t": "JOUES",
+   "f": 602
+  },
+  {
+   "s": "c7",
+   "t": "OU",
+   "f": 612
+  },
+  {
+   "s": "c7",
+   "t": "*PAS* ?",
+   "f": 612
+  }
+ ]
+}

@@ -132,6 +132,23 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   (`translate(-50%, -50%)`) et tester tout son rectangle (pas seulement le centre) contre la tête projetée.
 - **Brief ambigu** (ex. « JE SUIS RESTÉ AU CENTRE » alors qu'il a plongé) : choisir l'interprétation la plus claire
   à l'écran (ici : repère cyan là où il était) et le dire en une phrase à la livraison.
+- **Têtes et sous-titres** (03/12) : `check-cams.ts` affiche `crane` (haut du crâne = tête + 0,3 m) ; il doit tomber à
+  **≥ 30 %** de la hauteur (un sous-titre sur deux lignes descend jusqu'à ~28 %). Gros plan = 2,4–2,5 m (fov 32–34).
+- **Objet plat face caméra** (pièce, carte) : il renvoie comme un miroir la lumière de face proche et la softbox → chiffres
+  délavés. Lumière de face à > 0,8 m de l'objet et de l'autre côté du héros, émissif des faces ≤ 0,12, et albédo assombri
+  (`tint` ×0,6–0,85) seulement dans les plans pris du côté de la lumière principale. Une matière plus rugueuse pâlit encore.
+- **Objet tenu en main** : une pièce géante (Ø 0,4 m) tenue à la poitrine sort par le bas des gros plans (sous la légende
+  TikTok) et sous les icônes à droite → la réduire (×0,75) dans la main, la ranger hors champ pendant les gros plans de
+  visage, la rendre pour la fin. Pièce entière entre 8 et 82 % de la largeur, chiffres au-dessus de 80 % de la hauteur.
+- **Révélation** : le décor-clé (balance) n'est pas visible au hook ; il tombe du plafond sur la phrase qui l'introduit
+  (gravité « dessin animé » + petit rebond calculés ; un `spring` le ferait passer sous le sol) avec un son d'impact.
+- **Plans larges d'un même objet** : pas deux de face à la suite ; orbite de 35–45° ou caméra plus basse/haute. Une
+  caméra de trois-quarts « côté héros » le met devant l'objet : vérifier `tete` hors champ dans `check-cams.ts`.
+- **Calage voix** (`align-dyn.py`) : `initial_prompt` de whisper = vocabulaire seulement, jamais le texte du script (il le
+  recopie et décale les mots) ; autant de mots dans `display` que dans `spoken` (« *15 EUROS* », pas un « € » isolé) ;
+  `GAP = 4` et fin de phrase coupée à +0,09 s donnent un débit serré sans blancs.
+- **Sous-titres** : `textWrap: 'balance'` (évite « ALORS QUE LE / PARI ») ; dans la question finale, un petit mot final
+  (« OU ») passe dans la pastille ; le sous-titre se masque quand le même texte apparaît en grand titre 2D.
 
 ## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
 - La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,
@@ -147,9 +164,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
 - **En copiant un projet modèle** : renommer la composition partout (`src/Root.tsx`, `stills.mjs`, `assemble.sh`,
-  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `effet-ancrage-3d/`
-  (27,6 s, ancre/chaîne/étiquette, roue de loterie 3D en texture canvas, prix écrits sur un objet 3D via `pxPerM`).
-- **Projet modèle du style premium : `effet-ancrage-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `aversion-perte-3d/`
+  (22,2 s, pièce géante dont les faces sont des textures canvas, balance à plateaux qui tombe du plafond, poids « ×2 »,
+  lumières d'histoire rouge/menthe ; avant : `effet-ancrage-3d/`, 27,6 s, prix écrits sur un objet 3D via `pxPerM`).
+- **Projet modèle du style premium : `aversion-perte-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
   `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
