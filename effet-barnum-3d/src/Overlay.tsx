@@ -51,8 +51,8 @@ export const BUTTONS: [string, string] = ['OUI, TROP 🔮', 'JAMAIS 🙅'];
 const CircleReveal: React.FC = () => {
   const vf = useCurrentFrame();
   if (vf > 10) return null;
-  const r = lerp(vf, [0, 9], [30, 120]);
-  const c = project([SLOT[0], SLOT[1] + 0.1, SLOT[2]], 0);
+  const r = lerp(vf, [0, 9], [45, 120]);
+  const c = project([(HERO_HEAD[0] + SLOT[0]) / 2, (HERO_HEAD[1] + SLOT[1] + 0.1) / 2, (HERO_HEAD[2] + SLOT[2]) / 2], 0);
   return <AbsoluteFill style={{ background: P.accent, WebkitMaskImage: `radial-gradient(circle at ${(c.x / WIDTH) * 100}% ${(c.y / HEIGHT) * 100}%, transparent ${r}%, black ${r + 0.4}%)` }} />;
 };
 
@@ -125,7 +125,9 @@ const words = (text: string) => {
 const Caption: React.FC<{ c: Chunk; vf: number }> = ({ c, vf }) => {
   const ws = words(c.text);
   const longest = Math.max(...ws.map((x) => x.w.length));
-  const size = Math.min(116, Math.floor(960 / (longest * 0.66)));
+  const total = ws.map((x) => x.w).join(' ').length;
+  const oneLine = total <= 16 ? Math.max(88, Math.floor(960 / (total * 0.68))) : 999;
+  const size = Math.min(116, Math.floor(960 / (longest * 0.66)), oneLine);
   return (
     <AbsoluteFill style={{ alignItems: 'center', paddingTop: 285, paddingLeft: 40, paddingRight: 40 }}>
       <div style={{ fontFamily, fontWeight: 900, fontSize: size, lineHeight: 1.08, letterSpacing: -1, textAlign: 'center', textTransform: 'uppercase', textWrap: 'balance' } as React.CSSProperties}>
@@ -177,7 +179,7 @@ const Captions: React.FC = () => {
   if (!c) return null;
   // l'insert du ticket montre déjà ces mots (ils s'allument dans la 3D) ; le titre « EFFET BARNUM » remplace le sous-titre
   if (shotAt(vf).id === 'ticket' && c.sentence === 'c1') return null;
-  if (c.text.includes('BARNUM') && warp(vf) >= TITLE_AT + 4) return null;
+  if (c.text.includes('BARNUM') && warp(vf) >= TITLE_AT - 1) return null;
   return c.kind === 'cta' ? <CtaCaption c={c} vf={vf} /> : <Caption c={c} vf={vf} />;
 };
 
@@ -262,8 +264,8 @@ const Attached: React.FC = () => {
   if (love > 0.01 && shot === 'resemble') {
     const h = project(HERO_HEAD, vf);
     const r = Math.abs(project([HERO_HEAD[0], HERO_HEAD[1] + 0.25, HERO_HEAD[2]], vf).y - h.y);
-    const c = safe(h.x - r - 120, h.y - 0.35 * r, 100);
-    els.push(<At key="love" x={c.x} y={c.y}><Emoji code="1f60d" s={popAt(f, KEY.ressemble - 6, 14) * love} size={180} /></At>);
+    const c = safe(h.x - r - 110, h.y - 0.35 * r, 65);
+    els.push(<At key="love" x={c.x} y={c.y}><Emoji code="1f60d" s={popAt(f, KEY.ressemble - 6, 14) * love} size={130} /></At>);
   }
 
   // 2. « = » entre les tickets identiques (les trois, puis lui et son voisin)
@@ -324,11 +326,11 @@ const Attached: React.FC = () => {
   if (title > 0.01) {
     const rise = springAt(f, TITLE_AT - 1, 12);
     els.push(
-      <div key="title" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.7, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(title * 2, 1) }}>
+      <div key="title" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.12, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(title * 2, 1) }}>
         <div style={{ overflow: 'hidden', padding: '0 20px' }}>
-          <div style={{ transform: `translateY(${(1 - rise) * 110}%)`, fontFamily, fontWeight: 900, fontSize: 100, color: '#ffffff', letterSpacing: -2, WebkitTextStroke: `9px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW, whiteSpace: 'nowrap' }}>EFFET BARNUM</div>
+          <div style={{ transform: `translateY(${(1 - rise) * 110}%)`, fontFamily, fontWeight: 900, fontSize: 110, color: '#ffffff', letterSpacing: -2, WebkitTextStroke: `9px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW, whiteSpace: 'nowrap' }}>EFFET BARNUM</div>
         </div>
-        <Drawn w={700} h={50} p={lerp(f, [TITLE_AT + 5, TITLE_AT + 17], [0, 1])} stroke={16} color={P.accent} d="M 20 30 C 220 10, 480 44, 680 18" />
+        <Drawn w={820} h={50} p={lerp(f, [TITLE_AT + 5, TITLE_AT + 17], [0, 1])} stroke={16} color={P.accent} d="M 20 30 C 260 10, 560 44, 800 18" />
       </div>,
     );
   }
@@ -341,9 +343,8 @@ const Attached: React.FC = () => {
       [HERO_HEAD, 4],
       [N2_HEAD, 8],
     ] as [Vec3, number][]).forEach(([h, d], i) => {
-      const p = project([h[0], h[1] + 0.4, h[2]], vf);
-      const c0 = safe(p.x, p.y, 118);
-      const c = { x: c0.x, y: Math.max(c0.y, HEIGHT * 0.315) };
+      const p = project([h[0], h[1] + 0.5, h[2]], vf);
+      const c = { x: safe(p.x, p.y, 118).x, y: Math.min(Math.max(p.y, HEIGHT * 0.27), HEIGHT * 0.74) };
       els.push(
         <At key={`moi${i}`} x={c.x} y={c.y}>
           <Chip color={i === 1 ? P.accent2 : P.accent} s={popAt(f, KEY.collent - 2 + d, 12) * k} size={34}>C'EST MOI !</Chip>
@@ -442,7 +443,7 @@ export const Overlay: React.FC<{ subscribers: number }> = ({ subscribers }) => (
     <Attached />
     <Buttons />
     <Gauge subs={subscribers} />
-    <Captions />
     <CircleReveal />
+    <Captions />
   </AbsoluteFill>
 );

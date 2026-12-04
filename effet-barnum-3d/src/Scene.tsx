@@ -148,6 +148,16 @@ const FLOAT_AT: Vec3[] = [
   [-1.2, 2.55, -2.2],
   [2.1, 1.5, -2.2],
 ];
+/** Distance à l'écran (fraction de la largeur) entre un point projeté et la tête du voisin le plus proche. */
+const nearNeighbour = (p: { x: number; y: number }, vf: number) => {
+  if (!neighVisible(vf)) return 1;
+  return Math.min(
+    ...[N1_AT, N2_AT].map((a) => {
+      const q = project([a[0], 1.64, a[2]], vf);
+      return Math.hypot(p.x - q.x, p.y - q.y) / WIDTH;
+    }),
+  );
+};
 const Floaters: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
   const bob = (k: number) => 0.07 * Math.sin(f * 0.045 + k * 1.7);
   const pop = (k: number) => {
@@ -160,7 +170,8 @@ const Floaters: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
       lerp(x, [0.05, 0.12], [0, 1], null) *
       lerp(x, [0.8, 0.86], [1, 0], null) *
       lerp(p.y / HEIGHT, [0.7, 0.76], [1, 0], null) *
-      lerp(nearHead, [0.36, 0.44], [0, 1], null);
+      lerp(nearHead, [0.36, 0.44], [0, 1], null) *
+      lerp(nearNeighbour(p, vf), [0.2, 0.28], [0, 1], null);
     return popAt(f, 2 + k * 4, 18) * clear;
   };
   const at = (k: number): Vec3 => [FLOAT_AT[k][0], FLOAT_AT[k][1] + bob(k), FLOAT_AT[k][2]];
@@ -168,11 +179,11 @@ const Floaters: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
     <>
       <mesh position={at(0)} rotation={[0.4, f * 0.02, 0.3]} scale={pop(0)}>
         <octahedronGeometry args={[0.11, 0]} />
-        <Gold glow={0.22} />
+        <Gold glow={0.5} />
       </mesh>
       <mesh position={at(1)} rotation={[0.9, f * 0.018, 0.4]} scale={pop(1)}>
         <octahedronGeometry args={[0.09, 0]} />
-        <Gold glow={0.22} />
+        <Gold glow={0.5} />
       </mesh>
       <mesh position={at(2)} scale={pop(2)}>
         <sphereGeometry args={[0.11, 32, 24]} />
@@ -184,7 +195,7 @@ const Floaters: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
       </mesh>
       <mesh position={at(4)} rotation={[0.3, 0.5 + f * 0.012, 0.2]} scale={pop(4)}>
         <octahedronGeometry args={[0.1, 0]} />
-        <Gold glow={0.22} />
+        <Gold glow={0.5} />
       </mesh>
       <mesh position={at(5)} rotation={[0.6, f * 0.012, 0.3]} scale={pop(5)}>
         <boxGeometry args={[0.18, 0.18, 0.18]} />
@@ -204,7 +215,7 @@ const TH = 1232;
 const INK = '#1a1248';
 const LINES: string[][] = [['TU', 'VEUX'], ["QU'ON", "T'AIME…"], ['MAIS', 'TU'], ['DOUTES'], ['DE', 'TOI.']];
 
-type TicketLook = { hi: number[]; wave: number; t: number };
+type TicketLook = { hi: number[]; wave: number; t: number; hiA?: number };
 const drawTicket = (ctx: CanvasRenderingContext2D, look: TicketLook) => {
   // papier crème, cadre doré, petites étoiles
   const g = ctx.createLinearGradient(0, 0, 0, TH);
@@ -248,9 +259,11 @@ const drawTicket = (ctx: CanvasRenderingContext2D, look: TicketLook) => {
         // surligneur jaune qui balaie le mot de gauche à droite
         ctx.fillStyle = '#ffc21f';
         const pad = size * 0.08;
+        ctx.globalAlpha = look.hiA ?? 1;
         ctx.beginPath();
         ctx.roundRect(x - pad, y - size * 0.46, (widths[wi] + 2 * pad) * h, size * 0.92, size * 0.16);
         ctx.fill();
+        ctx.globalAlpha = 1;
       }
       ctx.fillStyle = INK;
       if (look.wave > 0.001) {
@@ -302,9 +315,9 @@ const usePlainTicket = () =>
 const useLiveTicket = (f: number) => {
   const tex = useMemo(() => makeTex(), []);
   const fade = 1 - lerp(f, [KEY.toi + 24, KEY.toi + 36], [0, 1]);
-  const hi = TICKET_WORDS.map((wf) => lerp(f, [wf - 1, wf + 4], [0, 1]) * fade);
+  const hi = TICKET_WORDS.map((wf) => lerp(f, [wf - 1, wf + 4], [0, 1]));
   const wave = lerp(f, [KEY.vagues - 8, KEY.vagues + 2], [0, 1]) * (1 - lerp(f, [KEY.collent + 6, KEY.collent + 16], [0, 1]));
-  drawTicket(tex.c.getContext('2d')!, { hi, wave, t: f });
+  drawTicket(tex.c.getContext('2d')!, { hi, wave, t: f, hiA: fade });
   tex.t.needsUpdate = true;
   return tex.t;
 };
@@ -324,8 +337,8 @@ const Ticket: React.FC<{ tex: THREE.Texture; light?: number; tint?: string; lite
     <PaperEdge attach="material-3" lite={lite} />
     {lite ? (
       <>
-        <meshLambertMaterial attach="material-4" color={tint} map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
-        <meshLambertMaterial attach="material-5" color={tint} map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+        <meshLambertMaterial attach="material-4" color={tint} map={tex} emissive="#ffd29a" emissiveMap={tex} emissiveIntensity={light} />
+        <meshLambertMaterial attach="material-5" color={tint} map={tex} emissive="#ffd29a" emissiveMap={tex} emissiveIntensity={light} />
       </>
     ) : (
       <>
@@ -653,6 +666,7 @@ export const Scene: React.FC = () => {
   glowMat.uniforms.uOpacity.value = 0.8;
 
   const hero = heroTicket(f);
+  const slotDim = 1 - 0.75 * Math.max(1 - lerp(f, [POP_T, POP_T + 8], [0, 1]), cta ? window01(f, TOSS - 2, TOSS, TOSS + 12, TOSS + 20) : 0);
   const insert = !cta && (shotAt(vf).id === 'ticket' || shotAt(vf).id === 'vague');
   const ctaPop = cta && f >= TOSS ? slotTicket(lerp(f, [TOSS, TOSS + 10], [-1, 0.2], (t) => 1 - (1 - t) * (1 - t))) : null;
   const nIn = (k: number) => popAt(f, NEIGH_IN + (k - 1) * 3, 16);
@@ -678,7 +692,7 @@ export const Scene: React.FC = () => {
       {/* projecteur doré « rien que pour toi » (hook), coupé sur « Normal » */}
       <spotLight position={[HERO_AT[0] - 0.4, 4.2, HERO_AT[2] + 1.2]} angle={0.32} penumbra={0.9} intensity={38 * special} distance={8} decay={1.5} color="#ffc66b" target-position={[HERO_AT[0], 1.1, HERO_AT[2]]} />
       {/* la boule de cristal éclaire la machine (plus fort quand elle crache les tickets) */}
-      <pointLight position={toWorld([0, 1.2, 0.25], MACHINE_AT, MACHINE_ROT)} color="#b48cff" intensity={1.4 + 3 * burst} distance={2.2} decay={2} />
+      <pointLight position={toWorld([0, 1.2, 0.25], MACHINE_AT, MACHINE_ROT)} color="#b48cff" intensity={(1.4 + 3 * burst) * slotDim} distance={2.2} decay={2} />
       {/* douce lumière de face (de l'autre côté du héros : le ticket ne renvoie pas un reflet blanc) */}
       <pointLight position={cta ? [A_CTA[0] - 0.4, 1.85, A_CTA[2] + 1.0] : [HERO_AT[0] - 0.55, 1.8, HERO_AT[2] + 0.9]} color="#ffd2b0" intensity={cta ? 1.3 : 1.8} distance={4} decay={2} />
 
@@ -720,7 +734,7 @@ export const Scene: React.FC = () => {
           const r = rainTicket(i, f);
           return r ? (
             <group key={i} position={r.pos} rotation={r.rot}>
-              <Ticket tex={plain} light={0.08} lite />
+              <Ticket tex={plain} light={0.16} lite tint="#e2cfb4" />
             </group>
           ) : null;
         })}

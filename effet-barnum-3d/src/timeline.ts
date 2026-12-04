@@ -265,7 +265,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
       return face(H, rot, 2.9, 0.35, -0.12, 38, u, 0.52);
     case 'vague': { // le texte du ticket ondule (des phrases « vagues »)
       const p = heroTicketWorld(vf);
-      return obj(p, 1.5, rot + 0.25, 0.2, 30, u, 0.57, 0.06);
+      return obj(p, 1.3, rot + 0.25, 0.36, 30, u, 0.52, 0.06);
     }
     case 'collent': // plongée de trois-quarts gauche : les trois avec le même ticket, le sol couvert de tickets
       return shot([-2.9, 3.1, 4.3], [-2.82, 3.05, 4.2], [-0.35, 0.95, 0.25], u, 48, 0.52);
@@ -281,7 +281,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'cta2': {
       const az = id === 'cta' ? mixN(0.25, 0.2, u) : mixN(-0.22, -0.27, u);
       const h = id === 'cta' ? 1.45 : 1.75;
-      return { pos: orbit([A_CTA[0], 0, A_CTA[2]], 3.3, az, h), target: [A_CTA[0] + 0.25, 1.36, A_CTA[2]], focus: CTA_HEAD, fov: 44, range: 1.6 };
+      return { pos: orbit([A_CTA[0], 0, A_CTA[2]], 3.3, az, h), target: [A_CTA[0] + (id === 'cta' ? 0.12 : 0.25), 1.36, A_CTA[2]], focus: CTA_HEAD, fov: 44, range: 1.6 };
     }
   }
 };
