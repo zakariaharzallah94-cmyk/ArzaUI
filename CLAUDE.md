@@ -66,9 +66,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - `align-dyn.py` : la ponctuation isolée (« , : , ? ») ne décale plus le calage ; ancres `[frame vidéo, frame d'animation]`
   sur chaque début/fin de phrase et sur les mots-clés (`at("c3", "mot")`). La phrase CTA « Et toi ? » s'appelle
   `CTA_FROM` dans `timeline.ts` (son id dépend du nombre de phrases : penser à `Mandela.tsx`/jauge).
-- Projet modèle le plus récent : **`effet-mandela-3d/`** (copier `align-dyn.py`, `assemble.sh`, `render-3d.sh`,
-  `finish.sh`, `make-audio.py`, `stills.mjs`, `src/common.tsx`, `src/components/`, puis réécrire `timeline.ts`,
-  `Scene.tsx`, `script.json`). `node_modules` : lien dur `cp -al ../effet-pygmalion-3d/node_modules node_modules`.
+- Projet modèle le plus récent : **`effet-barnum-3d/`** (style studio premium, voir plus bas ; ancien style rouge et noir :
+  `effet-mandela-3d/`). Copier `align-dyn.py`, `assemble.sh`, `render-3d.sh`, `finish.sh`, `check-cams.ts`, `stills.mjs`,
+  `src/`, puis réécrire `script.json`, `timeline.ts`, `Scene.tsx`, `Overlay.tsx`, `Composition.tsx`.
+  `node_modules` : lien dur `cp -al ../effet-barnum-3d/node_modules node_modules`.
 
 ## Blender (installé le 28/11, à la demande de l'utilisateur)
 - Blender 5.2.5 LTS dans `/opt/blender` (`blender` dans le PATH). Si absent (machine neuve) : `tools/install-blender.sh`.
@@ -153,6 +154,27 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   `GAP = 4` et fin de phrase coupée à +0,09 s donnent un débit serré sans blancs.
 - **Sous-titres** : `textWrap: 'balance'` (évite « ALORS QUE LE / PARI ») ; dans la question finale, un petit mot final
   (« OU ») passe dans la pastille ; le sous-titre se masque quand le même texte apparaît en grand titre 2D.
+- **Images noires** (04/12) : un seul pixel NaN dans la 3D est étalé par le bloom (`mipmapBlur`) sur toute l'image →
+  images entièrement noires, par intermittence. Cause : vernis très lisse (`clearcoat` sans `clearcoatRoughness`) près
+  d'une lumière ponctuelle forte (socle de la machine sous la boule de cristal). Pour trouver : rendre la 3D sans bloom et
+  chercher les pixels noirs. Pour éviter : pas de vernis ou `roughness`/`clearcoatRoughness` ≥ 0,12 près d'une lampe proche.
+  `finish.sh` signale maintenant les images noires (`tools/check-black.py`) ; regarder aussi la luminance de chaque image de planche.
+- **Main ouverte** (`ClayV2`, 04/12) : `lOpen` / `rOpen` (0–1) dans la pose = paume aplatie, quatre doigts en éventail,
+  pouce écarté (« stop », main sur le cœur, salut final).
+- **Papier sous projecteur** : un ticket blanc sous le projecteur doré + la lumière de face + le bloom devient rose et
+  délavé → papier teinté (`color` ×0,65–0,8), émissif ≤ 0,05, encre très sombre (#1a1248), surligneur saturé (#ffc21f) ;
+  un objet qui sort d'une fente juste sous une lumière ponctuelle : baisser cette lumière à ce moment-là.
+- **Insert d'un objet tenu devant la poitrine** : caméra de face à 1,25 m = le menton dépasse en haut du cadre → angle de
+  trois-quarts (azimut + 0,6 rad) : la tête sort du cadre par le côté (vérifier avec `check-cams.ts`).
+- **Plan sur plan** : une enseigne (plan à z 0,252) derrière la face avant de son cadre (boîte 0,249–0,253) est invisible :
+  mettre l'image 3–5 mm devant le cadre.
+- **Bulles au-dessus de trois têtes** : taille 34 (≈ 220 px) ; elles sont bloquées à x ≤ largeur − 248 (icônes TikTok),
+  sinon la bulle de droite recouvre celle du milieu ; emoji à côté d'un visage : rayon de tête projeté
+  (`project(tête + 0,25 m)`) + 110 px, jamais un décalage fixe. Un sous-titre de ≤ 16 signes tient sur une ligne
+  (taille réduite jusqu'à 88 px) : plus de « À / TOUT LE MONDE » qui descend à 28 % et touche ce qui est dessous.
+- **Corrections pendant le rendu** : chaque morceau refait le bundle de `src/` → n'enregistrer un fichier que s'il compile
+  (`npx tsc --noEmit -p .`) ; une correction 3D qui change l'image au milieu d'un plan oblige à refaire les morceaux déjà
+  rendus (arrêter la boucle entre deux morceaux : tuer le sous-shell `for`, le morceau en cours finit seul).
 
 ## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
 - La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,
@@ -168,10 +190,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
 - **En copiant un projet modèle** : renommer la composition partout (`src/Root.tsx`, `stills.mjs`, `assemble.sh`,
-  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `aversion-perte-3d/`
-  (22,2 s, pièce géante dont les faces sont des textures canvas, balance à plateaux qui tombe du plafond, poids « ×2 »,
-  lumières d'histoire rouge/menthe ; avant : `effet-ancrage-3d/`, 27,6 s, prix écrits sur un objet 3D via `pxPerM`).
-- **Projet modèle du style premium : `aversion-perte-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `effet-barnum-3d/`
+  (22,2 s, machine à portraits, ticket dont le texte est une texture canvas **redessinée à chaque image** (mots surlignés
+  au rythme de la voix avec `W()`, lettres qui ondulent), pluie de 26 tickets balistiques, trois personnages, main ouverte ;
+  avant : `aversion-perte-3d/`, pièce géante + balance qui tombe du plafond ; `effet-ancrage-3d/`, prix via `pxPerM`).
+- **Projet modèle du style premium : `effet-barnum-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
   `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`
