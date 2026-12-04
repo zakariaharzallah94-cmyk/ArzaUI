@@ -3,6 +3,29 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## L'aversion à la perte (`aversion-perte-3d/`) — 03/12 (production quotidienne ; Indigo Pop ; 22,2 s)
+- Mieux : **accroche « pari » à la 2e personne** dès l'image 0 (« Pile, tu gagnes 15 €. Face, tu en perds 10. Tu
+  joues ? ») avec une **pièce géante dont les montants sont écrits dans la 3D** (faces en texture canvas : PILE +15 € /
+  FACE −10 €, elle se retourne, il la relance hors champ, elle retombe dans sa main) : le défaut d'hier (prix 2D qui
+  flottent) est réglé ; choix « 🪙 JE JOUE / ✋ JE PASSE » qui se sélectionne pendant qu'il hésite ; calcul « en moyenne
+  +2,50 € » ; **une seule métaphore** : une balance à plateaux géante, cachée au hook, **tombe du plafond** sur « Parce
+  qu'une perte… » (+10 € à gauche, −10 € à droite), un poids « ×2 » s'abat sur la perte et tout bascule ; **lumières
+  d'histoire** (rouge quand la perte écrase, menthe quand l'équilibre revient) ; Kahneman & Tversky 1979 (polaroïd) ;
+  « GAGNER 20 € = PERDRE 10 € » ; la peur repérée fait s'envoler le poids, la balance penche côté gain ; fin en boucle
+  (il relance la pièce) ; **phrases plus serrées** (GAP 4 images, fins de phrase à +0,09 s) ; critique 7/10 → une
+  vingtaine de corrections avant le rendu (haut du crâne à ≥ 30 % dans tous les gros plans, pièce ×0,75 en main puis
+  rangée pendant les gros plans, pièce hors des icônes TikTok, balance révélée au lieu d'être visible dès le hook, plans
+  larges sous des angles variés, titre sans doublon, coupures de lignes équilibrées, pièce dorée au lieu de délavée) ;
+  couverture TikTok « FACE : −10 € / TU JOUES ? » sur l'image du hook ; −14,4 LUFS ; crash test non lancé (arrêté
+  à la demande de l'utilisateur) ; vidéo envoyée le 04/12 à 13h15.
+- Défauts : voix de secours piper (ElevenLabs : 36 crédits) ; le « non » de la main reste un poing (la main de
+  `ClayV2` ne s'ouvre pas) ; la pièce traverse brièvement la zone des sous-titres quand elle retombe ; la machine a
+  redémarré pendant le rendu (12 min perdues) → rendu relancé en morceaux de 150 images (`CHUNK=150`). Vus sur la planche
+  finale : la pièce relancée à la fin passe derrière la question « TU JOUES OU PAS ? » ; sur « PÈSE DEUX FOIS », la pièce
+  −10 € tout juste tombée est à moitié cachée par le bord du plateau.
+- À faire ensuite : effet Barnum (#8) ; donner à `ClayV2` une main ouverte (paume, doigts) pour les gestes « non » /
+  « stop » ; garder les morceaux de 150 images (5 morceaux = 68 min pour 667 images, assemblage 4 min).
+
 ## L'effet d'ancrage (`effet-ancrage-3d/`) — 02/12 (production quotidienne ; Indigo Pop ; 27,6 s)
 - Mieux : **retour au format court** (27,6 s, l'objectif noté hier) avec une **accroche mini-test** (« Retiens ce
   chiffre : 1 299. Ce t-shirt, il coûte combien ? ») ; **une seule métaphore qui se lit sans le son** : une ancre dorée
