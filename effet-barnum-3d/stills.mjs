@@ -10,7 +10,7 @@ const chromiumOptions = { gl: process.env.GL ?? 'swangle' };
 const browser = await openBrowser('chrome', { browserExecutable: process.env.CHROME ?? '/opt/pw-browsers/chromium', chromiumOptions });
 const composition = await selectComposition({ serveUrl, id: process.env.COMP ?? 'EffetBarnum', puppeteerInstance: browser });
 for (const frame of frames.map(Number)) {
-  await renderStill({ serveUrl, composition, frame, output: `${outDir}/f${String(frame).padStart(3, '0')}.${process.env.FMT === 'png' ? 'png' : 'jpg'}`, imageFormat: process.env.FMT === 'png' ? 'png' : 'jpeg', scale: 0.5, envVariables: { REMOTION_DPR: '1', ...(process.env.LAYER ? { REMOTION_LAYER: process.env.LAYER } : {}) }, puppeteerInstance: browser, timeoutInMilliseconds: 240000, chromiumOptions, onBrowserLog: (l) => l.type === 'error' && console.log('ERREUR', l.text.slice(0, 300)) });
+  await renderStill({ serveUrl, composition, frame, output: `${outDir}/f${String(frame).padStart(3, '0')}.${process.env.FMT === 'png' ? 'png' : 'jpg'}`, imageFormat: process.env.FMT === 'png' ? 'png' : 'jpeg', scale: 0.5, envVariables: { REMOTION_DPR: '1', ...(process.env.LAYER ? { REMOTION_LAYER: process.env.LAYER } : {}), ...(process.env.DBG ? { DBG: process.env.DBG } : {}) }, puppeteerInstance: browser, timeoutInMilliseconds: 240000, chromiumOptions, onBrowserLog: (l) => l.type === 'error' && console.log('ERREUR', l.text.slice(0, 300)) });
   console.log('frame', frame);
 }
 await browser.close({ silent: true });

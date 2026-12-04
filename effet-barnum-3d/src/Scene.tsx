@@ -43,6 +43,7 @@ import {
   project,
   rainLaunch,
   setAt,
+  shotAt,
   warp,
   window01,
 } from './timeline';
@@ -200,7 +201,7 @@ const Floaters: React.FC<{ f: number; vf: number }> = ({ f, vf }) => {
 const FONT = 'Outfit, Inter, sans-serif';
 const TW = 896;
 const TH = 1232;
-const INK = '#2a2068';
+const INK = '#1a1248';
 const LINES: string[][] = [['TU', 'VEUX'], ["QU'ON", "T'AIME…"], ['MAIS', 'TU'], ['DOUTES'], ['DE', 'TOI.']];
 
 type TicketLook = { hi: number[]; wave: number; t: number };
@@ -245,7 +246,7 @@ const drawTicket = (ctx: CanvasRenderingContext2D, look: TicketLook) => {
       const h = look.hi[k] ?? 0;
       if (h > 0.01) {
         // surligneur jaune qui balaie le mot de gauche à droite
-        ctx.fillStyle = 'rgba(255,216,77,0.95)';
+        ctx.fillStyle = '#ffc21f';
         const pad = size * 0.08;
         ctx.beginPath();
         ctx.roundRect(x - pad, y - size * 0.46, (widths[wi] + 2 * pad) * h, size * 0.92, size * 0.16);
@@ -308,17 +309,30 @@ const useLiveTicket = (f: number) => {
   return tex.t;
 };
 
-const PaperEdge: React.FC<{ attach: string }> = ({ attach }) => <meshStandardMaterial attach={attach} color="#f3dfb8" roughness={0.8} />;
-/** Ticket : carton fin, le même texte des deux côtés (lisible de face comme de dos). Centre à l'origine, face +z. */
-const Ticket: React.FC<{ tex: THREE.Texture; light?: number }> = ({ tex, light = 0.14 }) => (
+const PaperEdge: React.FC<{ attach: string; lite?: boolean }> = ({ attach, lite }) =>
+  lite ? <meshLambertMaterial attach={attach} color="#f3dfb8" /> : <meshStandardMaterial attach={attach} color="#f3dfb8" roughness={0.8} />;
+/** Ticket : carton fin, le même texte des deux côtés (lisible de face comme de dos). Centre à l'origine, face +z.
+ * Papier mat assombri (tint) : sous le projecteur doré et la lumière de face, un papier blanc « brûle » et le texte se délave.
+ * lite : matière Lambert (sans le calcul du panneau RectAreaLight) pour les tickets qui tourbillonnent : vus par la tranche,
+ * le calcul « standard » peut sortir un pixel NaN que le bloom étale sur toute l'image (images noires, 04/12). */
+const Ticket: React.FC<{ tex: THREE.Texture; light?: number; tint?: string; lite?: boolean }> = ({ tex, light = 0.06, tint = '#d2c9bc', lite }) => (
   <mesh castShadow>
     <boxGeometry args={[TICKET_W, TICKET_H, 0.005]} />
-    <PaperEdge attach="material-0" />
-    <PaperEdge attach="material-1" />
-    <PaperEdge attach="material-2" />
-    <PaperEdge attach="material-3" />
-    <meshStandardMaterial attach="material-4" map={tex} roughness={0.72} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
-    <meshStandardMaterial attach="material-5" map={tex} roughness={0.72} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+    <PaperEdge attach="material-0" lite={lite} />
+    <PaperEdge attach="material-1" lite={lite} />
+    <PaperEdge attach="material-2" lite={lite} />
+    <PaperEdge attach="material-3" lite={lite} />
+    {lite ? (
+      <>
+        <meshLambertMaterial attach="material-4" color={tint} map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+        <meshLambertMaterial attach="material-5" color={tint} map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+      </>
+    ) : (
+      <>
+        <meshStandardMaterial attach="material-4" color={tint} map={tex} roughness={0.85} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+        <meshStandardMaterial attach="material-5" color={tint} map={tex} roughness={0.85} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={light} />
+      </>
+    )}
   </mesh>
 );
 
@@ -370,14 +384,15 @@ const Machine: React.FC<{ f: number; sign: THREE.Texture; burst: number }> = ({ 
       {/* socle */}
       <mesh position={[0, 0.04, 0]}>
         <cylinderGeometry args={[0.44, 0.46, 0.08, 48]} />
-        <meshPhysicalMaterial color="#1d1660" roughness={0.4} clearcoat={0.6} />
+        {/* pas de vernis (clearcoat) ici : vu d'en haut, le bord du socle sortait un pixel NaN que le bloom étalait (images noires) */}
+        <meshStandardMaterial color="#1d1660" roughness={0.45} />
       </mesh>
       {/* caisson */}
       <RoundedBox args={[0.72, 0.9, 0.5]} radius={0.06} smoothness={4} position={[0, 0.53, 0]}>
         <meshPhysicalMaterial color="#3b2cc0" roughness={0.3} clearcoat={1} clearcoatRoughness={0.1} />
       </RoundedBox>
       {/* enseigne lumineuse + cadre doré */}
-      <mesh position={[0, 0.59, 0.252]}>
+      <mesh position={[0, 0.59, 0.257]}>
         <planeGeometry args={[0.56, 0.33]} />
         <meshStandardMaterial map={sign} emissive="#ffffff" emissiveMap={sign} emissiveIntensity={0.55} roughness={0.4} />
       </mesh>
@@ -407,7 +422,7 @@ const Machine: React.FC<{ f: number; sign: THREE.Texture; burst: number }> = ({ 
       {/* dôme de verre et boule de cristal */}
       <mesh position={[0, 1.13, -0.1]}>
         <sphereGeometry args={[0.115, 48, 32]} />
-        <meshPhysicalMaterial color={ball} emissive={ball} emissiveIntensity={1.1 + 0.8 * burst} roughness={0.1} clearcoat={1} toneMapped={false} />
+        <meshPhysicalMaterial color={ball} emissive={ball} emissiveIntensity={1.1 + 0.8 * burst} roughness={0.16} clearcoat={1} clearcoatRoughness={0.16} toneMapped={false} />
       </mesh>
       <mesh position={[0, 1.01, -0.1]}>
         <cylinderGeometry args={[0.08, 0.11, 0.05, 32]} />
@@ -415,7 +430,7 @@ const Machine: React.FC<{ f: number; sign: THREE.Texture; burst: number }> = ({ 
       </mesh>
       <mesh position={[0, 1.01, -0.1]}>
         <sphereGeometry args={[0.2, 48, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshPhysicalMaterial color="#cfe8ff" transparent opacity={0.18} roughness={0.04} clearcoat={1} depthWrite={false} side={THREE.DoubleSide} />
+        <meshPhysicalMaterial color="#cfe8ff" transparent opacity={0.18} roughness={0.12} clearcoat={1} clearcoatRoughness={0.14} depthWrite={false} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, 1.01, -0.1]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.2, 0.012, 10, 64]} />
@@ -638,6 +653,7 @@ export const Scene: React.FC = () => {
   glowMat.uniforms.uOpacity.value = 0.8;
 
   const hero = heroTicket(f);
+  const insert = !cta && (shotAt(vf).id === 'ticket' || shotAt(vf).id === 'vague');
   const ctaPop = cta && f >= TOSS ? slotTicket(lerp(f, [TOSS, TOSS + 10], [-1, 0.2], (t) => 1 - (1 - t) * (1 - t))) : null;
   const nIn = (k: number) => popAt(f, NEIGH_IN + (k - 1) * 3, 16);
   const showN = neighVisible(vf);
@@ -697,14 +713,14 @@ export const Scene: React.FC = () => {
         )}
         {/* le ticket du héros */}
         <group position={cta ? toWorld(CTA_TICKET, A_CTA, 0) : hero.pos} rotation={cta ? [-0.16, 0, 0] : hero.rot}>
-          <Ticket tex={live} />
+          <Ticket tex={live} light={insert ? 0.02 : 0.05} tint={insert ? '#a99f93' : '#cdc4b7'} />
         </group>
         {/* la pluie de tickets identiques (ils restent au sol) */}
         {Array.from({ length: RAIN_N }, (_, i) => {
           const r = rainTicket(i, f);
           return r ? (
             <group key={i} position={r.pos} rotation={r.rot}>
-              <Ticket tex={plain} light={0.1} />
+              <Ticket tex={plain} light={0.08} lite />
             </group>
           ) : null;
         })}

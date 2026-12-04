@@ -254,12 +254,12 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'machine': // la machine de trois-quarts droit : elle en refait un
       return obj(MACHINE_MID, 2.5, 0.95, 0.1, 40, u, 0.5, 0.1);
     case 'forer': // plongée sur les trois (le polaroïd de Forer en haut à gauche)
-      return shot([-0.32, 3.6, 5.45], [-0.32, 3.55, 5.3], [-0.33, 1.0, 0.3], u, 48, 0.58);
+      return shot([-0.32, 3.6, 5.45], [-0.32, 3.55, 5.3], [-0.33, 1.0, 0.3], u, 48, 0.64);
     case 'students': // les trois, de trois-quarts gauche, à hauteur d'yeux
-      return shot([-2.5, 1.5, 4.9], [-2.4, 1.5, 4.78], [-0.3, 1.35, 0.3], u, 48, 0.55);
+      return shot([-2.5, 1.5, 4.9], [-2.4, 1.5, 4.78], [-0.3, 1.35, 0.3], u, 48, 0.6);
     case 'rating': { // lui et son voisin de gauche hochent la tête (la note 2D au-dessus)
       const m: Vec3 = [(H[0] + N1_HEAD[0]) / 2, 1.5, (H[2] + N1_HEAD[2]) / 2];
-      return shot([m[0] + 0.2, 1.42, m[2] + 3.85], [m[0] + 0.19, 1.43, m[2] + 3.7], m, u, 44, 0.56);
+      return shot([m[0] + 0.2, 1.42, m[2] + 3.85], [m[0] + 0.19, 1.43, m[2] + 3.7], m, u, 44, 0.62);
     }
     case 'title': // plan taille : son regard entendu (titre 2D en bas)
       return face(H, rot, 2.9, 0.35, -0.12, 38, u, 0.52);

@@ -261,7 +261,8 @@ const Attached: React.FC = () => {
   const love = window01(f, KEY.ressemble - 6, KEY.ressemble, KEY.normal - 4, KEY.normal);
   if (love > 0.01 && shot === 'resemble') {
     const h = project(HERO_HEAD, vf);
-    const c = safe(h.x + (h.x < WIDTH / 2 ? 300 : -300), h.y + 120, 110);
+    const r = Math.abs(project([HERO_HEAD[0], HERO_HEAD[1] + 0.25, HERO_HEAD[2]], vf).y - h.y);
+    const c = safe(h.x - r - 120, h.y - 0.35 * r, 100);
     els.push(<At key="love" x={c.x} y={c.y}><Emoji code="1f60d" s={popAt(f, KEY.ressemble - 6, 14) * love} size={180} /></At>);
   }
 
@@ -288,7 +289,7 @@ const Attached: React.FC = () => {
   if (pol > 0.01 && shot === 'forer') {
     const s = popAt(f, KEY.forer - 4, 14);
     els.push(
-      <div key="pol" style={{ position: 'absolute', left: 56, top: HEIGHT * 0.3, width: 320, padding: '16px 16px 18px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `rotate(-5deg) scale(${0.6 + 0.4 * s})`, transformOrigin: 'left top', opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
+      <div key="pol" style={{ position: 'absolute', left: 56, top: HEIGHT * 0.265, width: 320, padding: '16px 16px 18px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `rotate(-5deg) scale(${0.85 * (0.6 + 0.4 * s)})`, transformOrigin: 'left top', opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
         <div style={{ height: 150, borderRadius: 4, background: 'linear-gradient(160deg, #3c2f9e, #1d1660)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 92 }}>🎓</div>
         <div style={{ marginTop: 10, fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.1 }}>BERTRAM FORER</div>
         <div style={{ fontSize: 28, fontWeight: 800, color: '#e0483a' }}>1948</div>
@@ -302,8 +303,8 @@ const Attached: React.FC = () => {
     const s = popAt(f, KEY.note - 4, 14);
     const v = lerp(f, [KEY.note, KEY.plus + 20], [0, 4.26]);
     els.push(
-      <div key="rate" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.3, display: 'flex', justifyContent: 'center', opacity: Math.min(rate * 2, 1) }}>
-        <div style={{ padding: '18px 34px 20px', borderRadius: 34, background: 'rgba(255,255,255,0.95)', border: `5px solid ${P.accent}`, boxShadow: '0 18px 40px rgba(5,8,25,0.5)', fontFamily, textAlign: 'center', transform: `rotate(-2deg) scale(${0.55 + 0.45 * s})` }}>
+      <div key="rate" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.27, display: 'flex', justifyContent: 'center', opacity: Math.min(rate * 2, 1) }}>
+        <div style={{ padding: '18px 34px 20px', borderRadius: 34, background: 'rgba(255,255,255,0.95)', border: `5px solid ${P.accent}`, boxShadow: '0 18px 40px rgba(5,8,25,0.5)', fontFamily, textAlign: 'center', transform: `rotate(-2deg) scale(${0.9 * (0.55 + 0.45 * s)})`, transformOrigin: 'center top' }}>
           <div style={{ fontSize: 30, fontWeight: 800, color: '#5a5f86', letterSpacing: 1 }}>« ÇA ME DÉCRIT »</div>
           <div style={{ display: 'flex', gap: 6, justifyContent: 'center', margin: '4px 0 2px' }}>
             {[0, 1, 2, 3, 4].map((k) => (
@@ -340,23 +341,17 @@ const Attached: React.FC = () => {
       [HERO_HEAD, 4],
       [N2_HEAD, 8],
     ] as [Vec3, number][]).forEach(([h, d], i) => {
-      const p = project([h[0], h[1] + 0.42, h[2]], vf);
-      const c = safe(p.x, p.y, 150);
+      const p = project([h[0], h[1] + 0.4, h[2]], vf);
+      const c0 = safe(p.x, p.y, 118);
+      const c = { x: c0.x, y: Math.max(c0.y, HEIGHT * 0.315) };
       els.push(
         <At key={`moi${i}`} x={c.x} y={c.y}>
-          <Chip color={i === 1 ? P.accent2 : P.accent} s={popAt(f, KEY.collent - 2 + d, 12) * k} size={44}>C'EST MOI !</Chip>
+          <Chip color={i === 1 ? P.accent2 : P.accent} s={popAt(f, KEY.collent - 2 + d, 12) * k} size={34}>C'EST MOI !</Chip>
         </At>,
       );
     });
   }
 
-  // 7. 🤔 quand il se tapote la tempe (sur l'épaule, loin du visage)
-  const hm = window01(f, KEY.demande - 2, KEY.demande + 4, KEY.voisin - 8, KEY.voisin - 4);
-  if (hm > 0.01 && shot === 'tempe') {
-    const h = project(HERO_HEAD, vf);
-    const c = safe(h.x + (h.x < WIDTH / 2 ? 300 : -300), h.y + 160, 100);
-    els.push(<At key="think" x={c.x} y={c.y}><Emoji code="1f914" s={popAt(f, KEY.demande - 2, 14) * hm} size={170} /></At>);
-  }
   return <AbsoluteFill>{els}</AbsoluteFill>;
 };
 
