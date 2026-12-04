@@ -1,0 +1,44 @@
+[
+ {
+  "id": "c1",
+  "kind": "top",
+  "spoken": "Ce ticket te décrit parfaitement : tu veux qu'on t'aime… mais tu doutes de toi.",
+  "display": "CE TICKET| TE~ DÉCRIT| *PARFAITEMENT :*| TU VEUX~ QU'ON~ T'AIME…| MAIS TU *DOUTES*| DE TOI."
+ },
+ {
+  "id": "c2",
+  "kind": "top",
+  "spoken": "Ça te ressemble ? Normal : tout le monde a reçu le même.",
+  "display": "ÇA TE *RESSEMBLE ?*| NORMAL :| TOUT LE MONDE| A REÇU~ *LE MÊME.*"
+ },
+ {
+  "id": "c3",
+  "kind": "top",
+  "spoken": "Le psychologue Foreur l'a testé : ses étudiants l'ont noté plus de quatre sur cinq.",
+  "display": "LE PSYCHOLOGUE *FORER*| L'A TESTÉ :| SES ÉTUDIANTS| L'ONT NOTÉ| *PLUS DE 4 SUR 5.*"
+ },
+ {
+  "id": "c4",
+  "kind": "top",
+  "spoken": "C'est l'effet Barnum.",
+  "display": "C'EST L'*EFFET BARNUM.*"
+ },
+ {
+  "id": "c5",
+  "kind": "top",
+  "spoken": "Des phrases si vagues qu'elles collent à tout le monde.",
+  "display": "DES PHRASES| SI *VAGUES*| QU'ELLES COLLENT| À *TOUT LE MONDE.*"
+ },
+ {
+  "id": "c6",
+  "kind": "top",
+  "spoken": "Avant d'y croire, demande-toi : ça marcherait aussi pour mon voisin ?",
+  "display": "AVANT D'Y *CROIRE,*| DEMANDE-TOI :| ÇA MARCHERAIT AUSSI| POUR MON *VOISIN ?*"
+ },
+ {
+  "id": "c7",
+  "kind": "cta",
+  "spoken": "Et toi ? Ton horoscope tombe juste ?",
+  "display": "ET TOI ? TON HOROSCOPE| TOMBE *JUSTE ?* 👇"
+ }
+]

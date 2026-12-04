@@ -1,0 +1,614 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 106
+  },
+  "c2": {
+   "from": 110,
+   "to": 193
+  },
+  "c3": {
+   "from": 197,
+   "to": 326
+  },
+  "c4": {
+   "from": 330,
+   "to": 376
+  },
+  "c5": {
+   "from": 380,
+   "to": 447
+  },
+  "c6": {
+   "from": 451,
+   "to": 556
+  },
+  "c7": {
+   "from": 560,
+   "to": 616
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 15,
+   "text": "CE TICKET",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 15,
+   "to": 30,
+   "text": "TE DÉCRIT",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 30,
+   "to": 56,
+   "text": "*PARFAITEMENT* :",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 56,
+   "to": 74,
+   "text": "TU VEUX QU'ON T'AIME…",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 74,
+   "to": 91,
+   "text": "MAIS TU *DOUTES*",
+   "kind": "word",
+   "sentence": "c1",
+   "kw": 81
+  },
+  {
+   "from": 91,
+   "to": 110,
+   "text": "DE TOI.",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 110,
+   "to": 136,
+   "text": "ÇA TE *RESSEMBLE* ?",
+   "kind": "word",
+   "sentence": "c2",
+   "kw": 119
+  },
+  {
+   "from": 136,
+   "to": 154,
+   "text": "NORMAL :",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 154,
+   "to": 169,
+   "text": "TOUT LE MONDE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 169,
+   "to": 197,
+   "text": "A REÇU *LE* *MÊME.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 197,
+   "to": 221,
+   "text": "LE PSYCHOLOGUE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 221,
+   "to": 255,
+   "text": "*FORER* L'A TESTÉ :",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 255,
+   "to": 275,
+   "text": "SES ÉTUDIANTS",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 275,
+   "to": 289,
+   "text": "L'ONT NOTÉ",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 289,
+   "to": 330,
+   "text": "*PLUS* *DE* *4* *SUR* *5.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 330,
+   "to": 345,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 345,
+   "to": 380,
+   "text": "*L'EFFET* *BARNUM.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 380,
+   "to": 394,
+   "text": "DES PHRASES",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 394,
+   "to": 409,
+   "text": "SI *VAGUES*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 409,
+   "to": 423,
+   "text": "QU'ELLES COLLENT",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 423,
+   "to": 451,
+   "text": "À *TOUT* *LE* *MONDE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 451,
+   "to": 466,
+   "text": "AVANT D'Y",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 466,
+   "to": 483,
+   "text": "*CROIRE,*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 483,
+   "to": 501,
+   "text": "DEMANDE-TOI :",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 501,
+   "to": 521,
+   "text": "ÇA MARCHERAIT",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 521,
+   "to": 560,
+   "text": "AUSSI POUR MON *VOISIN* ?",
+   "kind": "word",
+   "sentence": "c6",
+   "kw": 530
+  },
+  {
+   "from": 560,
+   "to": 666,
+   "text": "ET TOI ? TON HOROSCOPE TOMBE *JUSTE ?* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 666,
+ "punches": [
+  32,
+  83,
+  121,
+  171,
+  223,
+  291,
+  347,
+  396,
+  425,
+  468,
+  532
+ ],
+ "cuts": [
+  0,
+  30,
+  56,
+  91,
+  110,
+  136,
+  169,
+  197,
+  221,
+  255,
+  289,
+  330,
+  380,
+  409,
+  451,
+  483,
+  521,
+  560,
+  608,
+  656
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   666,
+   666
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "CE",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "TICKET",
+   "f": 9
+  },
+  {
+   "s": "c1",
+   "t": "TE",
+   "f": 16
+  },
+  {
+   "s": "c1",
+   "t": "DÉCRIT",
+   "f": 16
+  },
+  {
+   "s": "c1",
+   "t": "*PARFAITEMENT* :",
+   "f": 31
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 57
+  },
+  {
+   "s": "c1",
+   "t": "VEUX",
+   "f": 61
+  },
+  {
+   "s": "c1",
+   "t": "QU'ON",
+   "f": 65
+  },
+  {
+   "s": "c1",
+   "t": "T'AIME…",
+   "f": 70
+  },
+  {
+   "s": "c1",
+   "t": "MAIS",
+   "f": 75
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 82
+  },
+  {
+   "s": "c1",
+   "t": "*DOUTES*",
+   "f": 85
+  },
+  {
+   "s": "c1",
+   "t": "DE",
+   "f": 92
+  },
+  {
+   "s": "c1",
+   "t": "TOI.",
+   "f": 96
+  },
+  {
+   "s": "c2",
+   "t": "ÇA",
+   "f": 111
+  },
+  {
+   "s": "c2",
+   "t": "TE",
+   "f": 115
+  },
+  {
+   "s": "c2",
+   "t": "*RESSEMBLE* ?",
+   "f": 120
+  },
+  {
+   "s": "c2",
+   "t": "NORMAL :",
+   "f": 137
+  },
+  {
+   "s": "c2",
+   "t": "TOUT",
+   "f": 155
+  },
+  {
+   "s": "c2",
+   "t": "LE",
+   "f": 162
+  },
+  {
+   "s": "c2",
+   "t": "MONDE",
+   "f": 165
+  },
+  {
+   "s": "c2",
+   "t": "A",
+   "f": 170
+  },
+  {
+   "s": "c2",
+   "t": "REÇU",
+   "f": 175
+  },
+  {
+   "s": "c2",
+   "t": "*LE*",
+   "f": 182
+  },
+  {
+   "s": "c2",
+   "t": "*MÊME.*",
+   "f": 186
+  },
+  {
+   "s": "c3",
+   "t": "LE",
+   "f": 198
+  },
+  {
+   "s": "c3",
+   "t": "PSYCHOLOGUE",
+   "f": 204
+  },
+  {
+   "s": "c3",
+   "t": "*FORER*",
+   "f": 222
+  },
+  {
+   "s": "c3",
+   "t": "L'A",
+   "f": 231
+  },
+  {
+   "s": "c3",
+   "t": "TESTÉ :",
+   "f": 241
+  },
+  {
+   "s": "c3",
+   "t": "SES",
+   "f": 256
+  },
+  {
+   "s": "c3",
+   "t": "ÉTUDIANTS",
+   "f": 259
+  },
+  {
+   "s": "c3",
+   "t": "L'ONT",
+   "f": 276
+  },
+  {
+   "s": "c3",
+   "t": "NOTÉ",
+   "f": 281
+  },
+  {
+   "s": "c3",
+   "t": "*PLUS*",
+   "f": 290
+  },
+  {
+   "s": "c3",
+   "t": "*DE*",
+   "f": 294
+  },
+  {
+   "s": "c3",
+   "t": "*4*",
+   "f": 298
+  },
+  {
+   "s": "c3",
+   "t": "*SUR*",
+   "f": 305
+  },
+  {
+   "s": "c3",
+   "t": "*5.*",
+   "f": 312
+  },
+  {
+   "s": "c4",
+   "t": "C'EST",
+   "f": 331
+  },
+  {
+   "s": "c4",
+   "t": "*L'EFFET*",
+   "f": 346
+  },
+  {
+   "s": "c4",
+   "t": "*BARNUM.*",
+   "f": 360
+  },
+  {
+   "s": "c5",
+   "t": "DES",
+   "f": 381
+  },
+  {
+   "s": "c5",
+   "t": "PHRASES",
+   "f": 387
+  },
+  {
+   "s": "c5",
+   "t": "SI",
+   "f": 395
+  },
+  {
+   "s": "c5",
+   "t": "*VAGUES*",
+   "f": 404
+  },
+  {
+   "s": "c5",
+   "t": "QU'ELLES",
+   "f": 410
+  },
+  {
+   "s": "c5",
+   "t": "COLLENT",
+   "f": 417
+  },
+  {
+   "s": "c5",
+   "t": "À",
+   "f": 424
+  },
+  {
+   "s": "c5",
+   "t": "*TOUT*",
+   "f": 430
+  },
+  {
+   "s": "c5",
+   "t": "*LE*",
+   "f": 435
+  },
+  {
+   "s": "c5",
+   "t": "*MONDE.*",
+   "f": 438
+  },
+  {
+   "s": "c6",
+   "t": "AVANT",
+   "f": 452
+  },
+  {
+   "s": "c6",
+   "t": "D'Y",
+   "f": 459
+  },
+  {
+   "s": "c6",
+   "t": "*CROIRE,*",
+   "f": 467
+  },
+  {
+   "s": "c6",
+   "t": "DEMANDE-TOI :",
+   "f": 484
+  },
+  {
+   "s": "c6",
+   "t": "ÇA",
+   "f": 502
+  },
+  {
+   "s": "c6",
+   "t": "MARCHERAIT",
+   "f": 506
+  },
+  {
+   "s": "c6",
+   "t": "AUSSI",
+   "f": 522
+  },
+  {
+   "s": "c6",
+   "t": "POUR",
+   "f": 531
+  },
+  {
+   "s": "c6",
+   "t": "MON",
+   "f": 538
+  },
+  {
+   "s": "c6",
+   "t": "*VOISIN* ?",
+   "f": 542
+  },
+  {
+   "s": "c7",
+   "t": "ET",
+   "f": 561
+  },
+  {
+   "s": "c7",
+   "t": "TOI ?",
+   "f": 566
+  },
+  {
+   "s": "c7",
+   "t": "TON",
+   "f": 577
+  },
+  {
+   "s": "c7",
+   "t": "HOROSCOPE",
+   "f": 580
+  },
+  {
+   "s": "c7",
+   "t": "TOMBE",
+   "f": 593
+  },
+  {
+   "s": "c7",
+   "t": "*JUSTE* ?",
+   "f": 606
+  }
+ ]
+}
