@@ -17,6 +17,8 @@ GOT=$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv
 # Image figée plus d'1,5 s dans la couche 3D = assemblage raté (ou plan vraiment immobile) : on prévient.
 FREEZE=$(ffmpeg -i out/couche-3d.mp4 -vf freezedetect=n=0.0005:d=1.5 -map 0:v -f null - 2>&1 | grep -c freeze_start || true)
 [ "$FREEZE" = 0 ] || echo "ATTENTION : $FREEZE passage(s) figé(s) > 1,5 s dans la couche 3D, vérifier la planche"
+# Image noire = un pixel NaN de la 3D étalé par le bloom (04/12) : on prévient avec les numéros d'image.
+python3 ../tools/check-black.py out/couche-3d.mp4 || echo "ATTENTION : images noires dans la couche 3D (pixel NaN + bloom), voir la liste ci-dessus"
 ./assemble.sh
 FINAL=$(ls -t out/*.mp4 | grep -v 'couche\|part\|tiktok' | head -1)
 mkdir -p out/planche
