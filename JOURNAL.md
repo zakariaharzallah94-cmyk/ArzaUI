@@ -3,6 +3,26 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## L'effet Barnum (`effet-barnum-3d/`) — 04/12 (production quotidienne ; Indigo Pop ; 22,2 s)
+- Mieux : accroche à la 2e personne « Ce ticket te décrit parfaitement » avec **le texte écrit dans la 3D** : le ticket qui
+  jaillit d'une machine à portraits « 100 % personnalisé » est une texture canvas **redessinée à chaque image** — ses mots
+  se surlignent au rythme de la voix (karaoké), puis les lettres ondulent sur « vagues » ; **main ouverte** de `ClayV2`
+  (défaut d'hier réglé : main sur le cœur, paume « stop », salut final, doigts en éventail) ; **twist visuel** sur
+  « Normal » : le projecteur doré « rien que pour toi » s'éteint, la machine crache 26 tickets identiques (trajectoires
+  balistiques, ils restent au sol), deux voisins (corail, jaune) surgissent avec le même ticket, signes « = » ; Forer 1948
+  (polaroïd), note « ça me décrit » 4,3/5 avec étoiles qui se remplissent ; titre EFFET BARNUM en haut du cadre ;
+  « C'EST MOI ! » au-dessus des trois têtes ; il se tapote la tempe puis compare avec son voisin ; fin en boucle (la
+  machine refait jaillir un ticket, fondu dans l'accent) ; cadrages vérifiés par le calcul (`check-cams.ts`) avant la
+  planche ; critique 7,5/10 → corrections pendant le rendu (ouverture centrée entre visage et fente : visage lisible dès
+  l'image 0, sous-titres ≤ 16 signes sur une ligne, titre en haut, bulles et emojis hors des visages, étoiles dorées,
+  surligneur en fondu, plan « vagues » sans demi-visages, ticket de fin entier) ; `finish.sh` détecte les images noires.
+- Défauts : voix de secours piper (ElevenLabs : 404 crédits, ~0,04 $, sans accord) ; **images noires** vues sur la planche
+  (pixel NaN du socle vernis sous la boule de cristal, étalé par le bloom) → corrigé, mais ~20 min de rendu perdues
+  (morceau 1 refait) ; les tickets au sol restent un peu verts (contre-jours menthe) ; un ticket tiré de la fente est
+  minuscule à l'écran ; les mains fermées en gros plan (insert du ticket) sont deux boules floues.
+- À faire ensuite : biais d'optimisme (#9) ; mains qui tiennent un objet = doigts repliés autour (pas des boules) ;
+  tickets/papier au sol éclairés par une lumière chaude dédiée ; garder `check-cams.ts` + planche à jour + `check-black`.
+
 ## L'aversion à la perte (`aversion-perte-3d/`) — 03/12 (production quotidienne ; Indigo Pop ; 22,2 s)
 - Mieux : **accroche « pari » à la 2e personne** dès l'image 0 (« Pile, tu gagnes 15 €. Face, tu en perds 10. Tu
   joues ? ») avec une **pièce géante dont les montants sont écrits dans la 3D** (faces en texture canvas : PILE +15 € /
