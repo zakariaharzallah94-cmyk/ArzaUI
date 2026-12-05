@@ -20,6 +20,10 @@ et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger 
   (pixel NaN du socle vernis sous la boule de cristal, étalé par le bloom) → corrigé, mais ~20 min de rendu perdues
   (morceau 1 refait) ; les tickets au sol restent un peu verts (contre-jours menthe) ; un ticket tiré de la fente est
   minuscule à l'écran ; les mains fermées en gros plan (insert du ticket) sont deux boules floues.
+- Bilan : **crash test 90/100** (texte frame 2, voix frame 0, 19 plans de 1,17 s, fin 16 %), −14,4 LUFS ; défauts du
+  crash test : plan « Normal » trop sombre (53/255 à 6,6 s, projecteur doré éteint), un blanc de voix de 0,63 s (10,7 s),
+  un plan de 2 s. **Livrée le 05/12 à 13h25** (un jour de retard : la machine a redémarré après le rendu 3D, avant
+  l'assemblage ; la session n'a repris qu'à la tâche programmée du lendemain).
 - À faire ensuite : biais d'optimisme (#9) ; mains qui tiennent un objet = doigts repliés autour (pas des boules) ;
   tickets/papier au sol éclairés par une lumière chaude dédiée ; garder `check-cams.ts` + planche à jour + `check-black`.
 
