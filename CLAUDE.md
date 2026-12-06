@@ -131,7 +131,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   `LAYER=overlay node stills.mjs out/x <frames…>` (quelques secondes par image). Arrêter un rendu 3D qui vient de démarrer
   plutôt que de garder un défaut 3D. `FMT=png` donne des PNG transparents à poser sur la 3D déjà rendue
   (`ffmpeg -i out/couche-3d.mp4 -i fN.png -filter_complex "[0:v]select=eq(n\,N),scale=540:960[b];[b][1:v]overlay"`).
-  Un défaut 2D vu sur la planche finale se corrige en relançant seulement `./finish.sh` (~12 min, la 3D ne bouge pas).
+  Un défaut 2D vu sur la planche finale se corrige en relançant seulement `./finish.sh` (~6–12 min, la 3D ne bouge pas).
 - **Élément 2D réduit** (`transform: scale()`) : il rétrécit autour de son propre centre, donc sa place réelle n'est pas
   `left/top` (01/12 : cartes ×0,36 décalées de 218 px → elles passaient devant le visage). Le placer par son centre
   (`translate(-50%, -50%)`) et tester tout son rectangle (pas seulement le centre) contre la tête projetée.
@@ -202,6 +202,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Images fixes** : trois `stills.mjs` lancés en même temps → l'un plante pendant le bundle (« unsettled top-level
   await ») : les décaler de ~20 s. Committer le projet dès que la scène tourne (session interrompue le 05/12 avant le
   rendu : seul le disque a tout gardé).
+- **Éléments 2D et personnages de fond** (06/12) : le polaroïd posé à gauche du héros cachait le visage du voisin →
+  tester chaque élément 2D contre **toutes** les têtes projetées (`n1`, `n2` de `check-cams.ts`), pas seulement celle du
+  héros. Un tampon sur une carte se pose sur un coin, hors du texte (sinon « DIVORCENT » devient « DIVORC… »).
+- **Blancs sous un bruitage** : un temps fort sonore (tampon, impact) dans un silence de 0,8 s reste un blanc pour le crash
+  test et pour le spectateur → la phrase suivante démarre ≤ 0,3 s après l'impact.
 
 ## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
 - La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,
@@ -238,7 +243,7 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 ## Boîte à outils (installée le 30/11, à la demande de l'utilisateur : « utilise tout, installe tout »)
 - **Crash test de rétention** : `python3 tools/audit-retention.py out/<video>.mp4 <dossier-projet>` → note /100 + défauts
   + graphique `<video>-audit.png` (accroche, coupes, zones mortes, blancs de voix, sous-titres trop brefs, longueur de la
-  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : effet d'ancrage 91, biais du survivant 97 (1 min), Zeigarnik 96, halo 83, coûts irrécupérables 70, Mandela 82.
+  fin, LUFS). **À lancer sur chaque vidéo avant l'envoi** ; viser ≥ 90. Notes : biais d'optimisme 92, Barnum 90, effet d'ancrage 91, biais du survivant 97 (1 min), Zeigarnik 96, halo 83, coûts irrécupérables 70, Mandela 82.
 - **Voix sans blancs** (`align-dyn.py`) : une pause > 0,26 s à l'intérieur d'une phrase est raccourcie (`MAX_PAUSE`) ;
   les « … » restent (silences voulus). Fin courte : `CTA_HOLD = 50` (l'appel à l'action ≤ 18 % de la vidéo).
 - **Bruitages réels CC0** : `assets/sfx-kenney/` (packs Kenney, domaine public, usage commercial OK) : pluck/drop (pop),

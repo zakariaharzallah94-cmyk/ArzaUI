@@ -3,6 +3,36 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Le biais d'optimisme (`biais-optimisme-3d/`) — 05–06/12 (production quotidienne ; Indigo Pop ; 21,8 s)
+- Mieux : **une météo de pâte à modeler** comme métaphore unique : un nuage-personnage (yeux, sourcils, bouche qui
+  boude ou rigole, badge « 90 % » écrit dans la 3D) pleut d'abord sur le voisin, puis **saute au-dessus du héros** qui a
+  repoussé le parapluie → averse ; **vraie pluie 3D** (260 gouttes instanciées, ronds d'éclaboussure au sol, gouttes
+  arrêtées par les parapluies, la tête et les épaules ; flaque qui grandit) ; **il devient trempé** (sweat et cheveux
+  foncent) ; **lumières d'histoire** : projecteur doré « soleil » qui s'éteint quand le nuage arrive, lumière froide bleue
+  pendant l'averse, le soleil revient quand il ouvre son parapluie ; **défaut d'hier réglé : des doigts repliés autour
+  du manche** (`lGrip` / `rGrip` de `ClayV2`) au lieu de mains-boules ; voisins hilares sous leurs parapluies ; bulle de
+  pensée « 🌧️ 90 % » barré au feutre → « MOI : 0 % 😎 » ; Baker & Emery 1993 (polaroïd) + carte « 1 sur 2 divorcent »
+  + tampon « EUX : 0 % » ; bulle du cerveau (le soleil grossit, le nuage rétrécit) ; son : pluie d'ambiance dont le volume
+  suit l'averse, crépitement sur les parapluies, froissement de toile à chaque ouverture ; fin en boucle (la pluie
+  revient, fondu dans l'accent) ; critique 7/10 → 13 corrections avant le rendu (badge lisible, nuage monté hors champ
+  dans les gros plans au lieu d'être coupé sous les sous-titres, voisins qui rient au lieu d'avoir la bouche en « o »,
+  pluie plus fine en gros plan, manches penchés vers l'extérieur, parapluie fermé visible à la fin, plan `cta3`, tampon
+  déplacé, titre sur plaque sombre) ; couverture faite par `make-cover.mjs` (gros plan trempé + « 90 % DE PLUIE… »).
+- Défauts : voix de secours piper (ElevenLabs payant sans accord) ; **un jour de retard** (session interrompue le 05/12
+  avant le rendu, reprise par la tâche du 06/12) ; un 1er rendu arrêté au bout de 14 min pour appliquer la critique ;
+  vus sur la planche finale et corrigés en relançant seulement `finish.sh` (~6 min) : le polaroïd cachait le visage du
+  voisin, le tampon « EUX : 0 % » couvrait « DIVORCENT » ; restent : un blanc de voix de 0,8 s à 10,1 s (le tampon tombe
+  dans le silence avant « C'est le biais d'optimisme ») ; le bas du nuage dépasse encore en haut de deux plans (`title`,
+  `parapluie`) ; des voisins en demi-visage collés aux bords (« reste optimiste », « prends le parapluie ») ; le manche
+  du parapluie fermé frôle la joue du héros (≈ image 490) ; le « 90 % » de la bulle du cerveau est petit ; fin 3,9 s (18 %).
+- Bilan : **crash test 92/100** (texte image 2, voix image 0, 19 plans de 1,15 s, plan le plus sombre 90/255 — Barnum :
+  53), −14,3 LUFS, vrai pic −0,2 dBFS ; 653 images, 0 noire. **Livrée le 06/12 à 15h25** (un jour de retard).
+- À faire ensuite : effet de cadrage (#10), accroche en mini-test à deux boutons (« 90 % de survie ou 10 % de
+  mortalité : lequel tu choisis ? ») ; obtenir l'accord pour la voix ElevenLabs ; aucun blanc > 0,33 s, même sous un
+  bruitage ; tester chaque élément 2D contre **toutes** les têtes projetées (voisins compris) ; objets au-dessus du héros
+  (nuage) entièrement hors champ dans les plans serrés ; personnages de fond entre 8 et 92 % de la largeur ou cachés ;
+  bulles de pensée plus grandes (texte ≥ 48 px).
+
 ## L'effet Barnum (`effet-barnum-3d/`) — 04/12 (production quotidienne ; Indigo Pop ; 22,2 s)
 - Mieux : accroche à la 2e personne « Ce ticket te décrit parfaitement » avec **le texte écrit dans la 3D** : le ticket qui
   jaillit d'une machine à portraits « 100 % personnalisé » est une texture canvas **redessinée à chaque image** — ses mots
