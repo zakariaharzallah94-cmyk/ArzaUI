@@ -132,11 +132,15 @@ export const CLOUD_C: Vec3 = [0.03, 2.86, 0.32];
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const hop = (f: number, a: number, len: number) => smooth(Math.min(Math.max((f - a) / len, 0), 1));
 export const HOP_C = KEY.c2 - 4; // « Résultat : » il glisse au-dessus de lui
+/** Plans serrés où le nuage serait coupé par le haut du cadre, dans la zone des sous-titres : on le monte hors champ
+ *  (la pluie continue d'entrer par le haut). */
+const CLOUD_LIFT: Partial<Record<string, number>> = { shrug: 0.6, maries: 0.6, divorce: 0.6, title: 0.6, optimiste: 0.6, parapluie: 0.8 };
 export const cloudPos = (f: number): Vec3 => {
-  if (setAt(f) === 'cta') return [CLOUD_C[0] + 0.25, 3.05, CLOUD_C[2] - 0.45];
+  if (setAt(f) === 'cta') return [CLOUD_C[0] + 0.25, 3.6, CLOUD_C[2] - 0.45];
   const c = hop(f, HOP_C, 14);
   const p = mix3(CLOUD_HOOK, CLOUD_C, c);
-  return [p[0], p[1] + 0.12 * Math.sin(Math.PI * c) + 0.04 * Math.sin(f * 0.07), p[2]];
+  const lift = CLOUD_LIFT[shotAt(f).id] ?? 0;
+  return [p[0], p[1] + lift + 0.12 * Math.sin(Math.PI * c) + 0.04 * Math.sin(f * 0.07), p[2]];
 };
 /** Pluie : bruine à côté de lui, coupée pendant le glissement, averse sur lui, bruine qui continue, reprise douce à la fin. */
 export const rainIntensity = (f: number): number => {
@@ -159,7 +163,7 @@ const C = (sid: string, needle: string) => CHUNKS.find((c) => c.sentence === sid
 
 export type ShotId =
   | 'hook' | 'shrug' | 'voisins' | 'resultat' | 'toi' | 'maries' | 'divorce' | 'zero' | 'title' | 'title2'
-  | 'cerveau' | 'minimise' | 'mauvaises' | 'optimiste' | 'parapluie' | 'cta' | 'cta2';
+  | 'cerveau' | 'minimise' | 'mauvaises' | 'optimiste' | 'parapluie' | 'cta' | 'cta2' | 'cta3';
 
 /** Coupes : à chaque phrase et à chaque groupe de mots, jamais à moins de 22 images d'écart. */
 export const SHOTS: { from: number; id: ShotId }[] = [
@@ -180,6 +184,7 @@ export const SHOTS: { from: number; id: ShotId }[] = [
   { from: C('c6', 'prends'), id: 'parapluie' },
   { from: S.c7.from, id: 'cta' },
   { from: S.c7.from + 44, id: 'cta2' },
+  { from: TOSS, id: 'cta3' }, // la pluie reprend : nouvel angle (la fin ne reste pas 2,5 s sur le même plan)
 ];
 export const CUTS: number[] = SHOTS.map((s) => s.from);
 export const shotAt = (vf: number) => {
@@ -260,6 +265,8 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
       return face(H, 0, 3.0, 0.42, -0.12, 40, u, 0.54);
     case 'parapluie': // contre-plongée de face : il l'ouvre, la pluie rebondit dessus
       return shot([-0.5, 0.95, 3.25], [-0.48, 0.97, 3.1], [0.05, 1.86, 0.35], u, 44, 0.5);
+    case 'cta3':
+      return { pos: orbit([A_CTA[0], 0, A_CTA[2]], 3.3, 0, 1.3), target: [A_CTA[0] + 0.05, 1.45, A_CTA[2]], focus: CTA_HEAD, fov: 44, range: 1.6 };
     case 'cta':
     case 'cta2': {
       const az = id === 'cta' ? mixN(0.25, 0.2, u) : mixN(-0.22, -0.27, u);
@@ -271,7 +278,7 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
 };
 
 /** Plans « à lire » (plans larges, fin) : coups de zoom atténués. */
-const SOFT: ShotId[] = ['hook', 'voisins', 'resultat', 'title2', 'cta', 'cta2'];
+const SOFT: ShotId[] = ['hook', 'voisins', 'resultat', 'title2', 'cta', 'cta2', 'cta3'];
 
 /** (pas de secousse dans cette vidéo) */
 export const impact = (_f: number) => 0;

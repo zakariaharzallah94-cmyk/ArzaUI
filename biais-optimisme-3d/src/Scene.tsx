@@ -33,6 +33,7 @@ import {
   WIDTH,
   Vec3,
   cameraVideo,
+  shotAt,
   cloudDark,
   cloudPos,
   lerp,
@@ -223,7 +224,8 @@ const shake = (f: number, at: number, len = 16) => (f >= at && f < at + len ? 0.
 
 /** Main droite du héros quand il tient le parapluie (poignée), et à la fin (parapluie ouvert penché sur l'épaule). */
 const GRIP: Vec3 = [0.2, 1.18, 0.22];
-const HERO_TILT = -0.12; // parapluie tenu un peu penché vers l'extérieur : le manche passe à côté du visage
+// parapluie tenu penché vers l'extérieur : le manche passe à côté du visage (fermé : plus penché, il frôlait la joue)
+const heroTilt = (f: number) => lerp(f, [OPEN, OPEN + 8], [-0.3, -0.12]);
 const GRIP_CTA: Vec3 = [0.3, 1.0, 0.24];
 
 /**
@@ -300,14 +302,14 @@ const poseNeighbour = (k: 1 | 2, f: number): PoseV2 => {
     lGrip: k === 1 ? 1 : 0,
     rGrip: k === 1 ? 0 : 1,
     lean: 0.02,
-    headPitch: 0.05 - 0.12 * rain + 0.04 * Math.sin(f * 0.6) * giggle,
+    headPitch: 0.05 - 0.12 * rain - 0.12 * giggle + 0.06 * Math.sin(1.2 * f) * giggle,
     headYaw: (k === 1 ? 0.35 : -0.35) * (0.4 + 0.6 * giggle) + 0.08 * Math.sin(f * 0.03 + k),
     headRoll: 0.06 * (k === 1 ? 1 : -1),
     gaze: [k === 1 ? 0.3 : -0.3, 0.1 * rain],
-    blink: blinkAt(f, 23 * k),
+    blink: Math.max(blinkAt(f, 23 * k), 0.6 * giggle),
     brows: 0.35 + 0.3 * giggle,
-    smile: 0.7 + 0.3 * giggle,
-    mouthOpen: 0.1 + 0.25 * giggle,
+    smile: 0.8 + 0.5 * giggle,
+    mouthOpen: 0, // > 0,05 = bouche en « o » : ils avaient l'air surpris au lieu de rire
     breathe,
   };
 };
@@ -346,12 +348,13 @@ const poseCta = (f: number): PoseV2 => {
 type Pose6 = { pos: Vec3; rot: [number, number, number]; scale: number; open: number };
 /** Tendu (il flotte devant lui), repoussé (il s'envole et disparaît), revenu dans sa main, ouvert ; à la fin, sur l'épaule. */
 const heroUmbrella = (f: number, cta: boolean): Pose6 | null => {
-  // fin : parapluie refermé, tenu comme une canne (une toile ouverte chevaucherait le sous-titre « Et toi ? »)
-  if (cta) return { pos: toWorld(GRIP_CTA, HERO_AT, 0), rot: [0, 0, Math.PI + 0.12], scale: 0.72, open: 0 }; // pointe vers l'extérieur : à côté de la jambe, pas entre les pieds
+  // fin : parapluie fermé tenu debout, toile en haut à côté de la tête (ouvert, il chevauchait le sous-titre ;
+  // en canne, il disparaissait sous la jauge)
+  if (cta) return { pos: toWorld(GRIP_CTA, HERO_AT, 0), rot: [0, 0, -0.1], scale: 0.6, open: 0 };
   if (f >= REPOP) {
     const s = popAt(f, REPOP, 14);
     const open = springAt(f, OPEN, 10);
-    return { pos: toWorld(GRIP, HERO_AT, 0), rot: [0, 0, HERO_TILT], scale: s, open };
+    return { pos: toWorld(GRIP, HERO_AT, 0), rot: [0, 0, heroTilt(f)], scale: s, open };
   }
   if (f < OFFER) return null;
   const s = popAt(f, OFFER, 14);
@@ -396,14 +399,15 @@ export const Scene: React.FC = () => {
   glowMat.uniforms.uOpacity.value = 0.8;
 
   const cl = cloudPos(f);
-  const showN = neighVisible(vf);
+  // en gros plan, les voisins ne seraient que des demi-visages collés aux bords (et sous les icônes TikTok)
+  const showN = neighVisible(vf) && !['toi', 'zero', 'cerveau', 'minimise'].includes(shotAt(vf).id);
   const nIn = (k: number) => popAt(f, NEIGH_IN + (k - 1) * 3, 16);
   const nWorld = (k: 1 | 2, p: Vec3): Vec3 => toWorld(p, k === 1 ? N1_AT : N2_AT, k === 1 ? N1_ROT : N2_ROT);
   // axe du parapluie penché : centre de la toile = poignée décalée de −sin(inclinaison) × hauteur du manche
   const nAxis = (k: 1 | 2): Vec3 => { const g = nGripL(k); return nWorld(k, [g[0] - Math.sin(nTilt(k)) * SHAFT * N_SCALE, g[1], g[2]]); };
   // ce qui arrête les gouttes : les parapluies ouverts, sa tête et ses épaules, sinon le sol
   const heroGrip = umb ? umb.pos : ([0, 0, 0] as Vec3);
-  const heroAxis: Vec3 = [heroGrip[0] - Math.sin(HERO_TILT) * SHAFT, heroGrip[1], heroGrip[2]];
+  const heroAxis: Vec3 = [heroGrip[0] - Math.sin(heroTilt(f)) * SHAFT, heroGrip[1], heroGrip[2]];
   const catcher = (x: number, z: number) => {
     let y = 0;
     const um = (g: Vec3, ax: Vec3, open: number, sc = 1) => {
@@ -447,7 +451,7 @@ export const Scene: React.FC = () => {
       {/* « soleil » doré sur lui tant qu'il y croit ; revient quand il ouvre le parapluie */}
       <spotLight position={[HERO_AT[0] + 0.6, 4.4, HERO_AT[2] + 1.4]} angle={0.34} penumbra={0.9} intensity={34 * sun} distance={8} decay={1.5} color="#ffc66b" target-position={[HERO_AT[0], 1.1, HERO_AT[2]]} />
       {/* lumière froide quand il est trempé */}
-      <pointLight position={[HERO_AT[0] + 0.3, 2.3, HERO_AT[2] + 0.9]} color="#7fb0ff" intensity={4 * cold} distance={3.5} decay={2} />
+      <pointLight position={[HERO_AT[0] + 0.3, 1.5, HERO_AT[2] + 1.35]} color="#7fb0ff" intensity={5.5 * cold} distance={3.5} decay={2} />
       {/* douce lumière de face */}
       <pointLight position={[HERO_AT[0] - 0.55, 1.8, HERO_AT[2] + 1.0]} color="#ffd2b0" intensity={cta ? 1.3 : 1.6} distance={4} decay={2} />
 
@@ -482,7 +486,7 @@ export const Scene: React.FC = () => {
         </group>
         <Floaters f={f} vf={vf} />
       </Shadowed>
-      <Rain f={f} cx={cl[0]} cz={cl[2]} top={cl[1] - 0.22} r={0.5} intensity={rainIntensity(f)} catcher={catcher} />
+      <Rain f={f} cx={cl[0]} cz={cl[2]} top={cl[1] - 0.22} r={0.5} intensity={rainIntensity(f)} catcher={catcher} cam={cameraVideo(vf).pos} />
       <Puddle at={HERO_AT} size={1.25 * lerp(f, [KEY.seul, KEY.seul + 40], [0, 1]) + (cta ? 1.25 : 0)} />
 
       <ContactShadows position={[0, 0.002, 0]} scale={6} blur={2.6} opacity={0.45} far={2.2} resolution={1024} color="#000000" />

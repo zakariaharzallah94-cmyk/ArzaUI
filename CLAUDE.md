@@ -66,10 +66,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - `align-dyn.py` : la ponctuation isolée (« , : , ? ») ne décale plus le calage ; ancres `[frame vidéo, frame d'animation]`
   sur chaque début/fin de phrase et sur les mots-clés (`at("c3", "mot")`). La phrase CTA « Et toi ? » s'appelle
   `CTA_FROM` dans `timeline.ts` (son id dépend du nombre de phrases : penser à `Mandela.tsx`/jauge).
-- Projet modèle le plus récent : **`effet-barnum-3d/`** (style studio premium, voir plus bas ; ancien style rouge et noir :
+- Projet modèle le plus récent : **`biais-optimisme-3d/`** (style studio premium, voir plus bas ; ancien style rouge et noir :
   `effet-mandela-3d/`). Copier `align-dyn.py`, `assemble.sh`, `render-3d.sh`, `finish.sh`, `check-cams.ts`, `stills.mjs`,
   `src/`, puis réécrire `script.json`, `timeline.ts`, `Scene.tsx`, `Overlay.tsx`, `Composition.tsx`.
-  `node_modules` : lien dur `cp -al ../effet-barnum-3d/node_modules node_modules`.
+  `node_modules` : lien dur `cp -al ../biais-optimisme-3d/node_modules node_modules`.
 
 ## Blender (installé le 28/11, à la demande de l'utilisateur)
 - Blender 5.2.5 LTS dans `/opt/blender` (`blender` dans le PATH). Si absent (machine neuve) : `tools/install-blender.sh`.
@@ -175,6 +175,33 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Corrections pendant le rendu** : chaque morceau refait le bundle de `src/` → n'enregistrer un fichier que s'il compile
   (`npx tsc --noEmit -p .`) ; une correction 3D qui change l'image au milieu d'un plan oblige à refaire les morceaux déjà
   rendus (arrêter la boucle entre deux morceaux : tuer le sous-shell `for`, le morceau en cours finit seul).
+- **Pluie 3D** (05/12, `weather.tsx`) : gouttes = un `InstancedMesh` créé dans `useMemo`, matrices recalculées **pendant
+  le rendu** (dans un `useLayoutEffect`, elles arrivaient après `advance()` de `CameraRig` : une image de retard) ; la
+  goutte est raccourcie à la surface qui l'arrête (sinon elle traverse le parapluie) ; ronds d'éclaboussure **seulement au
+  sol** (des disques plats sur une tête ou une toile bombée font un « casque de verre ») ; largeur × clamp(distance
+  caméra / 5, 0,35, 1) et opacité 0,5 (en gros plan, des barres blanches de 12–15 px traversaient le visage, une semblait
+  une larme). Ce qui arrête les gouttes = une fonction `catcher(x, z)` (toiles ouvertes, tête, épaules, sol).
+- **Objet tenu à la main devant le corps** (parapluie, canne) : main côté extérieur et objet penché vers l'extérieur
+  (0,15 rad ouvert, 0,3 rad fermé), sinon le manche vertical passe devant la joue ; centre de la toile pour la pluie =
+  poignée − sin(inclinaison) × longueur du manche. Doigts serrés autour : `lGrip` / `rGrip` (1) de `ClayV2`.
+- **Élément au-dessus du héros** (nuage, lampe) coupé en haut des gros plans, dans la zone des sous-titres : le monter
+  hors champ plan par plan (`CLOUD_LIFT` dans `cloudPos`) plutôt que de le laisser tronqué ; la pluie entre par le haut.
+- **Rire** : `mouthOpen` ≤ 0,05 (au-dessus, `ClayV2` dessine une bouche en « o » : l'air surpris) ; rire = grand sourire
+  (0,8–1,3) + yeux plissés (`blink` 0,6) + tête qui sautille. En gros plan, masquer les personnages du fond qui ne
+  seraient que des demi-visages collés aux bords.
+- **Emoji** : un `LottieEmoji` joue depuis l'image 0 de la composition (le 😎 Noto n'était qu'un point aux images 65–80) →
+  dans une bulle qui apparaît tard, emoji texte (police Noto Color Emoji) ou `<Sequence>` ; « ☁️ » en texte sort en
+  petit glyphe gris : prendre le Lottie 🌧️ (1f327).
+- **Fin (CTA) avec un accessoire** : parapluie ouvert = chevauche le sous-titre de 3 lignes (tout ce qui dépasse ~1,8 m
+  dans le plan de la tête à 3,3 m) ; en canne = caché sous la jauge → fermé, tenu debout à côté de la tête (31–43 %).
+  Un plan de fin > 2 s : couper au moment où l'action reprend (`cta3` sur `TOSS`).
+- **Badge plat éclairé** : une lumière ponctuelle à 0,7 m le délave (gris pâle) → ≥ 1,4 m, `color` ×0,8 sur la texture,
+  émissif ≤ 0,03.
+- **Nombres dans `spoken`** : « Quatre-vingt-dix-pour-cent » avec des traits d'union = un seul mot, comme « *90%* » dans
+  `display` (même nombre de mots) ; le texte lu par piper (`out/texte.txt`) garde l'orthographe naturelle.
+- **Images fixes** : trois `stills.mjs` lancés en même temps → l'un plante pendant le bundle (« unsettled top-level
+  await ») : les décaler de ~20 s. Committer le projet dès que la scène tourne (session interrompue le 05/12 avant le
+  rendu : seul le disque a tout gardé).
 
 ## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
 - La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,
@@ -190,11 +217,13 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Trois palettes (`theme.ts`) : Crème & Corail, Nuit & Or, Indigo Pop. **Choix de l'utilisateur (29/11) : selon le
   sujet — Indigo Pop par défaut, Nuit & Or pour les sujets sombres ou dramatiques** (Crème & Corail en réserve).
 - **En copiant un projet modèle** : renommer la composition partout (`src/Root.tsx`, `stills.mjs`, `assemble.sh`,
-  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `effet-barnum-3d/`
-  (22,2 s, machine à portraits, ticket dont le texte est une texture canvas **redessinée à chaque image** (mots surlignés
+  `package.json`) sinon `finish.sh` échoue (« Could not find composition »). Projet le plus récent : `biais-optimisme-3d/`
+  (21,8 s : nuage-personnage avec badge « 90 % » (`src/weather.tsx` : `Cloud`, `Rain` instanciée, `Umbrella`, `Puddle`),
+  parapluies tenus à pleine main (`lGrip`/`rGrip`), lumières d'histoire, bulles de pensée 2D, sons qui suivent l'averse ;
+  avant : `effet-barnum-3d/`, ticket dont le texte est une texture canvas **redessinée à chaque image** (mots surlignés
   au rythme de la voix avec `W()`, lettres qui ondulent), pluie de 26 tickets balistiques, trois personnages, main ouverte ;
-  avant : `aversion-perte-3d/`, pièce géante + balance qui tombe du plafond ; `effet-ancrage-3d/`, prix via `pxPerM`).
-- **Projet modèle du style premium : `effet-barnum-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
+  `aversion-perte-3d/`, pièce géante + balance qui tombe du plafond ; `effet-ancrage-3d/`, prix via `pxPerM`).
+- **Projet modèle du style premium : `biais-optimisme-3d/`** pour une vidéo courte (mêmes fichiers) ; pour un récit d'1 min : `biais-survivant-3d/` (1 min en récit : caméras `aim()`/`face()`/`obj()` + `check-cams.ts`, temps forts lus mot à mot avec `W("c4", "ailes")` (warp = identité), objets Kenney, musique `make-music.py`, polaroïd, tableau 2D ; avant : `effet-zeigarnik-3d/`, `effet-halo-3d/`) (copier tout sauf `out/`, `public/voix*`, `src/voice.json`,
   puis réécrire `script.json`, `timeline.ts` (KEY, SHOTS, shotCam), `Scene.tsx` (poses, décor), `Overlay.tsx` (éléments 2D),
   `Composition.tsx` (sons), `make-audio.py`). `node_modules` : `cp -al ../biais-survivant-3d/node_modules node_modules`.
 - Motion design 2D accroché à la 3D : `project(point3D, frameVidéo)` (timeline.ts) donne la position écran ; `Anchored`

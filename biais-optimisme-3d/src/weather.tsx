@@ -127,7 +127,7 @@ export const Cloud: React.FC<{ badge: THREE.Texture; dark: number; f: number; mo
         </RoundedBox>
         <mesh position={[0, 0, 0.0215]}>
           <planeGeometry args={[0.4, 0.2]} />
-          <meshStandardMaterial map={badge} roughness={0.6} emissive="#ffffff" emissiveMap={badge} emissiveIntensity={0.08} />
+          <meshStandardMaterial map={badge} color="#cdc8e4" roughness={0.6} emissive="#ffffff" emissiveMap={badge} emissiveIntensity={0.03} />
         </mesh>
       </group>
     </group>
@@ -149,10 +149,10 @@ const SPEED = 0.21; // m par image (~6 m/s) : des traits nets sans flou de mouve
  * jusqu'à la surface rendue par catcher ; chaque impact laisse un rond d'éclaboussure qui s'élargit et s'efface.
  * intensity (0–1) : part des gouttes actives. Instancié (deux draw calls), recalculé à chaque image.
  */
-export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r: number; n?: number; intensity: number; catcher: Catcher; seed?: number }> = ({ f, cx, cz, top, r, n = 260, intensity, catcher, seed = 1 }) => {
+export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r: number; n?: number; intensity: number; catcher: Catcher; seed?: number; cam?: [number, number, number] }> = ({ f, cx, cz, top, r, n = 260, intensity, catcher, seed = 1, cam }) => {
   const { drops, rings } = useMemo(() => {
     const dg = new THREE.CylinderGeometry(0.005, 0.005, DROP_LEN, 5, 1);
-    const dm = new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: 0.62, depthWrite: false });
+    const dm = new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: 0.5, depthWrite: false });
     const d = new THREE.InstancedMesh(dg, dm, n);
     d.frustumCulled = false;
     const rg = new THREE.TorusGeometry(1, 0.12, 4, 20);
@@ -188,7 +188,9 @@ export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r:
     // la goutte ne dépasse jamais sous la surface qui l'arrête (sinon elle traverse le parapluie)
     const len = Math.min(DROP_LEN, y - bottom);
     p.set(x, y - len / 2, z);
-    s.set(1, Math.max(len, 0) / DROP_LEN, 1);
+    // plus fines quand elles sont près de la caméra (en gros plan, des barres blanches traversaient le visage)
+    const wk = cam ? Math.min(Math.max(Math.hypot(x - cam[0], y - cam[1], z - cam[2]) / 5, 0.35), 1) : 1;
+    s.set(wk, Math.max(len, 0) / DROP_LEN, wk);
     drops.setMatrixAt(i, len > 0.01 ? m.compose(p, q, s) : hidden);
     // rond d'éclaboussure : né au dernier impact (il y a cycle / SPEED images), s'élargit et s'efface en 7 images
     const age = cycle / SPEED;

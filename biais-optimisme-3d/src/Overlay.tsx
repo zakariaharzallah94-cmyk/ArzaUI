@@ -306,18 +306,18 @@ const Attached: React.FC = () => {
   if (card > 0.01 && (shot === 'divorce' || shot === 'zero')) {
     const s = popAt(f, KEY.couple - 6, 14);
     const half = lerp(f, [KEY.divorce - 4, KEY.divorce + 6], [0, 1]);
-    const stamp = f >= KEY.zero - 3 ? 1.7 - 0.7 * springAt(f, KEY.zero - 3, 6) : 0;
+    const stamp = f >= KEY.zero - 3 ? 1.36 - 0.56 * springAt(f, KEY.zero - 3, 6) : 0;
     els.push(
       <div key="card" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.275, display: 'flex', justifyContent: 'center', opacity: Math.min(card * 2, 1) }}>
         <div style={{ position: 'relative', padding: '18px 40px 22px', borderRadius: 34, background: 'rgba(255,255,255,0.95)', border: `5px solid ${P.accent}`, boxShadow: '0 18px 40px rgba(5,8,25,0.5)', fontFamily, textAlign: 'center', transform: `rotate(-2deg) scale(${0.9 * (0.55 + 0.45 * s)})`, transformOrigin: 'center top' }}>
-          <div style={{ fontSize: 30, fontWeight: 800, color: '#5a5f86', letterSpacing: 1 }}>« LES COUPLES »</div>
+          <div style={{ fontSize: 40, fontWeight: 800, color: INK, letterSpacing: 1 }}>« LES COUPLES »</div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 2 }}>
             <span style={{ fontSize: 84, fontWeight: 900, color: INK, letterSpacing: -2, lineHeight: 1.02 }}>1 SUR 2</span>
             <span style={{ fontSize: 70, opacity: half, transform: `scale(${0.5 + 0.5 * half})`, display: 'inline-block' }}>💔</span>
           </div>
-          <div style={{ fontSize: 34, fontWeight: 800, color: '#5a5f86', marginTop: 2 }}>DIVORCENT</div>
+          <div style={{ fontSize: 40, fontWeight: 800, color: INK, marginTop: 2 }}>DIVORCENT</div>
           {stamp > 0 ? (
-            <div style={{ position: 'absolute', left: '50%', top: '54%', transform: `translate(-50%, -50%) rotate(-9deg) scale(${stamp})`, padding: '8px 28px 10px', border: '7px solid #ff4d6d', borderRadius: 18, background: 'rgba(255,240,244,0.95)', color: '#e0204a', whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(5,8,25,0.4)' }}>
+            <div style={{ position: 'absolute', left: '68%', top: '98%', transform: `translate(-50%, -50%) rotate(-9deg) scale(${stamp})`, padding: '8px 28px 10px', border: '7px solid #ff4d6d', borderRadius: 18, background: 'rgba(255,240,244,0.95)', color: '#e0204a', whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(5,8,25,0.4)' }}>
               <div style={{ fontSize: 62, fontWeight: 900, letterSpacing: -1, lineHeight: 1 }}>EUX : 0 %</div>
               <div style={{ fontSize: 22, fontWeight: 800, color: '#b0405a' }}>(réponse médiane)</div>
             </div>
@@ -333,7 +333,7 @@ const Attached: React.FC = () => {
     const rise = springAt(f, TITLE_AT - 1, 12);
     els.push(
       <div key="title" style={{ position: 'absolute', left: 0, right: 0, top: HEIGHT * 0.12, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(title * 2, 1) }}>
-        <div style={{ overflow: 'hidden', padding: '0 20px' }}>
+        <div style={{ overflow: 'hidden', padding: '4px 26px', borderRadius: 26, background: 'rgba(26,18,72,0.6)' }}>
           <div style={{ transform: `translateY(${(1 - rise) * 110}%)`, fontFamily, fontWeight: 900, fontSize: 94, color: '#ffffff', letterSpacing: -2, WebkitTextStroke: `9px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW, whiteSpace: 'nowrap' }}>BIAIS D'OPTIMISME</div>
         </div>
         <Drawn w={860} h={50} p={lerp(f, [TITLE_AT + 5, TITLE_AT + 17], [0, 1])} stroke={16} color={P.accent} d="M 20 30 C 280 10, 580 44, 840 18" />
@@ -345,7 +345,7 @@ const Attached: React.FC = () => {
   const br = window01(f, KEY.c5 + 2, KEY.c5 + 8, KEY.mauvaises - 4, KEY.mauvaises + 2);
   if (br > 0.01 && (shot === 'cerveau' || shot === 'minimise')) {
     const { h, r } = headR(vf);
-    const c = safe(h.x - r - 205, h.y - 0.7 * r, 200);
+    const c = safe(h.x - r - 205, h.y - 1.0 * r, 200); // assez haut pour que les petits ronds tombent sur les cheveux, pas sur l'œil
     const sunS = 1 + 0.4 * springAt(f, KEY.bonnes - 2, 10);
     const cloudS = 1 - 0.78 * springAt(f, KEY.minimise, 10);
     els.push(
