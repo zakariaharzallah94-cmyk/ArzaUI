@@ -121,7 +121,7 @@ export const Cloud: React.FC<{ badge: THREE.Texture; dark: number; f: number; mo
         <meshStandardMaterial color="#3b2050" roughness={0.6} />
       </mesh>
       {/* badge « 90 % » posé devant, sous la bouche (texte dans la texture : il tourne avec le nuage) */}
-      <group position={[0, -0.2, 0.25]} rotation={[-0.12, 0, 0]} scale={Math.max(badgeIn, 0.001)}>
+      <group position={[0, -0.25, 0.37]} rotation={[-0.12, 0, 0]} scale={Math.max(badgeIn, 0.001)}>
         <RoundedBox args={[0.46, 0.23, 0.04]} radius={0.04} smoothness={4}>
           <meshStandardMaterial color="#ffd84d" roughness={0.45} />
         </RoundedBox>
@@ -151,7 +151,7 @@ const SPEED = 0.21; // m par image (~6 m/s) : des traits nets sans flou de mouve
  */
 export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r: number; n?: number; intensity: number; catcher: Catcher; seed?: number }> = ({ f, cx, cz, top, r, n = 260, intensity, catcher, seed = 1 }) => {
   const { drops, rings } = useMemo(() => {
-    const dg = new THREE.CylinderGeometry(0.0055, 0.0055, DROP_LEN, 5, 1);
+    const dg = new THREE.CylinderGeometry(0.005, 0.005, DROP_LEN, 5, 1);
     const dm = new THREE.MeshBasicMaterial({ color: '#cfe8ff', transparent: true, opacity: 0.62, depthWrite: false });
     const d = new THREE.InstancedMesh(dg, dm, n);
     d.frustumCulled = false;
@@ -185,9 +185,11 @@ export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r:
     const H = Math.max(top - bottom, 0.2);
     const cycle = (f * SPEED + hash(i * 19 + seed * 5) * H) % H; // distance parcourue depuis le haut
     const y = top - cycle;
-    p.set(x, y - DROP_LEN / 2, z);
-    s.set(1, 1, 1);
-    drops.setMatrixAt(i, m.compose(p, q, s));
+    // la goutte ne dépasse jamais sous la surface qui l'arrête (sinon elle traverse le parapluie)
+    const len = Math.min(DROP_LEN, y - bottom);
+    p.set(x, y - len / 2, z);
+    s.set(1, Math.max(len, 0) / DROP_LEN, 1);
+    drops.setMatrixAt(i, len > 0.01 ? m.compose(p, q, s) : hidden);
     // rond d'éclaboussure : né au dernier impact (il y a cycle / SPEED images), s'élargit et s'efface en 7 images
     const age = cycle / SPEED;
     const k = age < 7 ? age / 7 : 1;
@@ -195,7 +197,8 @@ export const Rain: React.FC<{ f: number; cx: number; cz: number; top: number; r:
     p.set(x, bottom + 0.004, z);
     const rad = 0.018 + 0.07 * k;
     s.set(rad, rad, rad);
-    rings.setMatrixAt(i, fade > 0 ? m.compose(p, q, s) : hidden);
+    // ronds seulement au sol (sur une tête ou un parapluie bombé, des disques plats font un « casque de verre »)
+    rings.setMatrixAt(i, fade > 0 && bottom < 0.03 ? m.compose(p, q, s) : hidden);
     rings.setColorAt(i, colr.setRGB(0.75 * fade, 0.88 * fade, fade));
   }
   drops.instanceMatrix.needsUpdate = true;

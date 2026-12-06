@@ -41,7 +41,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", 
 audio = np.frombuffer(raw, dtype=np.float32)
 total = len(audio) / 16000
 segs, _ = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4).transcribe(
-    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="Vocabulaire : pile ou face, euros, aversion à la perte, Kahneman, Tversky.")
+    audio, language="fr", word_timestamps=True, vad_filter=False, initial_prompt="Vocabulaire : biais d'optimisme, parapluie, futurs mariés, trempé.")
 heard = [(norm(w.word), float(w.start), float(w.end)) for s in segs for w in s.words]
 heard = [h for h in heard if h[0]]
 

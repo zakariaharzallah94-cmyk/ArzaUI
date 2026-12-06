@@ -2,43 +2,43 @@
  {
   "id": "c1",
   "kind": "top",
-  "spoken": "Ce ticket te décrit parfaitement : tu veux qu'on t'aime… mais tu doutes de toi.",
-  "display": "CE TICKET| TE~ DÉCRIT| *PARFAITEMENT :*| TU VEUX~ QU'ON~ T'AIME…| MAIS TU *DOUTES*| DE TOI."
+  "spoken": "Quatre-vingt-dix-pour-cent de pluie. Et toi, tu te dis : ça n'arrive qu'aux autres.",
+  "display": "*90%*| DE PLUIE.| ET TOI,| TU TE DIS :| ÇA N'ARRIVE| *QU'AUX AUTRES.*"
  },
  {
   "id": "c2",
   "kind": "top",
-  "spoken": "Ça te ressemble ? Normal : tout le monde a reçu le même.",
-  "display": "ÇA TE *RESSEMBLE ?*| NORMAL :| TOUT LE MONDE| A REÇU~ *LE MÊME.*"
+  "spoken": "Résultat : le seul trempé… c'est toi.",
+  "display": "RÉSULTAT :| LE SEUL~ *TREMPÉ…* C'EST *TOI.*"
  },
  {
   "id": "c3",
   "kind": "top",
-  "spoken": "Le psychologue Foreur l'a testé : ses étudiants l'ont noté plus de quatre sur cinq.",
-  "display": "LE PSYCHOLOGUE *FORER*| L'A TESTÉ :| SES ÉTUDIANTS| L'ONT NOTÉ| *PLUS DE 4 SUR 5.*"
+  "spoken": "Des futurs mariés estiment qu'un couple sur deux divorce. Et eux ? Zéro-pour-cent.",
+  "display": "DES *FUTURS MARIÉS* ESTIMENT| QU'UN~ COUPLE| SUR 2 DIVORCE.| ET EUX ?| *0%.*"
  },
  {
   "id": "c4",
   "kind": "top",
-  "spoken": "C'est l'effet Barnum.",
-  "display": "C'EST L'*EFFET BARNUM.*"
+  "spoken": "C'est le biais d'optimisme.",
+  "display": "C'EST LE *BIAIS D'OPTIMISME.*"
  },
  {
   "id": "c5",
   "kind": "top",
-  "spoken": "Des phrases si vagues qu'elles collent à tout le monde.",
-  "display": "DES PHRASES| SI *VAGUES*| QU'ELLES COLLENT| À *TOUT LE MONDE.*"
+  "spoken": "Ton cerveau gobe les bonnes nouvelles… et minimise les mauvaises.",
+  "display": "TON CERVEAU GOBE| LES *BONNES NOUVELLES…* ET MINIMISE| LES *MAUVAISES.*"
  },
  {
   "id": "c6",
   "kind": "top",
-  "spoken": "Avant d'y croire, demande-toi : ça marcherait aussi pour mon voisin ?",
-  "display": "AVANT D'Y *CROIRE,*| DEMANDE-TOI :| ÇA MARCHERAIT AUSSI| POUR MON *VOISIN ?*"
+  "spoken": "Reste optimiste… mais prends le parapluie.",
+  "display": "RESTE~ *OPTIMISTE…* MAIS PRENDS| LE *PARAPLUIE.*"
  },
  {
   "id": "c7",
   "kind": "cta",
-  "spoken": "Et toi ? Ton horoscope tombe juste ?",
-  "display": "ET TOI ? TON HOROSCOPE| TOMBE *JUSTE ?* 👇"
+  "spoken": "Et toi ? Toujours le parapluie, ou jamais ?",
+  "display": "ET TOI ? TOUJOURS| LE PARAPLUIE, *OU JAMAIS ?* 👇"
  }
 ]

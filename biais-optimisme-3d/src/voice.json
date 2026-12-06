@@ -1,0 +1,537 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 123
+  },
+  "c2": {
+   "from": 127,
+   "to": 181
+  },
+  "c3": {
+   "from": 185,
+   "to": 309
+  },
+  "c4": {
+   "from": 313,
+   "to": 370
+  },
+  "c5": {
+   "from": 374,
+   "to": 463
+  },
+  "c6": {
+   "from": 467,
+   "to": 531
+  },
+  "c7": {
+   "from": 535,
+   "to": 603
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 29,
+   "text": "*90%*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 29,
+   "to": 52,
+   "text": "DE PLUIE.",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 52,
+   "to": 62,
+   "text": "ET TOI,",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 62,
+   "to": 85,
+   "text": "TU TE DIS :",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 85,
+   "to": 102,
+   "text": "ÇA N'ARRIVE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 102,
+   "to": 127,
+   "text": "*QU'AUX* *AUTRES.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 127,
+   "to": 146,
+   "text": "RÉSULTAT :",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 146,
+   "to": 168,
+   "text": "LE SEUL *TREMPÉ…*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 168,
+   "to": 185,
+   "text": "C'EST *TOI.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 185,
+   "to": 215,
+   "text": "DES *FUTURS* *MARIÉS*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 215,
+   "to": 228,
+   "text": "ESTIMENT",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 228,
+   "to": 241,
+   "text": "QU'UN COUPLE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 241,
+   "to": 275,
+   "text": "SUR 2 DIVORCE.",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 275,
+   "to": 286,
+   "text": "ET EUX ?",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 286,
+   "to": 313,
+   "text": "*0%.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 313,
+   "to": 336,
+   "text": "C'EST",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 336,
+   "to": 374,
+   "text": "LE *BIAIS* *D'OPTIMISME.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 374,
+   "to": 392,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 392,
+   "to": 420,
+   "text": "GOBE LES *BONNES* *NOUVELLES…*",
+   "kind": "word",
+   "sentence": "c5",
+   "kw": 400
+  },
+  {
+   "from": 420,
+   "to": 443,
+   "text": "ET MINIMISE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 443,
+   "to": 467,
+   "text": "LES *MAUVAISES.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 467,
+   "to": 496,
+   "text": "RESTE *OPTIMISTE…*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 496,
+   "to": 535,
+   "text": "MAIS PRENDS LE *PARAPLUIE.*",
+   "kind": "word",
+   "sentence": "c6",
+   "kw": 504
+  },
+  {
+   "from": 535,
+   "to": 653,
+   "text": "ET TOI ? TOUJOURS LE PARAPLUIE, *OU JAMAIS ?* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 653,
+ "punches": [
+  4,
+  104,
+  148,
+  170,
+  187,
+  288,
+  338,
+  402,
+  445,
+  469,
+  506
+ ],
+ "cuts": [
+  0,
+  29,
+  52,
+  85,
+  127,
+  168,
+  185,
+  215,
+  241,
+  275,
+  313,
+  336,
+  374,
+  420,
+  443,
+  467,
+  496,
+  535,
+  583,
+  631
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   653,
+   653
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "*90%*",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "DE",
+   "f": 30
+  },
+  {
+   "s": "c1",
+   "t": "PLUIE.",
+   "f": 39
+  },
+  {
+   "s": "c1",
+   "t": "ET",
+   "f": 53
+  },
+  {
+   "s": "c1",
+   "t": "TOI,",
+   "f": 55
+  },
+  {
+   "s": "c1",
+   "t": "TU",
+   "f": 63
+  },
+  {
+   "s": "c1",
+   "t": "TE",
+   "f": 71
+  },
+  {
+   "s": "c1",
+   "t": "DIS :",
+   "f": 76
+  },
+  {
+   "s": "c1",
+   "t": "ÇA",
+   "f": 86
+  },
+  {
+   "s": "c1",
+   "t": "N'ARRIVE",
+   "f": 92
+  },
+  {
+   "s": "c1",
+   "t": "*QU'AUX*",
+   "f": 103
+  },
+  {
+   "s": "c1",
+   "t": "*AUTRES.*",
+   "f": 113
+  },
+  {
+   "s": "c2",
+   "t": "RÉSULTAT :",
+   "f": 128
+  },
+  {
+   "s": "c2",
+   "t": "LE",
+   "f": 147
+  },
+  {
+   "s": "c2",
+   "t": "SEUL",
+   "f": 150
+  },
+  {
+   "s": "c2",
+   "t": "*TREMPÉ…*",
+   "f": 156
+  },
+  {
+   "s": "c2",
+   "t": "C'EST",
+   "f": 169
+  },
+  {
+   "s": "c2",
+   "t": "*TOI.*",
+   "f": 174
+  },
+  {
+   "s": "c3",
+   "t": "DES",
+   "f": 186
+  },
+  {
+   "s": "c3",
+   "t": "*FUTURS*",
+   "f": 189
+  },
+  {
+   "s": "c3",
+   "t": "*MARIÉS*",
+   "f": 204
+  },
+  {
+   "s": "c3",
+   "t": "ESTIMENT",
+   "f": 216
+  },
+  {
+   "s": "c3",
+   "t": "QU'UN",
+   "f": 229
+  },
+  {
+   "s": "c3",
+   "t": "COUPLE",
+   "f": 235
+  },
+  {
+   "s": "c3",
+   "t": "SUR",
+   "f": 242
+  },
+  {
+   "s": "c3",
+   "t": "2",
+   "f": 249
+  },
+  {
+   "s": "c3",
+   "t": "DIVORCE.",
+   "f": 254
+  },
+  {
+   "s": "c3",
+   "t": "ET",
+   "f": 276
+  },
+  {
+   "s": "c3",
+   "t": "EUX ?",
+   "f": 278
+  },
+  {
+   "s": "c3",
+   "t": "*0%.*",
+   "f": 287
+  },
+  {
+   "s": "c4",
+   "t": "C'EST",
+   "f": 314
+  },
+  {
+   "s": "c4",
+   "t": "LE",
+   "f": 337
+  },
+  {
+   "s": "c4",
+   "t": "*BIAIS*",
+   "f": 341
+  },
+  {
+   "s": "c4",
+   "t": "*D'OPTIMISME.*",
+   "f": 347
+  },
+  {
+   "s": "c5",
+   "t": "TON",
+   "f": 375
+  },
+  {
+   "s": "c5",
+   "t": "CERVEAU",
+   "f": 378
+  },
+  {
+   "s": "c5",
+   "t": "GOBE",
+   "f": 393
+  },
+  {
+   "s": "c5",
+   "t": "LES",
+   "f": 401
+  },
+  {
+   "s": "c5",
+   "t": "*BONNES*",
+   "f": 406
+  },
+  {
+   "s": "c5",
+   "t": "*NOUVELLES…*",
+   "f": 414
+  },
+  {
+   "s": "c5",
+   "t": "ET",
+   "f": 421
+  },
+  {
+   "s": "c5",
+   "t": "MINIMISE",
+   "f": 427
+  },
+  {
+   "s": "c5",
+   "t": "LES",
+   "f": 444
+  },
+  {
+   "s": "c5",
+   "t": "*MAUVAISES.*",
+   "f": 452
+  },
+  {
+   "s": "c6",
+   "t": "RESTE",
+   "f": 468
+  },
+  {
+   "s": "c6",
+   "t": "*OPTIMISTE…*",
+   "f": 480
+  },
+  {
+   "s": "c6",
+   "t": "MAIS",
+   "f": 497
+  },
+  {
+   "s": "c6",
+   "t": "PRENDS",
+   "f": 501
+  },
+  {
+   "s": "c6",
+   "t": "LE",
+   "f": 505
+  },
+  {
+   "s": "c6",
+   "t": "*PARAPLUIE.*",
+   "f": 510
+  },
+  {
+   "s": "c7",
+   "t": "ET",
+   "f": 536
+  },
+  {
+   "s": "c7",
+   "t": "TOI ?",
+   "f": 539
+  },
+  {
+   "s": "c7",
+   "t": "TOUJOURS",
+   "f": 550
+  },
+  {
+   "s": "c7",
+   "t": "LE",
+   "f": 560
+  },
+  {
+   "s": "c7",
+   "t": "PARAPLUIE,",
+   "f": 566
+  },
+  {
+   "s": "c7",
+   "t": "*OU*",
+   "f": 589
+  },
+  {
+   "s": "c7",
+   "t": "*JAMAIS* ?",
+   "f": 593
+  }
+ ]
+}
