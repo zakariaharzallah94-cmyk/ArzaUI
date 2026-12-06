@@ -288,12 +288,12 @@ const Attached: React.FC = () => {
     els.push(<At key="melt" x={c.x} y={c.y}><Emoji code="1fae0" s={popAt(f, KEY.trempe + 1, 14) * melt} size={150} /></At>);
   }
 
-  // 3. Polaroïd : Baker & Emery (1993), futurs mariés, en haut à gauche sous les sous-titres
+  // 3. Polaroïd : Baker & Emery (1993), futurs mariés, en bas à gauche (plus haut, il cachait le visage du voisin)
   const pol = window01(f, KEY.maries - 6, KEY.maries + 2, KEY.couple - 6, KEY.couple);
   if (pol > 0.01 && shot === 'maries') {
     const s = popAt(f, KEY.maries - 6, 14);
     els.push(
-      <div key="pol" style={{ position: 'absolute', left: 50, top: HEIGHT * 0.5, width: 320, padding: '16px 16px 18px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `rotate(-5deg) scale(${1.05 * (0.6 + 0.4 * s)})`, transformOrigin: 'left top', opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
+      <div key="pol" style={{ position: 'absolute', left: 50, top: HEIGHT * 0.61, width: 320, padding: '16px 16px 18px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `rotate(-5deg) scale(${0.95 * (0.6 + 0.4 * s)})`, transformOrigin: 'left top', opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
         <div style={{ height: 150, borderRadius: 4, background: 'linear-gradient(160deg, #3c2f9e, #1d1660)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 92 }}>💍</div>
         <div style={{ marginTop: 10, fontSize: 30, fontWeight: 900, color: INK, lineHeight: 1.1 }}>BAKER & EMERY</div>
         <div style={{ fontSize: 28, fontWeight: 800, color: '#e0483a' }}>1993</div>
@@ -317,7 +317,7 @@ const Attached: React.FC = () => {
           </div>
           <div style={{ fontSize: 40, fontWeight: 800, color: INK, marginTop: 2 }}>DIVORCENT</div>
           {stamp > 0 ? (
-            <div style={{ position: 'absolute', left: '68%', top: '98%', transform: `translate(-50%, -50%) rotate(-9deg) scale(${stamp})`, padding: '8px 28px 10px', border: '7px solid #ff4d6d', borderRadius: 18, background: 'rgba(255,240,244,0.95)', color: '#e0204a', whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(5,8,25,0.4)' }}>
+            <div style={{ position: 'absolute', left: '-6%', top: '84%', transform: `translate(-50%, -50%) rotate(-5deg) scale(${stamp})`, padding: '8px 28px 10px', border: '7px solid #ff4d6d', borderRadius: 18, background: 'rgba(255,240,244,0.95)', color: '#e0204a', whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(5,8,25,0.4)' }}>
               <div style={{ fontSize: 62, fontWeight: 900, letterSpacing: -1, lineHeight: 1 }}>EUX : 0 %</div>
               <div style={{ fontSize: 22, fontWeight: 800, color: '#b0405a' }}>(réponse médiane)</div>
             </div>
