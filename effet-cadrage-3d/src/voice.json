@@ -1,0 +1,534 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 118
+  },
+  "c2": {
+   "from": 122,
+   "to": 160
+  },
+  "c3": {
+   "from": 164,
+   "to": 226
+  },
+  "c4": {
+   "from": 230,
+   "to": 289
+  },
+  "c5": {
+   "from": 293,
+   "to": 381
+  },
+  "c6": {
+   "from": 385,
+   "to": 484
+  },
+  "c7": {
+   "from": 488,
+   "to": 556
+  },
+  "c8": {
+   "from": 560,
+   "to": 624
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 34,
+   "text": "OPÉRATION À RISQUE :",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 34,
+   "to": 82,
+   "text": "*90%* DE SURVIE…",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 82,
+   "to": 122,
+   "text": "OU *10%* DE MORTALITÉ ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 122,
+   "to": 164,
+   "text": "TU APPUIES SUR *LEQUEL* ?",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 164,
+   "to": 191,
+   "text": "PRESQUE TOUT LE MONDE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 191,
+   "to": 206,
+   "text": "CHOISIT",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 206,
+   "to": 230,
+   "text": "LA *SURVIE.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 230,
+   "to": 249,
+   "text": "SAUF QUE…",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 249,
+   "to": 270,
+   "text": "C'EST EXACTEMENT",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 270,
+   "to": 293,
+   "text": "*LA* *MÊME.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 293,
+   "to": 308,
+   "text": "SUR *100*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 308,
+   "to": 321,
+   "text": "PATIENTS,",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 321,
+   "to": 342,
+   "text": "*90* S'EN",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 342,
+   "to": 360,
+   "text": "SORTENT.",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 360,
+   "to": 385,
+   "text": "DANS LES *DEUX* *CAS.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 385,
+   "to": 425,
+   "text": "C'EST *L'EFFET* *DE* *CADRAGE* :",
+   "kind": "word",
+   "sentence": "c6",
+   "kw": 394
+  },
+  {
+   "from": 425,
+   "to": 454,
+   "text": "MÊME DES *MÉDECINS*",
+   "kind": "word",
+   "sentence": "c6",
+   "kw": 434
+  },
+  {
+   "from": 454,
+   "to": 488,
+   "text": "S'Y FONT PRENDRE.",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 488,
+   "to": 524,
+   "text": "AVANT DE CHOISIR,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 524,
+   "to": 560,
+   "text": "*RETOURNE* *LA* *PHRASE.*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 560,
+   "to": 674,
+   "text": "ET TOI ? TU AVAIS APPUYÉ SUR *LEQUEL ?* 👇",
+   "kind": "cta",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 674,
+ "punches": [
+  36,
+  84,
+  124,
+  208,
+  272,
+  295,
+  323,
+  362,
+  396,
+  436,
+  526
+ ],
+ "cuts": [
+  0,
+  34,
+  82,
+  122,
+  164,
+  191,
+  230,
+  270,
+  293,
+  321,
+  360,
+  385,
+  425,
+  454,
+  488,
+  524,
+  560,
+  608,
+  656
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   674,
+   674
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "OPÉRATION",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "À",
+   "f": 22
+  },
+  {
+   "s": "c1",
+   "t": "RISQUE :",
+   "f": 29
+  },
+  {
+   "s": "c1",
+   "t": "*90%*",
+   "f": 35
+  },
+  {
+   "s": "c1",
+   "t": "DE",
+   "f": 61
+  },
+  {
+   "s": "c1",
+   "t": "SURVIE…",
+   "f": 72
+  },
+  {
+   "s": "c1",
+   "t": "OU",
+   "f": 83
+  },
+  {
+   "s": "c1",
+   "t": "*10%*",
+   "f": 85
+  },
+  {
+   "s": "c1",
+   "t": "DE",
+   "f": 94
+  },
+  {
+   "s": "c1",
+   "t": "MORTALITÉ ?",
+   "f": 98
+  },
+  {
+   "s": "c2",
+   "t": "TU",
+   "f": 123
+  },
+  {
+   "s": "c2",
+   "t": "APPUIES",
+   "f": 131
+  },
+  {
+   "s": "c2",
+   "t": "SUR",
+   "f": 144
+  },
+  {
+   "s": "c2",
+   "t": "*LEQUEL* ?",
+   "f": 149
+  },
+  {
+   "s": "c3",
+   "t": "PRESQUE",
+   "f": 165
+  },
+  {
+   "s": "c3",
+   "t": "TOUT",
+   "f": 173
+  },
+  {
+   "s": "c3",
+   "t": "LE",
+   "f": 184
+  },
+  {
+   "s": "c3",
+   "t": "MONDE",
+   "f": 187
+  },
+  {
+   "s": "c3",
+   "t": "CHOISIT",
+   "f": 192
+  },
+  {
+   "s": "c3",
+   "t": "LA",
+   "f": 207
+  },
+  {
+   "s": "c3",
+   "t": "*SURVIE.*",
+   "f": 211
+  },
+  {
+   "s": "c4",
+   "t": "SAUF",
+   "f": 231
+  },
+  {
+   "s": "c4",
+   "t": "QUE…",
+   "f": 243
+  },
+  {
+   "s": "c4",
+   "t": "C'EST",
+   "f": 250
+  },
+  {
+   "s": "c4",
+   "t": "EXACTEMENT",
+   "f": 257
+  },
+  {
+   "s": "c4",
+   "t": "*LA*",
+   "f": 271
+  },
+  {
+   "s": "c4",
+   "t": "*MÊME.*",
+   "f": 279
+  },
+  {
+   "s": "c5",
+   "t": "SUR",
+   "f": 294
+  },
+  {
+   "s": "c5",
+   "t": "*100*",
+   "f": 301
+  },
+  {
+   "s": "c5",
+   "t": "PATIENTS,",
+   "f": 309
+  },
+  {
+   "s": "c5",
+   "t": "*90*",
+   "f": 322
+  },
+  {
+   "s": "c5",
+   "t": "S'EN",
+   "f": 330
+  },
+  {
+   "s": "c5",
+   "t": "SORTENT.",
+   "f": 343
+  },
+  {
+   "s": "c5",
+   "t": "DANS",
+   "f": 361
+  },
+  {
+   "s": "c5",
+   "t": "LES",
+   "f": 364
+  },
+  {
+   "s": "c5",
+   "t": "*DEUX*",
+   "f": 368
+  },
+  {
+   "s": "c5",
+   "t": "*CAS.*",
+   "f": 373
+  },
+  {
+   "s": "c6",
+   "t": "C'EST",
+   "f": 386
+  },
+  {
+   "s": "c6",
+   "t": "*L'EFFET*",
+   "f": 395
+  },
+  {
+   "s": "c6",
+   "t": "*DE*",
+   "f": 404
+  },
+  {
+   "s": "c6",
+   "t": "*CADRAGE* :",
+   "f": 407
+  },
+  {
+   "s": "c6",
+   "t": "MÊME",
+   "f": 426
+  },
+  {
+   "s": "c6",
+   "t": "DES",
+   "f": 435
+  },
+  {
+   "s": "c6",
+   "t": "*MÉDECINS*",
+   "f": 441
+  },
+  {
+   "s": "c6",
+   "t": "S'Y",
+   "f": 455
+  },
+  {
+   "s": "c6",
+   "t": "FONT",
+   "f": 463
+  },
+  {
+   "s": "c6",
+   "t": "PRENDRE.",
+   "f": 467
+  },
+  {
+   "s": "c7",
+   "t": "AVANT",
+   "f": 489
+  },
+  {
+   "s": "c7",
+   "t": "DE",
+   "f": 496
+  },
+  {
+   "s": "c7",
+   "t": "CHOISIR,",
+   "f": 502
+  },
+  {
+   "s": "c7",
+   "t": "*RETOURNE*",
+   "f": 525
+  },
+  {
+   "s": "c7",
+   "t": "*LA*",
+   "f": 537
+  },
+  {
+   "s": "c7",
+   "t": "*PHRASE.*",
+   "f": 542
+  },
+  {
+   "s": "c8",
+   "t": "ET",
+   "f": 561
+  },
+  {
+   "s": "c8",
+   "t": "TOI ?",
+   "f": 563
+  },
+  {
+   "s": "c8",
+   "t": "TU",
+   "f": 574
+  },
+  {
+   "s": "c8",
+   "t": "AVAIS",
+   "f": 578
+  },
+  {
+   "s": "c8",
+   "t": "APPUYÉ",
+   "f": 588
+  },
+  {
+   "s": "c8",
+   "t": "SUR",
+   "f": 606
+  },
+  {
+   "s": "c8",
+   "t": "*LEQUEL* ?",
+   "f": 612
+  }
+ ]
+}

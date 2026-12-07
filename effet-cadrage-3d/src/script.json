@@ -1,0 +1,50 @@
+[
+ {
+  "id": "c1",
+  "kind": "top",
+  "spoken": "Opération à risque : quatre-vingt-dix-pour-cent de survie… ou dix-pour-cent de mortalité ?",
+  "display": "OPÉRATION~ À RISQUE :| *90%* DE SURVIE…| OU *10%* DE MORTALITÉ ?"
+ },
+ {
+  "id": "c2",
+  "kind": "top",
+  "spoken": "Tu appuies sur lequel ?",
+  "display": "TU APPUIES~ SUR *LEQUEL ?*"
+ },
+ {
+  "id": "c3",
+  "kind": "top",
+  "spoken": "Presque tout le monde choisit la survie.",
+  "display": "PRESQUE~ TOUT LE MONDE| CHOISIT LA *SURVIE.*"
+ },
+ {
+  "id": "c4",
+  "kind": "top",
+  "spoken": "Sauf que… c'est exactement la même.",
+  "display": "SAUF QUE…| C'EST~ EXACTEMENT| *LA MÊME.*"
+ },
+ {
+  "id": "c5",
+  "kind": "top",
+  "spoken": "Sur cent patients, quatre-vingt-dix s'en sortent. Dans les deux cas.",
+  "display": "SUR *100* PATIENTS,| *90* S'EN SORTENT.| DANS LES~ *DEUX CAS.*"
+ },
+ {
+  "id": "c6",
+  "kind": "top",
+  "spoken": "C'est l'effet de cadrage : même des médecins s'y font prendre.",
+  "display": "C'EST *L'EFFET DE CADRAGE* :| MÊME DES *MÉDECINS*| S'Y FONT~ PRENDRE."
+ },
+ {
+  "id": "c7",
+  "kind": "top",
+  "spoken": "Avant de choisir, retourne la phrase.",
+  "display": "AVANT DE~ CHOISIR,| *RETOURNE~ LA PHRASE.*"
+ },
+ {
+  "id": "c8",
+  "kind": "cta",
+  "spoken": "Et toi ? Tu avais appuyé sur lequel ?",
+  "display": "ET TOI ? TU AVAIS APPUYÉ| SUR *LEQUEL ?* 👇"
+ }
+]
