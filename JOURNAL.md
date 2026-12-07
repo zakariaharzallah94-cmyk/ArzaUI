@@ -3,6 +3,13 @@
 Une entrée par vidéo : ce qui a été amélioré par rapport à la précédente, défauts restants,
 et l'objectif d'amélioration pour la suivante. La vidéo du jour doit corriger les défauts notés ici.
 
+## Effet de cadrage (`effet-cadrage-3d/`) — 07/12 (non livrée)
+- Couche 3D entièrement rendue (5 morceaux de 150 images, `out/part1–5.mp4`) après correction de la planche (caméras,
+  lumières des boutons, héros masqué dans les plans du panneau, carte « 90 % = 10 % », grand « ? », polaroïd), mais
+  `finish.sh` n'a jamais été lancé : l'utilisateur a **arrêté les vidéos le 07/12** pour ne faire que le jeu Roblox.
+- Pour la finir un jour : `CHUNK=150 ./finish.sh` (~10 min) ; `out/` n'étant pas versionné, une machine neuve doit
+  refaire le rendu 3D (~1 h 15).
+
 ## Le biais d'optimisme (`biais-optimisme-3d/`) — 05–06/12 (production quotidienne ; Indigo Pop ; 21,8 s)
 - Mieux : **une météo de pâte à modeler** comme métaphore unique : un nuage-personnage (yeux, sourcils, bouche qui
   boude ou rigole, badge « 90 % » écrit dans la 3D) pleut d'abord sur le voisin, puis **saute au-dessus du héros** qui a

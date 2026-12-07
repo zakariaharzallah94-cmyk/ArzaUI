@@ -89,6 +89,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Roblox Studio** : uniquement Windows / macOS (Linux non supporté officiellement), compte Roblox requis : impossible ici.
 
 ## Production quotidienne (demandée par l'utilisateur)
+- **Arrêtée le 07/12 à la demande de l'utilisateur** (« Fait plus de vidéo fait que le jeu ») : plus de vidéos, seulement
+  le jeu Roblox (section suivante). La tâche programmée « Vidéo ARZA du jour » (`trig_01VcUYVaNbQTz7Cqakb7ws9E`) est
+  **en pause**, pas supprimée : ne la réactiver que si l'utilisateur redemande des vidéos. Le reste de cette section ne vaut
+  que dans ce cas.
 - Une nouvelle vidéo **chaque jour avant 17h50 (heure de Paris)**, du même style et **meilleure que la précédente**.
   Une tâche programmée relance cette session à 13h14 (Paris) : il faut ~4 h (scène + planche ~1 h, rendu ~2,5–3 h).
 - Sujet : brief de l'utilisateur s'il y en a un, sinon le premier sujet non fait de `SUJETS.md`.
@@ -96,6 +100,19 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   la vidéo suivante corrige d'abord ces défauts.
 - Agents d'aide (`.claude/agents/`) : `scenariste-arza` (sujet + script + mise en scène) et `critique-planche`
   (relit la planche d'images et liste les défauts avec corrections). Toujours faire critiquer la planche avant le rendu.
+
+## Jeu Roblox « Néon Simulator » (priorité unique depuis le 07/12) — projet `roblox-neon-simulator/`
+- Demande : jeu Roblox complet et fonctionnel ; simulateur, style néon, multijoueur (10 joueurs), PC + mobile.
+- Règles de l'utilisateur, dans chaque fichier : Luau moderne ; séparation client/serveur (le serveur valide tout,
+  RemoteEvents dans ReplicatedStorage) ; map, objets et interface créés en code (`Instance.new`) ; DataStoreService dans des
+  `pcall`, sauvegarde à `PlayerRemoving` et `BindToClose` ; boutons mobiles ; code complet, jamais « ... » ; commentaires en français.
+- Format : pour chaque fichier, nom, type, emplacement et code complet ; puis arborescence Explorer, réglages Studio, étapes
+  de test, erreurs fréquentes et corrections.
+- Méthode : une étape à la fois, **attendre le retour de l'utilisateur avant d'ajouter des fonctionnalités** ; une erreur de
+  la fenêtre Output → corriger le fichier entier et le renvoyer complet.
+- Pas de Roblox Studio ici (Linux) : le jeu ne peut pas être lancé, le code se relit à la main.
+- Étape 1 (MVP) livrée le 07/12 : miner les cristaux → vendre l'énergie sur la zone verte → acheter Puissance et Sac →
+  rebirth (gains ×2, ×3…).
 
 ## Leçons (défauts déjà rencontrés — à vérifier sur chaque planche)
 - **Lumière** : contre-jour cyan vu de dos = nuque « brûlée » (l'atténuer quand la caméra est derrière) ;
