@@ -3,7 +3,6 @@ import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Outfit';
 import { LottieEmoji } from './kit';
 import {
-  BOARD_AT,
   BTN_L,
   CHUNKS,
   CTA_FROM,
@@ -18,6 +17,7 @@ import {
   Vec3,
   W,
   WIDTH,
+  boardWorld,
   lerp,
   popAt,
   project,
@@ -287,12 +287,39 @@ const Attached: React.FC = () => {
     );
   }
 
-  // 2. ❓ à côté de sa tête : le panneau vient de tomber (« c'est exactement la même »)
+  // 2. ❓ à côté de sa tête (côté panneau : à droite, il passerait sous les icônes TikTok)
   const qm = window01(f, LAND + 6, LAND + 12, KEY.c5 - 6, KEY.c5 - 2);
   if (qm > 0.01 && shot === 'chute') {
     const { h, r } = headR(vf);
-    const c = safe(h.x + r + 100, h.y - 0.6 * r, 70);
-    els.push(<At key="qm" x={c.x} y={c.y}><LateEmoji code="2753" from={LAND + 6} s={popAt(f, LAND + 6, 14) * qm} size={140} /></At>);
+    const c = safe(h.x - r - 60, h.y - 1.1 * r, 80);
+    const k = popAt(f, LAND + 6, 14) * qm;
+    // un grand « ? » dessiné (l'emoji animé ❓ démarrait en petite virgule rouge illisible)
+    els.push(
+      <At key="qm" x={c.x} y={c.y}>
+        <div style={{ fontFamily, fontWeight: 900, fontSize: 210, lineHeight: 1, color: P.accent, WebkitTextStroke: `12px ${STROKE}`, paintOrder: 'stroke fill', textShadow: SHADOW, transform: `rotate(${-12 + 6 * Math.sin(f * 0.2)}deg) scale(${0.3 + 0.7 * k})`, opacity: Math.min(k * 2, 1) }}>?</div>
+      </At>,
+    );
+  }
+
+  // 2 bis. « C'est exactement la même » : l'égalité écrite au milieu du panneau encore vide
+  const eq = window01(f, KEY.meme - 9, KEY.meme - 4, KEY.c5 - 4, KEY.c5);
+  if (eq > 0.01 && shot === 'meme') {
+    const c = project(boardWorld([0, 0.02, 0], f), vf);
+    const s1 = popAt(f, KEY.meme - 9, 14);
+    const s2 = popAt(f, KEY.meme - 4, 14);
+    const s3 = popAt(f, KEY.meme + 1, 14);
+    const pill = (txt: string, bg: string, ink: string, k: number) => (
+      <div style={{ padding: '8px 26px', borderRadius: 22, background: bg, color: ink, fontSize: 62, fontWeight: 900, letterSpacing: -1, whiteSpace: 'nowrap', transform: `scale(${0.5 + 0.5 * k})`, opacity: Math.min(k * 2, 1), boxShadow: '0 14px 30px rgba(5,8,25,0.45)' }}>{txt}</div>
+    );
+    els.push(
+      <At key="eq" x={c.x} y={c.y}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, fontFamily, opacity: Math.min(eq * 2, 1) }}>
+          {pill('90 % SURVIE', '#5ff2c8', INK, s1)}
+          <div style={{ fontSize: 110, fontWeight: 900, color: P.accent, lineHeight: 0.9, transform: `scale(${0.4 + 0.6 * s3})`, opacity: Math.min(s3 * 2, 1), WebkitTextStroke: `8px ${STROKE}`, paintOrder: 'stroke fill' }}>=</div>
+          {pill('10 % MORTALITÉ', '#ff4d6d', '#ffffff', s2)}
+        </div>
+      </At>,
+    );
   }
 
   // 3. Titre « EFFET DE CADRAGE » (en haut), soulignement tracé à la main
@@ -314,10 +341,10 @@ const Attached: React.FC = () => {
   if (pol > 0.01 && shot === 'medecins') {
     const s = popAt(f, KEY.medecins - 8, 14);
     els.push(
-      <div key="pol" style={{ position: 'absolute', left: 770, top: HEIGHT * 0.6, width: 300, padding: '15px 15px 17px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `translate(-50%, -50%) rotate(4deg) scale(${0.6 + 0.4 * s})`, opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
+      <div key="pol" style={{ position: 'absolute', left: 755, top: HEIGHT * 0.6, width: 330, padding: '15px 15px 17px', background: '#fffdf6', borderRadius: 8, boxShadow: '0 22px 44px rgba(5,8,25,0.5)', transform: `translate(-50%, -50%) rotate(4deg) scale(${0.6 + 0.4 * s})`, opacity: Math.min(pol * 2, 1), fontFamily, textAlign: 'center' }}>
         <div style={{ height: 140, borderRadius: 4, background: 'linear-gradient(160deg, #3c2f9e, #1d1660)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 88 }}>🩺</div>
-        <div style={{ marginTop: 10, fontSize: 31, fontWeight: 900, color: INK, lineHeight: 1.1 }}>424 MÉDECINS</div>
-        <div style={{ fontSize: 25, fontWeight: 800, color: '#e0483a', lineHeight: 1.2 }}>McNEIL et al. · 1982</div>
+        <div style={{ marginTop: 10, fontSize: 42, fontWeight: 900, color: INK, lineHeight: 1.05, letterSpacing: -1 }}>424 MÉDECINS</div>
+        <div style={{ fontSize: 29, fontWeight: 800, color: '#e0483a', lineHeight: 1.2 }}>McNEIL et al. · 1982</div>
       </div>,
     );
   }
@@ -330,14 +357,14 @@ const Attached: React.FC = () => {
     els.push(<At key="gr" x={c.x} y={c.y}><LateEmoji code="1f62c" from={KEY.prendre - 2} s={popAt(f, KEY.prendre - 2, 14) * gr} size={160} /></At>);
   }
 
-  // 6. Flèche tracée à la main sous le cadre : « retourne la phrase »
-  const arr = window01(f, TURN - 6, TURN, KEY.cta - 6, KEY.cta - 1);
+  // 6. Flèche de rotation tracée à la main sous le cartel : « retourne la phrase »
+  const arr = window01(f, TURN - 8, TURN - 2, KEY.cta - 6, KEY.cta - 1);
   if (arr > 0.01 && shot === 'retourne') {
-    const c = project([BOARD_AT[0], 0.62, BOARD_AT[2] + 0.1], vf);
-    const p = lerp(f, [TURN - 6, TURN + 8], [0, 1]);
+    const c = project(boardWorld([0, -0.85, 0], f), vf);
+    const p = lerp(f, [TURN - 8, TURN + 6], [0, 1]);
     els.push(
-      <div key="arr" style={{ position: 'absolute', left: c.x - 230, top: c.y - 40, opacity: Math.min(arr * 2, 1) }}>
-        <Drawn w={460} h={110} p={p} stroke={15} color={P.accent} d="M 30 20 C 90 100, 370 100, 430 30 M 430 30 L 372 40 M 430 30 L 426 88" />
+      <div key="arr" style={{ position: 'absolute', left: c.x - 190, top: c.y - 30, opacity: Math.min(arr * 2, 1) }}>
+        <Drawn w={380} h={120} p={p} stroke={14} color={P.accent} d="M 360 24 C 330 112, 50 112, 20 30 M 20 30 L 8 86 M 20 30 L 70 58" />
       </div>,
     );
   }

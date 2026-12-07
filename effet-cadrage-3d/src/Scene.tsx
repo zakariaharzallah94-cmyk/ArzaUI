@@ -283,7 +283,7 @@ const poseHero = (f: number): PoseV2 => {
   lHand = lHand.lerp(v(-0.29, 1.0, 0.24), after);
   rHand = rHand.lerp(v(0.3, 1.24, 0.22), startle);
   lHand = lHand.lerp(v(-0.3, 1.26, 0.22), startle);
-  rHand = rHand.lerp(v(0.1, 1.46, 0.3), chin); // la main sous le menton
+  rHand = rHand.lerp(v(0.1, 1.38, 0.3), chin); // la main sous le menton (plus haut, elle cachait la bouche)
   lHand = lHand.lerp(v(-0.33, 1.47, 0.24), doctors); // main ouverte levée : « même des médecins »
   lHand = lHand.lerp(v(-0.38, 1.03, 0.2), shrug);
   rHand = rHand.lerp(v(0.38, 1.03, 0.2), shrug);
@@ -366,15 +366,20 @@ export const Scene: React.FC = () => {
       <spotLight position={[0.2, 3.9, 2.6]} angle={0.36} penumbra={0.9} intensity={30 * boardOn * (1 - lost)} distance={9} decay={1.5} color="#ffc66b" target-position={bc} />
       <spotLight position={[0.2, 3.9, 2.6]} angle={0.36} penumbra={0.9} intensity={30 * boardOn * lost} distance={9} decay={1.5} color="#ff5c8a" target-position={bc} />
       {/* lueurs des boutons (sur ses mains et son visage) */}
-      <pointLight position={[BTN_L[0], BTN_L[1] + 0.14, BTN_L[2] + 0.02]} color={MINT} intensity={1.0 * glowL} distance={1.1} decay={2} />
-      <pointLight position={[BTN_R[0], BTN_R[1] + 0.22, BTN_R[2] - 0.05]} color={RED} intensity={3.2 * glowR * redFace} distance={1.6} decay={2} />
+      {/* menthe : petite lampe juste devant le bouton (sa portée s'arrête avant le visage, qui virait au vert) ;
+          rouge : devant lui à ~1,2 m, visage et buste éclairés pareil (collée au bouton, elle brûlait le buste) */}
+      <pointLight position={[BTN_L[0], BTN_L[1] + 0.22, BTN_L[2] + 0.32]} color={MINT} intensity={0.7 * glowL} distance={0.75} decay={2} />
+      <pointLight position={[BTN_R[0] + 0.3, 1.2, 1.55]} color={RED} intensity={3.0 * glowR * redFace} distance={3} decay={2} />
       {/* douce lumière de face */}
       <pointLight position={[HERO_AT[0] - 0.55, 1.8, HERO_AT[2] + 1.2]} color="#ffd2b0" intensity={1.6} distance={4} decay={2} />
 
       <Shadowed>
-        <group position={HERO_AT} rotation={[0, yaw, 0]}>
-          <ClayV2 position={[0, 0, 0]} pose={poseHero(f)} look={LOOK_HERO} />
-        </group>
+        {/* plans du panneau seul : il serait un bout de visage collé au bord droit → masqué */}
+        {!['meme', 'cent', 'sortent', 'deux'].includes(id) ? (
+          <group position={HERO_AT} rotation={[0, yaw, 0]}>
+            <ClayV2 position={[0, 0, 0]} pose={poseHero(f)} look={LOOK_HERO} />
+          </group>
+        ) : null}
         <group position={CONSOLE_AT}>
           <Console pressL={pressLAt(f)} pressR={0} glowL={glowL} glowR={glowR} plateL={plateL} plateR={plateR} />
         </group>

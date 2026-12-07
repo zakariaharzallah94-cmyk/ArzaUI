@@ -140,7 +140,7 @@ export const boardSquash = (f: number) => {
 /** Le cadre pivote : sur « dans les deux cas » (face noire), puis il le fait tourner lui-même (1,5 tour, retour face dorée),
  *  et à la fin il tourne lentement (on voit les deux faces). */
 export const SPIN = KEY.dans - 2;
-export const TURN = KEY.retourne - 2;
+export const TURN = KEY.retourne + 2; // la poussée tombe dans le plan large (avant, elle était dans le gros plan)
 export const spinAt = (f: number): number => {
   const flip = popAt(f, SPIN, 16);
   const turn = f >= TURN ? 3 * Math.PI * (1 - Math.exp(-(f - TURN) / 7)) * Math.min((f - TURN) / 3, 1) : 0;
@@ -243,13 +243,13 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
   const u = Math.min(t / Math.max(len, 1), 1);
   const H = HERO_HEAD;
   const B = boardWorld([0, 0, 0], vf);
-  const PL: Vec3 = [-0.245, 0.86, 0.885];
-  const PR: Vec3 = [0.245, 0.86, 0.885];
+  const PL: Vec3 = [-0.245, 0.83, 0.885];
+  const PR: Vec3 = [0.245, 0.83, 0.885];
   switch (id) {
     case 'hook': // de face, caméra basse et reculée : son visage hésitant ET les deux plaques lisibles dès la 1re image
       return shot([0.0, 1.2, 4.15], [0.0, 1.2, 4.0], H, u, 44, 0.41, 0.5, H, 1.6);
     case 'survie': // insert bas, trois-quarts gauche : la plaque menthe « 90 % SURVIE » et son bouton
-      return shot([-0.66, 0.98, 2.08], [-0.6, 0.98, 1.96], PL, u, 34, 0.6, 0.5, PL, 0.9);
+      return shot([-0.72, 0.9, 2.25], [-0.67, 0.9, 2.15], PL, u, 32, 0.56, 0.5, PL, 0.9);
     case 'mortalite': // gros plan : la lueur rouge du bouton « MORTALITÉ » sur son visage inquiet
       return face(H, 0, 2.45, 0.24, -0.04, 33, u, 0.52);
     case 'question': // plan taille de trois-quarts droit, bas : ses mains hésitent au-dessus des deux boutons
@@ -265,9 +265,9 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
     case 'cent': // plus près, un peu en plongée : les 100 patients apparaissent rangée par rangée
       return { ...shot(boardCam(0.1, 2.55, 1.75, vf), boardCam(0.1, 2.45, 1.75, vf), boardWorld([0, 0.02, 0], vf), u, 42, 0.5, 0.45), focus: B, range: 1.0 };
     case 'sortent': // contre-plongée depuis la gauche : les 90 s'allument
-      return { ...shot(boardCam(-0.46, 3.05, 1.0, vf), boardCam(-0.44, 2.95, 1.02, vf), boardWorld([0, -0.2, 0], vf), u, 46, 0.54, 0.47), focus: B, range: 1.2 };
-    case 'deux': // trois-quarts droit, plus haut : le cadre pivote, face noire « 10 % MORTALITÉ », les 10 passent au rouge
-      return { ...shot(boardCam(0.24, 2.95, 1.7, vf), boardCam(0.23, 2.85, 1.69, vf), boardWorld([0, -0.2, 0], vf), u, 46, 0.53, 0.47), focus: B, range: 1.3 };
+      return { ...shot(boardCam(-0.4, 3.25, 1.0, vf), boardCam(-0.38, 3.15, 1.02, vf), boardWorld([0, -0.2, 0], vf), u, 42, 0.54, 0.47), focus: B, range: 1.2 };
+    case 'deux': // en plongée, depuis la gauche (de la droite, on voyait un bout de son visage au bord) : le cadre pivote, face noire « 10 % MORTALITÉ », les 10 passent au rouge
+      return { ...shot(boardCam(-0.1, 2.95, 1.95, vf), boardCam(-0.09, 2.85, 1.93, vf), boardWorld([0, -0.2, 0], vf), u, 46, 0.565, 0.47), focus: B, range: 1.3 };
     case 'title': // plan large en contre-plongée : lui et le panneau noir (titre en haut)
       return shot([-0.25, 0.85, 5.3], [-0.25, 0.87, 5.15], [-0.48, 1.42, 0.3], u, 46, 0.56, 0.5, H, 2.0);
     case 'medecins': // plan taille de trois-quarts droit (le polaroïd des médecins à droite)
@@ -276,8 +276,9 @@ const shotCam = (id: ShotId, t: number, len: number, vf: number): Cam => {
       return face(H, 0, 2.5, -0.12, -0.1, 33, u, 0.52);
     case 'avant': // gros plan de trois-quarts gauche : il se tourne vers le panneau
       return face(H, 0, 2.5, -0.32, -0.04, 33, u, 0.52);
-    case 'retourne': // large, de trois-quarts droit et plus haut : il pousse le cadre, qui fait un tour et demi
-      return shot([0.8, 1.85, 4.7], [0.76, 1.82, 4.55], [-0.5, 1.3, 0.3], u, 46, 0.53, 0.5, B, 2.0);
+    case 'retourne': // large, en plongée (caméra haute : le pupitre passe sous le cartel au lieu de le couper) :
+      // il pousse le cadre, qui fait un tour et demi
+      return shot([0.55, 2.6, 4.9], [0.52, 2.55, 4.75], [-0.5, 1.22, 0.3], u, 46, 0.52, 0.5, B, 2.0);
     case 'cta': // le panneau remonte dans les cintres : on retrouve le pupitre du début (boucle)
       return shot([0.42, 1.22, 4.05], [0.38, 1.22, 3.92], H, u, 44, 0.41, 0.5, H, 1.6);
     case 'cta2':

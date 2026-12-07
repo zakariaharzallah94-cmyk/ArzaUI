@@ -25,6 +25,7 @@
 - Aversion à la perte (`aversion-perte-3d/`, 03/12 : le pari « pile +15 € / face −10 € » refusé ; balance géante, poids « ×2 » sur la perte ; Kahneman & Tversky 1979)
 - Effet Barnum (`effet-barnum-3d/`, 04/12 : la machine à portraits « 100 % personnalisé » ; tout le monde reçoit le même ticket ; Forer 1948, 4,3/5)
 - Biais d'optimisme (`biais-optimisme-3d/`, 05–06/12 : « 90 % de pluie », il repousse le parapluie, le nuage saute au-dessus de lui ; futurs mariés « 1 sur 2 » vs « eux : 0 % », Baker & Emery 1993)
+- Effet de cadrage (`effet-cadrage-3d/`, 07/12 : pupitre à deux boutons « 90 % SURVIE » / « 10 % MORTALITÉ », il tape sur la survie ; panneau de 100 patients qui tombe des cintres, le cadre pivote mais la grille reste la même ; McNeil et al. 1982, 424 médecins)
 
 ## Idées pour les prochaines vidéos (prendre la première non faite, sauf brief de l'utilisateur)
 5. ~~Biais du survivant~~ (fait le 01/12)
@@ -32,7 +33,7 @@
 7. ~~Aversion à la perte~~ (fait le 03/12)
 8. ~~Effet Barnum~~ (fait le 04/12)
 9. ~~Biais d'optimisme~~ (fait le 06/12)
-10. Effet de cadrage (même info, présentée autrement, autre décision)
+10. ~~Effet de cadrage~~ (fait le 07/12)
 11. Biais rétrospectif (« je le savais depuis le début »)
 12. Paradoxe du choix (trop d'options = paralysie)
 13. Biais du présent / procrastination (moi de demain s'en occupera)
