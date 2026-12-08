@@ -42,6 +42,7 @@ export type Scene3D = {
   fog?: [number, number];
   light: Light;
   node: React.ReactNode;
+  marks?: Record<string, V3>; // points nommés (têtes, objets) pour vérifier le cadrage (check-cams.ts)
 };
 
 /* Caméra : position, visée, focale et roulis de l'image courante, puis rendu WebGL. Dernier enfant du canvas. */

@@ -66,7 +66,7 @@ export const Room: React.FC<{ w: number; d: number; h: number; floor: string; wa
     <Floor color={floor} size={Math.max(w, d) * 3} />
     {planks
       ? Array.from({ length: Math.round((w * 3) / 0.25) }, (_, i) => (
-          <mesh key={i} geometry={G.box} material={mat('#000000')} position={[-w * 1.5 + i * 0.25, 0.0005, 0]} scale={[0.004, 0.001, d * 3]} userData={{ noShadow: true }} />
+          <mesh key={i} geometry={G.box} material={mat('#' + new THREE.Color(floor).multiplyScalar(0.84).getHexString())} position={[-w * 1.5 + i * 0.25, 0.0005, 0]} scale={[0.004, 0.001, d * 3]} userData={{ noShadow: true }} />
         ))
       : null}
     <Wall color={wall} w={w} h={h} position={[0, 0, -d / 2]} />

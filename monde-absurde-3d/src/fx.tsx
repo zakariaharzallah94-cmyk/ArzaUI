@@ -27,7 +27,16 @@ export const Pouf: React.FC<{ t: number; t0: number; at: V3; size: number; n?: n
     const fade = 1 - ease.inOut(win(k, 0.35 + 0.2 * h, 1));
     const sc = s * (0.075 + 0.055 * h) * grow * fade;
     if (sc <= 0.0001) continue;
-    puffs.push(<mesh key={i} geometry={G.sphereLo} material={mat(i % 3 === 0 ? PUFF_B : PUFF_A, { rough: 0.9 })} position={[at[0] + r * Math.cos(a), at[1] + y, at[2] + r * Math.sin(a)]} scale={sc} />);
+    /* une bouffée = trois boules qui se chevauchent : silhouette de nuage de dessin animé, pas de « boule de neige » */
+    const m = mat(i % 3 === 0 ? PUFF_B : PUFF_A, { rough: 0.9 });
+    const b = hash(i * 2.9 + seed);
+    puffs.push(
+      <group key={i} position={[at[0] + r * Math.cos(a), at[1] + y, at[2] + r * Math.sin(a)]} scale={sc}>
+        <mesh geometry={G.sphereLo} material={m} />
+        <mesh geometry={G.sphereLo} material={m} position={[0.62 * Math.cos(a + 1.6 + b), 0.38 + 0.2 * b, 0.62 * Math.sin(a + 1.6 + b)]} scale={0.68} />
+        <mesh geometry={G.sphereLo} material={m} position={[0.6 * Math.cos(a - 1.7 - b), -0.18, 0.6 * Math.sin(a - 1.7 - b)]} scale={0.55} />
+      </group>,
+    );
   }
   /* Bouffée centrale (éclate en premier) */
   const c = s * 0.2 * ease.out(win(k, 0, 0.14)) * (1 - ease.inOut(win(k, 0.1, 0.36)));

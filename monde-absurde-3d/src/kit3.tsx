@@ -82,7 +82,7 @@ export const shake = (c: Cam, t: number, t0: number, amp: number): Cam => {
 export const head = (size: number, look: HLook, position: V3 = [0, 0, 0], rotY = 0, pose: HPose = {}) => headOf(size, look, position, rotY, pose);
 
 /* Plan : raccourci pour construire la scène (lumière par défaut centrée sur le sujet). */
-export const scene = (o: { cam: Cam; focus: V3; range: number; bg: string; node: React.ReactNode; light?: Partial<Light> & { center?: V3; size?: number }; fog?: [number, number]; bokeh?: number }): Scene3D => ({
+export const scene = (o: { cam: Cam; focus: V3; range: number; bg: string; node: React.ReactNode; light?: Partial<Light> & { center?: V3; size?: number }; fog?: [number, number]; bokeh?: number; marks?: Record<string, V3> }): Scene3D => ({
   cam: o.cam,
   focus: o.focus,
   range: o.range,
@@ -91,6 +91,7 @@ export const scene = (o: { cam: Cam; focus: V3; range: number; bg: string; node:
   fog: o.fog,
   light: { center: o.light?.center ?? o.focus, size: o.light?.size ?? 3, ...o.light } as Light,
   node: o.node,
+  marks: o.marks,
 });
 
 /* Regard vers un point (yaw de la tête, en radians) depuis une position et une orientation de corps. */

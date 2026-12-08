@@ -19,7 +19,7 @@ import type { Scene3D } from './World';
 /* ---------------------------------------------------------------- décors -- */
 
 /* Trottoir devant une vitrine (P2) : mur pastel, vitrine, porte, jardinière, canette pour l'échelle. */
-const ShopFront: React.FC = () => (
+export const ShopFront: React.FC = () => (
   <group>
     <Floor color="#efe4d6" size={30} />
     <mesh geometry={G.box} material={mat('#d9cbb8')} position={[0, 0.006, 1.8]} scale={[30, 0.012, 0.25]} />
@@ -69,7 +69,7 @@ const Toise: React.FC<{ position: V3 }> = ({ position }) => {
 };
 
 /* Plan texturé mat (peu lumineux) : toise, affiches. */
-const TexPlane: React.FC<{ w: number; h: number; draw: Draw; k: string; glow?: number; res?: number }> = ({ w, h, draw, k, glow = 0, res = 512 }) => {
+export const TexPlane: React.FC<{ w: number; h: number; draw: Draw; k: string; glow?: number; res?: number }> = ({ w, h, draw, k, glow = 0, res = 512 }) => {
   const H = Math.round((res * h) / w);
   const tex = useTex(res, H, draw, k);
   const m = React.useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: new THREE.Color('#ffffff'), emissiveMap: tex, emissiveIntensity: glow }), [tex, glow]);
@@ -270,7 +270,7 @@ const P2 = (st: ShotTime): Scene3D => {
 
 /* P3 · Devant le café : des gens de toutes les tailles passent ; à la terrasse, un monsieur grand comme une tasse.
  * Plan large sur la foule, puis la caméra plonge vers la table. */
-const P3_PEOPLE: { x: number; z: number; s: number; dir: number; seed: number }[] = [
+export const P3_PEOPLE: { x: number; z: number; s: number; dir: number; seed: number }[] = [
   { x: -0.95, z: -0.55, s: 1.8, dir: 1, seed: 21 },
   { x: 0.85, z: -0.2, s: 1.62, dir: -1, seed: 22 },
   { x: -0.35, z: 0.2, s: 1.15, dir: 1, seed: 23 },
@@ -278,7 +278,7 @@ const P3_PEOPLE: { x: number; z: number; s: number; dir: number; seed: number }[
   { x: -0.7, z: 0.78, s: 0.4, dir: 1, seed: 25 },
   { x: 0.18, z: 1.0, s: 0.22, dir: -1, seed: 26 },
 ];
-const TABLE: V3 = [0.42, 0, 1.75];
+export const TABLE: V3 = [0.42, 0, 1.75];
 const P3 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const top = TABLE[1] + 0.74;

@@ -507,8 +507,8 @@ export const Shoebox: React.FC<{ L: number; position?: V3; rotY?: number; t: num
       <mesh geometry={G.box} material={mat('#f08a5d', { rough: 0.85 })} position={[0, 0.17, 0]} scale={[1, 0.34, 0.55]} />
       <mesh geometry={G.plane} material={fm} position={[0, 0.17, 0.2751]} scale={[1, 0.34, 1]} />
       <mesh geometry={G.box} material={mat('#e07446', { rough: 0.85 })} position={[0, 0.355, 0]} scale={[1.03, 0.05, 0.58]} />
-      <Label lines={["CABINET D'AVOCATS"]} w={0.78} h={0.11} position={[0, 0.455, 0.08]} rotation={[-0.15, 0, 0]} bg="#191427" fg="#ffd166" border="#ffd166" res={1024} />
-      {[-0.3, 0.3].map((x) => (
+      <Label lines={['CABINET', "D'AVOCATS"]} w={0.46} h={0.2} position={[0, 0.5, 0.08]} rotation={[-0.15, 0, 0]} bg="#191427" fg="#ffd166" border="#ffd166" res={1024} />
+      {[-0.17, 0.17].map((x) => (
         <mesh key={x} geometry={G.cylLo} material={mat('#191427')} position={[x, 0.39, 0.08]} scale={[0.006, 0.05, 0.006]} />
       ))}
     </group>
@@ -689,14 +689,14 @@ export const Rail: React.FC<{ w: number; h: number; position?: V3; rotY?: number
 );
 
 /* Portant de vêtements avec étiquettes de taille. */
-export const Rack: React.FC<{ s: number; position?: V3; rotY?: number; items: { size: string; scale: number; color: string }[]; t: number; swing?: number }> = ({ s, position, rotY = 0, items, t, swing = 0 }) => (
+export const Rack: React.FC<{ s: number; position?: V3; rotY?: number; items: { size: string; scale: number; color: string }[]; t: number; swing?: number; xs?: number[] }> = ({ s, position, rotY = 0, items, t, swing = 0, xs }) => (
   <group position={position} rotation={[0, rotY, 0]} scale={s}>
     {[-0.8, 0.8].map((x) => (
       <mesh key={x} geometry={G.cylLo} material={mat('#c9c3dc', { metal: 0.6, rough: 0.3 })} position={[x, 0.8, 0]} scale={[0.025, 1.6, 0.025]} />
     ))}
     <mesh geometry={G.cylLo} material={mat('#c9c3dc', { metal: 0.6, rough: 0.3 })} position={[0, 1.6, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.022, 1.62, 0.022]} />
     {items.map((it, i) => {
-      const x = -0.6 + (1.2 * i) / Math.max(1, items.length - 1);
+      const x = xs?.[i] ?? -0.6 + (1.2 * i) / Math.max(1, items.length - 1);
       const a = swing * 0.12 * Math.sin(t * 7 + i) * Math.exp(-2 * t);
       return (
         <group key={i} position={[x, 1.6, 0]} rotation={[0, 0, a]}>
@@ -707,9 +707,9 @@ export const Rack: React.FC<{ s: number; position?: V3; rotY?: number; items: { 
               <mesh key={sx} geometry={G.rbox} material={mat(it.color)} position={[sx * 0.22, -0.1, 0]} rotation={[0, 0, sx * 0.7]} scale={[0.12, 0.2, 0.05]} />
             ))}
           </group>
-          {/* Étiquette de taille, bien lisible, qui pend devant le vêtement */}
-          <mesh geometry={G.cylLo} material={mat('#fbf8f2')} position={[0.09, -0.15, 0.04]} scale={[0.003, 0.12, 0.003]} />
-          <Label lines={[it.size]} w={0.26 + 0.035 * Math.max(0, it.size.length - 3)} h={0.15} position={[0.09, -0.27, 0.05]} bg="#fbf8f2" fg="#ff3347" border="#ff3347" res={512} />
+          {/* Étiquette de taille, bien lisible, qui pend devant le vêtement (centrée sur le cintre) */}
+          <mesh geometry={G.cylLo} material={mat('#fbf8f2')} position={[0, -0.13, 0.05]} scale={[0.003, 0.2, 0.003]} />
+          <Label lines={[it.size]} w={0.22 + 0.03 * Math.max(0, it.size.length - 3)} h={0.13} position={[0, -0.27, 0.055]} bg="#fbf8f2" fg="#ff3347" border="#ff3347" res={512} />
         </group>
       );
     })}
