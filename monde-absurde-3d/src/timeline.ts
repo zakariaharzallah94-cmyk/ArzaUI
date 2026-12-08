@@ -1,4 +1,5 @@
 import data from './shots.json';
+import voice from './voice.json';
 
 /*
  * « Monde absurde » : chaque mensonge te fait rétrécir. 56 plans fixés par le brief (durées en images à 30 i/s),
@@ -41,3 +42,21 @@ export const shotAt = (vf: number): ShotTime => {
   const dur = SHOTS[i].dur;
   return { i, id: SHOTS[i].id, f, dur, t: f / FPS, u: dur > 1 ? f / (dur - 1) : 0 };
 };
+
+/* -------------------------------------------------------------------------- */
+/*  Voix (plan.py) : répliques, mots, groupes de sous-titres                    */
+/* -------------------------------------------------------------------------- */
+
+export type VWord = { w: string; key: boolean; from: number; to: number };
+export type VLine = { id: string; who: string; shot: string; from: number; to: number; words: VWord[] };
+export const LINES: Record<string, VLine> = Object.fromEntries((voice.lines as VLine[]).map((l) => [l.id, l]));
+export type VChunk = { from: number; to: number; line: string; who: string; words: { w: string; key: boolean; at: number }[] };
+export const CHUNKS: VChunk[] = voice.chunks as VChunk[];
+
+/* Secondes, dans le plan `st`, du début / de la fin d'une réplique, ou du début de son k-ième mot. */
+export const tl = (st: ShotTime, id: string) => (LINES[id].from - START[st.i]) / FPS;
+export const tle = (st: ShotTime, id: string) => (LINES[id].to - START[st.i]) / FPS;
+export const tw = (st: ShotTime, id: string, k: number) => (LINES[id].words[k].from - START[st.i]) / FPS;
+
+/* Coupes (début de chaque plan) : un souffle très léger sur chacune. */
+export const CUTS = START.slice();

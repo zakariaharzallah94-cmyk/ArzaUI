@@ -1,0 +1,2478 @@
+{
+ "duration": 1920,
+ "lines": [
+  {
+   "id": "k1",
+   "who": "K",
+   "shot": "P1",
+   "from": 3,
+   "to": 13,
+   "words": [
+    {
+     "w": "« PROMIS. »",
+     "key": true,
+     "from": 3,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "who": "N",
+   "shot": "P1",
+   "from": 15,
+   "to": 28,
+   "words": [
+    {
+     "w": "IMAGINE…",
+     "key": false,
+     "from": 15,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "who": "N",
+   "shot": "P2",
+   "from": 35,
+   "to": 62,
+   "words": [
+    {
+     "w": "CHAQUE",
+     "key": false,
+     "from": 35,
+     "to": 43
+    },
+    {
+     "w": "MENSONGE…",
+     "key": true,
+     "from": 43,
+     "to": 58
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "who": "N",
+   "shot": "P2",
+   "from": 64,
+   "to": 96,
+   "words": [
+    {
+     "w": "TE",
+     "key": false,
+     "from": 64,
+     "to": 66
+    },
+    {
+     "w": "FAIT",
+     "key": false,
+     "from": 66,
+     "to": 73
+    },
+    {
+     "w": "RÉTRÉCIR.",
+     "key": true,
+     "from": 73,
+     "to": 94
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "who": "L",
+   "shot": "P4",
+   "from": 113,
+   "to": 124,
+   "words": [
+    {
+     "w": "« TADAA ! »",
+     "key": false,
+     "from": 113,
+     "to": 124
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "who": "N",
+   "shot": "P4",
+   "from": 129,
+   "to": 159,
+   "words": [
+    {
+     "w": "UN",
+     "key": false,
+     "from": 129,
+     "to": 133
+    },
+    {
+     "w": "PETIT",
+     "key": false,
+     "from": 133,
+     "to": 140
+    },
+    {
+     "w": "MENSONGE ?",
+     "key": true,
+     "from": 140,
+     "to": 156
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "who": "K",
+   "shot": "P6",
+   "from": 171,
+   "to": 182,
+   "words": [
+    {
+     "w": "« J'ADORE. »",
+     "key": false,
+     "from": 171,
+     "to": 182
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "who": "N",
+   "shot": "P6",
+   "from": 186,
+   "to": 212,
+   "words": [
+    {
+     "w": "QUELQUES",
+     "key": false,
+     "from": 186,
+     "to": 193
+    },
+    {
+     "w": "CENTIMÈTRES.",
+     "key": true,
+     "from": 193,
+     "to": 213
+    }
+   ]
+  },
+  {
+   "id": "k3",
+   "who": "K",
+   "shot": "P7",
+   "from": 218,
+   "to": 243,
+   "words": [
+    {
+     "w": "« J'SUIS",
+     "key": false,
+     "from": 218,
+     "to": 228
+    },
+    {
+     "w": "EN",
+     "key": false,
+     "from": 228,
+     "to": 233
+    },
+    {
+     "w": "ROUTE ! »",
+     "key": true,
+     "from": 233,
+     "to": 243
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "who": "E",
+   "shot": "P8",
+   "from": 250,
+   "to": 266,
+   "words": [
+    {
+     "w": "« C'EST",
+     "key": false,
+     "from": 250,
+     "to": 256
+    },
+    {
+     "w": "PAS",
+     "key": false,
+     "from": 256,
+     "to": 261
+    },
+    {
+     "w": "MOI. »",
+     "key": true,
+     "from": 261,
+     "to": 266
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "who": "M",
+   "shot": "P9",
+   "from": 280,
+   "to": 294,
+   "words": [
+    {
+     "w": "« LUCAS ? »",
+     "key": false,
+     "from": 280,
+     "to": 290
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "who": "N",
+   "shot": "P9",
+   "from": 299,
+   "to": 337,
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "from": 298,
+     "to": 301
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 301,
+     "to": 304
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "from": 304,
+     "to": 309
+    },
+    {
+     "w": "GROS",
+     "key": true,
+     "from": 309,
+     "to": 315
+    },
+    {
+     "w": "MENSONGE",
+     "key": true,
+     "from": 315,
+     "to": 328
+    },
+    {
+     "w": "DU",
+     "key": false,
+     "from": 328,
+     "to": 332
+    },
+    {
+     "w": "MONDE…",
+     "key": false,
+     "from": 332,
+     "to": 336
+    }
+   ]
+  },
+  {
+   "id": "k4",
+   "who": "T",
+   "shot": "P12",
+   "from": 375,
+   "to": 383,
+   "words": [
+    {
+     "w": "« ALLÔ ? »",
+     "key": false,
+     "from": 375,
+     "to": 382
+    }
+   ]
+  },
+  {
+   "id": "k5",
+   "who": "T",
+   "shot": "P13",
+   "from": 416,
+   "to": 432,
+   "words": [
+    {
+     "w": "« AÏE",
+     "key": false,
+     "from": 416,
+     "to": 421
+    },
+    {
+     "w": "AÏE ! »",
+     "key": false,
+     "from": 421,
+     "to": 427
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "who": "N",
+   "shot": "P14",
+   "from": 432,
+   "to": 475,
+   "words": [
+    {
+     "w": "ALORS",
+     "key": false,
+     "from": 432,
+     "to": 438
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "from": 438,
+     "to": 444
+    },
+    {
+     "w": "GENS",
+     "key": false,
+     "from": 444,
+     "to": 450
+    },
+    {
+     "w": "SE",
+     "key": false,
+     "from": 450,
+     "to": 455
+    },
+    {
+     "w": "SONT",
+     "key": false,
+     "from": 455,
+     "to": 460
+    },
+    {
+     "w": "ADAPTÉS.",
+     "key": true,
+     "from": 460,
+     "to": 474
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "who": "N",
+   "shot": "P16",
+   "from": 491,
+   "to": 547,
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "from": 491,
+     "to": 495
+    },
+    {
+     "w": "POLITICIENS ?",
+     "key": true,
+     "from": 495,
+     "to": 516
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "from": 520,
+     "to": 522
+    },
+    {
+     "w": "PERSONNE",
+     "key": false,
+     "from": 522,
+     "to": 534
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "from": 534,
+     "to": 541
+    },
+    {
+     "w": "VOIT.",
+     "key": false,
+     "from": 541,
+     "to": 546
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "who": "N",
+   "shot": "P18",
+   "from": 552,
+   "to": 604,
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "from": 552,
+     "to": 557
+    },
+    {
+     "w": "VENDEURS",
+     "key": true,
+     "from": 557,
+     "to": 569
+    },
+    {
+     "w": "DE",
+     "key": true,
+     "from": 569,
+     "to": 572
+    },
+    {
+     "w": "VOITURES,",
+     "key": true,
+     "from": 572,
+     "to": 584
+    },
+    {
+     "w": "N'EN",
+     "key": false,
+     "from": 584,
+     "to": 589
+    },
+    {
+     "w": "PARLONS",
+     "key": false,
+     "from": 589,
+     "to": 599
+    },
+    {
+     "w": "PAS.",
+     "key": false,
+     "from": 599,
+     "to": 604
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "who": "B",
+   "shot": "P19",
+   "from": 605,
+   "to": 618,
+   "words": [
+    {
+     "w": "« ÇA",
+     "key": false,
+     "from": 605,
+     "to": 611
+    },
+    {
+     "w": "VA ? »",
+     "key": false,
+     "from": 611,
+     "to": 615
+    }
+   ]
+  },
+  {
+   "id": "o1",
+   "who": "*",
+   "shot": "P20",
+   "from": 633,
+   "to": 646,
+   "words": [
+    {
+     "w": "« ÇA",
+     "key": false,
+     "from": 633,
+     "to": 639
+    },
+    {
+     "w": "VA ! »",
+     "key": true,
+     "from": 639,
+     "to": 646
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "who": "A",
+   "shot": "P21",
+   "from": 667,
+   "to": 695,
+   "words": [
+    {
+     "w": "« JE",
+     "key": false,
+     "from": 667,
+     "to": 673
+    },
+    {
+     "w": "SUIS",
+     "key": false,
+     "from": 673,
+     "to": 680
+    },
+    {
+     "w": "INNOCENT. »",
+     "key": true,
+     "from": 680,
+     "to": 688
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "who": "N",
+   "shot": "P22",
+   "from": 708,
+   "to": 756,
+   "words": [
+    {
+     "w": "AU",
+     "key": false,
+     "from": 708,
+     "to": 714
+    },
+    {
+     "w": "TRIBUNAL,",
+     "key": true,
+     "from": 714,
+     "to": 732
+    },
+    {
+     "w": "C'EST",
+     "key": false,
+     "from": 732,
+     "to": 742
+    },
+    {
+     "w": "RAPIDE.",
+     "key": false,
+     "from": 742,
+     "to": 756
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "who": "N",
+   "shot": "P23",
+   "from": 757,
+   "to": 831,
+   "words": [
+    {
+     "w": "SUR",
+     "key": false,
+     "from": 757,
+     "to": 762
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "from": 762,
+     "to": 767
+    },
+    {
+     "w": "APPLIS,",
+     "key": false,
+     "from": 767,
+     "to": 778
+    },
+    {
+     "w": "LA",
+     "key": false,
+     "from": 785,
+     "to": 790
+    },
+    {
+     "w": "TAILLE,",
+     "key": true,
+     "from": 790,
+     "to": 802
+    },
+    {
+     "w": "ÇA",
+     "key": false,
+     "from": 806,
+     "to": 810
+    },
+    {
+     "w": "VEUT",
+     "key": false,
+     "from": 810,
+     "to": 814
+    },
+    {
+     "w": "TOUT",
+     "key": false,
+     "from": 814,
+     "to": 818
+    },
+    {
+     "w": "DIRE.",
+     "key": false,
+     "from": 818,
+     "to": 826
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "who": "N",
+   "shot": "P25",
+   "from": 833,
+   "to": 901,
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "from": 833,
+     "to": 838
+    },
+    {
+     "w": "MENTEURS",
+     "key": false,
+     "from": 838,
+     "to": 852
+    },
+    {
+     "w": "ONT",
+     "key": false,
+     "from": 852,
+     "to": 857
+    },
+    {
+     "w": "DÛ",
+     "key": false,
+     "from": 857,
+     "to": 862
+    },
+    {
+     "w": "TROUVER",
+     "key": false,
+     "from": 862,
+     "to": 873
+    },
+    {
+     "w": "D'AUTRES",
+     "key": false,
+     "from": 873,
+     "to": 885
+    },
+    {
+     "w": "TRANSPORTS.",
+     "key": true,
+     "from": 885,
+     "to": 901
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "who": "*T",
+   "shot": "P27",
+   "from": 911,
+   "to": 921,
+   "words": [
+    {
+     "w": "« AAAAH ! »",
+     "key": false,
+     "from": 911,
+     "to": 921
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "who": "t",
+   "shot": "P28",
+   "from": 934,
+   "to": 946,
+   "words": [
+    {
+     "w": "« VITE ! »",
+     "key": false,
+     "from": 934,
+     "to": 946
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "who": "t",
+   "shot": "P29",
+   "from": 973,
+   "to": 986,
+   "words": [
+    {
+     "w": "« ENTREZ ! »",
+     "key": false,
+     "from": 973,
+     "to": 985
+    }
+   ]
+  },
+  {
+   "id": "y1",
+   "who": "Y",
+   "shot": "P30",
+   "from": 994,
+   "to": 1006,
+   "words": [
+    {
+     "w": "« PAS",
+     "key": false,
+     "from": 994,
+     "to": 1000
+    },
+    {
+     "w": "MOI ! »",
+     "key": true,
+     "from": 1000,
+     "to": 1006
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "who": "L",
+   "shot": "P31",
+   "from": 1021,
+   "to": 1050,
+   "words": [
+    {
+     "w": "« J'ADORE",
+     "key": false,
+     "from": 1021,
+     "to": 1033
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 1033,
+     "to": 1038
+    },
+    {
+     "w": "CADEAU ! »",
+     "key": true,
+     "from": 1038,
+     "to": 1050
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "who": "N",
+   "shot": "P33",
+   "from": 1082,
+   "to": 1152,
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "from": 1082,
+     "to": 1086
+    },
+    {
+     "w": "PUIS",
+     "key": false,
+     "from": 1086,
+     "to": 1093
+    },
+    {
+     "w": "IL",
+     "key": false,
+     "from": 1093,
+     "to": 1102
+    },
+    {
+     "w": "Y",
+     "key": false,
+     "from": 1102,
+     "to": 1108
+    },
+    {
+     "w": "A",
+     "key": false,
+     "from": 1108,
+     "to": 1111
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 1111,
+     "to": 1118
+    },
+    {
+     "w": "JOUR",
+     "key": false,
+     "from": 1118,
+     "to": 1123
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 1123,
+     "to": 1128
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "from": 1128,
+     "to": 1143
+    },
+    {
+     "w": "DANGEREUX",
+     "key": true,
+     "from": 1143,
+     "to": 1144
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "from": 1144,
+     "to": 1147
+    },
+    {
+     "w": "L'ANNÉE.",
+     "key": false,
+     "from": 1147,
+     "to": 1152
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "who": "R",
+   "shot": "P36",
+   "from": 1197,
+   "to": 1251,
+   "words": [
+    {
+     "w": "« LES",
+     "key": false,
+     "from": 1197,
+     "to": 1199
+    },
+    {
+     "w": "AUTORITÉS",
+     "key": false,
+     "from": 1199,
+     "to": 1213
+    },
+    {
+     "w": "DEMANDENT",
+     "key": false,
+     "from": 1213,
+     "to": 1223
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "from": 1223,
+     "to": 1225
+    },
+    {
+     "w": "NE",
+     "key": false,
+     "from": 1225,
+     "to": 1226
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "from": 1226,
+     "to": 1232
+    },
+    {
+     "w": "FAIRE",
+     "key": false,
+     "from": 1232,
+     "to": 1237
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "from": 1237,
+     "to": 1241
+    },
+    {
+     "w": "BLAGUES. »",
+     "key": true,
+     "from": 1241,
+     "to": 1250
+    }
+   ]
+  },
+  {
+   "id": "n14",
+   "who": "N",
+   "shot": "P40",
+   "from": 1307,
+   "to": 1344,
+   "words": [
+    {
+     "w": "MAIS",
+     "key": false,
+     "from": 1307,
+     "to": 1318
+    },
+    {
+     "w": "UN",
+     "key": false,
+     "from": 1318,
+     "to": 1324
+    },
+    {
+     "w": "HOMME,",
+     "key": false,
+     "from": 1324,
+     "to": 1336
+    },
+    {
+     "w": "LUI,",
+     "key": false,
+     "from": 1336,
+     "to": 1344
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "who": "N",
+   "shot": "P41",
+   "from": 1344,
+   "to": 1401,
+   "words": [
+    {
+     "w": "N'A",
+     "key": false,
+     "from": 1344,
+     "to": 1349
+    },
+    {
+     "w": "JAMAIS",
+     "key": false,
+     "from": 1349,
+     "to": 1360
+    },
+    {
+     "w": "PERDU",
+     "key": false,
+     "from": 1360,
+     "to": 1370
+    },
+    {
+     "w": "UN",
+     "key": false,
+     "from": 1370,
+     "to": 1375
+    },
+    {
+     "w": "SEUL",
+     "key": false,
+     "from": 1375,
+     "to": 1383
+    },
+    {
+     "w": "CENTIMÈTRE.",
+     "key": true,
+     "from": 1383,
+     "to": 1401
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "who": "N",
+   "shot": "P42",
+   "from": 1403,
+   "to": 1420,
+   "words": [
+    {
+     "w": "GÉRARD.",
+     "key": true,
+     "from": 1403,
+     "to": 1418
+    }
+   ]
+  },
+  {
+   "id": "n17",
+   "who": "N",
+   "shot": "P43",
+   "from": 1428,
+   "to": 1464,
+   "words": [
+    {
+     "w": "L'HOMME",
+     "key": false,
+     "from": 1428,
+     "to": 1436
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 1436,
+     "to": 1439
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "from": 1439,
+     "to": 1445
+    },
+    {
+     "w": "HONNÊTE",
+     "key": true,
+     "from": 1445,
+     "to": 1454
+    },
+    {
+     "w": "DU",
+     "key": false,
+     "from": 1454,
+     "to": 1458
+    },
+    {
+     "w": "MONDE.",
+     "key": false,
+     "from": 1458,
+     "to": 1464
+    }
+   ]
+  },
+  {
+   "id": "ch",
+   "who": "*",
+   "shot": "P44",
+   "from": 1469,
+   "to": 1518,
+   "words": [
+    {
+     "w": "« GÉRARD !",
+     "key": true,
+     "from": 1469,
+     "to": 1493
+    },
+    {
+     "w": "GÉRARD ! »",
+     "key": true,
+     "from": 1493,
+     "to": 1518
+    }
+   ]
+  },
+  {
+   "id": "j1",
+   "who": "J",
+   "shot": "P47",
+   "from": 1559,
+   "to": 1587,
+   "words": [
+    {
+     "w": "« VOUS",
+     "key": false,
+     "from": 1559,
+     "to": 1565
+    },
+    {
+     "w": "AVEZ",
+     "key": false,
+     "from": 1565,
+     "to": 1572
+    },
+    {
+     "w": "DÉJÀ",
+     "key": false,
+     "from": 1572,
+     "to": 1579
+    },
+    {
+     "w": "MENTI ? »",
+     "key": true,
+     "from": 1579,
+     "to": 1587
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "who": "G",
+   "shot": "P48",
+   "from": 1591,
+   "to": 1609,
+   "words": [
+    {
+     "w": "« JAMAIS. »",
+     "key": true,
+     "from": 1591,
+     "to": 1609
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "who": "*",
+   "shot": "P49",
+   "from": 1621,
+   "to": 1670,
+   "words": [
+    {
+     "w": "« GÉRARD !",
+     "key": true,
+     "from": 1621,
+     "to": 1645
+    },
+    {
+     "w": "GÉRARD ! »",
+     "key": true,
+     "from": 1645,
+     "to": 1670
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "who": "t",
+   "shot": "P52",
+   "from": 1723,
+   "to": 1732,
+   "words": [
+    {
+     "w": "« PFIOU… »",
+     "key": false,
+     "from": 1723,
+     "to": 1732
+    }
+   ]
+  },
+  {
+   "id": "n18",
+   "who": "N",
+   "shot": "P53",
+   "from": 1742,
+   "to": 1780,
+   "words": [
+    {
+     "w": "GÉRARD",
+     "key": false,
+     "from": 1742,
+     "to": 1757
+    },
+    {
+     "w": "A",
+     "key": false,
+     "from": 1757,
+     "to": 1762
+    },
+    {
+     "w": "JAMAIS",
+     "key": true,
+     "from": 1762,
+     "to": 1767
+    },
+    {
+     "w": "MENTI…",
+     "key": false,
+     "from": 1767,
+     "to": 1780
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "who": "*T",
+   "shot": "P54",
+   "from": 1794,
+   "to": 1814,
+   "words": [
+    {
+     "w": "« OUAIS ! »",
+     "key": false,
+     "from": 1794,
+     "to": 1814
+    }
+   ]
+  },
+  {
+   "id": "n19",
+   "who": "N",
+   "shot": "P55",
+   "from": 1815,
+   "to": 1859,
+   "words": [
+    {
+     "w": "PARCE",
+     "key": false,
+     "from": 1815,
+     "to": 1819
+    },
+    {
+     "w": "QUE",
+     "key": false,
+     "from": 1819,
+     "to": 1825
+    },
+    {
+     "w": "GÉRARD",
+     "key": false,
+     "from": 1825,
+     "to": 1838
+    },
+    {
+     "w": "EXISTE",
+     "key": true,
+     "from": 1838,
+     "to": 1849
+    },
+    {
+     "w": "PAS.",
+     "key": true,
+     "from": 1849,
+     "to": 1858
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "from": 2,
+   "to": 13,
+   "line": "k1",
+   "who": "K",
+   "words": [
+    {
+     "w": "« PROMIS. »",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 14,
+   "to": 33,
+   "line": "n1",
+   "who": "N",
+   "words": [
+    {
+     "w": "IMAGINE…",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 34,
+   "to": 62,
+   "line": "n2",
+   "who": "N",
+   "words": [
+    {
+     "w": "CHAQUE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "MENSONGE…",
+     "key": true,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 63,
+   "to": 103,
+   "line": "n3",
+   "who": "N",
+   "words": [
+    {
+     "w": "TE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "FAIT",
+     "key": false,
+     "at": 3
+    },
+    {
+     "w": "RÉTRÉCIR.",
+     "key": true,
+     "at": 10
+    }
+   ]
+  },
+  {
+   "from": 112,
+   "to": 127,
+   "line": "l1",
+   "who": "L",
+   "words": [
+    {
+     "w": "« TADAA ! »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 128,
+   "to": 165,
+   "line": "n4",
+   "who": "N",
+   "words": [
+    {
+     "w": "UN",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PETIT",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "MENSONGE ?",
+     "key": true,
+     "at": 12
+    }
+   ]
+  },
+  {
+   "from": 170,
+   "to": 184,
+   "line": "k2",
+   "who": "K",
+   "words": [
+    {
+     "w": "« J'ADORE. »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 185,
+   "to": 216,
+   "line": "n5",
+   "who": "N",
+   "words": [
+    {
+     "w": "QUELQUES",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "CENTIMÈTRES.",
+     "key": true,
+     "at": 8
+    }
+   ]
+  },
+  {
+   "from": 217,
+   "to": 248,
+   "line": "k3",
+   "who": "K",
+   "words": [
+    {
+     "w": "« J'SUIS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "EN",
+     "key": false,
+     "at": 11
+    },
+    {
+     "w": "ROUTE ! »",
+     "key": true,
+     "at": 16
+    }
+   ]
+  },
+  {
+   "from": 249,
+   "to": 275,
+   "line": "c1",
+   "who": "E",
+   "words": [
+    {
+     "w": "« C'EST",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PAS",
+     "key": false,
+     "at": 7
+    },
+    {
+     "w": "MOI. »",
+     "key": true,
+     "at": 12
+    }
+   ]
+  },
+  {
+   "from": 279,
+   "to": 297,
+   "line": "m1",
+   "who": "M",
+   "words": [
+    {
+     "w": "« LUCAS ? »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 297,
+   "to": 308,
+   "line": "n6",
+   "who": "N",
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 4
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "from": 308,
+   "to": 331,
+   "line": "n6",
+   "who": "N",
+   "words": [
+    {
+     "w": "GROS",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "MENSONGE",
+     "key": true,
+     "at": 7
+    },
+    {
+     "w": "DU",
+     "key": false,
+     "at": 20
+    }
+   ]
+  },
+  {
+   "from": 331,
+   "to": 345,
+   "line": "n6",
+   "who": "N",
+   "words": [
+    {
+     "w": "MONDE…",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 374,
+   "to": 391,
+   "line": "k4",
+   "who": "T",
+   "words": [
+    {
+     "w": "« ALLÔ ? »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 415,
+   "to": 430,
+   "line": "k5",
+   "who": "T",
+   "words": [
+    {
+     "w": "« AÏE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "AÏE ! »",
+     "key": false,
+     "at": 6
+    }
+   ]
+  },
+  {
+   "from": 431,
+   "to": 449,
+   "line": "n7",
+   "who": "N",
+   "words": [
+    {
+     "w": "ALORS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "at": 7
+    },
+    {
+     "w": "GENS",
+     "key": false,
+     "at": 13
+    }
+   ]
+  },
+  {
+   "from": 449,
+   "to": 483,
+   "line": "n7",
+   "who": "N",
+   "words": [
+    {
+     "w": "SE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "SONT",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "ADAPTÉS.",
+     "key": true,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 490,
+   "to": 519,
+   "line": "n8",
+   "who": "N",
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "POLITICIENS ?",
+     "key": true,
+     "at": 5
+    }
+   ]
+  },
+  {
+   "from": 519,
+   "to": 540,
+   "line": "n8",
+   "who": "N",
+   "words": [
+    {
+     "w": "PLUS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PERSONNE",
+     "key": false,
+     "at": 3
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "at": 15
+    }
+   ]
+  },
+  {
+   "from": 540,
+   "to": 550,
+   "line": "n8",
+   "who": "N",
+   "words": [
+    {
+     "w": "VOIT.",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 551,
+   "to": 583,
+   "line": "n9",
+   "who": "N",
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "VENDEURS",
+     "key": true,
+     "at": 6
+    },
+    {
+     "w": "DE",
+     "key": true,
+     "at": 18
+    },
+    {
+     "w": "VOITURES,",
+     "key": true,
+     "at": 21
+    }
+   ]
+  },
+  {
+   "from": 583,
+   "to": 603,
+   "line": "n9",
+   "who": "N",
+   "words": [
+    {
+     "w": "N'EN",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PARLONS",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "PAS.",
+     "key": false,
+     "at": 16
+    }
+   ]
+  },
+  {
+   "from": 604,
+   "to": 624,
+   "line": "b1",
+   "who": "B",
+   "words": [
+    {
+     "w": "« ÇA",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "VA ? »",
+     "key": false,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "from": 632,
+   "to": 655,
+   "line": "o1",
+   "who": "*",
+   "words": [
+    {
+     "w": "« ÇA",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "VA ! »",
+     "key": true,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "from": 666,
+   "to": 697,
+   "line": "a1",
+   "who": "A",
+   "words": [
+    {
+     "w": "« JE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "SUIS",
+     "key": false,
+     "at": 7
+    },
+    {
+     "w": "INNOCENT. »",
+     "key": true,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 707,
+   "to": 731,
+   "line": "n10",
+   "who": "N",
+   "words": [
+    {
+     "w": "AU",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TRIBUNAL,",
+     "key": true,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "from": 731,
+   "to": 755,
+   "line": "n10",
+   "who": "N",
+   "words": [
+    {
+     "w": "C'EST",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "RAPIDE.",
+     "key": false,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 756,
+   "to": 784,
+   "line": "n11",
+   "who": "N",
+   "words": [
+    {
+     "w": "SUR",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LES",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "APPLIS,",
+     "key": false,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 784,
+   "to": 805,
+   "line": "n11",
+   "who": "N",
+   "words": [
+    {
+     "w": "LA",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TAILLE,",
+     "key": true,
+     "at": 6
+    }
+   ]
+  },
+  {
+   "from": 805,
+   "to": 817,
+   "line": "n11",
+   "who": "N",
+   "words": [
+    {
+     "w": "ÇA",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "VEUT",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "TOUT",
+     "key": false,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 817,
+   "to": 831,
+   "line": "n11",
+   "who": "N",
+   "words": [
+    {
+     "w": "DIRE.",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 832,
+   "to": 856,
+   "line": "n12",
+   "who": "N",
+   "words": [
+    {
+     "w": "LES",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "MENTEURS",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "ONT",
+     "key": false,
+     "at": 20
+    }
+   ]
+  },
+  {
+   "from": 856,
+   "to": 884,
+   "line": "n12",
+   "who": "N",
+   "words": [
+    {
+     "w": "DÛ",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TROUVER",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "D'AUTRES",
+     "key": false,
+     "at": 17
+    }
+   ]
+  },
+  {
+   "from": 884,
+   "to": 909,
+   "line": "n12",
+   "who": "N",
+   "words": [
+    {
+     "w": "TRANSPORTS.",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 910,
+   "to": 930,
+   "line": "p1",
+   "who": "*T",
+   "words": [
+    {
+     "w": "« AAAAH ! »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 933,
+   "to": 955,
+   "line": "p2",
+   "who": "t",
+   "words": [
+    {
+     "w": "« VITE ! »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 972,
+   "to": 992,
+   "line": "p3",
+   "who": "t",
+   "words": [
+    {
+     "w": "« ENTREZ ! »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 993,
+   "to": 1015,
+   "line": "y1",
+   "who": "Y",
+   "words": [
+    {
+     "w": "« PAS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "MOI ! »",
+     "key": true,
+     "at": 7
+    }
+   ]
+  },
+  {
+   "from": 1020,
+   "to": 1059,
+   "line": "l2",
+   "who": "L",
+   "words": [
+    {
+     "w": "« J'ADORE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 13
+    },
+    {
+     "w": "CADEAU ! »",
+     "key": true,
+     "at": 18
+    }
+   ]
+  },
+  {
+   "from": 1081,
+   "to": 1101,
+   "line": "n13",
+   "who": "N",
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PUIS",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "IL",
+     "key": false,
+     "at": 12
+    }
+   ]
+  },
+  {
+   "from": 1101,
+   "to": 1117,
+   "line": "n13",
+   "who": "N",
+   "words": [
+    {
+     "w": "Y",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "A",
+     "key": false,
+     "at": 7
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 10
+    }
+   ]
+  },
+  {
+   "from": 1117,
+   "to": 1142,
+   "line": "n13",
+   "who": "N",
+   "words": [
+    {
+     "w": "JOUR",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 1142,
+   "to": 1161,
+   "line": "n13",
+   "who": "N",
+   "words": [
+    {
+     "w": "DANGEREUX",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "at": 2
+    },
+    {
+     "w": "L'ANNÉE.",
+     "key": false,
+     "at": 5
+    }
+   ]
+  },
+  {
+   "from": 1196,
+   "to": 1222,
+   "line": "r1",
+   "who": "R",
+   "words": [
+    {
+     "w": "« LES",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "AUTORITÉS",
+     "key": false,
+     "at": 3
+    },
+    {
+     "w": "DEMANDENT",
+     "key": false,
+     "at": 17
+    }
+   ]
+  },
+  {
+   "from": 1222,
+   "to": 1231,
+   "line": "r1",
+   "who": "R",
+   "words": [
+    {
+     "w": "DE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "NE",
+     "key": false,
+     "at": 3
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "from": 1231,
+   "to": 1259,
+   "line": "r1",
+   "who": "R",
+   "words": [
+    {
+     "w": "FAIRE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "BLAGUES. »",
+     "key": true,
+     "at": 10
+    }
+   ]
+  },
+  {
+   "from": 1306,
+   "to": 1335,
+   "line": "n14",
+   "who": "N",
+   "words": [
+    {
+     "w": "MAIS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "UN",
+     "key": false,
+     "at": 12
+    },
+    {
+     "w": "HOMME,",
+     "key": false,
+     "at": 18
+    }
+   ]
+  },
+  {
+   "from": 1335,
+   "to": 1343,
+   "line": "n14",
+   "who": "N",
+   "words": [
+    {
+     "w": "LUI,",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1343,
+   "to": 1369,
+   "line": "n15",
+   "who": "N",
+   "words": [
+    {
+     "w": "N'A",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "JAMAIS",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "PERDU",
+     "key": false,
+     "at": 17
+    }
+   ]
+  },
+  {
+   "from": 1369,
+   "to": 1401,
+   "line": "n15",
+   "who": "N",
+   "words": [
+    {
+     "w": "UN",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "SEUL",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "CENTIMÈTRE.",
+     "key": true,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 1402,
+   "to": 1426,
+   "line": "n16",
+   "who": "N",
+   "words": [
+    {
+     "w": "GÉRARD.",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1427,
+   "to": 1444,
+   "line": "n17",
+   "who": "N",
+   "words": [
+    {
+     "w": "L'HOMME",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 9
+    },
+    {
+     "w": "PLUS",
+     "key": false,
+     "at": 12
+    }
+   ]
+  },
+  {
+   "from": 1444,
+   "to": 1467,
+   "line": "n17",
+   "who": "N",
+   "words": [
+    {
+     "w": "HONNÊTE",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "DU",
+     "key": false,
+     "at": 10
+    },
+    {
+     "w": "MONDE.",
+     "key": false,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 1468,
+   "to": 1527,
+   "line": "ch",
+   "who": "*",
+   "words": [
+    {
+     "w": "« GÉRARD !",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "GÉRARD ! »",
+     "key": true,
+     "at": 25
+    }
+   ]
+  },
+  {
+   "from": 1558,
+   "to": 1578,
+   "line": "j1",
+   "who": "J",
+   "words": [
+    {
+     "w": "« VOUS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "AVEZ",
+     "key": false,
+     "at": 7
+    },
+    {
+     "w": "DÉJÀ",
+     "key": false,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 1578,
+   "to": 1589,
+   "line": "j1",
+   "who": "J",
+   "words": [
+    {
+     "w": "MENTI ? »",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1590,
+   "to": 1618,
+   "line": "g1",
+   "who": "G",
+   "words": [
+    {
+     "w": "« JAMAIS. »",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1620,
+   "to": 1679,
+   "line": "ch2",
+   "who": "*",
+   "words": [
+    {
+     "w": "« GÉRARD !",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "GÉRARD ! »",
+     "key": true,
+     "at": 25
+    }
+   ]
+  },
+  {
+   "from": 1722,
+   "to": 1740,
+   "line": "p4",
+   "who": "t",
+   "words": [
+    {
+     "w": "« PFIOU… »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1741,
+   "to": 1761,
+   "line": "n18",
+   "who": "N",
+   "words": [
+    {
+     "w": "GÉRARD",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "A",
+     "key": false,
+     "at": 16
+    }
+   ]
+  },
+  {
+   "from": 1761,
+   "to": 1789,
+   "line": "n18",
+   "who": "N",
+   "words": [
+    {
+     "w": "JAMAIS",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "MENTI…",
+     "key": false,
+     "at": 6
+    }
+   ]
+  },
+  {
+   "from": 1793,
+   "to": 1813,
+   "line": "p5",
+   "who": "*T",
+   "words": [
+    {
+     "w": "« OUAIS ! »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 1814,
+   "to": 1837,
+   "line": "n19",
+   "who": "N",
+   "words": [
+    {
+     "w": "PARCE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "QUE",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "GÉRARD",
+     "key": false,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 1837,
+   "to": 1867,
+   "line": "n19",
+   "who": "N",
+   "words": [
+    {
+     "w": "EXISTE",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "PAS.",
+     "key": true,
+     "at": 12
+    }
+   ]
+  }
+ ]
+}

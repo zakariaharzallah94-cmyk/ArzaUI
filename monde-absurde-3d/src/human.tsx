@@ -898,6 +898,34 @@ export type HumanProps = {
   visible?: boolean;
 };
 
+/* Centre de la tête (repère du monde) d'un personnage : pour viser les caméras et placer les objets. */
+export const headOf = (size: number, look: HLook, position: V3 = [0, 0, 0], rotY = 0, pose: HPose = {}): V3 => {
+  const child = look.child ?? 0;
+  const legK = 1 - 0.45 * child;
+  const headK = 1 + 0.6 * child;
+  const headY = (look.female ? 0.665 : 0.675) + 0.085 * child;
+  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK;
+  const k = size / nominal;
+  const sit = pose.sit ?? 0;
+  const seat = pose.seat ?? 0.46;
+  const hipY = mix(HIP * legK, seat + 0.07, sit) - (pose.drop ?? 0) + (pose.hop ?? 0);
+  const lean = (pose.lean ?? 0) - 0.08 * sit;
+  const sq = pose.sq ?? 1;
+  const y = k * sq * (hipY + headY * Math.cos(lean));
+  const z = k * (0.012 + headY * Math.sin(lean));
+  return [position[0] + Math.sin(rotY) * z, position[1] + y, position[2] + Math.cos(rotY) * z];
+};
+
+/* Taille de la tête (rayon vertical, m) pour un personnage de cette taille. */
+export const headR = (size: number, look: HLook) => {
+  const child = look.child ?? 0;
+  const legK = 1 - 0.45 * child;
+  const headK = 1 + 0.6 * child;
+  const headY = (look.female ? 0.665 : 0.675) + 0.085 * child;
+  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK;
+  return (size / nominal) * 0.112 * HEAD_SCALE * headK;
+};
+
 export const Human: React.FC<HumanProps> = ({ size, look, pose = {}, position = [0, 0, 0], rotY = 0, lite = false, handR, handL, visible = true }) => {
   if (!visible || size <= 0.0005) return null;
   const female = !!look.female;
