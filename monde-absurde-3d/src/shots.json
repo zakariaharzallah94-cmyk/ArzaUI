@@ -1,0 +1,286 @@
+{
+ "fps": 30,
+ "tail": 15,
+ "shots": [
+  {
+   "id": "P1",
+   "dur": 30,
+   "label": "Gros plan bouche : « Promis »"
+  },
+  {
+   "id": "P2",
+   "dur": 45,
+   "label": "Pouf, il rétrécit, caméra suit"
+  },
+  {
+   "id": "P3",
+   "dur": 45,
+   "label": "Rue : gens de toutes tailles"
+  },
+  {
+   "id": "P4",
+   "dur": 30,
+   "label": "Cuisine : Léa sert le gratin brûlé"
+  },
+  {
+   "id": "P5",
+   "dur": 30,
+   "label": "Kévin goûte, grimace cachée"
+  },
+  {
+   "id": "P6",
+   "dur": 36,
+   "label": "« J'adore. » Pouf, -10 cm"
+  },
+  {
+   "id": "P7",
+   "dur": 30,
+   "label": "Au lit : « Je suis en route. » Pouf"
+  },
+  {
+   "id": "P8",
+   "dur": 30,
+   "label": "Enfant, miettes : « C'est pas moi. » Pouf"
+  },
+  {
+   "id": "P9",
+   "dur": 30,
+   "label": "Mère qui cherche, il est dans sa poche"
+  },
+  {
+   "id": "P10",
+   "dur": 30,
+   "label": "Case « J'ai lu les conditions ». Clic"
+  },
+  {
+   "id": "P11",
+   "dur": 36,
+   "label": "Pouf énorme : taille fourmi"
+  },
+  {
+   "id": "P12",
+   "dur": 30,
+   "label": "Debout sur le clavier, perdu"
+  },
+  {
+   "id": "P13",
+   "dur": 30,
+   "label": "La souris le pousse. Clic"
+  },
+  {
+   "id": "P14",
+   "dur": 30,
+   "label": "Texte : « Alors les gens se sont adaptés. »"
+  },
+  {
+   "id": "P15",
+   "dur": 30,
+   "label": "Boutique : XS, XXS, XXXXXS"
+  },
+  {
+   "id": "P16",
+   "dur": 30,
+   "label": "Débat : candidats minuscules"
+  },
+  {
+   "id": "P17",
+   "dur": 30,
+   "label": "Présentateur tend une loupe"
+  },
+  {
+   "id": "P18",
+   "dur": 30,
+   "label": "Vendeur fourmi sur le capot"
+  },
+  {
+   "id": "P19",
+   "dur": 30,
+   "label": "Lundi, open space : « Ça va ? »"
+  },
+  {
+   "id": "P20",
+   "dur": 36,
+   "label": "« Ça va ! » pouf collectif"
+  },
+  {
+   "id": "P21",
+   "dur": 30,
+   "label": "Tribunal : « Je suis innocent. » Pouf"
+  },
+  {
+   "id": "P22",
+   "dur": 30,
+   "label": "Le juge le prend à la pince à épiler"
+  },
+  {
+   "id": "P23",
+   "dur": 30,
+   "label": "Appli : 1m80 contre 4 cm"
+  },
+  {
+   "id": "P24",
+   "dur": 30,
+   "label": "Swipe à gauche sur le 4 cm"
+  },
+  {
+   "id": "P25",
+   "dur": 30,
+   "label": "Minis à dos de pigeon"
+  },
+  {
+   "id": "P26",
+   "dur": 30,
+   "label": "Mini en skate sur une voiture télécommandée"
+  },
+  {
+   "id": "P27",
+   "dur": 30,
+   "label": "Un chat arrive, panique"
+  },
+  {
+   "id": "P28",
+   "dur": 30,
+   "label": "Refuge dans une boîte d'allumettes"
+  },
+  {
+   "id": "P29",
+   "dur": 30,
+   "label": "« Cabinet d'avocats » sur une boîte à chaussures"
+  },
+  {
+   "id": "P30",
+   "dur": 30,
+   "label": "Bébé : « Pas moi. » Pouf"
+  },
+  {
+   "id": "P31",
+   "dur": 30,
+   "label": "Anniversaire : « J'adore le cadeau ! » Pouf"
+  },
+  {
+   "id": "P32",
+   "dur": 36,
+   "label": "La moitié des invités sur la table"
+  },
+  {
+   "id": "P33",
+   "dur": 30,
+   "label": "Calendrier : 1er AVRIL"
+  },
+  {
+   "id": "P34",
+   "dur": 30,
+   "label": "Poisson dans le dos. Pouf"
+  },
+  {
+   "id": "P35",
+   "dur": 36,
+   "label": "Ville : poufs en cascade"
+  },
+  {
+   "id": "P36",
+   "dur": 30,
+   "label": "Rues vides, vêtements au sol"
+  },
+  {
+   "id": "P37",
+   "dur": 30,
+   "label": "Foule de minis sous un pigeon géant"
+  },
+  {
+   "id": "P38",
+   "dur": 30,
+   "label": "Radio : « …plus de blagues. » Pouf"
+  },
+  {
+   "id": "P39",
+   "dur": 30,
+   "label": "Le micro reste seul. Silence"
+  },
+  {
+   "id": "P40",
+   "dur": 30,
+   "label": "Whip pan : « Mais un homme… »"
+  },
+  {
+   "id": "P41",
+   "dur": 45,
+   "label": "Contre-plongée : Gérard parmi les minis"
+  },
+  {
+   "id": "P42",
+   "dur": 30,
+   "label": "Les minis s'écartent : « Gérard. »"
+  },
+  {
+   "id": "P43",
+   "dur": 30,
+   "label": "Texte : « 0 mensonge. Jamais. »"
+  },
+  {
+   "id": "P44",
+   "dur": 30,
+   "label": "Foule : GÉRARD PRÉSIDENT"
+  },
+  {
+   "id": "P45",
+   "dur": 30,
+   "label": "Élu : écharpe, confettis"
+  },
+  {
+   "id": "P46",
+   "dur": 30,
+   "label": "Statue géante inaugurée"
+  },
+  {
+   "id": "P47",
+   "dur": 30,
+   "label": "Journaliste mini : « Vous avez déjà menti ? »"
+  },
+  {
+   "id": "P48",
+   "dur": 30,
+   "label": "Gros plan : « Jamais. »"
+  },
+  {
+   "id": "P49",
+   "dur": 30,
+   "label": "Foule en délire"
+  },
+  {
+   "id": "P50",
+   "dur": 30,
+   "label": "Le soir, il rentre seul, ferme la porte"
+  },
+  {
+   "id": "P51",
+   "dur": 30,
+   "label": "Il ferme les volets"
+  },
+  {
+   "id": "P52",
+   "dur": 30,
+   "label": "Il déboutonne son trench"
+  },
+  {
+   "id": "P53",
+   "dur": 45,
+   "label": "Le trench tombe : 40 minis empilés"
+  },
+  {
+   "id": "P54",
+   "dur": 30,
+   "label": "La pile s'écroule, high-fives"
+  },
+  {
+   "id": "P55",
+   "dur": 36,
+   "label": "Il enlève le chapeau : Kévin"
+  },
+  {
+   "id": "P56",
+   "dur": 45,
+   "label": "Clin d'œil, lunettes sur le nez. Noir"
+  }
+ ]
+}
