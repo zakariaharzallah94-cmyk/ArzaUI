@@ -809,7 +809,7 @@ export const EmptyClothes: React.FC<{ s: number; position?: V3; rotY?: number; k
 };
 
 /* Fenêtre avec volets (vue de la rue) : shut 0 → 1 (volet fermé). */
-export const ShutterWindow: React.FC<{ w: number; h: number; shut: number; position?: V3; glow?: number }> = ({ w, h, shut, position, glow = 0.9 }) => {
+export const ShutterWindow: React.FC<{ w: number; h: number; shut: number; position?: V3; glow?: number; color?: string }> = ({ w, h, shut, position, glow = 0.9, color = '#5fa8d3' }) => {
   const a = (1 - ease.out(clamp(shut))) * 1.75;
   return (
     <group position={position}>
@@ -818,9 +818,9 @@ export const ShutterWindow: React.FC<{ w: number; h: number; shut: number; posit
       <mesh geometry={G.box} material={mat('#fbf8f2')} position={[0, 0, 0.04]} scale={[0.025, h, 0.02]} />
       {[-1, 1].map((sx) => (
         <group key={sx} position={[sx * (w / 2 + 0.04), 0, 0.06]} rotation={[0, -sx * a, 0]}>
-          <mesh geometry={G.box} material={mat('#5fa8d3')} position={[-sx * (w / 4 + 0.005), 0, 0]} scale={[w / 2 + 0.01, h + 0.04, 0.03]} />
+          <mesh geometry={G.box} material={mat(color)} position={[-sx * (w / 4 + 0.005), 0, 0]} scale={[w / 2 + 0.01, h + 0.04, 0.03]} />
           {[-0.3, -0.1, 0.1, 0.3].map((y) => (
-            <mesh key={y} geometry={G.box} material={mat('#4a8fba')} position={[-sx * (w / 4 + 0.005), y * h, 0.018]} scale={[w / 2 - 0.04, 0.02, 0.01]} />
+            <mesh key={y} geometry={G.box} material={mat('#' + new THREE.Color(color).multiplyScalar(0.8).getHexString())} position={[-sx * (w / 4 + 0.005), y * h, 0.018]} scale={[w / 2 - 0.04, 0.02, 0.01]} />
           ))}
         </group>
       ))}

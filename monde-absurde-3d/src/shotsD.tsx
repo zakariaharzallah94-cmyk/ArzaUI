@@ -4,7 +4,7 @@ import { G, V3, clamp, ease, hash, mat, mix, win } from './lib';
 import { Fedora, Gerard, HLook, HPose, KEVIN, TrenchFall, extra } from './human';
 import { Confetti } from './fx';
 import { Floor, Room, Street, Wall } from './sets';
-import { Draw, HandMic, KP, Label, Lectern, Pedestal, Pigeon, Placard, ShutterWindow, rr } from './props';
+import { Draw, HandMic, KP, Label, Lectern, Pedestal, Pigeon, Placard, ShutterWindow, rr, useTex } from './props';
 import { ACCUSED, BABY, BOSS, DAD, HOOK, HOST, JOURNO, JUDGE, KID, MOM, MUM2, RADIO, SELLER, TECH } from './cast';
 import { Person, aim, camAB, face, head, punch, say, scene, shake } from './kit3';
 import { ShotTime, tl, tw } from './timeline';
@@ -37,12 +37,12 @@ const KEVIN_FEET = GH - head(KEVIN_S, KEVIN_G)[1];
 
 /* Salon (P52–P56) : canapé contre le mur du fond, lampadaire, tapis ; soirée, lumière chaude. */
 const SOFA_Z = -1.55;
-const SEAT_Y = 0.42;
+const SEAT_Y = 0.47;
 const GPOS: V3 = [0, 0, -0.45];
 const LAMP: V3 = [1.25, 1.62, -1.62];
 const LivingRoom: React.FC = () => (
   <group>
-    <Room w={5.2} d={4} h={2.8} floor="#b9875a" wall="#f0a989" side={-1} wall2="#e89a7c" planks />
+    <Room w={5.2} d={4} h={2.8} floor="#b9875a" wall="#9ad7c8" side={-1} wall2="#8ccbbd" planks />
     <KP file="loungeSofa" size={2.0} position={[0, 0, SOFA_Z]} />
     <KP file="rugRound" size={2.3} position={[0, 0, -0.5]} recolor={{}} />
     <KP file="lampRoundFloor" size={1.75} position={[LAMP[0], 0, LAMP[2]]} />
@@ -90,7 +90,7 @@ const ROOM_LIGHT = {
   rim: 1.1,
   rimColor: '#9fb0ff',
   dir: [0.5, 0.9, 0.7] as V3,
-  points: [{ at: LAMP, color: '#ffc46b', i: 1.1, d: 3.5 }],
+  points: [{ at: LAMP, color: '#ffd9b0', i: 0.6, d: 3.0 }],
 };
 
 /* Pile de minis sous le trench : 4 étages (12, 10, 9, 8) debout sur les épaules les uns des autres. */
@@ -131,40 +131,42 @@ const strain = (t: number, i: number): HPose => ({
 
 /* ------------------------------------------------- P44 · la foule scande -- */
 
-/* P44 · « GÉRARD ! GÉRARD ! » Au ras du bitume : la foule de minis scande face caméra, pancartes levées ;
- * une canette au premier plan donne l'échelle. */
-const P44_CAM: V3 = [0.04, 0.13, 1.1];
+/* P44 · « GÉRARD ! GÉRARD ! » Juste au-dessus des têtes : la foule de minis scande face caméra, pancartes levées ;
+ * un pigeon qui picore au milieu d'eux donne l'échelle (il est aussi grand qu'eux). */
+const P44_CAM: V3 = [0.95, 0.3, 1.1];
 const P44_CROWD: MiniSpec[] = (() => {
   const out: MiniSpec[] = [];
   const n = 26;
   for (let i = 0; i < n; i++) {
     /* distance à la caméra croissante, largeur limitée à ce que voit l'objectif (fov 50 en vertical → ±0,26 × d) */
-    const d = 0.75 + 3.4 * Math.pow((i + 0.5 * hash(i * 7.1)) / n, 1.2);
+    const d = 0.85 + 3.4 * Math.pow((i + 0.5 * hash(i * 7.1)) / n, 1.2);
     const half = d * 0.22;
-    const x = (hash(i * 3.9 + 1) * 2 - 1) * half;
+    let x = (hash(i * 3.9 + 1) * 2 - 1) * half;
+    /* place libre pour le pigeon */
+    if (Math.abs(d - 2.3) < 0.4 && x > -0.12 && x < 0.4) x -= 0.5;
     out.push({ at: [P44_CAM[0] + x, 0, P44_CAM[2] - d], s: 0.13 + 0.07 * hash(i * 1.7), seed: 440 + i, rot: 0 });
   }
-  /* du plus loin au plus proche (ordre de dessin sans importance, mais repère m0 = le plus proche) */
   return out.sort((a, b) => a.at[2] - b.at[2]);
 })();
+const PIGEON_44: V3 = [P44_CAM[0] + 0.12, 0, P44_CAM[2] - 2.3];
 const P44 = (st: ShotTime): Scene3D => {
   const t = st.t;
-  const c0 = { pos: P44_CAM, target: [0.0, 0.3, -3] as V3, fov: 50, roll: -0.03 };
-  const c1 = { pos: [P44_CAM[0] - 0.12, P44_CAM[1] + 0.02, P44_CAM[2] - 0.22] as V3, target: [0.0, 0.31, -3] as V3, fov: 50, roll: 0.02 };
+  const c0 = { pos: P44_CAM, target: [P44_CAM[0] - 0.05, 0.16, -1.6] as V3, fov: 50, roll: -0.03 };
+  const c1 = { pos: [P44_CAM[0] - 0.1, P44_CAM[1] + 0.01, P44_CAM[2] - 0.22] as V3, target: [P44_CAM[0] - 0.08, 0.17, -1.6] as V3, fov: 50, roll: 0.02 };
   const cam = snap(camAB(st.u, c0, c1), t, 0.07);
   const near = P44_CROWD[P44_CROWD.length - 1];
   return scene({
     cam: punch(cam, t, tw(st, 'ch', 1), 0.05),
-    focus: [0, 0.15, P44_CAM[2] - 1.6],
-    range: 1.4,
+    focus: [P44_CAM[0], 0.15, P44_CAM[2] - 1.5],
+    range: 1.3,
     bokeh: 3,
     bg: '#ffd9c2',
-    light: { center: [0, 0.3, -0.6], size: 3, dir: [0.4, 0.8, 0.9], rim: 1.4, rimColor: '#ffd166' },
-    marks: { m0: [near.at[0], near.s * 0.9, near.at[2]], loin: [P44_CROWD[0].at[0], 0.2, P44_CROWD[0].at[2]], canette: [-0.15, 0.06, P44_CAM[2] - 1.1] },
+    light: { center: [P44_CAM[0], 0.3, -0.4], size: 3, dir: [0.4, 0.8, 0.9], rim: 1.4, rimColor: '#ffd166' },
+    marks: { m0: [near.at[0], near.s * 0.9, near.at[2]], loin: [P44_CROWD[0].at[0], 0.2, P44_CROWD[0].at[2]], pigeon: [PIGEON_44[0], 0.15, PIGEON_44[2]] },
     node: (
       <group>
         <Street len={40} road={4.6} walk={2.6} seed={11} z0={3} />
-        <KP file="soda-can" size={0.12} position={[-0.15, 0, P44_CAM[2] - 1.1]} rotY={0.6} />
+        <Pigeon L={0.34} position={PIGEON_44} rotY={-Math.PI / 2 + 0.35} peck={0.6 * Math.max(0, Math.sin(t * 6))} walk={t * 0.6} blink={win(t % 0.9, 0.8, 0.9)} />
         {P44_CROWD.map((m, i) => (
           <Person
             key={i}
@@ -176,12 +178,12 @@ const P44 = (st: ShotTime): Scene3D => {
             rotY={face(m.at, P44_CAM) + 0.3 * (hash(i * 1.3) - 0.5)}
             pose={{
               ...chant(st, t, 'ch', i),
-              rHand: i % 2 === 0 ? [0.16, 1.98, 0.06] : [0.24, 1.75 + 0.12 * Math.abs(Math.sin(t * 7.5 + i)), 0.1],
+              rHand: i % 3 === 0 ? [0.16, 1.98, 0.06] : [0.24, 1.75 + 0.12 * Math.abs(Math.sin(t * 7.5 + i)), 0.1],
               rFist: 0.8,
               lHand: i % 3 ? [-0.22, 1.72 + 0.12 * Math.abs(Math.sin(t * 7.5 + i + 1.5)), 0.1] : undefined,
               lFist: 0.7,
             }}
-            handR={i % 2 === 0 ? <Placard s={0.95} text={PLACARD_TXT[(i / 2) % 4]} position={[0, 0.02, 0]} /> : undefined}
+            handR={i % 3 === 0 ? <Placard s={1.5} text={PLACARD_TXT[(i / 3) % 4]} position={[0, 0.02, 0]} /> : undefined}
             lite
           />
         ))}
@@ -192,7 +194,7 @@ const P44 = (st: ShotTime): Scene3D => {
 
 /* ------------------------------------------------- P45 · élu -- */
 
-/* P45 · Élu : écharpe tricolore, pupitre, il salue ; pluie de confettis ; au premier plan, les têtes des minis. */
+/* P45 · Élu : écharpe tricolore, pupitre, il salue ; pluie de confettis. */
 const P45 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const gpos: V3 = [0, 0.35, -0.6];
@@ -221,8 +223,6 @@ const P45 = (st: ShotTime): Scene3D => {
         <Confetti t={t} center={[0, 2.4, -0.3]} w={3.6} h={3.2} depth={2.2} n={170} size={0.05} seed={45} fall={0.8} />
         {/* verre d'eau et micro sur le pupitre (objets du quotidien → échelle) */}
         <KP file="glass" size={0.13} position={[0.3, 0.36 + 1.075, -0.08]} />
-        <Stick a={[-0.12, 0.36 + 1.075, -0.05]} b={[-0.05, 0.36 + 1.3, 0.02]} r={0.008} color="#26232f" />
-        <mesh geometry={G.sphereLo} material={mat('#26232f', { rough: 0.5 })} position={[-0.045, 0.36 + 1.31, 0.03]} scale={0.03} />
       </group>
     ),
   });
@@ -239,8 +239,8 @@ const P46 = (st: ShotTime): Scene3D => {
   const up = ease.inOut(win(t, 0.0, 0.6));
   const pos: V3 = [1.6, 0.45, 6.6];
   const lo = aimFrom(pos, [0, 1.0, 0.4], 42, 0.62);
-  const hi = aimFrom(pos, top, 42, 0.4);
-  const cam = snap({ pos, target: vlerp(lo.target, hi.target, up), fov: 42 }, t, 0.06);
+  const hi = aimFrom(pos, top, 30, 0.45);
+  const cam = snap({ pos, target: vlerp(lo.target, hi.target, up), fov: mix(42, 30, ease.inOut(win(t, 0.3, 1.0))) }, t, 0.06);
   const base = scatter(16, 46, 0, 1.4, 1.6, 0.8, 0.15, 0.2);
   return scene({
     cam,
@@ -283,27 +283,35 @@ const StepLadder: React.FC<{ h: number; position: V3; rotY?: number }> = ({ h, p
     <mesh geometry={G.rbox} material={mat('#ff6f91')} position={[0, h + 0.015, 0.0]} scale={[0.4, 0.03, 0.2]} />
   </group>
 );
-/* P47 · « Vous avez déjà menti ? » Une journaliste (25 cm) perchée sur un escabeau tend son micro vers Gérard. */
+/* P47 · « Vous avez déjà menti ? » Contrechamp par-dessus l'épaule de Gérard (bord du chapeau et col flous, à droite) :
+ * une journaliste de 25 cm, perchée sur un escabeau, lève les yeux et tend son micro vers lui. */
 const LADDER_H = 1.48;
-const JR_AT: V3 = [-0.36, LADDER_H + 0.03, 0.12];
+const JR_AT: V3 = [-0.12, LADDER_H + 0.03, -0.72];
 const JR_S = 0.26;
+const P47_G: V3 = [0.08, 0, -0.18];
 const P47 = (st: ShotTime): Scene3D => {
   const t = st.t;
-  const gpos: V3 = [0.08, 0, -0.18];
-  const gh = gHead(gpos);
-  const jrRot = face(JR_AT, gpos);
+  const gRot = face(P47_G, JR_AT);
+  const jrRot = face(JR_AT, P47_G);
   const jh = head(JR_S, JOURNO, JR_AT, jrRot);
-  const mid: V3 = [(gh[0] + jh[0]) / 2, (gh[1] + jh[1]) / 2 + 0.03, (gh[2] + jh[2]) / 2];
-  const cam = snap(camAB(st.u, aim(mid, 2.75, 0.14, -0.02, 38, 0.47), aim(mid, 2.5, 0.07, -0.02, 38, 0.47)), t, 0.07);
+  const gh = gHead(P47_G);
+  /* caméra derrière l'épaule droite de Gérard : 0,45 m derrière sa tête, 0,22 m à sa droite */
+  const fw: V3 = [Math.sin(gRot), 0, Math.cos(gRot)];
+  const rt: V3 = [Math.cos(gRot), 0, -Math.sin(gRot)];
+  const p0: V3 = [gh[0] - 0.6 * fw[0] + 0.56 * rt[0], gh[1] + 0.3, gh[2] - 0.6 * fw[2] + 0.56 * rt[2]];
+  const p1: V3 = [gh[0] - 0.5 * fw[0] + 0.54 * rt[0], gh[1] + 0.27, gh[2] - 0.5 * fw[2] + 0.54 * rt[2]];
+  const c0 = aimFrom(p0, jh, 26, 0.42);
+  const c1 = aimFrom(p1, jh, 26, 0.42);
+  const cam = snap(camAB(st.u, c0, c1), t, 0.07);
   const reach = ease.out(win(t, 0.0, 0.25));
   return scene({
     cam: punch(cam, t, tw(st, 'j1', 3), 0.05),
-    focus: mid,
-    range: 0.7,
-    bokeh: 3,
+    focus: jh,
+    range: 0.25,
+    bokeh: 4,
     bg: '#cfe0ff',
-    light: { center: [0, 1.4, 0], size: 2.4, dir: [0.4, 0.85, 0.7], rim: 1.3, points: [{ at: [0.0, 2.2, 1.2], color: '#ffd2b0', i: 0.45, d: 3 }] },
-    marks: { gerard: gh, chapeau: [gh[0], 2.21, gh[2]], journaliste: jh, crane: [jh[0], jh[1] + 0.05, jh[2]] },
+    light: { center: [JR_AT[0], 1.7, JR_AT[2]], size: 1.6, dir: [0.4, 0.85, 0.7], rim: 1.3, points: [{ at: [JR_AT[0] + 0.5, 2.0, JR_AT[2] + 0.6], color: '#ffd2b0', i: 0.35, d: 2.0 }] },
+    marks: { journaliste: jh, crane: [jh[0], jh[1] + 0.05, jh[2]], pieds: [JR_AT[0], JR_AT[1], JR_AT[2]], _bord: [gh[0] + 0.15 * rt[0], gh[1] + 0.08, gh[2] + 0.15 * rt[2]], _epaule: [P47_G[0] + 0.26 * rt[0], 1.8, P47_G[2] + 0.26 * rt[2]] },
     node: (
       <group>
         <Street len={40} road={4.6} walk={2.6} seed={15} z0={3} />
@@ -317,10 +325,10 @@ const P47 = (st: ShotTime): Scene3D => {
           look={JOURNO}
           position={JR_AT}
           rotY={jrRot}
-          pose={{ rHand: vlerp([0.2, 1.1, 0.15], [0.16, 2.05, 0.4], reach), rFist: 0.8, lHand: [-0.2, 1.0, 0.1], pitch: -0.45, gaze: [0, 0.3], brows: 0.6, smile: 0.3 }}
+          pose={{ rHand: vlerp([0.2, 1.1, 0.15], [0.18, 2.0, 0.42], reach), rFist: 0.8, lHand: [-0.2, 1.0, 0.1], pitch: -0.5, gaze: [0, 0.35], brows: 0.6, smile: 0.3 }}
           handR={<HandMic L={0.95} position={[0, 0, 0]} />}
         />
-        <Gerard position={gpos} rotY={-0.55} pose={{ pitch: 0.3, yaw: -0.25, lHand: [-0.27, 1.0, 0.08], rHand: [0.27, 1.0, 0.08] }} />
+        <Gerard position={P47_G} rotY={gRot} pose={{ pitch: 0.35, lHand: [-0.27, 1.0, 0.08], rHand: [0.27, 1.0, 0.08] }} />
       </group>
     ),
   });
@@ -355,12 +363,20 @@ const P48 = (st: ShotTime): Scene3D => {
 /* ------------------------------------------------- P49 · délire -- */
 
 /* P49 · « GÉRARD ! GÉRARD ! » Plongée : la foule de minis saute autour de lui, confettis. */
-const P49_CROWD = scatter(40, 49, 0, 0, 2.0, 1.7, 0.12, 0.2, (x, z) => Math.hypot(x, z) < 0.45);
+const P49_CROWD: MiniSpec[] = [
+  ...scatter(46, 49, 0, 0, 1.6, 1.4, 0.13, 0.2, (x, z) => Math.hypot(x, z) < 0.8),
+  /* premier cercle, au pied de Gérard */
+  ...Array.from({ length: 20 }, (_, k): MiniSpec => {
+    const a = (k / 20) * Math.PI * 2 + 0.2 * hash(k * 5.3);
+    const r = 0.48 + 0.24 * hash(k * 2.9);
+    return { at: [r * Math.sin(a), 0, r * Math.cos(a)], s: 0.14 + 0.06 * hash(k * 1.1), seed: 4900 + k, rot: 0 };
+  }),
+];
 const P49 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const gpos: V3 = [0, 0, 0];
   const gh = gHead(gpos);
-  const cam = snap(shake(camAB(st.u, aim(gh, 5.4, 0.35, 0.62, 46, 0.36), aim(gh, 5.0, 0.2, 0.6, 46, 0.36)), t, tw(st, 'ch2', 1), 0.03), t, 0.07);
+  const cam = snap(shake(camAB(st.u, aim(gh, 3.9, 0.35, 0.6, 46, 0.36), aim(gh, 3.6, 0.2, 0.58, 46, 0.36)), t, tw(st, 'ch2', 1), 0.03), t, 0.07);
   return scene({
     cam: punch(cam, t, tl(st, 'ch2'), 0.05),
     focus: [0, 0.8, 0],
@@ -383,7 +399,7 @@ const P49 = (st: ShotTime): Scene3D => {
             look={extra(m.seed)}
             position={m.at}
             rotY={face(m.at, gpos) + 0.3 * (hash(i) - 0.5)}
-            pose={{ ...chant(st, t, 'ch2', i), hop: 0.12 * Math.abs(Math.sin(t * 7 + i * 1.3)), lHand: [-0.24, 1.9, 0.05], rHand: [0.24, 1.9, 0.05], lFist: i % 2 ? 0 : 0.8, rFist: i % 2 ? 0 : 0.8 }}
+            pose={{ ...chant(st, t, 'ch2', i), hop: 0.45 * Math.abs(Math.sin(t * 7 + i * 1.3)), lHand: [-0.24, 1.9, 0.05], rHand: [0.24, 1.9, 0.05], lFist: i % 2 ? 0 : 0.8, rFist: i % 2 ? 0 : 0.8 }}
             handR={i % 4 === 0 ? <Placard s={0.9} text={PLACARD_TXT[i % 4]} rotation={[0, Math.PI, 0]} /> : undefined}
             lite
           />
@@ -396,12 +412,12 @@ const P49 = (st: ShotTime): Scene3D => {
 /* ------------------------------------------------- P50–P51 · la nuit -- */
 
 const NIGHT = {
-  key: 0.55,
-  keyColor: '#9fb0ff',
-  hemi: 0.4,
-  sky: '#3a3f86',
-  ground: '#1e2148',
-  fill: 0.3,
+  key: 0.85,
+  keyColor: '#a9b8ff',
+  hemi: 0.62,
+  sky: '#5a62b8',
+  ground: '#2a2f66',
+  fill: 0.45,
   rim: 0.9,
   rimColor: '#9fb0ff',
   dir: [-0.5, 0.8, 0.5] as V3,
@@ -417,9 +433,9 @@ const Facade: React.FC<{ open: number; win?: boolean }> = ({ open, win: lit = tr
     <Floor color="#2c2f5c" size={40} />
     <mesh geometry={G.box} material={mat('#3a3f6b')} position={[0, 0.06, 2.2]} scale={[20, 0.12, 1.6]} />
     {/* mur percé d'une porte */}
-    <mesh geometry={G.box} material={mat('#7d82c9', { rough: 0.9 })} position={[(DOOR_X - DOOR_W / 2 - 4) / 2, 1.75, HOUSE_Z]} scale={[DOOR_X - DOOR_W / 2 + 4, 3.5, 0.2]} />
-    <mesh geometry={G.box} material={mat('#7d82c9', { rough: 0.9 })} position={[(DOOR_X + DOOR_W / 2 + 4) / 2, 1.75, HOUSE_Z]} scale={[4 - DOOR_X - DOOR_W / 2, 3.5, 0.2]} />
-    <mesh geometry={G.box} material={mat('#7d82c9', { rough: 0.9 })} position={[DOOR_X, (DOOR_H + 3.5) / 2, HOUSE_Z]} scale={[DOOR_W, 3.5 - DOOR_H, 0.2]} />
+    <mesh geometry={G.box} material={mat('#8e94dc', { rough: 0.9 })} position={[(DOOR_X - DOOR_W / 2 - 4) / 2, 1.75, HOUSE_Z]} scale={[DOOR_X - DOOR_W / 2 + 4, 3.5, 0.2]} />
+    <mesh geometry={G.box} material={mat('#8e94dc', { rough: 0.9 })} position={[(DOOR_X + DOOR_W / 2 + 4) / 2, 1.75, HOUSE_Z]} scale={[4 - DOOR_X - DOOR_W / 2, 3.5, 0.2]} />
+    <mesh geometry={G.box} material={mat('#8e94dc', { rough: 0.9 })} position={[DOOR_X, (DOOR_H + 3.5) / 2, HOUSE_Z]} scale={[DOOR_W, 3.5 - DOOR_H, 0.2]} />
     <mesh geometry={G.box} material={mat('#5b5fa8')} position={[0, 3.55, HOUSE_Z + 0.05]} scale={[8.2, 0.12, 0.35]} />
     {/* encadrement, couloir éclairé derrière */}
     <mesh geometry={G.box} material={mat('#fbf8f2')} position={[DOOR_X - DOOR_W / 2 - 0.04, DOOR_H / 2, HOUSE_Z + 0.11]} scale={[0.08, DOOR_H, 0.06]} />
@@ -441,7 +457,7 @@ const Facade: React.FC<{ open: number; win?: boolean }> = ({ open, win: lit = tr
     <mesh geometry={G.rbox} material={mat('#9a9fd6')} position={[DOOR_X, 0.06, HOUSE_Z + 0.35]} scale={[1.5, 0.12, 0.5]} />
     {/* fenêtre allumée */}
     <group position={[WIN_X, 1.7, HOUSE_Z + 0.08]}>
-      <ShutterWindow w={1.05} h={1.25} shut={0} glow={lit ? 0.9 : 0.1} />
+      <ShutterWindow w={1.05} h={1.25} shut={0} glow={lit ? 0.9 : 0.1} color="#7fe0c4" />
     </group>
     <mesh geometry={G.rbox} material={mat('#5fa8d3')} position={[WIN_X, 0.98, HOUSE_Z + 0.2]} scale={[1.2, 0.16, 0.24]} />
     {[-0.4, -0.1, 0.2, 0.4].map((dx, i) => WIN_X + dx).map((x, i) => (
@@ -462,9 +478,9 @@ const P50 = (st: ShotTime): Scene3D => {
     focus: [DOOR_X, 1.4, HOUSE_Z],
     range: 2,
     bokeh: 2,
-    bg: '#1e2148',
+    bg: '#262b5e',
     fog: [9, 30],
-    light: { center: [0, 1.4, HOUSE_Z], size: 4, ...NIGHT, points: [{ at: [DOOR_X, DOOR_H + 0.3, HOUSE_Z + 0.5], color: '#ffc46b', i: 1.1, d: 3.5 }, { at: [DOOR_X, 1.5, HOUSE_Z - 0.6], color: '#ffb45e', i: 1.2 * open, d: 2.5 }] },
+    light: { center: [0, 1.4, HOUSE_Z], size: 4, ...NIGHT, points: [{ at: [DOOR_X, DOOR_H + 0.25, HOUSE_Z + 0.85], color: '#ffc46b', i: 0.7, d: 3.5 }, { at: [DOOR_X, 1.5, HOUSE_Z - 0.6], color: '#ffb45e', i: 1.2 * open, d: 2.5 }] },
     marks: { porte: [DOOR_X, 2.0, HOUSE_Z], fenetre: [WIN_X, 1.7, HOUSE_Z], gerard: gHead(gpos) },
     node: (
       <group>
@@ -495,6 +511,11 @@ const silhouette: Draw = (g, w, h) => {
   rr(g, w * 0.38, h * 0.12, w * 0.24, h * 0.18, 12);
   g.fill();
 };
+const Shadow: React.FC<{ w: number; h: number }> = ({ w, h }) => {
+  const tex = useTex(256, Math.round((256 * h) / w), silhouette, 'silhouette');
+  const m = React.useMemo(() => new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }), [tex]);
+  return <mesh geometry={G.plane} material={m} scale={[w, h, 1]} userData={{ noShadow: true }} />;
+};
 /* P51 · Vu de la rue : sa silhouette derrière la fenêtre, et les volets se ferment. */
 const P51 = (st: ShotTime): Scene3D => {
   const t = st.t;
@@ -506,18 +527,18 @@ const P51 = (st: ShotTime): Scene3D => {
     focus: W,
     range: 0.8,
     bokeh: 3,
-    bg: '#1e2148',
+    bg: '#262b5e',
     fog: [9, 30],
-    light: { center: W, size: 2, ...NIGHT, points: [{ at: [DOOR_X, DOOR_H + 0.3, HOUSE_Z + 0.5], color: '#ffc46b', i: 1.0, d: 3.5 }, { at: [W[0], W[1], W[2] + 0.5], color: '#ffc46b', i: 0.6 * (1 - shut), d: 1.6 }] },
+    light: { center: W, size: 2, ...NIGHT, points: [{ at: [DOOR_X, DOOR_H + 0.25, HOUSE_Z + 0.85], color: '#ffc46b', i: 0.7, d: 3.5 }, { at: [W[0], W[1], W[2] + 0.5], color: '#ffc46b', i: 0.6 * (1 - shut), d: 1.6 }] },
     marks: { fenetre: W, haut: [W[0], W[1] + 0.7, W[2]], bas: [W[0], W[1] - 0.75, W[2]] },
     node: (
       <group>
         <Facade open={0} />
         <group position={[W[0], W[1] - 0.05, W[2] + 0.036]}>
-          <TexPlane w={0.7} h={0.9} draw={silhouette} k="silhouette" />
+          <Shadow w={0.7} h={0.9} />
         </group>
         <group position={W}>
-          <ShutterWindow w={1.05} h={1.25} shut={shut} glow={0.9} />
+          <ShutterWindow w={1.05} h={1.25} shut={shut} glow={0.9} color="#7fe0c4" />
         </group>
       </group>
     ),
@@ -538,7 +559,7 @@ const P52 = (st: ShotTime): Scene3D => {
     focus: [0, 1.5, GPOS[2]],
     range: 0.8,
     bokeh: 3,
-    bg: '#f0a989',
+    bg: '#9ad7c8',
     light: { center: [0, 1.0, -0.9], size: 2.6, ...ROOM_LIGHT },
     marks: { gerard: gh, chapeau: [0, 2.21, GPOS[2]], boutons: [0, 1.25, GPOS[2] + 0.2] },
     node: (
@@ -579,7 +600,7 @@ const P53 = (st: ShotTime): Scene3D => {
     focus: vlerp([0, 1.6, GPOS[2]], [0, 0.55, GPOS[2]], tilt),
     range: 0.8,
     bokeh: 3,
-    bg: '#f0a989',
+    bg: '#9ad7c8',
     light: { center: [0, 1.0, -0.9], size: 2.6, ...ROOM_LIGHT },
     marks: { kevin: head(KEVIN_S, KEVIN_G, kpos), pile: [0, 0.4, GPOS[2]], bas: [0, 0.02, GPOS[2] + 0.15] },
     node: (
@@ -607,7 +628,7 @@ const P53 = (st: ShotTime): Scene3D => {
 
 /* Points d'arrivée : 4 sur le haut du dossier (deux juste derrière Kévin), 16 sur l'assise de part et d'autre de lui,
  * le reste debout sur le tapis, en arc devant le canapé (entre le canapé et le trench tombé). */
-const BACK_Y = 0.93;
+const BACK_Y = 0.94;
 const BACK_Z = SOFA_Z - 0.31;
 const LANDING: V3[] = (() => {
   const out: V3[] = [];
@@ -623,13 +644,13 @@ const LANDING: V3[] = (() => {
 })();
 /* la pile est rangée par étage (0 en bas) : les minis du haut vont au dossier, ceux du bas restent au sol */
 const landing = (i: number): V3 => LANDING[(PILE.length - 1 - i) % LANDING.length];
-const KEVIN_SEAT: V3 = [0, 0, SOFA_Z + 0.02];
-const KEVIN_SIT: HPose = { sit: 1, seat: 0.5, lean: -0.1 };
+const KEVIN_SEAT: V3 = [0, 0, SOFA_Z + 0.1];
+const KEVIN_SIT: HPose = { sit: 1, seat: 0.59, lean: -0.1 };
 /* P54 · « Ouais ! » La pile s'écroule dans le canapé ; Kévin atterrit assis au milieu ; tope-là. */
 const P54 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const yeah = tl(st, 'p5');
-  const sub: V3 = [0, 0.7, SOFA_Z + 0.2];
+  const sub: V3 = [0, 0.82, SOFA_Z + 0.2];
   const cam = punch(snap(camAB(st.u, aim(sub, 3.0, 0.18, 0.2, 42, 0.5), aim(sub, 2.75, 0.1, 0.18, 42, 0.5)), t, 0.07), t, yeah, 0.06);
   const kf = ease.inOut(win(t, 0.0, 0.3));
   const kStart: V3 = [GPOS[0], KEVIN_FEET, GPOS[2]];
@@ -641,7 +662,7 @@ const P54 = (st: ShotTime): Scene3D => {
     focus: [0, 0.8, SOFA_Z + 0.15],
     range: 1.0,
     bokeh: 3,
-    bg: '#f0a989',
+    bg: '#9ad7c8',
     light: { center: [0, 0.6, -1.2], size: 2.6, ...ROOM_LIGHT },
     marks: { kevin: head(KEVIN_S, KEVIN_G, KEVIN_SEAT, 0, KEVIN_SIT), canape: [0, SEAT_Y, SOFA_Z] },
     node: (
@@ -656,10 +677,10 @@ const P54 = (st: ShotTime): Scene3D => {
           position={kpos}
           pose={{
             sit: kf,
-            seat: 0.5,
+            seat: 0.59,
             lean: -0.1 * kf,
-            lHand: vlerp(vlerp([-0.3, 1.0, 0.2], [-0.22, 0.7, 0.24], kf), [-0.32, 1.75, 0.15], cheer),
-            rHand: vlerp(vlerp([0.3, 1.0, 0.2], [0.22, 0.7, 0.24], kf), [0.32, 1.75, 0.15], cheer),
+            lHand: vlerp(vlerp([-0.3, 1.0, 0.2], [-0.22, 0.79, 0.24], kf), [-0.32, 1.84, 0.15], cheer),
+            rHand: vlerp(vlerp([0.3, 1.0, 0.2], [0.22, 0.79, 0.24], kf), [0.32, 1.84, 0.15], cheer),
             lFist: 0.8 * cheer,
             rFist: 0.8 * cheer,
             smile: mix(0.3, 1.3, cheer),
@@ -704,9 +725,9 @@ const P54 = (st: ShotTime): Scene3D => {
 const HS = (KEVIN_S / 1.758) * HEAD_SCALE;
 const SIT_LEAN = -0.1 - 0.08;
 const HAT_PITCH = 0.4 * SIT_LEAN;
-/* Kévin assis : repères « nominaux » (tête au centre [0 ; 1,234 ; −0,109], épaules ≈ 1,07). */
-const K_REST_L: V3 = [-0.22, 0.7, 0.24];
-const K_REST_R: V3 = [0.22, 0.7, 0.24];
+/* Kévin assis : repères « nominaux » (tête au centre [0 ; 1,324 ; −0,109], épaules ≈ 1,16). */
+const K_REST_L: V3 = [-0.22, 0.79, 0.24];
+const K_REST_R: V3 = [0.22, 0.79, 0.24];
 /* Les minis du canapé : en gros plan, seulement les deux assis sur le dossier juste derrière lui (flous). */
 const SofaMinis: React.FC<{ t: number; near?: boolean }> = ({ t, near = false }) => (
   <>
@@ -737,9 +758,9 @@ const P55 = (st: ShotTime): Scene3D => {
   const grab = ease.inOut(win(t, 0.0, 0.22));
   const lift = ease.inOut(win(t, 0.22, 0.45));
   const lower = ease.inOut(win(t, 0.5, 0.85));
-  const hBrim: V3 = [0.19, 1.31, -0.08];
-  const hUp: V3 = [0.22, 1.41, -0.05];
-  const hChest: V3 = [0.25, 1.0, 0.2];
+  const hBrim: V3 = [0.2, 1.4, -0.13];
+  const hUp: V3 = [0.23, 1.5, -0.1];
+  const hChest: V3 = [0.25, 1.09, 0.2];
   const rHand = lower > 0 ? vlerp(hUp, hChest, lower) : lift > 0 ? vlerp(hBrim, hUp, lift) : vlerp(K_REST_R, hBrim, grab);
   /* le chapeau suit le déplacement de la main depuis la prise du bord */
   const d = wp([0, 0, 0], 0, KEVIN_S, KEVIN_G, [rHand[0] - hBrim[0], rHand[1] - hBrim[1], rHand[2] - hBrim[2]]);
@@ -755,7 +776,7 @@ const P55 = (st: ShotTime): Scene3D => {
     focus: hd,
     range: 0.45,
     bokeh: 4,
-    bg: '#f0a989',
+    bg: '#9ad7c8',
     light: { center: [0, 0.9, -1.3], size: 1.8, ...ROOM_LIGHT, points: [...ROOM_LIGHT.points, { at: [0.2, 1.2, -0.3], color: '#ffd2b0', i: 0.45, d: 2.2 }] },
     marks: { kevin: hd, crane: [hd[0], hd[1] + 0.15, hd[2]], chapeau: [hatPos[0], hatPos[1] + 0.16, hatPos[2]] },
     node: (
@@ -784,7 +805,7 @@ const P56 = (st: ShotTime): Scene3D => {
   const push = ease.inOut(win(t, 0.1, 0.3));
   const slide = ease.inOut(win(t, 0.3, 0.38));
   const back = ease.inOut(win(t, 0.5, 0.75));
-  const finger: V3 = [0.03, 1.13 - 0.03 * slide, 0.03];
+  const finger: V3 = [0.025, 1.27 - 0.035 * slide, 0.07];
   const rHand: V3 = back > 0 ? vlerp(finger, K_REST_R, back) : vlerp(K_REST_R, finger, push);
   const lowered = slide > 0.5;
   const wink = Math.sin(Math.PI * win(t, 0.62, 1.05));
@@ -795,7 +816,7 @@ const P56 = (st: ShotTime): Scene3D => {
     focus: hd,
     range: 0.3,
     bokeh: 4,
-    bg: '#f0a989',
+    bg: '#9ad7c8',
     light: { center: [0, 0.9, -1.3], size: 1.8, ...ROOM_LIGHT, points: [...ROOM_LIGHT.points, { at: [0.2, 1.2, -0.3], color: '#ffd2b0', i: 0.45, d: 2.2 }] },
     marks: { kevin: hd, crane: [hd[0], hd[1] + 0.15, hd[2]] },
     node: (

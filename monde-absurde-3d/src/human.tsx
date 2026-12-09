@@ -616,6 +616,8 @@ const Eye: React.FC<{ x: number; open: number; lower: number; gaze: [number, num
       <mesh material={mat(skin, { rough: 0.55 })} rotation={[low, 0, 0]} scale={r * 1.05}>
         <sphereGeometry args={[1, 24, 6, 0, Math.PI * 2, 0, Math.PI / 3]} />
       </mesh>
+      {/* œil fermé (clin d'œil, clignement) : trait de cils en arc, lisible même de loin */}
+      {open < 0.25 ? <mesh geometry={G.smile} material={mat(lash)} position={[0, -r * 0.18, r * 1.06]} scale={[r * 0.92, r * 0.5, r * 0.3]} /> : null}
     </group>
   );
 };
@@ -776,7 +778,7 @@ export const Shades: React.FC<{ mode: number }> = ({ mode }) => {
   const zl = faceZ(EYE_X, EYE_Y) + 0.017 + (low ? 0.007 : 0);
   const m = mat('#0b0b10', { rough: 0.14, metal: 0.3 });
   return (
-    <group position={[0, EYE_Y + (low ? -0.017 : 0), zl]} rotation={[low ? 0.18 : 0, 0, 0]}>
+    <group position={[0, EYE_Y + (low ? -0.032 : 0), zl + (low ? 0.004 : 0)]} rotation={[low ? 0.22 : 0, 0, 0]}>
       {[-1, 1].map((sx) => (
         <mesh key={sx} geometry={G.rboxSoft} material={m} position={[sx * 0.034, 0, 0]} rotation={[0, sx * 0.16, 0]} scale={[0.048, 0.034, 0.007]} />
       ))}
@@ -1210,17 +1212,71 @@ export const Gerard: React.FC<{ position?: V3; rotY?: number; pose?: GerardPose;
   );
 };
 
-/* Écharpe tricolore de Gérard (élu) : en travers du trench, de l'épaule gauche à la hanche droite. */
-export const GerardSash: React.FC = () => {
-  const m = useTricolor();
-  return (
-    <group position={[0, 1.5, 0.012]} rotation={[0, 0, 0.72]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} scale={[0.37, 0.14, 0.205]} material={m}>
-        <torusGeometry args={[1, 0.13, 8, 48]} />
-      </mesh>
-    </group>
-  );
-};
+/* Écharpe tricolore de Gérard (élu) : ruban de 12 cm (bleu en haut, blanc, rouge) qui épouse le trench, en
+ * bandoulière de l'épaule droite à la hanche gauche. Boucle dans un plan incliné, projetée sur la surface du manteau
+ * (lathe TRENCH posé à y + 0,08, profondeur × 0,7), puis décollée de 1,2 cm. */
+const sashGeo = (() => {
+  let cache: THREE.BufferGeometry | null = null;
+  return () => {
+    if (cache) return cache;
+    const N = 96;
+    const alpha = 0.62;
+    const cy = 1.38;
+    const a = 0.41 / Math.sin(alpha);
+    const D = 0.7;
+    const pts: THREE.Vector3[] = [];
+    const nrm: THREE.Vector3[] = [];
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2;
+      const u = a * Math.cos(th);
+      const Y = cy + u * Math.sin(alpha);
+      const r = radiusAt(TRENCH, clamp(Y - 0.08, 0, 1.84)) + 0.012;
+      const phi = Math.atan2((0.26 * Math.sin(th)) / D, u * Math.cos(alpha));
+      const x = r * Math.cos(phi);
+      const z = D * r * Math.sin(phi);
+      pts.push(new THREE.Vector3(x, Y, z));
+      nrm.push(new THREE.Vector3(x / (r * r), 0, z / (D * D * r * r)).normalize());
+    }
+    /* largeur : n × tangente ; orientée pour que la bande « monte » vers le col devant */
+    const wid: THREE.Vector3[] = pts.map((p, i) => {
+      const tg = pts[(i + 1) % N].clone().sub(pts[(i + N - 1) % N]).normalize();
+      return nrm[i].clone().cross(tg).normalize();
+    });
+    const front = pts.reduce((b, p, i) => (p.z > pts[b].z ? i : b), 0);
+    if (wid[front].y < 0) wid.forEach((w) => w.negate());
+    const cols = ['#2450d8', '#f4f1ec', '#e8283a'].map((c) => new THREE.Color(c));
+    const pos: number[] = [];
+    const col: number[] = [];
+    const idx: number[] = [];
+    const W = 0.04;
+    cols.forEach((c, sI) => {
+      const o0 = 0.06 - sI * W;
+      const base = pos.length / 3;
+      for (let i = 0; i < N; i++) {
+        for (const o of [o0, o0 - W]) {
+          const v = pts[i].clone().addScaledVector(wid[i], o);
+          pos.push(v.x, v.y, v.z);
+          col.push(c.r, c.g, c.b);
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        const j = (i + 1) % N;
+        const A = base + 2 * i;
+        const B = base + 2 * j;
+        idx.push(A, A + 1, B, B, A + 1, B + 1);
+      }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    cache = g;
+    return g;
+  };
+})();
+const SASH_M = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide });
+export const GerardSash: React.FC = () => <mesh geometry={sashGeo()} material={SASH_M} />;
 
 /* Le trench seul (sans tête ni corps) qui tombe : fall 0 → 1, le manteau s'affaisse en tas sur le sol, comme un
  * ballon qui se dégonfle (pour la révélation : dedans, Kévin debout sur une pile de minis). */
