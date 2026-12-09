@@ -5,10 +5,15 @@
 set -euo pipefail
 CHROME=${CHROME:-/opt/pw-browsers/chromium}
 
-# 1. Couche textes + audio, fond transparent, pleine résolution.
-REMOTION_LAYER=overlay npx remotion render src/index.ts MondeAbsurde out/couche-textes.mov \
-  --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png \
-  --concurrency=4 --browser-executable="$CHROME" --log=error
+# 1. Couche textes + audio, fond transparent, pleine résolution (déjà rendue pendant la 3D ? on la garde si complète).
+NF=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")
+if [ -f out/couche-textes.mov ] && [ "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 out/couche-textes.mov | tr -d ,)" = "$NF" ]; then
+  echo "couche textes déjà rendue ($NF images) : gardée"
+else
+  REMOTION_LAYER=overlay npx remotion render src/index.ts MondeAbsurde out/couche-textes.mov \
+    --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png \
+    --concurrency=4 --browser-executable="$CHROME" --log=error
+fi
 
 # 2. Superposition (scène 3D en pleine résolution + grain de film léger, graine fixe) + audio brut, haut débit.
 ffmpeg -v error -y -i out/couche-3d.mp4 -i out/couche-textes.mov -filter_complex \
