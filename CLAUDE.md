@@ -251,6 +251,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   d'adulte).
 - **Objet tenu en main** : l'orienter le long de l'avant-bras (`setFromUnitVectors`) marche. Le poser en frère du bras
   (même parent, position calculée) se règle plus facilement.
+- **Ouverture** (09/12) : pas d'image noire ni d'éclair blanc fort sur les premières images. La 1re image est la
+  couverture TikTok par défaut, et le crash test la compte comme un plan noir → visage lisible dès l'image 0, éclair ≤ 0,3.
 - **Squash & stretch sur un objet lancé** (curseur de toise) : il peut le projeter jusque dans les sous-titres → amortir
   et vérifier la trajectoire image par image. Clés de texture `useTex` uniques dans tout le projet (une clé partagée par
   deux plans affiche la mauvaise texture).

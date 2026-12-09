@@ -118,19 +118,14 @@ const Captions: React.FC<{ vf: number }> = ({ vf }) => {
 };
 
 /* -------------------------------------------------------------------------- */
-/*  Ouverture : noir, puis un éclair doux qui découvre la bouche (« Promis. »)   */
+/*  Ouverture : un éclair très doux sur la bouche (« Promis. »), sans image noire : */
+/*  la 1re image sert de couverture TikTok et doit déjà montrer le visage.          */
 /* -------------------------------------------------------------------------- */
 
 const Opening: React.FC<{ vf: number }> = ({ vf }) => {
-  if (vf > 8) return null;
-  const black = vf < 2 ? 1 : 0;
-  const flash = interpolate(vf, [2, 3, 8], [0.85, 0.6, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  return (
-    <>
-      <AbsoluteFill style={{ background: '#000', opacity: black }} />
-      <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, #ffffff 0%, #fff6e8 45%, #ffe9f2 100%)', opacity: black ? 0 : flash }} />
-    </>
-  );
+  if (vf > 6) return null;
+  const flash = interpolate(vf, [0, 5], [0.28, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, #ffffff 0%, #fff6e8 45%, #ffe9f2 100%)', opacity: flash }} />;
 };
 
 /* -------------------------------------------------------------------------- */
