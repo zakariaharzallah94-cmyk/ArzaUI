@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Html5Audio as Audio, staticFile, useCurrentFrame } from 'remotion';
 import { Overlay } from './Overlay';
 import { World } from './World';
+import { useFonts3D } from './fonts3d';
 import { END_OF_SHOTS } from './timeline';
 
 /*
@@ -13,10 +14,11 @@ const LAYER = process.env.REMOTION_LAYER ?? 'all';
 
 export const Composition: React.FC = () => {
   const frame = useCurrentFrame();
+  const fonts = useFonts3D();
   return (
     <AbsoluteFill style={{ backgroundColor: LAYER === 'overlay' ? 'transparent' : '#000' }}>
       {/* après le dernier plan, l'écran est noir : inutile de calculer la 3D */}
-      {LAYER !== 'overlay' && frame < END_OF_SHOTS ? <World /> : null}
+      {LAYER !== 'overlay' && frame < END_OF_SHOTS && fonts ? <World /> : null}
       {LAYER !== '3d' ? (
         <>
           <Overlay />

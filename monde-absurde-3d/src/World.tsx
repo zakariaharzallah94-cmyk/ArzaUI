@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
 import { DepthOfField, EffectComposer, N8AO, SMAA, ToneMapping } from '@react-three/postprocessing';
-import { ToneMappingMode } from 'postprocessing';
+import { DepthOfFieldEffect, ToneMappingMode } from 'postprocessing';
 import { continueRender, delayRender, useCurrentFrame } from 'remotion';
 import { Cam, V3, clamp } from './lib';
 import { HEIGHT, WIDTH, shotAt } from './timeline';
@@ -46,7 +46,7 @@ export type Scene3D = {
 };
 
 /* Caméra : position, visée, focale et roulis de l'image courante, puis rendu WebGL. Dernier enfant du canvas. */
-const CameraRig: React.FC<{ cam: Cam & { near?: number } }> = ({ cam }) => {
+const CameraRig: React.FC<{ cam: Cam & { near?: number }; dof: React.RefObject<DepthOfFieldEffect | null> }> = ({ cam, dof }) => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const advance = useThree((s) => s.advance);
@@ -61,6 +61,9 @@ const CameraRig: React.FC<{ cam: Cam & { near?: number } }> = ({ cam }) => {
     camera.fov = cam.fov;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    /* Le flou de profondeur copie near/far UNE fois (à sa création) : sans cette recopie, il lisait la profondeur
+       avec les réglages de la première image de l'onglet → netteté et graisse du texte différentes d'un onglet à l'autre. */
+    dof.current?.cocMaterial.adoptCameraSettings(camera); // = copyCameraSettings (nom attendu par les types)
     advance(performance.now());
   });
   return null;
@@ -72,15 +75,22 @@ const WaitForEffects: React.FC = () => {
   useLayoutEffect(() => {
     const handle = delayRender('Installation du post-traitement');
     let raf2 = 0;
+    let raf3 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
+        /* Deux rendus : le tout premier passage du post-traitement d'un onglet n'a pas encore tout son état
+           (la 1re image de chaque onglet sortait un peu plus nette que les autres). */
         advance(performance.now());
-        continueRender(handle);
+        raf3 = requestAnimationFrame(() => {
+          advance(performance.now());
+          continueRender(handle);
+        });
       });
     });
     return () => {
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
+      cancelAnimationFrame(raf3);
       continueRender(handle);
     };
   }, [advance]);
@@ -153,11 +163,11 @@ const Lights: React.FC<{ l: Light }> = ({ l }) => {
   );
 };
 
-const Effects: React.FC<{ focus: V3; range: number; bokeh: number; ao: number }> = ({ focus, range, bokeh, ao }) => {
+const Effects: React.FC<{ focus: V3; range: number; bokeh: number; ao: number; dof: React.RefObject<DepthOfFieldEffect | null> }> = ({ focus, range, bokeh, ao, dof }) => {
   const camera = useThree((s) => s.camera);
   const list: React.ReactElement[] = [];
   if (FX === 'full') list.push(<N8AO key="ao" aoRadius={ao} distanceFalloff={1} intensity={1.6} quality="low" color="#2a1838" />);
-  if (FX !== 'min') list.push(<DepthOfField key="dof" target={focus} focusRange={range} bokehScale={bokeh} resolutionScale={0.5} />);
+  if (FX !== 'min') list.push(<DepthOfField key="dof" ref={dof} target={focus} focusRange={range} bokehScale={bokeh} resolutionScale={0.5} />);
   list.push(<ToneMapping key="tm" mode={ToneMappingMode.NEUTRAL} />);
   list.push(<SMAA key="aa" />);
   return (
@@ -171,16 +181,17 @@ export const World: React.FC = () => {
   const vf = useCurrentFrame();
   const st = shotAt(vf);
   const def = SHOTS3D[st.id](st);
+  const dof = useRef<DepthOfFieldEffect | null>(null);
   return (
     <ThreeCanvas width={WIDTH} height={HEIGHT} camera={{ fov: 40, near: 0.05, far: 400, position: [0, 1.5, 4] }} gl={{ antialias: false }} dpr={1} shadows>
       <color attach="background" args={[def.bg]} />
       {def.fog ? <fog attach="fog" args={[def.bg, def.fog[0], def.fog[1]]} /> : null}
       <Lights l={def.light} />
       <Shadowed key={st.id}>{def.node}</Shadowed>
-      <Effects focus={def.focus} range={def.range} bokeh={def.bokeh ?? 3} ao={def.light.size * 0.12} />
+      <Effects focus={def.focus} range={def.range} bokeh={def.bokeh ?? 3} ao={def.light.size * 0.12} dof={dof} />
       <WaitForEffects />
       {/* En dernier : son rendu (dans useLayoutEffect) passe après les ombres et le post-traitement de l'image. */}
-      <CameraRig cam={def.cam} />
+      <CameraRig cam={def.cam} dof={dof} />
     </ThreeCanvas>
   );
 };

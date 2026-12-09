@@ -114,6 +114,15 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Étape 1 (MVP) livrée le 07/12 : miner les cristaux → vendre l'énergie sur la zone verte → acheter Puissance et Sac →
   rebirth (gains ×2, ×3…).
 
+## Vidéo « MONDE ABSURDE » (brief de l'utilisateur, 08–09/12) — projet `monde-absurde-3d/`
+- Demande ponctuelle de l'utilisateur. La production quotidienne reste arrêtée.
+- Le film : 9:16, ~64 s, 56 plans. Chaque mensonge fait rétrécir le menteur (« pouf », fumée, son de ballon qui se
+  dégonfle). Twist : Gérard (2,15 m, trench) = 40 minis empilés, Kévin au sommet, clin d'œil puis noir.
+- Pas de CTA ARZA ni de jauge (le brief finit sur le noir). Voix locale piper (gratuite), musique sous la voix.
+- Personnages « presque humains » (demande de l'utilisateur) : `src/human.tsx`.
+- Fichiers : 56 plans dans `shotsA–D.tsx`, `World.tsx`, `props.tsx`, `fonts3d.ts`, `check-cams.ts`.
+- Livrables : MP4, projet source, `SCRIPT-VOIX.txt`.
+
 ## Leçons (défauts déjà rencontrés — à vérifier sur chaque planche)
 - **Lumière** : contre-jour cyan vu de dos = nuque « brûlée » (l'atténuer quand la caméra est derrière) ;
   visage trop blanc si une lumière ponctuelle est à < 1 m (écran, hologramme) ; couleurs « ternes » trop sombres.
@@ -224,6 +233,27 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   héros. Un tampon sur une carte se pose sur un coin, hors du texte (sinon « DIVORCENT » devient « DIVORC… »).
 - **Blancs sous un bruitage** : un temps fort sonore (tampon, impact) dans un silence de 0,8 s reste un blanc pour le crash
   test et pour le spectateur → la phrase suivante démarre ≤ 0,3 s après l'impact.
+- **Flou de profondeur différent d'un onglet à l'autre** (09/12) : `DepthOfFieldEffect` (postprocessing) ne recopie
+  `near`/`far` de la caméra qu'à sa création. Si `CameraRig` les change à chaque plan, le flou dépend de la première image
+  de l'onglet de rendu : la même image sort plus ou moins nette (texte gras ou maigre qui scintille d'une image à l'autre).
+  Correction (`World.tsx`) : `dof.current.cocMaterial.adoptCameraSettings(camera)` à chaque image, avant `advance()`.
+  `WaitForEffects` fait aussi deux rendus d'échauffement, car le 1er passage d'un onglet sortait plus net.
+  Test : rendre `--frames=778-781` puis `--frames=772-781` (`--sequence --image-format=png --concurrency=1`), puis
+  comparer les PNG d'une même image : écart nul. `renderStill` (planche) rend la 1re image d'un onglet neuf : elle doit
+  donner la même chose que le rendu.
+- **Polices des textures canvas** : une police chargée en CSS n'est pas garantie dans le canvas 3D de chaque onglet.
+  Certains morceaux sortaient avec la police de secours (texte maigre et espacé) → charger les `FontFace` depuis
+  `public/fonts` et attendre (`delayRender`) avant de monter le monde 3D (`fonts3d.ts`).
+- **Téléphone en 3D** : `rboxSoft` étiré arrondit les coins bien plus que l'écran, qui semble flotter → géométrie à rayon
+  fixe (`rboxPhone`) et coins d'écran arrondis par un masque `destination-in`. Tenu de profil à l'oreille, il ressemble à un
+  stylo → le tenir sur la poitrine, écran face caméra, main derrière l'écran.
+- **Enfant** : un adulte réduit reste un adulte → proportions et visage d'enfant, plus une caméra en plongée (regard
+  d'adulte).
+- **Objet tenu en main** : l'orienter le long de l'avant-bras (`setFromUnitVectors`) marche. Le poser en frère du bras
+  (même parent, position calculée) se règle plus facilement.
+- **Squash & stretch sur un objet lancé** (curseur de toise) : il peut le projeter jusque dans les sous-titres → amortir
+  et vérifier la trajectoire image par image. Clés de texture `useTex` uniques dans tout le projet (une clé partagée par
+  deux plans affiche la mauvaise texture).
 
 ## Nouveau style « studio premium » (demandé le 29/11 : fin du rouge et noir)
 - La vidéo « coûts irrécupérables » (29/11) est la dernière en rouge et noir. Ensuite : style « studio premium »,

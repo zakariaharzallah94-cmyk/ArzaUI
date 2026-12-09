@@ -586,11 +586,11 @@ const P22 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const S = 0.06;
   const neckH = 0.82 * S;
-  const acc0: V3 = [0.08, 1.06, 0.09];
-  const jar: V3 = [0.26, 1.06, 0.0];
+  const acc0: V3 = [0.13, 1.06, 0.09];
+  const jar: V3 = [0.22, 1.06, 0.0];
   const tA: V3 = [0.3, 1.18, 0.1];
   const tB: V3 = [acc0[0], acc0[1] + neckH, acc0[2]];
-  const tC: V3 = [0.24, 1.235, 0.0];
+  const tC: V3 = [0.2, 1.235, 0.0];
   const tD: V3 = [jar[0], 1.235, jar[2]];
   let tip = vlerp(tA, tB, ease.inOut(win(t, 0.0, 0.45)));
   if (t > 0.6) tip = vlerp(tB, tC, ease.inOut(win(t, 0.6, 0.95)));
@@ -607,7 +607,8 @@ const P22 = (st: ShotTime): Scene3D => {
   }
   /* longue pince tenue de la main droite, presque à l'horizontale, qui arrive et repart par la droite, sous le menton :
    * ni le bras ni la pince ne passent devant le visage du juge */
-  const TL = 0.3;
+  /* pince de 12 cm (2 fois le prévenu) et action resserrée : la main du juge reste dans le cadre, hors des icônes */
+  const TL = 0.12;
   const base: V3 = [tip[0] - TL * TW_D.x, tip[1] - TL * TW_D.y, tip[2] - TL * TW_D.z];
   const rl = lp(JUDGE_AT, 0, 1.7, JUDGE, base);
   /* couvercle : posé à plat à côté du bocal, il saute dessus (arc + petit écrasement à l'arrivée) */
@@ -616,7 +617,7 @@ const P22 = (st: ShotTime): Scene3D => {
   const lidOn: V3 = [jar[0], 1.06 + 0.11 + 0.006, jar[2]];
   const lid: V3 = [mix(lidRest[0], lidOn[0], lu), mix(lidRest[1], lidOn[1], lu) + 0.07 * Math.sin(Math.PI * lu), mix(lidRest[2], lidOn[2], lu)];
   const lsq = 1 + 0.35 * Math.sin(Math.PI * win(t, 1.62, 1.72)) * (t > 1.62 ? 1 : 0);
-  const cam = snap(camAB(st.u, aim([0.19, 1.18, 0.0], 1.05, 0.18, 0.1, 36, 0.58), aim([0.2, 1.17, 0.0], 0.95, 0.1, 0.1, 36, 0.58)), t, 0.07);
+  const cam = snap(camAB(st.u, aim([0.2, 1.18, 0.0], 1.3, 0.18, 0.1, 36, 0.58), aim([0.21, 1.17, 0.0], 1.22, 0.1, 0.1, 36, 0.58)), t, 0.07);
   return scene({
     cam: shake(cam, t, 1.6, 0.006),
     focus: [0.16, 1.15, 0.0],
@@ -776,8 +777,9 @@ const card = (g: CanvasRenderingContext2D, w: number, h: number, p: Prof, dx: nu
   if (stamp > 0) {
     g.save();
     g.globalAlpha = Math.min(1, stamp);
-    g.translate(yes ? -cw * 0.18 : cw * 0.18, -ch * 0.3);
+    g.translate(yes ? -cw * 0.17 : cw * 0.17, -ch * 0.3);
     g.rotate(yes ? -0.35 : 0.35);
+    g.scale(1.2, 1.2);
     g.strokeStyle = yes ? '#22c55e' : '#ff3347';
     g.fillStyle = yes ? '#22c55e' : '#ff3347';
     g.lineWidth = 10;
@@ -915,14 +917,19 @@ const P23 = (st: ShotTime): Scene3D => {
 /* P24 · « …ça veut tout dire. » MAX, 4 cm : à gauche (NON). La carte suivante : LÉO, 1m92. */
 const P24 = (st: ShotTime): Scene3D => {
   const t = st.t;
-  const go = ease.in(win(t, 0.45, 0.75));
-  const done = t >= 0.75;
-  const draw = done ? appScreen(PROFS[2], PROFS[0], 0, 0, true, 0.94) : appScreen(PROFS[1], PROFS[2], -420 * 1.3 * go, win(t, 0.3, 0.45), false, mix(0.94, 1, win(t, 0.55, 0.75)));
-  const a = ease.inOut(win(t, 0.02, 0.3));
-  const back = ease.inOut(win(t, 0.76, 0.92));
-  let uv: [number, number, number] = [mix(0.92, 0.64, a), mix(1.02, 0.42, a), 0.012 * (1 - a)];
-  if (t > 0.45) uv = [mix(0.64, -0.05, ease.inOut(win(t, 0.45, 0.75))), mix(0.42, 0.44, win(t, 0.45, 0.75)), 0];
-  if (t > 0.76) uv = [mix(-0.05, -0.38, back), mix(0.44, 1.08, back), 0.012 * back];
+  /* Le doigt pousse la carte sur un court trajet (u 0,7 → 0,42), la lâche, et elle file seule hors de l'écran : le poing
+   * ne passe jamais devant la carte ni devant « NON ». */
+  const go = ease.in(win(t, 0.45, 0.7));
+  const dx = -420 * 1.3 * go;
+  const done = t >= 0.7;
+  const draw = done ? appScreen(PROFS[2], PROFS[0], 0, 0, true, 0.94) : appScreen(PROFS[1], PROFS[2], dx, win(t, 0.28, 0.4), false, mix(0.94, 1, win(t, 0.5, 0.7)));
+  const a = ease.inOut(win(t, 0.02, 0.28));
+  const REL = 0.6;
+  const uRel = 0.7 + (-420 * 1.3 * ease.in(win(REL, 0.45, 0.7))) / 420;
+  const back = ease.inOut(win(t, REL, 0.85));
+  let uv: [number, number, number] = [mix(0.92, 0.7, a), mix(1.02, 0.42, a), 0.012 * (1 - a)];
+  if (t > 0.45) uv = [0.7 + dx / 420, 0.42, 0];
+  if (t > REL) uv = [mix(uRel, 1.0, back), mix(0.42, 1.1, back), 0.016 * Math.min(1, back * 3)];
   return AppShot(st, draw, uvTip(uv[0], uv[1], uv[2]), [-0.006, 1.165, 0.33], [0.004, 1.16, 0.3], [-0.03, 0.02]);
 };
 
@@ -1129,13 +1136,14 @@ const P28 = (st: ShotTime): Scene3D => {
   const bIn: V3 = [0.025, FL, 0.075 + off];
   const b = t < 0.22 ? vlerp(bStart, bEdge, bRun) : t < 0.42 ? hop(bEdge, [bIn[0], bIn[1], 0.075 + 0.121], bJump) : bIn;
   const cJump = ease.inOut(win(t, 0.5, 0.66));
-  const cStand: V3 = [0.075, 0, 0.27];
+  const cStand: V3 = [0.035, 0, 0.275];
   const cIn: V3 = [-0.004, FL, 0.098 + off];
   const c = t < 0.5 ? cStand : t < 0.66 ? hop(cStand, [cIn[0], cIn[1], 0.098 + 0.121], cJump) : cIn;
   const duck = win(t, 0.6, 0.72);
   const inside = { drop: 0.45, lHand: [-0.2, 0.9, 0.15] as V3, rHand: [0.2, 0.9, 0.15] as V3, worry: 0.6, brows: 0.6 };
-  const center: V3 = [0.0, 0.03, 0.17];
-  const cam = snap(camAB(st.u, aim(center, 0.66, 0.42, 0.46, 36, 0.5), aim(center, 0.58, 0.3, 0.5, 36, 0.5)), t, 0.07);
+  /* Cadre : toute la boîte (étui + tiroir ouvert) et l'arrivée du coureur, vus de face un peu à droite. */
+  const center: V3 = [-0.01, 0.03, 0.1];
+  const cam = snap(camAB(st.u, aim(center, 0.7, 0.2, 0.5, 36, 0.5), aim([0.0, 0.03, 0.09], 0.62, 0.1, 0.54, 36, 0.5)), t, 0.07);
   return scene({
     cam,
     focus: [0.0, 0.03, 0.2],
@@ -1143,7 +1151,7 @@ const P28 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#ffe1ec',
     light: { center, size: 0.5 },
-    marks: { A: [-0.03, FL + S * 0.6, 0.055 + off], B: [b[0], b[1] + S * 0.9, b[2]], C: [c[0], c[1] + S * 0.9, c[2]], boite: [0, 0.058, 0] },
+    marks: { A: [-0.03, FL + S * 0.6, 0.055 + off], B: [b[0], b[1] + S * 0.9, b[2]], C: [c[0], c[1] + S * 0.9, c[2]], boite: [0, 0.058, 0], fondD: [0.07, 0.06, -0.11], fondG: [-0.07, 0.06, -0.11], tirD: [0.07, 0, 0.11 + off], tirG: [-0.07, 0, 0.11 + off] },
     node: (
       <group>
         <LivingRoom />

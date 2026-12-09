@@ -106,6 +106,8 @@ export const G = {
   box: new THREE.BoxGeometry(1, 1, 1),
   rbox: new RoundedBoxGeometry(1, 1, 1, 3, 0.12),
   rboxSoft: new RoundedBoxGeometry(1, 1, 1, 4, 0.3),
+  /* Boîtier de téléphone : arrondi uniforme de 2,8 % (rboxSoft, étiré, arrondissait les coins bien plus que l'écran). */
+  rboxPhone: new RoundedBoxGeometry(0.49, 1, 0.06, 4, 0.028),
   cyl: new THREE.CylinderGeometry(1, 1, 1, 32),
   cylLo: new THREE.CylinderGeometry(1, 1, 1, 12),
   cone: new THREE.ConeGeometry(1, 1, 28),

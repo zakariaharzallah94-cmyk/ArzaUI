@@ -122,7 +122,7 @@ const useTricolor = () =>
     const c = document.createElement('canvas');
     c.width = 8;
     c.height = 96;
-    const g = c.getContext('2d')!;
+    const g = c.getContext('2d', { willReadFrequently: true })!;
     ['#2450d8', '#ffffff', '#e8283a'].forEach((col, i) => {
       g.fillStyle = col;
       g.fillRect(0, i * 32, 8, 32);

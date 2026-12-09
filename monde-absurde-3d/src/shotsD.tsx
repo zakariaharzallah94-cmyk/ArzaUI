@@ -44,15 +44,16 @@ const LivingRoom: React.FC = () => (
   <group>
     <Room w={5.2} d={4} h={2.8} floor="#b9875a" wall="#9ad7c8" side={-1} wall2="#8ccbbd" planks />
     <KP file="loungeSofa" size={2.0} position={[0, 0, SOFA_Z]} />
+    {/* trois coussins de dossier bombés (sans eux, dossier et assise plats se lisaient comme des gradins) */}
+    {[-0.54, 0, 0.54].map((x, i) => (
+      <mesh key={`cous${i}`} geometry={G.rboxSoft} material={mat('#f7b3a6', { rough: 0.85 })} position={[x, 0.69, SOFA_Z - 0.18]} rotation={[-0.12, 0, 0.02 * (i - 1)]} scale={[0.5, 0.38, 0.13]} />
+    ))}
     <KP file="rugRound" size={2.3} position={[0, 0, -0.5]} recolor={{}} />
     <KP file="lampRoundFloor" size={1.75} position={[LAMP[0], 0, LAMP[2]]} />
     <KP file="sideTable" size={0.62} position={[-1.35, 0, -1.72]} />
     <KP file="pottedPlant" size={0.95} position={[-2.05, 0, -1.6]} />
     <KP file="coatRackStanding" size={1.8} position={[1.95, 0, -1.25]} />
-    {/* cadre au mur et fenêtre de nuit */}
-    <group position={[0, 1.95, -1.955]}>
-      <TexPlane w={0.7} h={0.5} draw={framePic} k="cadreG" glow={0.05} />
-    </group>
+    {/* fenêtre de nuit (le portrait de Gérard au mur collait à sa tête en P52 : retiré) */}
     <group position={[-2.555, 1.55, -0.4]} rotation={[0, Math.PI / 2, 0]}>
       <mesh geometry={G.box} material={mat('#fbf8f2')} scale={[1.0, 1.2, 0.06]} />
       <mesh geometry={G.plane} material={mat('#2a2f6b', { emissive: '#3a3f86', ei: 0.4 })} position={[0, 0, 0.032]} scale={[0.88, 1.08, 1]} />
@@ -90,7 +91,7 @@ const ROOM_LIGHT = {
   rim: 1.1,
   rimColor: '#9fb0ff',
   dir: [0.5, 0.9, 0.7] as V3,
-  points: [{ at: LAMP, color: '#ffd9b0', i: 0.6, d: 3.0 }],
+  points: [{ at: [LAMP[0] - 0.3, LAMP[1] - 0.1, LAMP[2] + 0.45] as V3, color: '#ffd9b0', i: 0.5, d: 3.0 }],
 };
 
 /* Pile de minis sous le trench : 4 étages (12, 10, 9, 8) debout sur les épaules les uns des autres. */
@@ -763,13 +764,13 @@ const P55 = (st: ShotTime): Scene3D => {
   const lower = ease.inOut(win(t, 0.5, 0.85));
   const hBrim: V3 = [0.2, 1.4, -0.13];
   const hUp: V3 = [0.23, 1.5, -0.1];
-  const hChest: V3 = [0.25, 1.09, 0.2];
+  const hChest: V3 = [0.4, 0.86, 0.16];
   const rHand = lower > 0 ? vlerp(hUp, hChest, lower) : lift > 0 ? vlerp(hBrim, hUp, lift) : vlerp(K_REST_R, hBrim, grab);
   /* le chapeau suit le déplacement de la main depuis la prise du bord */
   const d = wp([0, 0, 0], 0, KEVIN_S, KEVIN_G, [rHand[0] - hBrim[0], rHand[1] - hBrim[1], rHand[2] - hBrim[2]]);
   const moved = lift > 0 || lower > 0;
   const hatPos: V3 = moved ? [hd[0] + d[0], hd[1] + d[1], hd[2] + d[2]] : hd;
-  const hatRot: V3 = [HAT_PITCH + 1.0 * lower, 0, -0.12 * lift * (1 - lower)];
+  const hatRot: V3 = [HAT_PITCH + 0.35 * lower, 0, -0.12 * lift * (1 - lower) - 0.9 * lower];
   const look: HLook = lift > 0.3 ? { ...KEVIN, shades: 1 } : { ...KEVIN, style: 'short', shades: 1 };
   const tE = tw(st, 'n19', 3);
   const tP = tw(st, 'n19', 4);

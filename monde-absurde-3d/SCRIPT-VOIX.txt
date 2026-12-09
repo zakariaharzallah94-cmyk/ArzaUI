@@ -1,0 +1,86 @@
+MONDE ABSURDE — script de la voix off et des répliques
+Vidéo 9:16, 1080×1920, 30 i/s, 64 s. Voix : piper (voix locales gratuites) — narrateur fr_FR-tom ;
+personnages fr_FR-upmc / siwis / tom avec hauteur ajustée (rubberband), radio filtrée « poste ».
+Temps = début → fin de la réplique dans la vidéo finale (mm:ss).
+
+[P1 · Gros plan bouche : « Promis »]
+  00:00.10 → 00:00.43  KÉVIN : Promis.
+  00:00.50 → 00:00.93  NARRATEUR : Imagine…
+[P2 · Pouf, il rétrécit, caméra suit]
+  00:01.17 → 00:02.07  NARRATEUR : chaque mensonge…
+  00:02.13 → 00:03.20  NARRATEUR : te fait rétrécir.
+[P4 · Cuisine : Léa sert le gratin brûlé]
+  00:03.77 → 00:04.13  LÉA : Tadaa !
+  00:04.30 → 00:05.30  NARRATEUR : Un petit mensonge ?
+[P6 · « J'adore. » Pouf, -10 cm]
+  00:05.70 → 00:06.07  KÉVIN : J'adore.
+  00:06.20 → 00:07.07  NARRATEUR : Quelques centimètres.
+[P7 · Au lit : « Je suis en route. » Pouf]
+  00:07.27 → 00:08.10  KÉVIN : J'suis en route !
+[P8 · Enfant, miettes : « C'est pas moi. » Pouf]
+  00:08.33 → 00:08.87  LUCAS (enfant) : C'est pas moi.
+[P9 · Mère qui cherche, il est dans sa poche]
+  00:09.33 → 00:09.80  LA MÈRE : Lucas ?
+  00:09.97 → 00:11.23  NARRATEUR : Et le plus gros mensonge du monde…
+[P12 · Debout sur le clavier, perdu]
+  00:12.50 → 00:12.77  KÉVIN (minuscule) : Allô ?
+[P13 · La souris le pousse. Clic]
+  00:13.87 → 00:14.40  KÉVIN (minuscule) : Aïe aïe !
+[P14 · Texte : « Alors les gens se sont adaptés. »]
+  00:14.40 → 00:15.83  NARRATEUR : Alors les gens se sont adaptés.
+[P16 · Débat : candidats minuscules]
+  00:16.37 → 00:18.23  NARRATEUR : Les politiciens ? Plus personne les voit.
+[P18 · Vendeur fourmi sur le capot]
+  00:18.40 → 00:20.13  NARRATEUR : Les vendeurs de voitures, n'en parlons pas.
+[P19 · Lundi, open space : « Ça va ? »]
+  00:20.17 → 00:20.60  LE CHEF DE BUREAU : Ça va ?
+[P20 · « Ça va ! » pouf collectif]
+  00:21.10 → 00:21.53  LA FOULE (chœur) : Ça va !
+[P21 · Tribunal : « Je suis innocent. » Pouf]
+  00:22.23 → 00:23.17  L'ACCUSÉ : Je suis innocent.
+[P22 · Le juge le prend à la pince à épiler]
+  00:23.60 → 00:25.20  NARRATEUR : Au tribunal, c'est rapide.
+[P23 · Appli : 1m80 contre 4 cm]
+  00:25.23 → 00:27.70  NARRATEUR : Sur les applis, la taille, ça veut tout dire.
+[P25 · Minis à dos de pigeon]
+  00:27.77 → 00:30.03  NARRATEUR : Les menteurs ont dû trouver d'autres transports.
+[P27 · Un chat arrive, panique]
+  00:30.37 → 00:30.70  LES MINIS (chœur) : Aaaah !
+[P28 · Refuge dans une boîte d'allumettes]
+  00:31.13 → 00:31.53  UN MINI : Vite !
+[P29 · « Cabinet d'avocats » sur une boîte à chaussures]
+  00:32.43 → 00:32.87  UN MINI : Entrez !
+[P30 · Bébé : « Pas moi. » Pouf]
+  00:33.13 → 00:33.53  LE BÉBÉ : Pas moi !
+[P31 · Anniversaire : « J'adore le cadeau ! » Pouf]
+  00:34.03 → 00:35.00  LÉA : J'adore le cadeau !
+[P33 · Calendrier : 1er AVRIL]
+  00:36.07 → 00:38.40  NARRATEUR : Et puis, il y a le jour le plus dangereux de l'année.
+[P36 · Rues vides, vêtements au sol]
+  00:39.90 → 00:41.70  LA RADIO : Les autorités demandent de ne plus faire de blagues.
+[P40 · Whip pan : « Mais un homme… »]
+  00:43.57 → 00:44.80  NARRATEUR : Mais un homme, lui,
+[P41 · Contre-plongée : Gérard parmi les minis]
+  00:44.80 → 00:46.70  NARRATEUR : n'a jamais perdu un seul centimètre.
+[P42 · Les minis s'écartent : « Gérard. »]
+  00:46.77 → 00:47.33  NARRATEUR : Gérard.
+[P43 · Texte : « 0 mensonge. Jamais. »]
+  00:47.60 → 00:48.80  NARRATEUR : L'homme le plus honnête du monde.
+[P44 · Foule : GÉRARD PRÉSIDENT]
+  00:48.97 → 00:50.60  LA FOULE (chœur) : Gérard ! Gérard !
+[P47 · Journaliste mini : « Vous avez déjà menti ? »]
+  00:51.97 → 00:52.90  LA JOURNALISTE (mini) : Vous avez déjà menti ?
+[P48 · Gros plan : « Jamais. »]
+  00:53.03 → 00:53.63  GÉRARD : Jamais.
+[P49 · Foule en délire]
+  00:54.03 → 00:55.67  LA FOULE (chœur) : Gérard ! Gérard !
+[P52 · Il déboutonne son trench]
+  00:57.43 → 00:57.73  UN MINI : Pfiou...
+[P53 · Le trench tombe : 40 minis empilés]
+  00:58.07 → 00:59.33  NARRATEUR : Gérard a jamais menti…
+[P54 · La pile s'écroule, high-fives]
+  00:59.80 → 01:00.47  LES MINIS (chœur) : Ouais !
+[P55 · Il enlève le chapeau : Kévin]
+  01:00.50 → 01:01.97  NARRATEUR : parce que Gérard existe pas.
+
+Fin : clin d'œil de Kévin, lunettes sur le bout du nez… noir.

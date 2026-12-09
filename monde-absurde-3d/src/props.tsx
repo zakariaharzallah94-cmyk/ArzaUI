@@ -55,6 +55,9 @@ export const KP: React.FC<{ file: string; size: number; position?: V3; rotY?: nu
 export type Draw = (g: CanvasRenderingContext2D, w: number, h: number) => void;
 
 /* Texture canvas, redessinée seulement quand `key` change (pendant le rendu : déterministe). */
+/* Canvas « logiciel » : sans cette option, Chrome passe un canvas redessiné à chaque image en mode accéléré au bout de
+ * quelques images, et le texte y sort plus fin et l'écran plus clair (la graisse changeait d'une image à l'autre). */
+const CANVAS_OPTS: CanvasRenderingContext2DSettings = { willReadFrequently: true };
 export const useTex = (w: number, h: number, draw: Draw, key: string) => {
   const tex = useMemo(() => {
     const c = document.createElement('canvas');
@@ -67,7 +70,7 @@ export const useTex = (w: number, h: number, draw: Draw, key: string) => {
   }, [w, h]);
   const last = useRef<string | null>(null);
   if (last.current !== key) {
-    const g = (tex.image as HTMLCanvasElement).getContext('2d')!;
+    const g = (tex.image as HTMLCanvasElement).getContext('2d', CANVAS_OPTS)!;
     g.clearRect(0, 0, w, h);
     draw(g, w, h);
     tex.needsUpdate = true;
@@ -153,10 +156,22 @@ export const Label: React.FC<{
 };
 
 /* Écran (plan) dont l'image est redessinée selon `key` (téléphone, moniteur, appli). Lumineux. */
-export const Screen: React.FC<{ w: number; h: number; res?: number; draw: Draw; k: string; position?: V3; rotation?: V3; glow?: number }> = ({ w, h, res = 540, draw, k, position, rotation, glow = 0.85 }) => {
+/* round = rayon des coins de l'écran (fraction de la largeur) : les coins sont découpés dans la texture (alphaTest). */
+export const Screen: React.FC<{ w: number; h: number; res?: number; draw: Draw; k: string; position?: V3; rotation?: V3; glow?: number; round?: number }> = ({ w, h, res = 540, draw, k, position, rotation, glow = 0.85, round = 0 }) => {
   const H = Math.round((res * h) / w);
-  const tex = useTex(res, H, draw, k);
-  const m = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, emissive: new THREE.Color('#ffffff'), emissiveMap: tex, emissiveIntensity: glow, roughness: 0.4 }), [tex, glow]);
+  const drawR: Draw = round > 0
+    ? (g, cw, ch) => {
+        draw(g, cw, ch);
+        g.save();
+        g.globalCompositeOperation = 'destination-in';
+        g.fillStyle = '#000';
+        rr(g, 0, 0, cw, ch, round * cw);
+        g.fill();
+        g.restore();
+      }
+    : draw;
+  const tex = useTex(res, H, drawR, k);
+  const m = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, emissive: new THREE.Color('#ffffff'), emissiveMap: tex, emissiveIntensity: glow, roughness: 0.4, alphaTest: round > 0 ? 0.5 : 0 }), [tex, glow, round]);
   return <mesh geometry={G.plane} material={m} position={position} rotation={rotation} scale={[w, h, 1]} />;
 };
 
@@ -346,8 +361,8 @@ export const Skateboard: React.FC<{ L: number; position?: V3; rotation?: V3; col
 
 export const Phone: React.FC<{ h: number; draw: Draw; k: string; position?: V3; rotation?: V3; color?: string }> = ({ h, draw, k, position, rotation, color = '#1d1b26' }) => (
   <group position={position} rotation={rotation} scale={h}>
-    <mesh geometry={G.rboxSoft} material={mat(color, { rough: 0.35 })} scale={[0.49, 1, 0.06]} />
-    <Screen w={0.45} h={0.93} draw={draw} k={k} position={[0, 0, 0.031]} res={420} />
+    <mesh geometry={G.rboxPhone} material={mat(color, { rough: 0.35 })} />
+    <Screen w={0.45} h={0.93} draw={draw} k={k} position={[0, 0, 0.031]} res={420} round={0.1} />
   </group>
 );
 

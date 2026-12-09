@@ -234,7 +234,7 @@ const clothMat = (key: string, w: number, h: number, draw: (g: Ctx, W: number, H
     const c = document.createElement('canvas');
     c.width = w;
     c.height = h;
-    draw(c.getContext('2d')!, w, h);
+    draw(c.getContext('2d', { willReadFrequently: true })!, w, h);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
@@ -1144,7 +1144,7 @@ const useTricolor = () =>
     const c = document.createElement('canvas');
     c.width = 96;
     c.height = 8;
-    const g = c.getContext('2d')!;
+    const g = c.getContext('2d', { willReadFrequently: true })!;
     ['#2450d8', '#ffffff', '#e8283a'].forEach((cc, i) => {
       g.fillStyle = cc;
       g.fillRect(i * 32, 0, 32, 8);
@@ -1316,9 +1316,33 @@ export const TrenchFall: React.FC<{ position?: V3; rotY?: number; fall: number }
   const armL = solve(sL, vv([-0.28, 1.02, 0.05]), new THREE.Vector3(-0.2, 0, -1), 0.36, 0.34);
   const armR = solve(sR, vv([0.28, 1.02, 0.05]), new THREE.Vector3(0.2, 0, -1), 0.36, 0.34);
   const buckleY = 1.183;
+  /* Les manches ne sont pas écrasées avec le manteau : elles tombent avec les épaules puis s'étalent sur le sol,
+   * vers l'avant, gants noirs au bout (sans elles, le manteau aplati ressemblait à un plateau rond). */
+  const SC = new THREE.Vector3(mix(1, 1.55, f), mix(1, 0.07, f), mix(1, 1.4, f));
+  const RX = new THREE.Euler(0.12 * f, 0, 0);
+  const tf = (p: THREE.Vector3) => p.clone().multiply(SC).applyEuler(RX);
+  const spread = f <= 0.45 ? 0 : f >= 1 ? 1 : (() => {
+    const u = (f - 0.45) / 0.55;
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  })();
+  const flat = mix(1, 0.78, spread);
+  const sleeve = (side: number, s: THREE.Vector3, arm: { joint: THREE.Vector3; end: THREE.Vector3 }) => {
+    const S = tf(s);
+    const J = tf(arm.joint).lerp(new THREE.Vector3(side * 0.47, 0.055, 0.2), spread);
+    const E = tf(arm.end).lerp(new THREE.Vector3(side * 0.43, 0.045, 0.5), spread);
+    return (
+      <group key={`m${side}`}>
+        <Limb a={S} b={J} r0={0.07 * flat} r1={0.063 * flat} color={C.trench} />
+        <Limb a={J} b={E} r0={0.063 * flat} r1={0.06 * flat} color={C.trench} />
+        <Hand at={E} from={J} side={side} color="#16141c" fist={mix(0.4, 0.15, spread)} palm={mix(0, 1.4, spread) * side} k={1.1} />
+      </group>
+    );
+  };
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      <group rotation={[0.12 * f, 0, 0]} scale={[mix(1, 1.55, f), mix(1, 0.07, f), mix(1, 1.4, f)]}>
+      {sleeve(-1, sL, armL)}
+      {sleeve(1, sR, armR)}
+      <group rotation={[0.12 * f, 0, 0]} scale={[SC.x, SC.y, SC.z]}>
         <mesh geometry={coatG} material={coatM} position={[0, 0.08, 0]} />
         <mesh geometry={G.rbox} material={mat('#5b4630', { rough: 0.5 })} position={[0, 0.08 + buckleY, 0.7 * radiusAt(TRENCH, buckleY) + 0.006]} scale={[0.065, 0.052, 0.014]} />
         {[-1, 1].map((sx) => (
@@ -1327,12 +1351,6 @@ export const TrenchFall: React.FC<{ position?: V3; rotY?: number; fall: number }
         <mesh material={matDS(C.trench, 0.8)} position={[0, 1.935, -0.004]}>
           <cylinderGeometry args={[0.112, 0.118, 0.15, 40, 1, true, Math.PI * 0.16, Math.PI * 1.68]} />
         </mesh>
-        <Limb a={sL} b={armL.joint} r0={0.07} r1={0.063} color={C.trench} />
-        <Limb a={armL.joint} b={armL.end} r0={0.063} r1={0.06} color={C.trench} />
-        <Limb a={sR} b={armR.joint} r0={0.07} r1={0.063} color={C.trench} />
-        <Limb a={armR.joint} b={armR.end} r0={0.063} r1={0.06} color={C.trench} />
-        <Hand at={armL.end} from={armL.joint} side={-1} color="#16141c" fist={0.4} palm={0} k={1.1} />
-        <Hand at={armR.end} from={armR.joint} side={1} color="#16141c" fist={0.4} palm={0} k={1.1} />
       </group>
     </group>
   );
