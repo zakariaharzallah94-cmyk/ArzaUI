@@ -6,6 +6,8 @@ import { G, V3, mat, orbit } from './lib';
 import { KP } from './props';
 import { SHOTS_A } from './shotsA';
 import { SHOTS_B } from './shotsB';
+import { SHOTS_C } from './shotsC';
+import { SHOTS_D } from './shotsD';
 
 /* Essai des personnages « presque humains » : f < 10 plan à deux, 10–19 gros plan Kévin, 20–29 gros plan Léa,
  * 30–39 Gérard et un mini sur une table à côté d'une tasse. */
@@ -47,5 +49,5 @@ const test = (s: ShotTime): Scene3D => {
 };
 
 /* Plans écrits (actes 1–6) ; les autres affichent la scène d'essai en attendant. */
-const ALL: Record<string, (s: ShotTime) => Scene3D> = { ...SHOTS_A, ...SHOTS_B };
+const ALL: Record<string, (s: ShotTime) => Scene3D> = { ...SHOTS_A, ...SHOTS_B, ...SHOTS_C, ...SHOTS_D };
 export const SHOTS3D: Record<string, (s: ShotTime) => Scene3D> = new Proxy(ALL, { get: (o, k: string) => o[k] ?? test });

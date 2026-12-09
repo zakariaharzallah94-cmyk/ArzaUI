@@ -21,19 +21,19 @@ import { ShopFront, TexPlane } from './shotsA';
 /* ------------------------------------------------------------- outils -- */
 
 /* Taille nominale (squelette) d'un personnage : pour passer de son repère local (mains, pieds) au monde. */
-const nominal = (look: HLook) => {
+export const nominal = (look: HLook) => {
   const c = look.child ?? 0;
   return 0.95 * (1 - 0.45 * c) + (look.female ? 0.665 : 0.675) + 0.085 * c + 0.119 * 1.12 * (1 + 0.6 * c);
 };
 /* Point local (repère nominal) → monde. */
-const wp = (pos: V3, rotY: number, size: number, look: HLook, l: V3): V3 => {
+export const wp = (pos: V3, rotY: number, size: number, look: HLook, l: V3): V3 => {
   const k = size / nominal(look);
   const c = Math.cos(rotY);
   const s = Math.sin(rotY);
   return [pos[0] + k * (c * l[0] + s * l[2]), pos[1] + k * l[1], pos[2] + k * (-s * l[0] + c * l[2])];
 };
 /* Point du monde → repère local nominal (cible de main). */
-const lp = (pos: V3, rotY: number, size: number, look: HLook, w: V3): V3 => {
+export const lp = (pos: V3, rotY: number, size: number, look: HLook, w: V3): V3 => {
   const k = size / nominal(look);
   const dx = (w[0] - pos[0]) / k;
   const dz = (w[2] - pos[2]) / k;
@@ -41,11 +41,11 @@ const lp = (pos: V3, rotY: number, size: number, look: HLook, w: V3): V3 => {
   const s = Math.sin(rotY);
   return [c * dx - s * dz, (w[1] - pos[1]) / k, s * dx + c * dz];
 };
-const vlerp = (a: V3, b: V3, k: number): V3 => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+export const vlerp = (a: V3, b: V3, k: number): V3 => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 
 /* Bâton ou fil entre deux points (rênes, pouce, manche). */
-const UPV = new THREE.Vector3(0, 1, 0);
-const Stick: React.FC<{ a: V3; b: V3; r: number; color: string; caps?: boolean; rough?: number }> = ({ a, b, r, color, caps, rough }) => {
+export const UPV = new THREE.Vector3(0, 1, 0);
+export const Stick: React.FC<{ a: V3; b: V3; r: number; color: string; caps?: boolean; rough?: number }> = ({ a, b, r, color, caps, rough }) => {
   const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   const len = Math.max(1e-5, d.length());
   const q = new THREE.Quaternion().setFromUnitVectors(UPV, d.clone().normalize());
@@ -60,7 +60,7 @@ const Stick: React.FC<{ a: V3; b: V3; r: number; color: string; caps?: boolean; 
 };
 
 /* Cœur dessiné (canvas). */
-const heart = (g: CanvasRenderingContext2D, cx: number, cy: number, s: number) => {
+export const heart = (g: CanvasRenderingContext2D, cx: number, cy: number, s: number) => {
   g.beginPath();
   g.moveTo(cx, cy + 0.55 * s);
   g.bezierCurveTo(cx - 1.1 * s, cy - 0.15 * s, cx - 0.5 * s, cy - 0.95 * s, cx, cy - 0.35 * s);
@@ -516,7 +516,7 @@ const Courtroom: React.FC = () => (
       <mesh key={i} geometry={G.rbox} material={mat('#c58a52')} position={[-2 + i * 0.5, 0.6, -1.57]} scale={[0.4, 1.1, 0.03]} />
     ))}
     <mesh geometry={G.rbox} material={mat('#a8693f')} position={[0, 1.2, -1.56]} scale={[8, 0.06, 0.05]} />
-    <Label lines={['TRIBUNAL']} w={0.62} h={0.17} position={[0.0, 1.5, -1.55]} bg="#2a2440" fg="#ffd166" border="#ffd166" />
+    <Label lines={['TRIBUNAL']} w={0.33} h={0.1} position={[0.075, 1.52, -1.55]} bg="#2a2440" fg="#ffd166" border="#ffd166" />
   </group>
 );
 
@@ -528,17 +528,19 @@ const P21 = (st: ShotTime): Scene3D => {
   const S1 = 0.07;
   const big = head(1.72, ACCUSED, pos);
   const small = head(S1, ACCUSED, pos);
-  const down = ease.inOut(win(t, t0 + 0.08, t0 + 0.32));
-  const cam = snap(camAB(down, aim(big, 1.95, -0.2, 0.03, 34, 0.42), aim(small, 0.62, -0.1, 0.24, 34, 0.5), (x) => x), t, 0.07);
-  const hands = t < t0 + 0.08;
+  /* la caméra suit la tête qui descend (comme au plan 2) : jamais d'image vide après le pouf */
+  const down = ease.out(win(t, t0, t0 + 0.17));
+  const hd = head(1.72 * Math.pow(S1 / 1.72, down), ACCUSED, pos);
+  const cam = snap(aim(hd, Math.exp(mix(Math.log(1.95), Math.log(0.62), down)), mix(-0.2, 0.12, down), mix(0.03, 0.24, down), 34, mix(0.44, 0.5, down)), t, 0.07);
+  const hands = t < t0 + 0.04;
   return scene({
     cam: punch(cam, t, t0, 0.05),
-    focus: down > 0.5 ? small : big,
+    focus: hd,
     range: mix(0.45, 0.12, down),
     bokeh: 4,
     bg: '#e3b27a',
     light: { center: [0.1, 0.8, -0.1], size: 1.6, points: [{ at: [0.3, 1.7, 1.1], color: '#ffd2b0', i: 0.35, d: 2.5 }] },
-    marks: { tete: big, crane: [big[0], big[1] + 0.15, big[2]], mini: small, plaque: [0.0, 1.5, -1.55], plaqueG: [-0.31, 1.5, -1.55] },
+    marks: { tete: big, crane: [big[0], big[1] + 0.15, big[2]], mini: small, plaqueG: [-0.09, 1.52, -1.55], plaqueD: [0.24, 1.52, -1.55] },
     node: (
       <group>
         <Courtroom />
@@ -553,7 +555,7 @@ const P21 = (st: ShotTime): Scene3D => {
           seed={21}
           look={ACCUSED}
           position={pos}
-          puff={0.4}
+          puff={0.38}
           pose={hands ? { lHand: [-0.2, 1.07, 0.378], rHand: [0.2, 1.07, 0.378], lFist: 0.6, rFist: 0.6, smile: 0.55, brows: 0.55, gaze: [0, 0.1] } : { smile: -0.4, worry: 0.8, brows: 0.7, pitch: -0.35, gaze: [0, 0.4] }}
         />
       </group>
@@ -562,23 +564,28 @@ const P21 = (st: ShotTime): Scene3D => {
 };
 
 /* P22 · « Au tribunal, c'est rapide. » Le juge le saisit à la pince à épiler et le dépose dans un bocal « PRISON ». */
-const JAR = new THREE.MeshStandardMaterial({ color: '#e6f4ff', transparent: true, opacity: 0.28, roughness: 0.08, depthWrite: false });
+const JAR = new THREE.MeshStandardMaterial({ color: '#e6f4ff', transparent: true, opacity: 0.28, roughness: 0.12, depthWrite: false, side: THREE.DoubleSide });
+const JAR_G = new THREE.CylinderGeometry(1, 1, 1, 32, 1, true);
 const JUDGE_AT: V3 = [0.12, 0.12, -0.52];
+/* axe de la pince (du manche vers les pointes) ; ses branches s'ouvrent face à la caméra */
+const TW_D = new THREE.Vector3(-0.95, -0.05, 0.05).normalize();
+const TW_X = new THREE.Vector3(-TW_D.y, TW_D.x, 0).normalize();
+const TW_Q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(TW_X, TW_D.clone().cross(TW_X), TW_D));
 const P22 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const S = 0.06;
   const neckH = 0.82 * S;
-  const acc0: V3 = [0.08, 1.06, 0.0];
+  const acc0: V3 = [0.08, 1.06, 0.09];
   const jar: V3 = [0.26, 1.06, 0.0];
-  const tA: V3 = [0.08, 1.32, -0.03];
+  const tA: V3 = [0.3, 1.18, 0.1];
   const tB: V3 = [acc0[0], acc0[1] + neckH, acc0[2]];
-  const tC: V3 = [0.2, 1.3, 0.0];
-  const tD: V3 = [jar[0], 1.27, jar[2]];
+  const tC: V3 = [0.24, 1.235, 0.0];
+  const tD: V3 = [jar[0], 1.235, jar[2]];
   let tip = vlerp(tA, tB, ease.inOut(win(t, 0.0, 0.45)));
   if (t > 0.6) tip = vlerp(tB, tC, ease.inOut(win(t, 0.6, 0.95)));
   if (t > 0.95) tip = vlerp(tC, tD, ease.inOut(win(t, 0.95, 1.15)));
   const away = ease.in(win(t, 1.35, 1.7));
-  tip = [tip[0], tip[1] + 0.25 * away, tip[2] - 0.1 * away];
+  tip = [tip[0] + 0.3 * away, tip[1] + 0.05 * away, tip[2]];
   const open = t < 0.47 ? 0.7 : t < 1.2 ? mix(0.7, 0.12, ease.out(win(t, 0.47, 0.57))) : mix(0.12, 0.7, ease.out(win(t, 1.2, 1.3)));
   const held = t >= 0.55 && t < 1.22;
   let acc: V3 = acc0;
@@ -587,9 +594,10 @@ const P22 = (st: ShotTime): Scene3D => {
     const fall = Math.min(1, ((t - 1.22) / 0.2) ** 2);
     acc = [jar[0], mix(tD[1] - neckH, jar[1] + 0.006, fall), jar[2]];
   }
-  const TL = 0.14;
-  const ang = 1.15;
-  const base: V3 = [tip[0], tip[1] + TL * Math.sin(ang), tip[2] - TL * Math.cos(ang)];
+  /* longue pince tenue de la main droite, presque à l'horizontale, qui arrive et repart par la droite, sous le menton :
+   * ni le bras ni la pince ne passent devant le visage du juge */
+  const TL = 0.3;
+  const base: V3 = [tip[0] - TL * TW_D.x, tip[1] - TL * TW_D.y, tip[2] - TL * TW_D.z];
   const rl = lp(JUDGE_AT, 0, 1.7, JUDGE, base);
   /* couvercle : posé à plat à côté du bocal, il saute dessus (arc + petit écrasement à l'arrivée) */
   const lu = win(t, 1.42, 1.62);
@@ -605,7 +613,7 @@ const P22 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#e3b27a',
     light: { center: [0.15, 1.1, -0.1], size: 0.9, points: [{ at: [0.35, 1.6, 1.0], color: '#ffd2b0', i: 0.35, d: 2.5 }] },
-    marks: { juge: head(1.7, JUDGE, JUDGE_AT, 0, { sit: 1, seat: 0.496, lean: 0.3, pitch: 0.3 }), accuse: [acc[0], acc[1] + S * 0.9, acc[2]], bocal: [jar[0], jar[1] + 0.11, jar[2]], etiquette: [jar[0], jar[1] + 0.075, jar[2] + 0.047] },
+    marks: { juge: head(1.7, JUDGE, JUDGE_AT, 0, { sit: 1, seat: 0.496, lean: 0.3, pitch: 0.3 }), main: base, accuse: [acc[0], acc[1] + S * 0.9, acc[2]], bocal: [jar[0], jar[1] + 0.11, jar[2]], etiquette: [jar[0], jar[1] + 0.075, jar[2] + 0.047] },
     node: (
       <group>
         <Courtroom />
@@ -619,7 +627,9 @@ const P22 = (st: ShotTime): Scene3D => {
           position={JUDGE_AT}
           pose={{ sit: 1, seat: 0.496, lean: 0.3, rHand: rl, rFist: 0.9, lHand: [-0.3, 0.99, 0.5], lPalm: 0, brows: -0.3, smile: 0.25, pitch: 0.3, gaze: [0.1, -0.4] }}
         />
-        <Tweezers L={TL} position={base} rotation={[ang, 0, 0]} open={open} />
+        <group position={base} quaternion={TW_Q}>
+          <Tweezers L={TL} open={open} />
+        </group>
         {/* le bureau du juge */}
         <mesh geometry={G.rbox} material={mat('#a8693f')} position={[0.12, 0.5, 0]} scale={[1.5, 1.0, 0.7]} />
         <mesh geometry={G.rbox} material={mat('#c58a52')} position={[0.12, 1.03, 0.02]} scale={[1.56, 0.06, 0.8]} />
@@ -627,7 +637,7 @@ const P22 = (st: ShotTime): Scene3D => {
         <mesh geometry={G.cylLo} material={mat('#a8693f')} position={[-0.25, 1.075, 0.2]} rotation={[Math.PI / 2, 0, 0]} scale={[0.014, 0.2, 0.014]} />
         {/* le bocal « PRISON » et son couvercle */}
         <group position={jar}>
-          <mesh geometry={G.cyl} material={JAR} position={[0, 0.055, 0]} scale={[0.045, 0.11, 0.045]} userData={{ noShadow: true }} />
+          <mesh geometry={JAR_G} material={JAR} position={[0, 0.055, 0]} scale={[0.045, 0.11, 0.045]} userData={{ noShadow: true }} />
           <mesh geometry={G.cyl} material={mat('#dfefff', { rough: 0.2 })} position={[0, 0.003, 0]} scale={[0.046, 0.006, 0.046]} />
           <Label lines={['PRISON']} w={0.075} h={0.026} position={[0, 0.075, 0.047]} bg="#fbf8f2" fg="#191427" border="#191427" />
         </group>
@@ -823,8 +833,9 @@ const LeftHold: React.FC = () => {
     </group>
   );
 };
-/* Index droit qui touche l'écran (il arrive d'en bas à droite, en biais, pour ne pas cacher le texte de la carte). */
-const FINGER_D = new THREE.Vector3(-0.3, 0.62, -0.72).normalize();
+/* Index droit qui touche l'écran : il arrive d'en bas à droite, presque à plat le long de la vitre, pour que le poing
+ * reste sous le téléphone (et loin de la caméra) au lieu de couvrir l'écran. */
+const FINGER_D = new THREE.Vector3(-0.45, 0.85, -0.3).normalize();
 const FINGER_Q = new THREE.Quaternion().setFromUnitVectors(UPV, FINGER_D);
 const RightIndex: React.FC<{ tip: V3 }> = ({ tip }) => {
   const sk = mat(SKIN_H, { rough: 0.55 });
@@ -833,7 +844,7 @@ const RightIndex: React.FC<{ tip: V3 }> = ({ tip }) => {
       <mesh geometry={G.cylLo} material={sk} position={[0, -0.04, 0]} scale={[0.0085, 0.068, 0.0085]} />
       <mesh geometry={G.sphereLo} material={sk} position={[0, -0.006, 0]} scale={0.0086} />
       <mesh geometry={G.sphereLo} material={mat('#f6d3bd', { rough: 0.35 })} position={[0, -0.011, 0.0062]} scale={[0.0058, 0.0075, 0.0028]} />
-      <mesh geometry={G.rboxSoft} material={sk} position={[0.012, -0.1, 0.006]} scale={[0.068, 0.07, 0.044]} />
+      <mesh geometry={G.rboxSoft} material={sk} position={[0.012, -0.1, 0.006]} scale={[0.062, 0.066, 0.04]} />
       {[-0.012, 0.007, 0.025].map((x) => (
         <mesh key={x} geometry={G.sphereLo} material={sk} position={[x + 0.004, -0.07, 0.02]} scale={[0.0105, 0.0115, 0.0115]} />
       ))}
@@ -885,9 +896,9 @@ const P23 = (st: ShotTime): Scene3D => {
   const draw = done ? appScreen(PROFS[1], PROFS[2], 0, 0, true, 0.94) : appScreen(PROFS[0], PROFS[1], 420 * 1.3 * go, win(t, 0.3, 0.45), true, mix(0.94, 1, win(t, 0.5, 0.72)));
   const a = ease.inOut(win(t, 0.05, 0.3));
   const back = ease.inOut(win(t, 0.75, 1.05));
-  let uv: [number, number, number] = [mix(0.86, 0.55, a), mix(0.92, 0.5, a), 0.01 * (1 - a)];
-  if (t > 0.42) uv = [mix(0.55, 1.05, ease.inOut(win(t, 0.42, 0.72))), mix(0.5, 0.47, win(t, 0.42, 0.72)), 0];
-  if (t > 0.75) uv = [mix(1.05, 0.84, back), mix(0.47, 0.92, back), 0.01 * back];
+  let uv: [number, number, number] = [mix(0.92, 0.6, a), mix(1.02, 0.42, a), 0.012 * (1 - a)];
+  if (t > 0.42) uv = [mix(0.6, 1.08, ease.inOut(win(t, 0.42, 0.72))), mix(0.42, 0.4, win(t, 0.42, 0.72)), 0];
+  if (t > 0.75) uv = [mix(1.08, 0.92, back), mix(0.4, 1.02, back), 0.012 * back];
   return AppShot(st, draw, uvTip(uv[0], uv[1], uv[2]), [0.035, 1.19, 0.44], [0.012, 1.175, 0.385], [0.05, 0]);
 };
 /* P24 · « …ça veut tout dire. » MAX, 4 cm : à gauche (NON). La carte suivante : LÉO, 1m92. */
@@ -897,17 +908,17 @@ const P24 = (st: ShotTime): Scene3D => {
   const done = t >= 0.75;
   const draw = done ? appScreen(PROFS[2], PROFS[0], 0, 0, true, 0.94) : appScreen(PROFS[1], PROFS[2], -420 * 1.3 * go, win(t, 0.3, 0.45), false, mix(0.94, 1, win(t, 0.55, 0.75)));
   const a = ease.inOut(win(t, 0.02, 0.3));
-  const back = ease.inOut(win(t, 0.78, 1.1));
-  let uv: [number, number, number] = [mix(0.84, 0.58, a), mix(0.92, 0.52, a), 0.01 * (1 - a)];
-  if (t > 0.45) uv = [mix(0.58, -0.05, ease.inOut(win(t, 0.45, 0.75))), mix(0.52, 0.5, win(t, 0.45, 0.75)), 0];
-  if (t > 0.78) uv = [mix(-0.05, 0.84, back), mix(0.5, 0.92, back), 0.012 * back];
+  const back = ease.inOut(win(t, 0.76, 0.92));
+  let uv: [number, number, number] = [mix(0.92, 0.64, a), mix(1.02, 0.42, a), 0.012 * (1 - a)];
+  if (t > 0.45) uv = [mix(0.64, -0.05, ease.inOut(win(t, 0.45, 0.75))), mix(0.42, 0.44, win(t, 0.45, 0.75)), 0];
+  if (t > 0.76) uv = [mix(-0.05, -0.38, back), mix(0.44, 1.08, back), 0.012 * back];
   return AppShot(st, draw, uvTip(uv[0], uv[1], uv[2]), [-0.006, 1.165, 0.33], [0.004, 1.16, 0.3], [-0.03, 0.02]);
 };
 
 /* ------------------------------------------------- P25 · à dos de pigeon -- */
 
 /* Pigeon sellé et son cavalier (tout dans le repère du pigeon) ; rênes du cavalier au cou de l'oiseau. */
-const PigeonRider: React.FC<{ L: number; position: V3; rotY: number; walk: number; t: number; seed: number; wave?: boolean; size: number }> = ({ L, position, rotY, walk, t, seed, wave, size }) => {
+const PigeonRider: React.FC<{ L: number; position: V3; rotY: number; walk: number; t: number; seed: number; wave?: boolean; size: number; flap?: number }> = ({ L, position, rotY, walk, t, seed, wave, size, flap = -0.15 }) => {
   const look = extra(seed);
   const k = size / nominal(look);
   const lift = 0.02 * Math.abs(Math.sin(2 * Math.PI * walk)) * L;
@@ -920,7 +931,7 @@ const PigeonRider: React.FC<{ L: number; position: V3; rotY: number; walk: numbe
   const neck = (sx: number): V3 => [sx * 0.1 * L, 0.7 * L + lift, (0.22 + 0.06 * Math.sin(4 * Math.PI * walk)) * L];
   return (
     <group position={position} rotation={[0, rotY, 0]}>
-      <Pigeon L={L} walk={walk} blink={win((t + seed * 0.37) % 2.5, 1.2, 1.3)} />
+      <Pigeon L={L} walk={walk} flap={flap} blink={win((t + seed * 0.37) % 2.5, 1.2, 1.3)} />
       <mesh geometry={G.rboxSoft} material={mat('#ff6f91')} position={[0, 0.715 * L + lift, -0.04 * L]} rotation={[-0.2, 0, 0]} scale={[0.34 * L, 0.05 * L, 0.3 * L]} />
       <Person
         t={t}
@@ -936,9 +947,9 @@ const PigeonRider: React.FC<{ L: number; position: V3; rotY: number; walk: numbe
   );
 };
 const PG = [
-  { x: 0.0, z: 0.42, rot: 0.1, seed: 91, wave: true, s: 0.13 },
-  { x: 0.17, z: 0.1, rot: 0.04, seed: 92, wave: false, s: 0.12 },
-  { x: -0.1, z: -0.22, rot: 0.16, seed: 93, wave: false, s: 0.125 },
+  { x: 0.0, z: 0.42, rot: 0.1, seed: 91, wave: true, s: 0.155 },
+  { x: 0.17, z: 0.1, rot: 0.04, seed: 92, wave: false, s: 0.145 },
+  { x: -0.1, z: -0.22, rot: 0.16, seed: 93, wave: false, s: 0.15 },
 ];
 const pgAt = (i: number, t: number): V3 => {
   const p = PG[i];
@@ -950,8 +961,10 @@ const P25 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const L = 0.3;
   const lead = pgAt(0, t);
-  const mid: V3 = [lead[0] + 0.04, 0.27, lead[2] - 0.3];
-  const cam = snap(aim(mid, mix(2.5, 2.25, st.u), mix(0.62, 0.52, st.u), 0.2, 38, 0.5), t, 0.07);
+  const sec = pgAt(1, t);
+  /* plus près : les cavaliers (12–13 cm) doivent se lire ; cadré sur le meneur et le deuxième pigeon */
+  const mid: V3 = [mix(lead[0], sec[0], 0.58), 0.25, mix(lead[2], sec[2], 0.58)];
+  const cam = snap(aim(mid, mix(1.62, 1.5, st.u), mix(0.6, 0.48, st.u), 0.44, 36, 0.5), t, 0.07);
   const marks: Record<string, V3> = {};
   PG.forEach((p, i) => {
     const a = pgAt(i, t);
@@ -1349,8 +1362,9 @@ const P31 = (st: ShotTime): Scene3D => {
   const pos: V3 = [0, 0, -0.3];
   const sh = shrink(t, t0, 1.66, 1.56);
   const hl = head(1.66, LEA, pos);
-  const hand = wp(pos, 0, sh.s, LEA, [0, 1.45, 0.32]);
-  const cam = snap(camAB(st.u, aim(hl, 2.2, 0.2, 0.03, 34, 0.42), aim(hl, 2.0, 0.12, 0.03, 34, 0.42)), t, 0.07);
+  /* elle tient le pull contre elle, mains à hauteur de poitrine (coudes en bas), pas bras tendus en épouvantail */
+  const hand = wp(pos, 0, sh.s, LEA, [0, 1.38 * sh.sq, 0.24 / Math.sqrt(sh.sq)]);
+  const cam = snap(camAB(st.u, aim(hl, 2.55, 0.2, 0.03, 34, 0.4), aim(hl, 2.35, 0.12, 0.03, 34, 0.4)), t, 0.07);
   return scene({
     cam: punch(cam, t, t0, 0.05),
     focus: [hl[0], hl[1] - 0.3, hl[2] + 0.2],
@@ -1358,13 +1372,13 @@ const P31 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#ffd6e8',
     light: { center: [0, 1.1, -0.2], size: 1.6, points: [{ at: [0.3, 1.6, 1.0], color: '#ffd2b0', i: 0.35, d: 2.5 }] },
-    marks: { tete: hl, crane: [hl[0], hl[1] + 0.15, hl[2]], pull: [hand[0], hand[1] - 0.25, hand[2]] },
+    marks: { tete: hl, crane: [hl[0], hl[1] + 0.15, hl[2]], pull: [hand[0], hand[1] - 0.25, hand[2]], mainG: wp(pos, 0, sh.s, LEA, [-0.17, 1.38, 0.24]), mainD: wp(pos, 0, sh.s, LEA, [0.17, 1.38, 0.24]) },
     node: (
       <group>
         <Party t={t} />
         <Person t={t} seed={41} size={1.7} look={extra(41)} position={[-0.8, 0, -1.3]} rotY={0.4} pose={{ smile: 0.9, lHand: [-0.06, 1.25, 0.32], rHand: [0.06, 1.25 + 0.04 * Math.sin(t * 16), 0.32] }} />
         <Person t={t} seed={42} size={1.62} look={extra(42)} position={[0.85, 0, -1.4]} rotY={-0.4} pose={{ smile: 0.8 }} />
-        <Liar st={st} t={t} t0={t0} size={1.66} s1={1.56} line="l2" seed={2} look={LEA} position={pos} puff={0.4} pose={{ smile: 1.25, brows: 0.6, worry: 0.3, lHand: [-0.2, 1.45, 0.32], rHand: [0.2, 1.45, 0.32], lFist: 0.7, rFist: 0.7 }} />
+        <Liar st={st} t={t} t0={t0} size={1.66} s1={1.56} line="l2" seed={2} look={LEA} position={pos} puff={0.4} pose={{ smile: 1.25, brows: 0.6, worry: 0.3, lHand: [-0.17, 1.38, 0.24], rHand: [0.17, 1.38, 0.24], lFist: 0.7, rFist: 0.7 }} />
         <Sweater position={[hand[0], hand[1] + 0.02, hand[2] + 0.04]} />
       </group>
     ),

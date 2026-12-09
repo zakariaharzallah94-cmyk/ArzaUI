@@ -856,7 +856,8 @@ const Head: React.FC<{ look: HLook; pose: HPose; lite?: boolean }> = ({ look, po
       {look.shades ? <Shades mode={look.shades} /> : null}
       {look.headset ? (
         <group>
-          <mesh geometry={G.torus} material={mat('#26232f')} position={[0, 0.02, -0.012]} rotation={[0, Math.PI / 2, 0]} scale={[0.108, 0.108, 0.06]} />
+          {/* arceau d'une oreille à l'autre, par-dessus la tête (demi-tore dans le plan du visage) */}
+          <mesh geometry={G.smile} material={mat('#26232f')} position={[0, -0.006, -0.012]} scale={[0.104, 0.122, 0.07]} />
           {[-1, 1].map((sx) => (
             <mesh key={sx} geometry={G.cyl} material={mat('#26232f')} position={[sx * 0.09, -0.012, -0.01]} rotation={[0, 0, Math.PI / 2]} scale={[0.033, 0.022, 0.033]} />
           ))}
@@ -1148,7 +1149,7 @@ export const Sash: React.FC = () => {
 export const GERARD_HEAD = (1.45 / 1.765) * HEAD_SCALE;
 export type GerardPose = { walk?: number; lHand?: V3; rHand?: V3; yaw?: number; pitch?: number; mouth?: number; smile?: number; sq?: number; open?: number; blink?: number };
 
-export const Gerard: React.FC<{ position?: V3; rotY?: number; pose?: GerardPose; stone?: string; scale?: number }> = ({ position = [0, 0, 0], rotY = 0, pose = {}, stone, scale = 1 }) => {
+export const Gerard: React.FC<{ position?: V3; rotY?: number; pose?: GerardPose; stone?: string; scale?: number; sash?: boolean }> = ({ position = [0, 0, 0], rotY = 0, pose = {}, stone, scale = 1, sash = false }) => {
   const d = () => 0.7;
   const coatG = latheUVGeo('trench', TRENCH, d, d, 96);
   const coatM = stone ? mat(stone, { rough: 0.85 }) : clothMat('trench', 1024, 2048, drawTrench, 0.8);
@@ -1192,6 +1193,7 @@ export const Gerard: React.FC<{ position?: V3; rotY?: number; pose?: GerardPose;
         <Limb a={armR.joint} b={armR.end} r0={0.063} r1={0.06} color={c(C.trench)} />
         <Hand at={armL.end} from={armL.joint} side={-1} color={c('#16141c')} fist={0.4} palm={0} k={1.1} />
         <Hand at={armR.end} from={armR.joint} side={1} color={c('#16141c')} fist={0.4} palm={0} k={1.1} />
+        {sash ? <GerardSash /> : null}
         <group position={[0, 2.035, 0.02]} rotation={[pose.pitch ?? 0, pose.yaw ?? 0, 0]} scale={GERARD_HEAD}>
           {stone ? (
             <>
@@ -1203,6 +1205,54 @@ export const Gerard: React.FC<{ position?: V3; rotY?: number; pose?: GerardPose;
             <Head look={kevinHead} pose={{ mouth: pose.mouth ?? 0, smile: pose.smile ?? -0.05, blink: pose.blink ?? 0 }} />
           )}
         </group>
+      </group>
+    </group>
+  );
+};
+
+/* Écharpe tricolore de Gérard (élu) : en travers du trench, de l'épaule gauche à la hanche droite. */
+export const GerardSash: React.FC = () => {
+  const m = useTricolor();
+  return (
+    <group position={[0, 1.5, 0.012]} rotation={[0, 0, 0.72]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} scale={[0.37, 0.14, 0.205]} material={m}>
+        <torusGeometry args={[1, 0.13, 8, 48]} />
+      </mesh>
+    </group>
+  );
+};
+
+/* Le trench seul (sans tête ni corps) qui tombe : fall 0 → 1, le manteau s'affaisse en tas sur le sol, comme un
+ * ballon qui se dégonfle (pour la révélation : dedans, Kévin debout sur une pile de minis). */
+export const TrenchFall: React.FC<{ position?: V3; rotY?: number; fall: number }> = ({ position = [0, 0, 0], rotY = 0, fall }) => {
+  const d = () => 0.7;
+  const coatG = latheUVGeo('trench', TRENCH, d, d, 96);
+  const coatM = clothMat('trench', 1024, 2048, drawTrench, 0.8);
+  const f = clamp(fall);
+  const shx = 0.225;
+  const shy = 1.735;
+  const sL = new THREE.Vector3(-shx, shy, 0);
+  const sR = new THREE.Vector3(shx, shy, 0);
+  const armL = solve(sL, vv([-0.28, 1.02, 0.05]), new THREE.Vector3(-0.2, 0, -1), 0.36, 0.34);
+  const armR = solve(sR, vv([0.28, 1.02, 0.05]), new THREE.Vector3(0.2, 0, -1), 0.36, 0.34);
+  const buckleY = 1.183;
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      <group rotation={[0.12 * f, 0, 0]} scale={[mix(1, 1.55, f), mix(1, 0.07, f), mix(1, 1.4, f)]}>
+        <mesh geometry={coatG} material={coatM} position={[0, 0.08, 0]} />
+        <mesh geometry={G.rbox} material={mat('#5b4630', { rough: 0.5 })} position={[0, 0.08 + buckleY, 0.7 * radiusAt(TRENCH, buckleY) + 0.006]} scale={[0.065, 0.052, 0.014]} />
+        {[-1, 1].map((sx) => (
+          <mesh key={`e${sx}`} geometry={G.rbox} material={mat(C.trenchDark)} position={[sx * 0.168, 0.08 + 1.797, 0]} rotation={[0, 0, sx * -0.5]} scale={[0.11, 0.014, 0.06]} />
+        ))}
+        <mesh material={matDS(C.trench, 0.8)} position={[0, 1.935, -0.004]}>
+          <cylinderGeometry args={[0.112, 0.118, 0.15, 40, 1, true, Math.PI * 0.16, Math.PI * 1.68]} />
+        </mesh>
+        <Limb a={sL} b={armL.joint} r0={0.07} r1={0.063} color={C.trench} />
+        <Limb a={armL.joint} b={armL.end} r0={0.063} r1={0.06} color={C.trench} />
+        <Limb a={sR} b={armR.joint} r0={0.07} r1={0.063} color={C.trench} />
+        <Limb a={armR.joint} b={armR.end} r0={0.063} r1={0.06} color={C.trench} />
+        <Hand at={armL.end} from={armL.joint} side={-1} color="#16141c" fist={0.4} palm={0} k={1.1} />
+        <Hand at={armR.end} from={armR.joint} side={1} color="#16141c" fist={0.4} palm={0} k={1.1} />
       </group>
     </group>
   );
