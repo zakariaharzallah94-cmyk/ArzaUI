@@ -144,6 +144,8 @@ const P44_CROWD: MiniSpec[] = (() => {
     let x = (hash(i * 3.9 + 1) * 2 - 1) * half;
     /* place libre pour le pigeon */
     if (Math.abs(d - 2.3) < 0.4 && x > -0.12 && x < 0.4) x -= 0.5;
+    /* premiers rangs : pas trop à droite (leurs pancartes passaient sous les icônes TikTok) */
+    if (d < 1.9) x = Math.min(x, -half * 0.12);
     out.push({ at: [P44_CAM[0] + x, 0, P44_CAM[2] - d], s: 0.13 + 0.07 * hash(i * 1.7), seed: 440 + i, rot: 0 });
   }
   return out.sort((a, b) => a.at[2] - b.at[2]);
@@ -152,7 +154,7 @@ const PIGEON_44: V3 = [P44_CAM[0] + 0.12, 0, P44_CAM[2] - 2.3];
 const P44 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const c0 = { pos: P44_CAM, target: [P44_CAM[0] - 0.05, 0.16, -1.6] as V3, fov: 50, roll: -0.03 };
-  const c1 = { pos: [P44_CAM[0] - 0.1, P44_CAM[1] + 0.01, P44_CAM[2] - 0.22] as V3, target: [P44_CAM[0] - 0.08, 0.17, -1.6] as V3, fov: 50, roll: 0.02 };
+  const c1 = { pos: [P44_CAM[0] + 0.02, P44_CAM[1] + 0.01, P44_CAM[2] - 0.22] as V3, target: [P44_CAM[0] - 0.03, 0.17, -1.6] as V3, fov: 50, roll: 0.02 };
   const cam = snap(camAB(st.u, c0, c1), t, 0.07);
   const near = P44_CROWD[P44_CROWD.length - 1];
   return scene({
@@ -295,23 +297,24 @@ const P47 = (st: ShotTime): Scene3D => {
   const jrRot = face(JR_AT, P47_G);
   const jh = head(JR_S, JOURNO, JR_AT, jrRot);
   const gh = gHead(P47_G);
-  /* caméra derrière l'épaule droite de Gérard : 0,45 m derrière sa tête, 0,22 m à sa droite */
+  /* contre-plongée derrière la journaliste : elle de dos, micro tendu (bas de l'image), Gérard qui la toise (en haut).
+   * (Par-dessus l'épaule de Gérard, on ne voyait de lui qu'un pavé beige.) */
   const fw: V3 = [Math.sin(gRot), 0, Math.cos(gRot)];
   const rt: V3 = [Math.cos(gRot), 0, -Math.sin(gRot)];
-  const p0: V3 = [gh[0] - 0.6 * fw[0] + 0.56 * rt[0], gh[1] + 0.3, gh[2] - 0.6 * fw[2] + 0.56 * rt[2]];
-  const p1: V3 = [gh[0] - 0.5 * fw[0] + 0.54 * rt[0], gh[1] + 0.27, gh[2] - 0.5 * fw[2] + 0.54 * rt[2]];
-  const c0 = aimFrom(p0, jh, 26, 0.42);
-  const c1 = aimFrom(p1, jh, 26, 0.42);
+  const p0: V3 = [-0.36, 1.7, -1.68];
+  const p1: V3 = [-0.31, 1.72, -1.55];
+  const c0 = aimFrom(p0, gh, 40, 0.43);
+  const c1 = aimFrom(p1, gh, 40, 0.43);
   const cam = snap(camAB(st.u, c0, c1), t, 0.07);
   const reach = ease.out(win(t, 0.0, 0.25));
   return scene({
     cam: punch(cam, t, tw(st, 'j1', 3), 0.05),
-    focus: jh,
-    range: 0.25,
+    focus: vlerp(jh, gh, 0.5),
+    range: 0.6,
     bokeh: 4,
     bg: '#cfe0ff',
     light: { center: [JR_AT[0], 1.7, JR_AT[2]], size: 1.6, dir: [0.4, 0.85, 0.7], rim: 1.3, points: [{ at: [JR_AT[0] + 0.5, 2.0, JR_AT[2] + 0.6], color: '#ffd2b0', i: 0.35, d: 2.0 }] },
-    marks: { journaliste: jh, crane: [jh[0], jh[1] + 0.05, jh[2]], pieds: [JR_AT[0], JR_AT[1], JR_AT[2]], _bord: [gh[0] + 0.15 * rt[0], gh[1] + 0.08, gh[2] + 0.15 * rt[2]], _epaule: [P47_G[0] + 0.26 * rt[0], 1.8, P47_G[2] + 0.26 * rt[2]] },
+    marks: { journaliste: jh, gerard: gh, chapeau: [gh[0], 2.21, gh[2]], pieds: [JR_AT[0], JR_AT[1], JR_AT[2]], _epaule: [P47_G[0] + 0.26 * rt[0] + 0 * fw[0], 1.8, P47_G[2] + 0.26 * rt[2]] },
     node: (
       <group>
         <Street len={40} road={4.6} walk={2.6} seed={15} z0={3} />

@@ -803,7 +803,22 @@ const Head: React.FC<{ look: HLook; pose: HPose; lite?: boolean }> = ({ look, po
   const iris = look.iris ?? '#5a3a22';
   const lash = look.female ? '#1a1210' : shade(skin, 0.42);
   const browCol = look.style === 'wig' || look.style === 'bald' ? '#6b5444' : shade(look.hair, 0.92);
-  const by = EYE_Y + 0.023 + 0.006 * brows + 0.005 * shock;
+  /* visage d'enfant (child > 0) : grands yeux un peu plus bas, petit nez, petite bouche plus haute (menton court),
+   * joues roses ; sans cela un enfant n'était qu'un adulte à grosse tête */
+  const c = clamp(look.child ?? 0, 0, 1.25);
+  const eyeS = 1 + 0.24 * c;
+  const dyE = 0.006 * c;
+  const dyM = 0.006 * c;
+  const around = (cx: number, cy: number, sc: number, dy: number, node: React.ReactNode) => {
+    if (c <= 0) return node;
+    const cz = faceZ(cx, cy);
+    return (
+      <group position={[cx, cy + dy, cz]} scale={sc}>
+        <group position={[-cx, -cy, -cz]}>{node}</group>
+      </group>
+    );
+  };
+  const by = EYE_Y - dyE + (0.023 + 0.006 * brows + 0.005 * shock) * (1 + 0.12 * c);
   const brow = (sx: number) =>
     (
       [
@@ -818,8 +833,13 @@ const Head: React.FC<{ look: HLook; pose: HPose; lite?: boolean }> = ({ look, po
       {[-1, 1].map((sx) => (
         <mesh key={`e${sx}`} geometry={earGeo()} material={mat(shade(skin, 0.96), { rough: 0.55 })} position={[sx * 0.084, -0.012, -0.014]} rotation={[0, -sx * 0.2, sx * 0.06]} scale={0.9} />
       ))}
-      <Eye x={-EYE_X} open={1 - blink} lower={lower} gaze={gaze} iris={iris} shock={shock} lash={lash} skin={skin} lite={lite} />
-      <Eye x={EYE_X} open={1 - Math.max(blink, pose.wink ?? 0)} lower={lower} gaze={gaze} iris={iris} shock={shock} lash={lash} skin={skin} lite={lite} />
+      {around(-EYE_X, EYE_Y, eyeS, -dyE, <Eye x={-EYE_X} open={1 - blink} lower={lower} gaze={gaze} iris={iris} shock={shock} lash={lash} skin={skin} lite={lite} />)}
+      {around(EYE_X, EYE_Y, eyeS, -dyE, <Eye x={EYE_X} open={1 - Math.max(blink, pose.wink ?? 0)} lower={lower} gaze={gaze} iris={iris} shock={shock} lash={lash} skin={skin} lite={lite} />)}
+      {c > 0
+        ? [-1, 1].map((sx) => (
+            <mesh key={`j${sx}`} geometry={G.sphereLo} material={mat(tint(skin, '#ff7a8a', 0.42), { rough: 0.6 })} position={[sx * 0.05, -0.036, faceZ(sx * 0.05, -0.036) - 0.002]} scale={[0.017, 0.011, 0.006]} />
+          ))
+        : null}
       {[-1, 1].map((sx) => {
         const p = brow(sx);
         return lite ? (
@@ -831,8 +851,8 @@ const Head: React.FC<{ look: HLook; pose: HPose; lite?: boolean }> = ({ look, po
           </group>
         );
       })}
-      <mesh geometry={noseGeo()} material={mat(skin, { rough: 0.55 })} position={[0, -0.029, faceZ(0, -0.029) - 0.002]} />
-      <Mouth smile={smile} open={clamp(pose.mouth ?? 0)} lip={lip} lite={lite} />
+      {around(0, -0.029, 1 - 0.38 * c, 0, <mesh geometry={noseGeo()} material={mat(skin, { rough: 0.55 })} position={[0, -0.029, faceZ(0, -0.029) - 0.002]} />)}
+      {around(0, MOUTH_Y, 1 - 0.18 * c, dyM, <Mouth smile={smile} open={clamp(pose.mouth ?? 0)} lip={lip} lite={lite} />)}
       {look.mustache
         ? [-1, 1].map((sx) => (
             <Seg key={`m${sx}`} a={new THREE.Vector3(0, -0.058, faceZ(0, -0.058) + 0.002)} b={new THREE.Vector3(sx * 0.023, -0.066, faceZ(sx * 0.023, -0.066) + 0.002)} r={0.0045} color={look.mustache!} />
@@ -842,7 +862,7 @@ const Head: React.FC<{ look: HLook; pose: HPose; lite?: boolean }> = ({ look, po
       {look.crumbs
         ? [0, 1, 2, 3, 4, 5].map((k) => {
             const x = -0.022 + k * 0.009;
-            const y = MOUTH_Y - 0.009 - 0.004 * (k % 2);
+            const y = MOUTH_Y + dyM - 0.009 - 0.004 * (k % 2);
             return <mesh key={`c${k}`} geometry={G.sphereLo} material={mat('#8a5228')} position={[x, y, faceZ(x, y) + 0.002]} scale={0.0028 + 0.001 * (k % 2)} />;
           })
         : null}
@@ -901,13 +921,17 @@ export type HumanProps = {
   visible?: boolean;
 };
 
+/* Tête d'enfant plus ronde : un peu plus large, moins haute. */
+const kidSY = (child: number) => 1 - 0.07 * clamp(child, 0, 1);
+const kidSX = (child: number) => 1 + 0.05 * clamp(child, 0, 1);
+
 /* Centre de la tête (repère du monde) d'un personnage : pour viser les caméras et placer les objets. */
 export const headOf = (size: number, look: HLook, position: V3 = [0, 0, 0], rotY = 0, pose: HPose = {}): V3 => {
   const child = look.child ?? 0;
   const legK = 1 - 0.45 * child;
   const headK = 1 + 0.6 * child;
-  const headY = (look.female ? 0.665 : 0.675) + 0.085 * child;
-  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK;
+  const headY = (look.female ? 0.665 : 0.675) + 0.065 * child;
+  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK * kidSY(child);
   const k = size / nominal;
   const sit = pose.sit ?? 0;
   const seat = pose.seat ?? 0.46;
@@ -924,9 +948,9 @@ export const headR = (size: number, look: HLook) => {
   const child = look.child ?? 0;
   const legK = 1 - 0.45 * child;
   const headK = 1 + 0.6 * child;
-  const headY = (look.female ? 0.665 : 0.675) + 0.085 * child;
-  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK;
-  return (size / nominal) * 0.112 * HEAD_SCALE * headK;
+  const headY = (look.female ? 0.665 : 0.675) + 0.065 * child;
+  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK * kidSY(child);
+  return (size / nominal) * 0.112 * HEAD_SCALE * headK * kidSY(child);
 };
 
 export const Human: React.FC<HumanProps> = ({ size, look, pose = {}, position = [0, 0, 0], rotY = 0, lite = false, handR, handL, visible = true }) => {
@@ -939,8 +963,8 @@ export const Human: React.FC<HumanProps> = ({ size, look, pose = {}, position = 
   const armK = 1 - 0.3 * child;
   const footK = 1 - 0.3 * child;
   const headK = 1 + 0.6 * child;
-  const headY = (female ? 0.665 : 0.675) + 0.085 * child;
-  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK;
+  const headY = (female ? 0.665 : 0.675) + 0.065 * child;
+  const nominal = HIP * legK + headY + 0.119 * HEAD_SCALE * headK * kidSY(child);
   const k = size / nominal;
   const sq = pose.sq ?? 1;
   const xz = 1 / Math.sqrt(Math.max(sq, 0.2));
@@ -1066,7 +1090,7 @@ export const Human: React.FC<HumanProps> = ({ size, look, pose = {}, position = 
             <mesh geometry={latheUVGeo('robe', ROBE, ROBE_D, ROBE_D, 64)} material={mat(look.robe)} />
           ) : null}
           {look.sash ? <Sash /> : null}
-          <group position={[0, headY, 0.012]} rotation={new THREE.Euler((pose.pitch ?? 0) - lean * 0.6, pose.yaw ?? 0, pose.roll ?? 0, 'YXZ')} scale={HEAD_SCALE * headK}>
+          <group position={[0, headY, 0.012]} rotation={new THREE.Euler((pose.pitch ?? 0) - lean * 0.6, pose.yaw ?? 0, pose.roll ?? 0, 'YXZ')} scale={[HEAD_SCALE * headK * kidSX(child), HEAD_SCALE * headK * kidSY(child), HEAD_SCALE * headK * (1 + 0.03 * clamp(child, 0, 1))]}>
             <Head look={look} pose={pose} lite={lite} />
           </group>
         </group>

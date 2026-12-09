@@ -1,7 +1,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import { G, V3, ease, handheld, hash, mat, mix, pop, snap, win } from './lib';
-import { Human, extra } from './human';
+import { HEAD_SCALE, Human, extra, headR } from './human';
 import { Pouf } from './fx';
 import { shrink } from './chars';
 import { Floor, Kitchen, Room, Street, Wall, WindowView } from './sets';
@@ -52,18 +52,19 @@ const Toise: React.FC<{ position: V3 }> = ({ position }) => {
       const big = cm % 10 === 0;
       const mid = cm % 5 === 0;
       g.fillStyle = '#191427';
-      g.fillRect(0, y - (big ? 3 : 1.5), big ? w * 0.42 : mid ? w * 0.28 : w * 0.16, big ? 6 : 3);
+      g.fillRect(0, y - (big ? 3 : 1.5), big ? w * 0.3 : mid ? w * 0.2 : w * 0.12, big ? 6 : 3);
       if (big) {
-        g.font = `${Math.round(w * 0.3)}px "Lilita One"`;
+        /* chiffres en retrait du bord droit : le coulisseau du curseur ne les cache jamais */
+        g.font = `${Math.round(w * 0.27)}px "Lilita One"`;
         g.textAlign = 'right';
         g.textBaseline = 'middle';
-        g.fillText(`${Math.floor(cm / 100)},${String(cm % 100).padStart(2, '0')}`, w * 0.95, y);
+        g.fillText(`${Math.floor(cm / 100)},${String(cm % 100).padStart(2, '0')}`, w * 0.84, y);
       }
     }
   };
   return (
     <group position={position}>
-      <TexPlane w={0.2} h={0.5} draw={draw} k="toise" glow={0.12} />
+      <TexPlane w={0.24} h={0.5} draw={draw} k="toiseP6" glow={0.12} />
     </group>
   );
 };
@@ -126,7 +127,13 @@ const tosScreen = (cursor: [number, number], checked: number, scroll: number): D
   g.fillStyle = '#5b6cff';
   g.fillRect(0, 0, w, h * 0.13);
   g.fillStyle = '#ffffff';
-  g.font = `${Math.round(h * 0.075)}px "Lilita One"`;
+  /* titre réduit pour tenir dans la partie visible de l'écran (le plan 10 ne montre que ~60 % de sa largeur) */
+  let px = Math.round(h * 0.075);
+  g.font = `${px}px "Lilita One"`;
+  while (px > 10 && g.measureText("CONDITIONS D'UTILISATION").width > w * 0.44) {
+    px -= 2;
+    g.font = `${px}px "Lilita One"`;
+  }
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText("CONDITIONS D'UTILISATION", w * 0.5, h * 0.07);
@@ -318,13 +325,15 @@ const P3 = (st: ShotTime): Scene3D => {
 /* P4 · Cuisine : Léa sert son gratin brûlé à Kévin : « Tadaa ! » */
 const LEA_AT: V3 = [-0.32, 0, -1.15];
 const KEV_AT: V3 = [0.34, 0, -1.3];
+/* Dans le plan large, Kévin se rapproche de Léa (en vertical, à 0,66 m d'écart, son visage passait sous les icônes). */
+const KEV4: V3 = [0.16, 0, -1.42];
 const P4 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const hl = head(1.66, LEA, LEA_AT);
-  const hk = head(1.78, KEVIN, KEV_AT);
+  const hk = head(1.78, KEVIN, KEV4);
   const mid: V3 = [(hl[0] + hk[0]) / 2, (hl[1] + hk[1]) / 2, (hl[2] + hk[2]) / 2];
   const lift = pop(t, 0.05, 0.3, ease.back);
-  const cam = snap(camAB(st.u, aim(mid, 2.75, -0.18, 0.08, 40, 0.4), aim(mid, 2.4, -0.1, 0.06, 40, 0.4)), t, 0.08);
+  const cam = snap(camAB(st.u, aim(mid, 3.0, -0.12, 0.08, 40, 0.42), aim(mid, 2.7, -0.06, 0.06, 40, 0.42)), t, 0.08);
   const dish: V3 = [LEA_AT[0] + 0.24, 1.02 + 0.06 * lift, LEA_AT[2] + 0.28];
   return scene({
     cam,
@@ -333,11 +342,12 @@ const P4 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#ffd6e8',
     light: { center: [0, 1, -1.2], size: 2.6 },
+    marks: { lea: hl, kevin: hk, kevinCrane: [hk[0], hk[1] + 0.15, hk[2]] },
     node: (
       <group>
         <Kitchen />
         <Person st={st} t={t} line="l1" seed={2} size={1.66} look={LEA} position={LEA_AT} rotY={0.55} pose={{ smile: 1.1, brows: 0.5, lHand: [-0.1, 1.0 + 0.06 * lift, 0.36], rHand: [0.16, 1.0 + 0.06 * lift, 0.36], lFist: 0.5, rFist: 0.5, yaw: -0.25, gaze: [0.3, -0.1] }} />
-        <Person t={t} seed={3} size={1.78} look={KEVIN} position={KEV_AT} rotY={-0.45} pose={{ smile: mix(0.6, 0.1, win(t, 0.4, 0.9)), worry: win(t, 0.5, 0.9) * 0.6, pitch: 0.15, gaze: [-0.2, -0.35] }} />
+        <Person t={t} seed={3} size={1.78} look={KEVIN} position={KEV4} rotY={-0.5} pose={{ smile: mix(0.6, 0.1, win(t, 0.4, 0.9)), worry: win(t, 0.5, 0.9) * 0.6, pitch: 0.15, gaze: [-0.2, -0.35] }} />
         <Gratin position={dish} t={t} rotY={0.55} />
       </group>
     ),
@@ -399,9 +409,32 @@ const P5 = (st: ShotTime): Scene3D => {
 const P6 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const t0 = tle(st, 'k2') + 0.04;
-  const at: V3 = [0, 0, 0];
+  /* dos au mur, toise juste à côté de sa tête ; le curseur rouge de la toise repose sur son crâne : poussé quand
+   * la tête s'étire, il retombe en chute libre sur la tête rapetissée (1,78 → 1,68). */
+  const at: V3 = [0, 0, -0.36];
   const hk = head(1.78, KEVIN, at);
-  const cam = snap(camAB(st.u, aim([0.08, hk[1], 0], 1.95, 0.16, 0.04, 34, 0.47), aim([0.08, hk[1] - 0.04, 0], 1.7, 0.08, 0.03, 34, 0.47)), t, 0.07);
+  /* étirement d'anticipation réduit à 6 % (au lieu de 18 %) et écrasement / rebond du pouf à 45 % : le curseur
+   * saute un peu puis retombe sur la tête, sans s'envoler dans les sous-titres */
+  const sqFix = (tau: number) => {
+    if (tau <= t0) {
+      const e = ease.sine(win(tau, t0 - 0.08, t0));
+      return (1 + 0.06 * e) / (1 + 0.18 * e);
+    }
+    const q = shrink(tau, t0, 1.78, 1.68).sq;
+    return (1 + 0.45 * (q - 1)) / q;
+  };
+  const skull = (tau: number) => {
+    const sh = shrink(tau, t0, 1.78, 1.68);
+    const sq = sh.sq * sqFix(tau);
+    return head(sh.s, KEVIN, at, 0, { sq })[1] + headR(sh.s, KEVIN) * sq + 0.012;
+  };
+  let barY = skull(t);
+  for (let i = 1; i <= 60; i++) {
+    const d = i / 120;
+    barY = Math.max(barY, skull(t - d) - 4.9 * d * d);
+  }
+  const TX = -0.27;
+  const cam = snap(camAB(st.u, aim([-0.06, hk[1], at[2]], 2.25, 0.1, 0.04, 34, 0.47), aim([-0.06, hk[1] - 0.04, at[2]], 2.0, 0.04, 0.03, 34, 0.47)), t, 0.07);
   return scene({
     cam: punch(cam, t, t0, 0.05),
     focus: hk,
@@ -409,17 +442,21 @@ const P6 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#ffd6e8',
     light: { center: [0, 1.2, 0], size: 2 },
+    marks: { kevin: hk, crane: [0, barY, hk[2]], barreG: [TX + 0.13, barY, -0.36], barreD: [0.07, barY, -0.36], toise190: [TX, 1.9, -0.452], toise150: [TX, 1.5, -0.452], pouce: [-0.13, 1.36, -0.02] },
     node: (
       <group>
         <Floor color="#fff1d6" size={20} />
         <Wall color="#ffd6e8" w={8} h={3.2} position={[0, 0, -0.5]} />
         <mesh geometry={G.box} material={mat('#fbf8f2')} position={[0, 0.05, -0.44]} scale={[8, 0.1, 0.03]} />
-        <group position={[0.28, 1.7, -0.455]}>
+        <group position={[TX, 1.7, -0.452]}>
           <Toise position={[0, 0, 0]} />
         </group>
+        {/* curseur de la toise : coulisseau sur le bord de la toise + planchette posée sur le crâne */}
+        <mesh geometry={G.rbox} material={mat('#ff3347', { rough: 0.5 })} position={[TX + 0.125, barY + 0.012, -0.435]} scale={[0.03, 0.05, 0.04]} />
+        <mesh geometry={G.rbox} material={mat('#ff3347', { rough: 0.5 })} position={[(TX + 0.13 + 0.07) / 2, barY + 0.009, -0.355]} scale={[0.07 - (TX + 0.13), 0.018, 0.16]} />
         <mesh geometry={G.rbox} material={mat('#7fe0c4')} position={[-1.2, 0.45, -0.2]} scale={[1.2, 0.9, 0.55]} />
         <WindowView w={0.8} h={0.7} position={[-1.3, 1.7, -0.44]} />
-        <Liar st={st} t={t} t0={t0} size={1.78} s1={1.68} line="k2" seed={3} look={KEVIN} position={at} pose={{ smile: 1.1 * (1 - win(t, t0, t0 + 0.15)), rHand: [0.22, 1.27, 0.36], rThumb: true, rFist: 1, rPalm: 0, brows: 0.3 }} puff={0.55} rate={10} />
+        <Liar st={st} t={t} t0={t0} size={1.78} s1={1.68} line="k2" seed={3} look={KEVIN} position={at} pose={{ sq: sqFix(t), smile: 1.1 * (1 - win(t, t0, t0 + 0.15)), lHand: [-0.13, 1.24, 0.34], lThumb: true, lFist: 1, lPalm: 0, brows: 0.3 }} puff={0.55} rate={10} />
       </group>
     ),
   });
@@ -428,13 +465,48 @@ const P6 = (st: ShotTime): Scene3D => {
 /* P7 · Au lit à 9 h 47 : « J'suis en route ! » au téléphone → pouf sous la couette. Vue de dessus qui tourne
  * lentement ; la tête reste sur l'oreiller, c'est le corps qui raccourcit sous la couette. */
 const BED: V3 = [0, 0, -1.2];
+/* Écran du téléphone : appel en cours avec le patron, l'heure en grand (9:47 = il est en retard). */
 const TEL: Draw = (g, w, h) => {
-  g.fillStyle = '#5b6cff';
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#3a2f8f');
+  gr.addColorStop(1, '#16123a');
+  g.fillStyle = gr;
   g.fillRect(0, 0, w, h);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  /* l'heure et le nom en haut : les doigts tiennent le bas du téléphone */
   g.fillStyle = '#ffffff';
+  g.font = `${Math.round(w * 0.32)}px "Lilita One"`;
+  g.fillText('9:47', w / 2, h * 0.12);
+  g.font = `${Math.round(w * 0.2)}px "Lilita One"`;
+  g.fillText('PATRON', w / 2, h * 0.27);
+  g.fillStyle = '#7ff0b8';
+  g.font = `${Math.round(w * 0.1)}px "Lilita One"`;
+  g.fillText('APPEL EN COURS', w / 2, h * 0.36);
+  g.fillStyle = '#ffc21f';
   g.beginPath();
-  g.arc(w / 2, h * 0.3, w * 0.18, 0, Math.PI * 2);
+  g.arc(w / 2, h * 0.55, w * 0.15, 0, Math.PI * 2);
   g.fill();
+  g.fillStyle = '#16123a';
+  g.font = `${Math.round(w * 0.18)}px "Lilita One"`;
+  g.fillText('P', w / 2, h * 0.555);
+  /* bouton rouge « raccrocher » et deux boutons gris */
+  g.fillStyle = '#5a4fb0';
+  for (const x of [0.2, 0.8]) {
+    g.beginPath();
+    g.arc(w * x, h * 0.84, w * 0.09, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.fillStyle = '#ff3b4f';
+  g.beginPath();
+  g.arc(w / 2, h * 0.84, w * 0.13, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = '#ffffff';
+  g.lineWidth = w * 0.04;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.arc(w / 2, h * 0.865, w * 0.07, Math.PI * 1.15, Math.PI * 1.85);
+  g.stroke();
 };
 const P7 = (st: ShotTime): Scene3D => {
   const t = st.t;
@@ -444,8 +516,12 @@ const P7 = (st: ShotTime): Scene3D => {
   const zHead = BED[2] - 0.7;
   const feet = zHead + hy;
   const kk = sh.s / 1.68;
+  /* repère du corps couché (échelle du personnage, étirement du pouf compris) */
+  const kb = headR(sh.s, KEVIN_PJ) / (0.112 * HEAD_SCALE);
+  const xz = 1 / Math.sqrt(Math.max(sh.sq, 0.2));
+  const phone: V3 = [0.04 * kb * xz, 1.36 * kb * sh.sq, 0.2 * kb * xz];
   const zc = zHead + 0.06;
-  const D = mix(1.2, 1.05, ease.inOut(st.u));
+  const D = mix(1.42, 1.26, ease.inOut(st.u));
   const cam = snap({ pos: [0.02, 0.66 + D, zc + 0.04], target: [0, 0.66, zc], fov: 42, roll: mix(-0.14, 0.1, st.u) }, t, 0.07);
   const d0 = zHead + 0.3;
   const d1 = feet + 0.12;
@@ -455,6 +531,7 @@ const P7 = (st: ShotTime): Scene3D => {
     range: 0.3,
     bokeh: 3,
     bg: '#bfe3ff',
+    marks: { tete: [0, 0.68, zHead], tel: [phone[0], 0.66 + phone[2], feet - phone[1]], telHaut: [phone[0], 0.66 + phone[2], feet - phone[1] - 0.075], telBas: [phone[0], 0.66 + phone[2], feet - phone[1] + 0.075] },
     light: { center: [0, 0.6, zHead + 0.4], size: 1.4, dir: [0.5, 1, 0.5] },
     node: (
       <group>
@@ -472,14 +549,12 @@ const P7 = (st: ShotTime): Scene3D => {
             line="k3"
             seed={4}
             look={KEVIN_PJ}
-            pose={{ rHand: [0.17, 1.6, -0.045], rFist: 0.6, smile: 0.7, gaze: [0.25, 0.2], yaw: 0.15, brows: 0.3 }}
+            pose={{ rHand: [0.05, 1.295, 0.1], rFist: 0.75, smile: 0.7, gaze: [0.08, -0.35], brows: 0.3 }}
             puff={0.3}
-            handR={
-              <group rotation={[0, 0, 0.3]}>
-                <Phone h={0.15} draw={TEL} k="tel" position={[0, 0.07, -0.03]} rotation={[0.4, Math.PI, 0]} />
-              </group>
-            }
           />
+          {/* téléphone (7 × 15 cm, coque corail) tenu à plat au-dessus de la poitrine, écran tourné vers lui et
+           * vers la caméra : lisible de dessus (de profil contre l'oreille, il ressemblait à un stylo) */}
+          <Phone h={0.15} draw={TEL} k="telP7b" color="#ff6f61" position={phone} rotation={[-0.4, 0, 0.12]} />
         </group>
         {/* couette (des aisselles aux pieds) qui se dégonfle avec lui, revers blanc */}
         <mesh geometry={G.rboxSoft} material={mat('#ffb38a')} position={[0, 0.68, (d0 + d1) / 2]} scale={[1.0, 0.22 * kk, d1 - d0]} />
@@ -491,6 +566,7 @@ const P7 = (st: ShotTime): Scene3D => {
 
 /* P8 · L'enfant aux miettes de cookie : « C'est pas moi. » → pouf ; la caméra plonge vers lui, minuscule, à côté
  * d'un cookie tombé par terre. */
+const JAR_GLASS = new THREE.MeshStandardMaterial({ color: '#e6f6ff', roughness: 0.12, transparent: true, opacity: 0.3, depthWrite: false });
 const P8 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const t0 = tle(st, 'c1') + 0.04;
@@ -499,7 +575,8 @@ const P8 = (st: ShotTime): Scene3D => {
   const hc = head(1.12, KID, at);
   const tinyHead = head(S1, KID, at);
   const down = ease.inOut(win(t, t0 + 0.05, t0 + 0.3));
-  const cam = snap(camAB(down, aim(hc, 1.5, 0.25, 0.05, 34, 0.55), aim(tinyHead, 0.72, 0.32, 0.3, 34, 0.52), (x) => x), t, 0.08);
+  /* vue d'adulte en plongée : on voit sa petite taille, le plan de travail et le bocal ouvert au-dessus de lui */
+  const cam = snap(camAB(down, aim(hc, 1.7, 0.3, 0.3, 38, 0.47), aim(tinyHead, 0.72, 0.32, 0.3, 34, 0.52), (x) => x), t, 0.08);
   return scene({
     cam: punch(cam, t, t0, 0.05),
     focus: down > 0.5 ? tinyHead : hc,
@@ -507,17 +584,21 @@ const P8 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#ffd6e8',
     light: { center: at, size: 2 },
+    marks: { enfant: hc, pieds: [at[0], 0.05, at[2]], bocal: [-0.5, 1.0, -2.4], cookieSol: [0.17, 0.02, -1.54], mini: tinyHead },
     node: (
       <group>
         <Kitchen />
-        {/* bocal à cookies ouvert sur le plan de travail */}
-        <group position={[-0.55, 0.82, -2.45]}>
-          <mesh geometry={G.cyl} material={mat('#cfe9ff', { rough: 0.15 })} position={[0, 0.13, 0]} scale={[0.12, 0.26, 0.12]} />
-          <mesh geometry={G.cyl} material={mat('#ff8a8a')} position={[0.2, 0.02, 0.05]} rotation={[0, 0, 0.3]} scale={[0.125, 0.04, 0.125]} />
-          <KP file="cookie-chocolate" size={0.07} position={[0, 0.2, 0]} />
+        {/* bocal à cookies en verre, ouvert sur le plan de travail : cookies visibles dedans, étiquette, couvercle à côté */}
+        <group position={[-0.5, 0.82, -2.4]}>
+          <KP file="cookie-chocolate" size={0.1} position={[0, 0.0, 0]} />
+          <KP file="cookie-chocolate" size={0.1} position={[0.025, 0.035, 0.01]} rotY={0.6} />
+          <KP file="cookie-chocolate" size={0.1} position={[-0.02, 0.07, -0.01]} rotY={1.4} />
+          <mesh geometry={G.cyl} material={JAR_GLASS} position={[0, 0.13, 0]} scale={[0.12, 0.26, 0.12]} />
+          <Label lines={['COOKIES']} w={0.13} h={0.05} position={[0, 0.2, 0.118]} bg="#ff8a8a" fg="#fbf8f2" />
+          <mesh geometry={G.cyl} material={mat('#ff8a8a')} position={[0.22, 0.02, 0.06]} rotation={[0, 0, 0.3]} scale={[0.125, 0.04, 0.125]} />
         </group>
         <KP file="cookie-chocolate" size={0.08} position={[0.17, 0, -1.54]} />
-        <Liar st={st} t={t} t0={t0} size={1.12} s1={S1} line="c1" seed={5} look={KID} position={at} puff={0.3} pose={{ lHand: [-0.12, 0.62, -0.16], rHand: [0.12, 0.62, -0.16], smile: 0.5, brows: 0.6, gaze: [0.3, 0.2], yaw: -0.15 }} />
+        <Liar st={st} t={t} t0={t0} size={1.12} s1={S1} line="c1" seed={5} look={KID} position={at} puff={0.3} pose={{ lHand: [-0.12, 0.62, -0.16], rHand: [0.12, 0.62, -0.16], smile: 0.55, brows: 0.6, gaze: [0.05, 0.45], pitch: -0.22, yaw: 0.12 }} />
       </group>
     ),
   });
@@ -560,8 +641,9 @@ const P10 = (st: ShotTime): Scene3D => {
   const cursor: [number, number] = [mix(0.72, 0.31, mv), mix(0.95, 0.66, mv)];
   const checked = ease.out(win(t, clickT, clickT + 0.12));
   const scr = tosScreen(cursor, checked, t * 0.4);
-  const T: V3 = [0, 0.98, -0.2];
-  const cam = snap(camAB(st.u, { pos: [0.06, 1.1, 0.8], target: T, fov: 34 }, { pos: [0.03, 1.09, 0.7], target: [0, 0.975, -0.2], fov: 34 }), t, 0.06);
+  /* caméra remontée de 8 cm : l'en-tête de l'écran passe sous la zone des sous-titres (≈ 25–33 % de la hauteur) */
+  const T: V3 = [0, 1.06, -0.2];
+  const cam = snap(camAB(st.u, { pos: [0.06, 1.18, 0.8], target: T, fov: 34 }, { pos: [0.03, 1.17, 0.7], target: [0, 1.055, -0.2], fov: 34 }), t, 0.06);
   return scene({
     cam: punch(cam, t, clickT, 0.05),
     focus: [0, 0.98, -0.2],
@@ -584,14 +666,17 @@ const P11 = (st: ShotTime): Scene3D => {
   const t0 = 0.14;
   const at: V3 = [-0.05, 0, 0.62];
   const sh = shrink(t, t0, 1.75, 0.016, 0.3);
-  const cam = snap(camAB(st.u, { pos: [1.45, 1.45, 1.95], target: [-0.05, 0.95, 0.2], fov: 40 }, { pos: [0.95, 1.2, 1.5], target: [-0.05, 0.62, 0.42], fov: 40 }, ease.inOut), t, 0.08);
+  /* De profil (côté droit, un peu devant) : on le voit assis, puis le nuage qui l'avale et la chaise vide qui tourne.
+   * (Vu de dos, le dossier cachait tout le « pouf ».) */
+  const cam = snap(camAB(st.u, aim([-0.05, 0.92, 0.62], 2.0, 1.72, 0.08, 40, 0.5), aim([-0.05, 0.8, 0.62], 1.75, 1.5, 0.16, 40, 0.5)), t, 0.08);
   const spin = 3.2 * ease.out(win(t, t0, t0 + 0.9));
   return scene({
     cam: shake(cam, t, t0, 0.03),
-    focus: [-0.05, 0.7, 0.5],
+    focus: [-0.05, 0.85, 0.62],
     range: 0.8,
     bokeh: 4,
     bg: '#2a2f6b',
+    marks: { tete: [at[0], 1.25, at[2]], siege: [at[0], 0.48, at[2] + 0.05], dossier: [at[0], 1.1, at[2] + 0.27] },
     light: { center: [0, 0.8, 0.2], size: 1.8, key: 1.8, points: [{ at: [0, 1.05, 0.2], color: '#cfe0ff', i: 0.8, d: 2 }] },
     node: (
       <group>
@@ -605,7 +690,7 @@ const P11 = (st: ShotTime): Scene3D => {
           <mesh geometry={G.cylLo} material={mat('#3a3647')} position={[0, 0.04, 0]} scale={[0.3, 0.04, 0.3]} />
         </group>
         {sh.s > 0.05 ? <Human size={sh.s} look={TECH} position={[at[0], 0, at[2]]} rotY={Math.PI} pose={{ sit: 1, seat: 0.5, lHand: [-0.2, 0.78, 0.45], rHand: [0.25, 0.78, 0.5], sq: sh.sq, shock: win(t, 0, t0) }} /> : null}
-        <Pouf t={t} t0={t0} at={[at[0], 0.4, at[2]]} size={1.75} big n={16} dur={0.9} seed={11} />
+        <Pouf t={t} t0={t0} at={[at[0], 0.05, at[2]]} size={1.75} big n={16} dur={0.9} seed={11} />
       </group>
     ),
   });

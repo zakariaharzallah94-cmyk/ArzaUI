@@ -286,6 +286,12 @@ export const Car: React.FC<{ L: number; color: string; position?: V3; rotY?: num
       <mesh geometry={G.rboxSoft} material={mat(color, { rough: shine })} position={[0, 0.34, -0.06]} scale={[0.42, 0.19, 0.55]} />
       <mesh geometry={G.box} material={glass} position={[0, 0.355, 0.215]} rotation={[-0.35, 0, 0]} scale={[0.36, 0.12, 0.01]} />
       <mesh geometry={G.box} material={glass} position={[0, 0.355, -0.335]} rotation={[0.35, 0, 0]} scale={[0.36, 0.12, 0.01]} />
+      {/* essuie-glaces couchés au bas du pare-brise : on reconnaît le capot même de très près */}
+      {[-1, 1].map((sx) => (
+        <group key={`w${sx}`} position={[sx * 0.075, 0.307, 0.231]} rotation={[-0.35, 0, 0]}>
+          <mesh geometry={G.rbox} material={mat('#26232f', { rough: 0.5 })} rotation={[0, 0, 0.22]} scale={[0.15, 0.006, 0.007]} />
+        </group>
+      ))}
       {[-1, 1].map((sx) => (
         <mesh key={sx} geometry={G.box} material={glass} position={[sx * 0.211, 0.36, -0.06]} scale={[0.01, 0.1, 0.42]} />
       ))}
@@ -475,6 +481,49 @@ export const Matchbox: React.FC<{ L: number; position?: V3; rotY?: number; open?
 };
 
 /* Boîte à chaussures transformée en cabinet d'avocats (L = longueur). */
+/* Silhouette de basket (profil, talon à gauche) dans la boîte (x, y, w, h) : imprimé de boîte à chaussures. */
+const sneakerPrint = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, fill: string, ink: string) => {
+  const P = (u: number, v: number): [number, number] => [x + u * w, y + v * h];
+  g.save();
+  g.fillStyle = fill;
+  g.beginPath();
+  g.moveTo(...P(0.03, 0.93));
+  g.lineTo(...P(0.9, 0.93));
+  g.quadraticCurveTo(...P(1.0, 0.93), ...P(1.0, 0.78));
+  g.quadraticCurveTo(...P(0.99, 0.6), ...P(0.84, 0.55));
+  g.lineTo(...P(0.56, 0.36));
+  g.quadraticCurveTo(...P(0.46, 0.08), ...P(0.4, 0.06));
+  g.quadraticCurveTo(...P(0.36, 0.05), ...P(0.34, 0.2));
+  g.quadraticCurveTo(...P(0.22, 0.3), ...P(0.09, 0.16));
+  g.quadraticCurveTo(...P(0.0, 0.2), ...P(0.0, 0.45));
+  g.lineTo(...P(0.0, 0.85));
+  g.quadraticCurveTo(...P(0.0, 0.93), ...P(0.03, 0.93));
+  g.closePath();
+  g.fill();
+  /* Semelle, lacets, bande latérale (générique, aucune marque) */
+  g.strokeStyle = ink;
+  g.lineCap = 'round';
+  g.lineWidth = Math.max(3, h * 0.05);
+  g.beginPath();
+  g.moveTo(...P(0.02, 0.78));
+  g.lineTo(...P(0.97, 0.78));
+  g.stroke();
+  g.lineWidth = Math.max(3, h * 0.045);
+  for (const k of [0, 1, 2, 3]) {
+    const u = 0.47 + k * 0.085;
+    const v = 0.25 + k * 0.085;
+    g.beginPath();
+    g.moveTo(...P(u - 0.035, v - 0.06));
+    g.lineTo(...P(u + 0.035, v + 0.06));
+    g.stroke();
+  }
+  g.beginPath();
+  g.moveTo(...P(0.14, 0.62));
+  g.quadraticCurveTo(...P(0.42, 0.5), ...P(0.7, 0.64));
+  g.stroke();
+  g.restore();
+};
+
 export const Shoebox: React.FC<{ L: number; position?: V3; rotY?: number; t: number }> = ({ L, position, rotY = 0 }) => {
   const front = useTex(
     1024,
@@ -498,8 +547,12 @@ export const Shoebox: React.FC<{ L: number; position?: V3; rotY?: number; t: num
         g.lineWidth = 6;
         g.stroke();
       }
+      /* Imprimé de boîte à chaussures (bande du haut) : une basket blanche à gauche, « POINTURE 43 » à droite. */
+      sneakerPrint(g, w * 0.15, h * 0.08, w * 0.27, h * 0.36, '#fbf8f2', '#f08a5d');
+      fitText(g, ['POINTURE'], w * 0.76, h * 0.15, w * 0.34, h * 0.13, 'Lilita One', '#fbf8f2', 200);
+      fitText(g, ['43'], w * 0.76, h * 0.33, w * 0.3, h * 0.22, 'Lilita One', '#fbf8f2', 200);
     },
-    'shoe',
+    'shoe3',
   );
   const fm = useMemo(() => new THREE.MeshStandardMaterial({ map: front, roughness: 0.85 }), [front]);
   return (
@@ -511,6 +564,24 @@ export const Shoebox: React.FC<{ L: number; position?: V3; rotY?: number; t: num
       {[-0.17, 0.17].map((x) => (
         <mesh key={x} geometry={G.cylLo} material={mat('#191427')} position={[x, 0.39, 0.08]} scale={[0.006, 0.05, 0.006]} />
       ))}
+    </group>
+  );
+};
+
+/* Crayon à papier posé au sol (repère d'échelle : 17,5 cm), couché selon +x puis tourné de rotY. */
+const HEX = new THREE.CylinderGeometry(1, 1, 1, 6);
+export const Pencil: React.FC<{ position?: V3; rotY?: number; L?: number }> = ({ position = [0, 0, 0], rotY = 0, L = 0.175 }) => {
+  const r = 0.0037;
+  const body = L - 0.018 - 0.008 - 0.01;
+  return (
+    <group position={[position[0], position[1] + r * 0.87, position[2]]} rotation={[0, rotY, 0]}>
+      <group rotation={[0, 0, -Math.PI / 2]}>
+        <mesh geometry={HEX} material={mat('#ffc21f', { rough: 0.45 })} position={[0, 0, 0]} scale={[r, body, r]} castShadow />
+        <mesh geometry={G.cone} material={mat('#f3d2a2', { rough: 0.8 })} position={[0, body / 2 + 0.009, 0]} scale={[r * 0.97, 0.018, r * 0.97]} castShadow />
+        <mesh geometry={G.cone} material={mat('#2a2735', { rough: 0.5 })} position={[0, body / 2 + 0.0155, 0]} scale={[r * 0.36, 0.0052, r * 0.36]} />
+        <mesh geometry={G.cyl} material={mat('#c9c9d6', { rough: 0.3, metal: 0.6 })} position={[0, -body / 2 - 0.004, 0]} scale={[r * 1.04, 0.008, r * 1.04]} castShadow />
+        <mesh geometry={G.cyl} material={mat('#ff8fab', { rough: 0.7 })} position={[0, -body / 2 - 0.013, 0]} scale={[r * 0.98, 0.01, r * 0.98]} castShadow />
+      </group>
     </group>
   );
 };
@@ -658,16 +729,22 @@ export const HighChair: React.FC<{ s: number; position?: V3; rotY?: number }> = 
 );
 
 /* Pupitre de débat (h = hauteur) avec micro col-de-cygne et logo. */
-export const Lectern: React.FC<{ h: number; color: string; position?: V3; rotY?: number; label?: string }> = ({ h, color, position, rotY = 0, label }) => (
-  <group position={position} rotation={[0, rotY, 0]} scale={h}>
-    <mesh geometry={G.rbox} material={mat('#fbf8f2')} position={[0, 0.48, 0]} scale={[0.5, 0.96, 0.3]} />
-    <mesh geometry={G.rbox} material={mat(color)} position={[0, 0.5, 0.151]} scale={[0.42, 0.3, 0.01]} />
-    <mesh geometry={G.rbox} material={mat('#e8e2f2')} position={[0, 0.985, -0.02]} rotation={[0.25, 0, 0]} scale={[0.56, 0.03, 0.38]} />
-    {label ? <Label lines={[label]} w={0.38} h={0.14} position={[0, 0.5, 0.158]} bg={null} fg="#ffffff" /> : null}
-    <mesh geometry={G.cylLo} material={mat('#26232f')} position={[0.12, 1.08, 0.05]} rotation={[0.5, 0, 0]} scale={[0.008, 0.2, 0.008]} />
-    <mesh geometry={G.sphereLo} material={mat('#26232f')} position={[0.12, 1.17, 0.1]} scale={0.022} />
-  </group>
-);
+/* mic = position (repère du pupitre, ×h) de la boule du micro ; la tige part du plateau. */
+export const Lectern: React.FC<{ h: number; color: string; position?: V3; rotY?: number; label?: string; mic?: V3 }> = ({ h, color, position, rotY = 0, label, mic = [0.12, 1.17, 0.1] }) => {
+  const base: V3 = [mic[0], 0.992, 0.002];
+  const dy = mic[1] - base[1];
+  const dz = mic[2] - base[2];
+  return (
+    <group position={position} rotation={[0, rotY, 0]} scale={h}>
+      <mesh geometry={G.rbox} material={mat('#fbf8f2')} position={[0, 0.48, 0]} scale={[0.5, 0.96, 0.3]} />
+      <mesh geometry={G.rbox} material={mat(color)} position={[0, 0.5, 0.151]} scale={[0.42, 0.3, 0.01]} />
+      <mesh geometry={G.rbox} material={mat('#e8e2f2')} position={[0, 0.985, -0.02]} rotation={[0.25, 0, 0]} scale={[0.56, 0.03, 0.38]} />
+      {label ? <Label lines={[label]} w={0.38} h={0.14} position={[0, 0.5, 0.158]} bg={null} fg="#ffffff" /> : null}
+      <mesh geometry={G.cylLo} material={mat('#26232f')} position={[mic[0], (base[1] + mic[1]) / 2, (base[2] + mic[2]) / 2]} rotation={[Math.atan2(dz, dy), 0, 0]} scale={[0.008, Math.hypot(dy, dz), 0.008]} />
+      <mesh geometry={G.sphereLo} material={mat('#26232f')} position={mic} scale={0.022} />
+    </group>
+  );
+};
 
 /* Clous de couleur pour la foule : pancarte « GÉRARD PRÉSIDENT » au bout d'un bâton. */
 export const Placard: React.FC<{ s: number; text: string[]; color?: string; position?: V3; rotation?: V3 }> = ({ s, text, color = '#fbf8f2', position, rotation }) => (

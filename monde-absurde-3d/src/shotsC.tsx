@@ -358,7 +358,8 @@ const MIC_S = 0.64;
 const MIC_AT: V3 = [-0.3, DESK_Y, 0.08];
 const MIC_ROT = 2.09;
 const MIC_HEAD: V3 = [MIC_AT[0] + Math.sin(MIC_ROT) * 0.3 * MIC_S, DESK_Y + 0.55 * MIC_S, MIC_AT[2] + Math.cos(MIC_ROT) * 0.3 * MIC_S];
-const ONAIR_AT: V3 = [0.42, 1.02, -1.0];
+/* voyant à gauche du micro dans le plan 39 (à droite, la tête du micro le cachait à moitié) */
+const ONAIR_AT: V3 = [0.06, 1.02, -1.0];
 const RadioStudio: React.FC<{ on: number }> = ({ on }) => (
   <group>
     <Floor color="#3a3647" size={12} />
@@ -552,25 +553,33 @@ const P41 = (st: ShotTime): Scene3D => {
 };
 /* Foule de P42 : une bande de minis en travers de son chemin. */
 const P42_CROWD = [...scatter(26, 42, 0, 0.15, 0.85, 0.6, 0.09, 0.15), ...scatter(14, 43, 0, 0.2, 0.36, 0.55, 0.09, 0.14)];
+/* Minis déjà écartés, de part et d'autre de son chemin : ils le regardent passer (vus de la grue, il est « au milieu »). */
+const P42_SIDES = scatter(30, 44, 0, -0.9, 1.5, 1.0, 0.09, 0.15, (x, z) => Math.abs(x) < 0.45 || (Math.abs(x) < 0.95 && z > -0.5));
 /* P42 · « Gérard. » Grue au-dessus de la foule : ses chaussures et le bas du manteau entrent dans le cadre, la foule
  * de minis s'ouvre devant lui. */
 const P42 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const gz = mix(-0.95, -0.5, st.u);
   const gpos: V3 = [0, 0, gz];
-  const cam = snap({ pos: [0.14, 1.25, mix(1.25, 1.38, st.u)], target: [0, 0.18, -0.2], fov: 48, roll: 0.02 }, t, 0.06);
+  const gh = gHead(gpos);
+  /* Grue haute, de face : Gérard en entier (chapeau, lunettes, trench) et la foule qui s'ouvre devant lui.
+   * (Plus bas, on ne voyait que le bas du manteau : une « cloche » beige.) */
+  const cam = snap(camAB(st.u, aim([0, 1.05, gz], 6.0, 0.12, 0.62, 42, 0.57), aim([0, 1.05, gz], 5.5, 0.05, 0.6, 42, 0.57)), t, 0.06);
   return scene({
     cam,
-    focus: [0, 0.1, 0.1],
-    range: 0.9,
+    focus: [0, 1.0, gz + 0.2],
+    range: 1.6,
     bokeh: 3,
     bg: '#cfe0ff',
-    light: { center: [0, 0.4, 0], size: 2.2, dir: [-0.4, 0.9, 0.6], rim: 1.3 },
-    marks: { pieds: [0, 0.05, gz], ourlet: [0, 0.4, gz], bande: [0, 0.12, 0.15], gauche: [-0.85, 0.12, 0.15], droite: [0.85, 0.12, 0.15] },
+    light: { center: [0, 0.9, gz + 0.4], size: 3.0, dir: [-0.4, 0.9, 0.6], rim: 1.3 },
+    marks: { chapeau: [0, 2.21, gz], gerard: gh, pieds: [0, 0.05, gz], bande: [0, 0.12, 0.15], gauche: [-0.85, 0.12, 0.15], droite: [0.85, 0.12, 0.15] },
     node: (
       <group>
         <Street len={40} road={4.6} walk={2.6} seed={9} z0={2} />
         <Gerard position={gpos} rotY={0} pose={{ walk: t * 0.55 }} />
+        {P42_SIDES.map((m, i) => (
+          <Person key={`s${i}`} t={t} seed={m.seed} size={m.s} look={extra(m.seed)} position={m.at} rotY={face(m.at, gpos)} pose={{ pitch: -0.5, gaze: [0, 0.4], smile: 0.6, brows: 0.4, hop: 0.012 * Math.abs(Math.sin(t * 8 + i)) }} lite />
+        ))}
         {P42_CROWD.map((m, i) => {
           const ahead = m.at[2] - gz;
           const side = m.at[0] < 0 ? -1 : 1;

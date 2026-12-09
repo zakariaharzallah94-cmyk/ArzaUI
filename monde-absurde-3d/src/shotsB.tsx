@@ -5,7 +5,7 @@ import { HLook, extra } from './human';
 import { SpeedLines } from './fx';
 import { shrink } from './chars';
 import { Chair, Floor, Kitchen, Room, Table, Wall, WindowView } from './sets';
-import { Balloon, Car, Cat, Draw, HighChair, KP, Label, Lectern, Magnifier, Matchbox, Monitor, Phone, Pigeon, Placard, Rack, Rail, Shoebox, Skateboard, Tweezers, rr } from './props';
+import { Balloon, Car, Cat, Draw, HighChair, KP, Label, Lectern, Magnifier, Matchbox, Monitor, Pencil, Phone, Pigeon, Placard, Rack, Rail, Shoebox, Skateboard, Tweezers, rr } from './props';
 import { ACCUSED, BABY, BOSS, DAD, HOST, JUDGE, LEA, MUM2, SELLER } from './cast';
 import { Liar, Person, aim, camAB, face, head, punch, scene, shake } from './kit3';
 import { ShotTime, tl, tle } from './timeline';
@@ -165,9 +165,9 @@ const P15 = (st: ShotTime): Scene3D => {
   const ks = MS / nominal(extra(86));
   const mini: V3 = [0.39, 1.622 - ks * 0.46, RACK_AT[2]];
   const mh = head(MS, extra(86), mini, 0, { sit: 1, seat: 0.46 });
-  const sA: V3 = [-0.05, 1.3, -0.28];
+  const sA: V3 = [0.0, 1.3, -0.28];
   const sB: V3 = [0.34, 1.5, -0.28];
-  const cam = snap(camAB(k, aim(sA, 3.6, -0.18, 0.05, 36, 0.46), aim(sB, 1.5, -0.12, 0.06, 34, 0.48), (x) => x), t, 0.07);
+  const cam = snap(camAB(k, aim(sA, 4.2, -0.18, 0.05, 36, 0.46), aim(sB, 1.5, -0.12, 0.06, 34, 0.48), (x) => x), t, 0.07);
   const swing = Math.sin(t * 9);
   return scene({
     cam,
@@ -202,6 +202,16 @@ const CANDS = [
   { x: -0.55, rot: 0.32, color: '#ff6f91', name: 'DURAND', look: extra(61, { jacket: '#3a3f6b', tie: '#ff3347', top: '#fbf8f2', skirt: false }) },
   { x: 0.55, rot: -0.32, color: '#5b6cff', name: 'LEROY', look: extra(66, { jacket: '#8a4a7a', tie: '#ffd166', top: '#fbf8f2', skirt: false }) },
 ];
+/* micro de chaque pupitre (repère du pupitre) : boule géante juste au-dessus et devant la tête du candidat de 5 cm */
+const MIC: V3[] = [
+  [-0.035, 1.075, 0.0],
+  [0.035, 1.075, 0.0],
+];
+const micAt = (i: number): V3 => {
+  const c = CANDS[i];
+  const [mx, my, mz] = MIC[i];
+  return [c.x + (Math.cos(c.rot) * mx + Math.sin(c.rot) * mz) * LH, STAGE + my * LH, (-Math.sin(c.rot) * mx + Math.cos(c.rot) * mz) * LH];
+};
 const candAt = (i: number): V3 => {
   const c = CANDS[i];
   return [c.x - Math.sin(c.rot) * 0.023, STAGE + LH, -Math.cos(c.rot) * 0.023];
@@ -219,7 +229,7 @@ const DebateSet: React.FC = () => (
     <mesh geometry={G.rbox} material={mat('#fbf8f2')} position={[0, STAGE + 0.43, -0.9]} scale={[1.0, 0.86, 0.42]} />
     <mesh geometry={G.rbox} material={mat('#ff6f91')} position={[0, STAGE + 0.55, -0.685]} scale={[0.9, 0.18, 0.02]} />
     {CANDS.map((c, i) => (
-      <Lectern key={i} h={LH} color={c.color} label={c.name} position={[c.x, STAGE, 0]} rotY={c.rot} />
+      <Lectern key={i} h={LH} color={c.color} label={c.name} position={[c.x, STAGE, 0]} rotY={c.rot} mic={MIC[i]} />
     ))}
   </group>
 );
@@ -261,13 +271,13 @@ const P16 = (st: ShotTime): Scene3D => {
   const hd = head(0.055, CANDS[0].look, candAt(0), CANDS[0].rot);
   const e = ease.inOut(win(t, 0.3, 0.97));
   const far: V3 = [0.1, 1.05, -0.4];
-  const cam = snap(aim(vlerp(hd, far, e * e * e), Math.exp(mix(Math.log(0.4), Math.log(4.3), e)), mix(0.5, 0.02, e), mix(0.12, 0.08, e), mix(34, 40, e), mix(0.52, 0.54, e)), t, 0.07);
+  const cam = snap(aim(vlerp(hd, far, e * e * e), Math.exp(mix(Math.log(0.6), Math.log(4.3), e)), mix(0.35, 0.02, e), mix(0.1, 0.08, e), mix(34, 40, e), mix(0.55, 0.54, e)), t, 0.07);
   return scene({
     cam,
     focus: vlerp(hd, [0, STAGE + LH, -0.2], e),
     range: Math.exp(mix(Math.log(0.03), Math.log(1.3), e)),
     bokeh: 3,
-    marks: { candidat: hd, presentatrice: head(1.66, HOST, HOST_AT), pupitreD: [CANDS[1].x, STAGE + LH, 0] },
+    marks: { candidat: hd, micro: micAt(0), presentatrice: head(1.66, HOST, HOST_AT), pupitreD: [CANDS[1].x, STAGE + LH, 0] },
     bg: '#2a2860',
     light: { center: [0, 1, -0.3], size: 2.4, key: 1.5, hemi: 0.6, points: CANDS.map((_, i) => ({ at: [candAt(i)[0], STAGE + LH + 0.45, 0.25] as V3, color: '#fff2c0', i: 0.35, d: 0.9 })) },
     node: (
@@ -285,7 +295,7 @@ const P17 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const hh = head(1.66, HOST, HOST_AT);
   const reach = ease.out(win(t, 0.08, 0.45));
-  const rl: V3 = [mix(-0.24, -0.07, reach), mix(1.08, 1.34, reach), mix(0.28, 0.5, reach)];
+  const rl: V3 = [mix(-0.24, -0.03, reach), mix(1.08, 1.31, reach), mix(0.28, 0.42, reach)];
   const hand = wp(HOST_AT, 0, 1.66, HOST, rl);
   const cards = wp(HOST_AT, 0, 1.66, HOST, [0.2, 1.0, 0.3]);
   const cam = snap(camAB(st.u, aim(hh, 1.6, 0.1, 0.03, 34, 0.46), aim(hh, 1.42, 0.05, 0.02, 34, 0.46)), t, 0.07);
@@ -345,9 +355,10 @@ const P18 = (st: ShotTime): Scene3D => {
   const S = 0.022;
   const hd = head(S, SELLER, at);
   const e = ease.inOut(win(t, 0.14, 0.82));
-  const dist = Math.exp(mix(Math.log(7.6), Math.log(0.13), e));
-  const az = mix(-0.08, 0.1, e) + 0.3 * ease.inOut(win(t, 0.9, 1.73));
-  const cam = snap(aim(hd, dist, az, mix(0.13, 0.1, e), mix(38, 34, e), mix(0.6, 0.5, e)), t, 0.06);
+  const dist = Math.exp(mix(Math.log(7.6), Math.log(0.3), e));
+  /* fin du travelling face à la voiture : le pare-brise et ses essuie-glaces sont juste derrière le vendeur */
+  const az = mix(-0.08, -0.33, e) + 0.12 * ease.inOut(win(t, 0.9, 1.73));
+  const cam = snap(aim(hd, dist, az, mix(0.13, 0.18, e), mix(38, 26, e), mix(0.6, 0.64, e)), t, 0.06);
   const pitch = t < 1.05;
   return scene({
     cam: punch(cam, t, 0.82, 0.04),
@@ -356,7 +367,7 @@ const P18 = (st: ShotTime): Scene3D => {
     bokeh: 4,
     bg: '#cfe0ff',
     light: { center: vlerp([0, 0.8, 0.3], at, e), size: mix(2.8, 0.4, e), key: 1.8 },
-    marks: { vendeur: hd, avantG: carPt([-0.23 * CAR_L, 0.1 * CAR_L, 0.5 * CAR_L]), avantD: carPt([0.23 * CAR_L, 0.1 * CAR_L, 0.5 * CAR_L]), toit: carPt([0, 0.435 * CAR_L, -0.06 * CAR_L]), promo: carPt([0, 0.36 * CAR_L, 0.22 * CAR_L]), arriere: carPt([0, 0.2 * CAR_L, -0.5 * CAR_L]) },
+    marks: { vendeur: hd, avantG: carPt([-0.23 * CAR_L, 0.1 * CAR_L, 0.5 * CAR_L]), avantD: carPt([0.23 * CAR_L, 0.1 * CAR_L, 0.5 * CAR_L]), toit: carPt([0, 0.435 * CAR_L, -0.06 * CAR_L]), promo: carPt([0, 0.36 * CAR_L, 0.22 * CAR_L]), essuie: carPt([0.075 * CAR_L, 0.307 * CAR_L, 0.231 * CAR_L]), essuieG: carPt([-0.075 * CAR_L, 0.307 * CAR_L, 0.231 * CAR_L]), pareBrise: carPt([0, 0.3 * CAR_L, 0.235 * CAR_L]), arriere: carPt([0, 0.2 * CAR_L, -0.5 * CAR_L]) },
     node: (
       <group>
         <Showroom t={t} />
@@ -1185,8 +1196,8 @@ const P29 = (st: ShotTime): Scene3D => {
   return scene({
     cam,
     focus: vlerp([0, 0.1, front], doorF, k),
-    range: mix(0.2, 0.08, k),
-    marks: { enseigne: sign, enseigneG: [-0.083, 0.5 * L, sign[2]], enseigneD: [0.083, 0.5 * L, sign[2]], avocat: [law[0], 0.048, law[2]], cliente: [cl[0], 0.044, cl[2]], porte: [0, 0.064, front] },
+    range: mix(0.24, 0.13, k),
+    marks: { crayonG: [-0.07, 0.004, front + 0.22 + 0.07 * Math.tan(0.32)], crayonD: [0.07, 0.004, front + 0.22 - 0.07 * Math.tan(0.32)], enseigne: sign, enseigneG: [-0.083, 0.5 * L, sign[2]], enseigneD: [0.083, 0.5 * L, sign[2]], avocat: [law[0], 0.048, law[2]], cliente: [cl[0], 0.044, cl[2]], porte: [0, 0.064, front] },
     bokeh: 4,
     bg: '#fbe8ff',
     light: { center: [0, 0.1, 0], size: 0.6 },
@@ -1196,6 +1207,8 @@ const P29 = (st: ShotTime): Scene3D => {
         <Wall color="#fbe8ff" w={4} h={2} position={[0, 0, -0.35]} />
         <mesh geometry={G.box} material={mat('#fbf8f2')} position={[0, 0.04, -0.33]} scale={[4, 0.08, 0.03]} />
         <Shoebox L={L} position={box} t={t} />
+        {/* Repère d'échelle au premier plan : un crayon à papier couché devant la boîte. */}
+        <Pencil position={[0.0, 0, front + 0.22]} rotY={0.32} />
         <Person st={st} t={t} line="p3" seed={29} size={0.052} look={LAWYER} position={law} rotY={0.25} pose={{ rHand: [0.42, 1.0, 0.2], rPalm: 1.3, rFist: 0, smile: 1.1, brows: 0.5, lHand: [-0.2, 0.75, 0.05], lFist: 1 }} />
         <mesh geometry={G.rbox} material={mat('#7a4a2a')} position={[brief[0], brief[1] - 0.005, brief[2]]} rotation={[0, 0.25, 0]} scale={[0.012, 0.009, 0.004]} />
         <Person t={t} seed={30} size={0.048} look={extra(30, { style: 'bob', female: true, skirt: true })} position={cl} rotY={face(cl0, cl1)} pose={cw < 1 ? { walk: t * 3, worry: 0.3 } : { worry: 0.3 }} />
@@ -1218,18 +1231,20 @@ const REC: Draw = (g, w, h) => {
 const P30 = (st: ShotTime): Scene3D => {
   const t = st.t;
   const t0 = tle(st, 'y1') + 0.03;
-  const bpos: V3 = [0, 0.69, -0.02];
-  const dad: V3 = [-0.37, 0, 0.16];
-  const mum: V3 = [0.37, 0, 0.16];
+  /* bébé rehaussé (coussin) : tout le buste et le doigt tendu passent au-dessus de la tablette */
+  const bpos: V3 = [0, 0.79, -0.02];
+  const dad: V3 = [-0.42, 0, 0.12];
+  const mum: V3 = [0.42, 0, 0.12];
   const DR = 0.75;
   const shock = win(t, t0 + 0.05, t0 + 0.22);
   const crouch = { drop: 0.32, lean: 0.3 };
   const ph = wp(mum, -DR, 1.66, MUM2, [0.12, 1.25 - 0.32, 0.4]);
-  const cam = snap(camAB(st.u, aim([0.04, 1.0, 0], 2.55, 0.03, 0.06, 40, 0.5), aim([0.04, 0.98, 0], 2.3, -0.03, 0.08, 40, 0.5)), t, 0.07);
+  /* à hauteur du bébé, de près : son visage vers 45 %, les parents coupés sur les bords */
+  const cam = snap(camAB(st.u, aim([0, 1.1, -0.02], 1.75, 0.04, 0.1, 40, 0.53), aim([0, 1.08, -0.02], 1.55, -0.04, 0.12, 40, 0.53)), t, 0.07);
   return scene({
     cam: shake(punch(cam, t, t0, 0.05), t, t0, 0.015),
-    focus: [0, 1.0, 0],
-    range: 0.7,
+    focus: [0, 1.15, -0.02],
+    range: 0.6,
     bokeh: 4,
     bg: '#fff1d6',
     light: { center: [0, 0.9, 0], size: 1.6 },
@@ -1238,6 +1253,7 @@ const P30 = (st: ShotTime): Scene3D => {
       <group>
         <Kitchen wall="#fff1d6" floor="#ffe7c2" />
         <HighChair s={1} />
+        <mesh geometry={G.rboxSoft} material={mat('#ffd166')} position={[0, 0.74, -0.03]} scale={[0.3, 0.1, 0.27]} />
         <mesh geometry={G.cyl} material={mat('#7cc8ff')} position={[0.12, 0.87, 0.2]} rotation={[0, 0, 1.2]} scale={[0.06, 0.05, 0.06]} />
         {[0, 1, 2, 3, 4].map((i) => (
           <mesh key={i} geometry={G.sphereLo} material={mat('#ffb347', { rough: 0.4 })} position={[-0.1 + 0.07 * i, 0.845, 0.16 + 0.05 * hash(i)]} scale={[0.035, 0.008, 0.03]} />
