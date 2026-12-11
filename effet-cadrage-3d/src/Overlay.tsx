@@ -351,7 +351,7 @@ const Attached: React.FC = () => {
 
   // 5. 😬 « s'y font prendre » (à côté de la tête, jamais dessus ; à gauche : à droite, il passerait sous les icônes)
   const gr = window01(f, KEY.prendre - 2, KEY.prendre + 4, KEY.c7 - 4, KEY.c7);
-  if (gr > 0.01 && shot === 'prendre') {
+  if (gr > 0.01 && (shot === 'prendre' || shot === 'medecins')) {
     const { h, r } = headR(vf);
     const c = safe(h.x - r - 120, h.y - 0.25 * r, 80);
     els.push(<At key="gr" x={c.x} y={c.y}><LateEmoji code="1f62c" from={KEY.prendre - 2} s={popAt(f, KEY.prendre - 2, 14) * gr} size={160} /></At>);

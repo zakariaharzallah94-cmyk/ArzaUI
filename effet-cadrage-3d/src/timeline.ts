@@ -174,26 +174,19 @@ export type ShotId =
   | 'hook' | 'survie' | 'mortalite' | 'question' | 'monde' | 'presse' | 'chute' | 'meme' | 'cent' | 'sortent' | 'deux'
   | 'title' | 'medecins' | 'prendre' | 'avant' | 'retourne' | 'cta' | 'cta2' | 'cta3';
 
-/** Coupes : à chaque phrase et à chaque groupe de mots, jamais à moins de 22 images d'écart. */
+/** Coupes (11/12, demande de l'utilisateur : moins de plans) : une par phrase, plus quelques temps forts. */
 export const SHOTS: { from: number; id: ShotId }[] = [
   { from: 0, id: 'hook' },
-  { from: C('c1', '90%'), id: 'survie' },
-  { from: C('c1', 'ou'), id: 'mortalite' },
   { from: S.c2.from, id: 'question' },
-  { from: S.c3.from, id: 'monde' },
-  { from: C('c3', 'la '), id: 'presse' },
+  { from: S.c3.from, id: 'presse' },
   { from: S.c4.from, id: 'chute' },
   { from: C('c4', 'même'), id: 'meme' },
   { from: S.c5.from, id: 'cent' },
-  { from: C('c5', '90'), id: 'sortent' },
   { from: C('c5', 'dans'), id: 'deux' },
   { from: S.c6.from, id: 'title' },
   { from: C('c6', 'médecins'), id: 'medecins' },
-  { from: C('c6', 'prendre'), id: 'prendre' },
-  { from: S.c7.from, id: 'avant' },
-  { from: C('c7', 'retourne'), id: 'retourne' },
+  { from: S.c7.from, id: 'retourne' },
   { from: S.c8.from, id: 'cta' },
-  { from: S.c8.from + 44, id: 'cta2' },
   { from: TOSS, id: 'cta3' },
 ];
 export const CUTS: number[] = SHOTS.map((s) => s.from);
