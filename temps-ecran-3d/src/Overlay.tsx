@@ -3,7 +3,11 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Montserrat';
 import { CHUNKS, END_OF_SHOTS, FPS, LINES, VChunk } from './timeline';
 
-const { fontFamily } = loadFont('normal', { weights: ['800', '900'], subsets: ['latin', 'latin-ext'] });
+// Rendu par couches (3d, overlay) : Montserrat installée sur la machine, rien à télécharger. Le navigateur
+// « headless shell », seul à rendre sans images en mosaïque, ne fait pas confiance au proxy HTTPS de la machine.
+const { fontFamily } = ['3d', 'overlay'].includes(process.env.REMOTION_LAYER ?? '')
+  ? { fontFamily: 'Montserrat' }
+  : loadFont('normal', { weights: ['800', '900'], subsets: ['latin', 'latin-ext'] });
 
 /*
  * Couche 2D de « Temps d'écran » : sous-titres mot par mot (1 à 3 mots, MAJUSCULES, contour noir, mot-clé en jaune),

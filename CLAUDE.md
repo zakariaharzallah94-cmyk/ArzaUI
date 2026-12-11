@@ -55,6 +55,12 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   2. `CHUNK=150 ./finish.sh` (**même** `CHUNK`) : assemble les morceaux (réencodés, robuste), alerte si image figée, rend
      la couche textes + audio (ProRes 4444) via `assemble.sh`, fabrique `out/planche.png` et mesure le LUFS. Vérifier la planche **avant** d'envoyer.
   Sur une machine avec GPU : `npm run render`.
+- **Navigateur de rendu** (11/12, nouvelle machine) : le Chrome complet (`/opt/pw-browsers/chromium`, Chrome for Testing 158)
+  sortait ~10 % d'images en mosaïque (un bloc de l'image répété) ou vides → rendre avec
+  `/opt/pw-browsers/chromium_headless_shell` (défaut de `render-3d.sh`, `assemble.sh`, `stills.mjs` dans `temps-ecran-3d/`),
+  2× plus rapide. Il ne fait pas confiance au proxy HTTPS : pas de police Google téléchargée (`loadFont`) dans les rendus
+  par couches, Montserrat installée sur la machine à la place (`Overlay.tsx`). Repérer les images en mosaïque :
+  écart minimal entre l'image et elle-même décalée de 40–240 lignes, divisé par son écart-type (< 0,12 = mosaïque).
 - Si un rendu échoue, lire la fin du log (souvent un `delayRender` : `<Html>` hors champ) et ne refaire que le morceau fautif
   (supprimer `out/partK.mp4` puis relancer la boucle).
 - **Livraison** : la vidéo finale est envoyée dans le chat (`SendUserFile`, affichage `render`), **plus la copie légère

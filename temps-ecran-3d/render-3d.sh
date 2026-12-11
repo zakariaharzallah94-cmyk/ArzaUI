@@ -16,5 +16,5 @@ if [ -f "$OUT" ] && [ "$(ffprobe -v error -count_frames -show_entries stream=nb_
   echo "$OUT déjà complet ($N images)"; exit 0
 fi
 REMOTION_LAYER=3d npx remotion render src/index.ts "$ID" "$OUT" --frames="$START-$((END - 1))" --muted --scale=1 --gl=swangle \
-  --concurrency=4 --timeout=240000 --crf=12 --browser-executable="${CHROME:-/opt/pw-browsers/chromium}" --log=error
+  --concurrency=4 --timeout=240000 --crf=12 --browser-executable="${CHROME:-/opt/pw-browsers/chromium_headless_shell}" --log=error
 echo "ok $OUT ($START-$((END - 1)))"

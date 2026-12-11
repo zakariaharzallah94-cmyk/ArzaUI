@@ -3,7 +3,7 @@
 # + la couche textes/audio, puis normalisation à -14 LUFS.
 # Sur une machine avec GPU, « npm run render » fait tout en une passe.
 set -euo pipefail
-CHROME=${CHROME:-/opt/pw-browsers/chromium}
+CHROME=${CHROME:-/opt/pw-browsers/chromium_headless_shell}
 
 # 1. Couche textes + audio, fond transparent, pleine résolution (déjà rendue pendant la 3D ? on la garde si complète).
 NF=$(python3 -c "import json;print(json.load(open('src/voice.json'))['duration'])")

@@ -9,7 +9,7 @@ const [outDir, ...frames] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
 const chromiumOptions = { gl: process.env.GL ?? 'swangle' };
-const browser = await openBrowser('chrome', { browserExecutable: process.env.CHROME ?? '/opt/pw-browsers/chromium', chromiumOptions });
+const browser = await openBrowser('chrome', { browserExecutable: process.env.CHROME ?? '/opt/pw-browsers/chromium_headless_shell', chromiumOptions });
 const envVariables = { ...(process.env.LAYER ? { REMOTION_LAYER: process.env.LAYER } : {}), ...(process.env.FX ? { REMOTION_FX: process.env.FX } : {}) };
 const composition = await selectComposition({ serveUrl, id: 'TempsEcran', puppeteerInstance: browser, envVariables });
 const png = process.env.FMT === 'png';
