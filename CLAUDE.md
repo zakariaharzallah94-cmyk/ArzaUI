@@ -123,6 +123,19 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Fichiers : 56 plans dans `shotsA–D.tsx`, `World.tsx`, `props.tsx`, `fonts3d.ts`, `check-cams.ts`.
 - Livrables : MP4, projet source, `SCRIPT-VOIX.txt`.
 
+## Histoire « Temps d'écran » (11/12, demande : « une vidéo avec les humains, une histoire », rapide, peu de plans) — `temps-ecran-3d/`
+- Copie de `monde-absurde-3d/` (personnages `human.tsx`, rue `ShopFront`, salon `LivingRoom`) : 13 plans, ~22 s, voix piper.
+  Twist : chacun voit le compteur des autres, jamais le sien (Kévin, 17 h 32). Fin : pastille 2D « TOI » qui défile.
+- Chaîne : `voix.py` (répliques) → `plan.py` (plans, placement, sous-titres ; recolle « d » + « 'écran » de whisper) →
+  `son.py` (bruitages + musique `make-music.py`) ; plans dans `src/shotsE.tsx`, compteur 3D dans `src/counter.tsx`.
+- Un élément caché jusqu'au twist (compteur au-dessus de la tête) : le monter assez haut (+0,58 à +0,66 m) pour que les
+  gros plans (haut de l'image à +0,46 m) ne montrent même pas sa pointe ; vérifier `_kctr` HORS-CHAMP dans `check-cams.ts`.
+- `check-cams.ts` ne voit pas les murs : un gros plan dont la caméra finit derrière le mur du décor donne une image vide
+  (E8) → toujours une image fixe par plan. Plan par-dessus l'épaule d'un personnage debout : sa tête cache l'autre, ou
+  (caméra haute) son compteur entre dans le cadre → ne montrer que sa main qui pointe.
+- `pointAt` : `lHand` est du côté −x du modèle, `rHand` du côté +x. Un doigt pointé « vers la caméra » se lit mal (bras
+  de côté) : préférer un regard caméra + sourcils levés, et laisser un élément 2D faire le geste.
+
 ## Leçons (défauts déjà rencontrés — à vérifier sur chaque planche)
 - **Lumière** : contre-jour cyan vu de dos = nuque « brûlée » (l'atténuer quand la caméra est derrière) ;
   visage trop blanc si une lumière ponctuelle est à < 1 m (écran, hologramme) ; couleurs « ternes » trop sombres.
