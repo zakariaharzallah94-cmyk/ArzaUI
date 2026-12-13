@@ -438,3 +438,14 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   (bloom) → plafonner le spéculaire direct de l'océan ; HUD masqué pendant les fins (`hud.cinema()`) ; panneau titre
   coupé sur les écrans bas → `margin: auto` + seuil 600 px, tester 960×540, 844×390 et 390×844.
 - Reste à voir sur un vrai appareil : son, commandes tactiles, fluidité sur téléphone. Falaises un peu « plateaux ».
+
+## Site « Zymi » (13/12, demande : restaurant de « pâté » d'origine grecque, « pas trop IA », « très premium ») — `site-zymi/`
+- Compris « pâtes » : restaurant fictif de pâtes grecques faites main (Ζύμη = « la pâte »), rue Saint-Maur à Paris. Nom,
+  histoire (Eleni, Despina, Olympos de Karpathos), adresse, téléphone (01 99 00 27 14, plage réservée à la fiction) et prix
+  inventés, signalés en pied de page : les remplacer dès que l'utilisateur donne les vrais.
+- Artifact : https://claude.ai/artifact/TmbWksR92sSfPuMwuZVtAN — republier `site-zymi/index.html` (même chemin) pour garder le lien.
+- Une seule page, sans photo ni image IA : drap de lin brodé au point de croix (SVG calculé), hilopites, bol de semoule,
+  œufs et plastis dessinés par le script (graine fixe), six pâtes régionales dessinées ; GFS Didot + Commissioner (Google Fonts).
+  Statut « ouvert / fermé » à l'heure de Paris (`Intl.DateTimeFormat`).
+- Vérification locale : Playwright avec les polices Google servies depuis le disque (`page.route`), largeurs 1440, 1024, 700,
+  400 et 390, thème clair et sombre. Défaut corrigé : la queue du « η » de Didot touchait le texte sous le titre (marge ≥ 34 px).
