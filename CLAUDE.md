@@ -449,3 +449,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   Statut « ouvert / fermé » à l'heure de Paris (`Intl.DateTimeFormat`).
 - Vérification locale : Playwright avec les polices Google servies depuis le disque (`page.route`), largeurs 1440, 1024, 700,
   400 et 390, thème clair et sombre. Défaut corrigé : la queue du « η » de Didot touchait le texte sous le titre (marge ≥ 34 px).
+
+## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
+- Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
+  Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre
+  alors sans compte Claude. Ensuite, Claude doit demander l'accord de l'utilisateur avant de modifier l'Artifact (une fois par
+  conversation). Les Artifacts qui se connectent à d'autres sites ne peuvent pas être partagés ainsi.
+- Autre solution : le dépôt GitHub est public. GitHub Pages serait gratuit, mais l'API Pages est bloquée par le proxy :
+  l'utilisateur doit l'activer lui-même dans les réglages du dépôt.
