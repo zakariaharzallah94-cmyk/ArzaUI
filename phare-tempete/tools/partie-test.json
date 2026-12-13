@@ -1,0 +1,19 @@
+[
+ {"name":"setup","shot":false,"settle":0,"js":"window.T = { g: () => P.world.game, pl: () => P.world.player, inp: () => P.world.game.input, look(tgt) { const pl = this.pl(); const e = P.camera.position; const dx = tgt.x - e.x, dy = tgt.y - e.y, dz = tgt.z - e.z; pl.yaw = Math.atan2(-dx, -dz); pl.pitch = Math.atan2(dy, Math.hypot(dx, dz)); }, place(x, z, tgt) { const pl = this.pl(); pl.teleport(x, pl.groundAt(x, z), z, 0, 0); P.advance(0.3, 15); this.look(tgt); P.advance(0.3, 15); }, press() { this.inp().actionEdge = true; P.advance(0.1, 15); }, hold(s) { this.inp().actionHeld = true; P.advance(s, 15); this.inp().actionHeld = false; P.advance(0.1, 15); }, st() { const g = this.g(); return { step: g.stepIndex(), f: Object.entries(g.flags).filter(e => e[1]).map(e => e[0]).join(','), t: +g.timeLeft.toFixed(1), mode: this.pl().mode, prompt: document.getElementById('promptText').textContent, toast: document.getElementById('toast').textContent.slice(0, 60), obj: document.getElementById('objText').textContent.slice(0, 50) }; } }; P.lightning.next = 1e9; P.startGame(false); P.advance(4, 15); return T.st();"},
+ {"name":"p1-generateur","settle":0,"js":"const S = P.world.st.points; T.place(23.0, 3.7, S.generator); const before = T.st(); T.press(); P.advance(0.5, 15); return [before.prompt, T.st()];"},
+ {"name":"p2-jerrican","settle":0,"js":"const S = P.world.st.points; T.place(-8.0, 43.3, S.jerrycan); const before = T.st(); T.press(); P.advance(0.5, 15); return [before.prompt, T.st()];"},
+ {"name":"p3-plein","settle":0,"js":"const S = P.world.st.points; T.place(23.0, 3.7, S.generator); const before = T.st(); T.hold(2.9); return [before.prompt, T.st()];"},
+ {"name":"p4-lanceur","settle":0,"js":"const S = P.world.st.points; T.press(); P.advance(0.3, 15); const g = T.g(); const had = !!g.mini; for (let i = 0; i < 2 && g.mini; i++) { g.mini.x = (g.mini.zone[0] + g.mini.zone[1]) / 2; g.mini.dir = 0; T.press(); P.advance(0.6, 15); } P.advance(1, 15); return [had, T.st()];"},
+ {"name":"p5-porte","settle":0,"js":"const S = P.world.st.points; T.place(31.0, -14.5, S.lhDoor); const before = T.st(); T.press(); P.advance(1.2, 15); return [before.prompt, T.st()];"},
+ {"name":"p6-lanterne","settle":0,"js":"P.advance(6, 15); return T.st();"},
+ {"name":"p7-etagere","settle":0,"js":"const L = P.world.st.lantern, S = P.world.st.points, pl = T.pl(); const a = 2.2; pl.teleport(L.x + Math.cos(a) * 1.45, L.worldFloor, L.z + Math.sin(a) * 1.45, 0, 0); P.advance(0.3, 15); T.look(S.shelf); P.advance(0.3, 15); const before = T.st(); T.press(); P.advance(0.4, 15); return [before.prompt, T.st()];"},
+ {"name":"p8-ampoule","settle":0,"js":"const S = P.world.st.points; T.look(S.lamp); P.advance(0.3, 15); const before = T.st(); T.hold(2.3); return [before.prompt, T.st()];"},
+ {"name":"p9-levier","settle":0,"js":"const L = P.world.st.lantern, S = P.world.st.points, pl = T.pl(); const a = -0.75; pl.teleport(L.x + Math.cos(a) * 1.45, L.worldFloor, L.z + Math.sin(a) * 1.45, 0, 0); P.advance(0.3, 15); T.look(S.lever); P.advance(0.3, 15); const before = T.st(); T.press(); P.advance(1.4, 15); return [before.prompt, T.st()];"},
+ {"name":"w1","settle":0,"js":"P.advance(2.6, 15); return T.st();"},
+ {"name":"w2","settle":0,"js":"P.advance(3.0, 15); return T.st();"},
+ {"name":"w3","settle":0,"js":"P.advance(3.5, 15); return T.st();"},
+ {"name":"fin-victoire","settle":0,"js":"P.advance(3.5, 15); return [P.state, document.getElementById('endTitle').textContent, document.getElementById('endMsg').textContent, document.getElementById('endStats').textContent];"},
+ {"name":"n1","settle":0,"js":"P.startGame(false); P.advance(4, 15); T.g().timeLeft = 0.3; P.advance(2.0, 15); return T.st();"},
+ {"name":"n2","settle":0,"js":"P.advance(3.0, 15); return T.st();"},
+ {"name":"fin-naufrage","settle":0,"js":"P.advance(5, 15); return [P.state, document.getElementById('endTitle').textContent];"}
+]

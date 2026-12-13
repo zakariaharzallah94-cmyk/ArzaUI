@@ -3,7 +3,7 @@ Usage : python3 tools/fetch-assets.py   (relançable : ce qui est déjà là est
 import json, os, urllib.request
 
 UA = {"User-Agent": "curl/8.5.0"}
-MODELS = ["metal_jerrycan", "portable_generator", "lightbulb_01", "vintage_flashlight", "lifebuoy", "ocean_buoy",
+MODELS = ["metal_jerrycan", "portable_generator", "lightbulb_01", "lifebuoy", "ocean_buoy",
           "wooden_crate_01", "vintage_oil_lamp", "power_box_01", "rock_moss_set_01", "coastal_cliff_01",
           "coast_rocks_01", "coast_rocks_03", "vintage_radio_transceiver"]
 TEXTURES = ["aerial_grass_rock", "cliff_side", "coast_sand_rocks_02", "gravel_ground_01", "castle_brick_02_white",

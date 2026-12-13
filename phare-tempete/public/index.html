@@ -1,0 +1,244 @@
+<title>Phare dans la tempête</title>
+<meta name="claude:search" content="Jeu 3D réaliste à la première personne dans le navigateur : un gardien de phare doit, en pleine nuit de tempête, rallumer le feu de son île avant qu'un chalutier ne se brise sur le récif. On court sous la pluie à la lampe torche, on fait le plein et on démarre un groupe électrogène, on monte en haut de la tour et on change l'ampoule. Mer houleuse, éclairs, falaises et objets photographiés en 3D ; jouable au clavier et à la souris ou au doigt sur mobile.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE jeu, nuit de tempête, tendu et cinématographique
+   IDEA la nuit d'un gardien de phare : cuivre, carnet de bord, radio qui grésille, lampe à pétrole
+   PICTURE l'île en 3D elle-même, en plein écran, sous des panneaux sobres façon instruments de bord
+   COLOUR fond nuit #06090c, encre #e8eef2, ambre de lampe #ffb03a, rouge danger #ff4d3d, vert d'eau radio #7cc7c0
+   TYPE Barlow Condensed 600/700 pour les titres et étiquettes + Barlow 400/500 pour le texte
+   LAYOUT portable : panneau titre à gauche sur la scène vivante ; téléphone : panneau en bas, HUD aux coins, joystick et boutons */
+:root {
+  --night: #06090c; --ink: #e8eef2; --muted: #93a1ab; --amber: #ffb03a; --red: #ff4d3d; --teal: #7cc7c0;
+  --panel: rgba(8, 12, 16, 0.62); --line: rgba(232, 238, 242, 0.14);
+  --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
+  --gut: max(3vw, 16px);
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: var(--night); color: var(--ink); overflow: hidden; }
+body { font: 400 15px/1.45 Barlow, "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: none; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: var(--night); cursor: crosshair; }
+.cond { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+.lbl { font: 600 12px/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+button { font: inherit; color: inherit; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#obj { position: absolute; top: calc(14px + var(--sat)); left: calc(var(--gut) + var(--sal)); max-width: min(380px, 52vw); padding: 10px 14px 11px; }
+#obj .lbl span { color: var(--muted); margin-left: 6px; }
+#objText { margin-top: 6px; font-size: 16px; font-weight: 500; line-height: 1.3; }
+#obj.flash { animation: none; box-shadow: 0 0 0 1px var(--amber), 0 0 24px rgba(255, 176, 58, .35); }
+#boatCard { position: absolute; top: calc(14px + var(--sat)); right: calc(var(--gut) + var(--sar)); width: 190px; padding: 10px 14px 12px; text-align: right; }
+#boatDist { font: 700 30px/1 "Barlow Condensed", "Arial Narrow", sans-serif; margin-top: 6px; font-variant-numeric: tabular-nums; }
+#boatDist small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+#boatSub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.bar { height: 4px; background: rgba(255, 255, 255, .12); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--amber); border-radius: 2px; transform-origin: right; }
+#boatCard.danger #boatDist { color: var(--red); }
+#boatCard.danger .bar i { background: var(--red); }
+#cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: rgba(255, 255, 255, .7); box-shadow: 0 0 3px rgba(0, 0, 0, .8); }
+#prompt { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; white-space: nowrap; }
+.key { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: var(--night); font: 700 15px/1 "Barlow Condensed", sans-serif; box-sizing: border-box; }
+#promptText { font-weight: 500; font-size: 15px; }
+#ring { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; transform: rotate(-90deg); }
+#ring circle { fill: none; stroke-width: 3.5; }
+#marker { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; transform: translate(-50%, -50%); }
+#marker .dia { width: 12px; height: 12px; border: 2px solid var(--amber); transform: rotate(45deg); box-shadow: 0 0 8px rgba(255, 176, 58, .6); background: rgba(255, 176, 58, .18); }
+#marker.edge .dia { border-color: var(--ink); background: transparent; }
+#markerDist { font: 600 12px/1 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-shadow: 0 1px 3px #000; }
+#radio { position: absolute; left: 50%; bottom: calc(26px + var(--sab)); transform: translateX(-50%); width: min(620px, calc(100% - 2 * var(--gut))); padding: 10px 16px 12px; box-sizing: border-box; text-align: center; transition: none; }
+#radio .lbl { color: var(--teal); }
+#radioText { margin-top: 5px; font-size: 17px; line-height: 1.35; font-style: italic; }
+#gauge { position: absolute; left: 50%; top: 64%; transform: translateX(-50%); width: min(360px, 80vw); padding: 12px 16px 14px; text-align: center; }
+#gaugeBar { position: relative; height: 14px; margin-top: 10px; border-radius: 7px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+#gaugeZone { position: absolute; top: 0; bottom: 0; background: rgba(124, 199, 192, .55); border-left: 2px solid var(--teal); border-right: 2px solid var(--teal); }
+#gaugeNeedle { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1.5px; background: var(--ink); box-shadow: 0 0 6px #fff; }
+#gaugeTxt { font-size: 15px; font-weight: 500; margin-top: 6px; }
+#gaugePips { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+#gaugePips i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--teal); }
+#gaugePips i.on { background: var(--teal); }
+#toast { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); padding: 8px 16px; font-weight: 600; font-size: 16px; white-space: nowrap; }
+#toast.warn { color: var(--red); }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+#fadeTxt { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 600 20px/1 "Barlow Condensed", sans-serif; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
+#vignetteRed { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px rgba(255, 40, 30, .55); opacity: 0; }
+
+/* commandes tactiles */
+#touch { position: absolute; inset: 0; }
+#joy { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .3); background: rgba(0, 0, 0, .18); pointer-events: none; }
+#joyKnob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(232, 238, 242, .55); }
+.tbtn { position: absolute; pointer-events: auto; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35); background: rgba(8, 12, 16, .45); font: 700 13px/1 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; touch-action: none; }
+#btnAction { width: 88px; height: 88px; right: calc(var(--gut) + var(--sar) + 6px); bottom: calc(30px + var(--sab)); background: rgba(255, 176, 58, .28); border-color: var(--amber); font-size: 15px; }
+#btnAction.ready { background: rgba(255, 176, 58, .75); color: var(--night); }
+#btnRun { width: 60px; height: 60px; right: calc(var(--gut) + var(--sar) + 106px); bottom: calc(24px + var(--sab)); }
+#btnRun.on { background: rgba(232, 238, 242, .7); color: var(--night); }
+#btnLamp { width: 52px; height: 52px; right: calc(var(--gut) + var(--sar) + 20px); bottom: calc(132px + var(--sab)); }
+#btnPause { width: 40px; height: 40px; left: 50%; margin-left: -20px; top: calc(12px + var(--sat)); border-radius: 10px; font-size: 16px; }
+body.touch #radio { bottom: calc(132px + var(--sab)); }
+body.touch #gauge { top: 52%; }
+body.touch .pc { display: none; }
+body:not(.touch) .mob { display: none; }
+
+/* ---------- écrans ---------- */
+.screen { position: absolute; inset: 0; display: flex; }
+#title { background: linear-gradient(90deg, rgba(4, 7, 10, .9) 0%, rgba(4, 7, 10, .72) 38%, rgba(4, 7, 10, 0) 70%); }
+.tpanel { width: min(470px, 100%); box-sizing: border-box; padding: calc(40px + var(--sat)) var(--gut) calc(28px + var(--sab)) calc(max(5vw, 16px) + var(--sal)); display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(233, 238, 242, 0.22) transparent; }
+/* centré quand il y a la place, défile depuis le haut sinon (jamais coupé en haut) */
+.tpanel > :first-child { margin-top: auto; }
+.tpanel > :last-child { margin-bottom: auto; }
+.kicker { font: 600 13px/1 "Barlow Condensed", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--amber); display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 26px; height: 1px; background: var(--amber); }
+h1 { margin: 0; font: 700 clamp(64px, 11vw, 112px)/.82 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+h1 em { display: block; font-style: normal; font-size: .34em; letter-spacing: .14em; color: var(--muted); margin-top: 14px; font-weight: 600; }
+.pitch { margin: 0; font-size: 16px; color: #c9d3da; max-width: 40ch; }
+.pitch b { color: var(--ink); font-weight: 600; }
+#load { display: grid; gap: 8px; }
+#loadBar { height: 3px; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; }
+#loadBar i { display: block; height: 100%; width: 0; background: var(--amber); }
+#loadTxt { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.btn { pointer-events: auto; cursor: pointer; border: 0; border-radius: 999px; padding: 13px 30px; background: var(--amber); color: var(--night); font: 700 18px/1 "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.btn:hover { background: #ffc469; }
+.btn:focus-visible, .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(232, 238, 242, .4); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.pill { cursor: pointer; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); border-radius: 999px; padding: 5px 12px; font: 600 13px/1.1 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pill[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); background: rgba(255, 176, 58, .1); }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; color: var(--muted); align-items: center; }
+.keys .key { min-width: 22px; height: 22px; font-size: 13px; background: rgba(232, 238, 242, .85); }
+.credit { font-size: 11px; color: #6c7a84; }
+.center { margin: auto; text-align: center; padding: calc(24px + var(--sat)) max(5vw, 16px, var(--sar)) calc(24px + var(--sab)) max(5vw, 16px, var(--sal)); display: grid; gap: 16px; justify-items: center; max-width: 560px; }
+#pause, #end { background: rgba(4, 7, 10, .72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.big { font: 700 clamp(44px, 9vw, 76px)/.9 "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; margin: 0; }
+#end.win .big { color: var(--amber); }
+#end.lose .big { color: var(--red); }
+.stats { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; }
+.stat b { display: block; font: 700 30px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+.stars { font-size: 30px; letter-spacing: .2em; color: var(--amber); }
+.stars i { font-style: normal; color: rgba(255, 255, 255, .18); }
+#endMsg { margin: 0; font-size: 17px; color: #c9d3da; max-width: 44ch; }
+#rotate { position: absolute; left: 50%; bottom: calc(10px + var(--sab)); transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 720px), (max-height: 600px) {
+  #title { background: linear-gradient(0deg, rgba(4, 7, 10, .95) 0%, rgba(4, 7, 10, .8) 52%, rgba(4, 7, 10, .1) 82%); }
+  .tpanel { gap: 13px; width: 100%; padding-top: 30px; }
+  .tpanel > :last-child { margin-bottom: 0; }
+  h1 { font-size: clamp(56px, 17vw, 84px); }
+  .pitch { font-size: 15px; }
+  #obj { max-width: 54vw; padding: 8px 11px 9px; }
+  #objText { font-size: 14px; }
+  #boatCard { width: 140px; padding: 8px 11px 10px; }
+  #boatDist { font-size: 24px; }
+  #radioText { font-size: 15px; }
+}
+@media (max-height: 600px) {
+  #title { background: linear-gradient(90deg, rgba(4, 7, 10, .92) 0%, rgba(4, 7, 10, .75) 45%, rgba(4, 7, 10, 0) 75%); }
+  .tpanel { width: min(470px, 62%); padding-top: calc(14px + var(--sat)); padding-bottom: calc(14px + var(--sab)); gap: 10px; }
+  .tpanel > .opt { margin-bottom: auto; }
+  h1 { font-size: 52px; }
+  h1 em { margin-top: 8px; }
+  .pitch { font-size: 14px; }
+  .keys, .credit { display: none; }
+}
+</style>
+
+<div id="app">
+  <canvas id="c" aria-label="Vue du jeu en 3D"></canvas>
+  <div id="touch" class="mob" hidden></div>
+
+  <div id="hud" hidden>
+    <div id="vignetteRed"></div>
+    <div id="obj" class="card"><div class="lbl">Objectif<span id="objStep"></span></div><div id="objText"></div></div>
+    <div id="boatCard" class="card">
+      <div class="lbl">Marie-Jeanne</div>
+      <div id="boatDist">2,40<small>km</small></div>
+      <div id="boatSub">du récif · <span id="timer">5:00</span></div>
+      <div class="bar"><i id="boatBar"></i></div>
+    </div>
+    <div id="marker" hidden><div class="dia"></div><span id="markerDist"></span></div>
+    <div id="cross"></div>
+    <svg id="ring" viewBox="0 0 46 46" hidden><circle cx="23" cy="23" r="20" stroke="rgba(255,255,255,.18)"></circle><circle id="ringArc" cx="23" cy="23" r="20" stroke="#ffb03a" stroke-dasharray="125.7" stroke-dashoffset="125.7" stroke-linecap="round"></circle></svg>
+    <div id="prompt" class="card" hidden><span class="key pc" id="promptKey">E</span><span id="promptText"></span></div>
+    <div id="toast" class="card" hidden></div>
+    <div id="gauge" class="card" hidden>
+      <div class="lbl">Lanceur du moteur</div>
+      <div id="gaugeBar"><div id="gaugeZone"></div><div id="gaugeNeedle"></div></div>
+      <div id="gaugeTxt"><span class="pc">Appuie sur <span class="key">E</span> quand l'aiguille est dans la zone</span><span class="mob">Touche ACTION quand l'aiguille est dans la zone</span></div>
+      <div id="gaugePips"><i></i><i></i></div>
+    </div>
+    <div id="radio" class="card" hidden><div class="lbl" id="radioFrom">Radio · Marie-Jeanne</div><div id="radioText"></div></div>
+    <div class="mob">
+      <div id="joy" hidden><div id="joyKnob"></div></div>
+      <button class="tbtn" id="btnAction" aria-label="Action">Action</button>
+      <button class="tbtn" id="btnRun" aria-label="Courir">Courir</button>
+      <button class="tbtn" id="btnLamp" aria-label="Lampe torche">Lampe</button>
+      <button class="tbtn" id="btnPause" aria-label="Pause">II</button>
+    </div>
+  </div>
+
+  <div id="fade"><div id="fadeTxt"></div></div>
+
+  <div id="title" class="screen">
+    <div class="tpanel">
+      <div class="kicker">Île de Kerlé · Bretagne · 23 h 47</div>
+      <h1>Phare<em>Nuit de tempête</em></h1>
+      <p class="pitch">La foudre a coupé le courant et le feu du phare s'est éteint. Au large, le chalutier <b>Marie-Jeanne</b> fonce droit sur le récif sans rien voir. <b>Tu as cinq minutes</b> pour remettre la lumière.</p>
+      <div id="load"><div id="loadBar"><i></i></div><div id="loadTxt">Chargement de l'île…</div></div>
+      <div class="row"><button class="btn" id="btnPlay" hidden>Jouer</button><button class="btn ghost" id="btnResume" hidden>Reprendre</button></div>
+      <div class="opt" role="group" aria-label="Qualité graphique">Graphismes
+        <button class="pill" data-q="high" aria-pressed="false">Ultra</button>
+        <button class="pill" data-q="medium" aria-pressed="false">Moyen</button>
+        <button class="pill" data-q="low" aria-pressed="false">Léger</button>
+      </div>
+      <div class="keys pc">
+        <span><span class="key">Z</span> <span class="key">Q</span> <span class="key">S</span> <span class="key">D</span></span><span>se déplacer (W A S D en QWERTY) · souris pour regarder</span>
+        <span><span class="key">Maj</span></span><span>courir</span>
+        <span><span class="key">E</span></span><span>agir (maintenir pour les actions longues)</span>
+        <span><span class="key">F</span> <span class="key">Échap</span></span><span>lampe torche · pause</span>
+      </div>
+      <div class="keys mob" style="grid-template-columns:1fr">
+        <span>Pouce gauche : se déplacer · glisser à droite : regarder · ACTION pour agir. Plus beau en paysage.</span>
+      </div>
+      <div class="credit">Modèles 3D et textures photographiés : Poly Haven (CC0). Son entièrement synthétisé.</div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen" hidden>
+    <div class="center">
+      <p class="big">Pause</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="btnContinue">Reprendre</button>
+        <button class="btn ghost" id="btnRestart">Recommencer</button>
+      </div>
+      <div class="opt" role="group" aria-label="Qualité graphique">Graphismes
+        <button class="pill" data-q="high" aria-pressed="false">Ultra</button>
+        <button class="pill" data-q="medium" aria-pressed="false">Moyen</button>
+        <button class="pill" data-q="low" aria-pressed="false">Léger</button>
+      </div>
+      <div class="opt"><button class="pill" id="btnMute" aria-pressed="false">Couper le son</button></div>
+    </div>
+  </div>
+
+  <div id="end" class="screen" hidden>
+    <div class="center">
+      <div class="kicker" id="endKicker"></div>
+      <p class="big" id="endTitle"></p>
+      <p id="endMsg"></p>
+      <div class="stars" id="endStars"></div>
+      <div class="stats" id="endStats"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="btnAgain">Rejouer</button>
+        <button class="btn ghost" id="btnExplore" hidden>Explorer l'île</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
