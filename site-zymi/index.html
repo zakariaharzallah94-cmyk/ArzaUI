@@ -1,139 +1,173 @@
 <title>Restaurant Zymi</title>
-<meta name="claude:search" content="Site vitrine d'un restaurant de pâtes grecques faites main à Paris : histoire de la famille venue de Karpathos, six pâtes régionales dessinées, carte complète avec prix, journée de fabrication, horaires avec statut ouvert ou fermé et réservation par téléphone. Lin blanc, broderie rouge au point de croix, lettres Didot grecques et hilopites dorées qui sèchent sur un drap. Restaurant grec, taverne, menu de restaurant, page d'accueil de restaurant.">
+<meta name="claude:search" content="Site vitrine d'un restaurant de pâtes grecques faites main à Paris : grande photo de mains qui roulent les makarounes, histoire de la famille venue de Karpathos, six pâtes régionales, trois plats en photo, carte complète avec prix, journée de fabrication, salle aux murs passés à la chaux, horaires avec statut ouvert ou fermé et réservation par téléphone. Lin blanc, broderie rouge au point de croix, lettres Didot grecques. Restaurant grec, taverne, menu de restaurant, page d'accueil de restaurant.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion calme et élégante : une maison de famille haut de gamme, sans bruit
-   IDEA le drap de lin brodé de rouge sur lequel on fait sécher les hilopites au soleil, dans les villages grecs
-   PICTURE ce drap vu d'en haut, plein cadre : des centaines d'hilopites dorées, un plastis, un bol de semoule, deux œufs, l'ourlet au point de croix
-   COLOUR lin blanc pur, encre brun-noir, rouge de broderie en grands aplats, or des pâtes
+   IDEA le geste : des mains farinées qui roulent la pâte, et le drap de lin brodé de rouge où sèchent les hilopites
+   PICTURE en plein écran, les mains d'une grand-mère qui roulent les makarounes une à une sur une vieille table, lumière de fenêtre
+   COLOUR lin blanc chaud, encre brun-noir, rouge de broderie en grands aplats, bois et or des pâtes dans les photos
    TYPE GFS Didot (la lettre des livres grecs) + Commissioner (dessinée par un typographe grec)
-   LAYOUT portable : drap plein cadre, nom et boutons posés sur un coin de lin nu à gauche ; téléphone : nom, drap, boutons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1f1a16,#f3ede4);--muted:light-dark(#6a6159,#aea397);--red:light-dark(#b3231b,#f06a5b);--field:light-dark(#a6221a,#8e1d16);--on:#fff8f3;--line:light-dark(rgba(31,26,22,.14),rgba(243,237,228,.16));--weave:light-dark(rgba(90,60,30,.045),rgba(255,236,210,.035));--shadow:light-dark(rgba(110,72,24,.26),rgba(0,0,0,.6));--dust:light-dark(rgba(196,160,96,.5),rgba(240,214,160,.22));--open:light-dark(#2f7d3b,#6cc07a);--l:clamp(34px,4.4vw,50px)}
+   LAYOUT portable : photo plein cadre, nom immense en bas à gauche ; puis sections aérées où photos et texte alternent ; téléphone : photo verticale, nom, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#fcfaf6,#15110e);--card:light-dark(#f1ebe2,#211b16);--ink:light-dark(#1d1814,#f2ece3);--muted:light-dark(#6b6258,#b3a89b);--red:light-dark(#a8231b,#f07b6c);--field:light-dark(#9f2119,#7b1a13);--on:#fff8f2;--line:light-dark(rgba(29,24,20,.14),rgba(242,236,227,.16));--open:light-dark(#2f7d3b,#6cc07a);--l:clamp(36px,4.6vw,60px);--h1:clamp(104px,16vw,236px);--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Commissioner",system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Commissioner",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+img{display:block;max-width:100%}
 p,ol,ul,dl,dd,figure,blockquote{margin:0}
 ol,ul{padding:0;list-style:none}
-h1,h2,h3,.dd{font-family:"GFS Didot",Didot,"Bodoni 72","Times New Roman",serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1,h2,h3,.dd{font-family:"GFS Didot",Didot,"Bodoni 72","Times New Roman",serif;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0}
 h2{font-size:var(--l)}
+h3{font-size:25px;letter-spacing:-.01em}
 h1,h2,h3,blockquote{text-wrap:balance}
 p{text-wrap:pretty}
 .nw{white-space:nowrap}
-h3{font-size:24px;letter-spacing:-.01em}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2));padding-right:max(5vw,16px,env(safe-area-inset-right,0px),calc((100% - 1240px)/2))}
-.band{padding-block:clamp(56px,8vw,112px)}
+.band{padding-block:clamp(72px,9vw,136px)}
 .wrap{max-width:1240px;margin-inline:auto}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:68px;display:flex;align-items:center;gap:clamp(14px,3vw,40px);background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-size:30px}
-.brand svg{width:23px;height:23px;flex:none}
-.nav{display:flex;gap:clamp(14px,2.4vw,34px)}
-.nav a{text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
-.nav a:hover{color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid var(--red);color:var(--red);font:600 15px/1 "Commissioner",system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--red);color:var(--bg)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px;font:600 12.5px/1.3 "Commissioner",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";flex:none;width:32px;height:1px;background:currentColor}
+.eyebrow.on{color:rgba(255,248,242,.84)}
+.gr{font-family:"GFS Didot",Didot,serif;color:var(--red);font-size:17px;white-space:nowrap}
+
+/* En-tête : transparent sur la photo, lin dès qu'on la quitte */
+.top{position:fixed;inset:0 0 auto;z-index:30;height:calc(76px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:clamp(14px,3vw,40px);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background-color .4s,color .4s,border-color .4s}
+.top.over{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;color:var(--on)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-size:30px;line-height:1}
+.brand svg{width:22px;height:22px;flex:none}
+.top.over .brand path{stroke:currentColor}
+.nav{display:flex;gap:clamp(16px,2.6vw,36px)}
+.nav a{padding-block:6px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.nav a:hover{background-size:100% 1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1.5px solid currentColor;color:inherit;font:600 15px/1 "Commissioner",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s,border-color .25s}
 .btn.fill{background:var(--field);border-color:var(--field);color:var(--on)}
-.btn.fill:hover{background:color-mix(in srgb,var(--field) 80%,#000);border-color:color-mix(in srgb,var(--field) 80%,#000)}
+.btn.fill:hover{background:color-mix(in srgb,var(--field) 82%,#000);border-color:color-mix(in srgb,var(--field) 82%,#000)}
+.btn.ghost:hover{background:var(--on);border-color:var(--on);color:#1d1814}
 .top .btn{min-height:42px;padding:0 18px}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;row-gap:26px;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 4px)}
-.name{font-size:clamp(96px,13.5vw,184px);line-height:.86;letter-spacing:-.035em}
-.lead{margin-top:clamp(34px,4.4vw,62px);font-size:clamp(19px,1.7vw,24px);line-height:1.45;max-width:25em}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.status{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--muted)}
-.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.status.open i{background:var(--open)}
-.sheet svg{display:block;width:100%;height:100%}
-@media(min-width:700px){.hero{grid-template-columns:repeat(12,minmax(0,1fr));min-height:min(calc(100svh - 68px),880px);padding-block:56px 150px}.h-title,.h-actions{grid-column:1/span 7;position:relative;z-index:1}.sheet{position:absolute;inset:0}}
-@media(min-width:1100px){.h-title,.h-actions{grid-column:1/span 6}}
-@media(max-width:699px){.hero{padding-block:32px 40px}.sheet{height:clamp(300px,80vw,440px);margin-inline:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)))}}
-.intro{display:grid;gap:clamp(32px,5vw,72px)}
-@media(min-width:1000px){.intro{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:start}}
-.txt{display:grid;gap:18px;max-width:36em}
-.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.spec li{display:grid;align-content:start;gap:6px;padding:16px 18px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.spec svg{display:block;width:100%;height:auto;aspect-ratio:8/5}
-.spec h3{color:var(--red);margin-top:4px}
-.spec p{font-size:15px;line-height:1.5;color:var(--muted)}
-.spec b{color:var(--ink);font-weight:600}
-@media(max-width:760px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.spec li{padding:12px 12px 16px}}
+
+/* Premier écran */
+.hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:max(640px,100svh);background:#17110c;color:var(--on);overflow:hidden}
+.hero-ph{position:absolute;inset:0;z-index:-2}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,10,7,.55) 0,rgba(14,10,7,0) 180px),linear-gradient(90deg,rgba(14,10,7,.84) 0%,rgba(14,10,7,.6) 30%,rgba(14,10,7,.14) 58%,rgba(14,10,7,0) 76%),linear-gradient(0deg,rgba(14,10,7,.6) 0%,rgba(14,10,7,0) 44%)}
+.hero-in{display:grid;justify-items:start;padding-top:150px;padding-bottom:clamp(44px,6.5vw,92px)}
+.name{font-size:var(--h1);line-height:.8;letter-spacing:-.04em;margin-left:-.04em}
+.lead{margin-top:calc(var(--h1) * .24);font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:25em;color:rgba(255,248,242,.92)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.status{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;color:rgba(255,248,242,.8)}
+.status i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.open i{background:#7fd890;box-shadow:0 0 0 4px rgba(127,216,144,.2)}
+@media(max-width:699px){.hero{min-height:max(600px,100svh)}}
+@media(max-width:699px),(max-aspect-ratio:1/1){.hero-ph img{object-position:50% 38%}.hero::before{background:linear-gradient(180deg,rgba(14,10,7,.5) 0,rgba(14,10,7,0) 140px),linear-gradient(0deg,rgba(14,10,7,.92) 0%,rgba(14,10,7,.72) 40%,rgba(14,10,7,0) 74%)}}
+
+/* Photos */
+.ph{position:relative;overflow:hidden;background:var(--card)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.ph:hover img{transform:scale(1.035)}}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:14px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+
+/* Nos pâtes */
+.intro{display:grid;gap:clamp(40px,6vw,96px);align-items:center}
+@media(min-width:960px){.intro{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.txt{display:grid;gap:18px;max-width:34em}
+.txt h2{margin-bottom:6px}
+.intro .ph{aspect-ratio:4/3}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(24px,4vw,56px);margin-top:clamp(64px,8vw,120px)}
+.six li{display:grid;align-content:start;gap:6px;padding-top:20px;border-top:1px solid var(--ink)}
+.six .n{font:400 18px/1 "GFS Didot",Didot,serif;color:var(--red)}
+.six h3{margin-top:14px;font-size:clamp(28px,2.5vw,34px)}
+.six .fr{font:600 12.5px/1.4 "Commissioner",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.six .fr+p{font-size:15.5px;line-height:1.55;color:var(--muted)}
+@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* La maison */
 .story{background:var(--field);color:var(--on)}
-.story .wrap{display:grid;gap:clamp(28px,4vw,56px)}
-@media(min-width:900px){.story .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.story blockquote{grid-column:1/-1;max-width:22em;padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(255,248,243,.35);font-size:var(--l);line-height:1.1}
-.story cite{display:block;margin-top:14px;font:500 15px/1.4 "Commissioner",system-ui,sans-serif;font-style:normal;opacity:.85}
-.hem{display:block;width:100%}
-.carte-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
-@media(min-width:900px){.carte-head{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
-.carte-head p{color:var(--muted);max-width:34em}
-.menu{display:grid;column-gap:clamp(32px,6vw,96px);row-gap:44px}
+.story .wrap{display:grid;gap:clamp(40px,6vw,96px);align-items:center}
+@media(min-width:900px){.story .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.story .ph{aspect-ratio:4/5;background:rgba(0,0,0,.15);box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+.story blockquote{margin-top:24px;padding-top:30px;border-top:1px solid rgba(255,248,242,.35);font-size:clamp(28px,3vw,40px);line-height:1.15}
+.story cite{display:block;margin-top:16px;font:500 15px/1.4 "Commissioner",system-ui,sans-serif;font-style:normal;opacity:.85}
+@media(max-width:899px){.story .ph{max-width:520px}}
+
+/* La carte */
+.carte-head{display:grid;gap:18px;margin-bottom:clamp(40px,5vw,64px)}
+@media(min-width:900px){.carte-head{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:end}}
+.carte-head>p{color:var(--muted);max-width:30em}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-bottom:clamp(72px,9vw,128px)}
+.signs li{display:grid;align-content:start;gap:8px}
+.signs .ph{aspect-ratio:4/5;margin-bottom:10px}
+.signs h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:24px}
+.signs h3 .pr{font:500 16px/1 "Commissioner",system-ui,sans-serif;letter-spacing:0}
+.signs p{font-size:15px;line-height:1.5;color:var(--muted)}
+@media(max-width:699px){.signs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(5vw,16px,env(safe-area-inset-right,0px)));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.signs::-webkit-scrollbar{display:none}.signs li{flex:0 0 min(78%,320px);scroll-snap-align:start}}
+.menu{display:grid;column-gap:clamp(32px,6vw,96px);row-gap:48px}
 @media(min-width:820px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.col{display:grid;gap:44px;align-content:start}
-.cat h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.col{display:grid;gap:48px;align-content:start}
+.cat h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:12px;border-bottom:1.5px solid var(--ink);font-size:28px}
 .cat h3 span{font-size:17px;color:var(--red);letter-spacing:0}
 .cat small{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
-.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding-block:14px;border-bottom:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding-block:15px;border-bottom:1px solid var(--line)}
 .dish b{font-weight:600}
-.gr{font-family:"GFS Didot",Didot,serif;color:var(--red);font-size:17px;white-space:nowrap}
 .dish .gr{margin-left:8px}
 .pr{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dish p{grid-column:1/-1;margin-top:3px;font-size:15px;line-height:1.5;color:var(--muted)}
-.sunday{display:grid;gap:8px;padding:22px 24px;border:1.5px solid var(--red)}
+.sunday{display:grid;gap:10px;padding:26px 28px;background:var(--card);border-top:3px solid var(--red)}
 .sunday h3{color:var(--red)}
-.note{margin-top:32px;font-size:15px;color:var(--muted)}
-.days{display:grid;gap:clamp(40px,5vw,80px)}
+.note{margin-top:36px;font-size:15px;color:var(--muted)}
+.hem{display:block;width:100%}
+
+/* Le lieu */
+.bleed{position:relative;height:clamp(340px,56vw,760px);overflow:hidden;background:var(--card)}
+.bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.bleed figcaption{position:absolute;inset:auto 0 0;padding-top:80px;padding-bottom:22px;font-size:14.5px;letter-spacing:.02em;color:var(--on);background:linear-gradient(0deg,rgba(14,10,7,.6),rgba(14,10,7,0))}
+.days{display:grid;gap:clamp(48px,6vw,96px)}
 @media(min-width:960px){.days{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-.days h2{margin-bottom:28px}
+.days h2{margin-bottom:30px}
 .day{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:28px}
 .day li{display:contents}
 .day .t,.day div{padding-block:20px;border-top:1px solid var(--line)}
-.day .t{font-size:24px;white-space:nowrap}
+.day .t{font-size:24px;white-space:nowrap;color:var(--red)}
 .day h3{margin-bottom:6px}
 .day p{color:var(--muted)}
 .lieu{display:grid;gap:22px;align-content:start}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.lieu h2{margin-bottom:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
 .figs b{display:block;font:400 var(--l)/1 "GFS Didot",Didot,serif;letter-spacing:-.02em;color:var(--red);white-space:nowrap}
 .figs span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:var(--muted)}
 @media(max-width:600px){.day{column-gap:18px}}
+
+/* Réserver */
 .resa{background:var(--field);color:var(--on)}
-.resa .wrap{display:grid;gap:clamp(28px,4vw,56px)}
+.resa .wrap{display:grid;gap:clamp(32px,4vw,56px)}
 @media(min-width:960px){.resa .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.resa .wrap>div:first-child{grid-row:span 2}.hours{grid-column:2}}
 .resa h2{margin-bottom:18px}
 .resa p{max-width:30em}
 .phone{display:inline-block;font-size:var(--l);line-height:1;text-decoration:none;white-space:nowrap}
 .phone:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .addr{margin-top:16px}
-.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-block:12px;border-bottom:1px solid rgba(255,248,243,.3)}
-.hours div:first-child{border-top:1px solid rgba(255,248,243,.3)}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding-block:12px;border-bottom:1px solid rgba(255,248,242,.3)}
+.hours div:first-child{border-top:1px solid rgba(255,248,242,.3)}
 .hours dt{font-weight:600}
 .hours dd{text-align:right;white-space:nowrap}
 .hours dd span{display:block}
 .hours .today dt::after{content:"aujourd'hui";display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid currentColor;font-size:.8em;font-weight:500}
-.foot{padding-top:36px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
+.foot{padding-top:40px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--muted)}
 .foot .wrap{display:grid;gap:18px}
 @media(min-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr) auto auto;align-items:end;column-gap:56px}}
 .foot .dd{font-size:30px;color:var(--ink)}
+.foot p:last-child{max-width:24em}
 @media(max-width:640px){.nav .opt{display:none}}
+@media(max-width:520px){.eyebrow .opt{display:none}}
 @media(max-width:380px){.nav{display:none}}
 </style>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="rim" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e3976a"/><stop offset=".55" stop-color="#c0653a"/><stop offset="1" stop-color="#93401f"/></radialGradient>
-<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset=".15" stop-color="#6e2a14"/><stop offset="1" stop-color="#cf7b50"/></linearGradient>
-<radialGradient id="semo" cx=".56" cy=".6" r=".7"><stop offset="0" stop-color="#f8ebc2"/><stop offset=".7" stop-color="#ecd393"/><stop offset="1" stop-color="#d4b067"/></radialGradient>
-<radialGradient id="eggW" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fffbf4"/><stop offset=".6" stop-color="#efe4d2"/><stop offset="1" stop-color="#d2bd9c"/></radialGradient>
-<radialGradient id="eggB" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#f3d8b3"/><stop offset=".6" stop-color="#d9ac7c"/><stop offset="1" stop-color="#b07b4b"/></radialGradient>
-<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d6a4"/><stop offset=".35" stop-color="#ddb77c"/><stop offset=".75" stop-color="#c39553"/><stop offset="1" stop-color="#a5783f"/></linearGradient>
-<radialGradient id="gogG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8983c"/><stop offset=".38" stop-color="#e1b95c"/><stop offset=".78" stop-color="#f4d88d"/><stop offset="1" stop-color="#d9aa50"/></radialGradient>
-<linearGradient id="tubeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc92"/><stop offset=".45" stop-color="#e8bd5a"/><stop offset="1" stop-color="#c38f33"/></linearGradient>
-</defs></svg>
 
 <header class="top pad">
   <a class="brand dd" href="#accueil" aria-label="Zymi, retour en haut"><svg viewBox="0 0 9 9" aria-hidden="true"></svg>Ζύμη</a>
@@ -147,53 +181,69 @@ h3{font-size:24px;letter-spacing:-.01em}
 </header>
 
 <main>
-<section class="hero pad" id="accueil">
-  <div class="h-title">
+<section class="hero" id="accueil">
+  <picture class="hero-ph">
+    <source media="(max-width: 699px), (max-aspect-ratio: 1/1)" srcset="img/hero-tall.webp" width="1080" height="1620">
+    <img src="img/hero-wide.webp" width="2400" height="1500" fetchpriority="high" alt="Des mains farinées roulent des makarounes une à une sur une vieille table de bois, près d'un bol de semoule.">
+  </picture>
+  <div class="hero-in pad">
+    <p class="eyebrow on"><span>Pâtes grecques faites main<span class="opt">&nbsp;· Paris</span></span></p>
     <h1 class="name" lang="el">Ζύμη</h1>
     <p class="lead">«&nbsp;La pâte&nbsp;», en grec. Nous la roulons à la main chaque matin, comme à Karpathos, et la servons rue <span class="nw">Saint-Maur</span>, à Paris.</p>
-  </div>
-  <figure class="sheet" aria-hidden="true"><svg id="sheet"></svg></figure>
-  <div class="h-actions">
-    <div class="actions"><a class="btn fill" href="#reserver">Réserver une table</a><a class="btn" href="#carte">Voir la carte</a></div>
+    <div class="actions"><a class="btn fill" href="#reserver">Réserver une table</a><a class="btn ghost" href="#carte">Voir la carte</a></div>
     <p class="status" id="status"><i></i><span>Ouvert du mardi au dimanche</span></p>
   </div>
 </section>
 
 <section class="band pad" id="pates">
-  <div class="wrap intro">
-    <div class="txt">
-      <h2>La Grèce roule ses pâtes depuis toujours</h2>
-      <p>On pense d'abord à l'Italie. Pourtant les Grecs comptent parmi les plus gros mangeurs de pâtes au monde, et chaque région garde les siennes, faites à la main, à la maison.</p>
-      <p>Dans l'Antiquité déjà, on découpait le laganon, une pâte étalée en bandes que l'on cite souvent comme un lointain ancêtre des lasagnes. Voici les six pâtes que nous roulons ici.</p>
+  <div class="wrap">
+    <div class="intro">
+      <div class="txt">
+        <p class="eyebrow">Nos pâtes</p>
+        <h2>La Grèce roule ses pâtes depuis toujours</h2>
+        <p>On pense d'abord à l'Italie. Pourtant les Grecs comptent parmi les plus gros mangeurs de pâtes au monde, et chaque région garde les siennes, faites à la main, à la maison.</p>
+        <p>Dans l'Antiquité déjà, on découpait le laganon, une pâte étalée en bandes que l'on cite souvent comme un lointain ancêtre des lasagnes. Voici les six pâtes que nous roulons ici.</p>
+      </div>
+      <figure>
+        <div class="ph"><img src="img/hilopites.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Des centaines de petits carrés de pâte aux œufs sèchent au soleil sur un drap de lin à l'ourlet brodé de rouge, à côté d'un rouleau et d'un tamis."></div>
+        <figcaption class="cap"><span class="gr" lang="el">Χυλοπίτες</span>Les hilopites sèchent au soleil sur un drap brodé, comme au village en août.</figcaption>
+      </figure>
     </div>
-    <ul class="spec">
-      <li><svg viewBox="0 0 240 150" data-k="mak" aria-hidden="true"></svg><h3 lang="el">Μακαρούνες</h3><p><b>Makarounes</b>, Karpathos. Roulées sur deux doigts, une à une.</p></li>
-      <li><svg viewBox="0 0 240 150" data-k="hil" aria-hidden="true"></svg><h3 lang="el">Χυλοπίτες</h3><p><b>Hilopites</b>, villages du continent. Œufs, lait et semoule, coupées en carrés puis séchées au soleil.</p></li>
-      <li><svg viewBox="0 0 240 150" data-k="kri" aria-hidden="true"></svg><h3 lang="el">Κριθαράκι</h3><p><b>Kritharaki</b>, toute la Grèce. «&nbsp;Petite orge&nbsp;» : des grains de pâte qui cuisent comme un risotto.</p></li>
-      <li><svg viewBox="0 0 240 150" data-k="sko" aria-hidden="true"></svg><h3 lang="el">Σκιουφιχτά</h3><p><b>Skioufichta</b>, Crète. Torsadées à la main, mangées à la tomate.</p></li>
-      <li><svg viewBox="0 0 240 150" data-k="gog" aria-hidden="true"></svg><h3 lang="el">Γκόγκες</h3><p><b>Goges</b>, Péloponnèse. Pressées d'un coup de pouce, servies au beurre et au fromage.</p></li>
-      <li><svg viewBox="0 0 240 150" data-k="tub" aria-hidden="true"></svg><h3 lang="el">Μακαρόνια Νο 2</h3><p><b>Tubes n°&nbsp;2</b>, pour le pastitsio. Longs et creux, pour que la béchamel s'y glisse.</p></li>
-    </ul>
+    <ol class="six">
+      <li><span class="n">01</span><h3 lang="el">Μακαρούνες</h3><p class="fr">Makarounes · Karpathos</p><p>Roulées sur deux doigts, une à une.</p></li>
+      <li><span class="n">02</span><h3 lang="el">Χυλοπίτες</h3><p class="fr">Hilopites · Grèce continentale</p><p>Œufs, lait et semoule, coupées en carrés puis séchées au soleil.</p></li>
+      <li><span class="n">03</span><h3 lang="el">Κριθαράκι</h3><p class="fr">Kritharaki · Toute la Grèce</p><p>«&nbsp;Petite orge&nbsp;» : des grains de pâte qui cuisent comme un risotto.</p></li>
+      <li><span class="n">04</span><h3 lang="el">Σκιουφιχτά</h3><p class="fr">Skioufichta · Crète</p><p>Torsadées à la main, mangées à la tomate.</p></li>
+      <li><span class="n">05</span><h3 lang="el">Γκόγκες</h3><p class="fr">Goges · Péloponnèse</p><p>Pressées d'un coup de pouce, servies au beurre et au fromage.</p></li>
+      <li><span class="n">06</span><h3 lang="el">Μακαρόνια Νο 2</h3><p class="fr">Tubes n°&nbsp;2 · Pastitsio</p><p>Longs et creux, pour que la béchamel s'y glisse.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="story band pad" id="maison">
   <div class="wrap">
-    <h2>Tout a commencé à&nbsp;Olympos</h2>
+    <div class="ph"><img src="img/village.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Un village de montagne d'une île grecque au soleil couchant : maisons blanches sur une crête, moulins de pierre, la mer Égée en contrebas."></div>
     <div class="txt">
+      <p class="eyebrow on">La maison</p>
+      <h2>Tout a commencé à&nbsp;Olympos</h2>
       <p>Olympos est un village perché au nord de Karpathos, entre la montagne et la mer Égée. Le dimanche, Eleni y roulait les makarounes sur la table de la cuisine : un petit morceau de pâte, deux doigts, un geste sec, des centaines de fois.</p>
       <p>Sa petite-fille Despina a appris le geste à huit ans. En 2019, elle a ouvert Zymi rue <span class="nw">Saint-Maur</span> pour refaire chaque matin les pâtes de son enfance, avec la même semoule de blé dur et la même patience.</p>
+      <blockquote class="dd">«&nbsp;Quand la pâte ne colle plus aux doigts, elle est prête.&nbsp;»<cite>Eleni, à Olympos</cite></blockquote>
     </div>
-    <blockquote class="dd">«&nbsp;Quand la pâte ne colle plus aux doigts, elle est prête.&nbsp;»<cite>Eleni, à Olympos</cite></blockquote>
   </div>
 </section>
 
 <section class="band pad" id="carte">
   <div class="wrap">
     <div class="carte-head">
-      <h2>La carte d'hiver</h2>
+      <div><p class="eyebrow">La carte</p><h2>La carte d'hiver</h2></div>
       <p>Toutes nos pâtes sont roulées ici le matin même. Prix nets en euros, service compris.</p>
     </div>
+    <ul class="signs" aria-label="Trois plats de la maison">
+      <li><div class="ph"><img src="img/plat.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Assiette de makarounes aux oignons confits et au fromage râpé, posée sur une nappe de lin brodée de rouge."></div><h3>Makarounes de Karpathos <span class="pr">21&nbsp;€</span></h3><p>Oignons confits au beurre, mizithra sèche râpée. La recette d'Eleni.</p></li>
+      <li><div class="ph"><img src="img/giouvetsi.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Plat en terre cuite d'agneau mijoté et de kritharaki à la tomate, parsemé d'origan frais."></div><h3>Giouvetsi d'agneau <span class="pr">29&nbsp;€</span></h3><p>Épaule d'agneau et kritharaki cuits ensemble dans la terre cuite.</p></li>
+      <li><div class="ph"><img src="img/meze.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Mezze grecs sur une nappe blanche : fava, saganaki, feuilles de vigne farcies, pain grillé, verre de vin blanc et ouzo."></div><h3>Les mezze du soir <span class="pr">10–13&nbsp;€</span></h3><p>Fava, saganaki au miel de thym, dolmadakia, pain grillé à l'origan.</p></li>
+    </ul>
     <div class="menu">
       <div class="col">
         <div class="cat">
@@ -258,24 +308,32 @@ h3{font-size:24px;letter-spacing:-.01em}
 
 <svg class="hem" data-c="3.4" aria-hidden="true"></svg>
 
-<section class="band pad" id="lieu">
-  <div class="wrap days">
-    <div>
-      <h2>Une journée chez Zymi</h2>
-      <ol class="day">
-        <li><span class="t dd">7&nbsp;h&nbsp;30</span><div><h3>La pâte</h3><p>Semoule de blé dur, œufs frais et lait de brebis pour les hilopites, pétris à la main.</p></div></li>
-        <li><span class="t dd">9&nbsp;h</span><div><h3>Le geste</h3><p>Despina et Maria roulent environ deux mille makarounes, une à une, sur le plan de travail fariné.</p></div></li>
-        <li><span class="t dd">11&nbsp;h</span><div><h3>Le séchage</h3><p>Les hilopites sèchent sur des draps de lin, comme au village au mois d'août.</p></div></li>
-        <li><span class="t dd">12&nbsp;h / 19&nbsp;h</span><div><h3>Le service</h3><p>Rien de ce qui est roulé le matin n'attend le lendemain.</p></div></li>
-      </ol>
-    </div>
-    <div class="lieu">
-      <h2>Le lieu</h2>
-      <p>Murs passés à la chaux, tables de chêne et, au fond, le grand plan de travail fariné où l'on roule les pâtes devant vous. Le lundi, la salle se privatise pour vos repas de famille ou d'équipe.</p>
-      <div class="figs">
-        <div><b>38</b><span>couverts</span></div>
-        <div><b>10</b><span>places au comptoir, face à la cuisine</span></div>
-        <div><b>12&nbsp;kg</b><span>de pâte roulée chaque matin</span></div>
+<section id="lieu">
+  <figure class="bleed">
+    <img src="img/salle.webp" width="2000" height="1125" loading="lazy" decoding="async" alt="La salle vide avant le service : murs passés à la chaux, tables de chêne nappées de lin, chaises bistrot, suspensions allumées et plan de travail en marbre fariné au fond.">
+    <figcaption class="pad">La salle, une heure avant le service du soir.</figcaption>
+  </figure>
+  <div class="band pad">
+    <div class="wrap days">
+      <div>
+        <p class="eyebrow">Une journée chez Zymi</p>
+        <h2>Rien de ce qui est roulé le matin n'attend le lendemain</h2>
+        <ol class="day">
+          <li><span class="t dd">7&nbsp;h&nbsp;30</span><div><h3>La pâte</h3><p>Semoule de blé dur, œufs frais et lait de brebis pour les hilopites, pétris à la main.</p></div></li>
+          <li><span class="t dd">9&nbsp;h</span><div><h3>Le geste</h3><p>Despina et Maria roulent environ deux mille makarounes, une à une, sur le plan de travail fariné.</p></div></li>
+          <li><span class="t dd">11&nbsp;h</span><div><h3>Le séchage</h3><p>Les hilopites sèchent sur des draps de lin, comme au village au mois d'août.</p></div></li>
+          <li><span class="t dd">12&nbsp;h / 19&nbsp;h</span><div><h3>Le service</h3><p>Les pâtes du matin partent dans les assiettes du jour, et seulement du jour.</p></div></li>
+        </ol>
+      </div>
+      <div class="lieu">
+        <p class="eyebrow">Le lieu</p>
+        <h2>Une cuisine ouverte sur la salle</h2>
+        <p>Murs passés à la chaux, tables de chêne et, au fond, le grand plan de travail fariné où l'on roule les pâtes devant vous. Le lundi, la salle se privatise pour vos repas de famille ou d'équipe.</p>
+        <div class="figs">
+          <div><b>38</b><span>couverts</span></div>
+          <div><b>10</b><span>places au comptoir, face à la cuisine</span></div>
+          <div><b>12&nbsp;kg</b><span>de pâte roulée chaque matin</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -286,6 +344,7 @@ h3{font-size:24px;letter-spacing:-.01em}
   <div class="band pad">
     <div class="wrap">
       <div>
+        <p class="eyebrow on">Réserver</p>
         <h2>Une table pour ce soir&nbsp;?</h2>
         <p>Nous prenons les réservations par téléphone à partir de 10&nbsp;h, du mardi au dimanche. Au-delà de huit personnes, appelez-nous la veille.</p>
       </div>
@@ -307,7 +366,7 @@ h3{font-size:24px;letter-spacing:-.01em}
   <div class="wrap">
     <div><div class="dd" lang="el">Ζύμη</div><p>Pâtes grecques faites main</p></div>
     <p>21 rue Saint-Maur, 75011 Paris<br><a href="tel:+33199002714">01 99 00 27 14</a></p>
-    <p>Maquette : le nom, l'histoire, l'adresse, le téléphone et les prix sont fictifs.</p>
+    <p>Maquette : le nom, l'histoire, l'adresse, le téléphone et les prix sont fictifs, les photos sont générées par IA.</p>
   </div>
 </footer>
 
@@ -315,11 +374,8 @@ h3{font-size:24px;letter-spacing:-.01em}
 {
 const $ = (q) => document.querySelector(q);
 if (!document.documentElement.lang) document.documentElement.lang = 'fr';
-const rng = (n) => { let s = n; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 const f1 = (v) => Math.round(v * 10) / 10;
 const NB = String.fromCharCode(160);
-const TONES = ['#efc766', '#e6b651', '#f3d27b', '#ddab47', '#eabd5a'];
-const LX = -.6, LY = -.8;
 
 // Point de croix : une rosace et un losange entre deux lignes, comme sur les draps brodés des îles.
 const ROS = ['....X....', '.X..X..X.', '..XXXXX..', '..XX.XX..', 'XXX...XXX', '..XX.XX..', '..XXXXX..', '.X..X..X.', '....X....'];
@@ -340,7 +396,7 @@ function stitches(g, c) {
   }));
   return d;
 }
-const pattern = (id, c, color, y = 0) => `<pattern id="${id}" x="0" y="${f1(y)}" width="${f1(14 * c)}" height="${f1(13 * c)}" patternUnits="userSpaceOnUse"><path d="${stitches(UNIT, c)}" stroke="${color}" stroke-width="${f1(Math.max(1, c * .26))}" stroke-linecap="round" fill="none"/></pattern>`;
+const pattern = (id, c, color) => `<pattern id="${id}" width="${f1(14 * c)}" height="${f1(13 * c)}" patternUnits="userSpaceOnUse"><path d="${stitches(UNIT, c)}" stroke="${color}" stroke-width="${f1(Math.max(1, c * .26))}" stroke-linecap="round" fill="none"/></pattern>`;
 
 const mark = $('.brand svg');
 if (mark) mark.innerHTML = `<path d="${stitches(ROS.map((r) => [...r].map((ch) => ch === 'X' ? 1 : 0)), 1)}" stroke="var(--red)" stroke-width=".3" stroke-linecap="round" fill="none"/>`;
@@ -350,158 +406,11 @@ document.querySelectorAll('svg.hem').forEach((s, i) => {
   s.innerHTML = `<defs>${pattern('hem' + i, c, s.dataset.color || 'var(--red)')}</defs><rect width="100%" height="100%" fill="url(#hem${i})"/>`;
 });
 
-// Pâtes : un carré coupé au couteau, éclairé d'en haut à gauche.
-function quad(x, y, s, a, r) {
-  const h = s / 2, j = () => (r() - .5) * s * .16, c = Math.cos(a), n = Math.sin(a);
-  return [[-h + j(), -h + j()], [h + j(), -h + j()], [h + j(), h + j()], [-h + j(), h + j()]].map(([u, v]) => [x + u * c - v * n, y + u * n + v * c]);
+// L'en-tête reste transparent tant que la grande photo est dessous.
+const bar = $('.top'), hero = $('.hero');
+if (bar && hero && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => bar.classList.toggle('over', e.isIntersecting), { rootMargin: '-77px 0px 0px 0px' }).observe(hero);
 }
-const poly = (p, dx = 0, dy = 0) => 'M' + p.map(([x, y]) => f1(x + dx) + ' ' + f1(y + dy)).join('L') + 'Z';
-function edges(p) {
-  let l = '', d = '';
-  p.forEach((a, i) => {
-    const b = p[(i + 1) % p.length], ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey) || 1;
-    const dot = (ey * LX - ex * LY) / len, seg = `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`;
-    if (dot > .35) l += seg; else if (dot < -.35) d += seg;
-  });
-  return [l, d];
-}
-const edgeStrokes = (l, d) => `<path d="${l}" stroke="rgba(255,248,226,.8)" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="${d}" stroke="rgba(135,85,22,.42)" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
-function hilopites(list, r) {
-  let sh = '', bo = '', l = '', d = '';
-  for (const q of list) {
-    const p = quad(q.x, q.y, q.s, q.a, r);
-    sh += `<path d="${poly(p, q.s * .09, q.s * .13)}"/>`;
-    bo += `<path d="${poly(p)}" fill="${q.t}"/>`;
-    const e = edges(p); l += e[0]; d += e[1];
-  }
-  return `<g fill="var(--shadow)">${sh}</g>${bo}${edgeStrokes(l, d)}`;
-}
-
-// Le drap du premier écran.
-const sheet = $('#sheet');
-function drawSheet() {
-  if (!sheet) return;
-  const R = sheet.getBoundingClientRect(), W = Math.round(R.width), H = Math.round(R.height);
-  if (W < 40 || H < 40) return;
-  const wide = getComputedStyle(sheet.parentElement).position === 'absolute';
-  const ex = wide ? [...document.querySelectorAll('.h-title,.h-actions')].map((e) => {
-    const b = e.getBoundingClientRect();
-    return [b.left - R.left - 44, b.top - R.top - 30, b.right - R.left + 44, b.bottom - R.top + 30];
-  }) : [];
-  const xr = wide ? Math.max(...ex.map((b) => b[2])) : 0, r = rng(52817), m = Math.min(W, H);
-  const s = wide ? Math.min(19, Math.max(13, W * .0135)) : Math.min(15, Math.max(11, W * .034));
-  const hem = wide ? 78 : Math.round(Math.min(64, Math.max(46, H * .16))), top = H - hem;
-  const bowl = wide ? { x: W * .84, y: H * .27, r: Math.min(s * 7.4, m * .16, (W - xr) * .3) } : { x: W * .79, y: top * .36, r: Math.min(s * 5.2, top * .3) };
-  const eg = bowl.r * .3, ex0 = wide ? xr + eg * 1.3 : 0;
-  const eggs = [[Math.max(ex0, bowl.x - bowl.r * 1.62), bowl.y - bowl.r * .4, 28, 'eggW'], [Math.max(ex0, bowl.x - bowl.r * 1.2), bowl.y + bowl.r * .95, -20, 'eggB']];
-  const t = s * 1.55;
-  const pin = wide ? { x1: Math.max(W * .56, xr + 24), y1: top - t * 1.7, x2: W + t * 4, y2: H * .46 } : { x1: -t * 3, y1: top - t * 1.4, x2: W * .48, y2: top * .74 };
-  const segD = (px, py) => {
-    const vx = pin.x2 - pin.x1, vy = pin.y2 - pin.y1, k = Math.max(0, Math.min(1, ((px - pin.x1) * vx + (py - pin.y1) * vy) / (vx * vx + vy * vy)));
-    return Math.hypot(px - pin.x1 - k * vx, py - pin.y1 - k * vy);
-  };
-  const free = (x, y, pad) => !(ex.some((b) => x > b[0] - pad && x < b[2] + pad && y > b[1] - pad && y < b[3] + pad)
-    || Math.hypot(x - bowl.x, y - bowl.y) < bowl.r * 1.05 + pad
-    || eggs.some((e) => Math.hypot(x - e[0], y - e[1]) < eg * 1.15 + pad)
-    || segD(x, y) < t * .55 + pad);
-
-  const md = s * 1.05, cell = md / Math.SQRT2, grid = new Map(), pasta = [];
-  const tries = Math.min(16000, Math.round(W * H / (s * s) * 1.6));
-  for (let n = 0; n < tries && pasta.length < 900; n++) {
-    const x = r() * W, y = s + r() * (top - s * 1.8);
-    const dens = wide ? Math.min(1, Math.max(0, (x - xr + 20) / (W * .22))) : 1;
-    if (r() > dens || !free(x, y, s * .55)) continue;
-    const gi = Math.floor(x / cell), gj = Math.floor(y / cell);
-    let ok = true;
-    for (let i = gi - 2; i <= gi + 2 && ok; i++) for (let j = gj - 2; j <= gj + 2 && ok; j++) {
-      const v = grid.get(i + ',' + j);
-      if (v && Math.hypot(v[0] - x, v[1] - y) < md) ok = false;
-    }
-    if (!ok) continue;
-    grid.set(gi + ',' + gj, [x, y]);
-    pasta.push({ x, y, s: r() < .07 ? s * .6 : s * (.9 + r() * .2), a: r() * 1.571, t: TONES[Math.floor(r() * TONES.length)] });
-  }
-
-  let du = '';
-  for (let n = 0; n < (wide ? 320 : 140) && pasta.length; n++) {
-    const q = pasta[Math.floor(r() * pasta.length)], x = q.x + (r() - .5) * s * 3, y = q.y + (r() - .5) * s * 3;
-    if (y < top - 2 && free(x, y, 0)) du += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.5 + r() * .9)}"/>`;
-  }
-  for (let n = 0; n < 70; n++) {
-    const a = r() * 6.283, d = bowl.r * (1.07 + r() * .3), x = bowl.x + Math.cos(a) * d, y = bowl.y + Math.sin(a) * d;
-    if (y < top - 2) du += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.5 + r() * .8)}"/>`;
-  }
-
-  let eggS = '';
-  for (const [x, y, a, g] of eggs) {
-    const sx = x + eg * .14, sy = y + eg * .2;
-    eggS += `<ellipse cx="${f1(sx)}" cy="${f1(sy)}" rx="${f1(eg * 1.02)}" ry="${f1(eg * .8)}" transform="rotate(${a} ${f1(sx)} ${f1(sy)})" fill="var(--shadow)"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(eg)}" ry="${f1(eg * .78)}" transform="rotate(${a} ${f1(x)} ${f1(y)})" fill="url(#${g})"/>`;
-  }
-
-  const b = bowl;
-  let bw = `<circle cx="${f1(b.x + b.r * .09)}" cy="${f1(b.y + b.r * .13)}" r="${f1(b.r * 1.01)}" fill="var(--shadow)"/><circle cx="${f1(b.x)}" cy="${f1(b.y)}" r="${f1(b.r)}" fill="url(#rim)"/><circle cx="${f1(b.x)}" cy="${f1(b.y)}" r="${f1(b.r * .82)}" fill="url(#wall)"/><circle cx="${f1(b.x + b.r * .05)}" cy="${f1(b.y + b.r * .06)}" r="${f1(b.r * .66)}" fill="url(#semo)"/>`;
-  for (let n = 0; n < 170; n++) {
-    const a = r() * 6.283, d = Math.sqrt(r()) * b.r * .62;
-    bw += `<circle cx="${f1(b.x + b.r * .05 + Math.cos(a) * d)}" cy="${f1(b.y + b.r * .06 + Math.sin(a) * d)}" r="${f1(.5 + r() * .8)}" fill="${r() < .5 ? 'rgba(196,150,70,.55)' : 'rgba(255,246,214,.85)'}"/>`;
-  }
-  const at = (rad, deg) => [b.x + Math.cos(deg * Math.PI / 180) * rad, b.y + Math.sin(deg * Math.PI / 180) * rad];
-  const [ax, ay] = at(b.r * .91, 196), [bx, by] = at(b.r * .91, 252);
-  bw += `<path d="M${f1(ax)} ${f1(ay)}A${f1(b.r * .91)} ${f1(b.r * .91)} 0 0 1 ${f1(bx)} ${f1(by)}" stroke="rgba(255,236,214,.7)" stroke-width="${f1(b.r * .035)}" stroke-linecap="round" fill="none"/>`;
-
-  const deg = Math.atan2(pin.y2 - pin.y1, pin.x2 - pin.x1) * 180 / Math.PI, len = Math.hypot(pin.x2 - pin.x1, pin.y2 - pin.y1);
-  const body = `<rect x="0" y="${f1(-t / 2)}" width="${f1(len)}" height="${f1(t)}" rx="${f1(t / 2)}"`;
-  const pinS = `<g transform="translate(${f1(pin.x1 + t * .32)} ${f1(pin.y1 + t * .5)}) rotate(${f1(deg)})">${body} fill="var(--shadow)"/></g>`
-    + `<g transform="translate(${f1(pin.x1)} ${f1(pin.y1)}) rotate(${f1(deg)})">${body} fill="url(#wood)"/>`
-    + `<path d="M${f1(t * .7)} ${f1(-t * .16)}C${f1(len * .3)} ${f1(-t * .26)} ${f1(len * .62)} ${f1(-t * .06)} ${f1(len - t * .7)} ${f1(-t * .2)}M${f1(t * .9)} ${f1(t * .14)}C${f1(len * .35)} ${f1(t * .04)} ${f1(len * .7)} ${f1(t * .24)} ${f1(len - t * .9)} ${f1(t * .1)}" stroke="rgba(130,85,40,.24)" stroke-width="1" fill="none"/>`
-    + `<path d="M${f1(t * .6)} ${f1(-t * .3)}L${f1(len - t * .6)} ${f1(-t * .3)}" stroke="rgba(255,244,222,.6)" stroke-width="1.3" stroke-linecap="round"/></g>`;
-
-  sheet.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  sheet.innerHTML = `<defs>${pattern('hemS', hem / 13, 'var(--red)', top)}</defs><g fill="var(--dust)">${du}</g>${hilopites(pasta, r)}${eggS}${bw}${pinS}<rect x="0" y="${f1(top)}" width="${W}" height="${hem}" fill="url(#hemS)"/>`;
-}
-
-// Les six pâtes, dessinées à la même lumière.
-const gauss = (r) => { const u = Math.max(1e-6, r()), v = r(), R = Math.min(2.2, Math.sqrt(-2 * Math.log(u))); return [R * Math.cos(6.283 * v), R * Math.sin(6.283 * v)]; };
-const blob = (x, y, deg, shape, fill, dx, dy, extra) => `<g transform="translate(${f1(x + dx)} ${f1(y + dy)}) rotate(${f1(deg)})" fill="var(--shadow)">${shape}</g><g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})" fill="${fill}">${shape}${extra}</g>`;
-const SPEC = {
-  mak: (r) => [[58, 50, -28], [124, 40, 18], [186, 62, -10], [92, 100, 12], [160, 106, -34]].map(([x, y, a]) => blob(x, y, a, '<ellipse rx="23" ry="9"/>', r() < .5 ? '#ecd39a' : '#e5c886', 2, 3,
-    '<path d="M-17 1.5Q0 7.5 17 1.5" stroke="rgba(150,100,35,.55)" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-16 -2.6Q0 2.4 16 -2.6" stroke="rgba(255,246,220,.85)" stroke-width="1.2" fill="none" stroke-linecap="round"/>')).join(''),
-  hil: (r) => {
-    const P = [];
-    for (let i = 0; i < 600 && P.length < 16; i++) {
-      const x = 34 + r() * 172, y = 24 + r() * 102;
-      if (P.every((p) => Math.hypot(p.x - x, p.y - y) > 25)) P.push({ x, y, s: 18, a: r() * 1.571, t: TONES[Math.floor(r() * 5)] });
-    }
-    return hilopites(P, r);
-  },
-  kri: (r) => {
-    let o = '';
-    for (let i = 0; i < 54; i++) {
-      const [g, h] = gauss(r);
-      o += blob(120 + g * 44, 76 + h * 22, r() * 180, '<path d="M-7.5 .4Q0 -4.6 7.5 .4Q0 4.6 -7.5 .4Z"/>', TONES[Math.floor(r() * 5)], 1, 1.6,
-        '<path d="M-4.6 -1.6Q0 -3.4 4.6 -1.6" stroke="rgba(255,246,220,.8)" stroke-width=".9" fill="none" stroke-linecap="round"/>');
-    }
-    return o;
-  },
-  sko: () => [[66, 46, -22], [160, 42, 14], [104, 96, -6], [180, 106, 30]].map(([x, y, a]) => {
-    let tw = '';
-    for (let i = 0; i < 8; i++) {
-      const cx = -26 + i * 7.4;
-      tw += `<ellipse cx="${f1(cx)}" rx="5.4" ry="6.6" transform="rotate(${i % 2 ? 38 : -38} ${f1(cx)} 0)" fill="${i % 2 ? '#e2bd68' : '#f1d592'}"/>`;
-    }
-    return `<g transform="translate(${x + 2} ${y + 3}) rotate(${a})"><rect x="-31" y="-6.5" width="62" height="13" rx="6.5" fill="var(--shadow)"/></g><g transform="translate(${x} ${y}) rotate(${a})">${tw}</g>`;
-  }).join(''),
-  gog: (r) => {
-    const P = []; let o = '';
-    for (let i = 0; i < 600 && P.length < 10; i++) {
-      const x = 34 + r() * 172, y = 26 + r() * 98;
-      if (P.every((p) => Math.hypot(p[0] - x, p[1] - y) > 27)) P.push([x, y]);
-    }
-    for (const [x, y] of P) o += `<circle cx="${f1(x + 1.6)}" cy="${f1(y + 2.4)}" r="11.5" fill="var(--shadow)"/><circle cx="${f1(x)}" cy="${f1(y)}" r="11.5" fill="url(#gogG)"/><path d="M${f1(x - 8)} ${f1(y - 3.2)}A8.7 8.7 0 0 1 ${f1(x + 1.5)} ${f1(y - 8.6)}" stroke="rgba(255,246,220,.85)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
-    return o;
-  },
-  tub: () => [[24, 40, -5], [30, 64, 3], [20, 88, -2], [28, 112, 6]].map(([x, y, a]) => `<g transform="translate(${x + 2} ${y + 3}) rotate(${a})"><rect y="-7" width="186" height="14" rx="3" fill="var(--shadow)"/></g><g transform="translate(${x} ${y}) rotate(${a})"><rect y="-7" width="186" height="14" rx="3" fill="url(#tubeG)"/><path d="M4 -4.4H182" stroke="rgba(255,246,222,.75)" stroke-width="1.1"/><ellipse cx="186" rx="3.4" ry="6.6" fill="#f2d07c"/><ellipse cx="186" rx="2" ry="4.2" fill="#8c5d1b"/></g>`).join('')
-};
-document.querySelectorAll('[data-k]').forEach((s, i) => { const f = SPEC[s.dataset.k]; if (f) s.innerHTML = f(rng(1000 + i * 977)); });
 
 // Ouvert ou fermé, à l'heure de Paris.
 const OPEN = { 0: [[720, 930]], 1: [], 2: [[720, 870], [1140, 1350]], 3: [[720, 870], [1140, 1350]], 4: [[720, 870], [1140, 1350]], 5: [[720, 870], [1140, 1350]], 6: [[720, 870], [1140, 1350]] };
@@ -535,14 +444,7 @@ function showStatus() {
   const row = $(day === 0 ? '#h-sun' : day === 1 ? '#h-mon' : '#h-week');
   if (row) row.classList.add('today');
 }
-
-drawSheet();
 showStatus();
-const sheetObserver = new ResizeObserver(() => requestAnimationFrame(drawSheet));
-if (sheet) sheetObserver.observe(sheet);
-const titleBox = $('.h-title');
-if (titleBox) sheetObserver.observe(titleBox);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawSheet);
 setInterval(showStatus, 60000);
 }
 </script>
