@@ -473,4 +473,8 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - Aperçu cliquable : https://claude.ai/artifact/BXbn2Za7ZqvQhGWAnVBAvf — la vraie app regroupée par esbuild avec un chiffrage
   de démonstration (`devis-express-apercu/` : `next build` dans le dépôt pour le CSS, puis `node build.mjs`, test `node smoke.js <dossier>`).
   pdfkit exige `import.meta.url` (défini à `document.baseURI`) ; le bac à sable bloque téléchargement, partage, micro et `confirm`.
+- Trois offres (16/12, « fais trois offres, inspire-toi de Dribbble ») : Essentiel 9,99 € (15 devis/mois), Pro 19,99 € (50),
+  Illimité 29,99 € — prix proposés par Claude, à confirmer — dans `lib/offre.ts`. Un chiffrage IA = un devis, compté côté serveur
+  (`compterDevis`, colonnes `offre`, `mois`, `devis_mois`) ; 3 prix Stripe (`STRIPE_PRICE_ESSENTIEL` / `_PRO` / `_ILLIMITE`), changement
+  d'offre par le portail Stripe. Grille façon Dribbble : `components/Offres.tsx` (carte du milieu sombre « Recommandé »).
 

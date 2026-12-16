@@ -67,7 +67,7 @@ window.fetch = async (entree: RequestInfo | URL, init?: RequestInit) => {
   }
   if (url.includes("/api/abonnement")) {
     return init?.method === "POST"
-      ? json({ error: "Aperçu : ici s'ouvre la page de paiement Stripe." }, 400)
+      ? json({ error: "Aperçu : ici s'ouvre le paiement Stripe de l'offre choisie." }, 400)
       : json({ actif: true, statut: "essai", jours_restants: 14 });
   }
   return vraiFetch(entree, init);
