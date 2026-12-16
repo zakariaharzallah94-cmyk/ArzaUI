@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+const D = process.argv[2];
+(async () => {
+  const b = await chromium.launch();
+  const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true })).newPage();
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await p.goto('file://' + D + '/devis-express-apercu.html');
+  await p.locator('a:visible', { hasText: 'Faire mon premier devis' }).first().click();
+  await p.locator('textarea#desc').fill('Remplacement du rétroviseur gauche et peinture');
+  await p.locator('input[placeholder="M. et Mme Dupont"]').fill('M. Test');
+  await p.locator('textarea[placeholder^="5 avenue Foch"]').fill('1 rue de Paris\n75001 Paris');
+  await p.locator('input[placeholder="AB-123-CD"]').fill('AA-111-AA');
+  await p.locator('button:visible', { hasText: 'Chiffrer mon devis' }).click();
+  await p.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Télécharger le PDF')); return x && !x.disabled; }, null, { timeout: 40000 });
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('button:visible', { hasText: 'Télécharger le PDF' }).click()]);
+  console.log('pdf', dl.suggestedFilename(), 'total', await p.locator('p.chiffres.text-3xl').first().textContent());
+  await p.locator('button:visible', { hasText: /^Mes devis$/ }).first().click();
+  console.log('relance', await p.locator('button:visible', { hasText: 'Relancer' }).count(), 'bandeau', await p.locator('text=Essai gratuit').count());
+  console.log('erreurs', JSON.stringify(errs.filter((e) => !/fonts\.g/.test(e)).slice(0, 5)));
+  await b.close();
+})().catch((e) => { console.error('ECHEC', e.message.split('\n')[0]); process.exit(1); });

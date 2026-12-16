@@ -465,3 +465,12 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   conversation). Les Artifacts qui se connectent à d'autres sites ne peuvent pas être partagés ainsi.
 - Autre solution : le dépôt GitHub est public. GitHub Pages serait gratuit, mais l'API Pages est bloquée par le proxy :
   l'utilisateur doit l'activer lui-même dans les réglages du dépôt.
+
+## SaaS « Devis Express » (16/12) — dépôt `zakariaharzallah94-cmyk/devis-artisans`, branche `claude/premium-tous-metiers`
+- Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
+  abonnement Stripe (essai 14 j sans carte, puis 19,99 €/mois ; variables dans `.env.example`), vrai PDF (@react-pdf/renderer).
+  Pas encore fusionné dans `main` (attendre l'accord de l'utilisateur). Mode éco demandé : agent unique, réponses courtes.
+- Aperçu cliquable : https://claude.ai/artifact/BXbn2Za7ZqvQhGWAnVBAvf — la vraie app regroupée par esbuild avec un chiffrage
+  de démonstration (`devis-express-apercu/` : `next build` dans le dépôt pour le CSS, puis `node build.mjs`, test `node smoke.js <dossier>`).
+  pdfkit exige `import.meta.url` (défini à `document.baseURI`) ; le bac à sable bloque téléchargement, partage, micro et `confirm`.
+
