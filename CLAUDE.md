@@ -478,3 +478,13 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   (`compterDevis`, colonnes `offre`, `mois`, `devis_mois`) ; 3 prix Stripe (`STRIPE_PRICE_ESSENTIEL` / `_PRO` / `_ILLIMITE`), changement
   d'offre par le portail Stripe. Grille façon Dribbble : `components/Offres.tsx` (carte du milieu sombre « Recommandé »).
 
+
+## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
+- Remotion 2D pur (DOM + SVG, pas de 3D WebGL) : 1080×1920, 60 i/s, 900 images, 120 BPM (un temps = 30 images). Rendu ~3 min
+  (`npx remotion render src/index.ts CvMotion out/cv-motion.mp4 --concurrency=4 --crf=16 --x264-preset=slow --browser-executable=/opt/pw-browsers/chromium_headless_shell`).
+- `./prep.sh` refait `public/` (polices, grain, `make-audio.py`) ; contrôle : `node stills.mjs out/x <images…>` puis `python3 planche.py out/x`.
+- 6 scènes : balle qui rebondit → « CLAUDE. » (le point = la balle) ; fente à mots ; 4 compétences (courbe d'easing, morphing
+  120 points, cube CSS 3D ombré par calcul, particules « CODE ») ; parcours (vrais projets) ; « 100 % CODE » ; fin qui se referme
+  sur la balle (boucle). Chaque fin de scène = une transition différente (cercle, stores, ligne, tuiles, pastille).
+- `Limiter` de pedalboard **ajoute du gain** (+5 à +10 dB) : limiteur maison à anticipation dans `make-audio.py`.
+- Crash test : 80/100 (l'outil compte les volets comme un seul plan et le fond noir comme « sombre » ; pensé pour les vidéos à voix).
