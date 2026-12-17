@@ -7,7 +7,7 @@ const D = process.argv[2];
   p.on('pageerror', (e) => errs.push(e.message));
   p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await p.goto('file://' + D + '/devis-express-apercu.html');
-  await p.locator('a:visible', { hasText: 'Faire mon premier devis' }).first().click();
+  await p.locator('a:visible', { hasText: 'Essayer gratuitement' }).first().click();
   await p.locator('textarea#desc').fill('Remplacement du rétroviseur gauche et peinture');
   await p.locator('input[placeholder="M. et Mme Dupont"]').fill('M. Test');
   await p.locator('textarea[placeholder^="5 avenue Foch"]').fill('1 rue de Paris\n75001 Paris');
