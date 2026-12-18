@@ -493,3 +493,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   sur la balle (boucle). Chaque fin de scène = une transition différente (cercle, stores, ligne, tuiles, pastille).
 - `Limiter` de pedalboard **ajoute du gain** (+5 à +10 dB) : limiteur maison à anticipation dans `make-audio.py`.
 - Crash test : 80/100 (l'outil compte les volets comme un seul plan et le fond noir comme « sombre » ; pensé pour les vidéos à voix).
+
+## Outils de gratos.app (18/12, demande : « va sur gratos.app, utilise tout ce qui peut être bien », sans questions)
+- gratos.app = bibliothèque de 67 logiciels open source qui remplacent des logiciels payants, chacun avec un prompt d'installation.
+- **HeliosGen** (images/vidéos IA via Kie.ai) : clone dans `/home/user/segfault42/heliosgen` (hors dépôt), `pnpm install
+  --frozen-lockfile --ignore-scripts`, `NODE_USE_ENV_PROXY=1 pnpm exec next dev -H 127.0.0.1 -p 3017`. Clé Kie.ai = secret
+  réseau de l'environnement (proxy, hôte `api.kie.ai`) + `KIE_API_KEY=proxy-injected` dans `.env.local`. Sans
+  `NODE_USE_ENV_PROXY=1`, le `fetch` de Node ne passe pas par le proxy → Kie.ai répond « Unauthorized ». Image Nano Banana = 4 crédits.
+  Guide débutant + analyse de sécurité : `outils-gratos/HELIOSGEN.md`. L'ordinateur de l'utilisateur n'était pas relié (Remote Control).
