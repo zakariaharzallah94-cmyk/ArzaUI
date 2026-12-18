@@ -477,6 +477,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   Illimité 29,99 € — prix proposés par Claude, à confirmer — dans `lib/offre.ts`. Un chiffrage IA = un devis, compté côté serveur
   (`compterDevis`, colonnes `offre`, `mois`, `devis_mois`) ; 3 prix Stripe (`STRIPE_PRICE_ESSENTIEL` / `_PRO` / `_ILLIMITE`), changement
   d'offre par le portail Stripe. Grille façon Dribbble : `components/Offres.tsx` (carte du milieu sombre « Recommandé »).
+- **En ligne (18/12)** : `main` fusionné (82c8af7), Vercel `devis-express` (team `zakariaharzallah94-cmyks-projects`) →
+  https://devis-express-phi.vercel.app (push sur `main` = déploiement). IA via `AI_GATEWAY_API_KEY`. Stripe relié en connecteur
+  claude.ai (compte de **test** « SkinEssentiel » seulement) : 3 produits/prix EUR mensuels, webhook `customer.subscription.*`,
+  portail par défaut (changement d'offre), `STRIPE_PRICE_*` et `STRIPE_WEBHOOK_SECRET` dans Vercel. Manquent : `STRIPE_SECRET_KEY`
+  (l'API ne la donne pas : à coller par l'utilisateur dans Vercel) et Supabase (connexion Composio jamais devenue active).
 
 
 ## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
