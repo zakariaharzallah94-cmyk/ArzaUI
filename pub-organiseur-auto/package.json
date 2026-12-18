@@ -1,0 +1,8 @@
+{
+  "name": "pub-organiseur-auto",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts PubOrganiseur out/pub-organiseur.mp4 --crf=16 --x264-preset=slow --concurrency=4 --browser-executable=/opt/pw-browsers/chromium_headless_shell"
+  }
+}

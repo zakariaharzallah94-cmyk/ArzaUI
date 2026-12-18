@@ -1,0 +1,50 @@
+[
+ {
+  "id": "p1",
+  "model": "google/nano-banana",
+  "prompt": "Photorealistic vertical photo, extreme close-up inside a modern car with black leather seats and a brushed aluminum center console, daylight: a shiny euro coin is falling into the narrow dark gap between the driver seat and the center console, slight motion blur on the coin, fingers just missed it at the top of the frame. Realistic, candid smartphone photo look, shallow depth of field, no text."
+ },
+ {
+  "id": "p2",
+  "model": "google/nano-banana",
+  "prompt": "Photorealistic vertical photo inside a modern car with black leather seats and a brushed aluminum center console: a smartphone is sliding down into the narrow gap between the driver seat and the center console, only its top third still visible, a man's hand reaching for it a split second too late, motion blur, tense moment, daylight, candid, no text."
+ },
+ {
+  "id": "p3",
+  "model": "google/nano-banana",
+  "prompt": "Photorealistic vertical candid photo: a frustrated young man in a hoodie twisted awkwardly in the driver seat of a modern car with black leather seats, his whole arm pushed deep into the gap between the seat and the center console, cheek pressed against the seat, grimacing, the seat pushed all the way back, daylight through the windows, realistic, no text."
+ },
+ {
+  "id": "p4",
+  "model": "google/nano-banana",
+  "prompt": "Photorealistic vertical photo, close-up in the dark space under a car seat lit only by a phone flashlight: crumbs, dust, a few euro coins, car keys, a pen and a smartphone stuck between the seat rail and the console, a hand with fingers stretched barely reaching them, gritty realistic detail, no text."
+ },
+ {
+  "id": "s1",
+  "refs": [
+   "produit"
+  ],
+  "prompt": "Photorealistic premium car advertising photo, vertical 9:16. Inside a modern car with black leather seats and a brushed aluminum center console, daylight: the exact product from the reference image: a black diamond-quilted leather car armrest console organizer with red piping, a glossy black top tray with a double cup holder and a phone slot, a tissue box opening with a chrome ring, and a soft leather side pocket hanging down along its side. Keep its shape, quilting, red piping and details identical. It is installed on top of the center console armrest between the two front seats, its side pocket hanging down into the gap next to the driver seat, completely closing that gap. Clean, elegant, high detail, shallow depth of field, no text, no logo."
+ },
+ {
+  "id": "s2",
+  "refs": [
+   "produit"
+  ],
+  "prompt": "Photorealistic vertical photo inside a modern car with black leather seats and a brushed aluminum center console: the exact product from the reference image: a black diamond-quilted leather car armrest console organizer with red piping, a glossy black top tray with a double cup holder and a phone slot, a tissue box opening with a chrome ring, and a soft leather side pocket hanging down along its side. Keep its shape, quilting, red piping and details identical. It sits on the center console armrest, its side pocket hanging into the gap next to the driver seat. A shiny euro coin slips from a hand and falls straight into the open side pocket instead of under the seat, slight motion blur on the coin, daylight, premium advertising photo, no text."
+ },
+ {
+  "id": "s3",
+  "refs": [
+   "produit"
+  ],
+  "prompt": "Photorealistic vertical photo inside a modern car with black leather seats and a brushed aluminum center console, golden hour light: the exact product from the reference image: a black diamond-quilted leather car armrest console organizer with red piping, a glossy black top tray with a double cup holder and a phone slot, a tissue box opening with a chrome ring, and a soft leather side pocket hanging down along its side. Keep its shape, quilting, red piping and details identical. It sits on the center console armrest. A smartphone stands in its phone slot, an iced coffee and a soda can sit in the double cup holder, a tissue pokes out of the chrome ring, car keys rest in the side pocket. The driver's relaxed hand rests on the gear selector. Tidy, calm, premium lifestyle advertising photo, no text."
+ },
+ {
+  "id": "s4",
+  "refs": [
+   "produit"
+  ],
+  "prompt": "Photorealistic vertical luxury product hero shot inside a premium car at night: the exact product from the reference image: a black diamond-quilted leather car armrest console organizer with red piping, a glossy black top tray with a double cup holder and a phone slot, a tissue box opening with a chrome ring, and a soft leather side pocket hanging down along its side. Keep its shape, quilting, red piping and details identical. It sits on the center console armrest between the front seats, warm ambient interior lighting, city lights blurred through the windshield, the red piping and the quilted leather catching the light. Elegant, cinematic, generous empty dark space in the upper third of the frame, no text, no logo."
+ }
+]
