@@ -481,7 +481,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   https://devis-express-phi.vercel.app (push sur `main` = déploiement). IA via `AI_GATEWAY_API_KEY`. Stripe relié en connecteur
   claude.ai (compte de **test** « SkinEssentiel » seulement) : 3 produits/prix EUR mensuels, webhook `customer.subscription.*`,
   portail par défaut (changement d'offre), `STRIPE_PRICE_*` et `STRIPE_WEBHOOK_SECRET` dans Vercel. Manquent : `STRIPE_SECRET_KEY`
-  (l'API ne la donne pas : à coller par l'utilisateur dans Vercel) et Supabase (connexion Composio jamais devenue active).
+  (l'API ne la donne pas : à coller par l'utilisateur dans Vercel).
+- **Supabase (19/12)** : connecteur Composio actif ; projet `devis-express` (ref `yyqtsehcbhitniicvasb`, Paris `eu-west-3`, gratuit),
+  `supabase/schema.sql` appliqué (migration `schema_initial` : devis, profils, abonnements), site_url `…/app` + liste de retours
+  Vercel ; `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (sensible) dans Vercel.
+  E-mails de confirmation = SMTP de Supabase (limité à quelques envois/heure) : brancher un vrai SMTP avant les vrais clients.
 
 
 ## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
