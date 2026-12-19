@@ -508,8 +508,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
 - **Hermes Agent** (19/12, l'outil « en H » de gratos.app : NousResearch/hermes-agent, MIT) : agent comme Claude Code, branchable sur
   FreeLLMAPI (`provider: custom`, `base_url: http://localhost:3001/v1`, `model: auto`) pour servir d'ouvrier gratuit
   (`hermes chat -q "…" --oneshot`). Cloné dans `/home/user/nousresearch/hermes-agent`, installé (accord de l'utilisateur, 19/12) dans
-  `/home/user/nousresearch/hermes-venv` (`bin/hermes`, Python 3.14, 166 Mo). FreeLLMAPI pas encore lancé : chaque installation
-  d'agent ou de passerelle passe par l'accord explicite de l'utilisateur (vérification automatique « Undermining Oversight »). Projets vidéo libres :
+  `/home/user/nousresearch/hermes-venv` (`bin/hermes`, Python 3.14, 166 Mo). FreeLLMAPI lancé (`freellmapi/install.sh`, accord de l'utilisateur)
+  et Hermes réglé dessus (`~/.hermes/config.yaml`, clé dans `~/.hermes/.env`). Sans clé, aucun modèle gratuit ne gère les outils
+  (HTTP 422) → Hermes ne peut pas agir ; `auto` n'a que 26 k de contexte (trop court). Clé Gemini refusée par l'utilisateur
+  le 19/12 : ne pas la redemander. Chaque installation d'agent passe par son accord explicite (« Undermining Oversight »). Projets vidéo libres :
   `outils-gratos/VIDEO-ET-AGENTS.md`.
 
 ## Pub « organiseur de console » (18/12, demande : pub sans / avec le produit, pièces qui tombent) — `pub-organiseur-auto/`
