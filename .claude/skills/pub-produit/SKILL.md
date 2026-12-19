@@ -1,0 +1,14 @@
+---
+name: pub-produit
+description: Pub vidéo verticale d'un produit e-commerce de l'utilisateur à partir de sa photo (situation sans / avec le produit, besoin montré, packshot premium, appel à l'action), images IA fidèles au produit puis montage Remotion 2D, son à -14 LUFS.
+---
+
+# Pub produit
+
+1. Angles qui montrent un vrai besoin : vue du conducteur (POV) qui galère, ce qui s'accumule (sous le siège), version luxe sans visage (détails, matières). 12–20 s, un plan toutes les ~1 s.
+2. Images : le produit doit rester identique à la photo → génération **avec la photo en référence** (Kie.ai `nano-banana-2`, 8 crédits ; ou Canva `generate-image` avec `imageReferences`). Les scènes sans produit : Canva, Kie.ai `nano-banana` (4 crédits) ou Gemini via Composio (carré seulement, 2K à 0,05 $, recadré en 9:16).
+3. Vidéo IA : Canva `create-video` exige un forfait payant pour le moteur avancé ; Gemini Omni via Composio ≈ 0,10 $/s en 1080p (texte seul). Annoncer le coût avant.
+4. Montage : copier `pub-organiseur-auto/` (`src/Pub.tsx` : `Photo`, `Titre`, `Cercle`, `Fleche`, `Etiquette`, `AppelAction` ; `audio.py`, `prep.py`), rendu `npm run render`.
+5. Pas de faux avis, de faux stock ni de chiffre inventé ; crash test `tools/audit-retention.py` avant l'envoi.
+
+Exemple complet : `references/organiseur-auto.md`.
