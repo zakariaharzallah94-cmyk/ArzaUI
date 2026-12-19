@@ -22,3 +22,10 @@ Exemple complet : `references/organiseur-auto.md`.
   (`/home/user/voix/cache/<nom>/`, seules les phrases modifiées sont refaites), cale chacune au début de son plan, −14 LUFS → `public/voix/<nom>.wav` (~2 min).
   `pub-du-jour.sh` l'appelle tout seul si la variante a un champ `voix` ; pas de musique dans ce cas. Contrôle : transcription faster-whisper `small` (charger
   l'audio en tableau numpy : `av` refuse `metadata_errors`). Une phrase brouillée → la reformuler et relancer.
+
+## Pub en motion design 100 % code (19/12) — `pub-motion/`
+- Quand l'IA vidéo n'est pas possible : schémas animés (coupe siège/console, objets qui tombent), photo produit détourée
+  (`public/produit.png`), titres Anton, 6 scènes à 60 i/s (20 s), une transition différente par scène.
+- Voix : `python3 ../pub-organiseur-auto/voix.py voix.json public/voix.wav` (plans en images à 30 i/s) ;
+  son : `python3 make-audio.py` (bruitages + voix, pas de musique, −14 LUFS) ; rendu ~1 min 30.
+- Piège : `Reveal` doit pousser le texte caché à 140 % (à 115 %, le bas d'un surlignage dépasse du masque).

@@ -1,0 +1,52 @@
+{
+ "nom": "motion-pov",
+ "voix": [
+  "Ton téléphone glisse…",
+  "Et il finit sous le siège.",
+  "En pleine route !",
+  "Sans parler des pièces.",
+  "La solution ?",
+  "Il bouche le trou.",
+  "Tout ce qui tombe finit dans la poche.",
+  "Téléphone, café, mouchoirs : tout est à portée de main.",
+  "Rangé. Propre. Enfin. Le lien est en bio !"
+ ],
+ "plans": [
+  [
+   0,
+   45
+  ],
+  [
+   45,
+   96
+  ],
+  [
+   96,
+   129
+  ],
+  [
+   129,
+   207
+  ],
+  [
+   207,
+   252
+  ],
+  [
+   252,
+   303
+  ],
+  [
+   303,
+   366
+  ],
+  [
+   366,
+   468
+  ],
+  [
+   468,
+   600
+  ]
+ ]
+}
