@@ -505,6 +505,11 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   réseau de l'environnement (proxy, hôte `api.kie.ai`) + `KIE_API_KEY=proxy-injected` dans `.env.local`. Sans
   `NODE_USE_ENV_PROXY=1`, le `fetch` de Node ne passe pas par le proxy → Kie.ai répond « Unauthorized ». Image Nano Banana = 4 crédits.
   Guide débutant + analyse de sécurité : `outils-gratos/HELIOSGEN.md`. L'ordinateur de l'utilisateur n'était pas relié (Remote Control).
+- **Hermes Agent** (19/12, l'outil « en H » de gratos.app : NousResearch/hermes-agent, MIT) : agent comme Claude Code, branchable sur
+  FreeLLMAPI (`provider: custom`, `base_url: http://localhost:3001/v1`, `model: auto`) pour servir d'ouvrier gratuit
+  (`hermes chat -q "…" --oneshot`). Cloné en lecture seule dans `/home/user/nousresearch/hermes-agent` ; installation (uv, Python 3.14)
+  refusée par la vérification automatique le 19/12 → attendre l'accord explicite de l'utilisateur. Projets vidéo libres :
+  `outils-gratos/VIDEO-ET-AGENTS.md`.
 
 ## Pub « organiseur de console » (18/12, demande : pub sans / avec le produit, pièces qui tombent) — `pub-organiseur-auto/`
 - Produit de l'utilisateur (photo `public/img/produit.jpg`) : accoudoir matelassé noir à passepoil rouge, double porte-gobelet,
