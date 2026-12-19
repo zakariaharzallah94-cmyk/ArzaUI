@@ -17,6 +17,8 @@ assert len(lignes) == len(PLANS), "il faut une phrase par plan (9)"
 model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
 sr = model.tts_model.sample_rate
 tmp = tempfile.mkdtemp()
+cache = f"/home/user/voix/cache/{v['nom']}"
+os.makedirs(cache, exist_ok=True)
 
 
 def dire(texte, chemin):
@@ -35,8 +37,10 @@ def duree(f):
 
 entrees, filtres = [], []
 for i, (texte, (a, b)) in enumerate(zip(lignes, PLANS)):
-    brut, net = f"{tmp}/{i}.wav", f"{tmp}/{i}n.wav"
-    dire(texte, brut)
+    brut, net = f"{cache}/{i}.wav", f"{tmp}/{i}n.wav"
+    if not os.path.exists(brut) or open(brut + ".txt").read() != texte:  # ne refait que les phrases changées
+        dire(texte, brut)
+        open(brut + ".txt", "w").write(texte)
     coupe = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", brut, "-af", coupe, net], check=True)
     place = (b - a) / FPS - 0.12
