@@ -2,6 +2,7 @@
 # Usage : /home/user/voix/venv/bin/python voix.py N   → public/voix/<nom>.wav (variante N de src/variantes.json)
 import json, os, subprocess, sys, tempfile
 import soundfile as sf
+import torch
 from voxcpm import VoxCPM
 
 FPS = 30
@@ -19,11 +20,12 @@ tmp = tempfile.mkdtemp()
 
 
 def dire(texte, chemin):
-    if os.path.exists(REF):
-        wav = model.generate(text="(fast, energetic)" + texte, reference_wav_path=REF, cfg_value=2.0, inference_timesteps=10, seed=7)
-    else:
-        wav = model.generate(text=VOIX + texte, cfg_value=2.0, inference_timesteps=10, seed=7)
-        sf.write(REF, wav, sr)
+    torch.manual_seed(7)
+    if not os.path.exists(REF):
+        phrase = "Salut ! Je te montre un petit accessoire pour ta voiture. Franchement, il change tout au quotidien."
+        sf.write(REF, model.generate(text=VOIX + phrase, cfg_value=2.0, inference_timesteps=10), sr)
+        torch.manual_seed(7)
+    wav = model.generate(text="(fast, energetic)" + texte, reference_wav_path=REF, cfg_value=2.0, inference_timesteps=10)
     sf.write(chemin, wav, sr)
 
 
