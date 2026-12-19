@@ -1,0 +1,172 @@
+[
+  {
+    "nom": "pieces-qui-tombent",
+    "probleme": [
+      { "img": "p1.jpg", "texte": ["TES PIÈCES", "*TOMBENT* ENCORE ?"] },
+      { "img": "p2.jpg", "texte": ["TON *TÉLÉPHONE*", "AUSSI…"] },
+      { "img": "p3.jpg", "texte": ["ET LÀ, C'EST", "LA *GALÈRE* 😩"] },
+      { "img": "p4.jpg", "texte": ["*PERDU*", "SOUS LE SIÈGE"] }
+    ],
+    "solution": "LA *SOLUTION*",
+    "sous": "L'organiseur de console premium",
+    "poche": ["FINI LE *TROU*", "SOUS LE SIÈGE"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "DIRECT DANS LA *POCHE*"],
+    "portee": ["TOUT À PORTÉE", "DE *MAIN*"],
+    "fin": ["CLASSE.", "PRATIQUE.", "*PREMIUM.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "pov-telephone",
+    "probleme": [
+      { "img": "p2.jpg", "texte": ["POV : TON *TÉLÉPHONE*", "GLISSE…"] },
+      { "img": "p4.jpg", "texte": ["ET FINIT", "*SOUS* LE SIÈGE"] },
+      { "img": "p3.jpg", "texte": ["EN PLEINE", "*ROUTE* 😩"] },
+      { "img": "p1.jpg", "texte": ["SANS PARLER", "DES *PIÈCES*"] }
+    ],
+    "solution": "IL TE FAUT *ÇA*",
+    "sous": "L'organiseur qui bouche le trou",
+    "poche": ["LE *TROU* ?", "BOUCHÉ."],
+    "etiquette": "PLUS RIEN NE GLISSE DESSOUS",
+    "tombe": ["ÇA GLISSE ?", "ÇA ATTERRIT *ICI*"],
+    "portee": ["TÉLÉPHONE, CAFÉ,", "*MOUCHOIRS*"],
+    "fin": ["RANGÉ.", "PROPRE.", "*ENFIN.*"],
+    "cta": "DISPO 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "trou-relou",
+    "probleme": [
+      { "img": "p4.jpg", "texte": ["LE TROU LE PLUS", "*RELOU* DE TA VOITURE"] },
+      { "img": "p1.jpg", "texte": ["IL AVALE", "TES *PIÈCES*"] },
+      { "img": "p2.jpg", "texte": ["TON *TÉLÉPHONE*", "AUSSI"] },
+      { "img": "p3.jpg", "texte": ["ET TOI, TU", "*GALÈRES*"] }
+    ],
+    "solution": "ON LE *BOUCHE*",
+    "sous": "L'organiseur de console premium",
+    "poche": ["PLUS DE *TROU*", "PLUS DE GALÈRE"],
+    "etiquette": "LA POCHE COMBLE L'ESPACE",
+    "tombe": ["CE QUI TOMBE", "RESTE *VISIBLE*"],
+    "portee": ["TOUT EST", "À *PORTÉE*"],
+    "fin": ["SIMPLE.", "RANGÉ.", "*CLASSE.*"],
+    "cta": "LIEN EN BIO 👉 COMMANDE"
+  },
+  {
+    "nom": "conduis-enerve",
+    "probleme": [
+      { "img": "p3.jpg", "texte": ["TU CONDUIS", "*ÉNERVÉ* ?"] },
+      { "img": "p1.jpg", "texte": ["LES *PIÈCES*", "QUI TOMBENT"] },
+      { "img": "p2.jpg", "texte": ["LE *TÉLÉPHONE*", "QUI GLISSE"] },
+      { "img": "p4.jpg", "texte": ["ET TOUT FINIT", "*PERDU*"] }
+    ],
+    "solution": "IL Y A *MIEUX*",
+    "sous": "L'organiseur de console premium",
+    "poche": ["L'ESPACE", "EST *COMBLÉ*"],
+    "etiquette": "RIEN NE PASSE EN DESSOUS",
+    "tombe": ["UN OBJET TOMBE ?", "IL RESTE *LÀ*"],
+    "portee": ["4 RANGEMENTS", "EN *UN*"],
+    "fin": ["CONDUIS", "*ZEN.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "avant-apres",
+    "probleme": [
+      { "img": "p1.jpg", "texte": ["AVANT :", "*PIÈCES* PARTOUT"] },
+      { "img": "p2.jpg", "texte": ["TÉLÉPHONE", "*INTROUVABLE*"] },
+      { "img": "p3.jpg", "texte": ["TU *FOUILLES*", "EN ROULANT"] },
+      { "img": "p4.jpg", "texte": ["TOUT", "*SOUS* LE SIÈGE"] }
+    ],
+    "solution": "*APRÈS* 👇",
+    "sous": "L'organiseur de console premium",
+    "poche": ["LE *VIDE*", "EST COMBLÉ"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "DANS LA *POCHE*"],
+    "portee": ["CHAQUE CHOSE", "À SA *PLACE*"],
+    "fin": ["AVANT ❌", "APRÈS *✅*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "idee-cadeau",
+    "probleme": [
+      { "img": "p3.jpg", "texte": ["IDÉE *CADEAU* 🎁", "POUR UN CONDUCTEUR"] },
+      { "img": "p1.jpg", "texte": ["IL PERD SES", "*PIÈCES* ?"] },
+      { "img": "p2.jpg", "texte": ["SON *TÉLÉPHONE*", "GLISSE ?"] },
+      { "img": "p4.jpg", "texte": ["TOUT FINIT", "*SOUS* LE SIÈGE ?"] }
+    ],
+    "solution": "LE *CADEAU* UTILE",
+    "sous": "L'organiseur de console premium",
+    "poche": ["IL BOUCHE", "LE *TROU*"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "DANS LA *POCHE*"],
+    "portee": ["TOUT À PORTÉE", "DE *MAIN*"],
+    "fin": ["UTILE.", "CLASSE.", "*À OFFRIR.*"],
+    "cta": "OFFRE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "voiture-merite-mieux",
+    "probleme": [
+      { "img": "p4.jpg", "texte": ["TA VOITURE", "MÉRITE *MIEUX*"] },
+      { "img": "p3.jpg", "texte": ["QUE CE", "*BAZAR*"] },
+      { "img": "p1.jpg", "texte": ["DES *PIÈCES*", "PARTOUT"] },
+      { "img": "p2.jpg", "texte": ["UN *TÉLÉPHONE*", "QUI GLISSE"] }
+    ],
+    "solution": "PLACE AU *STYLE*",
+    "sous": "Matelassé noir, passepoil rouge",
+    "poche": ["BEAU", "ET *PRATIQUE*"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "DANS LA *POCHE*"],
+    "portee": ["CHAQUE CHOSE", "À SA *PLACE*"],
+    "fin": ["ÉLÉGANT.", "PRATIQUE.", "*PREMIUM.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "chauffeur-vtc",
+    "probleme": [
+      { "img": "p2.jpg", "texte": ["TU FAIS", "DU *VTC* ?"] },
+      { "img": "p1.jpg", "texte": ["LA *MONNAIE*", "QUI TOMBE"] },
+      { "img": "p3.jpg", "texte": ["LE *GPS*", "INTROUVABLE"] },
+      { "img": "p4.jpg", "texte": ["ET TOUT FINIT", "*SOUS* LE SIÈGE"] }
+    ],
+    "solution": "TON *COPILOTE*",
+    "sous": "Support téléphone et rangements",
+    "poche": ["PLUS DE", "*TROU*"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["UNE PIÈCE TOMBE ?", "DANS LA *POCHE*"],
+    "portee": ["TÉLÉPHONE", "TOUJOURS *VISIBLE*"],
+    "fin": ["PRO.", "PRATIQUE.", "*PROPRE.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "quatre-en-un",
+    "probleme": [
+      { "img": "p1.jpg", "texte": ["TES *PIÈCES* ?", "PAR TERRE"] },
+      { "img": "p2.jpg", "texte": ["TON *TÉLÉPHONE* ?", "SUR LE SIÈGE"] },
+      { "img": "p3.jpg", "texte": ["TON CAFÉ ?", "*NULLE* PART"] },
+      { "img": "p4.jpg", "texte": ["LE RESTE ?", "*PERDU*"] }
+    ],
+    "solution": "*4* EN 1",
+    "sous": "Téléphone, gobelets, mouchoirs, poche",
+    "poche": ["UNE *POCHE*", "ANTI-CHUTE"],
+    "etiquette": "ELLE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "ÇA RESTE *LÀ*"],
+    "portee": ["SUPPORT, GOBELETS,", "*MOUCHOIRS*"],
+    "fin": ["4 EN 1.", "*PREMIUM.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  },
+  {
+    "nom": "stop-trou-noir",
+    "probleme": [
+      { "img": "p4.jpg", "texte": ["*STOP*", "AU TROU NOIR"] },
+      { "img": "p2.jpg", "texte": ["QUI AVALE", "TON *TÉLÉPHONE*"] },
+      { "img": "p1.jpg", "texte": ["ET TES", "*PIÈCES*"] },
+      { "img": "p3.jpg", "texte": ["TU *GALÈRES*", "À CHAQUE FOIS"] }
+    ],
+    "solution": "*ADIEU* LE TROU",
+    "sous": "L'organiseur de console premium",
+    "poche": ["IL *COMBLE*", "L'ESPACE"],
+    "etiquette": "LA POCHE BOUCHE L'ESPACE",
+    "tombe": ["ÇA TOMBE ?", "ÇA RESTE *LÀ*"],
+    "portee": ["TOUT À PORTÉE", "DE *MAIN*"],
+    "fin": ["CLASSE.", "PRATIQUE.", "*PREMIUM.*"],
+    "cta": "COMMANDE-LE 👉 LIEN EN BIO"
+  }
+]

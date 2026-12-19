@@ -12,3 +12,8 @@ description: Pub vidéo verticale d'un produit e-commerce de l'utilisateur à pa
 5. Pas de faux avis, de faux stock ni de chiffre inventé ; crash test `tools/audit-retention.py` avant l'envoi.
 
 Exemple complet : `references/organiseur-auto.md`.
+
+## Une pub par jour (organiseur auto, 19/12)
+- `pub-organiseur-auto/pub-du-jour.sh` rend la prochaine variante non faite de `src/variantes.json` (ou `./pub-du-jour.sh N`) dans `out/pubs/` en ~1 min.
+- Une variante = textes (`*mot*` = pastille rouge), ordre des 4 plans « sans » (p1–p4), titre de révélation, appel à l'action ; montage et son identiques. Le titre rétrécit seul si la ligne est longue.
+- Quand la liste est épuisée : écrire 10 nouvelles variantes (angles différents, aucune promesse ni chiffre inventé), contrôler une planche de 6 images.

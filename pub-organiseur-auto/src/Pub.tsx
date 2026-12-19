@@ -10,7 +10,7 @@ export const W = 1080;
 export const H = 1920;
 export const DUREE = 570;
 
-const ROUGE = '#E0312B';
+let ROUGE = '#E0312B';
 const TITRE = 'MB';
 const TEXTE = 'TTS';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -55,8 +55,9 @@ const Titre: React.FC<{ lignes: Mot[][]; y?: number; taille?: number; pas?: numb
 }) => {
   const f = useCurrentFrame();
   let i = 0;
+  const n = Math.max(...lignes.map((l) => l.map((m) => m.t).join(' ').length));
   return (
-    <div style={{ position: 'absolute', top: y, left: 48, right: 48, fontFamily: TITRE, fontSize: taille, lineHeight: 1.1, color: 'white' }}>
+    <div style={{ position: 'absolute', top: y, left: 48, right: 48, fontFamily: TITRE, fontSize: Math.min(taille, Math.floor(1640 / n)), lineHeight: 1.1, color: 'white' }}>
       {lignes.map((l, li) => (
         <div key={li} style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 0.25em', marginTop: li ? 12 : 0 }}>
           {l.map((m, mi) => {
@@ -148,7 +149,7 @@ const Etiquette: React.FC<{ x: number; y: number; t: string; at: number; o?: num
 };
 
 // Révélation : fond studio blanc qui s'ouvre en cercle, le produit arrive en rebond.
-const Revelation: React.FC = () => {
+const Revelation: React.FC<{ titre: string; sous: string }> = ({ titre, sous }) => {
   const f = useCurrentFrame();
   const r = interpolate(f, [0, 10], [0, 125], { ...clamp, easing: Easing.out(Easing.cubic) });
   const p = pop(f - 5);
@@ -161,20 +162,20 @@ const Revelation: React.FC = () => {
         style={{ position: 'absolute', left: 70, top: 770, width: 940, mixBlendMode: 'multiply', transform: `translateY(${flotte}px) scale(${0.55 + 0.45 * p}) rotate(${(1 - p) * -9}deg)` }}
       />
       <Sequence from={4} layout="none">
-        <Titre lignes={[L('LA *SOLUTION*')]} y={380} taille={104} sombre />
+        <Titre lignes={[L(titre)]} y={380} taille={104} sombre />
       </Sequence>
       <Sequence from={16} layout="none">
-        <SousTitre />
+        <SousTitre t={sous} />
       </Sequence>
     </AbsoluteFill>
   );
 };
 
-const SousTitre: React.FC = () => {
+const SousTitre: React.FC<{ t: string }> = ({ t }) => {
   const p = doux(useCurrentFrame(), 10);
   return (
     <div style={{ position: 'absolute', top: 540, left: 0, right: 0, textAlign: 'center', fontFamily: TEXTE, fontSize: 46, color: '#3a3a3a', opacity: p, transform: `translateY(${(1 - p) * 20}px)`, letterSpacing: 1 }}>
-      L'organiseur de console premium
+      {t}
     </div>
   );
 };
@@ -230,7 +231,7 @@ const Point: React.FC<{ x: number; y: number; at: number; o: number }> = ({ x, y
   );
 };
 
-const AppelAction: React.FC = () => {
+const AppelAction: React.FC<{ t: string }> = ({ t }) => {
   const f = useCurrentFrame();
   const p = pop(f);
   const pulse = 1 + 0.035 * Math.sin(f / 4.5);
@@ -243,7 +244,7 @@ const AppelAction: React.FC = () => {
           background: ROUGE, padding: '22px 46px 26px', borderRadius: 999, boxShadow: '0 16px 40px rgba(224,49,43,0.45), 0 10px 26px rgba(0,0,0,0.5)',
         }}
       >
-        COMMANDE-LE 👉 LIEN EN BIO
+        {t}
         <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${reflet}%`, width: '22%', background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.45), rgba(255,255,255,0))', transform: 'skewX(-20deg)' }} />
       </div>
     </div>
@@ -272,63 +273,71 @@ const Plan: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a
   </Sequence>
 );
 
-export const Pub: React.FC = () => (
-  <AbsoluteFill style={{ background: '#000' }}>
-    <Polices>
-      {/* Sans le produit */}
-      <Plan a={0} b={48}>
-        <Photo src="p1.jpg" dur={48} z={[1.1, 1.24]} o={[50, 44]} triste tremble={5} lum={1.15}>
-          <Cercle x={541} y={843} r={62} at={6} />
-        </Photo>
-        <Titre lignes={[L('TES PIÈCES'), L('*TOMBENT* ENCORE ?')]} debut={-9} pas={2} />
-      </Plan>
-      <Plan a={48} b={96}>
-        <Photo src="p2.jpg" dur={48} z={[1.06, 1.15]} o={[45, 55]} triste tremble={6} lum={1.2} />
-        <Titre lignes={[L('TON *TÉLÉPHONE*'), L('AUSSI…')]} />
-      </Plan>
-      <Plan a={96} b={150}>
-        <Photo src="p3.jpg" dur={54} z={[1.04, 1.13]} o={[58, 45]} triste tremble={7} lum={1.12} />
-        <Titre lignes={[L("ET LÀ, C'EST"), L('LA *GALÈRE* 😩')]} />
-      </Plan>
-      <Plan a={150} b={214}>
-        <Photo src="p4.jpg" dur={64} z={[1.05, 1.26]} o={[42, 52]} triste tremble={4} lum={1.5} />
-        <Titre lignes={[L('*PERDU*'), L('SOUS LE SIÈGE')]} />
-      </Plan>
-      <Plan a={0} b={204}>
-        <Badge debut={-12} />
-      </Plan>
-      {/* Avec le produit */}
-      <Plan a={204} b={264}>
-        <Revelation />
-      </Plan>
-      <Plan a={258} b={306}>
-        <Photo src="s1.jpg" dur={48} z={[1.03, 1.1]} o={[40, 58]}>
-          <Fleche d={[250, 1330, 250, 1150, 440, 1110]} at={8} />
-        </Photo>
-        <Titre lignes={[L('FINI LE *TROU*'), L('SOUS LE SIÈGE')]} />
-        <Etiquette x={300} y={1400} t="LA POCHE BOUCHE L'ESPACE" at={14} />
-      </Plan>
-      <Plan a={306} b={363}>
-        <Photo src="s2.jpg" dur={57} z={[1.04, 1.12]} o={[38, 56]}>
-          <Fleche d={[355, 1015, 250, 1090, 400, 1150]} at={8} dur={10} />
-        </Photo>
-        <Titre lignes={[L('ÇA TOMBE ?'), L('DIRECT DANS LA *POCHE*')]} pas={4} taille={86} />
-      </Plan>
-      <Plan a={363} b={456}>
-        <Visite />
-        <Titre lignes={[L('TOUT À PORTÉE'), L('DE *MAIN*')]} />
-      </Plan>
-      <Plan a={456} b={DUREE}>
-        <Photo src="s4.jpg" dur={DUREE - 456} z={[1.02, 1.1]} o={[40, 70]} lum={1.3} />
-        <Titre lignes={[L('CLASSE.'), L('PRATIQUE.'), L('*PREMIUM.*')]} pas={7} y={300} />
-        <Sequence from={40} layout="none">
-          <AppelAction />
-        </Sequence>
-      </Plan>
-      <Plan a={204} b={DUREE}>
-        <Badge avec />
-      </Plan>
-    </Polices>
-    <Audio src={staticFile('mix.wav')} />
-  </AbsoluteFill>
-);
+// Une variante = les textes et l'ordre des 4 plans « sans » ; le montage et le son restent identiques (src/variantes.json).
+export type Variante = {
+  nom: string; probleme: { img: string; texte: string[] }[]; solution: string; sous: string; poche: string[]; etiquette: string;
+  tombe: string[]; portee: string[]; fin: string[]; cta: string; accent?: string;
+};
+const REGLAGE: Record<string, { o: [number, number]; tremble: number; lum: number }> = {
+  'p1.jpg': { o: [50, 44], tremble: 5, lum: 1.15 }, 'p2.jpg': { o: [45, 55], tremble: 6, lum: 1.2 },
+  'p3.jpg': { o: [58, 45], tremble: 7, lum: 1.12 }, 'p4.jpg': { o: [42, 52], tremble: 4, lum: 1.5 },
+};
+const CRENEAUX: { a: number; b: number; z: [number, number] }[] = [
+  { a: 0, b: 48, z: [1.1, 1.24] }, { a: 48, b: 96, z: [1.06, 1.15] }, { a: 96, b: 150, z: [1.04, 1.13] }, { a: 150, b: 214, z: [1.05, 1.26] },
+];
+
+export const Pub: React.FC<Variante> = (v) => {
+  ROUGE = v.accent ?? '#E0312B';
+  return (
+    <AbsoluteFill style={{ background: '#000' }}>
+      <Polices>
+        {v.probleme.slice(0, 4).map((p, k) => {
+          const { a, b, z } = CRENEAUX[k];
+          const r = REGLAGE[p.img] ?? { o: [50, 50], tremble: 5, lum: 1.15 };
+          return (
+            <Plan key={k} a={a} b={b}>
+              <Photo src={p.img} dur={b - a} z={z} o={r.o} triste tremble={r.tremble} lum={r.lum}>
+                {p.img === 'p1.jpg' && <Cercle x={541} y={843} r={62} at={6} />}
+              </Photo>
+              <Titre lignes={p.texte.map(L)} {...(k === 0 ? { debut: -9, pas: 2 } : {})} />
+            </Plan>
+          );
+        })}
+        <Plan a={0} b={204}>
+          <Badge debut={-12} />
+        </Plan>
+        <Plan a={204} b={264}>
+          <Revelation titre={v.solution} sous={v.sous} />
+        </Plan>
+        <Plan a={258} b={306}>
+          <Photo src="s1.jpg" dur={48} z={[1.03, 1.1]} o={[40, 58]}>
+            <Fleche d={[250, 1330, 250, 1150, 440, 1110]} at={8} />
+          </Photo>
+          <Titre lignes={v.poche.map(L)} />
+          <Etiquette x={300} y={1400} t={v.etiquette} at={14} />
+        </Plan>
+        <Plan a={306} b={363}>
+          <Photo src="s2.jpg" dur={57} z={[1.04, 1.12]} o={[38, 56]}>
+            <Fleche d={[355, 1015, 250, 1090, 400, 1150]} at={8} dur={10} />
+          </Photo>
+          <Titre lignes={v.tombe.map(L)} pas={4} taille={86} />
+        </Plan>
+        <Plan a={363} b={456}>
+          <Visite />
+          <Titre lignes={v.portee.map(L)} />
+        </Plan>
+        <Plan a={456} b={DUREE}>
+          <Photo src="s4.jpg" dur={DUREE - 456} z={[1.02, 1.1]} o={[40, 70]} lum={1.3} />
+          <Titre lignes={v.fin.map(L)} pas={7} y={300} />
+          <Sequence from={40} layout="none">
+            <AppelAction t={v.cta} />
+          </Sequence>
+        </Plan>
+        <Plan a={204} b={DUREE}>
+          <Badge avec />
+        </Plan>
+      </Polices>
+      <Audio src={staticFile('mix.wav')} />
+    </AbsoluteFill>
+  );
+};
