@@ -507,8 +507,9 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   Guide débutant + analyse de sécurité : `outils-gratos/HELIOSGEN.md`. L'ordinateur de l'utilisateur n'était pas relié (Remote Control).
 - **Hermes Agent** (19/12, l'outil « en H » de gratos.app : NousResearch/hermes-agent, MIT) : agent comme Claude Code, branchable sur
   FreeLLMAPI (`provider: custom`, `base_url: http://localhost:3001/v1`, `model: auto`) pour servir d'ouvrier gratuit
-  (`hermes chat -q "…" --oneshot`). Cloné en lecture seule dans `/home/user/nousresearch/hermes-agent` ; installation (uv, Python 3.14)
-  refusée par la vérification automatique le 19/12 → attendre l'accord explicite de l'utilisateur. Projets vidéo libres :
+  (`hermes chat -q "…" --oneshot`). Cloné dans `/home/user/nousresearch/hermes-agent`, installé (accord de l'utilisateur, 19/12) dans
+  `/home/user/nousresearch/hermes-venv` (`bin/hermes`, Python 3.14, 166 Mo). FreeLLMAPI pas encore lancé : chaque installation
+  d'agent ou de passerelle passe par l'accord explicite de l'utilisateur (vérification automatique « Undermining Oversight »). Projets vidéo libres :
   `outils-gratos/VIDEO-ET-AGENTS.md`.
 
 ## Pub « organiseur de console » (18/12, demande : pub sans / avec le produit, pièces qui tombent) — `pub-organiseur-auto/`
