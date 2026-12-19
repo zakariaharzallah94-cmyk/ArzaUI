@@ -509,8 +509,10 @@ Bilan tiré des vidéos déjà faites (conformisme → effet Mandela) : voir « 
   FreeLLMAPI (`provider: custom`, `base_url: http://localhost:3001/v1`, `model: auto`) pour servir d'ouvrier gratuit
   (`hermes chat -q "…" --oneshot`). Cloné dans `/home/user/nousresearch/hermes-agent`, installé (accord de l'utilisateur, 19/12) dans
   `/home/user/nousresearch/hermes-venv` (`bin/hermes`, Python 3.14, 166 Mo). FreeLLMAPI lancé (`freellmapi/install.sh`, accord de l'utilisateur)
-  et Hermes réglé dessus (`~/.hermes/config.yaml`, clé dans `~/.hermes/.env`). Sans clé, aucun modèle gratuit ne gère les outils
-  (HTTP 422) → Hermes ne peut pas agir ; `auto` n'a que 26 k de contexte (trop court). Clé Gemini refusée par l'utilisateur
+  et Hermes réglé dessus (`~/.hermes/config.yaml`, clé dans `~/.hermes/.env`). **Marche sans clé (19/12)** :
+  modèle `nvidia/nemotron-3-ultra-550b-a55b:free` (passerelle Kilo, sans clé, appels d'outils OK, `context_length` 200000) ;
+  `auto` (26 k) et `qwen3.8-flash-next` (pas d'outils, HTTP 422) ne vont pas. Kilo refuse une fausse clé : passer par FreeLLMAPI
+  (qui n'en envoie pas). Serveur arrêté → `bash freellmapi/install.sh --apply`. Test : Hermes a créé puis relu un fichier. Clé Gemini refusée par l'utilisateur
   le 19/12 : ne pas la redemander. Chaque installation d'agent passe par son accord explicite (« Undermining Oversight »). Projets vidéo libres :
   `outils-gratos/VIDEO-ET-AGENTS.md`.
 
