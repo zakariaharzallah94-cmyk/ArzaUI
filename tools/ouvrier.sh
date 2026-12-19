@@ -14,7 +14,7 @@ if [ "$(up)" != 200 ]; then
   for i in $(seq 1 30); do sleep 2; [ "$(up)" = 200 ] && break; done
   [ "$(up)" = 200 ] || { echo "ÉCHEC : FreeLLMAPI ne démarre pas (voir $GW/data/server.log)"; exit 1; }
 fi
-MODELES=${MODEL:-"nvidia/nemotron-3-ultra-550b-a55b:free nvidia/nemotron-3.5-lightning:free openrouter/free"}
+MODELES=${MODEL:-"nvidia/nemotron-3.5-lightning:free nvidia/nemotron-3-ultra-550b-a55b:free openrouter/free"}
 for M in $MODELES; do
   echo "== modèle $M — $(date +%T)" >>"$LOG"
   timeout "$DUREE" "$HERMES" chat -Q --in "$DIR" -m "$M" --max-turns "$TOURS" -q "$CONSIGNE" >>"$LOG" 2>&1

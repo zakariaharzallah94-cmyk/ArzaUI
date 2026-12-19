@@ -6,7 +6,7 @@ description: Faire faire une tâche simple et bien définie par l'agent gratuit 
 # Déléguer à l'ouvrier gratuit
 
 Commande : `tools/ouvrier.sh -C <dossier> [-t secondes] "consigne précise"` — démarre FreeLLMAPI si besoin, essaie
-`nemotron-3-ultra` puis `nemotron-3.5-lightning` puis `openrouter/free`, garde le journal complet dans `~/.hermes/ouvrier-logs/`
+`nemotron-3.5-lightning` puis `nemotron-3-ultra` puis `openrouter/free`, garde le journal complet dans `~/.hermes/ouvrier-logs/`
 et n'affiche que la fin de la réponse + les fichiers modifiés (ne jamais recopier le journal entier : ça coûterait des tokens).
 
 ## À déléguer
@@ -25,3 +25,7 @@ et n'affiche que la fin de la réponse + les fichiers modifiés (ne jamais recop
 
 Limites : modèles gratuits plus lents et moins fiables que Claude, environ 200 requêtes par heure sans clé (passerelle Kilo),
 le gros modèle peut être en panne (HTTP 400) : le script passe alors au suivant.
+
+Comparatif du 19/12 (même tâche vérifiée, Hermes) : Nemotron 3.5 Lightning juste en 25 s ; Nemotron 3 Ultra en panne (HTTP 400 chez Kilo) ;
+Qwen 3.8 27B, Qwen 3.5 397B et gpt-oss-120b (OVH) bloqués par leur limite gratuite. Hermes reste l'agent libre le plus suivi
+(274 k étoiles, devant OpenCode 234 k et Codex 139 k) : changer d'agent ne donnerait pas un meilleur modèle gratuit.
