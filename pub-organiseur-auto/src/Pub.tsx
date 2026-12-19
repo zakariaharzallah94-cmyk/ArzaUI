@@ -276,7 +276,7 @@ const Plan: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a
 // Une variante = les textes et l'ordre des 4 plans « sans » ; le montage et le son restent identiques (src/variantes.json).
 export type Variante = {
   nom: string; probleme: { img: string; texte: string[] }[]; solution: string; sous: string; poche: string[]; etiquette: string;
-  tombe: string[]; portee: string[]; fin: string[]; cta: string; accent?: string;
+  tombe: string[]; portee: string[]; fin: string[]; cta: string; accent?: string; voix?: string[]; audio?: string;
 };
 const REGLAGE: Record<string, { o: [number, number]; tremble: number; lum: number }> = {
   'p1.jpg': { o: [50, 44], tremble: 5, lum: 1.15 }, 'p2.jpg': { o: [45, 55], tremble: 6, lum: 1.2 },
@@ -337,7 +337,7 @@ export const Pub: React.FC<Variante> = (v) => {
           <Badge avec />
         </Plan>
       </Polices>
-      <Audio src={staticFile('mix.wav')} />
+      <Audio src={staticFile(v.audio ?? 'mix.wav')} />
     </AbsoluteFill>
   );
 };

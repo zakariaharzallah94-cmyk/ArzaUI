@@ -13,7 +13,7 @@ if [ -z "$I" ]; then
   [ -n "$I" ] || { echo "Les $N variantes sont faites : ajoute-en dans src/variantes.json."; exit 1; }
 fi
 PROPS=$(mktemp --suffix=.json)
-NOM=$(node -e "const v=require('./src/variantes.json')[$I-1]; require('fs').writeFileSync('$PROPS', JSON.stringify(v)); console.log(v.nom)")
+NOM=$(node -e "const fs=require('fs'); const v=require('./src/variantes.json')[$I-1]; if (v.voix && !fs.existsSync('public/voix/'+v.nom+'.wav')) require('child_process').execSync('/home/user/voix/venv/bin/python voix.py $I', {stdio: 'inherit'}); if (fs.existsSync('public/voix/'+v.nom+'.wav')) v.audio='voix/'+v.nom+'.wav'; fs.writeFileSync('$PROPS', JSON.stringify(v)); console.log(v.nom)" | tail -1)
 SORTIE=out/pubs/$(date +%F)-v$(printf %02d "$I")-$NOM.mp4
 npx remotion render src/index.ts PubOrganiseur "$SORTIE" --props="$PROPS" --crf=18 --concurrency=4 \
   --browser-executable=/opt/pw-browsers/chromium_headless_shell --log=error
