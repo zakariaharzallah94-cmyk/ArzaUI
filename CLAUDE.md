@@ -68,6 +68,9 @@
   (qui n'en envoie pas). Serveur arrêté → `bash freellmapi/install.sh --apply`. Test : Hermes a créé puis relu un fichier. Clé Gemini refusée par l'utilisateur
   le 19/12 : ne pas la redemander. Chaque installation d'agent passe par son accord explicite (« Undermining Oversight »). Projets vidéo libres :
   `outils-gratos/VIDEO-ET-AGENTS.md`.
+- **9router** (20/12, decolua/9router, MIT) : routeur d'IA à bascule automatique, installé hors dépôt dans `/home/user/9router`,
+  relancé et branché sur FreeLLMAPI par `bash tools/9router.sh` (modèle `free/nvidia/nemotron-3.5-lightning:free`). Ses modèles
+  gratuits intégrés (OpenCode Free) répondaient « Model is unavailable » le 20/12. Il ne peut pas faire basculer cette session cloud.
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
