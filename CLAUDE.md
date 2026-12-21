@@ -24,8 +24,8 @@
   (relit la planche d'images et liste les défauts avec corrections). Toujours faire critiquer la planche avant le rendu.
 
 ## SaaS « Aplomb », ex-« Devis Express » (16/12) — dépôt `zakariaharzallah94-cmyk/devis-artisans`, branche `claude/premium-tous-metiers`
-- **Nouveau nom (21/12, « un truc un peu plus pro »)** : **Aplomb**, logo fil à plomb (`components/Logo.tsx`). Commit d8a4462 sur la branche, aperçu à jour ;
-  la **production porte encore « Devis Express »** (attend l'accord pour `main`). Libres le 21/12 : `aplomb-devis.fr` et `.com` ; `aplomb.app` / `.pro` pris.
+- **Nouveau nom (21/12, « un truc un peu plus pro »)** : **Aplomb**, logo fil à plomb (`components/Logo.tsx`). **En production** depuis le 21/12 (accord de
+  l'utilisateur, d8a4462 sur `main`), avec le robot de relance (n'envoie rien sans les clés Brevo) ; l'adresse reste devis-express-phi.vercel.app. Libres le 21/12 : `aplomb-devis.fr` et `.com` ; `aplomb.app` / `.pro` pris.
   Aucun logiciel de devis de ce nom trouvé sur le web, mais la marque n'a pas été vérifiée à l'INPI.
 - Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
   abonnement Stripe (essai 14 j sans carte, puis 19,99 €/mois ; variables dans `.env.example`), vrai PDF (@react-pdf/renderer).
@@ -48,8 +48,8 @@
   E-mails de confirmation = SMTP de Supabase (limité à quelques envois/heure) : brancher un vrai SMTP avant les vrais clients.
 - **Robot de relance (21/12)** : e-mail du client + interrupteur et rythme (1/3/7/14 j, 5 max) sur le devis ; `/api/relances` chaque matin
   (Vercel Cron, `vercel.json`, `CRON_SECRET` posé en prod) renvoie le PDF par Brevo (`BREVO_API_KEY`, `RELANCE_EXPEDITEUR` à ajouter
-  par l'utilisateur) ; colonnes `relance_nb/derniere/stop` (migration `robot_relance`). Commit 86b1c21 sur la branche ; push sur `main`
-  refusé par le classifieur → attendre l'accord de l'utilisateur pour la production.
+  par l'utilisateur) ; colonnes `relance_nb/derniere/stop` (migration `robot_relance`). En production depuis le 21/12 ; test d'envoi réel à faire
+  quand les clés Brevo seront posées, et ne pas le montrer dans les pubs avant.
 
 ## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
 - Remotion 2D pur (DOM + SVG, pas de 3D WebGL) : 1080×1920, 60 i/s, 900 images, 120 BPM (un temps = 30 images). Rendu ~3 min
