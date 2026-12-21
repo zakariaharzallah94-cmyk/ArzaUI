@@ -41,6 +41,14 @@ function lignesDemo(metier: string, description: string, local: string): LigneSa
   const l = (d: string, quantite: number, unite: string, prix_unitaire: number): LigneSaisie => ({ description: d, quantite, unite, prix_unitaire, taux_tva: tva });
   if (f === "auto") return [l(`Pièces : ${titre(description)}`, 1, "u", 290), l("Ingrédients et consommables", 1, "forfait", 65), l("Main-d'œuvre atelier", 3.5, "h", 58)];
   if (f === "services") return [l(titre(description), 1, "forfait", 180), l("Main-d'œuvre", 2, "h", 42), l("Déplacement", 1, "forfait", 25)];
+  if (/chauffe-eau/i.test(description))
+    return [
+      l("Chauffe-eau électrique 200 L", 1, "u", 489),
+      l("Groupe de sécurité et raccords", 1, "forfait", 68),
+      l("Main-d'œuvre", 3, "h", 48),
+      l("Dépose et évacuation de l'ancien appareil", 1, "forfait", 45),
+      l("Déplacement", 1, "forfait", 35),
+    ];
   return [
     l(`Fournitures : ${titre(description)}`, 1, "forfait", 260),
     l("Main-d'œuvre", 3, "h", 48),

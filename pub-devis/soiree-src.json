@@ -1,0 +1,22 @@
+{
+ "nom": "devis-soiree",
+ "sortie": "soiree",
+ "vitesse": {"A": 0.97, "B": 1.03},
+ "pause": 0.2,
+ "debut": 0.95,
+ "fin": 2.0,
+ "lignes": [
+  ["A", "Et voilà… encore un client perdu.", 0.25],
+  ["B", "Ah bon ? Pourquoi ?"],
+  ["A", "Il attendait son devis depuis lundi. Il a choisi quelqu'un d'autre.", 0.4],
+  ["B", "Attends, tu fais encore tes devis à la main ?"],
+  ["A", "Tous les soirs, après le chantier. Quand je finis, les enfants dorment déjà.", 0.7],
+  ["B", "Moi, j'utilise Aplomb. Tu lui dis ton chantier, il s'occupe du reste.", 0.2],
+  ["A", "Euh… changer un chauffe-eau de deux cents litres.", 1.5],
+  ["A", "Attends… c'est déjà fait ?", 0.1],
+  ["B", "Avec tes prix. Et ton client signe avec le doigt.", 2.0],
+  ["A", "Deux minutes… et moi, j'y passais mes soirées.", 0.2],
+  ["B", "Allez, va te coucher.", 0.8],
+  ["B", "Aplomb. Quatorze jours gratuits, sans carte bancaire."]
+ ]
+}

@@ -1,0 +1,134 @@
+# Son de la pub « 22 h 47 » : dialogue (public/soiree.wav, dialogue.py) + bruitages, sans musique, -14 LUFS.
+import subprocess
+import numpy as np
+import soundfile as sf
+from scipy.signal import butter, sosfilt
+
+import json
+D = json.load(open('src/soiree.json'))
+L = D['lignes']
+SR, DUREE = 48000, D['duree'] / 60
+fr = lambda image: int(image / 60 * SR)  # image à 60 i/s → échantillon
+rng = np.random.default_rng(3)
+piste = np.zeros(int(DUREE * SR))
+
+
+def poser(son, image, gain=1.0):
+    a = fr(image)
+    b = min(len(piste), a + len(son))
+    piste[a:b] += gain * son[: b - a]
+
+
+def env(n, att=0.005, dec=0.2):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / att) * np.exp(-t / dec)
+
+
+def souffle(d=0.45, f0=300, f1=3000):
+    n = int(d * SR)
+    bruit = rng.normal(0, 1, n)
+    out = np.zeros(n)
+    for k in range(0, n, 1200):  # passe-bande qui monte
+        fc = f0 + (f1 - f0) * k / n
+        sos = butter(2, [fc * 0.6, min(fc * 1.6, 20000)], 'bandpass', fs=SR, output='sos')
+        out[k:k + 1200] = sosfilt(sos, bruit[k:k + 1200])
+    return out * np.sin(np.pi * np.arange(n) / n) ** 2 * 0.5
+
+
+def pop(f=700, d=0.09):
+    n = int(d * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (f + 900 * np.exp(-t * 40)) * t) * env(n, 0.002, 0.03)
+
+
+def choc():
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (55 + 90 * np.exp(-t * 30)) * t) * env(n, 0.001, 0.09) + 0.2 * rng.normal(0, 1, n) * env(n, 0.001, 0.02)
+
+
+def tinte():
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    return sum(np.sin(2 * np.pi * h * t) * a for h, a in [(2350, 0.5), (3720, 0.3), (5480, 0.2)]) * env(n, 0.001, 0.12)
+
+
+
+
+def clic(d=0.025, fc=3500):
+    n = int(d * SR)
+    sos = butter(2, [fc * 0.5, fc * 1.5], 'bandpass', fs=SR, output='sos')
+    return sosfilt(sos, rng.normal(0, 1, n)) * env(n, 0.0005, 0.006)
+
+
+def note(f, d=0.35):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)) * env(n, 0.003, 0.12)
+
+
+def gratte(d):
+    n = int(d * SR); t = np.arange(n) / SR
+    sos = butter(2, [1800, 6000], 'bandpass', fs=SR, output='sos')
+    return sosfilt(sos, rng.normal(0, 1, n)) * (0.5 + 0.5 * np.abs(np.sin(t * 23))) * np.minimum(1, t / 0.03) * 0.5
+
+
+
+P = json.load(open('src/plans.json'))
+quand = lambda i, m: L[i]['a'] + (L[i]['b'] - L[i]['a']) * L[i]['texte'].index(m) / len(L[i]['texte'])
+
+
+def vibre(d=0.32):  # téléphone qui vibre sur le bois
+    n = int(d * SR); t = np.arange(n) / SR
+    x = np.sign(np.sin(2 * np.pi * 158 * t)) * 0.5 + np.sin(2 * np.pi * 316 * t) * 0.4 + 0.25 * rng.normal(0, 1, n)
+    return sosfilt(butter(2, [110, 1500], 'bandpass', fs=SR, output='sos'), x) * np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.04)
+
+
+# ambiance de nuit : souffle de pièce et tic-tac discret pendant les plans réels
+n = len(piste); amb = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.022
+masque = np.zeros(n); masque[:fr(P['tel'])] = 1; masque[fr(P['fin3d']):fr(P['carton'])] = 1
+lisse = np.ones(9600) / 9600; piste += amb * np.convolve(masque, lisse, 'same')
+for debut, fin in [(30, P['tel']), (P['fin3d'], P['carton'])]:
+    for k, i in enumerate(range(debut, fin, 60)):
+        poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.16)
+# plans réels
+poser(vibre(), P['allume'], 0.42); poser(vibre(), P['allume'] + 28, 0.36); poser(note(1319, 0.2), P['allume'], 0.16)
+for x in P['plans'][2:4]:
+    poser(souffle(0.35, 200, 900), x['a'] - 12, 0.22)
+for i in [8, 20, 29, 44, 53]:  # calculatrice
+    poser(clic(0.03, 1500), L[3]['a'] + i, 0.35)
+# téléphone en 3D
+ouvre, dicte, chiffre = quand(5, 'Aplomb') - 6, L[6]['a'] - 8, L[6]['b'] + 44
+doc, retour, signer = chiffre + 39, quand(8, 'ton client') - 26, quand(8, 'signe') - 4
+valide = L[8]['b'] + 8
+poser(souffle(0.6, 250, 3500), P['tel'], 0.4)
+poser(pop(), ouvre, 0.3); poser(note(784, 0.3), ouvre + 4, 0.16); poser(note(1175, 0.45), ouvre + 11, 0.16)
+poser(clic(0.04, 2200), dicte, 0.8); poser(note(1047, 0.12), dicte + 2, 0.2); poser(note(1319, 0.14), dicte + 8, 0.2)
+poser(note(1319, 0.12), L[6]['b'] + 4, 0.2); poser(note(1047, 0.14), L[6]['b'] + 10, 0.2)
+poser(clic(0.04, 2200), chiffre, 0.9); poser(souffle(0.7, 300, 5000), chiffre + 4, 0.35)
+poser(souffle(0.5, 400, 2600), doc, 0.4)
+for i in range(5):
+    poser(gratte(0.13), doc + 16 + 9 * i, 0.22); poser(clic(0.03, 1500 + 200 * i), doc + 16 + 9 * i, 0.4)
+for k, i in enumerate(range(L[7]['a'], L[7]['a'] + 40, 4)):
+    poser(clic(0.025, 1800 + 120 * k), i, 0.3)
+poser(tinte(), L[7]['a'] + 42, 0.4)
+poser(pop(), L[8]['a'], 0.25); poser(souffle(0.5, 2500, 400), retour, 0.35)
+poser(gratte((valide - 14 - signer) / 60), signer, 0.28)
+poser(clic(0.04, 2200), valide, 0.9); poser(souffle(0.45, 400, 2600), valide + 14, 0.4)
+poser(choc(), valide + 38, 0.55); poser(note(1047, 0.25), valide + 40, 0.2); poser(note(1568, 0.45), valide + 47, 0.22)
+# la lampe s'éteint, puis le carton final
+poser(clic(0.05, 1300), P['coupe'] - 3, 1.5); poser(clic(0.04, 2600), P['coupe'], 1.2)
+F = P['carton']
+poser(souffle(0.6, 250, 4000), F - 14, 0.4); poser(pop(), F + 2, 0.3)
+for m in ['Quatorze', 'sans']:
+    poser(pop(), quand(11, m) - 6, 0.3)
+poser(pop(900), L[11]['b'] - 6, 0.3); poser(note(1047, 0.25), L[11]['b'] - 2, 0.2); poser(note(1568, 0.5), L[11]['b'] + 5, 0.2)
+
+voix, sr = sf.read('public/soiree.wav')
+voix = voix.mean(axis=1) if voix.ndim > 1 else voix
+assert sr == SR
+for l in L[:11]:  # Samir est au téléphone (haut-parleur)
+    if l['qui'] == 'B':
+        x, y = fr(l['a'] - 8), fr(l['b'] + 8)
+        voix[x:y] = 1.15 * sosfilt(butter(2, [260, 4300], 'bandpass', fs=SR, output='sos'), voix[x:y]) + 0.12 * voix[x:y]
+n = min(len(voix), len(piste))
+mix = piste.copy(); mix[:n] += voix[:n]
+sf.write('/tmp/mix-brut-soiree.wav', np.stack([mix, mix], 1) * 0.5, SR)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/mix-brut-soiree.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', 'public/mix-soiree.wav'], check=True)
+print('public/mix-soiree.wav')
