@@ -1,7 +1,11 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { DUREE, PubDevis } from './Pub';
+import { DUREE_ARTISANS, PubArtisans } from './Artisans';
 
 export const RemotionRoot: React.FC = () => (
-  <Composition id="PubDevis" component={PubDevis} durationInFrames={DUREE} fps={60} width={1080} height={1920} />
+  <>
+    <Composition id="PubDevis" component={PubDevis} durationInFrames={DUREE} fps={60} width={1080} height={1920} />
+    <Composition id="PubArtisans" component={PubArtisans} durationInFrames={DUREE_ARTISANS} fps={60} width={1080} height={1920} />
+  </>
 );

@@ -5,14 +5,14 @@ import { Full, Reveal, Svg } from './ui';
 
 // Pub motion design de Devis Express : 25 s, 60 i/s, vraies captures de l'app (public/shots, capture.cjs).
 // Les instants suivent la voix (public/voix.wav) : 3, 137, 341, 449, 677, 917, 1169, 1349.
-const POLICES: [string, string, string][] = [
+export const POLICES: [string, string, string][] = [
   ['Outfit', '400', 'Outfit-400.ttf'],
   ['Outfit', '700', 'Outfit-700.ttf'],
   ['Outfit', '800', 'Outfit-800.ttf'],
   ['Outfit', '900', 'Outfit-900.ttf'],
 ];
-const K = { encre: '#141B2B', bleu: '#2446C4', ciel: '#EEF2FC', blanc: '#FFFFFF', vert: '#178A50', gris: '#6B7385', ligne: '#DCE2EF' };
-const ombre = '0 40px 90px rgba(20,34,90,0.22), 0 8px 24px rgba(20,34,90,0.10)';
+export const K = { encre: '#141B2B', bleu: '#2446C4', ciel: '#EEF2FC', blanc: '#FFFFFF', vert: '#178A50', gris: '#6B7385', ligne: '#DCE2EF' };
+export const ombre = '0 40px 90px rgba(20,34,90,0.22), 0 8px 24px rgba(20,34,90,0.10)';
 
 const Titre: React.FC<{ f: number; at: number; out?: number; l1: string; l2?: string; cle?: string; c?: string; cc?: string; y?: number; taille?: number }> = ({
   f, at, out, l1, l2, cle, c = K.encre, cc = K.bleu, y = 250, taille = 112,
@@ -25,8 +25,8 @@ const Titre: React.FC<{ f: number; at: number; out?: number; l1: string; l2?: st
   </div>
 );
 
-const TEL_W = 560, TEL_H = Math.round((TEL_W * 2532) / 1170);
-const Tel: React.FC<{ src: string; scroll?: number; style?: React.CSSProperties }> = ({ src, scroll = 0, style }) => (
+export const TEL_W = 560, TEL_H = Math.round((TEL_W * 2532) / 1170);
+export const Tel: React.FC<{ src: string; scroll?: number; style?: React.CSSProperties }> = ({ src, scroll = 0, style }) => (
   <div style={{ position: 'absolute', left: (1080 - TEL_W - 36) / 2, width: TEL_W + 36, height: TEL_H + 36, borderRadius: 86, background: '#0B0F1A', padding: 18, boxShadow: ombre, ...style }}>
     <div style={{ width: TEL_W, height: TEL_H, borderRadius: 68, overflow: 'hidden', position: 'relative', background: '#fff' }}>
       <Img src={staticFile(`shots/${src}`)} style={{ position: 'absolute', left: 0, top: -scroll, width: TEL_W }} />
@@ -35,23 +35,23 @@ const Tel: React.FC<{ src: string; scroll?: number; style?: React.CSSProperties 
   </div>
 );
 
-const Carte: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+export const Carte: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: 'absolute', background: K.blanc, borderRadius: 34, boxShadow: ombre, fontFamily: 'Outfit', color: K.encre, ...style }}>{children}</div>
 );
 
-const Onde: React.FC<{ f: number; at: number; x: number; y: number; c?: string }> = ({ f, at, x, y, c = K.bleu }) => {
+export const Onde: React.FC<{ f: number; at: number; x: number; y: number; c?: string }> = ({ f, at, x, y, c = K.bleu }) => {
   if (f < at) return null;
   const p = lerp(f, at, at + 28, 0, 1);
   return <div style={{ position: 'absolute', left: x - 90 * p, top: y - 90 * p, width: 180 * p, height: 180 * p, borderRadius: '50%', border: `6px solid ${c}`, opacity: 1 - p }} />;
 };
 
-const Doigt: React.FC<{ f: number; at: number; x: number; y: number }> = ({ f, at, x, y }) => {
+export const Doigt: React.FC<{ f: number; at: number; x: number; y: number }> = ({ f, at, x, y }) => {
   const v = lerp(f, at - 22, at - 4, 0, 1) * (1 - lerp(f, at + 18, at + 30, 0, 1));
   const appui = f >= at && f < at + 8 ? 0.82 : 1;
   return <div style={{ position: 'absolute', left: x - 34, top: y - 34 + (1 - v) * 120, width: 68, height: 68, borderRadius: '50%', background: 'rgba(20,27,43,0.28)', border: '4px solid rgba(255,255,255,0.9)', opacity: v, transform: `scale(${appui})` }} />;
 };
 
-const Cercle: React.FC<{ f: number; a: number; b: number; x: number; y: number; c: string }> = ({ f, a, b, x, y, c }) => {
+export const Cercle: React.FC<{ f: number; a: number; b: number; x: number; y: number; c: string }> = ({ f, a, b, x, y, c }) => {
   const r = lerp(f, a, b, 0, 2300, E.inOut);
   return r > 0 ? <Svg><circle cx={x} cy={y} r={r} fill={c} /></Svg> : null;
 };
@@ -82,7 +82,7 @@ const S1: React.FC = () => {
 };
 
 // 2. Tu décris le chantier, ou tu le dictes.
-const TEXTE = 'Remplacement du rétroviseur gauche et peinture de la portière';
+export const TEXTE = 'Remplacement du rétroviseur gauche et peinture de la portière';
 const S2: React.FC = () => {
   const f = useCurrentFrame();
   const n = Math.floor(lerp(f, 40, 190, 0, TEXTE.length, E.lin));
@@ -123,8 +123,8 @@ const S2: React.FC = () => {
 };
 
 // 3. Il chiffre tout : lignes du devis puis total qui défile.
-const LIGNES = [['Pièces : rétroviseur gauche et peinture', '1 u', '290,00 €'], ['Ingrédients et consommables', '1 forfait', '65,00 €'], ["Main-d'œuvre atelier", '3,5 h', '192,50 €']];
-const euros = (v: number) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+export const LIGNES = [['Pièces : rétroviseur gauche et peinture', '1 u', '290,00 €'], ['Ingrédients et consommables', '1 forfait', '65,00 €'], ["Main-d'œuvre atelier", '3,5 h', '192,50 €']];
+export const euros = (v: number) => v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
 const S3: React.FC = () => {
   const f = useCurrentFrame();
   const total = lerp(f, 72, 128, 0, 657, E.inOut);
@@ -161,7 +161,7 @@ const S3: React.FC = () => {
 };
 
 // 4. Signature au doigt.
-const PTS = Array.from({ length: 61 }, (_, i) => {
+export const PTS = Array.from({ length: 61 }, (_, i) => {
   const t = i / 60;
   return `${(110 + 600 * t).toFixed(1)},${(170 - 95 * Math.sin(t * 10) * (1 - t * 0.7)).toFixed(1)}`;
 });
@@ -227,7 +227,7 @@ const S5: React.FC = () => {
 };
 
 // 6. Fin : essai gratuit, puis le site.
-const S6: React.FC = () => {
+export const S6: React.FC = () => {
   const f = useCurrentFrame();
   const logo = spr(f, 4, { damping: 11 });
   const tel = lerp(f, 172, 206, 1920, 700, E.out);
@@ -267,7 +267,7 @@ const SCENES = [
   { from: 1169, dur: 331, C: S6 },
 ];
 
-const Grain: React.FC = () => {
+export const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ backgroundImage: `url(${staticFile(`grain${Math.floor(f / 2) % 6}.png`)})`, backgroundSize: '1080px 1920px', mixBlendMode: 'overlay', opacity: 0.1, pointerEvents: 'none' }} />;
 };

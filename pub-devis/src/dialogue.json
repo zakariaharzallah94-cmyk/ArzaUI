@@ -1,0 +1,65 @@
+{
+ "duree": 1302,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Encore trois devis à faire ce soir…",
+   "a": 9,
+   "b": 109
+  },
+  {
+   "qui": "B",
+   "texte": "T'es encore au papier ? Essaie Devis Express.",
+   "a": 121,
+   "b": 231
+  },
+  {
+   "qui": "A",
+   "texte": "Encore une arnaque ?",
+   "a": 243,
+   "b": 284
+  },
+  {
+   "qui": "B",
+   "texte": "Regarde. Je dicte le chantier…",
+   "a": 314,
+   "b": 402
+  },
+  {
+   "qui": "B",
+   "texte": "Il chiffre tout, et le PDF est prêt.",
+   "a": 435,
+   "b": 535
+  },
+  {
+   "qui": "B",
+   "texte": "Le client signe au doigt, sur place.",
+   "a": 547,
+   "b": 627
+  },
+  {
+   "qui": "A",
+   "texte": "Et s'il ne répond pas ?",
+   "a": 675,
+   "b": 756
+  },
+  {
+   "qui": "B",
+   "texte": "Mon robot de relance le relance tout seul.",
+   "a": 768,
+   "b": 863
+  },
+  {
+   "qui": "A",
+   "texte": "Attends… tout ça dans une seule appli ?",
+   "a": 875,
+   "b": 986
+  },
+  {
+   "qui": "B",
+   "texte": "Quatorze jours gratuits, sans carte bancaire. Lien en bio.",
+   "a": 998,
+   "b": 1158
+  }
+ ]
+}
