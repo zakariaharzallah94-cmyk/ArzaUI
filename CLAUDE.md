@@ -8,7 +8,7 @@
 - `deleguer-ouvrier` : faire faire les tâches simples par l'agent gratuit Hermes (économie de tokens).
 
 ## Production quotidienne (demandée par l'utilisateur)
-- **Pub Devis Express du jour (21/12)** : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q`, 12h38 Paris (préparation), publication 17:00 via
+- **Pub Aplomb du jour (21/12)** : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q`, 12h38 Paris (préparation), publication 17:00 via
   TikTok (Composio, compte à connecter) sinon envoi du fichier. Gratuit par défaut (pub-devis/) ; vraies vidéos IA possibles via Higgsfield
   (instant Composio : Soul / images avec références 9:16, Seedance 2.5 image→vidéo ≈ 2,14 $ / 100 k jetons, refus au-delà de 2,50 $) : budget à valider.
 - **Arrêtée le 07/12 à la demande de l'utilisateur** (« Fait plus de vidéo fait que le jeu ») : plus de vidéos, seulement
@@ -23,7 +23,10 @@
 - Agents d'aide (`.claude/agents/`) : `scenariste-arza` (sujet + script + mise en scène) et `critique-planche`
   (relit la planche d'images et liste les défauts avec corrections). Toujours faire critiquer la planche avant le rendu.
 
-## SaaS « Devis Express » (16/12) — dépôt `zakariaharzallah94-cmyk/devis-artisans`, branche `claude/premium-tous-metiers`
+## SaaS « Aplomb », ex-« Devis Express » (16/12) — dépôt `zakariaharzallah94-cmyk/devis-artisans`, branche `claude/premium-tous-metiers`
+- **Nouveau nom (21/12, « un truc un peu plus pro »)** : **Aplomb**, logo fil à plomb (`components/Logo.tsx`). Commit d8a4462 sur la branche, aperçu à jour ;
+  la **production porte encore « Devis Express »** (attend l'accord pour `main`). Libres le 21/12 : `aplomb-devis.fr` et `.com` ; `aplomb.app` / `.pro` pris.
+  Aucun logiciel de devis de ce nom trouvé sur le web, mais la marque n'a pas été vérifiée à l'INPI.
 - Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
   abonnement Stripe (essai 14 j sans carte, puis 19,99 €/mois ; variables dans `.env.example`), vrai PDF (@react-pdf/renderer).
   Pas encore fusionné dans `main` (attendre l'accord de l'utilisateur). Mode éco demandé : agent unique, réponses courtes.

@@ -39,3 +39,11 @@
   ciel physique qui changent ; profondeur = émission 0,2/distance en vue « Raw », 16 bits, demi-résolution.
 - Salle de la lanterne (rayon 1,75 m, lentille 0,5 m au centre) : placer les personnages sur l'anneau libre (`ring()`),
   caméra le long de la tangente ; sinon la lentille ou l'autre personnage bouche le cadre. En gros plan, cacher l'autre.
+
+## Nature morte réaliste (pub « 22 h 47 », `pub-devis/scene3d/`, 21/12)
+- Décor sans personnage = le plus réaliste au moindre coût : modèles Poly Haven (glTF, CC0) + textures faites en HTML (Playwright :
+  devis manuscrits, écran du téléphone, dessin d'enfant, horloge LED). Lampe chaude (SPOT) + lune bleue (AREA) + f/2,8.
+- Rendre à **15 i/s** puis `minterpolate` à 60 i/s (`rendu.py video`) : 4× moins d'images. Une lumière qui s'allume ou s'éteint = deux
+  segments interpolés séparément, sinon fondu fantôme. Changer `--total` décale toute la caméra : supprimer les images déjà faites.
+- 0,6 × 1080p à 12 échantillons + débruitage ≈ 10–14 s l'image seul sur la machine, 30 s et plus si une voix se génère en même temps.
+- Partie appli : téléphone en CSS 3D avec les **vrais** écrans, morceaux d'interface qui se détachent (`Leve`), devis PDF réel qui s'écrit.

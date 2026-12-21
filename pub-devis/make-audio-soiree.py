@@ -95,7 +95,7 @@ for i in [8, 20, 29, 44, 53]:  # calculatrice
     poser(clic(0.03, 1500), L[3]['a'] + i, 0.35)
 # téléphone en 3D
 ouvre, dicte, chiffre = quand(5, 'Aplomb') - 6, L[6]['a'] - 8, L[6]['b'] + 44
-doc, retour, signer = chiffre + 39, quand(8, 'ton client') - 26, quand(8, 'signe') - 4
+doc, retour, signer = chiffre + 39, quand(8, 'ton client') - 14, quand(8, 'signe') - 4
 valide = L[8]['b'] + 8
 poser(souffle(0.6, 250, 3500), P['tel'], 0.4)
 poser(pop(), ouvre, 0.3); poser(note(784, 0.3), ouvre + 4, 0.16); poser(note(1175, 0.45), ouvre + 11, 0.16)

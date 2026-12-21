@@ -123,7 +123,7 @@ const SIGN = Array.from({ length: 61 }, (_, i) => {
 const Telephone: React.FC = () => {
   const f = useCurrentFrame() + T0;
   const ouvre = quand(5, 'Aplomb') - 6, dicte = L[6].a - 8, chiffre = L[6].b + 44, calcul = chiffre + 5, doc = calcul + 34;
-  const retour = quand(8, 'ton client') - 26, signer = quand(8, 'signe') - 4, valide = L[8].b + 8, sort = valide + 14;
+  const retour = quand(8, 'ton client') - 14, signer = quand(8, 'signe') - 4, valide = L[8].b + 8, sort = valide + 14;
   // cam : x, y, échelle, point visé (px de l'app), rotations
   const cam = cles(f, [
     [T0, 540, 2500, 1, 195, 422, 62, -28, 8],
@@ -138,7 +138,7 @@ const Telephone: React.FC = () => {
     [retour + 34, 540, 1240, 1, 195, 486, 10, -12, 2],
     [valide, 540, 1230, 1.07, 195, 500, 7, 8, -1],
     [sort + 6, 540, 1240, 1.04, 195, 486, 12, 4, 0],
-    [sort + 38, 540, 2300, 0.8, 195, 400, 55, 0, 0],
+    [sort + 38, 540, 2700, 0.8, 195, 400, 55, 0, 0],
   ]);
   const n = L[6].b - L[6].a, dit = Math.max(0, Math.min(5, Math.floor(lerp(f, L[6].a + n * 0.2, L[6].b - n * 0.06, 0, 5.99, E.lin))));
   const defile = lerp(f, L[6].b + 10, L[6].b + 36, 0, 377, E.inOut);
