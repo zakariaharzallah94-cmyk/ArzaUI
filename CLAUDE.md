@@ -40,6 +40,10 @@
   `supabase/schema.sql` appliqué (migration `schema_initial` : devis, profils, abonnements), site_url `…/app` + liste de retours
   Vercel ; `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (sensible) dans Vercel.
   E-mails de confirmation = SMTP de Supabase (limité à quelques envois/heure) : brancher un vrai SMTP avant les vrais clients.
+- **Robot de relance (21/12)** : e-mail du client + interrupteur et rythme (1/3/7/14 j, 5 max) sur le devis ; `/api/relances` chaque matin
+  (Vercel Cron, `vercel.json`, `CRON_SECRET` posé en prod) renvoie le PDF par Brevo (`BREVO_API_KEY`, `RELANCE_EXPEDITEUR` à ajouter
+  par l'utilisateur) ; colonnes `relance_nb/derniere/stop` (migration `robot_relance`). Commit 86b1c21 sur la branche ; push sur `main`
+  refusé par le classifieur → attendre l'accord de l'utilisateur pour la production.
 
 ## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
 - Remotion 2D pur (DOM + SVG, pas de 3D WebGL) : 1080×1920, 60 i/s, 900 images, 120 BPM (un temps = 30 images). Rendu ~3 min
