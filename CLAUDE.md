@@ -8,6 +8,9 @@
 - `deleguer-ouvrier` : faire faire les tâches simples par l'agent gratuit Hermes (économie de tokens).
 
 ## Production quotidienne (demandée par l'utilisateur)
+- **Pub Devis Express du jour (21/12)** : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q`, 12h38 Paris (préparation), publication 17:00 via
+  TikTok (Composio, compte à connecter) sinon envoi du fichier. Gratuit par défaut (pub-devis/) ; vraies vidéos IA possibles via Higgsfield
+  (instant Composio : Soul / images avec références 9:16, Seedance 2.5 image→vidéo ≈ 2,14 $ / 100 k jetons, refus au-delà de 2,50 $) : budget à valider.
 - **Arrêtée le 07/12 à la demande de l'utilisateur** (« Fait plus de vidéo fait que le jeu ») : plus de vidéos, seulement
   le jeu Roblox (section suivante). La tâche programmée « Vidéo ARZA du jour » (`trig_01VcUYVaNbQTz7Cqakb7ws9E`) est
   **en pause**, pas supprimée : ne la réactiver que si l'utilisateur redemande des vidéos. Le reste de cette section ne vaut
