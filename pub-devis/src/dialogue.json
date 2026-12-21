@@ -1,65 +1,77 @@
 {
- "duree": 1302,
+ "duree": 1967,
  "lignes": [
   {
    "qui": "A",
-   "texte": "Encore trois devis à faire ce soir…",
+   "texte": "Bientôt vingt-trois heures… et j'ai encore trois devis à faire.",
    "a": 9,
-   "b": 109
+   "b": 161
   },
   {
    "qui": "B",
-   "texte": "T'es encore au papier ? Essaie Devis Express.",
-   "a": 121,
-   "b": 231
+   "texte": "T'as fini le chantier à quelle heure ?",
+   "a": 176,
+   "b": 242
   },
   {
    "qui": "A",
-   "texte": "Encore une arnaque ?",
-   "a": 243,
-   "b": 284
+   "texte": "Sept heures. Et le client de lundi… il a signé chez un autre.",
+   "a": 257,
+   "b": 423
   },
   {
    "qui": "B",
-   "texte": "Regarde. Je dicte le chantier…",
-   "a": 314,
-   "b": 402
-  },
-  {
-   "qui": "B",
-   "texte": "Il chiffre tout, et le PDF est prêt.",
-   "a": 435,
-   "b": 535
-  },
-  {
-   "qui": "B",
-   "texte": "Le client signe au doigt, sur place.",
-   "a": 547,
-   "b": 627
+   "texte": "Moi, je fais mes devis sur mon téléphone. Ça s'appelle Devis Express.",
+   "a": 465,
+   "b": 619
   },
   {
    "qui": "A",
-   "texte": "Et s'il ne répond pas ?",
-   "a": 675,
-   "b": 756
+   "texte": "Ouais… encore une arnaque, ça.",
+   "a": 634,
+   "b": 704
   },
   {
    "qui": "B",
-   "texte": "Mon robot de relance le relance tout seul.",
-   "a": 768,
-   "b": 863
+   "texte": "Mais non, regarde. Je lui dis ce que j'ai fait…",
+   "a": 737,
+   "b": 860
+  },
+  {
+   "qui": "B",
+   "texte": "Et hop, il me fait le devis, avec mes prix.",
+   "a": 887,
+   "b": 1007
+  },
+  {
+   "qui": "B",
+   "texte": "Le client, il signe avec le doigt. Direct.",
+   "a": 1022,
+   "b": 1152
   },
   {
    "qui": "A",
-   "texte": "Attends… tout ça dans une seule appli ?",
-   "a": 875,
-   "b": 986
+   "texte": "D'accord, mais si le client répond pas ?",
+   "a": 1197,
+   "b": 1263
   },
   {
    "qui": "B",
-   "texte": "Quatorze jours gratuits, sans carte bancaire. Lien en bio.",
-   "a": 998,
-   "b": 1158
+   "texte": "L'appli, elle le relance toute seule, par mail. Moi, je touche à rien.",
+   "a": 1278,
+   "b": 1451
+  },
+  {
+   "qui": "A",
+   "texte": "Attends… sérieux ? Tout ça dans une seule appli ?",
+   "a": 1466,
+   "b": 1635
+  },
+  {
+   "qui": "B",
+   "texte": "Essaie, c'est gratuit quatorze jours. Même pas besoin de carte.",
+   "a": 1650,
+   "b": 1820
   }
  ]
 }

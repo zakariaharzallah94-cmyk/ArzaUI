@@ -1,6 +1,6 @@
 # Dialogue à deux voix (VoxCPM2, local, gratuit) → public/dialogue.wav + src/dialogue.json (débuts/fins à 60 i/s).
 # Usage : /home/user/voix/venv/bin/python dialogue.py dialogue-src.json
-import json, os, subprocess, sys
+import hashlib, json, os, subprocess, sys
 import soundfile as sf
 import torch
 from voxcpm import VoxCPM
@@ -23,11 +23,12 @@ for qui, (ref, phrase) in REFS.items():
 coupe = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 t, temps, entrees, filtres = src.get("debut", 0.15), [], [], []
 for i, (qui, texte, *extra) in enumerate(src["lignes"]):
-    brut, net = f"{cache}/{i}.wav", f"{cache}/{i}n.wav"
     cle = qui + texte
+    h = hashlib.md5(cle.encode()).hexdigest()[:10]
+    brut, net = f"{cache}/{h}.wav", f"{cache}/{h}n.wav"
     if not os.path.exists(brut) or open(brut + ".txt").read() != cle:
         torch.manual_seed(7)
-        ton = "(fast, energetic)" if qui == "B" else "(tired, skeptical)"
+        ton = "(friendly, casual conversation between colleagues)" if qui == "B" else "(tired, weary, casual conversation)"
         sf.write(brut, model.generate(text=ton + texte, reference_wav_path=REFS[qui][0], cfg_value=2.0, inference_timesteps=10), sr)
         open(brut + ".txt", "w").write(cle)
     vitesse = src.get("vitesse", 1.08)

@@ -8,7 +8,7 @@ import D from './dialogue.json';
 // Pub « deux artisans » : dialogue à deux voix (dialogue.py) ; les scènes suivent les répliques de src/dialogue.json.
 const L = D.lignes;
 export const DUREE_ARTISANS = D.duree;
-const S = [0, L[1].a - 4, L[3].a - 4, L[4].a - 4, L[5].a - 4, L[6].a - 4, L[8].a - 4, L[9].a - 4, D.duree];
+const S = [0, L[3].a - 4, L[5].a - 4, L[6].a - 4, L[7].a - 4, L[8].a - 4, L[10].a - 4, L[11].a - 4, D.duree];
 const PERSO = {
   A: { nom: 'Marc, plombier', init: 'M', fond: K.blanc, txt: K.encre, av: '#E8590C', ini: K.blanc },
   B: { nom: 'Samir, électricien', init: 'S', fond: K.bleu, txt: K.blanc, av: K.blanc, ini: K.bleu },
@@ -33,21 +33,38 @@ const Bulle: React.FC<{ f: number; i: number }> = ({ f, i }) => {
   );
 };
 
-// 1. 22 h 47, Marc et sa pile de devis papier.
-const S1: React.FC<{ d: number }> = ({ d }) => {
+// 1. 22 h 47 : Marc, ses devis papier, et le client perdu.
+const S1: React.FC<{ d: number; n: number; m: number }> = ({ d, n, m }) => {
   const f = useCurrentFrame();
+  const notif = spr(f, n + 40, { damping: 14 }), perdu = spr(f, m - 4, { damping: 8 });
+  const choc = f >= m - 4 ? Math.sin((f - m) * 2.3) * 14 * Math.max(0, 1 - (f - m + 4) / 16) : 0;
   return (
-    <Full style={{ background: `radial-gradient(circle at 50% 78%, #303B5E 0%, ${K.encre} 62%)` }}>
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const at = 14 + i * 11, s = spr(f, at, { damping: 15 }), y = 1520 - i * 34 - (1 - s) * 520;
+    <Full style={{ background: `radial-gradient(circle at 50% 78%, #303B5E 0%, ${K.encre} 62%)`, transform: `translate(${choc}px, 0) scale(${lerp(f, 0, d, 1, 1.06, E.lin)})` }}>
+      {[0, 1, 2].map((i) => {
+        const at = 14 + i * 13, s = spr(f, at, { damping: 15 }), y = 1520 - i * 40 - (1 - s) * 520;
         return (
-          <div key={i} style={{ position: 'absolute', left: 274 + ((i * 37) % 5) * 8, top: y - 420, width: 500, height: 420, background: '#F7F8FC', borderRadius: 18, transform: `rotate(${((i * 53) % 9) - 4}deg)`, boxShadow: '0 20px 40px rgba(0,0,0,0.35)', opacity: lerp(f, at, at + 6, 0, 1), padding: 40, boxSizing: 'border-box' }}>
-            <div style={{ width: 180, height: 22, borderRadius: 11, background: '#C9D1E3' }} />
-            {[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ marginTop: 28, width: 420 - ((k * 61) % 140), height: 14, borderRadius: 7, background: '#E1E6F0' }} />)}
+          <div key={i} style={{ position: 'absolute', left: 274 + i * 14, top: y - 420, width: 500, height: 420, background: '#F7F8FC', borderRadius: 18, transform: `rotate(${[-4, 3, -1][i]}deg)`, boxShadow: '0 20px 40px rgba(0,0,0,0.35)', opacity: lerp(f, at, at + 6, 0, 1), padding: 40, boxSizing: 'border-box', fontFamily: 'Outfit' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ fontSize: 40, fontWeight: 900, color: K.encre }}>DEVIS</div>
+              <div style={{ padding: '6px 16px', borderRadius: 12, background: '#FDE2D6', color: '#C2410C', fontSize: 26, fontWeight: 800 }}>À faire</div>
+            </div>
+            {[0, 1, 2, 3].map((k) => <div key={k} style={{ marginTop: 34, width: 420 - ((k * 61) % 140), height: 14, borderRadius: 7, background: '#E1E6F0' }} />)}
           </div>
         );
       })}
-      <div style={{ position: 'absolute', top: 700, left: 0, right: 0, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: '#7D8AA8', opacity: lerp(f, 0, 10, 0, 1) }}>🌙 22:{f > 70 ? 48 : 47}</div>
+      <div style={{ position: 'absolute', top: 700, left: 0, right: 0, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: '#7D8AA8', opacity: lerp(f, 0, 10, 0, 1) * (1 - notif) }}>🌙 22:{f > 150 ? 48 : 47}</div>
+      <Carte style={{ left: 70, top: 700, width: 940, padding: '26px 32px', display: 'flex', gap: 24, alignItems: 'center', opacity: Math.min(1, notif), transform: `translateY(${(1 - notif) * -120}px)`, background: 'rgba(255,255,255,0.96)' }}>
+        <div style={{ flex: 'none', width: 92, height: 92, borderRadius: 22, background: '#30C85E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 52 }}>💬</div>
+        <div>
+          <div style={{ fontSize: 26, fontWeight: 700, color: K.gris }}>Messages · maintenant</div>
+          <div style={{ fontSize: 36, fontWeight: 900 }}>M. Bernard</div>
+          <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.25 }}>Désolé, j'ai signé avec un autre artisan.</div>
+        </div>
+      </Carte>
+      {perdu > 0 && (
+        <div style={{ position: 'absolute', left: 150, top: 1130, width: 780, padding: '20px 0', textAlign: 'center', whiteSpace: 'nowrap', border: '10px solid #E03131', borderRadius: 26, color: '#E03131', background: 'rgba(255,255,255,0.92)', fontFamily: 'Outfit', fontWeight: 900, fontSize: 84, opacity: Math.min(1, perdu), transform: `rotate(-7deg) scale(${2.2 - 1.2 * perdu})` }}>CHANTIER PERDU</div>
+      )}
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(224,49,49,0) 50%, rgba(224,49,49,0.45) 100%)', opacity: f >= m - 4 ? lerp(f, m - 4, m + 40, 1, 0.35) : 0 }} />
       <div style={{ position: 'absolute', left: 0, right: 0, top: lerp(f, d - 24, d, 1920, 0, E.inOut), height: 2000, background: K.ciel, borderRadius: '80px 80px 0 0' }} />
     </Full>
   );
@@ -232,15 +249,15 @@ export const PubArtisans: React.FC = () => {
   }, [pret, handle]);
   const f = useCurrentFrame();
   const scenes: React.ReactNode[] = [
-    <S1 d={S[1]} />, <S2 d={S[2] - S[1]} t={L[2].a - S[1]} />, <S3 d={S[3] - S[2]} />, <S4 d={S[4] - S[3]} />,
-    <S5 d={S[5] - S[4]} />, <S6 d={S[6] - S[5]} t={L[7].a - S[5]} />, <S7 d={S[7] - S[6]} />, <Fin />,
+    <S1 d={S[1]} n={L[2].a} m={L[2].b} />, <S2 d={S[2] - S[1]} t={L[4].a - S[1]} />, <S3 d={S[3] - S[2]} />, <S4 d={S[4] - S[3]} />,
+    <S5 d={S[5] - S[4]} />, <S6 d={S[6] - S[5]} t={L[9].a - S[5]} />, <S7 d={S[7] - S[6]} />, <Fin />,
   ];
   return (
     <AbsoluteFill style={{ background: K.encre }}>
       {pret && scenes.map((sc, i) => (
         <Sequence key={i} from={S[i]} durationInFrames={S[i + 1] - S[i]} premountFor={0}>{sc}</Sequence>
       ))}
-      {pret && L.slice(0, 9).map((_, i) => <Bulle key={i} f={f} i={i} />)}
+      {pret && L.slice(0, 11).map((_, i) => <Bulle key={i} f={f} i={i} />)}
       <Grain />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(0,0,0,0.22) 100%)', pointerEvents: 'none' }} />
       <Audio src={staticFile('mix-artisans.wav')} />

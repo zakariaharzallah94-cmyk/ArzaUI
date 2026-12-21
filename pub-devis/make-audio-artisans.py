@@ -70,15 +70,17 @@ def gratte(d):
 
 
 
-S = [0, L[1]['a'] - 4, L[3]['a'] - 4, L[4]['a'] - 4, L[5]['a'] - 4, L[6]['a'] - 4, L[8]['a'] - 4, L[9]['a'] - 4, D['duree']]
+S = [0, L[3]['a'] - 4, L[5]['a'] - 4, L[6]['a'] - 4, L[7]['a'] - 4, L[8]['a'] - 4, L[10]['a'] - 4, L[11]['a'] - 4, D['duree']]
 d = [S[i + 1] - S[i] for i in range(8)]
-for i in range(6):  # feuilles qui tombent
-    poser(choc(), 14 + 11 * i, 0.18); poser(clic(0.05, 2500), 14 + 11 * i, 0.5)
-for i in range(9):  # bulles
+for i in range(3):  # feuilles qui tombent
+    poser(choc(), 14 + 13 * i, 0.18); poser(clic(0.05, 2500), 14 + 13 * i, 0.5)
+poser(note(1319, 0.2), L[2]['a'] + 40, 0.3); poser(note(1760, 0.3), L[2]['a'] + 46, 0.25)  # message reçu
+poser(choc(), L[2]['b'] - 4, 0.6); poser(choc(), L[2]['b'] + 2, 0.3)  # chantier perdu
+for i in range(11):  # bulles
     poser(pop(900 if L[i]['qui'] == 'B' else 600), L[i]['a'] - 6, 0.18)
 for x in [S[1] - 20, S[3] - 20, S[4] - 22, S[5] - 20, S[6] - 22, S[7] - 20]:
     poser(souffle(), x, 0.4)
-t2 = L[2]['a'] + 4  # tampon « arnaque »
+t2 = L[4]['a'] + 4  # tampon « arnaque »
 poser(choc(), t2, 0.35)
 for i in range(S[2] + 6, S[3] - 36, 3):  # dictée
     poser(clic(0.02, 3000 + 1500 * rng.random()), i, 0.3)
@@ -90,7 +92,7 @@ for k, i in enumerate(range(S[3] + 26, S[3] + 70, 3)):
 poser(tinte(), S[3] + 70, 0.4); poser(pop(), S[3] + 76, 0.3)
 poser(gratte(1.0), S[4] + 6, 0.35)
 poser(clic(0.04, 2200), S[4] + 74, 0.8); poser(note(1047, 0.25), S[4] + 84, 0.25); poser(note(1568, 0.45), S[4] + 91, 0.25)
-t7 = L[7]['a']
+t7 = L[9]['a']
 for i in range(S[5] + 8, t7 - 6, 20):  # les jours passent
     poser(clic(0.03, 1200), i, 0.5)
 poser(pop(), t7 - 4, 0.3); poser(clic(0.04, 2200), t7 + 14, 0.8); poser(note(880, 0.15), t7 + 16, 0.25); poser(note(1320, 0.2), t7 + 24, 0.25)
