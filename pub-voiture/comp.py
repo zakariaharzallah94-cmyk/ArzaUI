@@ -7,14 +7,19 @@ from sequence import *
 cv2.setNumThreads(1); W, H = 1080, 1920; SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 opt = lambda n, d: sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
 FIN = dict(PLANS); lis = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a))))
-G = dict(ouverture=(1.08, 1.06, 1), capot=(1.05, 1.05, 1), roue=(.70, 1.12, 1), flanc=(1.05, 1.05, 1), tunnel=(1.02, 1.05, 1), cote=(1.02, 1.04, 1.10), desert=(1.0, 1.06, 1.06), neige=(1.06, 1.05, 1.0), nuit=(1.12, 1.03, 1.05), final=(1.08, 1.04, 1))
+G = dict(ouverture=(1.08, 1.06, 1), capot=(.80, 1.12, 1), roue=(.70, 1.12, 1), flanc=(.88, 1.10, 1), tunnel=(1.02, 1.05, 1), cote=(1.02, 1.04, 1.10), desert=(1.0, 1.06, 1.06), neige=(1.06, 1.05, 1.0), nuit=(1.12, 1.03, 1.05), final=(1.08, 1.04, 1))
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32); RR = np.sqrt(((XX - W / 2) / (W * .62)) ** 2 + ((YY - H / 2) / (H * .62)) ** 2); VIG = (1 - .30 * np.clip(RR - .35, 0, 1) ** 1.6)[..., None]
 
 
 def lit(n, f):
     f = max(0, min(FIN[n] - 1, f)); im = cv2.imread(f'{SRC}/{n}/{f:04d}.png', -1)
     if im is None: raise SystemExit(f'manque {n} {f}')
-    im = cv2.resize(im[..., :3].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1); return im ** 2.2
+    im = cv2.resize(im[..., :3].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1) ** 2.2
+    m = cv2.imread(f'{SRC}/../masque/{n}/{f:04d}.png', -1)  # peinture : noir mat même en plein soleil
+    if m is not None:
+        m = cv2.GaussianBlur(cv2.resize(m[..., 1].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6)[..., None]; g = im.mean(2, keepdims=True)
+        rouge = np.clip((im[..., 2:] - 2.2 * im[..., 1:2]) * 6, 0, 1); p = (g + (im - g) * .55) * (.30 + .10 * np.clip(g / .5, 0, 1)); im = im + (p - im) * m * (1 - rouge)
+    return im
 
 
 def halo(L):
@@ -50,6 +55,8 @@ def image(i):
     s = f'{OUT}/{i:04d}.jpg'
     if os.path.exists(s) and '--refaire' not in sys.argv: return
     n, f = SEQ[i]; k = FIN[n]; L = lit(n, f); e, c, sat = G[n]; r = k - 1 - f; j = i - DEB[n]
+    if n == 'desert':  # points sombres du nuage de sable dans le ciel
+        d = cv2.merge([cv2.medianBlur((c_ ** .4545 * 255).astype(np.uint8), 15) for c_ in cv2.split(L)]).astype(np.float32); d = (cv2.GaussianBlur(d, (0, 0), 3) / 255) ** 2.2; q = np.clip((d[..., 0] - 1.25 * d[..., 2]) * 30, 0, 1); q = cv2.erode(q, np.ones((25, 25))); q = cv2.GaussianBlur(q, (0, 0), 6)[..., None]; L = L * (1 - q) + d * q
     if n == 'desert' and f < 5: L = L * (f + 1) / 6 + lit('cote', 89) * (5 - f) / 6
     if n == 'desert' and r < 6: L = flou_dir(L, (6 - r) * 70, 0)
     if n == 'neige' and f < 6: L = flou_dir(L, (6 - f) * 70, 0); L = L * (f + 1.5) / 7 + flou_dir(lit('desert', 81), 420, 0) * (5.5 - f) / 7 if f < 3 else L
@@ -61,7 +68,7 @@ def image(i):
         m = np.clip((YY - 1262) / 40, 0, 1)[..., None]; L = L * (1 - m) + cv2.GaussianBlur(L, (0, 0), sigmaX=6, sigmaY=8) * m
         d = np.exp(-(((XX - 961) / 40) ** 2 + ((YY - 1068) / 30) ** 2) ** 1.2) + .35 * np.exp(-(((XX - 961) / 130) ** 2 + ((YY - 1068) / 90) ** 2)); L = L + (d * 1.1 * lis(f, 51, 57))[..., None] * np.float32((.95, .97, 1))
     L = halo(L * e)
-    if n == 'cote' and f < 14: a = 1 - lis(f, 0, 14); L = L * (1 + 2.2 * a) + a ** 1.6 * np.float32((.80, .92, 1.05))
+    if n == 'cote' and f < 10: a = 1 - lis(f, -1, 10); L = L * (1 + 2.2 * a) + a ** 1.6 * np.float32((.80, .92, 1.05))
     if n == 'tunnel' and r < 11: a = lis(11 - r, 0, 11); L = L * (1 + 3 * a) + a ** 2 * 1.2
     if n in ('capot', 'roue', 'flanc', 'tunnel') and f < 3: L = L * (1 + (.9, .4, .15)[f])
     if n == 'ouverture':

@@ -235,6 +235,15 @@ lineaire(); r = sc.render; r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cyc
 cy = sc.cycles; cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 2; cy.transparent_max_bounces = 10; cy.volume_bounces = 0; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 6; cy.sample_clamp_direct = 60; cy.blur_glossy = .6
 r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = P.get('obt', .55); r.resolution_x, r.resolution_y = 1080, 1920; r.resolution_percentage = round(100 * ech); r.fps = IPS; r.image_settings.file_format = 'PNG'; r.image_settings.color_depth = '16'; r.threads_mode = 'AUTO'
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = P.get('look', 'AgX - Medium High Contrast'); sc.view_settings.exposure = P.get('expo', 0)
+if '--masque' in A:  # carrosserie blanche sur fond noir, sans lumière : sert à assombrir la peinture au montage
+    for m in bpy.data.materials:
+        if any(n.type.startswith('VOLUME') for n in (m.node_tree.nodes if m.node_tree else ())):
+            for o in bpy.data.objects:
+                if o.type == 'MESH' and any(x.material == m for x in o.material_slots): o.hide_render = True
+        m.use_nodes = True; N = m.node_tree.nodes; N.clear(); e = N.new('ShaderNodeEmission'); u = N.new('ShaderNodeOutputMaterial'); e.inputs[1].default_value = float(m.name in ('NMat', 'NMatArriere', 'NBrillant', 'NCarbone')); m.node_tree.links.new(e.outputs[0], u.inputs[0])
+    sc.world.node_tree.nodes.clear(); cy.use_denoising = False; cy.max_bounces = 0; sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.hide_render = True
 import time; os.makedirs(sortie, exist_ok=True)
 for f in range(a, min(b, P['n'] - 1) + 1, pas):
     fic = f'{sortie}/{f:04d}.png'
