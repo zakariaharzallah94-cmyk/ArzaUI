@@ -91,7 +91,13 @@ class Mat:
         return s.m
 
 
-def mat_route(tex='asphalt_02', humide=0, teinte=(.55, .55, .58), lignes=(.72, .70, .64), neige=0, demi=4.2):
+def brume(m, col, dist, force=1):
+    """perspective aérienne : la matière se fond dans la couleur du ciel avec la distance"""
+    c = m.n('CameraData'); f = m.math('SUBTRACT', 1, m.math('EXPONENT', m.math('DIVIDE', c.outputs['View Distance'], -dist))); lp = m.n('LightPath'); f = m.math('MULTIPLY', f, lp.outputs['Is Camera Ray']); e = m.n('Emission'); e.inputs[0].default_value = (*col, 1); e.inputs[1].default_value = force
+    x = m.n('MixShader'); m.L.new(f, x.inputs[0]); m.L.new(m.b.outputs[0], x.inputs[1]); m.L.new(e.outputs[0], x.inputs[2]); m.L.new(x.outputs[0], m.o.inputs[0]); return m.m
+
+
+def mat_route(tex='asphalt_02', humide=0, teinte=(.55, .55, .58), lignes=(.72, .70, .64), neige=0, demi=4.2, fl=(.40, .62)):
     m = Mat('route'); v = m.coord(.22, True); u = m.n('SeparateXYZ'); m.L.new(m.uv.outputs[0], u.inputs[0]); x, y = u.outputs[0], u.outputs[1]
     col = m.mel(1, m.img(tex, 'col', v), teinte, 'MULTIPLY'); usure = m.bruit(m.coord(1.3, True), 1.6, 8); ax = m.math('ABSOLUTE', x)
     bord = m.math('LESS_THAN', m.math('ABSOLUTE', m.math('SUBTRACT', ax, demi - .45)), .075); milieu = m.math('MULTIPLY', m.math('LESS_THAN', ax, .075), m.math('LESS_THAN', m.math('FRACT', m.math('DIVIDE', y, 9)), .42))
@@ -99,24 +105,24 @@ def mat_route(tex='asphalt_02', humide=0, teinte=(.55, .55, .58), lignes=(.72, .
     trace = m.rampe(m.math('ABSOLUTE', m.math('SUBTRACT', m.math('ABSOLUTE', m.math('ADD', x, 1.95)), .82)), .12, .42, 1, 0); col = m.mel(m.math('MULTIPLY', trace, .35), col, (.02, .02, .022))
     r = m.math('MULTIPLY', m.img(tex, 'rug', v), .9); n = m.bosse(m.img(tex, 'dep', v), .55, .02)
     if humide:
-        fl = m.rampe(m.bruit(m.coord(.35, True), 1.2, 5), .40, .62); f = m.math('MULTIPLY', fl, humide); r = m.math('ADD', m.math('MULTIPLY', r, m.math('SUBTRACT', 1, f)), .035); col = m.mel(m.math('MULTIPLY', f, .55), col, (.004, .004, .005)); n = m.bosse(m.img(tex, 'dep', v), .30 if humide < 1 else .12, .012)
+        fl = m.rampe(m.bruit(m.coord(.35, True), 1.2, 5), *fl); f = m.math('MULTIPLY', fl, humide); r = m.math('ADD', m.math('MULTIPLY', r, m.math('SUBTRACT', 1, f)), .035); col = m.mel(m.math('MULTIPLY', f, .55), col, (.004, .004, .005)); n = m.bosse(m.img(tex, 'dep', v), .30 if humide < 1 else .12, .012)
     if neige:
         ne = m.rampe(m.math('ADD', m.bruit(m.coord(.6, True), 1.4, 7), m.math('MULTIPLY', m.rampe(ax, 1.2, demi), .45)), .62, .95); ne = m.math('MULTIPLY', ne, m.math('SUBTRACT', 1, m.math('MULTIPLY', trace, .9))); col = m.mel(ne, col, (.78, .82, .90)); r = m.math('MAXIMUM', r, m.math('MULTIPLY', ne, .7))
     return m.set(Base_Color=col, Roughness=r, Normal=n)
 
 
-def mat_sol(a, b, ea=.08, eb=.05, ta=(1, 1, 1), tb=(1, 1, 1), pente=(.72, .9), bosse=.6):
+def mat_sol(a, b, ea=.08, eb=.05, ta=(1, 1, 1), tb=(1, 1, 1), pente=(.72, .9), bosse=.6, air=None):
     m = Mat('sol'); va, vb = m.coord(ea), m.coord(eb); nz = m.n('SeparateXYZ'); m.L.new(m.g.outputs['Normal'], nz.inputs[0])
     f = m.rampe(m.math('ADD', nz.outputs[2], m.math('MULTIPLY', m.math('SUBTRACT', m.bruit(m.coord(.1), 1, 6), .5), .35)), *pente)
     ca, cb = m.mel(1, m.img(a, 'col', va, True), ta, 'MULTIPLY'), m.mel(1, m.img(b, 'col', vb, True), tb, 'MULTIPLY'); macro = m.rampe(m.bruit(m.coord(.02), 1, 3), .3, .7, .78, 1.12)
     c = m.mel(f, ca, cb); c = m.mel(1, c, m.n('CombineColor').outputs[0], 'MULTIPLY'); cc = m.N[-1] if False else [x for x in m.N if x.bl_idname == 'ShaderNodeCombineColor'][0]; [m.L.new(macro, cc.inputs[i]) for i in range(3)]
-    h = m.mel(f, m.img(a, 'dep', va, True), m.img(b, 'dep', vb, True)); return m.set(Base_Color=c, Roughness=.86, Normal=m.bosse(h, bosse, .25), Specular_IOR_Level=.25)
+    h = m.mel(f, m.img(a, 'dep', va, True), m.img(b, 'dep', vb, True)); m.set(Base_Color=c, Roughness=.86, Normal=m.bosse(h, bosse, .25), Specular_IOR_Level=.25); return brume(m, *air) if air else m.m
 
 
 # ---------- route et terrain ----------
 class Route:
-    def __init__(s, amp=0, onde=300, phase=0, pente=0, vit=50): s.a, s.o, s.p, s.pe, s.v = amp, onde, phase, pente, vit
-    def x(s, y): return s.a * np.sin(2 * np.pi * np.asarray(y, float) / s.o + s.p) - s.a * math.sin(s.p)
+    def __init__(s, amp=0, onde=300, phase=0, pente=0, rayon=0): s.a, s.o, s.p, s.pe, s.r = amp, onde, phase, pente, rayon
+    def x(s, y): return (-np.asarray(y, float) ** 2 / (2 * s.r) if s.r else 0) + s.a * np.sin(2 * np.pi * np.asarray(y, float) / s.o + s.p) - s.a * math.sin(s.p)
     def z(s, y): return s.pe * np.asarray(y, float)
     def pt(s, y, d=0, h=0):
         dx = float(s.x(y + .05) - s.x(y - .05)) / .1; n = math.hypot(1, dx); return Vector((float(s.x(y)) + d / n, y - d * dx / n, float(s.z(y)) + h))
@@ -146,6 +152,11 @@ def terrain(R, y0, y1, larg, H, mat, pas=1.2, nd=150, bord=4.6):
     Z = R.z(ys)[:, None] + H(D, X, Y) * m - .06; P = np.stack([X, Y, Z], -1).reshape(-1, 3); k, q = len(ys), nd; i = np.arange(k - 1)[:, None] * q + np.arange(q - 1); F = np.stack([i, i + 1, i + q + 1, i + q], -1).reshape(-1, 4); return maille('terrain', P, F, None, mat)
 
 
+def montagnes(x0, x1, y0, y1, haut, mat, g=5, ech=.0011, n=(260, 170), base_=-40, creux=.42):
+    X, Y = np.meshgrid(np.linspace(x0, x1, n[0]), np.linspace(y0, y1, n[1])); r = fbm(X * ech, Y * ech, 7, g, True); b = np.clip((Y - y1) / (y0 - y1) * 3, 0, 1); Z = base_ + np.clip(r - creux, 0, 1) ** 1.25 * haut * 2.4 * b + fbm(X * .012, Y * .012, 4, g + 9) * haut * .06; P = np.stack([X, Y, Z], -1).reshape(-1, 3)
+    i = np.arange(n[1] - 1)[:, None] * n[0] + np.arange(n[0] - 1); return maille('montagnes', P, np.stack([i, i + n[0], i + n[0] + 1, i + 1], -1).reshape(-1, 4), None, mat)
+
+
 def prise(nom, i=0):
     with bpy.data.libraries.load(V + f'biblio_{nom}.blend') as (a, b): b.objects = [f'{nom}_{i}']
     return b.objects[0]
@@ -167,14 +178,12 @@ class Conduite:
         s.R, s.y0, s.v, s.voie, s.acc, s.tr = R, y0, vit, voie, acc, tremble; s.a, s.roues, s.f = charge(feux, phares)
         for r in s.roues:
             e = r.matrix_world.to_translation(); q = r.rotation_quaternion if r.rotation_mode == 'QUATERNION' else r.rotation_euler.to_quaternion(); r.rotation_mode = 'QUATERNION'; ax = r.name; r['x'] = 1
-            for c in list(r.children):
-                if 'BrakePad' in c.name: c.hide_render = True
-            r.rotation_quaternion = base(r); r['b'] = 1
-        s.base = {r.name: r.rotation_quaternion.copy() for r in s.roues}; projette_nom(s.a)
+            r.rotation_quaternion = base(r)
+        kit_sport(s.a); roues_sport(s.a, s.roues); projette_nom(s.a); caisse(s.a); s.base = {r.name: r.rotation_quaternion.copy() for r in s.roues}
     def y(s, f): t = f / IPS; return s.y0 - s.v * t - .5 * s.acc * t * t
     def pose(s, f):
         y = s.y(f); b = lambda k, g: (float(bruit(f * k, 0, g)) - .5) * 2 * s.tr
-        s.a.location = s.R.pt(y, s.voie, .0 + .008 * b(.9, 3)); c = s.R.cap(y); dc = s.R.cap(y - 4) - s.R.cap(y + 4)
+        s.a.location = s.R.pt(y, s.voie, .008 * b(.9, 3)); c = s.R.cap(y); dc = s.R.cap(y - 4) - s.R.cap(y + 4)
         s.a.rotation_mode = 'XYZ'; s.a.rotation_euler = (math.atan(s.R.pe) + rad(.12) * b(.7, 5), dc * .10 + rad(.15) * b(.6, 7), c); s.a.keyframe_insert('location', frame=f); s.a.keyframe_insert('rotation_euler', frame=f)
         for r in s.roues: r.rotation_quaternion = s.base[r.name] @ Euler((-(y - s.y0) / .385 * SENS[r.name], 0, 0)).to_quaternion(); r.keyframe_insert('rotation_quaternion', frame=f)
         return s.a.matrix_basis.copy()
