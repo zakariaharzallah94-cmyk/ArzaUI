@@ -16,6 +16,7 @@ export type Reglages = {
   ecrans: string; // captures de l'app (capture-plombier.cjs)
   plans: string; // vidéos 3D + fond.jpg
   son: string;
+  fondLum?: number; // luminosité du décor flou derrière le téléphone
   total: number;
   rangs: number[][]; // lignes du tableau dans document.png (px)
   haut: number; // hauteur de document.png (px)
@@ -54,7 +55,7 @@ const Bulle: React.FC<{ f: number; i: number }> = ({ f, i }) => {
       <div style={{ maxWidth: 820, background: p.fond, color: p.txt, borderRadius: gauche ? '44px 44px 44px 10px' : '44px 44px 10px 44px', padding: '22px 36px 28px', fontFamily: 'Outfit', boxShadow: '0 30px 80px rgba(0,0,0,0.45)' }}>
         <div style={{ fontSize: 28, fontWeight: 700, opacity: 0.62 }}>{p.nom}</div>
         <div style={{ fontSize: 57, fontWeight: 800, lineHeight: 1.12, letterSpacing: -1 }}>
-          {l.texte.split(' ').map((m, k) => {
+          {l.texte.replace(/ ([?!])/g, '\u00a0$1').split(' ').map((m, k) => {
             const t = l.a + ((l.b - l.a) * pos) / l.texte.length - 2;
             pos += m.length + 1;
             return <span key={k} style={{ opacity: lerp(f, t, t + 5, 0.28, 1) }}>{m} </span>;
@@ -197,7 +198,7 @@ const Telephone: React.FC = () => {
   const prix = f >= L[8].a && f < retour + 6 ? lerp(f, L[8].a, L[8].a + 10, 0, 1) * (1 - lerp(f, retour - 6, retour + 4, 0, 1)) : 0;
   return (
     <AbsoluteFill style={{ background: '#05070d', perspective: 2100, perspectiveOrigin: '540px 900px', overflow: 'hidden' }}>
-      <Img src={staticFile(`${c.plans}/fond.jpg`)} style={{ position: 'absolute', left: -60, top: -60, width: 1200, transform: `scale(${lerp(f, T0, T1, 1, 1.09, E.lin)}) translateX(${lerp(f, T0, T1, 14, -14, E.lin)}px)`, filter: 'brightness(0.72) saturate(1.1)' }} />
+      <Img src={staticFile(`${c.plans}/fond.jpg`)} style={{ position: 'absolute', left: -60, top: -60, width: 1200, transform: `scale(${lerp(f, T0, T1, 1, 1.09, E.lin)}) translateX(${lerp(f, T0, T1, 14, -14, E.lin)}px)`, filter: `brightness(${c.fondLum ?? 0.72}) saturate(1.1)` }} />
       <Tel3D
         cam={cam}
         ecran={ecran}

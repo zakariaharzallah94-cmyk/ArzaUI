@@ -38,7 +38,9 @@ else:
 bouge(tel, (.012, -.045, CT + .0105) if PLAN != 'V4' else (.022, -.205, CT + .0105), (0, 0, -12))
 # plein jour : ciel de la rue par les vitres, soleil rasant, rebond du toit
 so = lampe('AREA', 1.8, .58, 1.85, 230, (1, .80, .55), (.26, .06, .40), .12)
-lampe('AREA', 1.05, .30, 1.15, 13, (.80, .90, 1), (.30, .10, .40), .7); lampe('AREA', -.95, .30, 1.2, 8, (.85, .92, 1), (.1, .05, .40), .7); lampe('AREA', 0, .10, 1.33, 5, (1, .95, .88), (.1, .05, .3), .6)
+lampe('AREA', 1.05, .30, 1.15, 13, (.80, .90, 1), (.30, .10, .40), .7); lampe('AREA', -.95, .30, 1.2, 8, (.85, .92, 1), (.1, .05, .40), .7); pla = lampe('AREA', 0, .10, 1.33, 5, (1, .95, .88), (.1, .05, .3), .6)
+for o in bpy.data.objects:
+    if o.type == 'LIGHT' and o is not so: o.visible_glossy = False  # pas de reflet gris sur l'écran du téléphone
 
 
 def V1(t):  # le devis signé sur le siège du camion, Samir au téléphone
@@ -46,7 +48,7 @@ def V1(t):  # le devis signé sur le siège du camion, Samir au téléphone
 
 
 def V2(t):  # la ligne oubliée, puis la signature
-    t1, t2 = float(opt('rond', 1.2)), float(opt('signe', 3)); u = lis(t2 - .35, t2 + .55, t); v = lis(0, duree, t)
+    t1, t2 = float(opt('rond', 1.2)), float(opt('signe', 3)); u = lis(t2 - .55, t2 + .65, t); v = lis(0, duree, t)
     cu.bevel_factor_end = lis(t1, t1 + .75, t); cu.keyframe_insert('bevel_factor_end', frame=round(t * ips))
     b = MP(mel((.004, .012, 0), (-.030, -.112, 0), u).x, mel((.004, .012, 0), (-.030, -.112, 0), u).y); d = mel((-.008, -.200, .430), (.02, -.150, .290), u) * (1 - .05 * v)
     vise(b + Matrix.Rotation(rad(RZ), 3, 'Z') @ d, b, 46, 6, None, 3 * u)

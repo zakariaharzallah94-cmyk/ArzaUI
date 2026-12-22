@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const commun = fs.readFileSync(__dirname + '/textures.cjs', 'utf8').split('const pages')[0].replace(/^const \{ chromium.*$|^const fs = .*$/gm, '');
-const { css, devis } = new Function('require', 'fs', commun + '; return { css, devis }')(require, fs);
+const { css, devis, verrou } = new Function('require', 'fs', commun + '; return { css, devis, verrou }')(require, fs);
 const O = '/home/user/pub3d/texc/'; fs.mkdirSync(O, { recursive: true });
 const encre = 'stroke="#0d1a5c" fill="none" stroke-linecap="round" stroke-linejoin="round"';
 const signe = `<text x="110" y="1480" font-family="Main" font-size="88" fill="#0d1a5c" stroke="#0d1a5c" stroke-width="2">Bon pour accord</text><path ${encre} stroke-width="7" d="M170 1620c40-120 90-110 70-20s-60 60-20 0 90-90 80-20 60-60 80-20 40 20 70-20 60-50 90-10 40 10 90-30M150 1650c150-40 330-50 470-60"/>`;
@@ -13,5 +13,6 @@ const ecran = `<body style="background:#0f1726;color:#fff;font-family:Outfit;wid
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
   for (const [n, w, h, html] of [['devis', 1240, 1754, page], ['ticket', 600, 1000, ticket], ['ecran', 1280, 720, ecran]]) { await p.setViewportSize({ width: w, height: h }); await p.setContent('<!doctype html><meta charset=utf-8>' + css + html); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: O + n + '.png' }); }
+  await p.setViewportSize({ width: 1170, height: 2532 }); await p.setContent('<!doctype html><meta charset=utf-8>' + css + verrou(false).replace('jeudi 17 décembre', 'mardi 22 décembre').replace('22:47', '12:24')); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: __dirname + '/../public/camion/verrou.png' });
   await b.close(); console.log('ok');
 })();
