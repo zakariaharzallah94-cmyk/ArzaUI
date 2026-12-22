@@ -57,6 +57,9 @@ def image(i):
     if n == 'nuit' and r < 5: L = zoom(L, 1 + .02 * (5 - r) ** 1.6, cy=H * .5)
     if n == 'final' and f < 14: q = lit('nuit', 83); q = zoom(q, 1.26, cy=H * .5); m = np.clip((q[..., 2] - q[..., 1] - .12) * 4, 0, 1)[..., None]; L = L + q * m * (1 - lis(f, 0, 14)) ** 1.5 * np.float32((.3, .2, 1))
     if (n, f) == ('final', TENUE): t = i - SEQ.index((n, f)); L = zoom(L, 1 - .0006 * t, cy=1050) * (1 + .10 * np.sin(t / NT * 2 * np.pi - .6))
+    if n == 'ouverture' and f >= 45:  # reflet au sol lissé (bruit), lumière au bout du tunnel
+        m = np.clip((YY - 1262) / 40, 0, 1)[..., None]; L = L * (1 - m) + cv2.GaussianBlur(L, (0, 0), sigmaX=6, sigmaY=8) * m
+        d = np.exp(-(((XX - 961) / 40) ** 2 + ((YY - 1068) / 30) ** 2) ** 1.2) + .35 * np.exp(-(((XX - 961) / 130) ** 2 + ((YY - 1068) / 90) ** 2)); L = L + (d * 1.1 * lis(f, 51, 57))[..., None] * np.float32((.95, .97, 1))
     L = halo(L * e)
     if n == 'cote' and f < 14: a = 1 - lis(f, 0, 14); L = L * (1 + 2.2 * a) + a ** 1.6 * np.float32((.80, .92, 1.05))
     if n == 'tunnel' and r < 11: a = lis(11 - r, 0, 11); L = L * (1 + 3 * a) + a ** 2 * 1.2
