@@ -66,3 +66,13 @@ MiniMax H3 (sur gratos.app) : sa licence **interdit l'usage dans l'Union europé
 3. **Plans filmés par IA de grande qualité** : **Wan 2.2** ou **LTX-2** dans **ComfyUI**, sur un PC avec carte NVIDIA
    (ou une carte louée à l'heure). Ça remplace Kie.ai, Kling ou Seedance, sans crédits.
 4. **Agent gratuit** : Hermes + FreeLLMAPI, une fois que tu as validé l'installation.
+
+## Cinq outils Blender vus sur TikTok (22/12, captures envoyées par l'utilisateur)
+- **EL4CTEO/blender-skills** (MIT) : guides lus (lumière, matières, cadrage, rendu), clonés dans `/home/user/el4cteo/blender-skills`. Scripts non lancés.
+  Retenu : poussière sur les faces du dessus et brillance irrégulière → notre `pub-devis/scene3d/patine.py` ; grande source douce + cartons
+  sombres pour les reflets ; rendre d'abord une zone à 100 % avant un long rendu.
+- **achimala/dream-loop** (MIT) : image cible générée, puis rendu → comparaison → correction, 3 tours. Utile pour la méthode ; il
+  demande une image cible (génération payante, ou photo de l'utilisateur) et des sous-agents (coûteux en tokens).
+- **Blender MCP** (GPLv3) : relie Claude à Blender ouvert sur un ordinateur. Inutile ici, Blender est déjà piloté par scripts.
+- **Hunyuan3D-2.1** : 10 à 29 Go de carte graphique, et **licence interdite dans l'Union européenne** : ne pas l'utiliser pour les pubs.
+- **UniRig** : squelette automatique pour personnages, carte graphique de 8 Go minimum. Pas utile pour les pubs sans personnages.

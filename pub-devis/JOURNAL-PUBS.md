@@ -13,3 +13,4 @@
   `scene3d/plans-<nom>.py` et `rendu-<nom>.py` + `make-audio-soiree.py <nom>`. Mesurer les lignes de `document.png` pour `rangs`, `haut`, `signature`.
 - Demain : autre décor que la voiture (chantier, atelier ou cuisine en travaux), client visible par ses messages, partie téléphone filmée autrement.
 - Dès demain : couleurs du nouveau site (vert sapin, jaune chantier), logo et captures à refaire ; adresse aplombdevis.vercel.app.
+- Essai du 22/12 au soir : `scene3d/patine.py` (poussière + brillance irrégulière) rend les surfaces nettement plus réelles ; à appliquer à la prochaine scène (`patine(sauf=('ecran', 'tel', 'feuille', 'ticket', 'pap', 'feutre', 'verre'))` juste avant le rendu), +15 % de temps par image.
