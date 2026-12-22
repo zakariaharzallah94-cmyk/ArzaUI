@@ -210,7 +210,7 @@ const Telephone: React.FC = () => {
       {(montre || montre2) && (
         <div style={{ position: 'absolute', left: 90, top: 0, width: DW, height: DH, transformOrigin: '50% 500px', transform: `translateY(${dy}px) rotateX(${drx}deg) rotateY(${dry}deg) scale(${ds})` }}>
           <Papier f={f} lignes={montre2 ? 0 : doc + 16} total={montre2 ? 0 : L[7].a} signe={montre2 ? 0 : 1e6} tampon={sort + 24} />
-          {prix > 0 && <div style={{ position: 'absolute', left: 566, top: 1090 * DQ, width: 290, height: 615 * DQ, border: `7px solid ${K.bleu}`, borderRadius: 22, background: 'rgba(36,70,196,0.08)', opacity: prix, transform: `scale(${1.25 - 0.25 * prix})` }} />}
+          {prix > 0 && <div style={{ position: 'absolute', left: 604, top: 1090 * DQ, width: 256, height: 615 * DQ, border: `7px solid ${K.bleu}`, borderRadius: 22, background: 'rgba(36,70,196,0.08)', opacity: prix, transform: `scale(${1.25 - 0.25 * prix})` }} />}
         </div>
       )}
       {f >= L[7].a - 4 && tot > 0.01 && (
