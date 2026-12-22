@@ -141,7 +141,7 @@ const Telephone: React.FC = () => {
     [sort + 38, 540, 2700, 0.8, 195, 400, 55, 0, 0],
   ]);
   const n = L[6].b - L[6].a, dit = Math.max(0, Math.min(5, Math.floor(lerp(f, L[6].a + n * 0.2, L[6].b - n * 0.06, 0, 5.99, E.lin))));
-  const defile = lerp(f, L[6].b + 10, L[6].b + 36, 0, 377, E.inOut);
+  const defile = lerp(f, L[6].b + 10, L[6].b + 36, 0, 399, E.inOut);
   const ecoute = f >= dicte && f < L[6].b + 6;
     const pas = lerp(f, signer, valide - 14, 0, 60, E.inOut), [px, py] = SIGN[Math.round(pas)];
   const zoneA = spr(f, dicte + 4, { damping: 16 }) * (1 - lerp(f, L[6].b + 2, L[6].b + 14, 0, 1));
@@ -193,7 +193,7 @@ const Telephone: React.FC = () => {
               return <div key={k} style={{ position: 'absolute', left: 135 * Q - 260 * u, top: 200 * Q - 130 * u, width: 520 * u, height: 260 * u, borderRadius: 200, border: '5px solid #E03131', opacity: (1 - u) * 0.6 * zoneA, transform: 'translateZ(24px)' }} />;
             })}
             {ecoute && zoneA > 0.02 && <Leve src={`ecoute${dit}`} x={12} y={174} w={366} h={190} z={66 * zoneA} />}
-            {f > chiffre - 20 && f < calcul && <Leve src="rempli-long" x={16} y={781 - 377} w={358} h={56} dy={377} z={36 * lerp(f, chiffre - 18, chiffre - 8, 0, 1) * (f >= chiffre ? 0.4 : 1)} />}
+            {f >= chiffre - 8 && f < calcul && <Leve src="rempli-long" x={16} y={394} w={358} h={56} dy={399} z={36 * lerp(f, chiffre - 8, chiffre - 1, 0, 1) * (f >= chiffre ? 0.4 : 1)} />}
             {f >= retour + 26 && zoneS > 0.02 && <Leve src="sign0" x={14} y={384} w={362} h={204} z={60 * zoneS} />}
             {f >= retour + 26 && zoneS > 0.02 && pas > 0 && (
               <svg width={W} height={H} viewBox="0 0 390 844" style={{ position: 'absolute', left: 0, top: 0, transform: `translateZ(${61 * zoneS}px)` }}>
@@ -201,7 +201,7 @@ const Telephone: React.FC = () => {
               </svg>
             )}
             <Doigt f={f} at={dicte} x={324} y={171} />
-            <Doigt f={f} at={chiffre} x={195} y={432} />
+            <Doigt f={f} at={chiffre} x={195} y={422} />
             {f >= signer - 10 && f < valide - 12 && <div style={{ position: 'absolute', left: px * Q - 34, top: py * Q - 34, width: 68, height: 68, borderRadius: '50%', background: 'rgba(20,27,43,0.30)', border: '4px solid #fff', transform: 'translateZ(80px)' }} />}
             <Doigt f={f} at={valide} x={195} y={626} />
           </>

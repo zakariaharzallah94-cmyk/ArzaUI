@@ -34,7 +34,7 @@ const MOTS = ['Changer', 'un', 'chauffe-eau', '200', 'litres'];
   await p.locator('input[placeholder="M. et Mme Dupont"]').fill('Mme Lopez');
   await p.locator('textarea[placeholder^="5 avenue Foch"]').fill('12 rue des Lilas\n69003 Lyon');
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(200); await s('rempli');
-  await s('rempli-long', { fullPage: true });
+  await s('rempli-long', { fullPage: true, style: 'nav{visibility:hidden!important}' });
   const bt = p.locator('button:visible', { hasText: 'Chiffrer mon devis' }); await bt.scrollIntoViewIfNeeded(); boites.chiffrer = await bt.boundingBox(); await s('bouton');
   await bt.click(); await p.waitForTimeout(700); await s('calcul');
   await p.locator('text=Total TTC').first().waitFor({ timeout: 20000 }); await p.waitForTimeout(700); await s('devis'); await s('devis-long', { fullPage: true });
