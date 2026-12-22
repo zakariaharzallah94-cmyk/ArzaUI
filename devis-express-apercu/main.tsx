@@ -129,6 +129,9 @@ function Racine() {
   const [page, setPage] = useState<"accueil" | "app">("accueil");
   useEffect(() => {
     (window as unknown as { aller: (h: string) => void }).aller = (h) => {
+      try {
+        if (h.includes("?")) history.replaceState(null, "", h.slice(h.indexOf("?")));
+      } catch {} // chantier choisi sur l'accueil
       setPage(h.startsWith("/app") ? "app" : "accueil");
       window.scrollTo(0, 0);
     };

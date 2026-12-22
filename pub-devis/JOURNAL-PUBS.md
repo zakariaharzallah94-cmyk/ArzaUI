@@ -12,3 +12,4 @@
 - Modèle réutilisable : `src/Histoire.tsx` (`creerPub`), une histoire = `src/<Nom>.tsx` + `<nom>-src.json` (voix) + `<nom>-app.json` (captures) +
   `scene3d/plans-<nom>.py` et `rendu-<nom>.py` + `make-audio-soiree.py <nom>`. Mesurer les lignes de `document.png` pour `rangs`, `haut`, `signature`.
 - Demain : autre décor que la voiture (chantier, atelier ou cuisine en travaux), client visible par ses messages, partie téléphone filmée autrement.
+- Dès demain : couleurs du nouveau site (vert sapin, jaune chantier), logo et captures à refaire ; adresse aplombdevis.vercel.app.
