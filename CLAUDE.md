@@ -77,6 +77,14 @@
 - `Limiter` de pedalboard **ajoute du gain** (+5 à +10 dB) : limiteur maison à anticipation dans `make-audio.py`.
 - Crash test : 80/100 (l'outil compte les volets comme un seul plan et le fond noir comme « sombre » ; pensé pour les vidéos à voix).
 
+## Fausse pub de voiture « Noctère » (livrée le 22/12) — `pub-voiture/`
+- Demande : supercar noir mat, tunnel dont les lumières se reflètent dessus, deux feux rouges, beaux paysages, belles transitions, « le max ». 29 s, 10 plans, sans musique
+  (moteur réel découpé, CC0). Modèle 3D `CarConcept` (Khronos, **CC-BY 4.0 : crédit à mettre dans la description**), décors Poly Haven et sons BigSoundBank CC0.
+- Chaîne : `rendu.sh .667 5 <rendus> <plans>` (Cycles CPU, ~4 h pour 650 images, deux séries en parallèle, à relancer toutes les 2 h : reprend seul) → `comp.py`
+  → `son.py` → `montage.sh <comp> <son> <mp4> [crf]` (22 = 36 Mo, 18 = 124 Mo). Ordre et durées dans `sequence.py`. Rendus hors dépôt : `/home/user/pub3d/voiture/`.
+- Leçons : en plein soleil le noir mat vire à l'argenté → `film.py --masque` (2,5 s/image) puis assombrir au montage ; après un changement de `comp.py`, refaire **toutes**
+  les images concernées ; toujours mesurer la luminance image par image (a révélé 3 rochers traversés par la caméra) ; reflets au sol bruités : les lisser au montage.
+
 ## Outils de gratos.app (18/12, demande : « va sur gratos.app, utilise tout ce qui peut être bien », sans questions)
 - gratos.app = bibliothèque de 67 logiciels open source qui remplacent des logiciels payants, chacun avec un prompt d'installation.
 - **HeliosGen** (images/vidéos IA via Kie.ai) : clone dans `/home/user/segfault42/heliosgen` (hors dépôt), `pnpm install

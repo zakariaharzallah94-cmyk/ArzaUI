@@ -55,6 +55,8 @@ def image(i):
     s = f'{OUT}/{i:04d}.jpg'
     if os.path.exists(s) and '--refaire' not in sys.argv: return
     n, f = SEQ[i]; k = FIN[n]; L = lit(n, f); e, c, sat = G[n]; r = k - 1 - f; j = i - DEB[n]
+    if n == 'nuit':  # traînées rose pâle ramenées au rouge
+        v = L[..., :2].max(2); m = np.clip((L[..., 2] - 1.3 * v - .06) * 5, 0, 1); m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]; L = L * (1 - m * np.float32((.80, .84, 0)))
     if n == 'final':  # reflet des feux au sol lissé (bruit)
         m = np.clip((YY - 1560) / 90, 0, 1)[..., None]; L = L * (1 - m) + cv2.GaussianBlur(L, (0, 0), sigmaX=9, sigmaY=14) * m
     if n == 'desert':  # points sombres du nuage de sable dans le ciel

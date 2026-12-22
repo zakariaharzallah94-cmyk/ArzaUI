@@ -50,6 +50,7 @@ def desert():
     g = [prise('namaqualand_cliff_02'), prise('namaqualand_cliff_01')]; b = prise('namaqualand_boulder_05'); zt = lambda x, y: float(haut(np.array([x - float(R.x(y))]), np.array([x]), np.array([y]))[0])
     for i in range(16): y = 30 - i * 36 + rnd.uniform(-8, 8); e = rnd.uniform(4.5, 9.5); x = float(R.x(y)) + rnd.uniform(75, 170); pose(g[i % 2], (x, y, zt(x, y) - .16 * e * 6), rnd.uniform(-.5, .5) - PI / 2, (e, e, e * rnd.uniform(1, 1.5)))
     for i in range(520): y = rnd.uniform(-540, 40); c = rnd.choice((-1, 1)); d = 7 + 45 * rnd.random() ** 2.0; X = float(R.x(y)) + c * d; e = rnd.uniform(.4, 1.9) * (1 + d / 40); pose(b, (X, y, zt(X, y) * min(1, max(0, (d - 4.6) / 5)) - .16 * e), rnd.uniform(0, 6), e)
+    for k in (113, 190, 289, 449): bpy.data.objects[f'namaqualand_boulder_05_0.{k}'].hide_render = True  # rochers traversés par la caméra
     C = Conduite(R, 6, 54, feux=60, phares=26); K = Cam(1.5); poussiere(C)
     def anim(f):
         t = f / 81; q = 1 - (1 - lisse(t, 0, .34)) ** 1.5; a = lisse(t, .22, .9); w = lisse(t, .90, 1.02) ** 2
