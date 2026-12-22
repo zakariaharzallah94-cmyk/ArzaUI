@@ -33,7 +33,7 @@
   (jetons `marque`, `accent` dans `app/globals.css`), composants `components/accueil/`, images `public/accueil/` (captures par
   `pub-devis/capture-plombier.cjs`, photos Blender de la pub « Le tableau oublié »). Les prochaines pubs reprennent ces couleurs et ce logo.
 - **Mentions légales (22/12)** : page `/mentions-legales`, identité dans `lib/editeur.ts` (dépôt privé ; ne pas recopier l'adresse ici, dépôt public).
-  Prête sur la branche de travail, pas en ligne : il manque l'e-mail et le téléphone de contact, et l'accord de l'utilisateur. CGV à faire.
+  Prête sur la branche de travail, pas en ligne : e-mail de contact ajouté, il manque le téléphone et l'accord de l'utilisateur. CGV à faire.
 - Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
   abonnement Stripe (essai 14 j sans carte, puis 19,99 €/mois ; variables dans `.env.example`), vrai PDF (@react-pdf/renderer).
   Pas encore fusionné dans `main` (attendre l'accord de l'utilisateur). Mode éco demandé : agent unique, réponses courtes.
