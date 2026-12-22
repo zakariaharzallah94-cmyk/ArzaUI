@@ -1,11 +1,13 @@
-# Son de la pub « 22 h 47 » : dialogue (public/soiree.wav, dialogue.py) + bruitages, sans musique, -14 LUFS.
-import subprocess
+# Son d'une pub « deux artisans » : dialogue (dialogue.py) + bruitages, sans musique, -14 LUFS.
+# Usage : python make-audio-soiree.py [soiree | camion]
+import subprocess, sys
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
 
 import json
-D = json.load(open('src/soiree.json'))
+NOM = sys.argv[1] if len(sys.argv) > 1 else 'soiree'
+D = json.load(open(f'src/{NOM}.json'))
 L = D['lignes']
 SR, DUREE = 48000, D['duree'] / 60
 fr = lambda image: int(image / 60 * SR)  # image à 60 i/s → échantillon
@@ -70,7 +72,7 @@ def gratte(d):
 
 
 
-P = json.load(open('src/plans.json'))
+P = json.load(open('src/plans.json' if NOM == 'soiree' else f'src/plans-{NOM}.json'))
 quand = lambda i, m: L[i]['a'] + (L[i]['b'] - L[i]['a']) * L[i]['texte'].index(m) / len(L[i]['texte'])
 
 
@@ -80,19 +82,30 @@ def vibre(d=0.32):  # téléphone qui vibre sur le bois
     return sosfilt(butter(2, [110, 1500], 'bandpass', fs=SR, output='sos'), x) * np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.04)
 
 
-# ambiance de nuit : souffle de pièce et tic-tac discret pendant les plans réels
-n = len(piste); amb = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.022
-masque = np.zeros(n); masque[:fr(P['tel'])] = 1; masque[fr(P['fin3d']):fr(P['carton'])] = 1
-lisse = np.ones(9600) / 9600; piste += amb * np.convolve(masque, lisse, 'same')
-for debut, fin in [(30, P['tel']), (P['fin3d'], P['carton'])]:
-    for k, i in enumerate(range(debut, fin, 60)):
-        poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.16)
-# plans réels
-poser(vibre(), P['allume'], 0.42); poser(vibre(), P['allume'] + 28, 0.36); poser(note(1319, 0.2), P['allume'], 0.16)
-for x in P['plans'][2:4]:
-    poser(souffle(0.35, 200, 900), x['a'] - 12, 0.22)
-for i in [8, 20, 29, 44, 53]:  # calculatrice
-    poser(clic(0.03, 1500), L[3]['a'] + i, 0.35)
+n = len(piste); masque = np.zeros(n); masque[:fr(P['tel'])] = 1; masque[fr(P['fin3d']):fr(P['carton'])] = 1
+lisse = np.convolve(masque, np.ones(9600) / 9600, 'same')
+if NOM == 'camion':  # rue de jour derrière les vitres : rumeur grave, voitures qui passent
+    piste += lisse * sosfilt(butter(2, [45, 260], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.034
+    for i, f0 in [(60, 700), (430, 520), (P['fin3d'] + 30, 620)]:
+        d = 2.6; m = int(d * SR); t = np.arange(m) / SR; v = sosfilt(butter(2, [90, f0], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, m)) * np.sin(np.pi * t / d) ** 2
+        poser(v, i, 0.09)
+    rond = quand(2, 'oublié')
+    poser(note(1319, 0.2), 4, 0.12); poser(gratte(0.75), rond, 0.55); poser(choc(), rond + 48, 0.35)
+    poser(souffle(0.4, 200, 1200), P['plans'][1]['a'] - 10, 0.22); poser(souffle(0.4, 200, 1200), L[3]['a'] - 8, 0.2)
+    poser(gratte(0.12), P['plans'][2]['a'] + 2, 0.4); poser(clic(0.05, 1300), P['plans'][2]['a'] + 16, 0.7); poser(choc(), quand(4, 'il est pour') + 4, 0.4)
+else:
+    # ambiance de nuit : souffle de pièce et tic-tac discret pendant les plans réels
+    amb = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.022
+    piste += amb * lisse
+    for debut, fin in [(30, P['tel']), (P['fin3d'], P['carton'])]:
+        for k, i in enumerate(range(debut, fin, 60)):
+            poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.16)
+    # plans réels
+    poser(vibre(), P['allume'], 0.42); poser(vibre(), P['allume'] + 28, 0.36); poser(note(1319, 0.2), P['allume'], 0.16)
+    for x in P['plans'][2:4]:
+        poser(souffle(0.35, 200, 900), x['a'] - 12, 0.22)
+    for i in [8, 20, 29, 44, 53]:  # calculatrice
+        poser(clic(0.03, 1500), L[3]['a'] + i, 0.35)
 # téléphone en 3D
 ouvre, dicte, chiffre = quand(5, 'Aplomb') - 6, L[6]['a'] - 8, L[6]['b'] + 44
 doc, retour, signer = chiffre + 39, quand(8, 'ton client') - 14, quand(8, 'signe') - 4
@@ -103,7 +116,7 @@ poser(clic(0.04, 2200), dicte, 0.8); poser(note(1047, 0.12), dicte + 2, 0.2); po
 poser(note(1319, 0.12), L[6]['b'] + 4, 0.2); poser(note(1047, 0.14), L[6]['b'] + 10, 0.2)
 poser(clic(0.04, 2200), chiffre, 0.9); poser(souffle(0.7, 300, 5000), chiffre + 4, 0.35)
 poser(souffle(0.5, 400, 2600), doc, 0.4)
-for i in range(5):
+for i in range(6 if NOM == 'camion' else 5):
     poser(gratte(0.13), doc + 16 + 9 * i, 0.22); poser(clic(0.03, 1500 + 200 * i), doc + 16 + 9 * i, 0.4)
 for k, i in enumerate(range(L[7]['a'], L[7]['a'] + 40, 4)):
     poser(clic(0.025, 1800 + 120 * k), i, 0.3)
@@ -113,14 +126,15 @@ poser(gratte((valide - 14 - signer) / 60), signer, 0.28)
 poser(clic(0.04, 2200), valide, 0.9); poser(souffle(0.45, 400, 2600), valide + 14, 0.4)
 poser(choc(), valide + 38, 0.55); poser(note(1047, 0.25), valide + 40, 0.2); poser(note(1568, 0.45), valide + 47, 0.22)
 # la lampe s'éteint, puis le carton final
-poser(clic(0.05, 1300), P['coupe'] - 3, 1.5); poser(clic(0.04, 2600), P['coupe'], 1.2)
+if 'coupe' in P:
+    poser(clic(0.05, 1300), P['coupe'] - 3, 1.5); poser(clic(0.04, 2600), P['coupe'], 1.2)
 F = P['carton']
 poser(souffle(0.6, 250, 4000), F - 14, 0.4); poser(pop(), F + 2, 0.3)
 for m in ['Quatorze', 'sans']:
     poser(pop(), quand(11, m) - 6, 0.3)
 poser(pop(900), L[11]['b'] - 6, 0.3); poser(note(1047, 0.25), L[11]['b'] - 2, 0.2); poser(note(1568, 0.5), L[11]['b'] + 5, 0.2)
 
-voix, sr = sf.read('public/soiree.wav')
+voix, sr = sf.read(f'public/{NOM}.wav')
 voix = voix.mean(axis=1) if voix.ndim > 1 else voix
 assert sr == SR
 for l in L[:11]:  # Samir est au téléphone (haut-parleur)
@@ -129,6 +143,6 @@ for l in L[:11]:  # Samir est au téléphone (haut-parleur)
         voix[x:y] = 1.15 * sosfilt(butter(2, [260, 4300], 'bandpass', fs=SR, output='sos'), voix[x:y]) + 0.12 * voix[x:y]
 n = min(len(voix), len(piste))
 mix = piste.copy(); mix[:n] += voix[:n]
-sf.write('/tmp/mix-brut-soiree.wav', np.stack([mix, mix], 1) * 0.5, SR)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/mix-brut-soiree.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', 'public/mix-soiree.wav'], check=True)
-print('public/mix-soiree.wav')
+sf.write('/tmp/mix-brut-pub.wav', np.stack([mix, mix], 1) * 0.5, SR)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/mix-brut-pub.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', f'public/mix-{NOM}.wav'], check=True)
+print(f'public/mix-{NOM}.wav')

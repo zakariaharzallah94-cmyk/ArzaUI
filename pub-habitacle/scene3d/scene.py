@@ -319,13 +319,15 @@ if not MO:
     pose(boite('capot', 1.5, 1.3, .10, mat('peint', (.012, .016, .028), .16, .4, coat=1), .05, 6), 0, 1.86, .80, -3)
     boite('retro', .22, .025, .065, PLAST, .015).location = (0, .58, 1.27)
     pose(boite('arr', 1.7, .10, 1.4, PLAST), 0, -1.75, .7)
+    JOUR = '--jour' in A
     # lumières : plafonnier chaud, lueur de la rue, écran
-    lp = lampe('AREA', 0, .16, 1.34, 8.5, (1, .80, .60), (0, 0, .3), .34)
-    lampe('AREA', .66, .20, 1.02, 3.4, (.70, .80, 1), (.03, -.05, .40), .42)
-    lampe('AREA', 1.15, .55, 1.15, 9, (.40, .56, 1), (.05, .0, .35), .6); lampe('AREA', -1.15, .35, 1.2, 5, (1, .50, .22), (0, .05, .35), .5)
+    if not JOUR:
+        lp = lampe('AREA', 0, .16, 1.34, 8.5, (1, .80, .60), (0, 0, .3), .34)
+        lampe('AREA', .66, .20, 1.02, 3.4, (.70, .80, 1), (.03, -.05, .40), .42)
+        lampe('AREA', 1.15, .55, 1.15, 9, (.40, .56, 1), (.05, .0, .35), .6); lampe('AREA', -1.15, .35, 1.2, 5, (1, .50, .22), (0, .05, .35), .5)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; fo = N['Background']
 if MO: fo.inputs[0].default_value = (.010, .008, .009, 1)
 else:
-    t = N.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(MT + 'hansaplatz.hdr'); u, k = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeMapping'); k.inputs['Rotation'].default_value = (0, 0, rad(float(opt('rotw', 100)))); L.new(u.outputs['Generated'], k.inputs[0]); L.new(k.outputs[0], t.inputs[0]); L.new(t.outputs[0], fo.inputs[0]); fo.inputs[1].default_value = float(opt('fondw', 1.6))
+    t = N.new('ShaderNodeTexEnvironment'); t.image = bpy.data.images.load(MT + opt('ciel', 'hansaplatz.hdr')); u, k = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeMapping'); k.inputs['Rotation'].default_value = (0, 0, rad(float(opt('rotw', 100)))); L.new(u.outputs['Generated'], k.inputs[0]); L.new(k.outputs[0], t.inputs[0]); L.new(t.outputs[0], fo.inputs[0]); fo.inputs[1].default_value = float(opt('fondw', 1.6))
 
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), opt('plans', 'plans.py'))).read())

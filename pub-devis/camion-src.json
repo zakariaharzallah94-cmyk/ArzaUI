@@ -1,0 +1,22 @@
+{
+ "nom": "devis-camion",
+ "sortie": "camion",
+ "vitesse": {"A": 0.98, "B": 1.03},
+ "pause": 0.2,
+ "debut": 0.45,
+ "fin": 2.0,
+ "lignes": [
+  ["A", "J'ai bossé deux jours… presque pour rien.", 0.2],
+  ["B", "Comment ça ? Il t'a pas payé ?"],
+  ["A", "Si, il a payé. Mais j'ai oublié le tableau électrique dans le devis.", 0.3],
+  ["B", "Aïe… et c'est déjà signé.", 0.2],
+  ["A", "Ben oui. Du coup, le matériel… il est pour ma poche.", 0.6],
+  ["B", "Moi, j'utilise Aplomb. Tu lui dis ton chantier, il détaille tout.", 0.2],
+  ["A", "Euh… poser trois prises et changer le tableau électrique.", 1.5],
+  ["A", "Ah ouais… il a même compté les disjoncteurs.", 0.1],
+  ["B", "Avec tes prix. Et ton client signe avec le doigt.", 2.0],
+  ["A", "Si j'avais eu ça la semaine dernière…", 0.2],
+  ["B", "Allez, jette ton carnet.", 0.8],
+  ["B", "Aplomb. Quatorze jours gratuits, sans carte bancaire."]
+ ]
+}

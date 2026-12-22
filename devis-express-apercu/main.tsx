@@ -49,6 +49,15 @@ function lignesDemo(metier: string, description: string, local: string): LigneSa
       l("Dépose et évacuation de l'ancien appareil", 1, "forfait", 45),
       l("Déplacement", 1, "forfait", 35),
     ];
+  if (/tableau/i.test(description) && /prise/i.test(description))
+    return [
+      l("Prises de courant 16 A encastrées", 3, "u", 42),
+      l("Tableau électrique 2 rangées", 1, "u", 145),
+      l("Interrupteurs différentiels 30 mA", 2, "u", 48),
+      l("Disjoncteurs divisionnaires", 8, "u", 9.5),
+      l("Main-d'œuvre", 12, "h", 48),
+      l("Déplacement", 1, "forfait", 35),
+    ];
   return [
     l(`Fournitures : ${titre(description)}`, 1, "forfait", 260),
     l("Main-d'œuvre", 3, "h", 48),
