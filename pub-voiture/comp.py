@@ -15,7 +15,7 @@ def lit(n, f):
     f = max(0, min(FIN[n] - 1, f)); im = cv2.imread(f'{SRC}/{n}/{f:04d}.png', -1)
     if im is None: raise SystemExit(f'manque {n} {f}')
     im = cv2.resize(im[..., :3].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1) ** 2.2
-    m = cv2.imread(f'{SRC}/../masque/{n}/{f:04d}.png', -1)  # peinture : noir mat même en plein soleil
+    q = f'{SRC}/../masque/{n}/{f:04d}.png'; m = cv2.imread(q, -1) if os.path.exists(q) else None  # peinture : noir mat même en plein soleil
     if m is not None:
         m = cv2.GaussianBlur(cv2.resize(m[..., 1].astype(np.float32) / 65535, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6)[..., None]; g = im.mean(2, keepdims=True)
         rouge = np.clip((im[..., 2:] - 2.2 * im[..., 1:2]) * 6, 0, 1); p = (g + (im - g) * .55) * (.30 + .10 * np.clip(g / .5, 0, 1)); im = im + (p - im) * m * (1 - rouge)
@@ -55,6 +55,8 @@ def image(i):
     s = f'{OUT}/{i:04d}.jpg'
     if os.path.exists(s) and '--refaire' not in sys.argv: return
     n, f = SEQ[i]; k = FIN[n]; L = lit(n, f); e, c, sat = G[n]; r = k - 1 - f; j = i - DEB[n]
+    if n == 'final':  # reflet des feux au sol lissé (bruit)
+        m = np.clip((YY - 1560) / 90, 0, 1)[..., None]; L = L * (1 - m) + cv2.GaussianBlur(L, (0, 0), sigmaX=9, sigmaY=14) * m
     if n == 'desert':  # points sombres du nuage de sable dans le ciel
         d = cv2.merge([cv2.medianBlur((c_ ** .4545 * 255).astype(np.uint8), 15) for c_ in cv2.split(L)]).astype(np.float32); d = (cv2.GaussianBlur(d, (0, 0), 3) / 255) ** 2.2; q = np.clip((d[..., 0] - 1.25 * d[..., 2]) * 30, 0, 1); q = cv2.erode(q, np.ones((25, 25))); q = cv2.GaussianBlur(q, (0, 0), 6)[..., None]; L = L * (1 - q) + d * q
     if n == 'desert' and f < 5: L = L * (f + 1) / 6 + lit('cote', 89) * (5 - f) / 6
