@@ -29,7 +29,7 @@
   Aucun logiciel de devis de ce nom trouvé sur le web, mais la marque n'a pas été vérifiée à l'INPI.
 - **Adresse (22/12)** : https://aplombdevis.vercel.app (`aplomb`, `aplomb-devis`, `aplomb-app`.vercel.app étaient pris) ; Supabase (site_url, retours) mis à jour.
   Ne pas supprimer ni rediriger devis-express-phi.vercel.app : le webhook Stripe pointe dessus.
-- **Accueil refait (22/12, « change les couleurs, plus pro, inspire-toi de Dribbble »)** : vert sapin `#0f4c3a` / `#0a3226` + jaune chantier `#ffc53d`
+- **Accueil refait, en ligne depuis le 22/12 (accord de l'utilisateur, ff95979 sur `main`) (« change les couleurs, plus pro, inspire-toi de Dribbble »)** : vert sapin `#0f4c3a` / `#0a3226` + jaune chantier `#ffc53d`
   (jetons `marque`, `accent` dans `app/globals.css`), composants `components/accueil/`, images `public/accueil/` (captures par
   `pub-devis/capture-plombier.cjs`, photos Blender de la pub « Le tableau oublié »). Les prochaines pubs reprennent ces couleurs et ce logo.
 - Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
