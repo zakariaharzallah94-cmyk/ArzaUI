@@ -4,3 +4,11 @@
 - Mieux : vraie scène 3D (table, lampe, papiers), petite histoire avec un début et une fin, téléphone 3D avec les vrais écrans,
   devis réel qui s'écrit, nouveau nom Aplomb, prises de voix choisies automatiquement.
 - Demain : autre métier et autre problème ; scène de jour (camionnette ou atelier) pour changer d'ambiance ; accroche plus tôt.
+
+## 22/12 : « Le tableau oublié » (PubCamion, 40,7 s)
+- Histoire : Nico, électricien, a oublié 317 € de matériel dans son devis au crayon, déjà signé. Même montant sur le ticket et dans le devis Aplomb.
+- Mieux : scène de jour dans un camion, accroche dès la 1re seconde, le problème se voit (ligne vide entourée en rouge, signature, ticket), ligne
+  « Disjoncteurs » entourée dans le vrai devis.
+- Modèle réutilisable : `src/Histoire.tsx` (`creerPub`), une histoire = `src/<Nom>.tsx` + `<nom>-src.json` (voix) + `<nom>-app.json` (captures) +
+  `scene3d/plans-<nom>.py` et `rendu-<nom>.py` + `make-audio-soiree.py <nom>`. Mesurer les lignes de `document.png` pour `rangs`, `haut`, `signature`.
+- Demain : autre décor que la voiture (chantier, atelier ou cuisine en travaux), client visible par ses messages, partie téléphone filmée autrement.
