@@ -3,7 +3,7 @@ src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plans.py'))
 C = '/home/user/pub3d/texc/'; TX = lambda nom, f, **k: mat(nom, tex='../texc/' + f, **k)
 for i in bpy.data.images:
     if i.name.startswith('ecran.png'): i.filepath = C + 'ecran.png'; i.reload()
-tel = telephone(1.35 if PLAN != 'V5' else .8)
+tel = telephone(3.4 if PLAN != 'V5' else 2.0)
 for i in bpy.data.images:
     if i.name.startswith('tel.png'): i.filepath = '/home/user/pub3d/tex/appel.png' if PLAN != 'V5' else '/home/user/ArzaUI/pub-devis/public/camion/signe.png'; i.reload()
 gob = gobelet(); pose(gob, -.030, .185, CT + .0005, rz=30)
@@ -24,7 +24,7 @@ fe = plaque('feuille', .210, .297, TX('feuilleT', 'devis.png', rug=.85)); fe.par
 for n in range(3): o = plaque('fdos', .210, .297, mat('pap', (.72, .70, .64), .9)); o.parent = pl; o.location = (.0008 * n, -.0008 * n, .0004 - .0002 * n)
 pc = boite('pince', .092, .026, .010, CHROME, .004); pc.parent = pl; pc.location = (0, .156, .006); pb = boite('pince2', .060, .016, .014, CHROME, .005); pb.parent = pl; pb.location = (0, .164, .010)
 MP = lambda x, y, z=0: Vector(AS) + Matrix.Rotation(rad(RZ), 3, 'Z') @ (Matrix.Rotation(rad(2), 3, 'X') @ Vector((x, y, z)))
-st = stylo(); st.parent = pl; st.location = (.088, -.055, .0052); st.rotation_euler = (0, 0, rad(-14))
+st = stylo(); st.parent = pl; st.location = (.104, -.040, .0052); st.rotation_euler = (0, 0, rad(-6))
 cu = bpy.data.curves.new('rouge', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .00075; cu.bevel_resolution = 3; sp = cu.splines.new('NURBS'); sp.points.add(63)
 for k, q in enumerate(sp.points): a = rad(150 + 430 * k / 63); g = 1 + .07 * math.sin(a * 1.5) - .05 * k / 63; q.co = (-.004 + .097 * g * math.cos(a), -.0163 + .0150 * g * math.sin(a), .0011, 1)
 sp.use_endpoint_u = True; cu.materials.append(mat('feutre', (.75, .015, .012), .45)); ro = bpy.data.objects.new('rouge', cu); sc.collection.objects.link(ro); ro.parent = pl; cu.bevel_factor_end = 0 if PLAN == 'V1' else 1

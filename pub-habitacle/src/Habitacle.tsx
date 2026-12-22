@@ -59,7 +59,7 @@ const Carton: React.FC = () => {
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,7,8,0.75) 0%, rgba(8,7,8,0) 38%, rgba(8,7,8,0) 62%, rgba(8,7,8,0.85) 100%)' }} />
-      <div style={{ position: 'absolute', top: 268, left: 40, right: 40, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 148, lineHeight: 0.98, letterSpacing: -6, color: K.blanc }}>
+      <div style={{ position: 'absolute', top: 212, left: 40, right: 40, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 148, lineHeight: 0.98, letterSpacing: -6, color: K.blanc }}>
         <div><Reveal f={f} at={titre}>Un habitacle</Reveal></div>
         <div><Reveal f={f} at={titre + 10}><span style={{ color: '#FF5A45' }}>enfin rangé.</span></Reveal></div>
       </div>

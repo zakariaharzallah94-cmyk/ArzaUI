@@ -29,3 +29,10 @@ Exemple complet : `references/organiseur-auto.md`.
 - Voix : `python3 ../pub-organiseur-auto/voix.py voix.json public/voix.wav` (plans en images à 30 i/s) ;
   son : `python3 make-audio.py` (bruitages + voix, pas de musique, −14 LUFS) ; rendu ~1 min 30.
 - Piège : `Reveal` doit pousser le texte caché à 140 % (à 115 %, le bas d'un surlignage dépasse du masque).
+
+## Pub 3D réaliste gratuite (22/12) — `pub-habitacle/` (organiseur dans une voiture, 33 s)
+- Produit refait en 3D d'après la photo (`scene3d/scene.py` : `produit()`), habitacle complet, plans dans `plans.py`, voix `voix-src.json` via `../pub-devis/dialogue.py`.
+- `rendu.py rendre [plans]` (~6 à 12 s par image, 0,52 d'échelle, 9 échantillons, ~500 images ≈ 1 h 20) puis `rendu.py video` (60 i/s) ; essais : `essai.sh "A1:0.2,1"`.
+- Ordre fixe des plans dans `rendre`. Un essai par plan au **début et à la fin** avant le rendu long : macro à f/14 (sinon floue), packshot sans toucher les bords.
+- Ombres trop noires : `OMBRES` (courbe ffmpeg) évite un nouveau rendu. Contrôle : `COMPO=PubHabitacle node stills.mjs`.
+- L'habitacle sert aussi à d'autres pubs : `scene.py --jour --ciel konigsallee.hdr --plans <fichier>` (voir `pub-devis/scene3d/plans-camion.py`).
