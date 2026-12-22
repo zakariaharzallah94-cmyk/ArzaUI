@@ -33,7 +33,10 @@
   (jetons `marque`, `accent` dans `app/globals.css`), composants `components/accueil/`, images `public/accueil/` (captures par
   `pub-devis/capture-plombier.cjs`, photos Blender de la pub « Le tableau oublié »). Les prochaines pubs reprennent ces couleurs et ce logo.
 - **Mentions légales (22/12)** : page `/mentions-legales`, identité dans `lib/editeur.ts` (dépôt privé ; ne pas recopier l'adresse ici, dépôt public).
-  En ligne depuis le 22/12 (e16de9b sur `main`, coordonnées données par l'utilisateur). CGV à faire avant les premiers paiements.
+  En ligne depuis le 22/12 (e16de9b sur `main`, coordonnées données par l'utilisateur).
+- **Conditions de vente (22/12)** : page `/conditions-de-vente`, **pas de remboursement** (décision de l'utilisateur ; exceptions : erreur, double prélèvement, panne durable),
+  arrêt à tout moment. Rappel des 3 derniers jours d'essai : bandeau dans l'app + e-mail (`lib/essai.ts`, même cron que les relances, attend les clés Brevo).
+  Sur la branche de travail, à mettre en ligne avec l'accord de l'utilisateur. En passant Stripe en mode réel, refaire le portail : arrêt `at_period_end`, `trial_update_behavior` = `continue_trial`.
 - Tous les métiers (bâtiment, auto avec véhicule, services), tarifs de l'artisan, dictée, signature au doigt, relances,
   abonnement Stripe (essai 14 j sans carte, puis 19,99 €/mois ; variables dans `.env.example`), vrai PDF (@react-pdf/renderer).
   Pas encore fusionné dans `main` (attendre l'accord de l'utilisateur). Mode éco demandé : agent unique, réponses courtes.
