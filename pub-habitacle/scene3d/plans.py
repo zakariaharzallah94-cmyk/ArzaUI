@@ -29,13 +29,20 @@ if PLAN[0] == 'A':  # sans le produit
         X, Z0 = .1175, .047; OR, CU = (.72, .50, .16), (.62, .30, .17)
         piece(X - .006, -.135, Z0, .0116, (.62, .60, .55), ann=OR, rx=0, rz=40, txt='1'); piece(X + .007, -.112, Z0 + .002, .0121, OR, rx=8, rz=-20, txt='50'); piece(X - .008, -.055, Z0, .0111, OR, rz=80, txt='20'); piece(X + .008, .05, Z0, .0094, CU, rz=10, txt='2')
         s = stylo(); pose(s, X + .002, .005, Z0 + .005, rz=7)
-        fr = mat('frite', (.62, .34, .07), .55, sss=.2, bruit=400)
-        for x, y, z, a, l in [(X - .004, -.085, .0045, 34, .062), (X + .006, -.028, .0045, -22, .048)]:
-            o = boite('frite', .0082, l, .0082, fr, .0014); m = o.modifiers.new('d', 'SIMPLE_DEFORM'); m.deform_method = 'BEND'; m.angle = rad(16); m.deform_axis = 'Z'; pose(o, x, y, Z0 + z, 0, 12, a)
+        fr = mat('frite', (.80, .42, .06), .42, sss=.15, coat=.25); N, K = fr.node_tree.nodes, fr.node_tree.links; tc, sx, rp = N.new('ShaderNodeTexCoord'), N.new('ShaderNodeSeparateXYZ'), N.new('ShaderNodeValToRGB'); E = rp.color_ramp.elements
+        E[0].position, E[0].color = 0, (.22, .07, .012, 1); E[1].position, E[1].color = 1, (.30, .10, .015, 1)
+        for q, col in [(.14, (.70, .32, .035, 1)), (.5, (.86, .50, .09, 1)), (.88, (.72, .34, .04, 1))]: E.new(q).color = col
+        K.new(tc.outputs['Generated'], sx.inputs[0]); K.new(sx.outputs['Y'], rp.inputs[0]); K.new(rp.outputs[0], N['Principled BSDF'].inputs['Base Color'])
+        nu = bpy.data.textures.new('fr', 'CLOUDS'); nu.noise_scale = .010
+        for x, y, z, a, l, rx, pli in [(X - .003, -.078, .0035, 31, .054, 0, 22), (X + .006, -.052, .0035, -20, .060, 0, -20), (X + .001, -.040, .0085, 52, .052, 3, 14)]:
+            o = boite('frite', .0062, l, .0062, fr, .0009, 2)
+            m = o.modifiers.new('s', 'SUBSURF'); m.subdivision_type = 'SIMPLE'; m.levels = m.render_levels = 5
+            m = o.modifiers.new('n', 'DISPLACE'); m.texture = nu; m.strength = .0022; m.mid_level = .5; m.texture_coords = 'LOCAL'
+            m = o.modifiers.new('d', 'SIMPLE_DEFORM'); m.deform_method = 'BEND'; m.angle = rad(pli); m.deform_axis = 'Z'; pose(o, x, y, Z0 + z, rx, 0, a)
         t = plaque('ticket', .036, .066, mat('tk', rug=.9, tex='ticket.png')); t.data.polygons[0].use_smooth = False; pose(t, X - .001, .070, Z0 + .008, 14, 18, 12)
         mi = mat('miette', (.30, .19, .09), .9)
         for k in range(110):
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(.0005, .0018), location=(X + random.uniform(-.018, .018), random.uniform(-.17, .16), Z0 + .001)); bpy.context.object.data.materials.append(mi)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, scale=(1, random.uniform(.6, 1.5), .6), rotation=(0, 0, random.uniform(0, 3)), radius=random.uniform(.0004, .0013), location=(X + random.uniform(-.018, .018), random.uniform(-.17, .16), Z0 + .001)); bpy.context.object.data.materials.append(mi)
         torche = lampe('SPOT', 0, 0, 0, 3.2, (.86, .93, 1), taille=.006, angle=46, melange=.7); MOB.append(torche)
 elif not MO:  # avec le produit
     pr = produit(); mc = mouchoir(pr); tel = telephone(1.5); gob = gobelet(); pose(pr, PX, PY, PZ)
@@ -92,7 +99,7 @@ def B2(t):  # gros plan : la poche bouche le trou
 
 
 def B7(t):  # matière : on glisse sur le cuir matelassé et le passepoil
-    u = lis(-.3, duree + .3, t); bouge(pr, (PX, PY, PZ)); vise(mel((.26, -.20, .62), (.25, -.02, .64), u), mel((.055, -.155, .44), (.050, -.02, .455), u), 70, 3.2)
+    u = lis(-.3, duree + .3, t); bouge(pr, (PX, PY, PZ)); vise(mel((.175, -.165, .640), (.165, -.075, .650), u), mel((.018, -.165, .459), (.018, -.095, .459), u), 58, 14)
 
 
 def B3(t):  # le café se pose dans le porte-gobelet
@@ -119,7 +126,7 @@ def B8(t):  # gros plan : le café et le téléphone n'ont pas bougé
 
 
 def STUDIO(t):  # packshot : le produit tourne, un reflet balaie le cuir
-    u = lis(-.6, duree + .8, t); a = rad(-62 + 30 * u); vise((1.05 * math.cos(a), 1.05 * math.sin(a), .56 - .05 * u), (.0, .0, .045), 60, 6)
+    u = lis(-.6, duree + .8, t); a = rad(-62 + 30 * u); vise((1.32 * math.cos(a), 1.32 * math.sin(a), .68 - .06 * u), (.0, .0, .040), 60, 6)
     s = -1.0 + 2.0 * lis(.1, 1.9, t); barre.location = (s * .5, -.05, .55); barre.rotation_euler = (0, rad(s * 38), 0)
 
 

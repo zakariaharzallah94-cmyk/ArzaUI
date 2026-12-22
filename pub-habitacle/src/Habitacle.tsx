@@ -92,7 +92,7 @@ export const PubHabitacle: React.FC = () => {
           ))}
           <Etiquette f={f} a={b2.a + 34} b={b2.b - 2} x={560} y={1010} tx={600} ty={1330} txt="Le trou est bouché" />
           <Etiquette f={f} a={quand(7, 'téléphone') + 34} b={b4.b - 4} x={690} y={1180} tx={760} ty={1420} txt="Téléphone" />
-          <Etiquette f={f} a={quand(7, 'les mouchoirs') - 4} b={b4.b - 4} x={320} y={640} tx={330} ty={520} txt="Mouchoirs" />
+          <Etiquette f={f} a={quand(7, 'les mouchoirs') - 4} b={b4.b - 4} x={320} y={640} tx={640} ty={545} txt="Mouchoirs" />
           <Sequence from={FIN} durationInFrames={D.duree - FIN} premountFor={0}><Carton /></Sequence>
           {L.slice(0, 11).map((_, i) => <Bulle key={i} f={f} i={i} />)}
         </>
