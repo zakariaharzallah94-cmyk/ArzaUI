@@ -6,6 +6,12 @@
 - `film-narratif` : film 2D rétro ou 3D Blender ; `jeu-web-3d` : jeu three.js en Artifact ; `jeu-roblox` : code Roblox.
 - `site-premium` : site vitrine premium et vente de sites ; `remotion-*` : documentation Remotion officielle.
 - `deleguer-ouvrier` : faire faire les tâches simples par l'agent gratuit Hermes (économie de tokens).
+- **ECC** (22/12, demande de l'utilisateur, affaan-m/ECC v2.2.3, MIT, licence dans `.claude/ecc/`) : sélection de 10 skills (`video-editing`, `taste`,
+  `short-video-distribution`, `blender-motion-state-inspection`, `make-interfaces-feel-better`, `frontend-design-direction`, `production-audit`,
+  `browser-qa`, `seo`, `marketing-campaign`) et 6 agents (`planner`, `security-reviewer`, `database-reviewer`, `performance-optimizer`,
+  `seo-specialist`, `marketing-agent`, à lancer seulement si l'utilisateur le demande, malgré leur « PROACTIVELY »). Hooks non installés.
+  Le reste (329 skills, 72 agents) est lisible dans le clone `/home/user/affaan-m/ecc`. En ajouter : `node …/ecc/scripts/install-apply.js --target claude-project
+  --skills <noms> --no-hooks`, puis supprimer le `.claude/settings.json` qu'il crée (il coupe la mention Co-Authored-By).
 
 ## Production quotidienne (demandée par l'utilisateur)
 - **Pub Aplomb du jour (21/12)** : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q`, 12h38 Paris (préparation), publication 17:00 via
