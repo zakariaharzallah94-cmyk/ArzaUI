@@ -7,7 +7,7 @@ from sequence import *
 cv2.setNumThreads(1); W, H = 1080, 1920; SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 opt = lambda n, d: sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
 FIN = dict(PLANS); lis = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - a) / (b - a))))
-G = dict(ouverture=(1.08, 1.06, 1), capot=(1.05, 1.05, 1), roue=(1.05, 1.05, 1), flanc=(1.05, 1.05, 1), tunnel=(1.02, 1.05, 1), cote=(1.02, 1.04, 1.10), desert=(1.0, 1.06, 1.06), neige=(1.06, 1.05, 1.0), nuit=(1.12, 1.03, 1.05), final=(1.08, 1.04, 1))
+G = dict(ouverture=(1.08, 1.06, 1), capot=(1.05, 1.05, 1), roue=(.70, 1.12, 1), flanc=(1.05, 1.05, 1), tunnel=(1.02, 1.05, 1), cote=(1.02, 1.04, 1.10), desert=(1.0, 1.06, 1.06), neige=(1.06, 1.05, 1.0), nuit=(1.12, 1.03, 1.05), final=(1.08, 1.04, 1))
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32); RR = np.sqrt(((XX - W / 2) / (W * .62)) ** 2 + ((YY - H / 2) / (H * .62)) ** 2); VIG = (1 - .30 * np.clip(RR - .35, 0, 1) ** 1.6)[..., None]
 
 

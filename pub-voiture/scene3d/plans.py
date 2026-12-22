@@ -84,7 +84,7 @@ def ouverture():
     def anim(f):
         k = 0 if f < 4 else (.75 if f in (4, 5) else (.08 if f in (6, 7) else 1)); cle(fx, 75 * k, f)
         for i, y in enumerate(ys):
-            t0 = CLAQUE[i] if i < len(CLAQUE) else 52 + (i - len(CLAQUE)) * .6; d = f - t0; cle(ar[y], 0 if d < 0 else 26 * (1 + 1.6 * math.exp(-d / 2.2)), f)
+            t0 = CLAQUE[i] if i < len(CLAQUE) else 51.6 + (i - len(CLAQUE)) * .17; d = f - t0; cle(ar[y], 0 if d < 0 else 26 * (1 + 1.6 * math.exp(-d / 2.2)), f)
         for m in fi: cle(m.node_tree.nodes['Emission'].inputs[1], 14 * lisse(f, 34, 44), f)
         for y in ar:
             if y not in ys: cle(ar[y], 0, f)
