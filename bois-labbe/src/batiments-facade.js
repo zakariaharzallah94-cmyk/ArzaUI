@@ -57,7 +57,7 @@ vec3 cielReflet(vec3 d) {
   vec3 c = mix(vec3(.060, .062, .120), vec3(.012, .018, .048), sqrt(h)) + vec3(.55, .10, .055) * pow(m, 5.) * .55 + vec3(1., .22, .12) * pow(m, 90.) * 2.2;
   return mix(vec3(.010, .009, .012), c, smoothstep(-.06, .05, d.y));
 }
-vec3 teinteLampe(float t) { return t < .30 ? vec3(1., .56, .22) : t < .58 ? vec3(1., .66, .34) : t < .82 ? vec3(1., .47, .15) : t < .93 ? vec3(.98, .80, .56) : vec3(1., .13, .05); }
+vec3 teinteLampe(float t) { return t < .30 ? vec3(1., .45, .14) : t < .58 ? vec3(1., .54, .22) : t < .82 ? vec3(1., .36, .08) : t < .93 ? vec3(.95, .66, .38) : vec3(1., .10, .04); }
 // pièce simulée derrière la vitre : murs, lampe, meubles, rideaux
 vec3 piece(vec2 q, vec2 dim, vec3 v, uint sd, float code, float hb, vec2 f) {
   vec3 L = teinteLampe(code); float puis = mix(.55, 1.25, ha(sd, 3u)); vec2 o = -v.xy / max(v.z, .12);
@@ -121,7 +121,7 @@ const FRAG_CORPS = /* glsl */`
   float trou = type == 0 ? 0. : bx(c, T, f); Surf s = Surf(vec3(.02), .8, vec3(0., 0., 1.), vec3(0.), 1.);
   if (trou < .999) { // ---- mur
     vec4 m = pal(slot); vec2 uv = vec2(fE.x + c.x, (dr & 8u) > 0u ? c.y : fE.y + c.y); vec4 t = txc(uv, m.a, dx, dy); vec3 n = txn(uv, m.a, dx, dy) * 2. - 1.; float pres = clamp(1.4 - f.x * 14., 0., 1.);
-    vec3 a = m.rgb * t.rgb * 2.; float yb = fE.y + c.y, yh = fE.z - c.y, rg = RUG[int(m.a)] + (.5 - t.a) * .35; vec2 e1 = vec2(.55, .06);
+    vec3 a = m.rgb * t.rgb * 2.; float yb = fE.y + c.y, yh = max(fE.z - c.y, 0.), rg = RUG[int(m.a)] + (.5 - t.a) * .35; vec2 e1 = vec2(.55, .06);
     vec4 cl = txc(uv * e1 + 3.7, 0., dx * e1, dy * e1), gr = txc(uv * .21 + 1.3, 0., dx * .21, dy * .21); float coul = smoothstep(.485, .60, cl.g), nuage = smoothstep(.42, .60, gr.r), sale = PR.w;
     a *= mix(1., mix(.86, 1.06, nuage), sale);
     if (type != 0) { float sous = T.y - c.y > 0. ? T.y - c.y : Hc - c.y + T.y, k = smoothstep(T.x - .16, T.x + .05, c.x) * smoothstep(T.z + .16, T.z - .05, c.x), bo = exp(-pow((c.x - T.x) / .12, 2.)) + exp(-pow((c.x - T.z) / .12, 2.)); a *= 1. - sale * (coul * k * .34 + bo * .20 * (.4 + coul)) * exp(-sous * .85); }
@@ -202,7 +202,7 @@ const FRAG_CORPS = /* glsl */`
 
 export function materiauFacade(ctx, T, pal, motifs) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.name = 'batiments-facade';
-  const uNuit = { value: new THREE.Vector4(1, 1, 1, 1) }; m.userData.uNuit = uNuit; // x reflets du ciel, y fenêtres
+  const uNuit = { value: new THREE.Vector4(1, .72, 1, 1) }; m.userData.uNuit = uNuit; // x reflets du ciel, y fenêtres
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, T, { uPal: pal, uMotifs: { value: motifs }, uLune: ctx.uniforms.uLune, uNuit });
     s.vertexShader = VERT_DECL + s.vertexShader

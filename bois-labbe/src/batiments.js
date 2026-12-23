@@ -43,7 +43,7 @@ export async function creer(ctx) {
       switch (c) {
         case 'V': return W(1.28, .08, 2.26, { t: Y.porteFenetre, p: .2, fl: R0 | cadre });
         case 'W': return W(1.86, .98, 2.2, { t: Y.fenetre, p: .2, fl: R });
-        case 'S': return W(.9, 1.05, 2.15, { t: Y.fenetre, p: .18, nb: 1, fl: R });
+        case 'S': return W(D.tour ? 2.3 : .9, 1.05, 2.2, { t: Y.fenetre, p: .18, nb: D.tour ? 3 : 1, fl: R });
         case 'D': return W(1.9, .95, 2.25, { t: Y.fenetre, p: .22, fl: R, slot: 0 });
         case 'C': return W(1.95, .75, 2.15, { t: Y.claustra, p: .22, fl: R0, slot: D.s === 'saumon' ? 1 : 0, lit: .5 });
         case 'L': return W(w - .34, .1, h - .16, { t: Y.ruban, p: .14, nb: 5, fl: R0 });
@@ -159,8 +159,8 @@ export async function creer(ctx) {
 
   // ---- lierre noir et racines sur quelques pignons
   if (lierre.length) { const L = [], rac = [];
-    for (const { e, pt, tr, h } of lierre) for (let t = 0, nt = q.nom === 'bas' ? 7 : 13; t < nt; t++) { let s = e.L * Math.pow(alea(t * 17 + e.k), .7) * (t % 3 ? .55 : 1), y = tr(e, s) - .3, d = (alea(t * 5) - .4) * .5; const hm = h * (.35 + .65 * alea(t * 29 + 3)); const y0 = y;
-      while (y < y0 + hm) { const f = (y - y0) / hm, ns = Math.min(e.L - .2, Math.max(.2, s + d * .55)), [a, z] = pt(e, (s + ns) / 2, .05); rac.push([a, y + .28, z, e.ang, .13 * (1.15 - f), .66, .1 * (1.15 - f), 9, '#1d1619', Math.atan2(-(ns - s), .56), 0, 0]); for (let k = 0; k < 3; k++) { const [x, zz] = pt(e, ns + (alea(L.length * 3) - .5) * 1.5 * (1.2 - f), .09 + alea(L.length) * .12); L.push([x, y + alea(L.length * 7) * .6, zz, e.ang, 1.25 - f * .55]); } s = ns; d += (alea(L.length * 11) - .5) * .5; d *= .93; y += .55; } }
+    for (const { e, pt, tr, h } of lierre) for (let t = 0, nt = q.nom === 'bas' ? 8 : 17; t < nt; t++) { let s = e.L * Math.pow(alea(t * 17 + e.k), .7) * (t % 3 ? .55 : 1), y = tr(e, s) - .3, d = (alea(t * 5) - .4) * .5; const hm = h * (.35 + .65 * alea(t * 29 + 3)); const y0 = y;
+      while (y < y0 + hm) { const f = (y - y0) / hm, ns = Math.min(e.L - .2, Math.max(.2, s + d * .55)), [a, z] = pt(e, (s + ns) / 2, .05); rac.push([a, y + .28, z, e.ang, .13 * (1.15 - f), .66, .1 * (1.15 - f), 9, '#1d1619', Math.atan2(-(ns - s), .56), 0, 0]); for (let k = 0; k < 5; k++) { const [x, zz] = pt(e, ns + (alea(L.length * 3) - .5) * 1.5 * (1.2 - f), .09 + alea(L.length) * .12); L.push([x, y + alea(L.length * 7) * .6, zz, e.ang, 1.7 - f * .75]); } s = ns; d += (alea(L.length * 11) - .5) * .5; d *= .93; y += .55; } }
     const g = new THREE.PlaneGeometry(1, 1), u = g.attributes.uv; for (let i = 0; i < 4; i++) u.setXY(i, u.getX(i) * .5, u.getY(i) * .5); const cad = new THREE.InstancedBufferAttribute(new Float32Array(L.length * 2), 2); g.setAttribute('aCadre', cad);
     const mL = new THREE.MeshStandardMaterial({ map: texL, alphaTest: .45, roughness: .55, side: THREE.DoubleSide, color: 0x9a8f98 }); mL.onBeforeCompile = (s) => { s.vertexShader = 'attribute vec2 aCadre;\n' + s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv += aCadre;'); }; mL.customProgramCacheKey = () => 'batiments-lierre';
     const m = new THREE.InstancedMesh(g, mL, L.length); L.forEach((v, i) => { Q.setFromEuler(Eu.set((alea(i) - .5) * .7, -v[3] + (alea(i + 9) - .5) * .9, alea(i * 3) * 6.28)); M4.compose(Vp.set(v[0], v[1], v[2]), Q, Vs.setScalar(v[4] * (.8 + .5 * alea(i * 5)))); m.setMatrixAt(i, M4); cad.setXY(i, alea(i * 13) < .5 ? 0 : .5, alea(i * 19) < .5 ? 0 : .5); }); m.receiveShadow = true; m.matrixAutoUpdate = false; m.computeBoundingSphere(); scene.add(m);
