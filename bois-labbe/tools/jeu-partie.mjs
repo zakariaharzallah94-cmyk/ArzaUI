@@ -72,6 +72,7 @@ async function partie(nom, opt, lieuFinal) {
   if (touche) await page.touchscreen.tap(W / 2, H * .3); else await page.keyboard.press('KeyE'); await page.evaluate(() => __bl.avancer(4, .04)); if (touche) await page.touchscreen.tap(W / 2, H * .3); else await page.keyboard.press('KeyE'); await page.evaluate(() => __bl.avancer(20, .04)); e = await etat(); verifie(e.e === 'jeu', 'on peut passer le dialogue');
   // --- 2. en courant
   await page.evaluate(() => { const L = document.querySelector('#lieu b'), R = document.querySelector('#rue'); new MutationObserver(() => __noms.push(L.textContent)).observe(L, { childList: true, characterData: true, subtree: true }); new MutationObserver(() => __noms.push(R.textContent)).observe(R, { childList: true, characterData: true, subtree: true }); });
+  await aller([31, 64]); // contourne MUWWEIZ et sa lanterne (l'espace entre les deux ne passe pas)
   const r2 = await aller(lieuFinal, { course: true, max: 420, arret: 2 }); verifie(r2 && r2.d < 5, `arrivé à ${r2 ? r2.d.toFixed(1) : '?'} m du but, course ${r2?.vmax} m/s`); verifie(r2 && r2.vmax > 4.6, 'la course accélère vraiment'); verifie(!traverse.length, `aucun mur traversé (${trace.length} positions)` + (traverse.length ? ' : ' + JSON.stringify(traverse.slice(0, 4)) : ''));
   console.log('  noms affichés :', (await page.evaluate(() => [...new Set(__noms)])).join(', ')); await page.waitForTimeout(200); await photo('4-arrivee');
   // --- 3. saut, pause
