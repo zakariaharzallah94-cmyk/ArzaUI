@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import sharp from 'sharp';
 const { chromium } = createRequire(import.meta.url)('playwright'), R = new URL('..', import.meta.url).pathname;
 const police = /@font-face\{[^}]+\}/.exec(readFileSync(R + 'public/index.html', 'utf8'))[0];
-const fond = async (f) => { const a = await sharp(R + 'raw/icone/' + f).resize(1024, 1024, { kernel: 'lanczos3' }).toColourspace('srgb').png().toBuffer(), halo = await sharp(a).linear(1.7, -110).blur(26).png().toBuffer();
+const fond = async (f) => { const a = await sharp(R + 'raw/icone/' + f).resize(1024, 1024, { kernel: 'lanczos3' }).toColourspace('srgb').png().toBuffer(), halo = await sharp(a).linear(1.35, -112).blur(26).png().toBuffer();
   return sharp(await sharp(a).composite([{ input: halo, blend: 'screen' }]).png().toBuffer()).linear(1.10, -4).sharpen({ sigma: .8 }).png().toBuffer(); };
 const page = (b, y, l, t) => `<!doctype html><style>${police}html,body{margin:0}</style><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
 <linearGradient id="o" x2="0" y2="1"><stop offset="0" stop-color="#07040c" stop-opacity="0"/><stop offset=".45" stop-color="#07040c" stop-opacity=".62"/><stop offset="1" stop-color="#07040c" stop-opacity=".9"/></linearGradient>
