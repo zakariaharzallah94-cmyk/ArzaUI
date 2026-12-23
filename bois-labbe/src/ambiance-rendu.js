@@ -35,8 +35,8 @@ float occ(vec3 p, vec3 n, float g) {
   for (int i = 0; i < DIRS; i++) {
     float f = (float(i) + g) * 3.14159 / float(DIRS); vec2 o = vec2(cos(f), sin(f)); vec3 dv = vec3(o, 0.), od = dv - dot(dv, V) * V, ax = normalize(cross(dv, V)), pn = n - ax * dot(n, ax); float lp = length(pn) + 1e-4, cn = clamp(dot(pn, V) / lp, -1., 1.), na = sign(dot(od, pn)) * acos(cn); 
     vec2 h = vec2(-1.);
-    for (int k = 0; k < PAS; k++) { float t = (float(k) + fract(g * 7.3 + float(i) * .618) * .9 + .1) / float(PAS); t *= t; vec2 e = o * vec2(as, 1.) * t * sc;
-      for (int c = 0; c < 2; c++) { vec2 u = vUv + (c == 0 ? e : -e); if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) continue; vec3 s = pos(u) - p; float l = length(s), w = clamp(1.25 - l / ray, 0., 1.) ; float v = mix(-1., dot(s / max(l, 1e-4), V) - .035, w); if (c == 0) h.x = max(h.x, v); else h.y = max(h.y, v); } }
+    for (int k = 0; k < PAS; k++) { float t = (float(k) + fract(g * 7.3 + float(i) * .618) * .9 + .1) / float(PAS); t *= t; vec2 e = o * vec2(as, 1.) * max(t * sc, uTx.y * 2.5);
+      for (int c = 0; c < 2; c++) { vec2 u = vUv + (c == 0 ? e : -e); if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) continue; vec3 s = pos(u) - p; float l = length(s), w = clamp(1.25 - l / ray, 0., 1.) * step(.0015 * -p.z, l); float v = mix(-1., dot(s / max(l, 1e-4), V) - .035, w); if (c == 0) h.x = max(h.x, v); else h.y = max(h.y, v); } }
     float a = na + clamp(acos(h.x) - na, -1.5708, 1.5708), b = na + clamp(-acos(h.y) - na, -1.5708, 1.5708);
     ao += lp * .25 * ((cn + 2. * a * sin(na) - cos(2. * a - na)) + (cn + 2. * b * sin(na) - cos(2. * b - na)));
   }

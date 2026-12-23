@@ -26,11 +26,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lanterne);outli
 .t span{position:absolute;inset:0;transition:transform .5s cubic-bezier(.16,1.2,.3,1)}
 .t i{position:absolute;top:0;height:100%;background:url(assets/tex/interface-titre1.webp) 0 0/100% 100% no-repeat}
 .t i:first-child{left:0;width:47.2%}.t i:last-child{right:0;width:54.6%;background-image:url(assets/tex/interface-titre2.webp)}
-.t .hautc{clip-path:polygon(-6% -20%,106% -20%,106% 38%,-6% 62%)}.t .basc{clip-path:polygon(-6% 62.4%,106% 38.4%,106% 130%,-6% 130%)}
+.t .hautc{clip-path:polygon(-6% -20%,106% -20%,106% 31%,-6% 55%)}.t .basc{clip-path:polygon(-6% 55.4%,106% 31.4%,106% 130%,-6% 130%)}
 .t .fente{position:absolute;left:-6%;right:-6%;top:-20%;bottom:-20%;overflow:hidden;transform:translateX(-101%);transition:transform 1.4s linear;transform:translateX(calc(-101% + 101%*var(--part,.03)))}
 .t .fente svg{position:absolute;inset:0;width:100%;height:100%;transform:translateX(calc(101% - 101%*var(--part,.03)));transition:inherit;overflow:visible}
 .t .fente path{fill:none;stroke:var(--halo);stroke-width:2.2px;vector-effect:non-scaling-stroke}.t .fente path:first-child{stroke:var(--lune);stroke-width:9px;opacity:.3}
-.t.coupe .hautc{transform:translate(.75%,-1.7%)}.t.coupe .basc{transform:translate(-.6%,1.7%)}
+.t.coupe .hautc{transform:translate(.6%,-1.1%)}.t.coupe .basc{transform:translate(-.5%,1.1%)}
 .t.coupe .fente path{animation:refroidit 2.6s ease-out forwards}.t.coupe .fente path:first-child{animation-name:eclat}
 @keyframes refroidit{0%{stroke:#fff0d0;stroke-width:4px}30%{stroke:var(--halo);opacity:1}100%{stroke:var(--lune);stroke-width:1px;opacity:0}}
 @keyframes eclat{0%{opacity:.95;stroke-width:26px}100%{opacity:0;stroke-width:8px}}
@@ -98,7 +98,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lanterne);outli
 .ligne input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--papier);border:0}.ligne input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--papier);border:0}
 .bas{display:flex;align-items:center;gap:22px;margin-top:22px}
 #touches{margin:0;padding:10px 0 12px;color:var(--sourd);font-size:15px;border-top:1px solid rgba(233,220,195,.16)}#touches b{font-weight:400;color:var(--papier)}
-#credits{background:rgba(6,7,15,.95);z-index:7;-webkit-user-select:text;user-select:text}#credits>div{width:min(680px,100%)}#credits p{margin:0 0 12px;max-width:62ch}#credits .petit{font-size:14px;color:var(--sourd);overflow-wrap:anywhere}#credits h3{margin:20px 0 6px;font-weight:400;font-size:19px;color:var(--papier)}
+#credits{background:#070812;z-index:7;-webkit-user-select:text;user-select:text}#credits>div{width:min(680px,100%)}#credits p{margin:0 0 12px;max-width:62ch}#credits .petit{font-size:14px;color:var(--sourd);overflow-wrap:anywhere}#credits h3{margin:20px 0 6px;font-weight:400;font-size:19px;color:var(--papier)}
 
 @media (max-width:1000px),(max-height:480px){#carte{width:104px;height:104px}#rue{top:calc(max(14px,var(--marge)*.5) + var(--h) + 116px);font-size:15px}.pinceau{min-height:52px;font-size:22px}}
 @media (max-height:480px){.bloc{bottom:calc(86px + var(--b));width:min(58vw,190vh)}.ligne{min-height:48px}.page h2{margin-bottom:8px;font-size:30px}.bas{margin-top:10px}#lieu{top:calc(14vh + var(--h))}#parler{bottom:calc(17vh + var(--b))}#dialogue div{bottom:calc(20px + var(--b))}}
@@ -109,7 +109,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lanterne);outli
  .t .hautc{clip-path:polygon(-6% -20%,106% -20%,106% 34%,-6% 74%)}.t .basc{clip-path:polygon(-6% 74.4%,106% 34.4%,106% 130%,-6% 130%)}
  .t .large{display:none}
  .sous{font-size:17px;letter-spacing:.14em;margin-top:4px}
- .actions{left:calc(6vw + var(--g) - 6px);right:calc(6vw + var(--d));bottom:calc(24px + var(--b));flex-wrap:wrap;gap:12px 10px}.actions .pinceau{min-height:64px;padding:0 60px 0 44px;font-size:27px;margin-right:30%}.actions .choix{margin-left:-6px}
+ .actions{left:calc(6vw + var(--g) - 6px);right:calc(6vw + var(--d));bottom:calc(24px + var(--b));flex-wrap:wrap;gap:12px 10px}.actions .pinceau{min-height:64px;padding:0 60px 0 44px;font-size:27px}.actions .choix{order:3;width:100%;margin-left:-6px}.actions .lien{padding:0 4px}.actions .choix::before{margin-left:12px}
  #chargeTxt{left:calc(6vw + var(--g) + 4px);bottom:calc(150px + var(--b))}
  #parler{bottom:calc(25vh + var(--b))}#lieu{top:calc(24vh + var(--h))}#dialogue div{bottom:calc(9vh + var(--b))}
 }
@@ -118,6 +118,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lanterne);outli
 </style>
 <div id="jeu"></div>
 <div id="chargement">
-<div class="bloc"><h1 class="t" aria-label="Bois-l'Abbé"><span class="hautc"><i></i><i></i></span><span class="basc" aria-hidden="true"><i></i><i></i></span><div class="fente" aria-hidden="true"><svg class="large" viewBox="0 0 112 140" preserveAspectRatio="none"><path d="M0 82.2L112 58.2"/><path d="M0 82.2L112 58.2"/></svg><svg class="haute" viewBox="0 0 112 140" preserveAspectRatio="none"><path d="M0 94.2L112 54.2"/><path d="M0 94.2L112 54.2"/></svg></div></h1><p class="sous">La nuit de la lune rouge</p></div>
+<div class="bloc"><h1 class="t" aria-label="Bois-l'Abbé"><span class="hautc"><i></i><i></i></span><span class="basc" aria-hidden="true"><i></i><i></i></span><div class="fente" aria-hidden="true"><svg class="large" viewBox="0 0 112 140" preserveAspectRatio="none"><path d="M0 75.2L112 51.2"/><path d="M0 75.2L112 51.2"/></svg><svg class="haute" viewBox="0 0 112 140" preserveAspectRatio="none"><path d="M0 94.2L112 54.2"/><path d="M0 94.2L112 54.2"/></svg></div></h1><p class="sous">La nuit de la lune rouge</p></div>
 <span id="chargeTxt">Chargement…</span></div>
 <script src="game.js"></script>

@@ -20,6 +20,6 @@ export async function lancer(dist) {
   return { nav, ouvrir };
 }
 // MUWWEIZ fictif, seulement si le vrai module n'est pas là
-export const PNJ_TEST = `(() => { const B = window.__bl; if (B.mods.pnj && !B.mods.pnj.position) { const p = new B.THREE.Vector3(B.pnjPlace.x, B.monde.hauteur(B.pnjPlace.x, B.pnjPlace.z), B.pnjPlace.z); B.mods.pnj.position = p; B.mods.pnj.simule = true;
+export const PNJ_TEST = `(() => { const B = window.__bl; B.mods.pnj ||= {}; if (!B.mods.pnj.position) { const p = new B.THREE.Vector3(B.pnjPlace.x, B.monde.hauteur(B.pnjPlace.x, B.pnjPlace.z), B.pnjPlace.z); B.mods.pnj.position = p; B.mods.pnj.simule = true;
   const m = new B.THREE.Group(), M = new B.THREE.MeshStandardMaterial({ color: 0x8a5a44, roughness: .8 }), N = new B.THREE.MeshStandardMaterial({ color: 0x20242f, roughness: .9 }); const t = new B.THREE.Mesh(new B.THREE.SphereGeometry(.115, 24, 18), M); t.scale.y = 1.25; t.position.y = 1.63; const c = new B.THREE.Mesh(new B.THREE.CapsuleGeometry(.2, .95, 6, 16), N); c.position.y = .78; m.add(t, c); m.position.copy(p); B.scene.add(m);
   B.mods.pnj.parler = () => B.emettre('parle', { nom: 'MUWWEIZ', texte: "Bienvenue au Bois-l'Abbé", duree: 2.4, son: null }); } })()`;

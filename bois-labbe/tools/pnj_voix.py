@@ -4,7 +4,7 @@ import difflib, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf, torch
 from faster_whisper import WhisperModel
 from voxcpm import VoxCPM
-torch.set_num_threads(3)
+torch.set_num_threads(2)
 D = "/home/user/voix/cache/muwweiz"
 TONS = [
     "(A French man in his forties, very deep bass voice, warm, calm, mysterious, slow storyteller, close to the microphone)",
@@ -19,7 +19,7 @@ notes = []
 for i, (ton, texte, graine) in enumerate([(0, 0, 7), (1, 1, 21), (2, 1, 42), (0, 2, 99), (2, 0, 5), (1, 2, 12)][: int(sys.argv[1]) if len(sys.argv) > 1 else 6]):
     f = f"{D}/{i}.wav"
     if not os.path.exists(f):
-        torch.manual_seed(graine); sf.write(f, model.generate(text=TONS[ton] + TEXTES[texte], cfg_value=2.0, inference_timesteps=14), sr)
+        torch.manual_seed(graine); sf.write(f, model.generate(text=TONS[ton] + TEXTES[texte], cfg_value=2.0, inference_timesteps=10), sr)
     a = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"]), np.float32)
     lu = " ".join(x.text for x in oreille.transcribe(a, language="fr", beam_size=5)[0]).strip()
     # hauteur médiane (autocorrélation) : une voix grave est sous 110 Hz

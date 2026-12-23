@@ -82,7 +82,7 @@ export async function creer(ctx) {
   const parler = () => { if (J.etat !== 'jeu') return; J.changer('dialogue'); hud.classList.remove('vu'); J.cadrer(tete); I.dialogue = { t: 0, n: 0, duree: 3, attente: true }; mods.pnj.parler(); };
   ctx.ecouter('parle', ({ nom, texte, duree }) => {
     if (!I.dialogue) { if (J.etat !== 'jeu') return; J.changer('dialogue'); hud.classList.remove('vu'); J.cadrer(tete); }
-    const s = $('p', dial); $('strong', dial).textContent = nom || 'MUWWEIZ'; s.replaceChildren(...[...(texte || '')].map((c) => Object.assign(document.createElement('span'), { textContent: c }))); // toutes les lettres sont déjà en place : la ligne ne saute pas
+    const s = $('p', dial); $('strong', dial).textContent = nom || 'MUWWEIZ'; s.replaceChildren(...[...(texte || '').replace(/'/g, '’')].map((c) => Object.assign(document.createElement('span'), { textContent: c }))); // toutes les lettres sont déjà en place : la ligne ne saute pas
     I.dialogue = { t: 0, n: 0, duree: Math.max(1.4, duree || 2.6), lettres: s.children }; I.parle = true; dial.classList.add('vu');
   });
   const finDialogue = () => { I.dialogue = null; dial.classList.remove('vu'); J.relacher(); hud.classList.add('vu'); J.changer('jeu'); };
@@ -103,7 +103,7 @@ export async function creer(ctx) {
   // --- repère vers MUWWEIZ
   const projette = (d) => {
     const m = mods.pnj?.position; if (!m || I.parle || d < 5.5) return rep.classList.remove('vu');
-    V.set(m.x, m.y + 2.15, m.z).applyMatrix4(ctx.camera.matrixWorldInverse); const der2 = V.z > -.1; V.applyMatrix4(ctx.camera.projectionMatrix); let x = V.x, y = V.y; if (der2) { x = -x; y = -1; }
+    ctx.camera.updateMatrixWorld(); V.set(m.x, m.y + 2.15, m.z).applyMatrix4(ctx.camera.matrixWorldInverse); const der2 = V.z > -.1; V.applyMatrix4(ctx.camera.projectionMatrix); let x = V.x, y = V.y; if (der2) { x = -x; y = -1; }
     const bx = 1 - 60 / innerWidth, by = 1 - 90 / innerHeight, k = Math.max(Math.abs(x) / bx, Math.abs(y) / by); if (k > 1 || der2) { x /= Math.max(k, 1); y = Math.max(-.35, Math.min(by, y / Math.max(k, 1))); if (der2) x = Math.sign(x || 1) * bx; }
     rep.classList.add('vu'); rep.style.transform = `translate(${((x * .5 + .5) * innerWidth).toFixed(1)}px,${((-y * .5 + .5) * innerHeight).toFixed(1)}px) translate(-50%,-50%)`; const s = Math.round(d) + ' m'; if (repD.textContent !== s) repD.textContent = s;
   };

@@ -5,7 +5,7 @@ import { brumeDuBord } from './joueur-brume.js';
 
 const OEIL = 1.7, RAYON = .33, MARCHE = 2.6, COURSE = 5.5, SAUT = 3.7, GRAVITE = 11.5;
 // plan du titre : [x, z, hauteur, lacet°, tangage°] de départ et d'arrivée, aller-retour très lent
-const TITRE = { duree: 52, large: { de: [50, 66, 2.1, 35, 9.5], a: [43, 57, 3.4, 39, 7.5], fov: 50 }, haut: { de: [48, 62, 2.1, 36, 6], a: [43, 56, 3.2, 38.5, 4], fov: 66 } };
+const TITRE = { duree: 52, large: { de: [37, 78.5, 1.9, 46, 9.5], a: [34, 72, 2.7, 43, 8], fov: 50 }, haut: { de: [36.5, 78, 1.9, 34.5, 5], a: [34, 72.5, 2.6, 33, 3.5], fov: 66 } };
 const borne = (x, a, b) => Math.min(b, Math.max(a, x)), rad = Math.PI / 180, doux = (dt, k) => 1 - Math.exp(-dt * k);
 const versAngle = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 
