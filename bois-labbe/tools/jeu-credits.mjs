@@ -1,0 +1,6 @@
+// Rassemble CREDITS-*.md dans public/assets/data/interface-credits.json (à relancer avant la construction finale) : node tools/jeu-credits.mjs
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+const R = new URL('..', import.meta.url).pathname, NOMS = { sol: 'Sol et rues', batiments: 'Immeubles', maisons: 'Maisons et centre commercial', arbres: 'Arbres', mobilier: 'Mobilier de rue', decor: 'Lanternes et décor', pnj: 'MUWWEIZ', ambiance: 'Ciel et lumière', interface: 'Titre, interface et sons', joueur: 'Joueur', son: 'Sons' };
+const net = (l) => l.replace(/^\s*[-*]\s+/, '').replace(/^\s*\|?[-:| ]+\|?\s*$/, '').replace(/^\s*\|(.*)\|\s*$/, (_, a) => a.split('|').map((x) => x.trim()).filter(Boolean).join(' · ')).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)').replace(/[*`]+/g, '').trim();
+const L = readdirSync(R).filter((f) => /^CREDITS-.*\.md$/.test(f)).sort().map((f) => { const n = f.slice(8, -3); return [NOMS[n] || n, readFileSync(R + f, 'utf8').split('\n').filter((l) => !/^#\s/.test(l)).map((l) => net(l.replace(/^#+\s*/, ''))).filter(Boolean)]; }).filter((x) => x[1].length);
+writeFileSync(R + 'public/assets/data/interface-credits.json', JSON.stringify(L)); console.log(L.map(([n, l]) => `${n} : ${l.length}`).join('\n'));

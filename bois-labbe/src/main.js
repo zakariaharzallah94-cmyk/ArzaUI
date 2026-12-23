@@ -35,8 +35,8 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(68, innerW
 const LUNE = new THREE.Vector3(-.498, .407, -.766).normalize();
 const ctx = {
   THREE, scene, camera, renderer, q, QUALITES, mobile, test, charge: chargeur(renderer), monde: null, mods: {},
-  depart: { x: 42, z: 52, lacet: .675 }, // lacet 0 = vers le nord (-z), positif = vers l'ouest
-  pnjPlace: { x: 32.5, z: 43.5 },
+  depart: { x: 34, z: 73, lacet: .59 }, // lacet 0 = vers le nord (-z), positif = vers l'ouest
+  pnjPlace: { x: 29.2, z: 63.2 },
   lune: LUNE, uniforms: { uTemps: { value: 0 }, uVent: { value: new THREE.Vector2(.8, .35) }, uLune: { value: LUNE } },
   // Lumières locales (lampadaires, lanternes, braseros, vitrines) : déclarées ici, dessinées par ambiance.js
   lumieres: [], ajouterLumiere(l) { this.lumieres.push({ portee: 12, intensite: 1, couleur: 0xffa040, vacille: 0, ...l }); },

@@ -43,10 +43,15 @@ export async function chargerMonde() {
   const T = new Int16Array(tb), Z = new Uint8Array(zb), n = ti.n, R = -ti.x0, nz = Math.round(Math.sqrt(Z.length));
   const h = (i, j) => T[Math.min(Math.max(j, 0), n - 1) * n + Math.min(Math.max(i, 0), n - 1)] * ti.unite;
   // même découpe en triangles que la grille du sol (diagonale haut-gauche → bas-droite)
-  const hauteur = (x, z) => {
+  const hauteurTerrain = (x, z) => {
     const u = (x + R) / ti.pas, v = (z + R) / ti.pas, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, h00 = h(i, j), h11 = h(i + 1, j + 1);
     return a > b ? h00 + (h(i + 1, j) - h00) * a + (h11 - h(i + 1, j)) * b : h00 + (h11 - h(i, j + 1)) * a + (h(i, j + 1) - h00) * b;
   };
+  // Dalles praticables au-dessus du relief (passage couvert, terrasse, passerelle). y = nombre, ou (x,z)=>nombre pour une rampe.
+  // hauteur(x,z) : dalle la plus haute, sinon terrain ; hauteur(x,z,pieds) : ignore les dalles au-dessus des pieds + 0,6 m (on passe dessous).
+  const dalles = [], dansPoly = (P, x, z) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; };
+  const dalle = (poly, y) => { const X = poly.map((p) => p[0]), Zs = poly.map((p) => p[1]); dalles.push({ poly, y, x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Zs), z1: Math.max(...Zs) }); };
+  const hauteur = (x, z, pieds = 1e9) => { let h = hauteurTerrain(x, z); for (const d of dalles) if (x >= d.x0 && x <= d.x1 && z >= d.z0 && z <= d.z1 && dansPoly(d.poly, x, z)) { const y = typeof d.y === 'function' ? d.y(x, z) : d.y; if (y > h && y <= pieds + .6) h = y; } return h; };
   const zone = (x, z) => { const i = Math.floor((x + R) * nz / (2 * R)), j = Math.floor((z + R) * nz / (2 * R)); return i < 0 || j < 0 || i >= nz || j >= nz ? 0 : Z[j * nz + i]; };
 
   // Collisions 2D : murs (segments) et cercles, avec bas/haut pour passer dessous ou dessus
@@ -70,5 +75,5 @@ export async function chargerMonde() {
       return p;
     },
   };
-  return { rayon: R, terrain: { T, ...ti, hauteurGrille: h }, hauteur, zone, Z, nz, batiments, routes, collisions, limite: 640 };
+  return { rayon: R, terrain: { T, ...ti, hauteurGrille: h }, hauteur, hauteurTerrain, dalle, zone, Z, nz, batiments, routes, collisions, limite: 640 };
 }
