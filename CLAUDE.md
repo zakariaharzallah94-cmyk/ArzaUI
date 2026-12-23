@@ -106,6 +106,10 @@
   relancé et branché sur FreeLLMAPI par `bash tools/9router.sh` (modèle `free/nvidia/nemotron-3.5-lightning:free`). Ses modèles
   gratuits intégrés (OpenCode Free) répondaient « Model is unavailable » le 20/12. Il ne peut pas faire basculer cette session cloud.
 
+## Outils 3D gratuits (23/12, demande : « Installe », captures TikTok « 5 outils gratuits pour que Claude construise en 3D ») — `outils-gratos/OUTILS-3D.md`
+- Dans `/home/user/outils3d` (réinstaller : `bash tools/3d/install.sh`) : `carte3d.py` (MapAnything : photos d'un lieu → 3D), `photo3d.py` (TripoSR : photo d'objet → GLB),
+  `squelette.sh` (UniRig : modèle → os et poids). Tout tourne sur processeur. Hunyuan3D **non installé : licence interdite dans l'Union européenne**.
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre
