@@ -91,9 +91,9 @@ precision highp float; varying vec2 vUv; uniform sampler2D tIn, tB; uniform vec2
 void main() { vec2 e = uE; vec3 s = 4. * texture2D(tIn, vUv).rgb; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { if (i == 0 && j == 0) continue; s += texture2D(tIn, vUv + e * vec2(i, j)).rgb * (i == 0 || j == 0 ? 2. : 1.); } gl_FragColor = vec4(texture2D(tB, vUv).rgb + s / 16. * uR, 1.); }`);
 
   // 4. étalonnage
-  const uF = { value: new THREE.Vector4() }, uG = { value: 0 }, tS = { value: S.texture }, tD = { value: A.texture }, tEcl = { value: bl[0][1].texture }, uT2 = { value: new THREE.Vector2() };
-  const fin = passe({ ...U, tS, tD, tEcl, tProf, uPN, uTx, uT2, uF, uG }, /* glsl */`
-precision highp float; varying vec2 vUv; uniform sampler2D tS, tD, tEcl; uniform vec2 uTx, uT2; uniform vec4 uF; uniform float uG, uAmbJour; ${PROF}
+  const uF = { value: new THREE.Vector4() }, uG = { value: 0 }, uGr = { value: 1 }, tS = { value: S.texture }, tD = { value: A.texture }, tEcl = { value: bl[0][1].texture }, uT2 = { value: new THREE.Vector2() };
+  const fin = passe({ ...U, tS, tD, tEcl, tProf, uPN, uTx, uT2, uF, uG, uGr }, /* glsl */`
+precision highp float; varying vec2 vUv; uniform sampler2D tS, tD, tEcl; uniform vec2 uTx, uT2; uniform vec4 uF; uniform float uG, uGr, uAmbJour; ${PROF}
 float bruit(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec3 lu(vec2 u) { vec3 x = texture2D(tS, u).rgb; return any(isnan(x)) ? vec3(.2, .1, .05) : clamp(x, 0., 48.); } // pas de pixel infini près des lampes
 vec3 courbe(vec3 x) { return clamp(x * (2.32 * x + .10) / (x * (2.26 * x + .62) + .115), 0., 1.); } // filmique, pied adouci
@@ -117,13 +117,36 @@ void main() {
   c = courbe(c) + mix(vec3(.0011, .0015, .0040), vec3(0.), uAmbJour);
   vec2 q = vUv - .5; c *= 1. - uF.w * smoothstep(.22, .82, length(q * vec2(1.05, 1.)));
   c = mix(c * 12.92, 1.055 * pow(max(c, vec3(.0031)), vec3(1. / 2.4)) - .055, step(.0031308, c));
-  float gr = bruit(gl_FragCoord.xy + uG * 61.7) + bruit(gl_FragCoord.yx * 1.3 + uG * 17.) - 1.; c += gr * (.013 * (1. - .6 * l) + .003) * (1. - uAmbJour);
+  float gr = bruit(gl_FragCoord.xy + uG * 61.7) + bruit(gl_FragCoord.yx * 1.3 + uG * 17.) - 1.; c += gr * uGr * (.013 * (1. - .6 * l) + .003) * (1. - uAmbJour);
   gl_FragColor = vec4(c, 1.);
 }`, { NIV: niv });
 
+  // 5. remontée à la définition de l'écran, qui suit les contours (principe « EASU » de FidelityFX FSR 1, © AMD, licence MIT) + grain
+  const fine = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false }), tL = { value: fine.texture }, uTL = { value: new THREE.Vector4() };
+  const monte = passe({ ...U, tL, uTL, uG }, /* glsl */`
+precision highp float; varying vec2 vUv; uniform sampler2D tL; uniform vec4 uTL; uniform float uG, uAmbJour;
+float bruit(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 pr(vec2 i) { return texture2D(tL, (i + .5) * uTL.xy).rgb; } float lu(vec3 c) { return c.g + .5 * (c.r + c.b); }
+void bord(inout vec2 d, inout float l, float w, float a, float b, float c, float e, float f) {
+  float x = e - b, y = f - a; d += vec2(x, y) * w; float lx = clamp(abs(x) / max(max(abs(e - c), abs(c - b)), 1e-4), 0., 1.), ly = clamp(abs(y) / max(max(abs(f - c), abs(c - a)), 1e-4), 0., 1.); l += (lx * lx + ly * ly) * w; }
+void prise(inout vec4 s, vec2 o, vec2 d, vec2 t, float lob, float lim, vec3 c) {
+  vec2 v = vec2(dot(o, d), dot(o, vec2(-d.y, d.x))) * t; float r = min(dot(v, v), lim), b = .4 * r - 1., a = lob * r - 1.; b = 1.5625 * b * b - .5625; s += vec4(c, 1.) * (b * a * a); }
+void main() {
+  vec2 p = vUv * uTL.zw - .5, i = floor(p), f = p - i;
+  vec3 b = pr(i + vec2(0, -1)), c = pr(i + vec2(1, -1)), e = pr(i + vec2(-1, 0)), m = pr(i), g = pr(i + vec2(1, 0)), h = pr(i + vec2(2, 0)), k0 = pr(i + vec2(-1, 1)), j = pr(i + vec2(0, 1)), k = pr(i + vec2(1, 1)), l = pr(i + vec2(2, 1)), n = pr(i + vec2(0, 2)), o = pr(i + vec2(1, 2));
+  float bl = lu(b), cl = lu(c), el = lu(e), ml = lu(m), gl = lu(g), hl = lu(h), il = lu(k0), jl = lu(j), kl = lu(k), ll = lu(l), nl = lu(n), ol = lu(o); vec2 d = vec2(0.); float q = 0.;
+  bord(d, q, (1. - f.x) * (1. - f.y), bl, el, ml, gl, jl); bord(d, q, f.x * (1. - f.y), cl, ml, gl, hl, kl); bord(d, q, (1. - f.x) * f.y, ml, il, jl, kl, nl); bord(d, q, f.x * f.y, gl, jl, kl, ll, ol);
+  float r = dot(d, d); d = r < 3e-5 ? vec2(1., 0.) : d * inversesqrt(r); q *= .5; q *= q;
+  float et = 1. / max(abs(d.x), abs(d.y)), lob = .5 - .29 * q, lim = 1. / lob; vec2 t = vec2(1. + (et - 1.) * q, 1. - .5 * q); vec4 s = vec4(0.);
+  prise(s, vec2(0, -1) - f, d, t, lob, lim, b); prise(s, vec2(1, -1) - f, d, t, lob, lim, c); prise(s, vec2(-1, 1) - f, d, t, lob, lim, k0); prise(s, vec2(0, 1) - f, d, t, lob, lim, j); prise(s, -f, d, t, lob, lim, m); prise(s, vec2(-1, 0) - f, d, t, lob, lim, e);
+  prise(s, vec2(1, 1) - f, d, t, lob, lim, k); prise(s, vec2(2, 1) - f, d, t, lob, lim, l); prise(s, vec2(2, 0) - f, d, t, lob, lim, h); prise(s, vec2(1, 0) - f, d, t, lob, lim, g); prise(s, vec2(1, 2) - f, d, t, lob, lim, o); prise(s, vec2(0, 2) - f, d, t, lob, lim, n);
+  vec3 x = clamp(s.rgb / s.w, min(min(m, g), min(j, k)), max(max(m, g), max(j, k)));
+  float gr = bruit(gl_FragCoord.xy + uG * 61.7) + bruit(gl_FragCoord.yx * 1.3 + uG * 17.) - 1.; gl_FragColor = vec4(x + gr * .012 * (1. - uAmbJour), 1.);
+}`, { NIV: niv });
+
   const dess = (p, t) => { R.setRenderTarget(t); p.render(R); };
-  const tailler = () => {
-    R.getDrawingBufferSize(taille); W = taille.x; H = taille.y; S.setSize(W, H); A.setSize(Math.ceil(W / 2), Math.ceil(H / 2)); B.setSize(Math.ceil(W / 2), Math.ceil(H / 2));
+  let grand = false; const tailler = () => {
+    R.getDrawingBufferSize(taille); const ech = ctx.echelle ?? 1; grand = ech < .97; W = Math.max(2, Math.round(taille.x * (grand ? ech : 1))); H = Math.max(2, Math.round(taille.y * (grand ? ech : 1))); if (grand) { fine.setSize(W, H); uTL.value.set(1 / W, 1 / H, W, H); } uGr.value = grand ? 0 : 1; S.setSize(W, H); A.setSize(Math.ceil(W / 2), Math.ceil(H / 2)); B.setSize(Math.ceil(W / 2), Math.ceil(H / 2));
     bl.forEach((p, i) => p.forEach((t) => t.setSize(Math.max(2, W / base >> i), Math.max(2, H / base >> i)))); uTx.value.set(1 / W, 1 / H); uT2.value.set(1 / A.width, 1 / A.height);
   };
   tailler(); ctx.ecouter('taille', tailler);
@@ -140,7 +163,7 @@ void main() {
       R.setRenderTarget(A); halos.m.uniforms.uForce.value = reglages.halos * (1 - U.uAmbJour.value); R.render(halos.scene, camera);
       let src = S.texture, w = W, h = H; for (let i = 0; i < nB; i++) { tIn.value = src; uE.value.set((i ? 1 : base / 2) / w, (i ? 1 : base / 2) / h); uPrem.value = i ? 0 : 1; dess(bas, bl[i][0]); src = bl[i][0].texture; w = bl[i][0].width; h = bl[i][0].height; }
       let bs = bl[nB - 1][0].texture; for (let i = nB - 2; i >= 0; i--) { tIn.value = bs; tB.value = bl[i][0].texture; uE.value.set(1 / bl[i + 1][0].width, 1 / bl[i + 1][0].height); uR.value = .82; dess(hautP, bl[i][1]); bs = bl[i][1].texture; }
-      uF.value.set(reglages.exposition, reglages.eclat / nB, reglages.saturation, reglages.vignette); uG.value = ctx.test ? 1 : (img++ % 64); dess(fin, null); R.autoClear = auto;
+      uF.value.set(reglages.exposition, reglages.eclat / nB, reglages.saturation, reglages.vignette); uG.value = ctx.test ? 1 : (img++ % 64); dess(fin, grand ? fine : null); if (grand) dess(monte, null); R.autoClear = auto;
     },
   };
 }

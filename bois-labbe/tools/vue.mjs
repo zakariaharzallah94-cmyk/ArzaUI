@@ -15,10 +15,10 @@ while (place < 0) { for (const i of [0, 1]) { const f = `/tmp/bl-place-${i}`; tr
 process.on('exit', () => { try { rmSync(`/tmp/bl-place-${place}`); } catch {} });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
 const nav = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const cx = await nav.newContext({ viewport: { width: W, height: H }, hasTouch: !!o.mobile, isMobile: !!o.mobile }), page = await cx.newPage(), logs = [];
+const cx = await nav.newContext({ viewport: { width: W, height: H }, hasTouch: !!o.mobile, isMobile: !!o.mobile, deviceScaleFactor: +(o.dpr || 1) }), page = await cx.newPage(), logs = [];
 page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`)); page.on('pageerror', (e) => logs.push('[pageerror] ' + e.message));
 await page.route('http://bl.test/**', (r) => { const p = decodeURIComponent(new URL(r.request().url()).pathname.slice(1)) || 'index.html', f = join(root, p); if (!existsSync(f)) return r.fulfill({ status: 404, body: 'nf' }); let b = readFileSync(f); if (p === 'index.html') b = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${b}</body></html>`; r.fulfill({ status: 200, body: b, headers: { 'content-type': types[extname(p)] || 'application/octet-stream' } }); });
-const t0 = Date.now(); await page.goto(`http://bl.test/index.html?test=1&q=${o.q || 'moyen'}${o.mods ? '&mods=' + o.mods : ''}`);
+const t0 = Date.now(); await page.goto(`http://bl.test/index.html?test=1&q=${o.q || 'moyen'}${o.mods ? '&mods=' + o.mods : ''}${o.plus ? '&' + o.plus.replaceAll(':', '=').replaceAll('+', '&') : ''}`);
 await page.waitForFunction(() => window.__bl?.pret || window.__bl?.erreur, null, { timeout: 240000 }).catch(() => {});
 console.log('chargé en', ((Date.now() - t0) / 1000).toFixed(1), 's');
 for (const v of V) {

@@ -35,6 +35,7 @@ const BOIS = [[.42, .38, .36], [.60, .56, .50], [.40, .27, .22], [.26, .22, .21]
 export function matiereArbre(ctx, tex, niveau, U) {
   const m = new THREE.MeshLambertMaterial({ map: tex.feuilles, side: THREE.DoubleSide, vertexColors: false }); m.defines = { ['ARBRE_N' + niveau]: 1 };
   const uniformes = { uTemps: ctx.uniforms.uTemps, uVent: ctx.uniforms.uVent, uEcorce: { value: tex.ecorce }, uEcorceN: { value: tex.ecorceN }, uBois: { value: BOIS.map((b) => new THREE.Vector3(...b)) }, ...U };
+  m.alphaToCoverage = true;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniformes);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -63,7 +64,7 @@ ${GLSL_TRAME}`)
 float estBois = step(.5, vX.y); vec4 f4 = texture2D(map, vMapUv); int couche = int(max(vX.y - .5, 0.)); vec3 ec = texture(uEcorce, vec3(vMapUv, float(couche))).rgb, ecN = texture(uEcorceN, vec3(vMapUv, float(couche))).rgb * 2. - 1.;
 if (estBois < .5) {
   vec2 dx = dFdx(vMapUv) * 2048., dy = dFdy(vMapUv) * 2048.; float lod = max(0., .5 * log2(max(dot(dx, dx), dot(dy, dy)))), a = f4.a * (1. + lod * .24);
-  vec3 nf = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); a *= smoothstep(.04, .28, abs(dot(nf, normalize(vViewPosition)))); if (a < .44) discard;
+  vec3 nf = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); a *= smoothstep(.04, .28, abs(dot(nf, normalize(vViewPosition)))); a = clamp((a - .44) / max(fwidth(a), .06) + .5, 0., 1.); if (a < .04) discard; diffuseColor.a = a; // bord des feuilles adouci par le multi-échantillonnage
   vec3 A = vTeinte * vec3(1.10, .74, .80), B = vTeinte * vec3(1.02, 1.42, .92); diffuseColor.rgb = mix(vec3(.10, .075, .06), mix(A, B, f4.g), f4.b) * (f4.r * 1.75);
 } else diffuseColor.rgb = uBois[couche] * ec * 1.5;
 float feu = (1. - estBois) * f4.b, aoA = vX.x;`)

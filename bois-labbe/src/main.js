@@ -25,7 +25,8 @@ let choix = P.get('q'); try { choix ||= localStorage.getItem('bl.qualite'); } ca
 const q = QUALITES[choix] || (mobile ? QUALITES.bas : QUALITES.moyen);
 
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: test });
-renderer.setPixelRatio(test ? 1 : Math.min(devicePixelRatio, q.ratio)); renderer.setSize(innerWidth, innerHeight);
+const ecran = (test && +P.get('ecran')) || Math.min(devicePixelRatio, mobile ? { bas: 2, moyen: 2.5, haut: 3 }[q.nom] : 2); // définition de l'image finale ; la scène, plus petite, est remontée par ambiance-rendu.js
+renderer.setPixelRatio(test && !P.has('net') ? 1 : ecran); renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.info.autoReset = false;
 document.getElementById('jeu').appendChild(renderer.domElement);
@@ -43,7 +44,7 @@ const ctx = {
   evenements: new EventTarget(), emettre(n, d) { this.evenements.dispatchEvent(new CustomEvent(n, { detail: d })); }, ecouter(n, f) { this.evenements.addEventListener(n, (e) => f(e.detail)); },
   rendre: null, // ambiance.js peut fournir ctx.rendre = (dt) => {...} (post-traitement)
 };
-window.__bl = ctx;
+window.__bl = ctx; if (P.has('net')) ctx.echelle = Math.min(1, +P.get('net') / ecran);
 
 let t = 0;
 const maj = (dt) => {
@@ -54,7 +55,9 @@ const rendre = (dt = .016) => { renderer.info.reset(); ctx.rendre ? ctx.rendre(d
 ctx.avancer = (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) maj(dt); };
 ctx.image = () => rendre();
 
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); ctx.emettre('taille', { l: innerWidth, h: innerHeight }); });
+const redim = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); ctx.emettre('taille', { l: innerWidth, h: innerHeight }); };
+addEventListener('resize', redim); addEventListener('orientationchange', () => setTimeout(redim, 400));
+renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); const f = () => document.hidden || location.reload(); f(); document.addEventListener('visibilitychange', f); }); // le téléphone peut couper l'image quand l'appli dort
 
 (async () => {
   const txt = document.getElementById('chargeTxt'), voulus = P.get('mods')?.split(',');
@@ -74,8 +77,8 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
     ctx.pret = true; ctx.emettre('progres', { part: 1, texte: '' }); ctx.emettre('pret'); document.getElementById('chargement')?.remove();
     if (test) return;
     // netteté adaptée à l'appareil : baisse si ça rame, remonte tant que ça tient
-    const dpr = Math.min(devicePixelRatio, mobile ? Math.max(1.75, q.ratio) : q.ratio); let avant = performance.now(), net = Math.min(dpr, mobile ? 1.35 : q.ratio), plafond = dpr, somme = 0, n = 0, pause = 90;
-    const regler = (v) => { net = v; renderer.setPixelRatio(net); ctx.emettre('taille', { l: innerWidth, h: innerHeight }); somme = n = 0; pause = 30; }; regler(net);
+    const haut = Math.min(ecran, mobile ? { bas: 1.5, moyen: 1.8, haut: 2.3 }[q.nom] : q.ratio); let avant = performance.now(), net = Math.min(haut, mobile ? { bas: 1.25, moyen: 1.4, haut: 1.6 }[q.nom] : q.ratio), plafond = haut, somme = 0, n = 0, pause = 90;
+    const regler = (v) => { net = v; ctx.net = v; ctx.echelle = net / ecran; ctx.emettre('taille', { l: innerWidth, h: innerHeight }); somme = n = 0; pause = 30; }; regler(net);
     renderer.setAnimationLoop((now) => {
       const reel = now - avant, dt = Math.min(.05, reel / 1000); avant = now; maj(dt); rendre(dt);
       if (pause > 0) { pause--; return; } if (reel > 250) return; somme += reel; if (++n < 50) return; const m = somme / n; somme = n = 0;
