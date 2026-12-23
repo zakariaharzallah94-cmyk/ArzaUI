@@ -2,10 +2,10 @@
 import { C, Face, Repere, toit, hex, mul, ccw, hasard, auvent, chapeau, terrasse } from './maisons-geo.js';
 import { lettres, decal, enseigne } from './maisons-centre.js';
 const p = (c, t, s = .7) => ({ c, t: typeof t === 'string' ? hex(t) : t, s });
-const VIOLET = { mur: p(C.panneau, '#87595c'), soub: [3.1, p(C.enduit, '#b9b5ae')], acc: ['#c2246e', '#9bc22e', '#c2246e'], pas: 3.1, fen: [2.3, 1.7, .95], A: 'bande', lit: .22 };
-const BLANCHE = { mur: p(C.panneau, '#d6d4cd'), soub: [.9, p(C.beton, [.6, .58, .55])], pas: 2.7, fen: [1.5, 1.25, 1.05], A: 'fen', lit: .2 };
-const CREME = { mur: p(C.enduit, '#d8cbae'), soub: [.6, p(C.beton, [.58, .56, .52])], haut: [.45, p(C.zinc, [.42, .43, .46])], pas: 3.4, fen: [2.1, 1.35, .95], A: 'bande', lit: .2 };
-const BRIQUE = { mur: p(C.brique, [.92, .74, .66]), soub: [.5, p(C.beton, [.58, .56, .52])], pas: 3.3, fen: [2.0, 1.4, .95], A: 'bande', lit: .2 };
+const VIOLET = { mur: p(C.panneau, '#a06d70'), soub: [3.1, p(C.enduit, '#b9b5ae')], acc: ['#c2246e', '#9bc22e', '#c2246e'], pas: 3.1, fen: [2.3, 1.7, .95], A: 'bande', lit: .36 };
+const BLANCHE = { mur: p(C.panneau, '#d6d4cd'), soub: [.9, p(C.beton, [.6, .58, .55])], pas: 2.7, fen: [1.5, 1.25, 1.05], A: 'fen', lit: .32 };
+const CREME = { mur: p(C.enduit, '#d8cbae'), soub: [.6, p(C.beton, [.58, .56, .52])], haut: [.45, p(C.zinc, [.42, .43, .46])], pas: 3.4, fen: [2.1, 1.35, .95], A: 'bande', lit: .3 };
+const BRIQUE = { mur: p(C.brique, [.92, .74, .66]), soub: [.5, p(C.beton, [.58, .56, .52])], pas: 3.3, fen: [2.0, 1.4, .95], A: 'bande', lit: .3 };
 const GYM = { mur: p(C.bardage, '#c3b698'), soub: [2.4, p(C.enduit, '#cfcabd')], haut: [1.1, p(C.bardage, [.55, .57, .62])], pas: 4.6, fen: [.7, 3.2, 3.2], A: 'poly', lit: .3, une: 1 };
 const USINE = { mur: p(C.bardage, '#8d97a2'), soub: [.8, p(C.parpaing, [.62, .6, .57])], haut: [.5, p(C.zinc, [.35, .37, .42])], pas: 6.5, fen: [3.4, 3.2, .05], A: 'rideau', une: 1 };
 const LOGIS = { mur: p(C.enduit, '#d2c5ad'), soub: [.4, p(C.beton, [.6, .57, .52])], pas: 3, fen: [1.2, 1.3, .95], A: 'fen', lit: .34, porte: 1 };

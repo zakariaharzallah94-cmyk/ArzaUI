@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 const has = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 export function herbe(ctx) {
-  const N = { bas: 36, moyen: 54, haut: 76 }[ctx.q.nom], P = .44, n = N * N, D = N * P * .5, pos = [], nor = [], ix = [], B = 12;
-  for (let b = 0; b < B; b++) { const a = b * 2.4, r = .03 + .27 * has(b, 1), x = Math.cos(a) * r, z = Math.sin(a) * r, o = a + has(b, 2) * 2, w = .011 + .008 * has(b, 3), h = .6 + .6 * has(b, 4), c = .25 + .35 * has(b, 5), dx = Math.cos(o), dz = Math.sin(o), k = pos.length / 3;
+  const N = { bas: 36, moyen: 54, haut: 76 }[ctx.q.nom], P = .44, n = N * N, D = N * P * .5, pos = [], nor = [], ix = [], B = 19;
+  for (let b = 0; b < B; b++) { const a = b * 2.4, r = .03 + .27 * has(b, 1), x = Math.cos(a) * r, z = Math.sin(a) * r, o = a + has(b, 2) * 2, w = .005 + .004 * has(b, 3), h = .6 + .6 * has(b, 4), c = .12 + .5 * has(b, 5), dx = Math.cos(o), dz = Math.sin(o), k = pos.length / 3;
     for (const [t, l] of [[0, 1], [1, 0]]) for (const s of l ? [-1, 1] : [0]) { pos.push(x + dx * c * t * t * h * .5 - dz * w * s * l, t * h, z + dz * c * t * t * h * .5 + dx * w * s * l); nor.push(dx * .15, .98, dz * .15); }
     ix.push(k, k + 1, k + 2); }
   const g = new THREE.InstancedBufferGeometry(), a = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); a.setUsage(THREE.DynamicDrawUsage);
