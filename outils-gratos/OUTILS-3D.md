@@ -6,7 +6,7 @@ Installés hors dépôt dans `/home/user/outils3d` (sans carte graphique). Conte
 |---|---|---|---|
 | MapAnything (Meta, code et modèle Apache 2.0) | plusieurs photos d'un lieu → nuage de points 3D à l'échelle + positions de caméra | `cd /home/user/outils3d && map-venv/bin/python carte3d.py <sortie> <photo1> <photo2> …` | 68 s pour 4 images |
 | TripoSR (MIT), à la place de Hunyuan3D | une photo d'objet → modèle 3D coloré (GLB), fond retiré tout seul (BiRefNet, MIT) | `rig-venv/bin/python photo3d.py <photo> <sortie.glb> [finesse]` | 41 à 67 s |
-| UniRig (MIT) | modèle 3D sans squelette → os + poids, prêt à animer dans Blender | `./squelette.sh <modele.glb> <sortie.glb>` | voir plus bas |
+| UniRig (MIT) | modèle 3D sans squelette → os + poids, prêt à animer dans Blender | `./squelette.sh <modele.glb> <sortie.glb>` | 2 min 53 (4 faisceaux) |
 | Poly Haven (CC0) | matières, ciels, objets | déjà utilisé dans `pub-devis/scene3d/` et `pub-voiture/` | — |
 
 - **Hunyuan3D-2 (Tencent) : pas installé.** Sa licence exclut l'Union européenne, le Royaume-Uni et la Corée du Sud (`LICENSE`, lignes 3, 18 et 39, sorties comprises).
