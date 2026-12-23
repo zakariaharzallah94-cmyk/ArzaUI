@@ -53,7 +53,7 @@ async function partie(nom, opt, lieuFinal) {
       if (Math.abs(dl) > .5 && marche) { await avance(false); marche = false; } if (Math.abs(dl) > .025) await tourner(dl);
       if (!marche) { await avance(true, course); marche = true; }
       const pas = await page.evaluate(([d, c]) => { const J = __bl.mods.joueur, T = [], v = c ? 5.5 : 2.6, n = Math.max(3, Math.min(24, Math.round(d / v / .04))); for (let i = 0; i < n; i++) { __bl.avancer(1, .04); T.push([+J.position.x.toFixed(2), +J.position.z.toFixed(2), +J.position.y.toFixed(2), +J.allure.toFixed(2)]); } return T; }, [Math.min(d * .8, 6), course]);
-      for (const p of pas) { trace.push(p); vmax = Math.max(vmax, p[3]); for (const b of bats) if (Math.abs(b.r[0][0] - p[0]) < 130 && Math.abs(b.r[0][1] - p[1]) < 130 && dans(b.r, p[0], p[1]) && !(b.t || []).some((t) => dans(t, p[0], p[1]))) traverse.push([p, bats.indexOf(b)]); }
+      for (const p of pas) { trace.push(p); vmax = Math.max(vmax, p[3]); for (const b of bats) if (b !== bats[1857] /* auvent du centre commercial : on marche dessous */ && Math.abs(b.r[0][0] - p[0]) < 130 && Math.abs(b.r[0][1] - p[1]) < 130 && dans(b.r, p[0], p[1]) && !(b.t || []).some((t) => dans(t, p[0], p[1]))) traverse.push([p, bats.indexOf(b)]); }
       const a = e; e = await etat(); bloque = Math.hypot(e.x - a.x, e.z - a.z) < .15 ? bloque + 1 : 0; if (bloque > 6) { console.log('  bloqué en', e.x.toFixed(1), e.z.toFixed(1), 'vers', C[i]); break; }
     }
     if (marche) await avance(false); await page.evaluate(() => __bl.avancer(12, .04)); e = await etat(); return { d: Math.hypot(e.x - but[0], e.z - but[1]), vmax };

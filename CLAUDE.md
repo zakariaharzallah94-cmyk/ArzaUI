@@ -110,6 +110,16 @@
 - Dans `/home/user/outils3d` (réinstaller : `bash tools/3d/install.sh`) : `carte3d.py` (MapAnything : photos d'un lieu → 3D), `photo3d.py` (TripoSR : photo d'objet → GLB),
   `squelette.sh` (UniRig : modèle → os et poids). Tout tourne sur processeur. Hunyuan3D **non installé : licence interdite dans l'Union européenne**.
 
+## Jeu 3D « Bois-l'Abbé : La nuit de la lune rouge » (créé le 23/12) — `bois-labbe/`
+- Demande : le vrai quartier du Bois-l'Abbé (Champigny) à explorer, « comme si j'y étais », mélange dark fantasy et clan japonais ; MUWWEIZ dit seulement « Bienvenue au Bois-l'Abbé ».
+  Artifact privé : https://claude.ai/artifact/76zwYYqPG3ARW751CpBpr8 (republier les fichiers de `dist-final/`, liste par `list_files`).
+- Données réelles : IGN (immeubles, relief, arbres), OpenStreetMap (rues, noms), photos Panoramax regardées seulement ; jamais d'images Google. Aucun symbole ni nom Uchiwa/Naruto.
+- Règles communes dans `CONTRAT.md`, un fichier `src/<module>.js` par sujet, crédits dans `CREDITS-*.md` (`node tools/jeu-credits.mjs` avant de construire).
+- Chaîne : `node tools/build.mjs dist-final` ; images `tools/vue.mjs` ; partie complète `tools/jeu-partie.mjs <dist> <dossier> parties=pc|paysage|portrait` ; jeu réel sans mode test
+  `tools/jeu-reel.mjs` ; carte des endroits accessibles à pied `tools/jeu-acces.mjs`. Deux navigateurs à la fois au plus.
+- Leçons : pas de GPU ici, donc fluidité à mesurer sur un vrai appareil ; le verrouillage de la souris ne marche pas dans le navigateur de test ; lumière très vive = pixels infinis, plafonner avant
+  le filtre de netteté ; sol trop clair au loin = reflet rasant du ciel. **2 agents au plus** (demande de l'utilisateur : ils consomment trop de tokens).
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre
