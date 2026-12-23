@@ -73,7 +73,13 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
     if (!ctx.mods.joueur) { camera.position.set(ctx.depart.x, ctx.monde.hauteur(ctx.depart.x, ctx.depart.z) + 1.7, ctx.depart.z); camera.rotation.set(0, ctx.depart.lacet, 0, 'YXZ'); }
     ctx.pret = true; ctx.emettre('progres', { part: 1, texte: '' }); ctx.emettre('pret'); document.getElementById('chargement')?.remove();
     if (test) return;
-    let avant = performance.now();
-    renderer.setAnimationLoop((now) => { const dt = Math.min(.05, (now - avant) / 1000); avant = now; maj(dt); rendre(dt); });
+    // netteté adaptée à l'appareil : baisse si ça rame, remonte tant que ça tient
+    const dpr = Math.min(devicePixelRatio, mobile ? Math.max(1.75, q.ratio) : q.ratio); let avant = performance.now(), net = Math.min(dpr, mobile ? 1.35 : q.ratio), plafond = dpr, somme = 0, n = 0, pause = 90;
+    const regler = (v) => { net = v; renderer.setPixelRatio(net); ctx.emettre('taille', { l: innerWidth, h: innerHeight }); somme = n = 0; pause = 30; }; regler(net);
+    renderer.setAnimationLoop((now) => {
+      const reel = now - avant, dt = Math.min(.05, reel / 1000); avant = now; maj(dt); rendre(dt);
+      if (pause > 0) { pause--; return; } if (reel > 250) return; somme += reel; if (++n < 50) return; const m = somme / n; somme = n = 0;
+      if (m > 24 && net > .72) { plafond = Math.max(.7, net * .86); regler(plafond); } else if (m < 17.6 && net < plafond - .04) regler(Math.min(plafond, net * 1.12));
+    });
   } catch (e) { console.error(e); ctx.erreur = String(e); txt.textContent = 'Le jeu n’a pas pu se charger. Recharge la page.'; }
 })();

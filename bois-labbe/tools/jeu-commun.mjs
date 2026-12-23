@@ -13,6 +13,7 @@ export async function lancer(dist) {
     const [W, H] = taille.split('x').map(Number), cx = await nav.newContext({ viewport: { width: W, height: H }, hasTouch: mobile, isMobile: mobile, deviceScaleFactor: dpr }), page = await cx.newPage(), logs = [];
     page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`)); page.on('pageerror', (e) => logs.push('[pageerror] ' + e.message));
     await page.route('http://bl.test/**', (r) => { const p = decodeURIComponent(new URL(r.request().url()).pathname.slice(1)) || 'index.html', f = join(root, p); if (!existsSync(f)) return r.fulfill({ status: 404, body: 'nf' }); let b = readFileSync(f); if (p === 'index.html') b = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${b}</body></html>`; r.fulfill({ status: 200, body: b, headers: { 'content-type': types[extname(p)] || 'application/octet-stream' } }); });
+    await page.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error('test')); }); // capture de souris inutilisable sans écran : on glisse
     await page.goto(`http://bl.test/index.html?test=1&ecran=titre&q=${q}${plus}`);
     const attendre = () => page.waitForFunction(() => window.__bl?.pret || window.__bl?.erreur, null, { timeout: 400000 });
     return { page, cx, logs, W, H, attendre, cdp: await cx.newCDPSession(page) };

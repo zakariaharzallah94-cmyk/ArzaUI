@@ -114,7 +114,7 @@ export async function creer(ctx) {
     if (d) { d.t += dt; if (d.lettres) { const n = d.lettres.length, vise = d.vite ? n : Math.floor(Math.max(0, d.t - .25) / Math.min(d.duree * .82, n * .075) * n); while (d.n < Math.min(n, vise)) d.lettres[d.n++].className = 'la'; if (d.t > d.duree + 2.4) finDialogue(); } else if (d.t > 3) finDialogue(); }
     if (J.etat !== 'jeu') { E.prendre('action'); return; }
     const p = J.position, m = mods.pnj?.position; let pres = false, dist = 1e9;
-    if (m) { const ex = m.x - p.x, ez = m.z - p.z; dist = Math.hypot(ex, ez); const f = (-Math.sin(J.lacet) * ex - Math.cos(J.lacet) * ez) / (dist || 1); pres = dist < 3.2 && Math.abs(m.y - p.y) < 2 && f > .62; }
+    if (m) { const ex = m.x - p.x, ez = m.z - p.z; dist = Math.hypot(ex, ez); const f = (-Math.sin(J.lacet) * ex - Math.cos(J.lacet) * ez) / (dist || 1); pres = dist < 4.4 && Math.abs(m.y - p.y) < 2 && f > .5; }
     I.pres = pres; bParler.classList.toggle('vu', pres); if (E.prendre('action') && pres) { parler(); return; }
     bCourir.classList.toggle('actif', E.courir); projette(dist);
     if (tRue > 0 && (tRue -= dt) <= 0) rue.classList.remove('vu'); if (tLieu > 0 && (tLieu -= dt) <= 0) lieu.classList.remove('vu');

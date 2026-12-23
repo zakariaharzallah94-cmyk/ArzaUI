@@ -46,7 +46,7 @@ async function partie(nom, opt, lieuFinal) {
   const traverse = [], trace = [];
   const avance = async (on, course) => { if (touche) { if (on) { await pose(1, W * .2, H * .72); await glisse(1, W * .2, H * .72 - 58); if (course) { const b = await page.locator('#bCourir').boundingBox(); await pose(3, b.x + b.width / 2, b.y + b.height / 2); await leve(3); } } else await leve(1); } else { await page.keyboard[on ? 'down' : 'up']('KeyW'); if (course || !on) await page.keyboard[course && on ? 'down' : 'up']('ShiftLeft'); } };
   const aller = async (but, { course = false, arret = 1.2, max = 260 } = {}) => {
-    const C = await page.evaluate(`(${CHEMIN})(${JSON.stringify(but)})`); if (!C) { console.log('  pas de chemin vers', but); return false; } let i = 1, n = 0, bloque = 0, marche = false, vmax = 0; e = await etat();
+    const C = await page.evaluate(`(${CHEMIN})(${JSON.stringify(but)})`); if (!C) { console.log('  pas de chemin vers', but); return false; } C.push(but); let i = 1, n = 0, bloque = 0, marche = false, vmax = 0; e = await etat();
     while (i < C.length && n++ < max) {
       const fin = i === C.length - 1, [cx, cz] = C[i], dx = cx - e.x, dz = cz - e.z, d = Math.hypot(dx, dz); if (d < (fin ? arret : 1.1)) { i++; continue; }
       let dl = (Math.atan2(-dx, -dz) - e.l) % (2 * Math.PI); if (dl > Math.PI) dl -= 2 * Math.PI; if (dl < -Math.PI) dl += 2 * Math.PI;
