@@ -114,6 +114,10 @@
 - Demande : le vrai quartier du Bois-l'Abbé (Champigny) à explorer, « comme si j'y étais », mélange dark fantasy et clan japonais ; MUWWEIZ dit seulement « Bienvenue au Bois-l'Abbé ».
   Artifact privé : https://claude.ai/artifact/76zwYYqPG3ARW751CpBpr8 (republier les fichiers de `dist-final/`, liste par `list_files`).
 - Données réelles : IGN (immeubles, relief, arbres), OpenStreetMap (rues, noms), photos Panoramax regardées seulement ; jamais d'images Google. Aucun symbole ni nom Uchiwa/Naruto.
+- **Appli (23/12, « une application que j'ouvre sur mon téléphone »)** : https://bois-labbe.vercel.app (projet Vercel `bois-labbe`, séparé d'Aplomb, non référencé par les moteurs). Installable
+  sur l'écran d'accueil, plein écran, jouable sans réseau (`public/app/` : manifest, `sw.js`, `app.js`). Mise à jour : pousser la branche, puis `create_deployment` (gitSource, `target: production`) ;
+  le téléphone prend la nouvelle version à l'ouverture suivante. Test : `node tools/build.mjs dist-app && node tools/jeu-app.mjs dist-app`. Icône : `tools/icone3d.py` (Blender, ~3 min) puis `tools/icone.mjs`.
+- Netteté sur téléphone : scène calculée à 1,25–2,3 × puis remontée à la définition de l'écran (`ctx.echelle`, passe « EASU » dans `ambiance-rendu.js`) ; feuilles en `alphaToCoverage`.
 - Règles communes dans `CONTRAT.md`, un fichier `src/<module>.js` par sujet, crédits dans `CREDITS-*.md` (`node tools/jeu-credits.mjs` avant de construire).
 - Chaîne : `node tools/build.mjs dist-final` ; images `tools/vue.mjs` ; partie complète `tools/jeu-partie.mjs <dist> <dossier> parties=pc|paysage|portrait` ; jeu réel sans mode test
   `tools/jeu-reel.mjs` ; carte des endroits accessibles à pied `tools/jeu-acces.mjs`. Deux navigateurs à la fois au plus.
