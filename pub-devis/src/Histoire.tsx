@@ -56,7 +56,7 @@ const Bulle: React.FC<{ f: number; i: number }> = ({ f, i }) => {
   return (
     <div style={{ position: 'absolute', top: 250, left: 56, right: 56, display: 'flex', flexDirection: gauche ? 'row' : 'row-reverse', alignItems: 'flex-end', gap: 20, opacity: Math.min(1, s) * (1 - q), transform: `translateY(${(1 - s) * 50 - q * 40}px) scale(${0.9 + 0.1 * s})`, transformOrigin: gauche ? 'left bottom' : 'right bottom' }}>
       <div style={{ flex: 'none', width: 92, height: 92, borderRadius: '50%', background: p.av, color: p.ini, fontFamily: 'Outfit', fontWeight: 900, fontSize: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: ombre }}>{p.init}</div>
-      <div style={{ maxWidth: 820, background: p.fond, color: p.txt, borderRadius: gauche ? '44px 44px 44px 10px' : '44px 44px 10px 44px', padding: '22px 36px 28px', fontFamily: 'Outfit', boxShadow: '0 30px 80px rgba(0,0,0,0.45)' }}>
+      <div style={{ maxWidth: 820, background: p.fond, color: p.txt, borderRadius: gauche ? '44px 44px 44px 10px' : '44px 44px 10px 44px', padding: '22px 36px 28px', fontFamily: 'Outfit', boxShadow: `0 30px 80px rgba(0,0,0,0.45)${gauche ? '' : ', 0 0 0 4px rgba(255,255,255,0.85)'}` }}>
         <div style={{ fontSize: 28, fontWeight: 700, opacity: 0.62 }}>{p.nom}</div>
         <div style={{ fontSize: 57, fontWeight: 800, lineHeight: 1.12, letterSpacing: -1 }}>
           {l.texte.replace(/ ([?!])/g, '\u00a0$1').split(' ').map((m, k) => {
