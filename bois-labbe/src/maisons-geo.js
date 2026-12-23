@@ -148,7 +148,7 @@ export function terrasse(T, poly, yMur, o = {}) {
 }
 // Garde-corps à barreaux : lisse haute et basse en volume, barreaux en transparence (V) ou en volume
 export function gardeCorps(T, V, p0, p1, y0, y1, o = {}) {
-  const h = o.h ?? 1.05, t = o.t || [.80, .80, .78], m = { c: C.zinc, t }, L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), F = new Face(p0, p1, 0), y = (u) => y1 + (y0 - y1) * u / L, n = Math.max(1, Math.round(L / (o.pas || 2.1)));
+  const h = o.h ?? 1.05, t = o.t || [1, 1, .98], m = { c: C.enduit, t }, L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), F = new Face(p0, p1, 0), y = (u) => y1 + (y0 - y1) * u / L, n = Math.max(1, Math.round(L / (o.pas || 2.1)));
   const barre = (u0, u1, a, b, e) => { const q = (u, v, w) => { const p = F.pt(u, 0, w); p[1] = y(u) + v; return p; }; T.metres(q(u0, a, e), q(u1, a, e), q(u1, b, e), q(u0, b, e), m); T.metres(q(u1, a, -e), q(u0, a, -e), q(u0, b, -e), q(u1, b, -e), m); T.metres(q(u0, b, e), q(u1, b, e), q(u1, b, -e), q(u0, b, -e), m); };
   barre(0, L, h - .05, h, .03); barre(0, L, .09, .13, .015); for (let i = 0; i <= n; i++) { const u = Math.min(L - .03, Math.max(.03, i / n * L)); barre(u - .03, u + .03, 0, h - .03, .03); }
   const q = (u, v) => { const p = F.pt(u, 0, 0); p[1] = y(u) + v; return p; };

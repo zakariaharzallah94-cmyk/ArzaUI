@@ -25,7 +25,7 @@ export async function matieres(ctx, vent) {
       vec2 dI = vMapUv - vec2(.4576, .6010); float rI = length(dI); gIris = 1. - smoothstep(.100, .112, rI);
       vec3 irisE = diffuseColor.rgb; diffuseColor.rgb *= mix(.62, .30, gIris) * mix(1., .55, smoothstep(.02, .15, -dI.y));`);
     s.fragmentShader = apres(s.fragmentShader, '#include <emissivemap_fragment>', `
-      totalEmissiveRadiance += irisE * gIris * vec3(1.25, .55, .5) * (.35 + 2.6 * uFeu) + vec3(.55, .03, .01) * (1. - gIris) * (1. - smoothstep(.10, .20, rI)) * uFeu * .5;
+      totalEmissiveRadiance += (irisE + vec3(.16, .0, .0)) * gIris * vec3(2.4, .16, .12) * (.5 + 2.6 * uFeu) + vec3(.55, .03, .01) * (1. - gIris) * (1. - smoothstep(.10, .20, rI)) * uFeu * .5;
       vec3 nO = normalize(vNormal), rO = reflect(-normalize(vViewPosition), nO); // reflet de lanterne : donne un regard
       totalEmissiveRadiance += vec3(1., .78, .52) * smoothstep(.972, .988, dot(rO, normalize(vec3(.38, .42, .83)))) * .95;`);
   };

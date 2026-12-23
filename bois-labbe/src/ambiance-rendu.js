@@ -30,22 +30,23 @@ precision highp float; precision highp sampler2DShadow; varying vec2 vUv; unifor
 ${PROF} ${COMMUN}
 vec3 pos(vec2 u) { u = (floor(u / uTx) + .5) * uTx; float z = prof(u); vec2 n = u * 2. - 1.; return vec3(n.x * z / uProj[0][0], n.y * z / uProj[1][1], -z); }
 float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+vec2 uc; // centre d'un vrai pixel : au quart de l'image réduite, vUv tombe entre deux pixels
 float occ(vec3 p, vec3 n, float g) {
   vec3 V = normalize(-p); float ray = 1.35, sc = min(ray * uProj[1][1] * .5 / -p.z, .22), as = uProj[0][0] / uProj[1][1], ao = 0.; if (sc < uTx.y * 2.) return 1.;
   for (int i = 0; i < DIRS; i++) {
     float f = (float(i) + g) * 3.14159 / float(DIRS); vec2 o = vec2(cos(f), sin(f)); vec3 dv = vec3(o, 0.), od = dv - dot(dv, V) * V, ax = normalize(cross(dv, V)), pn = n - ax * dot(n, ax); float lp = length(pn) + 1e-4, cn = clamp(dot(pn, V) / lp, -1., 1.), na = sign(dot(od, pn)) * acos(cn); 
     vec2 h = vec2(-1.);
     for (int k = 0; k < PAS; k++) { float t = (float(k) + fract(g * 7.3 + float(i) * .618) * .9 + .1) / float(PAS); t *= t; vec2 e = o * vec2(as, 1.) * max(t * sc, uTx.y * 2.5);
-      for (int c = 0; c < 2; c++) { vec2 u = vUv + (c == 0 ? e : -e); if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) continue; vec3 s = pos(u) - p; float l = length(s), w = clamp(1.25 - l / ray, 0., 1.) * step(.0015 * -p.z, l); float v = mix(-1., dot(s / max(l, 1e-4), V) - .035, w); if (c == 0) h.x = max(h.x, v); else h.y = max(h.y, v); } }
+      for (int c = 0; c < 2; c++) { vec2 u = uc + (c == 0 ? e : -e); if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) continue; vec3 s = pos(u) - p; float l = length(s), w = clamp(1.25 - l / ray, 0., 1.) * step(.0015 * -p.z, l); float v = mix(-1., dot(s / max(l, 1e-4), V) - .035, w); if (c == 0) h.x = max(h.x, v); else h.y = max(h.y, v); } }
     float a = na + clamp(acos(h.x) - na, -1.5708, 1.5708), b = na + clamp(-acos(h.y) - na, -1.5708, 1.5708);
     ao += lp * .25 * ((cn + 2. * a * sin(na) - cos(2. * a - na)) + (cn + 2. * b * sin(na) - cos(2. * b - na)));
   }
   return clamp(ao / float(DIRS), 0., 1.);
 }
 void main() {
-  float z0 = prof(vUv), g = grain(gl_FragCoord.xy); vec3 p = pos(vUv); float ao = 1.;
+  uc = (floor(gl_FragCoord.xy) * 2. + .5) * uTx; float z0 = prof(uc), g = grain(gl_FragCoord.xy); vec3 p = pos(uc); float ao = 1.;
   if (z0 < 90.) {
-    vec2 dx = vec2(uTx.x, 0.), dy = vec2(0., uTx.y); vec3 r = pos(vUv + dx) - p, l = p - pos(vUv - dx), t = pos(vUv + dy) - p, b = p - pos(vUv - dy); vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(t.z) < abs(b.z) ? t : b));
+    vec2 dx = vec2(uTx.x, 0.), dy = vec2(0., uTx.y); vec3 r = pos(uc + dx) - p, l = p - pos(uc - dx), t = pos(uc + dy) - p, b = p - pos(uc - dy); vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(t.z) < abs(b.z) ? t : b));
     ao = mix(1., mix(1., occ(p, n, g), uAo), smoothstep(90., 45., z0));
   }
   // marche dans la brume : lune masquée par les immeubles + lueur des lampes

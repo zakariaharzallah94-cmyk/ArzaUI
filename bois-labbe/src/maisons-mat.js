@@ -53,9 +53,10 @@ int mL = int(vMat.x + .5); vec3 mT = pow(vTeinte.rgb, vec3(2.2)); mVer = 0.; mRu
 if (mL == 0) { c = texture2D(tDecal, vUvm); c.rgb *= mT; c.a *= vTeinte.a; }
 else if (mL == 1) { c = vec4(mT * .05, .16); mVer = 1.; mRug = .08; }
 else { float x = vUvm.x / (vMat.z * .1 * .1), w = fwidth(x), b = vMat.w / 255., d = abs(fract(x) - .5); float a = smoothstep(b * .5 + w * .7, b * .5 - w * .7, d); c = vec4(mT, mix(a, b, clamp(w * 2. - .5, 0., 1.))); mRug = .4; }
-diffuseColor = c;`)
+diffuseColor = c; if (vMat.y > 2.5) mRug = .9;`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mRug;')
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+if (vMat.y > 2.5) totalEmissiveRadiance += diffuseColor.rgb * .55;
 if (mVer > .5) { vec3 v = normalize(vPm - cameraPosition), nn = normalize(vNm) * (gl_FrontFacing ? 1. : -1.); float f = .05 + .95 * pow(1. - max(dot(-v, nn), 0.), 4.); totalEmissiveRadiance += cielReflet(reflect(v, nn)) * (f * 2.4 + .1); diffuseColor.a = clamp(.10 + f * .6, 0., .8); }`);
   };
   clair.customProgramCacheKey = () => 'maisons-clair';

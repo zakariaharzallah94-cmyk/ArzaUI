@@ -16,7 +16,7 @@ n=len(A['x']); lum=(A['b']+A['g']+A['rv'])/3; bn=(A['b']-A['g'])/lum; T=[]; jet=
 hue={}
 for i,v in C.items():
     v=np.array([q[:12] for q in v]); w=1/(4+v[:,0])*np.minimum(v[:,2],400); c=(v[:,3:6]*w[:,None]).sum(0)/w.sum(); f=(v[:,7:12]*w[:,None]).sum(0)/w.sum(); h,l,s=colorsys.rgb_to_hls(*(c[::-1]/255)); hue[i]=(h*360,s,l,f,len(v))
-dep,pnj,tour=np.array([34,73.]),np.array([29.2,63.2]),np.array([-99,-126.]); L=[]
+dep,pnj,tour=np.array([34,73.]),np.array([27.4,63.6]),np.array([-99,-126.]); L=[]
 for i in range(n):
     x,z,h,r=A['x'][i],A['z'][i],float(A['h'][i]),float(A['r'][i])
     if not np.isfinite(x) or A['aire'][i]<1.2 or h<2.4 or abs(x)>690 or abs(z)>690: jet['petit']+=1; continue
@@ -32,17 +32,21 @@ for i in range(n):
         chaud=H[3][0]+H[3][1]+H[3][2]
         if chaud>.30: con=False
         elif H[1]<.14 and chaud<.12 and bn[i]>-.09 and lum[i]>50: con=True
+    if H and H[4]>=2 and h>6 and H[3][0]+H[3][1]+H[3][2]<.05 and H[1]<.17 and A['ndvi'][i]<.23: con=True # gris-vert sombre en octobre
     if h<3.3 and con: con=False
     L.append([x,z,h,r,con,bn[i],i])
-P=np.array([l[:2] for l in L]); feu=[k for k,l in enumerate(L) if not l[4] and l[6] in hue and hue[l[6]][4]>=2 and hue[l[6]][1]>.12]; t=cKDTree(P[feu]); S=[]
+P=np.array([l[:2] for l in L]); sur=[k for k,l in enumerate(L) if l[4] and l[2]>9 and l[6] in hue]; tc=cKDTree(P[sur])
+for l in L: # voisins sans photo d'un groupe de conifères
+    if not l[4] and l[2]>11 and l[6] not in hue and l[5]>-.10 and A['ndvi'][l[6]]<.20 and len(tc.query_ball_point(l[:2],17))>=2: l[4]=True
+feu=[k for k,l in enumerate(L) if not l[4] and l[6] in hue and hue[l[6]][4]>=2 and hue[l[6]][1]>.12]; t=cKDTree(P[feu]); S=[]
 for k,(x,z,h,r,con,b,i) in enumerate(L):
     al=.5+.5*g.random()
     if con:
         r=min(max(r,h*(.20 if h>10 else .17)),h*.42)
         if h<9.5 and r<2.7: m='sapin0' if h<7.5 or g.random()<.5 else 'sapin1'
-        elif b<-.022 and h>11 and r/h<.33: m='pin0' if r/h>.24 else 'pin1'
+        elif b<-.055 and h>11 and r/h<.31: m='pin0' if r/h>.24 else 'pin1'
         else: m='cedre2' if r/h<.26 else 'cedre1' if g.random()<.45 else 'cedre0'
-        c=np.array((.060,.108,.088) if m[0]=='c' else (.062,.098,.045) if m[0]=='p' else (.055,.10,.075))*(.8+.5*g.random())
+        c=np.array((.085,.155,.125) if m[0]=='c' else (.095,.150,.075) if m[0]=='p' else (.075,.14,.10))*(.8+.5*g.random())
     else:
         r=min(max(r,h*.19),max(h*.5,1.2)); q=hue.get(i); rue=min(zo(x+a,z+e) in(1,2,3) and 1 or 9 for a in(-2.5,0,2.5) for e in(-2.5,0,2.5))==1
         if q and q[4]>=2 and q[1]>.12: H=q[0]
@@ -83,3 +87,6 @@ for k,(x,z,d) in enumerate(co+sq): S.append([x,z,[11,9.5,13][k%3]*(.9+.25*g.rand
 x,z,d=sa[0]; S.append([x,z,15.5,8.6,K['sacre'],np.array((.46,.030,.026))])
 cnt=np.bincount([s[4] for s in S],minlength=len(NOMS)); print(len(S),'arbres ; écartés',jet,'ajoutés OSM',aj); print(dict(zip(NOMS,cnt.tolist()))); print('rouges <200 m du départ',sum(1 for s in S if s[4]<6 and math.hypot(s[0]-34,s[1]-73)<200))
 S.sort(key=lambda s:(s[4]<24,)); b=b''.join(struct.pack('<hhBBBBBBBB',round(s[0]*20),round(s[1]*20),min(round(s[2]*6),255),min(round(s[3]*16),255),s[4],int(g.integers(256)),*[int(np.clip(math.sqrt(max(v,0))*255,0,255)) for v in s[5]],0) for s in S); open(D+'arbres-places.bin','wb').write(b); print(len(b))
+if os.environ.get('VOIR'):
+    x0,z0=map(float,os.environ['VOIR'].split(','))
+    for l in sorted(L,key=lambda l:math.hypot(l[0]-x0,l[1]-z0))[:26]: i=l[6]; q=hue.get(i); print(np.round(l[:4],1),'con' if l[4] else 'feu','bn %.3f ndvi %.2f lum %.0f'%(bn[i],A['ndvi'][i],lum[i]),q and (round(q[0]),round(q[1],2),np.round(q[3],2).tolist(),q[4]))

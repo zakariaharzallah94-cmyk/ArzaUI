@@ -118,8 +118,8 @@ class Arbre:
                 if rb<st.get('mini',.0165*ge) or (n and lg<.045*s.H and rb<.05): continue
                 c=(12 if r[0]>.3 else 9) if n==0 else 7 if rb>.09 else 5 if rb>.035 else 3
                 if n==0 and st.get('lobes'): c=26
-                if n and st.get('lobes') and rb>.12: c=9
-                e=(.02 if st.get('lobes') else .035)*ge if rb>.06 else .09*ge
+                if n and st.get('lobes'): c=6 if rb>.12 else 4
+                e=(.02 if n==0 and st.get('lobes') else .045)*ge if rb>.06 else .09*ge
             else:
                 if rb<st.get('mini1',.05*ge) or (n and lg<.12*s.H): continue
                 c=5 if n==0 else 3; e=.15*ge
@@ -173,7 +173,7 @@ def pin(nom,H,R,g,hb,nbr,L,**o):
                 az+=s.g.normal(0,.13); el+=math.radians(4)+s.g.normal(0,.08); b=s.noeud(s.P[b]+V3(math.cos(az)*math.cos(el),math.sin(el),math.sin(az)*math.cos(el))*Lb/n,b)
                 if niv<2 and j>=n*.35 and s.g.random()<.75: branche(b,az+s.g.choice([-1,1])*s.g.uniform(.5,1.),el+s.g.uniform(-.05,.35),Lb*(1-(j+1)/n*.55)*.5,max(n//2,2),niv+1)
             m=o.get('parb',8)
-            for q in range(m): d=nz(V3(math.cos(az)*math.cos(el),math.sin(el)+.25,math.sin(az)*math.cos(el))+s.g.normal(0,.72,3)); nn=np.cross(d,s.g.normal(0,1,3)); s.carte(s.P[b]-d*L*.18+s.g.normal(0,.12*L,3),d,nn if nn[1]>0 else -nn,L*s.g.uniform(.8,1.15),int(s.g.choice([12,13])))
+            for q in range(m): d=nz(V3(math.cos(az)*math.cos(el),math.sin(el)+.25,math.sin(az)*math.cos(el))+s.g.normal(0,.72,3)); nn=np.cross(d,s.g.normal(0,1,3)); s.carte(s.P[b]-d*L*.18+s.g.normal(0,1,3)*V3(.42,.16,.42)*L,d,nn if nn[1]>0 else -nn,L*s.g.uniform(.8,1.15),int(s.g.choice([12,13])))
         branche(b,az,el,Lb,n,0)
     s.rayons(H*.019,2.25); s.style=dict(mini=H*.0014,mini1=H*.0045,evase=.3); s.ag=1.65; return s
 def racines(s,n,lg,r,h=.35):
@@ -211,9 +211,9 @@ def tous():
     M+=[L(feuillu,'buisson',3.2,1.7,157,1,.25,large,[14,7],.8,420,300,pas=.17,rt=.05,courbe=.05)]
     # fantastique : vieux arbres noirs, arbre sacré
     def vieux(nom,H,R,g):
-        s=feuillu(nom,H,R,g,4,H*.26,large,[2,1],.8,46,230,pas=.36,rt=.62,noueux=.55,courbe=.075,pencher=.10,expo=1.95,di=12,dk=2.6,trop=(0,.0,0),rfeu=.05,style=dict(lobes=5,vr=1.1,evase=1.1,mini=.03,mini1=.08)); racines(s,9,3.6,.75,.55); s.n1=30; s.ag=1.4; return s
+        s=feuillu(nom,H,R,g,4,H*.26,large,[2,1],.8,46,230,pas=.36,rt=.62,noueux=.55,courbe=.075,pencher=.10,expo=1.95,di=12,dk=2.6,trop=(0,.0,0),rfeu=.05,style=dict(lobes=5,vr=1.1,evase=1.1,mini=.045,mini1=.10)); racines(s,9,3.6,.75,.55); s.n1=30; s.ag=1.4; return s
     def sacre(nom):
-        s=feuillu(nom,15.5,8.6,223,1,4.2,large,[0,1,1],1.25,2900,950,pas=.5,rt=.95,noueux=.26,courbe=.03,pencher=.03,expo=2.1,rfeu=.05,trop=(0,.06,0),tombe=.28,style=dict(lobes=6,vr=.5,evase=.85,mini=.045,mini1=.10)); racines(s,11,5.2,1.1,.5); s.n1=900; s.ag=1.7; return s
+        s=feuillu(nom,15.5,8.6,223,1,4.2,large,[0,1,1],1.25,2900,950,pas=.5,rt=.95,noueux=.26,courbe=.03,pencher=.03,expo=2.1,rfeu=.05,trop=(0,.06,0),tombe=.28,style=dict(lobes=6,vr=.5,evase=.85,mini=.075,mini1=.13)); racines(s,11,5.2,1.1,.5); s.n1=900; s.ag=1.7; return s
     M+=[L(vieux,'vieux0',11,5.2,201),L(vieux,'vieux1',9,5.8,207),L(vieux,'vieux2',13,4.8,213),L(sacre,'sacre')]
     return M
 if __name__=='__main__':

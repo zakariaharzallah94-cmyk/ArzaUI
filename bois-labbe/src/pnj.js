@@ -37,7 +37,7 @@ export async function creer(ctx) {
   // lumière chaude côté joueur : la lune est derrière lui
   const lan = lanterne(ctx), lx = .80, lz = .42; lan.groupe.position.set(lx, hG(lx, lz), lz); lan.groupe.rotation.y = -.35; groupe.add(lan.groupe); groupe.updateMatrixWorld(true);
   const foyer = lan.groupe.localToWorld(lan.foyer.clone()), G = new THREE.Vector3();
-  ctx.ajouterLumiere({ x: foyer.x, y: foyer.y, z: foyer.z, couleur: 0xffa04a, portee: 11, intensite: 1.15, vacille: .22 });
+  ctx.ajouterLumiere({ x: foyer.x, y: foyer.y, z: foyer.z, couleur: 0xff8a3a, portee: 11, intensite: .24, vacille: .22 });
   const col = ctx.monde.collisions; col.cercle(x, z, .4, y - 1, y + 2.3); lan.groupe.getWorldPosition(G); col.cercle(G.x, G.z, .10, y - 1, y + 2.3);
 
   const fx = effets(ctx, M.uFeu, vent); groupe.add(fx.braises, fx.fumee); ctx.scene.add(fx.yeux); const oeils = [0, 1].map((i) => ({ p: new THREE.Vector3(), cote: new THREE.Vector3() }));
@@ -49,7 +49,7 @@ export async function creer(ctx) {
   const E = { yaw: 0, tan: 0, oy: 0, op: 0, feu: .35, att: 0, parle: -1, cligne: 1.2, tc: -1, sac: 0, sx: 0, sy: 0, geste: 0, sourire: 0 };
   const position = new THREE.Vector3(x, y, z), pTete = new THREE.Object3D(); pTete.position.set(0, .085, .06); // milieu du visage
   const cible = new THREE.Vector3(); tete.add(pTete); tete.updateMatrixWorld(true); { const p = yeuxOs[0].getWorldPosition(new THREE.Vector3()).add(yeuxOs[1].getWorldPosition(new THREE.Vector3())).multiplyScalar(.5); p.y -= .03; pTete.position.copy(tete.worldToLocal(p)); }
-  const reglages = { feuRepos: .30, feuParle: 1, suivi: 9 };
+  const reglages = { feuRepos: .50, feuParle: .85, suivi: 9 };
 
   const parler = () => {
     if (E.parle >= 0) return false;

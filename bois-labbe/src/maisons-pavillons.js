@@ -39,7 +39,7 @@ export function maison(ctx, i, b, d, routeDe) {
     if (F.q[4][0] === 'v' && !(F.k % 2) && F.q[6] - he > 2.1 && F.dehors(L / 2)) F.gren = { u: L / 2 - .42, v: he + .3, l: .84, h: .95, r: .12, A: !vide && g() < .3 ? 'fen2' : 'fen10', e: .7 };
   }
   const chem = grand && rects.length && g() < .8 ? { r: g(), s: g() < .5 ? -1 : 1, deux: g() < .3, b: g() < .6 } : null, velux = g() < .3 && rects.length ? [g(), g()] : null, haut = Math.max(b.h, ...rects.map((q) => q[6]));
-  if (porteF && !vide && grand && g() < .5) { const o = porteF.O.find((o) => o.porte); if (o) { const [x, , z] = porteF.pt(o.u + .5, 0, .5); ctx.ajouterLumiere({ x, y: y + 2.35, z, couleur: japon ? 0xff7a30 : 0xffa552, portee: 7, intensite: .55, vacille: japon ? .5 : 0, source: 'maisons' }); } }
+  if (porteF && !vide && grand && g() < .3) { const o = porteF.O.find((o) => o.porte); if (o) { const [x, , z] = porteF.pt(o.u + .5, 0, .5); ctx.ajouterLumiere({ x, y: y + 2.35, z, couleur: japon ? 0xff7a30 : 0xffa552, portee: 7, intensite: .55, vacille: japon ? .5 : 0, source: 'maisons' }); } }
   M.collisions.polygone(b.r, y - 2, y + b.h);
 
   return (T, V, fin) => {
