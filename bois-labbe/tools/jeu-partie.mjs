@@ -83,6 +83,6 @@ async function partie(nom, opt, lieuFinal) {
 }
 const parties = (o.parties || 'pc,paysage,portrait').split(',');
 if (parties.includes('pc')) await partie('pc', { taille: '960x540' }, [-60, -172]);
-if (parties.includes('paysage')) await partie('paysage', { taille: '844x390', mobile: true }, [10, -20]);
+if (parties.includes('paysage')) await partie('paysage', { taille: '844x390', mobile: true }, [28, -14]);
 if (parties.includes('portrait')) await partie('portrait', { taille: '390x844', mobile: true }, [66, 92]);
 await nav.close(); console.log(echecs ? `${echecs} ÉCHEC(S)` : 'PARTIE RÉUSSIE'); process.exit(echecs ? 1 : 0);

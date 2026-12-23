@@ -25,7 +25,7 @@ for (const v of V) {
   const t1 = Date.now(); let r;
   try {
     r = await page.evaluate(async ({ cam, js, pas }) => { const B = window.__bl, c = B.camera; let res; if (js) res = await new Function('B', `return (async()=>{${js}})()`)(B); B.avancer(pas ?? 2);
-      if (cam) { const [x, z, h, l, g] = cam; c.position.set(x, B.monde.hauteur(x, z) + (h || 1.7), z); c.rotation.set((g || 0) * Math.PI / 180, (l || 0) * Math.PI / 180, 0, 'YXZ'); c.updateMatrixWorld(); }
+      if (cam) for (let k = 0; k < 2; k++) { if (k) B.avancer(1, .4); const [x, z, h, l, g] = cam; c.position.set(x, B.monde.hauteur(x, z) + (h || 1.7), z); c.rotation.set((g || 0) * Math.PI / 180, (l || 0) * Math.PI / 180, 0, 'YXZ'); c.updateMatrixWorld(); }
       B.image(); if (cam) { B.image(); } const i = B.renderer.info; return { appels: i.render.calls, triangles: i.render.triangles, textures: i.memory.textures, geometries: i.memory.geometries, res }; }, v);
     await page.screenshot({ path: join(out, v.nom + '.png'), timeout: 120000 });
   } catch (e) { r = 'ERREUR ' + e.message; }

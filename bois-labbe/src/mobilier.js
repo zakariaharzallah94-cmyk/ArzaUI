@@ -9,6 +9,11 @@ export async function creer(ctx) {
   const { scene, camera, monde, q } = ctx, H = (x, z) => monde.hauteur(x, z), col = monde.collisions;
   const [P, J, brut, mat] = await Promise.all([ctx.charge.json('data/mobilier-places.json'), ctx.charge.json('data/mobilier-atlas.json'), ctx.charge.binaire('data/mobilier-autos.bin'), matieres(ctx)]);
   const reglages = { portee: { bas: 100, moyen: 180, haut: 280 }[q.nom] || 180, autoPres: { bas: 8, moyen: 15, haut: 24 }[q.nom] || 15, autoMoyen: { bas: 32, moyen: 55, haut: 90 }[q.nom] || 55, piecePres: { bas: 14, moyen: 26, haut: 40 }[q.nom] || 26, lampes: 1 };
+  // couloir du premier regard laissé libre : 34 m devant le départ, 3,2 m de part et d'autre
+  const dep = ctx.depart || { x: 34, z: 73, lacet: .59 }, ax = -Math.sin(dep.lacet), az = -Math.cos(dep.lacet);
+  const gene = (x, z, r = 0) => { const u = (x - dep.x) * ax + (z - dep.z) * az, v = Math.abs((z - dep.z) * ax - (x - dep.x) * az); return (u > -r && u < 34 + r && v < 3.2 + r) || Math.hypot(x - dep.x, z - dep.z) < 2 + r; };
+  const LARGE = { autos: 2.1, barrieres: .95, abribus: 2.2, tri: .9, bacs: .7, bancs: .9, affiches: 1.2, armoires: .5, jeux: 2, arceaux: .9, arrets: .4, plaques: .3, panneaux: .3 };
+  for (const [k, l] of Object.entries(P)) if (Array.isArray(l) && Array.isArray(l[0])) P[k] = l.filter((o) => k === 'clotures' ? ![0, .5, 1].some((t) => gene(o[0] + (o[2] - o[0]) * t, o[1] + (o[3] - o[1]) * t)) : !gene(o[0], o[1], LARGE[k] || 0));
   const groupe = new THREE.Group(); groupe.name = 'mobilier'; scene.add(groupe); groupe.matrixAutoUpdate = false;
   const alea = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -48,7 +53,7 @@ export async function creer(ctx) {
     const g = new THREE.BufferGeometry(), pas = (n) => { const d = o; o += n + (-n & 3); return d; }, p = new Int16Array(brut, pas(ns * 6), ns * 3), no = new Int8Array(brut, pas(ns * 3), ns * 3), t = new Uint16Array(brut, pas(ns * 4), ns * 2), ix = new Uint16Array(brut, pas(ni * 2), ni);
     g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(p, (v) => v / 5000), 3)); g.setAttribute('normal', new THREE.BufferAttribute(no, 3, true)); g.setAttribute('uv', new THREE.BufferAttribute(t, 2, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeBoundingSphere(); return g;
   }));
-  const nA = P.autos.length, A = lot(nA, [geoAuto.map((g) => g[0]), geoAuto.map((g) => g[1]), geoAuto.map((g, i) => LOIN.includes(i) ? g[2] : null)], [reglages.autoPres, reglages.autoMoyen, reglages.portee], mat.autos, [24, 90, 260], [1, 1, 0]);
+  const nA = P.autos.length, A = lot(nA, [geoAuto.map((g) => g[0]), geoAuto.map((g) => g[1]), geoAuto.map((g, i) => i === 6 ? g[1].clone() : LOIN.includes(i) ? g[2] : null)], [reglages.autoPres, reglages.autoMoyen, reglages.portee], mat.autos, [24, 90, 260], [1, 1, 0]);
   A.S = new Float32Array(nA * 16); const plan = new THREE.PlaneGeometry(1, 1); plan.rotateX(-Math.PI / 2); A.ombre = new THREE.InstancedMesh(plan, mat.contact, 420); A.ombre.frustumCulled = false; A.ombre.matrixAutoUpdate = false; A.ombre.renderOrder = 1; groupe.add(A.ombre);
   const S = new Matrix4();
   P.autos.forEach(([x, z, a, t, k, e], i) => {
@@ -100,12 +105,11 @@ export async function creer(ctx) {
   for (const { f, v } of secteurs.values()) for (const [k, m] of [[f, mat.pieces], [v, mat.claires]]) if (k.i.length) { const o = new THREE.Mesh(k.geo(), m); o.matrixAutoUpdate = false; o.receiveShadow = true; o.castShadow = m === mat.pieces; o.userData.ombre = 'proche'; if (m === mat.claires) o.renderOrder = 2; groupe.add(o); fixes.push(o); }
   remplir();
 
-  return {
-    reglages,
-    maj() {
-      camera.getWorldDirection(dir); const a = Math.atan2(dir.x, dir.z), p = camera.position; let da = Math.abs(a - vu.a); if (da > Math.PI) da = 2 * Math.PI - da;
-      if (da < .09 && Math.abs(dir.y - vu.p) < .15 && Math.hypot(p.x - vu.x, p.z - vu.z) < 1.2) return; vu.a = a; vu.p = dir.y; vu.x = p.x; vu.z = p.z; remplir();
-      for (const o of fixes) { const s = o.geometry.boundingSphere; o.visible = Math.hypot(s.center.x - p.x, s.center.z - p.z) < reglages.portee * .8 + s.radius; }
-    },
-  };
+  function suivre() { // appelé aussi juste avant le rendu : le joueur bouge la caméra après ce module
+    camera.getWorldDirection(dir); const a = Math.atan2(dir.x, dir.z), p = camera.position; let da = Math.abs(a - vu.a); if (da > Math.PI) da = 2 * Math.PI - da;
+    if (da < .09 && Math.abs(dir.y - vu.p) < .15 && Math.hypot(p.x - vu.x, p.z - vu.z) < 1.2) return; vu.a = a; vu.p = dir.y; vu.x = p.x; vu.z = p.z; remplir();
+    for (const o of fixes) { const s = o.geometry.boundingSphere; o.visible = Math.hypot(s.center.x - p.x, s.center.z - p.z) < reglages.portee * .8 + s.radius; }
+  }
+  const avant = scene.onBeforeRender; scene.onBeforeRender = function (...r) { suivre(); avant.apply(this, r); };
+  return { reglages, maj: suivre };
 }

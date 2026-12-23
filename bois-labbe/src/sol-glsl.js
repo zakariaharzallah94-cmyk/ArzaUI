@@ -81,7 +81,7 @@ vec3 solC, solNor = normalize(vSolN); float solR, solEau = 0.;
   solEau = smoothstep(.68, .75, e - (c.a - .5) * .16) * plat * dur; float film = smoothstep(.44, .62, e - (c.a - .5) * .7) * dur;
   vec2 pt = vec2(0.), pq; float fd = hum.g * (sol ? .80 : .55); vec4 fe = vec4(0.);
   if (fd > .015 && raide < .5) { fd *= .35 + 1.3 * solBruit(p * .5 + 11.); fe = solFeuilles(p, fd * .62, .27, 1., pt); vec4 f2 = solFeuilles(p + 13.7, fd * .5, .19, 5., pq); if (f2.a > fe.a) { fe = f2; pt = pq; } fe.a *= mix(.75, 1., pres); }
-  c.rgb *= mix(vec3(1.), mix(vec3(.72), vec3(.66, .67, .72), dur), mou); solR = mix(solR, max(.30, solR * .62), mou * .8); solR = mix(solR, .30, film * .32); c.rgb *= mix(1., .72, dur);
+  c.rgb *= mix(vec3(1.), mix(vec3(.72), vec3(.66, .67, .72), dur), mou); solR = mix(solR, max(.30, solR * .62), mou * .8); solR = mix(solR, .30, film * .32); c.rgb *= mix(1., .58, dur);
   c.rgb = mix(c.rgb, c.rgb * .42 + vec3(.0015, .002, .003), solEau); solR = mix(solR, .045, solEau);
   c.rgb = mix(c.rgb, fe.rgb * mix(1., .7, solEau), fe.a); solR = mix(solR, .5, fe.a);
   solC = c.rgb * mix(hum.r, 1., .15);

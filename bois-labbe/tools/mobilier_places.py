@@ -22,14 +22,16 @@ def loin(l, x, z, d): return all((o[0] - x) ** 2 + (o[1] - z) ** 2 > d * d for o
 # --- voitures : places tracées, détections de l'orthophoto, files le long des rues
 V = []; T_L = [3.99, 4.32, 4.68, 4.29, 4.33, 4.22, 4.82]; T_P = np.array([.25, .22, .13, .13, .11, .09, .07])
 def boite(v): return cv2.boxPoints(((v[0], v[1]), (T_L[v[3]] + .25, 1.95), v[2])).astype(np.float32)
+def seg(x, z, a, b): a, b = np.array(a, float), np.array(b, float); e = b - a; k = np.clip(((x - a[0]) * e[0] + (z - a[1]) * e[1]) / (e @ e), 0, 1); return np.hypot(x - a[0] - e[0] * k, z - a[1] - e[1] * k)
 def auto(x, z, a, t=None, etat=0, col=None):  # a : cap (degrés, repère x,z) vers l'avant
     if not libre(x, z, 4.6): return False
     t = int(rng.choice(7, p=T_P)) if t is None else t; v = [x, z, a, t]; b = boite(v)
     if any(zone(*p) == 7 for p in b): return False
+    if col is None and (sum(zone(*p) in (0, 2, 4, 5) for p in b) > 2 or any(seg(x, z, i, j) < 4.2 for i, j, _ in g['ZEBRES'])): return False  # ni trottoir, ni îlot, ni passage piéton
     for w in V:
         if (w[0] - x) ** 2 + (w[1] - z) ** 2 < 36 and cv2.intersectConvexConvex(b, boite(w))[0] > .05: return False
     V.append(v); c = int(rng.choice(10, p=[.2, .17, .17, .16, .08, .06, .05, .04, .04, .03])) if col is None else col; r = np.radians(a); O['autos'].append([x, z, yaw(-np.cos(r), -np.sin(r)), t, c, etat]); return True
-for i, u, v, cap, t, c in ((1064, 143, 157, 176, 2, 3), (1064, 312, 160, 20, 6, 0)): auto(*pt(i, u, v), cap - 90, t, 0, c)   # voitures visibles sur la photo du départ
+for i, u, v, cap, t, c in ((1064, 143, 157, 176, 2, 3)  ,): auto(*pt(i, u, v), cap - 90, t, 0, c)   # voiture visible sur la photo du départ
 for r in g['PLACES']:
     a, b, pr, la = np.array(r[0]), np.array(r[1]), r[2], r[3]
     if not pr: continue

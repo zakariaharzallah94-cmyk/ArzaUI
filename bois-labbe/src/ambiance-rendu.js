@@ -95,11 +95,12 @@ void main() { vec2 e = uE; vec3 s = 4. * texture2D(tIn, vUv).rgb; for (int i = -
   const fin = passe({ ...U, tS, tD, tEcl, tProf, uPN, uTx, uT2, uF, uG }, /* glsl */`
 precision highp float; varying vec2 vUv; uniform sampler2D tS, tD, tEcl; uniform vec2 uTx, uT2; uniform vec4 uF; uniform float uG, uAmbJour; ${PROF}
 float bruit(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 lu(vec2 u) { vec3 x = texture2D(tS, u).rgb; return any(isnan(x)) ? vec3(.2, .1, .05) : clamp(x, 0., 48.); } // pas de pixel infini près des lampes
 vec3 courbe(vec3 x) { return clamp(x * (2.32 * x + .10) / (x * (2.26 * x + .62) + .115), 0., 1.); } // filmique, pied adouci
 void main() {
-  vec3 c = texture2D(tS, vUv).rgb;
+  vec3 c = lu(vUv);
 #if NIV > 1
-  vec3 v = .25 * (texture2D(tS, vUv + vec2(uTx.x, 0.)).rgb + texture2D(tS, vUv - vec2(uTx.x, 0.)).rgb + texture2D(tS, vUv + vec2(0., uTx.y)).rgb + texture2D(tS, vUv - vec2(0., uTx.y)).rgb);
+  vec3 v = .25 * (lu(vUv + vec2(uTx.x, 0.)) + lu(vUv - vec2(uTx.x, 0.)) + lu(vUv + vec2(0., uTx.y)) + lu(vUv - vec2(0., uTx.y)));
   vec3 dt = c - v; c = max(c + clamp(dt * .55, -.35 * (v + .01), .35 * (v + .01)), 0.);
   // remontée en taille guidée par la profondeur
   float z = prof(vUv), sw = 1e-4; vec4 d = vec4(0.); vec2 b = vUv / uT2 - .5, i0 = floor(b), f = b - i0;

@@ -153,6 +153,9 @@ const INDIRECT = /* glsl */`
   o *= smoothstep(.05, .35, dot(r, ambNor));
   vec3 mur = vec3(.013, .015, .034) + textureLod(uAmbLum, ambUv(ambPos.xz + r.xz * 8.), 2.5).rgb * .035 * uAmbLampe;
   radiance = mix(radiance, mur + radiance * .12, o) * mix(1., ambAo, .55);
+#ifdef STANDARD
+  radiance *= mix(1., .22, smoothstep(.82, .97, ambNor.y) * smoothstep(.14, .30, material.roughness)); // sol rugueux : pas de voile clair au ras du sol
+#endif
 }
 #endif
 `;
@@ -179,7 +182,7 @@ export function creerBrancher(q) {
     m.onBeforeCompile = function (s, r) {
       avant.call(this, s, r); Object.assign(s.uniforms, U);
       let f = s.fragmentShader, v = s.vertexShader; const def = `#define AMB_QUALITE ${qual}\n${feuille ? '#define AMB_FEUILLE\n' : ''}`;
-      const brume = (p, dehors) => `#include <opaque_fragment>\n gl_FragColor.rgb = ambBrume(gl_FragColor.rgb, ${p}, cameraPosition, ${dehors}, ${add ? '1.' : '0.'});`;
+      const brume = (p, dehors) => `#include <opaque_fragment>\n gl_FragColor.rgb = ambBrume(gl_FragColor.rgb, ${p}, cameraPosition, ${dehors}, ${add ? '1.' : '0.'}); gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(48.));`;
       if (lit) {
         f = f.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + COMMUN + OMBRES + PARTIE_LUMIERE);
         f = f.replace('#include <lights_fragment_begin>', DEBUT_LUMIERES).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n' + INDIRECT);
