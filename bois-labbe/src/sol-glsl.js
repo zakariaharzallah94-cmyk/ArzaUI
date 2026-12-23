@@ -48,7 +48,7 @@ vec3 solC, solNor = normalize(vSolN); float solR, solEau = 0.;
   vec2 p = vSolP.xz, uvM = (p + 700.) / 1400.; vec3 P1 = texture2D(uSolP1, solUv(p)).rgb, P2 = texture2D(uSolP2, solUv(p)).rgb, teinte = texture2D(uSolT, uvM).rgb * 2., hum = texture2D(uSolH, uvM).rgb;
   float loin = length(vSolP - cameraPosition), pres = smoothstep(70., 25., loin), g1 = solFbm(p * .42), g2 = solBruit(p * 1.9), g3 = solBruit(p * .07);
   vec4 c, c2; vec3 n, n2; float mt = vSolM.x, dur = 1., mousse = 0.; bool sol = mt < .5;
-  float raide = smoothstep(.74, .6, vSolN.y); const vec3 RB = vec3(2.05, .80, .72), RP = vec3(.86, .35, .33);
+  float raide = smoothstep(.74, .6, vSolN.y); const vec3 RB = vec3(1.30, .50, .44), RP = vec3(.86, .35, .33);
   if (sol) {
     float ro = P1.r, pa = P1.g, be = P1.b, he = P2.r, te = P2.g, nat = (g2 - .5) * .34 + (g1 - .5) * .3;
     he += nat * smoothstep(0., .3, he) * smoothstep(1., .7, he); te += nat * smoothstep(0., .3, te) * smoothstep(1., .7, te);
@@ -78,10 +78,10 @@ vec3 solC, solNor = normalize(vSolN); float solR, solEau = 0.;
   c.rgb = mix(c.rgb, vec3(.035, .062, .018) * (.6 + g2), mousse * .85); solR = mix(n.z, .95, mousse);
   // eau : creux du relief, caniveaux, flaques
   float e = hum.b * (mt > 2.5 && mt < 3.5 ? 1.25 : 1.) + (g1 - .5) * .85, plat = smoothstep(.988, .996, vSolN.y) * (mt > 1.5 && mt < 2.5 ? 0. : 1.) * step(mt, 3.5), mou = smoothstep(.18, .52, e);
-  solEau = smoothstep(.62, .68, e - (c.a - .5) * .16) * plat * dur; float film = smoothstep(.44, .62, e - (c.a - .5) * .7) * dur;
+  solEau = smoothstep(.68, .75, e - (c.a - .5) * .16) * plat * dur; float film = smoothstep(.44, .62, e - (c.a - .5) * .7) * dur;
   vec2 pt = vec2(0.), pq; float fd = hum.g * (sol ? .80 : .55); vec4 fe = vec4(0.);
   if (fd > .015 && raide < .5) { fd *= .35 + 1.3 * solBruit(p * .5 + 11.); fe = solFeuilles(p, fd * .62, .27, 1., pt); vec4 f2 = solFeuilles(p + 13.7, fd * .5, .19, 5., pq); if (f2.a > fe.a) { fe = f2; pt = pq; } fe.a *= mix(.75, 1., pres); }
-  c.rgb *= mix(vec3(1.), mix(vec3(.72), vec3(.66, .67, .72), dur), mou); solR = mix(solR, max(.30, solR * .62), mou * .8); solR = mix(solR, .22, film * .7);
+  c.rgb *= mix(vec3(1.), mix(vec3(.72), vec3(.66, .67, .72), dur), mou); solR = mix(solR, max(.30, solR * .62), mou * .8); solR = mix(solR, .30, film * .32); c.rgb *= mix(1., .72, dur);
   c.rgb = mix(c.rgb, c.rgb * .42 + vec3(.0015, .002, .003), solEau); solR = mix(solR, .045, solEau);
   c.rgb = mix(c.rgb, fe.rgb * mix(1., .7, solEau), fe.a); solR = mix(solR, .5, fe.a);
   solC = c.rgb * mix(hum.r, 1., .15);
