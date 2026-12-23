@@ -15,7 +15,7 @@ const V = {
 };
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
-  for (const [n, c] of Object.entries(V)) { await p.setContent(`<style>*{margin:0;display:block}</style>${logo(c)}`); await p.screenshot({ path: `${__dirname}/aplomb-profil-${n}.png` }); }
+  for (const [n, c] of Object.entries(V)) { await p.setContent(`<style>body{margin:0}svg{display:block}</style>${logo(c)}`); await p.screenshot({ path: `${__dirname}/aplomb-profil-${n}.png` }); }
   const im = (n, t) => `<span style="display:inline-block;width:${t}px;height:${t}px;border-radius:50%;overflow:hidden;margin:18px"><svg width="${t}" height="${t}" viewBox="0 0 1080 1080">${logo(V[n]).replace(/^<svg[^>]*>|<\/svg>$/g, '').replaceAll('"f"', `"f${n}${t}"`).replaceAll('#f)', `#f${n}${t})`)}</svg></span>`;
   await p.setViewportSize({ width: 1000, height: 620 }); await p.setContent(`<body style="margin:0;background:#fff">${['vert', 'jaune'].map((n) => `<div style="background:${n === 'vert' ? '#fff' : '#121212'};height:310px;display:flex;align-items:center">${[260, 150, 96, 56, 32].map((t) => im(n, t)).join('')}</div>`).join('')}`); await p.screenshot({ path: '/tmp/claude-0/s/901197260382/scratchpad/logo.png' });
   await b.close();
