@@ -1,0 +1,77 @@
+{
+ "duree": 2486,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "J'ai encore perdu un client.",
+   "a": 24,
+   "b": 84
+  },
+  {
+   "qui": "B",
+   "texte": "Sérieux ? Qu'est-ce qui s'est passé ?",
+   "a": 111,
+   "b": 199
+  },
+  {
+   "qui": "A",
+   "texte": "Elle attendait mon devis depuis lundi. J'ai pas eu le temps.",
+   "a": 211,
+   "b": 392
+  },
+  {
+   "qui": "B",
+   "texte": "Et là… elle a pris quelqu'un d'autre.",
+   "a": 422,
+   "b": 517
+  },
+  {
+   "qui": "A",
+   "texte": "Ben ouais… Le soir, je rentre, je suis crevé. J'allume même pas l'ordi.",
+   "a": 547,
+   "b": 778
+  },
+  {
+   "qui": "B",
+   "texte": "Moi, j'utilise Aplomb. Tu lui dis ton chantier, il te fait le devis.",
+   "a": 826,
+   "b": 1008
+  },
+  {
+   "qui": "A",
+   "texte": "Euh… repeindre le salon, quarante mètres carrés de murs, et le plafond.",
+   "a": 1032,
+   "b": 1261
+  },
+  {
+   "qui": "A",
+   "texte": "Attends… il est déjà fait, là ?",
+   "a": 1363,
+   "b": 1475
+  },
+  {
+   "qui": "B",
+   "texte": "Avec tes prix. Tu l'envoies tout de suite, et ton client signe avec le doigt.",
+   "a": 1505,
+   "b": 1710
+  },
+  {
+   "qui": "A",
+   "texte": "Et moi qui faisais ça le dimanche…",
+   "a": 1818,
+   "b": 1945
+  },
+  {
+   "qui": "B",
+   "texte": "Allez, la prochaine, tu la perds pas.",
+   "a": 1969,
+   "b": 2103
+  },
+  {
+   "qui": "B",
+   "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
+   "a": 2163,
+   "b": 2354
+  }
+ ]
+}

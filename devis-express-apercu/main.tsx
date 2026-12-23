@@ -49,6 +49,14 @@ function lignesDemo(metier: string, description: string, local: string): LigneSa
       l("Dépose et évacuation de l'ancien appareil", 1, "forfait", 45),
       l("Déplacement", 1, "forfait", 35),
     ];
+  if (/repeindre|peinture/i.test(description) && /plafond/i.test(description))
+    return [
+      l("Protection des sols et des meubles", 1, "forfait", 80),
+      l("Préparation des murs : rebouchage, ponçage", 40, "m²", 7),
+      l("Peinture des murs, deux couches", 40, "m²", 14),
+      l("Peinture du plafond, deux couches", 20, "m²", 16),
+      l("Déplacement", 1, "forfait", 35),
+    ];
   if (/tableau/i.test(description) && /prise/i.test(description))
     return [
       l("Prises de courant 16 A encastrées", 3, "u", 42),

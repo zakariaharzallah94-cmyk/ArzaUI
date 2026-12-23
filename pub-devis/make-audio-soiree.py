@@ -1,5 +1,5 @@
 # Son d'une pub « deux artisans » : dialogue (dialogue.py) + bruitages, sans musique, -14 LUFS.
-# Usage : python make-audio-soiree.py [soiree | camion]
+# Usage : python make-audio-soiree.py [soiree | camion | peintre]
 import subprocess, sys
 import numpy as np
 import soundfile as sf
@@ -93,6 +93,16 @@ if NOM == 'camion':  # rue de jour derrière les vitres : rumeur grave, voitures
     poser(note(1319, 0.2), 4, 0.12); poser(gratte(0.75), rond, 0.55); poser(choc(), rond + 48, 0.35)
     poser(souffle(0.4, 200, 1200), P['plans'][1]['a'] - 10, 0.22); poser(souffle(0.4, 200, 1200), L[3]['a'] - 8, 0.2)
     poser(gratte(0.12), P['plans'][2]['a'] + 2, 0.4); poser(clic(0.05, 1300), P['plans'][2]['a'] + 16, 0.7); poser(choc(), quand(4, 'il est pour') + 4, 0.4)
+elif NOM == 'peintre':  # salon vide le jour, puis la nuit : souffle de pièce, tic-tac le soir, un son par message
+    piste += lisse * sosfilt(butter(2, [70, 520], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.018
+    message = lambda i, g=0.3: (poser(note(988, 0.16), i, g), poser(note(1319, 0.32), i + 6, g), poser(vibre(0.2), i, g * 0.8))
+    poser(souffle(1.1, 160, 900), 6, 0.2); message(14, 0.24)
+    A2 = P['plans'][1]['a']; poser(souffle(0.35, 200, 1500), A2 - 10, 0.25); poser(pop(620), A2 + 8, 0.3); poser(pop(760), A2 + 30, 0.25)
+    message(quand(2, "J'ai pas") - 6, 0.26); message(L[3]['a'] - 2, 0.34); poser(choc(), L[3]['a'] + 6, 0.5)
+    N = P['plans'][2]; poser(souffle(0.6, 900, 140), N['a'] - 14, 0.34); poser(clic(0.05, 1300), N['a'] + 3, 1.0)
+    for k, i in enumerate(range(N['a'] + 40, N['b'], 60)): poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.2)
+    E2 = quand(8, 'Tu l'); poser(souffle(0.45, 500, 4500), E2 + 4, 0.4); message(E2 + 22, 0.24)
+    poser(choc(), quand(4, "J'allume"), 0.32); poser(tinte(), P['fin3d'] + 10, 0.22)
 else:
     # ambiance de nuit : souffle de pièce et tic-tac discret pendant les plans réels
     amb = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.022

@@ -1,0 +1,22 @@
+{
+ "nom": "devis-peintre",
+ "sortie": "peintre",
+ "vitesse": {"A": 0.99, "B": 1.03},
+ "pause": 0.2,
+ "debut": 0.4,
+ "fin": 2.0,
+ "lignes": [
+  ["A", "J'ai encore perdu un client.", 0.25],
+  ["B", "Sérieux ? Qu'est-ce qui s'est passé ?"],
+  ["A", "Elle attendait mon devis depuis lundi. J'ai pas eu le temps.", 0.3],
+  ["B", "Et là… elle a pris quelqu'un d'autre.", 0.3],
+  ["A", "Ben ouais… Le soir, je rentre, je suis crevé. J'allume même pas l'ordi.", 0.6],
+  ["B", "Moi, j'utilise Aplomb. Tu lui dis ton chantier, il te fait le devis.", 0.2],
+  ["A", "Euh… repeindre le salon, quarante mètres carrés de murs, et le plafond.", 1.5],
+  ["A", "Attends… il est déjà fait, là ?", 0.3],
+  ["B", "Avec tes prix. Tu l'envoies tout de suite, et ton client signe avec le doigt.", 1.6],
+  ["A", "Et moi qui faisais ça le dimanche…", 0.2],
+  ["B", "Allez, la prochaine, tu la perds pas.", 0.8],
+  ["B", "Aplomb. Quatorze jours gratuits, sans carte bancaire."]
+ ]
+}

@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Html5Audio as Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
 import { E, lerp, spr } from './lib';
 import { Reveal } from './ui';
-import { Grain, K, POLICES, euros, ombre } from './Pub';
+import { Grain, K as K0, POLICES, euros, ombre } from './Pub';
+
+// Couleurs du site depuis le 22/12 : vert sapin et jaune chantier.
+const K = { ...K0, encre: '#12211c', bleu: '#0f4c3a', nuit: '#0a3226', jaune: '#ffc53d' };
 
 
 // Modèle « deux artisans au téléphone » : plans 3D réalistes, puis téléphone 3D avec les vrais écrans, puis carton. Une histoire = un jeu de réglages.
@@ -22,15 +25,16 @@ export type Reglages = {
   haut: number; // hauteur de document.png (px)
   signature: number; // haut de la zone signée dans document.png (px)
   dySigne?: number; // décalage de l'écran de signature par rapport à la pub du 21/12 (px de l'app)
+  cadrage?: 'bas'; // téléphone filmé autrement : il entre par la gauche et se voit d'en bas
   vedette?: number; // ligne du devis entourée pendant la réplique 7
 };
 
 export const Logo: React.FC<{ t: number; inv?: boolean }> = ({ t, inv }) => (
   <svg width={t} height={t} viewBox="0 0 28 28">
-    <rect x="1" y="1" width="26" height="26" rx="7.5" fill={inv ? '#fff' : K.bleu} />
-    <path d="M14 1v9" stroke={inv ? K.bleu : '#fff'} strokeWidth="1.8" />
-    <path d="M10.6 9.4h6.8l1.8 4.2L14 23.4l-5.2-9.8z" fill={inv ? K.bleu : '#fff'} />
-    <path d="M14 9.4h3.4l1.8 4.2L14 23.4z" fill={inv ? '#172f8a' : '#c9d3f5'} />
+    <rect x="1" y="1" width="26" height="26" rx="7.5" fill={inv ? K.jaune : K.bleu} />
+    <path d="M14 1v9" stroke={inv ? K.nuit : '#fff'} strokeWidth="1.8" />
+    <path d="M10.6 9.4h6.8l1.8 4.2L14 23.4l-5.2-9.8z" fill={inv ? K.bleu : K.jaune} />
+    <path d="M14 9.4h3.4l1.8 4.2L14 23.4z" fill={inv ? K.nuit : '#e09f12'} />
   </svg>
 );
 
@@ -93,7 +97,7 @@ const Tel3D: React.FC<{ cam: number[]; ecran: React.ReactNode; dessus?: React.Re
 
 // Morceau de l'écran réel qui se détache du téléphone.
 const Leve: React.FC<{ src: string; x: number; y: number; w: number; h: number; z: number; dy?: number; r?: number }> = ({ src, x, y, w, h, z, dy = 0, r = 26 }) => (
-  <div style={{ position: 'absolute', left: x * Q, top: y * Q, width: w * Q, height: h * Q, borderRadius: r, overflow: 'hidden', transform: `translateZ(${z}px)`, boxShadow: `0 ${z * 0.5}px ${z}px rgba(20,34,90,${Math.min(0.35, z / 200)})`, background: '#fff' }}>
+  <div style={{ position: 'absolute', left: x * Q, top: y * Q, width: w * Q, height: h * Q, borderRadius: r, overflow: 'hidden', transform: `translateZ(${z}px)`, boxShadow: `0 ${z * 0.5}px ${z}px rgba(10,50,38,${Math.min(0.35, z / 200)})`, background: '#fff' }}>
     <Img src={img(src)} style={{ position: 'absolute', left: -x * Q, top: -(y + dy) * Q, width: W }} />
   </div>
 );
@@ -140,7 +144,21 @@ const Telephone: React.FC = () => {
   const ouvre = quand(5, 'Aplomb') - 6, dicte = L[6].a - 8, chiffre = L[6].b + 44, calcul = chiffre + 5, doc = calcul + 34;
   const retour = quand(8, 'ton client') - 14, signer = quand(8, 'signe') - 4, valide = L[8].b + 8, sort = valide + 14;
   // cam : x, y, échelle, point visé (px de l'app), rotations
-  const cam = cles(f, [
+  const cam = cles(f, c.cadrage === 'bas' ? [
+    [T0 - 16, -420, 1180, 0.94, 195, 422, 12, 78, -9],
+    [T0 + 34, 540, 1240, 0.98, 195, 422, 8, 20, -2],
+    [quand(5, 'Tu lui dis'), 540, 1250, 1, 195, 422, 6, 13, -1],
+    [dicte - 6, 525, 1130, 1.38, 205, 235, 30, -10, 3],
+    [L[6].b + 8, 535, 1120, 1.36, 190, 250, 24, 11, -3],
+    [chiffre - 2, 540, 1120, 1.3, 195, 404, 10, -14, 2],
+    [doc, 540, 1180, 1.02, 195, 430, 16, -8, 1],
+    [doc + 34, 540, 2040, 0.84, 195, 400, 60, 0, 0],
+    [retour, 540, 2080, 0.84, 195, 400, 60, 0, 0],
+    [retour + 34, 540, 1230, 1, 195, 486, 30, 9, -3],
+    [valide, 540, 1230, 1.1, 195, 500, 15, -9, 1],
+    [sort + 6, 540, 1240, 1.04, 195, 486, 12, -4, 0],
+    [sort + 38, 540, 2700, 0.8, 195, 400, 55, 0, 0],
+  ] : [
     [T0, 540, 2500, 1, 195, 422, 62, -28, 8],
     [T0 + 44, 540, 1240, 0.98, 195, 422, 14, -20, 3],
     [quand(5, 'Tu lui dis'), 540, 1250, 1, 195, 422, 9, -13, 2],
@@ -190,12 +208,13 @@ const Telephone: React.FC = () => {
   else ecran = <Img src={img(pas > 0 ? 'sign10' : 'sign0')} style={plein} />;
 
   const montre = f >= doc && f < retour + 30, montre2 = f >= sort;
-  const pose1 = cles(f, [[doc, 1900, 0.42, 58, 0], [doc + 34, 440, 1, 13, -9], [L[7].b, 415, 1.03, 10, -4], [quand(8, 'Avec') + 30, 385, 1.08, 8, 5], [retour, 375, 1.08, 8, 5], [retour + 26, -1700, 1, 0, 20]]);
+  const pose1 = cles(f, c.cadrage === 'bas' ? [[doc, 1900, 0.42, 66, 0], [doc + 34, 440, 1, 15, 10], [L[7].b, 415, 1.03, 10, 5], [quand(8, 'Avec') + 30, 385, 1.08, 8, -5], [quand(8, 'Tu l') + 4, 375, 1.08, 8, -4], [quand(8, 'Tu l') + 40, -1750, 0.5, -48, 0], [retour + 60, -1800, 0.5, -48, 0]] : [[doc, 1900, 0.42, 58, 0], [doc + 34, 440, 1, 13, -9], [L[7].b, 415, 1.03, 10, -4], [quand(8, 'Avec') + 30, 385, 1.08, 8, 5], [retour, 375, 1.08, 8, 5], [retour + 26, -1700, 1, 0, 20]]);
   const pose2 = cles(f, [[sort, 1900, 0.5, 55, 0], [sort + 34, 130, 0.96, 10, -7], [T1, 90, 1, 7, -2]]);
   const [dy, ds, drx, dry] = montre2 ? pose2 : pose1;
-  const compte = lerp(f, L[7].a, L[7].a + 40, 0, c.total, E.out), tot = spr(f, L[7].a - 4, { damping: 13 }) * (1 - lerp(f, retour - 6, retour + 8, 0, 1));
+  const bas = c.cadrage === 'bas', envoi = bas ? quand(8, 'Tu l') + 6 : retour, message = bas ? spr(f, envoi + 14, { damping: 13 }) * (1 - lerp(f, retour + 6, retour + 20, 0, 1, E.in)) : 0;
+  const compte = lerp(f, L[7].a, L[7].a + 40, 0, c.total, E.out), tot = spr(f, L[7].a - 4, { damping: 13 }) * (1 - lerp(f, envoi - 6, envoi + 8, 0, 1));
   const vedette = c.vedette === undefined ? 0 : lerp(f, L[7].b - 34, L[7].b - 22, 0, 1, E.out) * (1 - lerp(f, L[8].a - 2, L[8].a + 8, 0, 1));
-  const prix = f >= L[8].a && f < retour + 6 ? lerp(f, L[8].a, L[8].a + 10, 0, 1) * (1 - lerp(f, retour - 6, retour + 4, 0, 1)) : 0;
+  const prix = f >= L[8].a && f < envoi + 6 ? lerp(f, L[8].a, L[8].a + 10, 0, 1) * (1 - lerp(f, envoi - 6, envoi + 4, 0, 1)) : 0;
   return (
     <AbsoluteFill style={{ background: '#05070d', perspective: 2100, perspectiveOrigin: '540px 900px', overflow: 'hidden' }}>
       <Img src={staticFile(`${c.plans}/fond.jpg`)} style={{ position: 'absolute', left: -60, top: -60, width: 1200, transform: `scale(${lerp(f, T0, T1, 1, 1.09, E.lin)}) translateX(${lerp(f, T0, T1, 14, -14, E.lin)}px)`, filter: `brightness(${c.fondLum ?? 0.72}) saturate(1.1)` }} />
@@ -227,13 +246,23 @@ const Telephone: React.FC = () => {
         <div style={{ position: 'absolute', left: 90, top: 0, width: DW, height: DH, transformOrigin: '50% 500px', transform: `translateY(${dy}px) rotateX(${drx}deg) rotateY(${dry}deg) scale(${ds})` }}>
           <Papier f={f} lignes={montre2 ? 0 : doc + 16} total={montre2 ? 0 : L[7].a} signe={montre2 ? 0 : 1e6} tampon={sort + 24} />
           {vedette > 0 && <div style={{ position: 'absolute', left: 48, width: DW - 96, top: (c.rangs[c.vedette ?? 0][0] - 6) * DQ, height: (c.rangs[c.vedette ?? 0][1] - c.rangs[c.vedette ?? 0][0] + 12) * DQ, border: `6px solid ${K.vert}`, borderRadius: 18, background: 'rgba(26,155,91,0.10)', opacity: vedette, transform: `scale(${1.12 - 0.12 * vedette})` }} />}
-          {prix > 0 && <div style={{ position: 'absolute', left: 604, top: (c.rangs[0][0] - 5) * DQ, width: 256, height: (c.rangs[c.rangs.length - 1][1] - c.rangs[0][0] + 10) * DQ, border: `7px solid ${K.bleu}`, borderRadius: 22, background: 'rgba(36,70,196,0.08)', opacity: prix, transform: `scale(${1.25 - 0.25 * prix})` }} />}
+          {prix > 0 && <div style={{ position: 'absolute', left: 604, top: (c.rangs[0][0] - 5) * DQ, width: 256, height: (c.rangs[c.rangs.length - 1][1] - c.rangs[0][0] + 10) * DQ, border: `7px solid ${K.bleu}`, borderRadius: 22, background: 'rgba(15,76,58,0.08)', opacity: prix, transform: `scale(${1.25 - 0.25 * prix})` }} />}
         </div>
       )}
       {f >= L[7].a - 4 && tot > 0.01 && (
-        <div style={{ position: 'absolute', left: 110, top: 1290, width: 860, boxSizing: 'border-box', background: K.bleu, color: '#fff', borderRadius: 40, padding: '26px 48px 30px', fontFamily: 'Outfit', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', opacity: Math.min(1, tot), transform: `translateY(${(1 - tot) * 120}px) rotateX(${8 - 8 * tot}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: 40, fontWeight: 700, opacity: 0.85, lineHeight: 1.15 }}>Total<br />TTC</div>
+        <div style={{ position: 'absolute', left: 110, top: 1290, width: 860, boxSizing: 'border-box', background: K.bleu, color: K.jaune, borderRadius: 40, padding: '26px 48px 30px', fontFamily: 'Outfit', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', opacity: Math.min(1, tot), transform: `translateY(${(1 - tot) * 120}px) rotateX(${8 - 8 * tot}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ fontSize: 40, fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>Total<br />TTC</div>
           <div style={{ fontSize: 124, fontWeight: 900, letterSpacing: -4, lineHeight: 1 }}>{euros(compte)}</div>
+        </div>
+      )}
+      {message > 0.01 && (
+        <div style={{ position: 'absolute', left: 170, top: 860, width: 800, boxSizing: 'border-box', background: K.bleu, borderRadius: '56px 56px 14px 56px', padding: '40px 44px 34px', fontFamily: 'Outfit', color: '#fff', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', opacity: Math.min(1, message), transform: `translateY(${(1 - message) * 260}px) rotateX(${(1 - message) * 40}deg) scale(${0.8 + 0.2 * message})`, transformOrigin: 'right bottom' }}>
+          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.15 }}>Bonjour, voici votre devis !</div>
+          <div style={{ marginTop: 28, background: '#fff', borderRadius: 30, padding: '26px 30px', display: 'flex', alignItems: 'center', gap: 28, color: K.encre }}>
+            <div style={{ width: 96, height: 116, borderRadius: 16, background: '#e4f0ea', color: K.bleu, fontWeight: 900, fontSize: 34, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>PDF</div>
+            <div><div style={{ fontSize: 46, fontWeight: 900 }}>Devis salon</div><div style={{ fontSize: 36, fontWeight: 700, color: '#586660' }}>{euros(c.total)}</div></div>
+          </div>
+          <div style={{ marginTop: 20, textAlign: 'right', fontSize: 34, fontWeight: 700, opacity: 0.8 }}>12:37 ✓✓</div>
         </div>
       )}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 100%)' }} />
@@ -247,20 +276,21 @@ const Carton: React.FC = () => {
   const cta = spr(f, L[11].b - FIN - 6, { damping: 10 }), pulse = 1 + 0.03 * Math.sin(Math.max(0, f - (L[11].b - FIN) - 20) * 0.2);
   const rot = Math.sin(f * 0.02) * 4;
   return (
-    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 38%, #3E63EA 0%, #2446C4 46%, #14297E 100%)', perspective: 2100, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 36%, #1c7256 0%, #0f4c3a 48%, #062019 100%)', perspective: 2100, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: 235, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 28, fontFamily: 'Outfit', fontWeight: 900, fontSize: 128, color: '#fff', letterSpacing: -4, opacity: Math.min(1, logo), transform: `translateY(${lerp(f, jours - 12, jours + 8, 220, 0, E.inOut)}px) scale(${(0.7 + 0.3 * logo) * lerp(f, jours - 12, jours + 8, 1.25, 0.82, E.inOut)})` }}>
         <Logo t={138} inv />Aplomb
       </div>
       <div style={{ position: 'absolute', top: 410, left: 40, right: 40, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 142, lineHeight: 0.98, letterSpacing: -5, color: '#fff' }}>
         <div><Reveal f={f} at={jours}>14 jours</Reveal></div>
-        <div><Reveal f={f} at={jours + 7}><span style={{ color: '#BFD0FF' }}>gratuits</span></Reveal></div>
+        <div><Reveal f={f} at={jours + 7}><span style={{ color: K.jaune }}>gratuits</span></Reveal></div>
       </div>
       <div style={{ position: 'absolute', left: 230, top: 730, width: 620, height: 104, borderRadius: 52, background: '#fff', color: K.bleu, fontFamily: 'Outfit', fontWeight: 800, fontSize: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: Math.min(1, carte), transform: `scale(${0.6 + 0.4 * carte})` }}>sans carte bancaire</div>
       <div style={{ position: 'absolute', left: 60, top: 900, width: DW, height: DH, transformOrigin: '50% 30%', transform: `translate(${-90}px, ${tel * 1300}px) rotateX(16deg) rotateY(${16 + rot}deg) rotateZ(-7deg) scale(0.66)` }}>
         <Papier f={f + 1000} lignes={0} total={0} signe={0} tampon={0} />
       </div>
       <Tel3D cam={[715, 1500 + tel * 1500, 0.86, 195, 422, 12, -20 + rot, 5]} ecran={<Img src={img('ecoute5')} style={{ position: 'absolute', left: 0, top: 0, width: W }} />} />
-      <div style={{ position: 'absolute', left: 130, top: 1370, width: 820, height: 136, borderRadius: 68, background: K.encre, color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 45, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 30px 70px rgba(0,0,0,0.5)', opacity: Math.min(1, cta), transform: `scale(${(0.6 + 0.4 * cta) * pulse})` }}>Essaie gratuitement 👉 lien en bio</div>
+      <div style={{ position: 'absolute', left: 130, top: 1370, width: 820, height: 136, borderRadius: 68, background: K.jaune, color: K.encre, fontFamily: 'Outfit', fontWeight: 900, fontSize: 45, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 30px 70px rgba(0,0,0,0.5)', opacity: Math.min(1, cta), transform: `scale(${(0.6 + 0.4 * cta) * pulse})` }}>Essaie gratuitement, lien en bio</div>
+      <div style={{ position: 'absolute', left: 240, top: 1530, width: 600, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 42, color: '#fff', background: 'rgba(6,32,25,0.88)', borderRadius: 30, padding: '10px 0 14px', opacity: Math.min(1, cta) }}>aplombdevis.vercel.app</div>
       <AbsoluteFill style={{ background: '#05070d', opacity: lerp(f, 0, Math.min(12, a), 1, 0) }} />
     </AbsoluteFill>
   );
