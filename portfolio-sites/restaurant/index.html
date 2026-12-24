@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quattro Piatti, trattoria</title>
+<meta name="claude:search" content="Site vitrine d'une trattoria qui ne sert que quatre plats de pâtes. Une roue d'assiettes tourne au doigt et change la couleur de toute la page. Carte, salle, horaires et choix d'une table. Site de démonstration, restaurant inventé.">
+<meta name="description" content="Quattro Piatti, trattoria à Nantes : quatre pâtes fraîches, faites le matin. Carte, horaires et réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tomate:#d1310f;--olive:#1f4d33;--beurre:#f6c01e;--faience:#1b3c9e;--creme:#ffeec2;--encre:#2a1206;--c:var(--tomate);--t:var(--creme)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--encre);color:var(--encre);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2,h3,.logo,.nom{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px)}
+a{color:inherit}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s}
+.bt:active{transform:scale(.96)}
+
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:28px;padding:14px clamp(16px,3.4vw,52px);color:var(--t);transition:color .5s,background .4s}
+header.colle{background:var(--encre);color:var(--creme)}
+.logo{display:flex;align-items:center;gap:11px;font-size:23px;text-decoration:none;min-height:44px;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+header a:not(.logo){text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+header .bt{margin-left:auto;min-height:44px;padding:0 20px;background:var(--t);color:var(--c)}
+header.colle .bt{background:var(--beurre);color:var(--encre)}
+
+#scene{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--c);color:var(--t);transition:color .5s;touch-action:pan-y;user-select:none;cursor:grab}
+#scene.tient{cursor:grabbing}
+#onde{position:absolute;inset:0;clip-path:circle(0 at 70% 52%)}
+.plat{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);will-change:transform;pointer-events:none}
+.plat::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 5vmin 9vmin rgba(30,8,0,.42),0 1.4vmin 2.4vmin rgba(30,8,0,.35)}
+.plat img{position:absolute;inset:-21%;width:142%;max-width:none;will-change:transform}
+.dit{position:absolute;left:clamp(16px,3.4vw,52px);top:0;bottom:0;width:min(47vw,760px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.dit>*{pointer-events:auto}
+.nom{font-size:clamp(52px,8.1vw,148px);line-height:.92;letter-spacing:-.015em}
+.nom span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.nom i{display:block;font-style:normal}
+.quoi{margin-top:22px;font-size:clamp(17px,1.5vw,21px);max-width:25em}
+.fait{display:flex;align-items:center;gap:20px;margin-top:28px}
+.fait .bt{background:var(--t);color:var(--c)}
+.prix{font:400 clamp(26px,2.4vw,36px)/1 Caprasimo,Georgia,serif}
+.pied{position:absolute;left:clamp(16px,3.4vw,52px);right:clamp(16px,3.4vw,52px);bottom:26px;display:flex;align-items:center;gap:18px;pointer-events:none}
+.dit h1{font:600 clamp(16px,1.4vw,20px)/1.35 Figtree,sans-serif;margin-bottom:18px}
+.pied div{display:flex;gap:10px;pointer-events:auto}
+.fl{width:52px;height:52px;border-radius:50%;border:2px solid currentColor;background:none;cursor:pointer;display:grid;place-items:center}
+.fl svg{width:20px;height:20px}
+.fl:hover{background:var(--t);color:var(--c)}
+
+.carreaux{height:clamp(96px,13.4vw,192px);background-color:#fff;background-size:clamp(48px,6.7vw,96px)}
+
+.matin{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#17130f}
+.matin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.matin::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(16,9,4,.86))}
+.matin div{position:relative;z-index:1;padding:0 clamp(16px,3.4vw,52px) clamp(40px,6vw,80px)}
+.matin p{margin-top:16px;font-size:19px;max-width:30em}
+
+.carte{background:var(--beurre);padding:clamp(64px,9vw,130px) clamp(16px,3.4vw,52px)}
+.carte .g{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.carte .dolce{border-radius:22px;width:100%;aspect-ratio:1;object-fit:cover;margin-top:36px}.carte .dolce+.dolce{margin-top:20px;aspect-ratio:5/4}
+.carte h3{font-size:30px;padding-bottom:12px;border-bottom:3px solid var(--encre)}
+.carte ul+h3{margin-top:46px}
+.carte li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:15px 0;border-bottom:1px solid rgba(42,18,6,.25)}
+.carte li b{font-size:20px;font-weight:700}.carte li em{font-style:normal;grid-column:1}
+.carte li strong{font:400 22px/1.3 Caprasimo,Georgia,serif}
+
+.salle{background:var(--olive);color:var(--creme);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding:clamp(64px,9vw,130px) clamp(16px,3.4vw,52px)}
+.salle h2{grid-column:1/8}.salle p{grid-column:9/13;align-self:end;font-size:18px}
+.salle img{width:100%;object-fit:cover;border-radius:22px;margin-top:24px}
+.salle img:nth-of-type(1){grid-column:1/9;height:clamp(300px,44vw,680px)}
+.salle img:nth-of-type(2){grid-column:9/13;height:clamp(300px,44vw,680px)}
+
+.resa{background:var(--faience);color:#fff;padding:clamp(64px,9vw,130px) clamp(16px,3.4vw,52px)}
+.resa .g{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px)}
+.infos{margin-top:34px;display:grid;gap:22px}
+.infos b{display:block;color:var(--beurre)}
+.etat{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:600}
+.etat::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--beurre)}
+.etat.ferme::before{background:none;border:2px solid #fff}
+form,.recu{background:#fff;color:var(--encre);border-radius:26px;padding:clamp(20px,3vw,40px)}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend,label{font-weight:700;padding:0;margin-bottom:10px;display:block}
+.nb{display:flex;align-items:center;gap:18px}
+.nb output{font:400 40px/1 Caprasimo,Georgia,serif;min-width:1.2em;text-align:center}
+.nb button{width:48px;height:48px;border-radius:50%;border:2px solid var(--encre);background:none;font-size:24px;line-height:1;cursor:pointer}
+.nb button:disabled{opacity:.3}
+.puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.puces label{margin:0;position:relative;font-weight:600}
+.puces input{position:absolute;opacity:0;inset:0}
+.puces span{display:grid;place-content:center;text-align:center;min-height:50px;border:2px solid #d9d3cb;border-radius:14px;line-height:1.2;cursor:pointer}
+.puces input:checked+span{background:var(--faience);border-color:var(--faience);color:#fff}
+.puces input:focus-visible+span{outline:3px solid var(--faience);outline-offset:3px}
+.txt{width:100%;min-height:52px;border:2px solid #d9d3cb;border-radius:14px;padding:0 16px;background:#fff}
+form .bt,.recu .bt{width:100%;background:var(--tomate);color:#fff;font-size:18px;min-height:58px}
+.recu h3{font-size:clamp(30px,4vw,46px);margin-bottom:14px}.recu .bt{margin-top:26px}
+.note{font-size:14px;margin-top:12px;color:#6b5a50}
+
+footer{background:var(--tomate);color:var(--creme);padding:clamp(48px,7vw,90px) clamp(16px,3.4vw,52px) 34px;overflow:hidden}
+footer .grand{font:400 clamp(44px,13.1vw,230px)/.95 Caprasimo,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+footer p{margin-top:34px;font-size:15px;max-width:62em}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ .dit{width:auto;right:16px;top:84px;bottom:auto;justify-content:start}
+ .nom{font-size:clamp(46px,14.4vw,104px)}.quoi{margin-top:12px;font-size:17px}.fait{margin-top:16px}
+ .pied{bottom:18px;justify-content:center}.dit h1{margin-bottom:10px}.fl{background:var(--c)}
+}
+@media (max-width:860px){
+ header nav{display:none}.carte .g,.resa .g{grid-template-columns:minmax(0,1fr)}
+ .carte .dolce{aspect-ratio:4/3}.carte .dolce+.dolce{display:none}
+ .salle h2,.salle p,.salle img:nth-of-type(n){grid-column:1/-1}.salle img:nth-of-type(n){height:auto;aspect-ratio:4/3;margin-top:8px}
+}
+@media (min-width:861px){header nav{display:flex;gap:26px;margin-left:14px}}
+@media (max-height:560px){.nom{font-size:52px}.quoi{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="tete">
+ <a class="logo" href="#scene"><svg viewBox="0 0 30 30" aria-hidden="true" fill="currentColor"><circle cx="7.5" cy="7.5" r="6.5"/><circle cx="22.5" cy="7.5" r="4.6" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="7.5" cy="22.5" r="4.6" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="22.5" cy="22.5" r="6.5"/></svg>Quattro Piatti</a>
+ <nav><a href="#carte">La carte</a><a href="#salle">La salle</a></nav>
+ <a class="bt" href="#table">Réserver</a>
+</header>
+
+<main>
+<section id="scene" aria-roledescription="carrousel" aria-label="Les quatre pâtes">
+ <div id="onde" aria-hidden="true"></div><div id="roue" aria-hidden="true"></div>
+ <div class="dit"><h1>Trattoria. Quatre pâtes, faites le matin.</h1>
+  <div aria-live="polite"><div class="nom" id="nom"></div><p class="quoi" id="quoi"></p></div>
+  <div class="fait"><span class="prix" id="prix"></span><a class="bt" href="#table">Réserver une table</a></div>
+ </div>
+ <div class="pied">
+  <div><button class="fl" id="av" aria-label="Plat précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3.5 6 10l6.500 6.500"/></svg></button><button class="fl" id="ap" aria-label="Plat suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 3.500 14 10l-6.500 6.500"/></svg></button></div>
+ </div>
+</section>
+
+<div class="carreaux" aria-hidden="true"></div>
+
+<section class="matin"><img src="img/machine.webp" alt="Des tagliatelles sortent du laminoir, retenues par une main farinée"><div><h2>Pétries à 7 h, servies à midi</h2><p>Farine de blé dur, œufs, un laminoir. Quand il n’y en a plus, on ferme la cuisine.</p></div></section>
+
+<section class="carte" id="carte"><div class="g">
+ <div><h2>La carte</h2><img class="dolce" src="img/tiramisu.webp" alt="Une part de tiramisù découpée dans le plat"><img class="dolce" src="img/nids.webp" alt="Des nids de tagliatelle fraîches posés sur un linge"></div>
+ <div id="liste"></div>
+</div></section>
+
+<section class="salle" id="salle"><h2>Quarante couverts, une terrasse</h2><p>On garde toujours six places au comptoir pour ceux qui passent sans prévenir.</p><img src="img/salle.webp" alt="La salle du restaurant, le soir, à la lumière des petites lampes"><img src="img/terrasse.webp" alt="La terrasse sous les lanternes, à la tombée de la nuit"></section>
+
+<section class="resa" id="table"><div class="g">
+ <div><h2>Une table&nbsp;?</h2><p class="etat" id="etat"></p>
+  <div class="infos"><p><b>Midi</b>du mardi au samedi, de 12 h à 14 h</p><p><b>Soir</b>du mardi au samedi, de 19 h à 22 h 30</p><p><b>Adresse</b>8, rue du Four, 44000 Nantes</p><p><b>Téléphone</b><a href="tel:+33261914218">02 61 91 42 18</a></p></div></div>
+ <div id="zone">
+ <form id="f">
+  <fieldset><legend>Combien serez-vous&nbsp;?</legend><div class="nb"><button type="button" id="moins" aria-label="Une personne de moins">−</button><output id="n">2</output><button type="button" id="plus" aria-label="Une personne de plus">+</button></div></fieldset>
+  <fieldset><legend>Quel jour&nbsp;?</legend><div class="puces" id="jours"></div></fieldset>
+  <fieldset><legend>À quelle heure&nbsp;?</legend><div class="puces" id="heures"></div></fieldset>
+  <fieldset><label for="qui">Votre nom</label><input class="txt" id="qui" autocomplete="name" required></fieldset>
+  <button class="bt">Demander cette table</button>
+ </form>
+ <div class="recu" id="recu" tabindex="-1" hidden><h3 id="r1"></h3><p id="r2"></p><button class="bt" type="button" id="refaire">Changer</button><p class="note">Site de démonstration : aucune demande n’est envoyée.</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="grand">Quattro Piatti</div><p>Site de démonstration : ce restaurant, son adresse, ses prix et son numéro sont inventés. Photos libres de droits (Unsplash).</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plats=[
+ {k:'pomodoro',n:['Fusilli al','pomodoro'],q:'Tomates cerises, oignon rouge, basilic. Le plus simple, donc le plus surveillé.',p:14,c:'#d1310f',t:'#ffeec2'},
+ {k:'spinaci',n:['Spaghetti','contadina'],q:'Épinards, tomates jaunes et rouges, grands copeaux de pecorino.',p:15,c:'#f6c01e',t:'#2a1206'},
+ {k:'ragu',n:['Spaghetti','al ragù'],q:'Bœuf et porc, cinq heures à petit feu, parmesan râpé au dernier moment.',p:16,c:'#1b3c9e',t:'#ffeec2'},
+ {k:'boscaiola',n:['Tagliatelle','boscaiola'],q:'Saucisse, olives vertes, câpres et tomate. Fraîches du matin.',p:16,c:'#1f4d33',t:'#ffeec2'}];
+const N=8,PAS=360/N,scene=$('scene'),els=[];
+for(let i=0;i<N;i++){const p=plats[i%4],d=document.createElement('div');d.className='plat';d.innerHTML=`<img src="img/${p.k}.webp" alt="" draggable="false">`;$('roue').append(d);els.push([d,d.firstChild])}
+let G={},rot=calme?0:-2*PAS,vis=0,vit=0,cur=0;
+function mesure(){const W=scene.clientWidth,H=scene.clientHeight,por=W<=860||W<=H;
+ let d,ax,ay;if(por){const b=document.querySelector('.dit').getBoundingClientRect().bottom-scene.getBoundingClientRect().top;d=Math.min(W*.98,H-b-96);ax=W/2;ay=(b+H-78)/2}else{d=Math.min(H*.76,W*.45);ax=W*.725;ay=H*.52}
+ const R=d*1.42;G={d,R,por,ax,ay,cx:por?ax:ax+R,cy:por?ay+R:ay,a0:por?-90:180};scene.style.setProperty('--d',d+'px');pose()}
+function pose(){for(let i=0;i<N;i++){const a=(G.a0+i*PAS+rot)*Math.PI/180;
+ els[i][0].style.transform=`translate(${G.cx+G.R*Math.cos(a)}px,${G.cy+G.R*Math.sin(a)}px)`;
+ els[i][1].style.transform=`rotate(${(i*PAS+rot)*2.4}deg)`}}
+let anim=0,tient=null;
+function boucle(){anim=0;if(!tient){const f=(vis-rot)*.055;vit=(vit+f)*.78;rot+=vit}pose();
+ if(tient||Math.abs(vis-rot)>.02||Math.abs(vit)>.02)anim=requestAnimationFrame(boucle);else{rot=vis;pose()}}
+const va=()=>{if(calme){rot=vis;pose()}else if(!anim)anim=requestAnimationFrame(boucle)};
+const mod=(a,b)=>(a%b+b)%b;
+function texte(p){$('nom').innerHTML=p.n.map(m=>`<span><i>${m}</i></span>`).join('');$('quoi').textContent=p.q;$('prix').textContent=p.p+' €';
+ if(!calme)document.querySelectorAll('#nom i').forEach((e,i)=>e.animate([{transform:'translateY(105%)'},{transform:'none'}],{duration:620,delay:i*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}
+let ondeA;
+function montre(i,tout){const p=plats[i];if(i===cur&&!tout)return;cur=i;const r=document.documentElement.style;texte(p);
+ const fin=()=>{r.setProperty('--c',p.c);$('onde').style.clipPath='circle(0 at 50% 50%)'};r.setProperty('--t',p.t);
+ if(ondeA){ondeA.cancel()}
+ if(calme||tout)return fin();
+ const o=$('onde'),at=` at ${G.ax}px ${G.ay}px`;o.style.background=p.c;
+ ondeA=o.animate([{clipPath:'circle(0px'+at+')'},{clipPath:`circle(${Math.hypot(scene.clientWidth,scene.clientHeight)}px${at})`}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});ondeA.onfinish=fin}
+function vers(pas){vis=Math.round(vis/PAS)*PAS-pas*PAS;montre(mod(Math.round(-vis/PAS),4));va()}
+$('ap').onclick=()=>vers(1);$('av').onclick=()=>vers(-1);
+scene.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vers(1);if(e.key==='ArrowLeft')vers(-1)});
+scene.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;tient={x:e.clientX,y:e.clientY,r:rot,m:0};scene.classList.add('tient');va()});
+addEventListener('pointermove',e=>{if(!tient)return;const dx=e.clientX-tient.x,dy=e.clientY-tient.y,k=G.por?dx:(Math.abs(dx)>Math.abs(dy)?dx:-dy);tient.m=k;const n=tient.r+k/G.R*57.3;vit=n-rot;rot=n;if(!anim)va()});
+const lache=()=>{if(!tient)return;const m=tient.m;tient=null;scene.classList.remove('tient');let c=Math.round((rot+vit*5)/PAS);const de=Math.round(vis/PAS);if(c===de&&Math.abs(m)>40)c=de+Math.sign(m);vis=c*PAS;montre(mod(-c,4));va()};
+addEventListener('pointerup',lache);addEventListener('pointercancel',lache);
+const taille=new ResizeObserver(mesure);taille.observe(scene);mesure();montre(0,true);mesure();va();document.fonts.ready.then(mesure);
+const colle=new IntersectionObserver(([e])=>$('tete').classList.toggle('colle',!e.isIntersecting),{rootMargin:'-70px 0px 0px'});colle.observe(scene);
+
+const carreau=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#fdfbf4"/>${[0,90,180,270].map(a=>`<g transform="rotate(${a} 48 48)"><path d="M0 0h34A34 34 0 0 1 0 34z" fill="#1b3c9e"/><path d="M0 0h18A18 18 0 0 1 0 18z" fill="#f6c01e"/><path d="M48 44C40 34 40 22 48 10c8 12 8 24 0 34z" fill="#1b3c9e"/><path d="M48 38c-3-5-3-10 0-16 3 6 3 11 0 16z" fill="#fdfbf4"/><path d="M39 39 27 34l-1-8 8 1z" fill="#d1310f"/></g>`).join('')}<circle cx="48" cy="48" r="6.500" fill="#f6c01e"/><path d="M0 0h96v96H0z" fill="none" stroke="#c9c2b2" stroke-width="1"/></svg>`;
+document.querySelector('.carreaux').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(carreau)}")`;
+
+const carte=[['Antipasti',[['Burrata','Tomates confites, huile de Ligurie',11],['Artichauts à la romaine','Menthe, ail, vin blanc',9],['Vitello tonnato','Veau froid, sauce au thon, câpres',12]]],
+ ['Les quatre pâtes',plats.map(p=>[p.n.join(' '),p.q.split('.')[0],p.p])],
+ ['Dolci',[['Tiramisù','Coupé dans le plat, à la minute',7],['Panna cotta','Fruits rouges',7],['Affogato','Glace vanille, café brûlant',6]]]];
+$('liste').innerHTML=carte.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([n,d,p])=>`<li><b>${n}</b><strong>${p} €</strong><em>${d}</em></li>`).join('')}</ul>`).join('');
+
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const jours=[],h0=new Date();for(let i=1;jours.length<6;i++){const d=new Date(h0.getFullYear(),h0.getMonth(),h0.getDate()+i);if(d.getDay()>1)jours.push(d)}
+const puce=(g,v,t,on)=>`<label><input type="radio" name="${g}" value="${v}" ${on?'checked':''}><span>${t}</span></label>`;
+$('jours').innerHTML=jours.map((d,i)=>puce('jour',i,`${J[d.getDay()].slice(0,3)}.<br>${d.getDate()}`,i===0)).join('');
+$('heures').innerHTML=['12 h','12 h 45','13 h 30','19 h','20 h','21 h 15'].map((h,i)=>puce('heure',h,h,i===4)).join('');
+let n=2;const nb=v=>{n=Math.max(1,Math.min(8,v));$('n').textContent=n;$('moins').disabled=n<2;$('plus').disabled=n>7;garde()};
+const garde=()=>window.claude?.hot?.snapshot(()=>({n,j:$('f').jour.value,h:$('f').heure.value,q:$('qui').value,r:!$('recu').hidden}));
+$('moins').onclick=()=>nb(n-1);$('plus').onclick=()=>nb(n+1);$('f').addEventListener('input',garde);
+const recu=()=>{const d=jours[+$('f').jour.value]||jours[0];$('r1').textContent=n>1?`Table pour ${n}`:'Une place';
+ $('r2').textContent=`${$('qui').value.trim()}, ${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} à ${$('f').heure.value}.`;$('f').hidden=true;$('recu').hidden=false};
+$('f').onsubmit=e=>{e.preventDefault();recu();$('recu').focus();garde()};
+$('refaire').onclick=()=>{$('f').hidden=false;$('recu').hidden=true;garde()};
+const etat=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const m=+p.hour*60+ +p.minute,ok=!['Sun','Mon'].includes(p.weekday)&&((m>=720&&m<840)||(m>=1140&&m<1350));$('etat').textContent=ok?'Ouvert en ce moment':'Fermé en ce moment';$('etat').classList.toggle('ferme',!ok)};etat();setInterval(etat,60000);
+const demarre=d=>{if(d&&d.n){$('qui').value=d.q||'';for(const[g,v]of[['jour',d.j],['heure',d.h]])for(const r of $('f')[g])if(r.value===v)r.checked=true;nb(d.n);if(d.r)recu()}else nb(2)};
+window.claude?.hot?.ready?window.claude.hot.ready(demarre):demarre(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
