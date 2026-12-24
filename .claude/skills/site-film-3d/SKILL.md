@@ -77,3 +77,10 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   (Schibsted Grotesk 620, serrée), un mot en couleur, « on » au lieu de « nous », une phrase d'accroche qui parle de l'image (« Il vous manque quelqu'un. On vous l'amène. »).
   « Les 6 étapes stoppent le client » → **une seule section bloquée par site (l'entrée)** ; le reste défile librement, les objets changent seuls ou au doigt (1 écran au lieu de 5,6).
 - Touches façon Dribbble, à petite dose : étiquettes d'interface flottantes autour du sujet qui racontent le service (place vide → remplie), lumière et inclinaison légère des cartes sous la souris, menu à repère glissant.
+
+## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
+- Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
+- Formulaire ou schéma : tout cocher, puis vérifier de 320 à 1440 px, surtout entre 1021 et 1279 (`minmax(0,1fr)`, jamais `1fr` seul).
+- Canevas 3D collé en haut (`sticky`) puis recouvert par une section blanche opaque : le navigateur de test n'affiche plus la partie haute du canevas. Rendre le canevas transparent ne fait que cacher le trou ; fond de la section à 0,996 d'opacité = réglé.
+- Fin de plongée : le blanc s'ouvre depuis le centre et la section suivante entre au même moment (0,73 de la course), sinon écran vide.
+- Sans WebGL et avec animations réduites : l'en-tête doit quand même changer de couleur.

@@ -91,13 +91,13 @@ addEventListener('pointermove', pt, {passive: true}); addEventListener('pointerd
 const lier = (b, l, n, t, no, st, of) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, no, st, of); };
 const commun = (q, m, D, t) => { gl.useProgram(q.p); const u = q.u; if (u.uM) gl.uniformMatrix4fv(u.uM, false, m); if (u.uD) gl.uniform1f(u.uD, D); if (u.uT) gl.uniform1f(u.uT, t); if (u.uSpin) gl.uniform1f(u.uSpin, T.p * T.p * 9); if (u.uSouris) gl.uniform3f(u.uSouris, sou.x, sou.z, sou.f * (1 - ss(.02, .2, T.p))); };
 const coupe = () => { for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i); };
-T.dessine = t => { taille(); if (!W) return; const p = T.p, {m, D, F} = cam(p); M = m; gl.colorMask(true, true, true, true); const blanc = ss(.70, .81, p);
+T.dessine = t => { taille(); if (!W) return; const p = T.p, {m, D, F} = cam(p); M = m; gl.colorMask(true, true, true, true); const blanc = ss(.66, .76, p);
   coupe(); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   if (p < .5) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SW, SH); gl.useProgram(pCiel.p); gl.uniform1f(pCiel.u.uT, t + 20); gl.uniform1f(pCiel.u.uAsp, W / H); lier(quad, pCiel.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null); coupe(); }
   gl.viewport(0, 0, W, H); gl.colorMask(true, true, true, true); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.colorMask(true, true, true, false);
   if (p < .5) { gl.useProgram(pFond.p); gl.uniform1i(pFond.u.s, 0); gl.uniform2f(pFond.u.uPx, .7 / SW, .7 / SH); lier(quad, pFond.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); coupe(); }
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(3, 60); commun(pSol, m, D, t); gl.uniform1f(pSol.u.uBlanc, blanc); gl.uniform1f(pSol.u.uNuit, T.nuit ? 1 : 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); lier(bSol, pSol.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); coupe();
-  const vis = 1 - ss(.68, .78, p);
+  const vis = 1 - ss(.63, .73, p);
   if (hom && vis > 0) { const h = mix(1.55, 1.25, ss(.1, .5, p)), y = -D, q = pHom, lo = mix(.55, 1.05, ss(.08, .5, p)); gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.uM, false, m); gl.uniform4f(q.u.uPos, 0, y, 0, h); if (q.u.uVue) gl.uniform3f(q.u.uVue, -F[0], -F[1], -F[2]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, hom.i); lier(hom.p, q.at.a, 3, gl.SHORT, true, 0, 0); if (q.at.n >= 0) lier(hom.n, q.at.n, 3, gl.BYTE, true, 0, 0);
     gl.disable(gl.DEPTH_TEST); { const an = mix(.30, 1.12, ss(.05, .42, p)); gl.uniform3f(q.u.uOmbre, lo * Math.cos(an), lo * Math.sin(an), 1); }; gl.uniform4f(q.u.uC, .05, mix(.27, .36, p), mix(.44, .55, p), vis); if (p < .12 || p > .3) gl.drawElements(gl.TRIANGLES, hom.c, gl.UNSIGNED_SHORT, 0); else { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.drawElements(gl.TRIANGLES, hom.c, gl.UNSIGNED_SHORT, 0); }
     gl.enable(gl.DEPTH_TEST); coupe(); }

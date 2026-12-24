@@ -16,10 +16,10 @@ mesure(); new ResizeObserver(mesure).observe(document.body); addEventListener('r
 const DIR = [[-.62, -.34], [.52, .40], [-.40, .46], [.60, -.30], [-.56, .16], [.36, -.50]];
 T.apres = p => {
   const o = 1 - ss(.012, .075, p); acc.style.opacity = o; acc.style.visibility = o < .01 ? 'hidden' : ''; acc.style.transform = `translateY(${-p * 420}px)`;
-  const L = innerWidth, H = cotes.scene; const fx = L < 760 ? .36 : .62; mots.forEach((m, i) => { const a = (p - .28 - i * .05) / .2; if (a <= 0 || a >= 1) { if (m.style.opacity !== '0') m.style.opacity = 0; return; } const e = .20 / (1.04 - a * .92), k = Math.min(1, L / 900 + .45); m.style.opacity = ss(0, .22, a) * (1 - ss(.74, .96, a)); m.style.transform = `translate(-50%,-50%) translate(${DIR[i][0] * (e + .22) * L * fx}px,${(L < 760 ? Math.sign(DIR[i][1]) * Math.max(.36, Math.abs(DIR[i][1])) : DIR[i][1]) * (e + .22) * H * .72}px) scale(${L < 760 ? Math.max(.42, e * k) : e * k})`; }); };
+  const L = innerWidth, H = cotes.scene; const pt = L < 760, fx = pt ? .32 : .62, ec = pt ? .38 : .22; mots.forEach((m, i) => { const a = (p - .26 - i * .046) / .2; if (a <= 0 || a >= 1) { if (m.style.opacity !== '0') m.style.opacity = 0; return; } const e = .20 / (1.04 - a * .92), k = Math.min(1, L / 900 + .45); m.style.opacity = ss(pt ? .24 : .08, pt ? .44 : .3, a) * (1 - ss(.74, .96, a)); m.style.transform = `translate(-50%,-50%) translate(${DIR[i][0] * (e + ec) * L * fx}px,${(L < 760 ? Math.sign(DIR[i][1]) * Math.max(.36, Math.abs(DIR[i][1])) : DIR[i][1]) * (e + ec) * H * (pt ? .64 : .72)}px) scale(${L < 760 ? Math.max(.42, e * k) : e * k})`; }); };
 let dy = 0;
 const defile = () => { const y = scrollY, fin = cotes.plo - cotes.scene - cotes.vh * .10; if (T.cible) T.cible.p = calme ? 0 : cl(y / fin); T.actif = y < cotes.plo; const pas = y - dy;
-  tete.classList.toggle('clair', y > (fixe ? cotes.plo - cotes.scene + 40 : fin * .78) && !(y > cotes.poles - 40 && y < cotes.poles + cotes.ph - 70)); if (Math.abs(pas) > 6) { tete.classList.toggle('cache', pas > 0 && y > cotes.vh * .5); dy = y; } };
+  tete.classList.toggle('clair', y > (fixe ? cotes.plo - cotes.scene + 40 : fin * .72) && !(y > cotes.poles - 40 && y < cotes.poles + cotes.ph - 70)); if (Math.abs(pas) > 6) { tete.classList.toggle('cache', pas > 0 && y > cotes.vh * .5); dy = y; } };
 addEventListener('scroll', defile, {passive: true}); defile();
 
 /* ---------- petites touches : place qui se remplit, menu, lumière des cartes ---------- */
