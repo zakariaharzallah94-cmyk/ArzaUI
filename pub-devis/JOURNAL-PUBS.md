@@ -25,3 +25,12 @@
 - « J'ouvre même pas l'ordi » est mal prononcé par la voix : préférer « J'allume même pas l'ordi ».
 - Demain : autre problème que le devis en retard (erreur de calcul, prix au hasard, paperasse du dimanche), autre métier (carreleur, menuisier, jardinier), et un
   geste filmé dans la 1re seconde (objet qui bouge) plutôt qu'un travelling seul.
+
+## 24/12 : « La place vide » (PubReveillon, 43,4 s)
+- Histoire : Bruno, menuisier, finit un devis à l'atelier le soir du réveillon ; sa fille écrit (« On a mis ta place à table », « On commence sans toi ? »), son assiette attend
+  avec un carton « Papa ». À la fin : devis signé, téléphone posé à côté de l'assiette.
+- Mieux : sujet du jour même (24 décembre), geste dans la 1re seconde (la bougie fond en accéléré), émotion avant le produit, contraste table en fête / atelier silencieux au son aussi
+  (rumeur et couverts BigSoundBank CC0), crayon qui roule sur le devis raturé.
+- Technique : `scene3d/reveillon.py` (reprend les outils de `chantier.py`) ; 302 images en échelle 0,667 / 12 échantillons, 15 à 25 s par image seul sur la machine (2 fois plus lent avec un autre calcul).
+  `envoi: [nom du devis, heure]` règle le message dans `Histoire.tsx`.
+- Pubs quotidiennes arrêtées par l'utilisateur le 24/12 ; celle-ci a été reprise à sa demande pour ce jour seulement. Pour la suivante, s'il en redemande : un sujet de jour, et une version plus courte (30 s).
