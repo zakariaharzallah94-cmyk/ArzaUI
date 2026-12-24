@@ -133,7 +133,7 @@
 - Portfolio « ARZA Studio » : https://claude.ai/artifact/JuKnGoiVEe79fCHiN8qpsF ; restaurant TZR7VJk2yY2EA4Z4w8WeiC, couvreur UtVjvohdN9zjCymCWGw7yE, hôtel KQj8X7CExLrrNvCYWKCMfk,
   carrosserie NECMzjj6NNTfWonqFXCSrg, menuisier B9MURPWevbXWdgGxxD3njs (même adresse, privés : seul l'utilisateur peut les partager). Voiture et toit refaits le 24/12 à sa demande.
   Téléphone et e-mail à afficher : `const CONTACT` du portfolio, vide tant qu'il ne les a pas donnés pour cet usage. Niches à démarcher : `portfolio-sites/NICHES.md`.
-- Pub verticale (~44 s, sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
+- Pub verticale (53 s depuis le 24/12 : « montrer plus » restaurant, hôtel et toiture, très bref ; visites `Tour*` de `Film.tsx`, `bandes.cjs` + `bandes.py`, scènes `journee` et `carte` en sous-images ; sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
   Crédits obligatoires en description : `pub-portfolio/CREDITS.md`. Méthode : skill `site-premium`.
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)

@@ -66,6 +66,22 @@ pose(souffle(0.55, 300, 3200, 0.8), P - 0.53, 0.8)
 pose(assiette(), P, 0.95, 0, 0.35); pose(coup(56, 0.6, 0.13), P, 0.95); pose(assiette(1, 0.6, 1010), P + 0.13, 0.22, 0.2)
 pose(souffle(0.6, 700, 3600, 0.35), P + 0.02, 0.4)
 for i, c in enumerate((0.6, 1.467, 2.333)): pose(clic, P + c, 0.65); pose(souffle(0.42, 500, 2200, 0.4), P + c + 0.04, 0.42, 0.5 - i * 0.3); pose(assiette(1, 0.6, 1050 + 90 * i), P + c + 0.36, 0.2, -0.2)
+# visites : une descente par arrêt
+def descente(t0, pan=0.0, g=0.55): pose(souffle(0.36, 420, 2600, 0.45), t0 - 0.02, g, pan); pose(coup(70, 0.3, 0.05), t0 + 0.24, 0.32 * g / 0.55, pan)
+R0 = T['tourResto']
+for i, f in enumerate((0, 44, 88, 132)): descente(R0 + f / 60, (-1) ** i * 0.25)
+pose(assiette(1, 0.6, 980), R0 + 146 / 60, 0.25)
+H0 = T['tourHotel']; pose(coup(48, 0.8, 0.2), H0, 0.38)
+for i, m in enumerate((71, 76, 80, 83)): pose(note(m, 1.8), H0 + 0.02 + i * 0.05, 0.17, -0.4 + i * 0.27, 0.8)
+for i, f in enumerate((27, 65, 105)):
+    descente(H0 + f / 60, (-1) ** i * 0.25, 0.36)
+    if i < 2: [pose(tic, H0 + (f + 1 + j * 2.4) / 60, 0.26, (-1) ** j * 0.3) for j in range(7)]
+pose(note(76, 1.2), H0 + 82 / 60, 0.1, 0.2, 0.8); pose(souffle(0.6, 280, 3400, 0.84), H0 + 132 / 60, 0.6)
+V0 = T['tourToit']
+for i, f in enumerate((0, 84, 125)): descente(V0 + f / 60, (-1) ** i * 0.25)
+pose(clic, V0 + 26 / 60, 0.7); pose(note(81, 1.0), V0 + 30 / 60, 0.14, 0.2, 0.7); pose(souffle(0.42, 420, 1600, 0.5), V0 + 34 / 60, 0.3)
+for j in range(11): pose(tic, V0 + (34 + j * 1.6) / 60, 0.2 + 0.012 * j, 0.15)
+pose(note(85, 1.2), V0 + 52 / 60, 0.17, 0.1, 0.7)
 # l'assiette devient soleil
 E0 = T['envol']; h = T['hotel']; pose(assiette(1, 0.7, 860), E0, 0.3); pose(souffle(0.7, 350, 2800, 0.6), E0 + 0.05, 0.6)
 r = bruit(0.75, 50, 420); pose(forme(r / np.abs(r).max(), [0, 0.3, 0.75], [0, 1, 0]), E0 + 0.15, 0.6)
@@ -77,8 +93,9 @@ x = h + 0.12
 while x < T['zoomHotel']: a = (x - h) / 4.9; pose(tic, x, 0.2 + 0.1 * np.sin(np.pi * a), 0.25 * (-1) ** int(x * 50)); x += 0.17 - 0.09 * np.sin(np.pi * min(1, a))
 pose(note(64, 2.2), h + 4.15, 0.12, 0, 0.8); pose(note(71, 2.2), h + 4.22, 0.1, 0, 0.8)
 # fenêtre puis lucarne, pluie, orage, neige, soleil
-z = T['zoomHotel']; to = T['toit']; pose(souffle(0.62, 250, 3600, 0.82), z, 0.9); pose(coup(48, 0.8, 0.2), to, 0.85); pose(souffle(0.6, 2600, 400, 0.2), to, 0.5)
+z = T['zoomHotel']; to = T['toit']; pose(souffle(0.62, 250, 3600, 0.82), z, 0.8); pose(coup(48, 0.8, 0.2), to, 0.85); pose(souffle(0.6, 2600, 400, 0.2), to, 0.5)
 pl = bsb('1289', 12, 5.0, 180, 14000); pose(forme(pl, [0, 0.35, 1.7, 2.1, 3.2, 3.75, 4.6, 5], [0, 0.6, 0.6, 0.9, 0.9, 0.7, 0, 0]), to, 0.62, 0, 0.05)
+pose(forme(bsb('1289', 20, 0.95, 180, 14000), [0, 0.15, 0.7, 0.95], [0, 1, 0.9, 0]), V0 + 92 / 60, 0.42, 0, 0.05)
 s0 = to + 0.1; te = bsb('3114', 0, 5, 55, 9000)
 pose(clic, s0 + 95 / 60, 0.5)
 for f, q in ((106, 1.0), (150, 0.55)): e = bruit(0.5, 1500, 12000); pose(e * np.exp(-np.arange(len(e)) / SR / 0.05) / np.abs(e).max(), s0 + f / 60, 0.4 * q); pose(coup(38, 1.2, 0.35), s0 + f / 60 + 0.04, 0.36 * q, 0, 0.5)

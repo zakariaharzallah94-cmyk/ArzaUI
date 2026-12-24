@@ -60,7 +60,7 @@ const Resto: React.FC<{ t: number }> = ({ t }) => {
   const r = k(t, a, a + 0.55, 384, 2100, E.inOut), c = 1 + 0.035 * Math.exp(-9 * (t - a)) * Math.cos(26 * (t - a));
   return <>
     <div style={{ ...plein, background: '#fdeac0', clipPath: `circle(${k(t, a, a + 0.45, 388, 2150, E.inOut)}px at ${PX}px ${PY}px)` }} />
-    <div style={{ ...plein, clipPath: `circle(${r}px at ${PX}px ${PY}px)` }}>{page('resto', t, a, 214, { transform: `scale(${c})`, transformOrigin: `${PX}px ${PY}px` })}</div>
+    <div style={{ ...plein, clipPath: `circle(${r}px at ${PX}px ${PY}px)` }}>{page('resto', t < T.tourResto ? t : Math.max(T.tourResto, t - T.envol + 10.08), a, 214, { transform: `scale(${c})`, transformOrigin: `${PX}px ${PY}px` })}</div>
     <Doigt t={t} x={623} y={1803} a={a + 0.22} b={a + 2.75} clics={[a + 0.6, a + 1.467, a + 2.333]} />
   </>;
 };
@@ -81,16 +81,48 @@ const Envol: React.FC<{ t: number }> = ({ t }) => {
 /* 3. hôtel : une journée, puis on entre par la fenêtre allumée. 4. toiture : on ressort par la lucarne */
 const FX = 562, FY = 1324, LX = 639, LY = 1398;
 const Hotel: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T.envol || t > T.toit) return null;
-  const z = Math.exp(k(t, T.zoomHotel, T.toit, 0, Math.log(26), Easing.bezier(0.55, 0, 0.75, 0.6))), v = k(t, T.zoomHotel + 0.12, T.toit - 0.06, 0, 1, E.in);
+  if (t < T.envol || t > T.tourHotel) return null;
+  const z = Math.exp(k(t, T.zoomHotel, T.tourHotel, 0, Math.log(26), Easing.bezier(0.55, 0, 0.75, 0.6))), v = k(t, T.zoomHotel + 0.12, T.tourHotel - 0.06, 0, 1, E.in);
   return <><div style={{ ...plein, transformOrigin: `${FX}px ${FY}px`, transform: `translate(${(W / 2 - FX) * v}px,${(H / 2 - FY) * v}px) scale(${z})` }}>{page('hotel', t, T.hotel, 329)}</div>
-    <div style={{ ...plein, background: `radial-gradient(circle at 50% 50%,#ffe3a6 ${v * 60}%,#ffb547 ${20 + v * 90}%)`, opacity: k(t, T.zoomHotel + 0.2, T.toit - 0.02, 0, 1, E.in) }} /></>;
+    <div style={{ ...plein, background: `radial-gradient(circle at 50% 50%,#ffe3a6 ${v * 60}%,#ffb547 ${20 + v * 90}%)`, opacity: k(t, T.zoomHotel + 0.2, T.tourHotel - 0.02, 0, 1, E.in) }} /></>;
 };
 const Toit: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T.toit || t > T.auto) return null;
-  const z = Math.exp(k(t, T.toit, T.toit + 0.85, Math.log(22), 0, E.out)), p = k(t, T.toit, T.toit + 0.85, 1, 0, E.out), q = k(t, T.zoomToit, T.auto, 0, 1, Easing.bezier(0.6, 0, 0.8, 0.5)), z2 = Math.exp(q * Math.log(14)), CX = 540, CY = 560;
-  return <AbsoluteFill style={{ background: '#000' }}><div style={{ ...plein, transformOrigin: q > 0 ? `${CX}px ${CY}px` : `${LX}px ${LY}px`, transform: q > 0 ? `translate(0,${(H / 2 - CY) * q}px) scale(${z2})` : `translate(${(W / 2 - LX) * p}px,${(H / 2 - LY) * p}px) scale(${z})` }}>{page('toit', t, T.toit + 0.1, 559)}</div>
-    <div style={{ ...plein, background: '#ffd68c', opacity: k(t, T.toit, T.toit + 0.3, 1, 0, E.out) }} />
+  if (t < T.toit || t > T.tourToit) return null;
+  const z = Math.exp(k(t, T.toit, T.toit + 0.85, Math.log(22), 0, E.out)), p = k(t, T.toit, T.toit + 0.85, 1, 0, E.out);
+  return <AbsoluteFill style={{ background: '#000' }}><div style={{ ...plein, transformOrigin: `${LX}px ${LY}px`, transform: `translate(${(W / 2 - LX) * p}px,${(H / 2 - LY) * p}px) scale(${z})` }}>{page('toit', t, T.toit + 0.1, 559)}</div>
+    <div style={{ ...plein, background: '#ffd68c', opacity: k(t, T.toit, T.toit + 0.3, 1, 0, E.out) }} /></AbsoluteFill>;
+};
+
+/* la visite : on fait défiler les vraies pages, trois ou quatre arrêts d'une demi-seconde par site. Bandes fixes : bandes.cjs ; pages filmées en sous-images : filme.cjs */
+const cles = (u: number, K: [number, number, F?][]) => { for (let i = 1; i < K.length; i++) if (u <= K[i][0]) return k(u, K[i - 1][0], K[i][0], K[i - 1][1], K[i][1], K[i][2] || E.inOut); return K[K.length - 1][1]; };
+const Bande: React.FC<{ n: string; y: number; h?: number }> = ({ n, y, h = 2160 }) => y > H || y < -h ? null : <Img src={`${SEQ}/bandes/${n}`} style={{ position: 'absolute', left: 0, top: 0, width: W, height: h, transform: `translateY(${y}px)` }} />;
+const fin12 = (f: number, max: number, vite: [number, number][]) => { const g = Math.max(0, Math.min(max, f)), n = Math.floor(g + 1e-6); return String(vite.some(([a, b]) => n >= a && n < b) ? Math.floor(g * 12 + 1e-6) : n * 12).padStart(5, '0'); };
+const TourResto: React.FC<{ t: number }> = ({ t }) => {
+  const u = (t - T.tourResto) * 60; if (u < 0 || t >= T.envol - 0.03) return null;
+  const p = cles(u, [[0, 0], [17, 1990], [44, 2070, E.lin], [61, 4090], [88, 4160, E.lin], [105, 6228], [132, 6290, E.lin], [150, 8400]]), heros = `${SEQ}/seq/resto/0186.jpg`;
+  return <AbsoluteFill style={{ background: '#205138', overflow: 'hidden' }}>
+    {[-p, 8400 - p].map((y) => y > -H && y < H ? <Img key={y} src={heros} style={{ ...plein, transform: `translateY(${y}px)` }} /> : null)}
+    {['matin', 'carte', 'salle'].map((n, i) => <Bande key={n} n={n + '.jpg'} y={H + i * 2160 - p} />)}
+    <Bande n="tete.png" h={192} y={Math.min(Math.max(0, H + 60 - p), 8400 - 192 - p)} />
+  </AbsoluteFill>;
+};
+const VX = 789, VY = 792;
+const TourHotel: React.FC<{ t: number }> = ({ t }) => {
+  const u = (t - T.tourHotel) * 60; if (u < 0 || t > T.toit) return null;
+  const s = k(u, 0, 34, 1.7, 1, E.out), q = Easing.bezier(0.55, 0, 0.75, 0.6)(Math.max(0, Math.min(1, (u - 134) / 34))), z = Math.exp(q * Math.log(13)), v = k(u, 140, 166, 0, 1, E.in);
+  return <AbsoluteFill style={{ background: '#ffd68c' }}><div style={{ ...plein, transformOrigin: q > 0 ? `${VX}px ${VY}px` : '540px 760px', transform: q > 0 ? `translate(${(W / 2 - VX) * v}px,${(H / 2 - VY) * v}px) scale(${z})` : `scale(${s})` }}><Img src={`${SEQ}/seq/journee/${fin12(u, 171, [[27, 44], [65, 84], [105, 121]])}.jpg`} style={plein} /></div>
+    <div style={{ ...plein, background: 'radial-gradient(circle at 50% 50%,#ffe3a6 60%,#ffb547 110%)', opacity: k(u, 0, 20, 1, 0, E.out) }} />
+    <div style={{ ...plein, background: `radial-gradient(circle at 50% 50%,#ffe3a6 ${v * 60}%,#ffb547 ${20 + v * 90}%)`, opacity: k(u, 146, 167, 0, 1, E.in) }} /></AbsoluteFill>;
+};
+const AX = 540, AY = 707;
+const TourToit: React.FC<{ t: number }> = ({ t }) => {
+  const u = (t - T.tourToit) * 60; if (u < 0 || t > T.auto) return null;
+  const p = cles(u, [[0, 0], [18, 1920], [84, 1920, E.lin], [101, 3920], [125, 3990, E.lin], [142, 5444], [156, 5474, E.lin]]), q = k(t, T.zoomToit, T.auto, 0, 1, Easing.bezier(0.6, 0, 0.8, 0.5));
+  return <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}><div style={{ ...plein, transformOrigin: `${AX}px ${AY}px`, transform: `translate(0,${(H / 2 - AY) * q}px) scale(${Math.exp(q * Math.log(14))})` }}>
+    {p < H && page('toit', t, T.toit + 0.1, 559, { transform: `translateY(${-p}px)` })}
+    {p > 0 && p < 2 * H && <Img src={`${SEQ}/seq/carte/${fin12(u - 18, 83, [[16, 43]])}.jpg`} style={{ ...plein, transform: `translateY(${H - p}px)` }} />}
+    <Bande n="fuite.jpg" y={2 * H - p} /><Bande n="mat.jpg" y={2 * H + 1509 - p} /></div>
+    <Doigt t={t} x={672} y={1480} a={T.tourToit + 0.2} b={T.tourToit + 0.56} clics={[T.tourToit + 26 / 60]} />
     <div style={{ ...plein, background: '#000', opacity: k(t, T.zoomToit + 0.22, T.auto - 0.02, 0, 1, E.in) }} /></AbsoluteFill>;
 };
 
@@ -173,7 +205,7 @@ export const Film: React.FC<{ sous: number }> = () => {
   return <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
     <style>{`@font-face{font-family:Archivo;src:url(${staticFile('polices/Archivo.woff2')}) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:block}`}</style>
     {t < T.plat + 0.6 && <Terre t={t} />}{t > T.ferme - 0.02 && <Terre t={0} />}
-    <Chute t={t} /><Resto t={t} /><Hotel t={t} /><Envol t={t} /><Toit t={t} /><Auto t={t} /><Flot t={t} /><Bois t={t} /><Fin t={t} />
+    <Chute t={t} /><Resto t={t} /><TourResto t={t} /><Hotel t={t} /><Envol t={t} /><TourHotel t={t} /><Toit t={t} /><TourToit t={t} /><Auto t={t} /><Flot t={t} /><Bois t={t} /><Fin t={t} />
     <Doigt t={t} x={540} y={1382} a={T.bois + 1.25} b={T.bois + 2.0} clics={[T.bois + 98 / 60]} />
     {t < 0.35 && <div style={{ position: 'absolute', left: W / 2 - 20, top: H / 2 - 20, width: 40, height: 40, borderRadius: '50%', background: JAUNE, transform: `scale(${1 - k(t, 0.05, 0.3, 0, 1, E.in)})` }} />}
   </AbsoluteFill>;

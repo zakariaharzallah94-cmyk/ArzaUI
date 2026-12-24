@@ -12,7 +12,7 @@ partie() { # nom début fin (images) sous-images
   ffmpeg -v error -y -i "$T/$1-brut.mp4" -vf "$([ $4 -gt 1 ] && echo "tmix=frames=$n,select='eq(mod(n,$4),$((n - 1)))',")setpts=N/60/TB" -r 60 -c:v libx264 -crf 8 -preset ultrafast -an "$T/$1-tmp.mp4"
   mv "$T/$1-tmp.mp4" "$T/$1.mp4"; rm "$T/$1-brut.mp4"; echo "$1 $(date +%T)"
 }
-B=(0:4 376:8 458:4 602:8 652:1 942:16 1034:1 1466:16 1510:1 1826:28 1858:1 1974:8 2036:4 2144:8 2216:4 2664:8 2715:0); : > "$T/liste.txt"
+B=(0:4 376:8 458:4 602:28 752:8 802:1 1092:16 1127:12 1295:16 1352:1 1784:28 1984:1 2300:28 2332:1 2448:8 2510:4 2618:8 2690:4 3138:8 3189:0); : > "$T/liste.txt"
 for ((i = 0; i < ${#B[@]} - 1; i++)); do a=${B[i]%:*}; z=${B[i + 1]%:*}; n=$(printf p%02d $i); partie $n $a $z ${B[i]#*:}; echo "file '$n.mp4'" >> "$T/liste.txt"; done
 [ -n "$P" ] && exit 0
 ffmpeg -v error -y -f concat -i "$T/liste.txt" -i public/son.wav -vf "noise=alls=${GRAIN:-2}:allf=t,format=yuv420p" -c:v libx264 -crf ${CRF:-20} -preset medium -c:a aac -b:a 256k -movflags +faststart -shortest "$1"

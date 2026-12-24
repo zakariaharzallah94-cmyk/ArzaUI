@@ -1,6 +1,7 @@
 const js=c=>p=>p.evaluate(c),pause=async(p,t,n)=>{for(let i=0;i<n;i++)await t()},ease=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,sortie=x=>1-(1-x)**4,lin=x=>x;
 const cles=(f,K)=>{for(let i=1;i<K.length;i++)if(f<=K[i][0]){const[a,x]=K[i-1],[b,y]=K[i],q=Math.max(0,(f-a)/(b-a));return x+(y-x)*(K[i][2]||ease)(q)}return K.at(-1)[1]};
 const clic=s=>js(`document.querySelector('${s}').click()`);
+const TOIT=[252,555];
 module.exports={
  resto:{url:'restaurant/index.html',prep:(p,t)=>pause(p,t,150),actes:{36:clic('#ap'),88:clic('#ap'),140:clic('#ap')}},
  restovide:{url:'restaurant/index.html',prep:async(p,t)=>{await pause(p,t,150);for(let i=0;i<3;i++){await p.evaluate(()=>document.querySelector('#ap').click());await pause(p,t,70)}await p.evaluate(()=>[...document.querySelectorAll('.plat')].forEach(e=>{const r=e.getBoundingClientRect();if(Math.abs(r.x+r.width/2-202)<30&&r.y<innerHeight)e.style.visibility='hidden'}))}},
@@ -9,6 +10,11 @@ module.exports={
   prep:async(p,t)=>{await p.waitForFunction(()=>document.querySelector('#toit').classList.contains('pret'));await p.evaluate(()=>document.documentElement.style.scrollBehavior='auto');await pause(p,t,20)},
   actes:{95:clic('button[data-t=orage]'),106:js('__foudre(.24)'),150:js('__foudre(.7)'),190:clic('button[data-t=neige]'),290:clic('button[data-t=soleil]')},
   chaque:async(p,f)=>{if(f>=372)await p.evaluate(q=>{const s=document.querySelector('#couches');scrollTo(0,q<=1?s.offsetTop*q:s.offsetTop+(s.offsetHeight-innerHeight)*(q-1))},cles(f,[[372,0],[402,1],[470,1.19],[560,1.195]]))}},
+
+ journee:{url:'hotel/index.html',sous:12,vite:f=>f>=27&&f<44||f>=65&&f<84||f>=105&&f<121,prep:async(p,t)=>{await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,3904)});await p.waitForTimeout(1500);await p.addStyleTag({content:'#textes>*{transition:opacity .09s linear .05s,transform .2s!important}#textes>:not(.la){transition:opacity .05s linear!important}'});await p.evaluate(()=>{scrollTo(0,1690);suit()});await p.waitForTimeout(800);await pause(p,t,80)},
+  chaque:(p,f)=>p.evaluate(y=>{scrollTo(0,y);suit()},cles(f,[[0,1684],[28,1706,lin],[43,2226],[66,2242,lin],[83,3166],[106,3180,lin],[120,3904],[170,3916,lin]]))},
+ carte:{url:'couvreur/index.html',sous:12,vite:f=>f>=16&&f<43,prep:async(p,t)=>{await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,3700)});await p.addStyleTag({content:'*{-webkit-tap-highlight-color:transparent!important;outline:0!important}'});await p.waitForTimeout(2500);await p.evaluate(()=>scrollTo(0,3318));await p.waitForTimeout(500);await pause(p,t,60)},
+  actes:{8:p=>p.touchscreen.tap(...TOIT)},chaque:(p,f)=>p.evaluate(y=>scrollTo(0,y),cles(f,[[0,3318],[16,3326,lin],[42,3712],[80,3722,lin]]))},
  auto:{url:'garage/index.html',change:[[/garage\/index\.html/,t=>t.replace("vue==='haut'?1.75:1.5",'2').replace('let tourne=false,avant=0,gagne=0,plein=0;','let tourne=false,avant=0,gagne=0,plein=0;window.__noir=()=>{allume=allume.map(()=>1e15)};window.__neon=o=>{const n=performance.now(),e=M[vue].e;allume=allume.map((a,i)=>n+(i>23?700:60+900*e[i][0]+160*((i*7)%5)/5))};window.__vise=(x,y)=>{dernier=performance.now()+1e6;vise(x,y)};window.__repare=repare;')]],
   prep:async(p,t)=>{await p.waitForFunction(()=>document.querySelector('#lum').classList.contains('pret'));await p.waitForTimeout(3000);await p.evaluate(()=>{__noir();const s=document.createElement('style');s.textContent='header,#lum h1,#lum .bas{transition:opacity .5s!important}.eteint header,.eteint #lum h1,.eteint #lum .bas,.eteint .creux{opacity:0!important}';document.head.append(s);document.body.classList.add('eteint');document.querySelector('#lum').classList.remove('aide')});await pause(p,t,70)},
   actes:{6:js('__neon()'),62:js("document.body.classList.remove('eteint')"),130:js("document.querySelector('#lum').classList.add('aide')"),170:js('__repare(0)'),205:js('__repare(1)'),240:js('__repare(2)')},
