@@ -14,7 +14,13 @@ for v in('large','haut'):
     for t in('pluie','neige','soleil'):
         c=un(L(v,t,'ciel'),al[t]); f=un(L(v,t,'fenetre'),al[t]); P[t]=(c,f)
         if t=='soleil': c=c+f*.16
-        Image.fromarray(e(c)).save(f'{S}/{v}-{t}.webp',quality=84,method=6)
+        im=e(c)
+        if t=='neige': # trou dans la neige au pied de la lucarne : bouché avec la neige autour
+            hh,ww=im.shape[:2]; x0,y0,q,k=((.55*ww,.52*hh,ww*.23/480,1) if v=='haut' else (.45*ww,.40*hh,ww*.40/520,.34)); X,Y=np.meshgrid(np.arange(ww),np.arange(hh)); X=(X-x0)/q; Y=(Y-y0)/q
+            if v=='haut': z=(X>69+(Y-85)*.721)&(X<395)&(Y>245)&(Y<362)
+            else: z=(X>262+(Y-160)*.36)&(X<312)&(Y>170)&(Y<216)
+            m=(z&(im.mean(-1)<(np.median(im[z])-9 if z.any() else 0))).astype(np.uint8); m=cv2.dilate(m,np.ones((5,5),np.uint8)); im=cv2.inpaint(im,m,5,cv2.INPAINT_TELEA)
+        Image.fromarray(im).save(f'{S}/{v}-{t}.webp',quality=84,method=6)
         if t!='soleil': Image.fromarray(e(f)).save(f'{S}/{v}-{t}-fen.webp',quality=78,method=6)
     k=un(L(v,'pluie','eclair'),al['pluie']).mean(-1); Image.fromarray(e(k)).save(f'{S}/{v}-eclair.webp',quality=80,method=6)
     n=L(v,'pluie','normale')[...,:3]; d=json.load(open(f'{D}/{v}.json')); h,w=k.shape; ref=np.median(n[int(h*.93):,int(w*.10):int(w*.25)].reshape(-1,3),0) if v=='large' else np.median(n[int(h*.62):int(h*.70),int(w*.08):int(w*.22)].reshape(-1,3),0); ref/=np.linalg.norm(ref)
@@ -23,8 +29,8 @@ for v in('large','haut'):
     Image.fromarray(((c*A+ciel*(1-A))*255).clip(0,255).astype(np.uint8)).save(f'{S}/{v}.webp',quality=76,method=6)
     if(v=='large'):
         rg=np.random.default_rng(4); c=P['pluie'][0]*.62+P['pluie'][1]*1.05+k[...,None]*np.array([.80,.88,1.])*.55; c=np.clip(1-np.exp(-c*1.25),0,1)**(1/2.2); c=c*(.7+.3*c*(3-2*c)); g=np.linspace(0,1,h)[:,None,None]; ciel=np.array([30,38,50])/255*(1-g)+np.array([104,120,142])/255*np.clip(g*1.6,0,1); f=c*A+ciel*(1-A)
-        for n,l,e,o in((int(w*h/5200),h//7,1.1,.42),(int(w*h/2200),h//14,.7,.26)):
-            r=np.zeros((h,w),np.float32); r[rg.integers(0,h,n),rg.integers(0,w,n)]=1; q=np.zeros((l,l),np.float32); cv2.line(q,(int(l*.62),0),(int(l*.38),l-1),1,1); r=cv2.GaussianBlur(cv2.filter2D(r,-1,q),(0,0),e*w/1920); f=f+np.clip(r/r.max()*2.2,0,1)[...,None]*o*np.array([.72,.80,.90])
+        for n,l,ep,op in((int(w*h/5200),h//7,1.1,.42),(int(w*h/2200),h//14,.7,.26)):
+            r=np.zeros((h,w),np.float32); r[rg.integers(0,h,n),rg.integers(0,w,n)]=1; q=np.zeros((l,l),np.float32); cv2.line(q,(int(l*.62),0),(int(l*.38),l-1),1,1); r=cv2.GaussianBlur(cv2.filter2D(r,-1,q),(0,0),ep*w/1920); f=f+np.clip(r/r.max()*2.2,0,1)[...,None]*op*np.array([.72,.80,.90])
         Image.fromarray((np.clip(f,0,1)*255).astype(np.uint8)).save(f'{S}/{v}-orage.webp',quality=78,method=6)
     J[v]=dict(w=w,h=h,H=hom(d['uv'],d['px']),fumee=d['fumee'],fenetre=d['fenetre']); print(v,w,h,ref,sum(os.path.getsize(f'{S}/{q}') for q in os.listdir(S) if q.startswith(v))//1024,'Ko')
 json.dump(J,open(S+'/toit.json','w'),separators=(',',':'))
