@@ -26,16 +26,17 @@ def image(f, n):
     if f == 'haut' and n < 58:  # fond l'arête de la table dans le noir (elle descend avec la caméra)
         e = np.interp(n, (0, 12, 18, 24, 30, 36, 42, 48, 58), (.64, .65, .666, .686, .71, .735, .76, .785, .825)); q = np.clip((np.linspace(0, 1, i.shape[0], dtype=np.float32) - e + .17) / .165, 0, 1); q = q * q * (3 - 2 * q) * np.clip((58 - n) / 10, 0, 1); i = i * (1 - q)[:, None, None]
     ok, b = cv2.imencode('.webp', (fini(i, n) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, Q]); return n, b.tobytes()
-for f in FMTS:
-    with ThreadPoolExecutor(3) as ex: D = dict(x for x in ex.map(lambda n: image(f, n), range(N)) if x)
-    ordre = sorted(D, key=lambda n: (0 if n % 16 == 0 or n == N - 1 else 1 if n % 8 == 0 else 2 if n % 4 == 0 else 3 if n % 2 == 0 else 4, n)); L = f[0]
-    P = [ordre[i:i + PAR] for i in range(0, len(ordre), PAR)]
-    for k, l in enumerate(P): json.dump({str(n): base64.b64encode(D[n]).decode() for n in l}, open(f'{SITE}/film/{L}-{k:02d}.json', 'w'))
-    if 0 in D: open(f'{SITE}/film/{L}-0.webp', 'wb').write(D[0])
-    if 60 in D and f == 'large': open(f'{SITE}/img/cuve.webp', 'wb').write(D[60])
-    b = [lis('B', f, n) for n in range(0, 48)]; b = [x for x in b if x is not None]
-    if len(b) in (24, 48):
-        t = tempfile.mkdtemp(); [cv2.imwrite(f'{t}/{i:03d}.png', fini(x, 0) * 255) for i, x in enumerate(b + b[:2] if len(b) == 24 else b)]; vf = 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=end_frame=48,setpts=PTS-STARTPTS' if len(b) == 24 else 'null'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(len(b) // 2), '-i', f'{t}/%03d.png', '-vf', vf, '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
-    e = f'{R}/etiquettes-{f}.json'; et = json.load(open(e)) if os.path.exists(e) else {}
-    print(f, len(D), 'images', len(P), 'paquets', round(sum(map(len, D.values())) / 1e6, 1), 'Mo'); json.dump(dict(paquets=len(P), etiquettes={k: v for k, v in et.items() if int(k) >= 204}, boucle=os.path.exists(f'{SITE}/film/{L}-boucle.mp4')), open(f'{SITE}/film/{L}.json', 'w'))
+if __name__ == '__main__':
+    for f in FMTS:
+        with ThreadPoolExecutor(3) as ex: D = dict(x for x in ex.map(lambda n: image(f, n), range(N)) if x)
+        ordre = sorted(D, key=lambda n: (0 if n % 16 == 0 or n == N - 1 else 1 if n % 8 == 0 else 2 if n % 4 == 0 else 3 if n % 2 == 0 else 4, n)); L = f[0]
+        P = [ordre[i:i + PAR] for i in range(0, len(ordre), PAR)]
+        for k, l in enumerate(P): json.dump({str(n): base64.b64encode(D[n]).decode() for n in l}, open(f'{SITE}/film/{L}-{k:02d}.json', 'w'))
+        if 0 in D: open(f'{SITE}/film/{L}-0.webp', 'wb').write(D[0])
+        if 60 in D and f == 'large': open(f'{SITE}/img/cuve.webp', 'wb').write(D[60])
+        b = [lis('B', f, n) for n in range(0, 48)]; b = [x for x in b if x is not None]
+        if len(b) in (24, 48):
+            t = tempfile.mkdtemp(); [cv2.imwrite(f'{t}/{i:03d}.png', fini(x, 0) * 255) for i, x in enumerate(b + b[:2] if len(b) == 24 else b)]; vf = 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=end_frame=48,setpts=PTS-STARTPTS' if len(b) == 24 else 'null'
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(len(b) // 2), '-i', f'{t}/%03d.png', '-vf', vf, '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
+        e = f'{R}/etiquettes-{f}.json'; et = json.load(open(e)) if os.path.exists(e) else {}
+        print(f, len(D), 'images', len(P), 'paquets', round(sum(map(len, D.values())) / 1e6, 1), 'Mo'); json.dump(dict(paquets=len(P), etiquettes={k: v for k, v in et.items() if int(k) >= 204}, boucle=os.path.exists(f'{SITE}/film/{L}-boucle.mp4')), open(f'{SITE}/film/{L}.json', 'w'))

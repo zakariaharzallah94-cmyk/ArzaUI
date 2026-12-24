@@ -29,8 +29,16 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 1. Essais à 800 px, 8 échantillons (5 à 10 s par image), 5 ou 6 images clés par passage, dans les deux formats ; regarder, corriger, deux ou trois fois.
 2. Rendu en arrière-plan, reprise automatique, **une image sur deux d'abord** (le site marche déjà), puis les autres. Téléphone d'abord : c'est là que l'utilisateur regarde.
 3. Pendant ce temps : la page et les produits.
-4. Page : copier `chocolatier/index.html` (moteur complet) ; `python3 tools/chocolat-film.py <rendus> <site> [haut|large]` monte les images (transition, halo, paquets JSON du plus grossier au plus fin, boucle vidéo du premier écran) ; `node tools/essai-film.cjs <site> <dossier> 1440x810 "0,40,.iv+-200,#boite+187"` capture à des moments précis.
+4. Page : copier `chocolatier/index.html` (moteur complet, voir « Fluidité ») ; `python3 tools/chocolat-film.py <rendus> <site> [haut|large]` monte les images (transition, halo, paquets JSON du plus grossier au plus fin, boucle vidéo du premier écran) ; `node tools/essai-film.cjs <site> <dossier> 1440x810 "0,40,.iv+-200,#boite+187"` capture à des moments précis.
 5. Bord liquide entre deux sections : vraie coulure rendue (`--voir coulure --l 2400 --ech 24`, 25 s), étirée de 30 à 100 % en hauteur au défilement. Le tracé SVG plat faisait dessin animé.
+
+## Fluidité (demande du 24/12 : « améliore la fluidité des 2 sites »)
+- **Images intermédiaires calculées, pas fondues** : `python3 tools/fluide.py chocolat|tierce <rendus> <site> haut|large` part d'une image rendue sur deux et en fait quatre fois plus avec RIFE 4.9
+  (licence MIT, `/home/user/pub3d/rife/`, processeur) : 37 à 39 dB contre 25 à 33 pour un fondu. Il interpole les rendus bruts, avant iris et étalonnage : inutile de rendre les images impaires sous Blender.
+- **Une vidéo H.264 au lieu de paquets d'images** (clé toutes les 6 images, sans image B), lue image par image par WebCodecs ; à défaut un `<video>` qu'on déplace. Moteur commun : `tools/moteur-film.js`.
+- Le film suit la page en deux temps (deux lissages à la suite) et se cale sur une image entière à l'arrêt ; la toile ne dépasse pas la définition du film ; positions des sections mesurées une fois, jamais pendant le défilement.
+- Sur téléphone : pas de `mix-blend-mode` plein écran, pas de flou animé ; photos décodées d'avance une fois le film chargé.
+- Mesure : `node tools/fluidite.cjs <adresse> 390x844 4` (défilement réel, processeur quatre fois plus lent). Rien d'autre ne doit calculer pendant la mesure.
 
 ## Pas trop IA (demande du 24/12 : « attention aux petits détails, aux typographies »)
 - **À éviter, ce sont les tics des sites générés** : gros titre large mêlé à un mot en italique, mots géants en contour vide, boutons en pilule, cartes très arrondies, petite icône devant le logo, phrases à deux temps (« Rien à cacher. », « À vous. »), Archivo, Fraunces, Inter.
