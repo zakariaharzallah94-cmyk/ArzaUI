@@ -143,7 +143,7 @@
 ## Sites « film au défilement » : Vesprée et Tierce (24/12) — `portfolio-sites/chocolatier/`, `portfolio-sites/horloger/`
 - Demande : « cette qualité de site », puis « façon marque de luxe », valeur perçue de 2 500 € pour un site vendu 1 000 €. Méthode complète : skill `site-film-3d`.
 - Vesprée (chocolatier à Rennes) et Tierce (horloger à Besançon) sont des marques inventées ; numéros pris dans la tranche réservée à la fiction. Toutes les images sont modelées sous Blender, sans rien payer.
-- Vesprée : https://claude.ai/artifact/Mq2CA9P5XzQHpLFGcVv8MK (privé ; film téléphone définitif le 24/12).
+- Vesprée : https://claude.ai/artifact/Mq2CA9P5XzQHpLFGcVv8MK ; Tierce : https://claude.ai/artifact/K72tVzDso6g1hE2UD3EaXg (privés ; films téléphone définitifs le 24/12, films ordinateur ensuite).
 - Rendus hors dépôt : `/home/user/pub3d/choco/`, `/home/user/pub3d/tierce/` (`file.sh` = file de calcul des deux films, reprend seule). Dribbble bloque les visites automatiques.
 
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`

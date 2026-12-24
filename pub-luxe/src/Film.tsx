@@ -100,12 +100,12 @@ const Montre: React.FC<{ t: number }> = ({ t }) => {
     <Mots texte="On choisit son cadran," t={t} a={T.choix + 0.32} b={T.choix + 1.78} taille={82} y={146} coul={ENCRE} f="Federo" ls="0" />
     <Mots texte="on change d’avis." t={t} a={T.choix + 0.48} b={T.choix + 1.82} taille={82} y={240} coul={ENCRE} f="Federo" ls="0" />
     <Telephone z={z} ry={k(t, T.choix, G, -11, 6, E.inOut) * (1 - g)} rx={3 * (1 - g)} x={1 + 1.12 * g + k(t, G + 0.7, T.prix + 0.6, 0, 0.1, E.lin)} dy={-160 * g} clair>
-      {fondu < 1 && (t < c ? <Vue d="tierce" f={k(t, T.rubis - 0.02, c, 80, 102, E.lin)} a={0} z={102} s={{ transform: `scale(${k(t, T.rubis, c, 1, 1.12, E.lin)})` }} /> : <Vue d="tierce" f={104 + 126 * Easing.bezier(0.3, 0.12, 0.35, 1)(Math.min(1, (t - c) / 2.35))} a={104} />)}
+      {fondu < 1 && (t < c ? <Vue d="tierce" f={k(t, T.rubis - 0.02, c, 80, 102, E.lin)} a={0} z={102} s={{ transform: `scale(${k(t, T.rubis, c, 1, 1.12, E.lin)})` }} /> : <Vue d="tierce" f={104 + 126 * Easing.bezier(0.4, 0.2, 0.5, 1)(Math.min(1, (t - c) / 2.85))} a={104} />)}
       {fondu > 0 && <div style={{ ...plein, transform: `translateY(${(1 - fondu) * H}px)` }}><Page q="tierce1" f={fp} max={239} /></div>}
       <Doigt t={t} clair a={CL + 0.25} b={CL + 1.62} clics={[26, 54, 82].map((f) => CL + f / 60)} P={[[CL, 800, 1880], [CL + 0.4, 130, 1596], [CL + 0.56, 130, 1596], [CL + 0.86, 130, 1822], [CL + 1.04, 130, 1822], [CL + 1.33, 130, 1369]]} />
     </Telephone>
     <Mots texte="On grave ses initiales." t={t} a={T.choix + 2.5} taille={88} y={250} coul={ENCRE} f="Federo" ls="0" />
-    <Mots texte="Chaque pièce est dessinée." t={t} a={c + 1.35} b={T.choix - 0.16} taille={80} y={1400} coul={ENCRE} f="Federo" ls="0" />
+    <Mots texte="Chaque pièce est dessinée." t={t} a={c + 1.8} b={T.choix - 0.16} taille={84} y={1512} coul={ENCRE} f="Federo" ls="0" />
   </div>;
 };
 
@@ -118,7 +118,7 @@ const Fin: React.FC<{ t: number }> = ({ t }) => {
   const a = T.prix; if (t < a) return null;
   const g = k(t, a, a + 0.62, 0, 360, E.inOut), b = T.chiffre, c = T.marque, q = k(t, c + 0.1, c + 0.55, 0, 1), bt = k(t, c + 0.42, c + 0.8, 0, 1), o = k(t, b, b + 0.16, 0, 1, E.lin) * k(t, c - 0.1, c + 0.08, 1, 0, E.lin), s = k(t, b + 1.02, b + 1.1, 1, 1.05, E.lin) - k(t, b + 1.1, b + 1.4, 0, 0.05);
   const mask = g < 360 ? { WebkitMaskImage: `conic-gradient(from 0deg at 50% 50%,#000 ${g}deg,transparent ${g + 0.25}deg)`, maskImage: `conic-gradient(from 0deg at 50% 50%,#000 ${g}deg,transparent ${g + 0.25}deg)` } : {};
-  const u = k(t, T.boucle, T.fin - 0.12, 0, 1, E.in), bord = Array.from({ length: 28 }, (_, i) => { const x = i / 27, y = u * 2500 - 260 + 230 * Math.exp(-(((x - 0.5) / 0.09) ** 2)) + 120 * Math.sin(x * 9 + 1) * Math.exp(-(((x - 0.2) / 0.2) ** 2)) + 90 * Math.sin(x * 13) * (x > 0.6 ? 1 : 0.2); return `${x * W},${y}`; }).join(' ');
+  const u = k(t, T.boucle, T.fin - 0.2, 0, 1, E.in);
   return <div style={plein}><div style={{ ...plein, background: JAUNE, ...mask }}>
     <Mots texte="Alors," t={t} a={a + 0.4} b={b - 0.12} taille={150} y={760} coul={NOIR} f="Archivo" />
     <Mots texte="combien ?" t={t} a={a + 0.5} b={b - 0.09} taille={150} y={920} coul={NOIR} f="Archivo" />
@@ -135,9 +135,9 @@ const Fin: React.FC<{ t: number }> = ({ t }) => {
   </div>
     {g < 360 && <div style={{ ...plein, transform: `rotate(${g}deg)` }}><div style={{ position: 'absolute', left: W / 2 - 26, top: H / 2 - 1150, width: 52, height: 1260, background: 'linear-gradient(90deg,#0f2f9e 0 50%,#2f5fe0 50%)', clipPath: 'polygon(50% 0,100% 70%,62% 100%,38% 100%,0 70%)' }} /></div>}
     {g < 360 && <div style={{ position: 'absolute', left: W / 2 - 34, top: H / 2 - 34, width: 68, height: 68, borderRadius: '50%', background: 'radial-gradient(circle at 38% 32%,#6f95ff,#0d2a92 70%)' }} />}
-    {u > 0 && <><svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}><defs><linearGradient id="ch" x1="0" x2="1"><stop offset="0" stopColor="#1c0903" /><stop offset=".42" stopColor="#4a2110" /><stop offset=".5" stopColor="#7a3f1f" /><stop offset=".58" stopColor="#3a180a" /><stop offset="1" stopColor="#160602" /></linearGradient></defs><polygon points={`0,-300 ${bord} ${W},-300`} fill="url(#ch)" stroke="#7a3f1f" strokeWidth={5} strokeLinejoin="round" /></svg>
+    {u > 0 && <><div style={{ position: 'absolute', left: 0, width: W, top: -2000 + u * 2560 - 586, height: 2008, background: '#0c0503' }} /><Img src={`${SEQ}/coulure.webp`} style={{ position: 'absolute', left: -860, width: 2400, height: 586, top: u * 2560 - 586, maxWidth: 'none' }} />
       <Coulee t={t - T.fin} s={{ opacity: k(t, T.fin - 0.2, T.fin - 0.02, 0, 1, E.lin), transform: 'scale(1.05)' }} />
-      <div style={{ opacity: k(t, T.fin - 0.16, T.fin - 0.02, 0, 1, E.lin) }}><Mots texte="Devine le prix" t={t} a={-1} taille={138} y={1190} coul={IVOIRE} f="Rozha" /><Mots texte="de ce site." t={t} a={-1} taille={138} y={1330} coul={IVOIRE} f="Rozha" /></div></>}
+      <div style={{ opacity: k(t, T.fin - 0.18, T.fin - 0.02, 0, 1, E.lin) }}><Mots texte="Devine le prix" t={t} a={-1} taille={138} y={1190} coul={IVOIRE} f="Rozha" /><Mots texte="de ce site." t={t} a={-1} taille={138} y={1330} coul={IVOIRE} f="Rozha" /></div></>}
   </div>;
 };
 

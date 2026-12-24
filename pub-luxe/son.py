@@ -52,9 +52,9 @@ pose(clic, M + .3, .12); R0 = T['rubis']; pose(souffle(.62, 280, 3600, .78), R0 
 # 4. les rouages, puis tout s'écarte
 C = T['rouage']; pose(tinte(2093, 1.6), C, .42, 0, .9); pose(coup(56, .5, .1), C, .6)
 x, k = C - .4, 0
-while x < C + 1.3: battement(x, k, .3 + .2 * (x > C)); x += .083; k += 1
-pose(souffle(.9, 400, 1700, .5), C + .35, .45)
-for i, (d, f) in enumerate(((.62, 1046), (.74, 1174), (.85, 1318), (.96, 1568), (1.08, 1760), (1.22, 2093), (1.38, 2349))): pose(tinte(f, .9), C + d, .17, -.5 + i * .17, .9)
+while x < C + 1.9: battement(x, k, .3 + .2 * (x > C)); x += .083; k += 1
+pose(souffle(1.2, 400, 1700, .5), C + .6, .45)
+for i, (d, f) in enumerate(((.95, 1046), (1.1, 1174), (1.24, 1318), (1.38, 1568), (1.53, 1760), (1.7, 2093), (1.9, 2349))): pose(tinte(f, .9), C + d, .17, -.5 + i * .17, .9)
 # 5. les cadrans, la gravure
 K = T['choix']; glisse(K - .08, -.2, .6, .5); L = K + .1; pose(coup(64, .4, .08), K + .42, .4)
 for i, f in enumerate((26, 54, 82)): pose(clic, L + f / 60, .6); pose(tinte((1046, 1396, 1174)[i], .9), L + f / 60 + .02, .26, -.2 + i * .2, .7); pose(souffle(.3, 900, 3000, .4), L + f / 60, .14)
