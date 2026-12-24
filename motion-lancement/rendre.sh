@@ -1,6 +1,6 @@
 #!/bin/bash
 # ./rendre.sh <Vertical|Paysage> <sortie.mp4>
-# Vrai flou de mouvement : 4 sous-images par image (8 pendant le mur 3D), moyenne des 3/4 (obturateur 270°), grain ajouté après.
+# Vrai flou de mouvement : 4 sous-images par image (8 pendant le mur 3D, 16 pendant le fouet), moyenne des 3/4 (obturateur 270°), grain ajouté après.
 set -e
 cd "$(dirname "$0")"
 ID=$1; T=out/r-$ID; mkdir -p "$T"
@@ -13,7 +13,8 @@ partie() { # nom début fin sous-images
   mv "$T/$1-tmp.mp4" "$T/$1.mp4"; rm "$T/$1-brut.mp4"
 }
 partie a 0 180 4
-partie b 180 404 8
+partie b1 180 210 16
+partie b2 210 404 8
 partie c 404 672 4
-printf "file 'a.mp4'\nfile 'b.mp4'\nfile 'c.mp4'\n" > "$T/liste.txt"
+printf "file 'a.mp4'\nfile 'b1.mp4'\nfile 'b2.mp4'\nfile 'c.mp4'\n" > "$T/liste.txt"
 ffmpeg -v error -y -f concat -i "$T/liste.txt" -i public/son.wav -vf "noise=alls=5:allf=t,format=yuv420p" -c:v libx264 -crf 17 -preset slow -c:a aac -b:a 256k -movflags +faststart -shortest "$2"

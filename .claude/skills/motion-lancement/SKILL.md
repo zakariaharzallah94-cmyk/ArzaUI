@@ -40,12 +40,12 @@ Titre fixe en haut, deux lignes, toute la vidéo : ce qui a été utilisé + une
 3. Tout le contenu est dans `src/contenu.ts` (accroche, titre à deux mots, paragraphe, bouton, onglets, phrases, marque, couleurs, listes d'images). Le logo est `Icone` dans `src/Film.tsx`.
    Textes courts : accroche ≤ 21 caractères, phrases ≤ 13, sinon ça déborde en vertical. Ne rien affirmer de faux, ne pas reprendre les phrases ni le logo de la référence.
 4. Contrôle : `node planche.mjs Vertical out/v.jpg 0 .55 .88 1.4 1.8 2.5 3.02 3.25 3.7 4.4 5.2 5.8 6.4 6.9 7.4 7.95 8.3 8.8 9.85 10.3 10.7 11.15` (~20 s), pareil avec `Paysage`.
-5. Rendu : `./rendre.sh Vertical out/<nom>.mp4` (durée mesurée ci-dessous). Reprend les morceaux déjà faits dans `out/r-<format>/` : **vider ce dossier après un changement**.
+5. Rendu : `./rendre.sh Vertical out/<nom>.mp4` (~5 min mesurées par format, en arrière-plan). Reprend les morceaux déjà faits dans `out/r-<format>/` : **vider ce dossier après un changement**.
 6. Son : `son.py` pose un bruitage par mouvement, aux mêmes secondes que `Film.tsx` (changer les deux ensemble). Pas de musique : choisir un son TikTok à la publication (celui de la référence tourne vers 105 BPM, estimation).
 
 ## Technique
 - Tout est écrit en **secondes** (`t = image / fps`) : on peut donc rendre à 240 ou 480 i/s puis faire la moyenne (`tmix`) des 3/4 des sous-images = obturateur 270°.
-  4 sous-images suffisent partout, 8 pour le mur. Le grain s'ajoute **après** la moyenne, sinon il disparaît ; il évite aussi les bandes dans les dégradés sombres.
+  4 sous-images suffisent partout, 8 pour le mur, 16 pour le fouet (à 8, le texte se dédouble). Le grain s'ajoute **après** la moyenne, sinon il disparaît ; il évite aussi les bandes dans les dégradés sombres.
 - Mur 3D en CSS : `perspective` sur le parent, puis caméra = `translateZ(persp) rotateZ rotateX translate3d(-cx,-cy,-cz)`. Distance pour qu'une carte de taille C fasse L pixels : `persp × C / L`.
   Mur → plafond : `rotateX(84deg)` autour de son bord bas. Cacher les cartes à moins de 130 px de la caméra, les faire disparaître au loin (opacité = brouillard).
 - Fouet : la page et le mur utilisent **le même** décalage vertical, sinon le mur se superpose au texte.
