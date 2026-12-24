@@ -1,7 +1,7 @@
 /* Le tourbillon : ciel bleu, planète de points, l'homme en ombre, et la plongée au défilement. WebGL pur. */
 (() => {
 const cv = document.getElementById('mer'); if (!cv) return;
-const gl = cv.getContext('webgl', {antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__capture});
+const gl = cv.getContext('webgl', {antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.__capture});
 const T = window.Tourbillon = {p: 0, pret: false, ok: !!gl, actif: true};
 if (!gl) { document.documentElement.classList.add('sans-gl'); return; }
 const mobile = Math.min(innerWidth, innerHeight) < 700;
@@ -40,14 +40,14 @@ void main(){ vec2 q = v * vec2(max(uAsp, .75), 1.) * vec2(.44, .7) + vec2(3.7, 1
 const pFond = prog(`attribute vec2 a; varying vec2 v; void main(){ v = a * .5 + .5; gl_Position = vec4(a, .9999, 1.); }`, `varying vec2 v; uniform sampler2D s; uniform vec2 uPx; ${BR}
 void main(){ vec2 e = uPx; vec3 c = texture2D(s, v).rgb * .4 + (texture2D(s, v + e).rgb + texture2D(s, v - e).rgb + texture2D(s, v + e * vec2(1,-1)).rgb + texture2D(s, v + e * vec2(-1,1)).rgb) * .15; gl_FragColor = vec4(c + (h2(gl_FragCoord.xy * .0137) - .5) * .022, 1.); }`);
 const pSol = prog(`attribute vec2 a; uniform mat4 uM; varying float d, r; ${SURF} void main(){ r = a.x; float y = haut(r); d = -y - r * r / (2. * R); gl_Position = uM * vec4(cos(a.y) * r, y + onde(r), sin(a.y) * r, 1.); }`, `varying float d, r; uniform float uD, uBlanc, uNuit; ${COUL} ${BR}
-void main(){ vec3 c = mer(d); float bas = uD > 1. ? smoothstep(uD * .62, uD * .985, d) * smoothstep(8., 30., uD) : 0.; c = clair(c, bas); c = mix(c, vec3(.80,.92,.96), smoothstep(16., 46., r) * .5); c = clair(c, uBlanc); if (uNuit > .5) { c = mix(vec3(.05,.42,.58), vec3(.022,.17,.33), smoothstep(.2, 7., r)); c = mix(c, vec3(.45,.88,.96), exp(-r * r * .20)); } gl_FragColor = vec4(c + (h2(gl_FragCoord.xy * .0113) - .5) * .012, 1.); }`);
+void main(){ vec3 c = mer(d); float bas = uD > 1. ? smoothstep(uD * .62, uD * .985, d) * smoothstep(8., 30., uD) : 0.; c = clair(c, max(bas, uBlanc)); c = mix(c, vec3(.80,.92,.96), smoothstep(16., 46., r) * .5 * (1. - uBlanc)); if (uNuit > .5) { c = mix(vec3(.05,.42,.58), vec3(.022,.17,.33), smoothstep(.2, 7., r)); c = mix(c, vec3(.45,.88,.96), exp(-r * r * .20)); } gl_FragColor = vec4(c + (h2(gl_FragCoord.xy * .0113) - .5) * .012, 1.); }`);
 const pPts = prog(`attribute vec4 a; uniform mat4 uM; uniform float uH, uMin, uNuit; varying float vT, vA, vL; ${SURF}
 void main(){ float r = a.x, th = a.y + uT * .022 + uSpin * 5.5 / (1.6 + r); vec3 P = vec3(cos(th) * r, 0., sin(th) * r); vec2 m = P.xz - uSouris.xy; float dm = length(m), k = uSouris.z * exp(-dm * dm * .34); P.xz += m / (dm + .15) * k * 1.15; r = length(P.xz);
   float o = onde(r); P.y = haut(r) + o + .012 + k * .35; float d = uD * creux(r); vL = smoothstep(4.5, 10., d) * (1. - smoothstep(uD * .82, uD * .97, d) * step(12., uD)); vT = a.w; vL = max(vL, uNuit * smoothstep(1.6, 4., r)); gl_Position = uM * vec4(P, 1.); float w = gl_Position.w;
   float s = a.z * (.034 + .0030 * r) * (1. + o * 3.2 + k * .7) * uH / w; vA = clamp(s / uMin, 0., 1.) * smoothstep(1.2, 2.6, w) * smoothstep(74., 34., r) * (uD > 12. ? 1. - smoothstep(uD * .93, uD * .995, d) : 1.); gl_PointSize = clamp(s, uMin, 26.); }`,
 `varying float vT, vA, vL; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .36, d) * vA; if (a < .02) discard; vec3 c = mix(vec3(.24,.66,.79), vec3(.045,.46,.62), smoothstep(.08,.4,vT)); c = mix(c, vec3(.014,.29,.47), smoothstep(.36,.72,vT)); c = mix(c, vec3(.012,.19,.37), smoothstep(.74,1.,vT)); c = mix(c, vec3(.10,.62,.78), smoothstep(0.,.45,vL)); c = mix(c, mix(vec3(.55,.90,.97), vec3(1.), vT), smoothstep(.4,1.,vL)); gl_FragColor = vec4(c, a); }`);
 const pHom = prog(`attribute vec3 a, n; uniform mat4 uM; uniform vec4 uPos; uniform vec3 uOmbre; varying vec3 vN; varying float vH; void main(){ vec3 P = a * uPos.w; vH = a.y; P.xz += P.y * uOmbre.xy; if (uOmbre.z > .5) P.y = .012; vN = n; gl_Position = uM * vec4(P + uPos.xyz, 1.); }`,
-`varying vec3 vN; varying float vH; uniform vec4 uC; uniform vec3 uVue; ${BR} void main(){ if (uC.a < .999) { vec2 g = gl_FragCoord.xy / 5.; vec2 f = fract(g) - .5; if (h2(floor(g) * .173) > uC.a || dot(f, f) > .25 + uC.a * .3) discard; } float rim = uC.a > 0. ? pow(1. - abs(dot(normalize(vN), uVue)), 3.) : 0.; gl_FragColor = vec4(uC.rgb + vec3(.03,.13,.2) * rim, 1.); }`);
+`varying vec3 vN; varying float vH; uniform vec4 uC; uniform vec3 uVue; ${BR} void main(){ if (uC.a < .999) { vec2 g = gl_FragCoord.xy / 3.; vec2 f = fract(g) - .5; if (h2(floor(g) * .173) > uC.a || dot(f, f) > .25 + uC.a * .3) discard; } float rim = uC.a > 0. ? pow(1. - abs(dot(normalize(vN), uVue)), 3.) : 0.; gl_FragColor = vec4(uC.rgb + vec3(.03,.13,.2) * rim, 1.); }`);
 
 /* ---------- données ---------- */
 const buf = (d, t = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; };
@@ -91,13 +91,13 @@ addEventListener('pointermove', pt, {passive: true}); addEventListener('pointerd
 const lier = (b, l, n, t, no, st, of) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, t, no, st, of); };
 const commun = (q, m, D, t) => { gl.useProgram(q.p); const u = q.u; if (u.uM) gl.uniformMatrix4fv(u.uM, false, m); if (u.uD) gl.uniform1f(u.uD, D); if (u.uT) gl.uniform1f(u.uT, t); if (u.uSpin) gl.uniform1f(u.uSpin, T.p * T.p * 9); if (u.uSouris) gl.uniform3f(u.uSouris, sou.x, sou.z, sou.f * (1 - ss(.02, .2, T.p))); };
 const coupe = () => { for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i); };
-T.dessine = t => { taille(); if (!W) return; const p = T.p, {m, D, F} = cam(p); M = m; const blanc = ss(.9, .985, p);
+T.dessine = t => { taille(); if (!W) return; const p = T.p, {m, D, F} = cam(p); M = m; gl.colorMask(true, true, true, true); const blanc = ss(.70, .81, p);
   coupe(); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   if (p < .5) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SW, SH); gl.useProgram(pCiel.p); gl.uniform1f(pCiel.u.uT, t + 20); gl.uniform1f(pCiel.u.uAsp, W / H); lier(quad, pCiel.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null); coupe(); }
-  gl.viewport(0, 0, W, H); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.viewport(0, 0, W, H); gl.colorMask(true, true, true, true); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.colorMask(true, true, true, false);
   if (p < .5) { gl.useProgram(pFond.p); gl.uniform1i(pFond.u.s, 0); gl.uniform2f(pFond.u.uPx, .7 / SW, .7 / SH); lier(quad, pFond.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); coupe(); }
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(3, 60); commun(pSol, m, D, t); gl.uniform1f(pSol.u.uBlanc, blanc); gl.uniform1f(pSol.u.uNuit, T.nuit ? 1 : 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIdx); lier(bSol, pSol.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); gl.disable(gl.POLYGON_OFFSET_FILL); coupe();
-  const vis = 1 - ss(.86, .965, p);
+  const vis = 1 - ss(.68, .78, p);
   if (hom && vis > 0) { const h = mix(1.55, 1.25, ss(.1, .5, p)), y = -D, q = pHom, lo = mix(.55, 1.05, ss(.08, .5, p)); gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.uM, false, m); gl.uniform4f(q.u.uPos, 0, y, 0, h); if (q.u.uVue) gl.uniform3f(q.u.uVue, -F[0], -F[1], -F[2]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, hom.i); lier(hom.p, q.at.a, 3, gl.SHORT, true, 0, 0); if (q.at.n >= 0) lier(hom.n, q.at.n, 3, gl.BYTE, true, 0, 0);
     gl.disable(gl.DEPTH_TEST); { const an = mix(.30, 1.12, ss(.05, .42, p)); gl.uniform3f(q.u.uOmbre, lo * Math.cos(an), lo * Math.sin(an), 1); }; gl.uniform4f(q.u.uC, .05, mix(.27, .36, p), mix(.44, .55, p), vis); if (p < .12 || p > .3) gl.drawElements(gl.TRIANGLES, hom.c, gl.UNSIGNED_SHORT, 0); else { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.drawElements(gl.TRIANGLES, hom.c, gl.UNSIGNED_SHORT, 0); }
     gl.enable(gl.DEPTH_TEST); coupe(); }
