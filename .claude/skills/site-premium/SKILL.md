@@ -17,3 +17,10 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Livraison : compte OVH au nom du client (formule Starter, 22,90 € TTC la 1re année, domaine offert). Pas Vercel gratuit : usage commercial interdit.
 - Chaîne `tools/prospection/` : `liste.py <dossier>` (API recherche-entreprises, CA) → `sites.py <dossier>` (téléphones RGE ADEME, état du site) → `verif.py` (4 formes de l'adresse) → `cap.cjs` (capture téléphone) ; puis une recherche web par nom avant d'écrire « pas de site ».
 - Dépôt public : ne jamais y mettre la liste des entreprises (elle est dans `out/projet-sites/`, ignoré par git). Ne contacter personne sans l'accord de l'utilisateur.
+
+## Portfolio et sites de démonstration (24/12) — `portfolio-sites/`, `pub-portfolio/`
+- Cinq mondes : restaurant, couvreur, hôtel, carrosserie, menuisier + page `portfolio/` (« ARZA Studio », cinq bandes, 1 000 €). Une idée forte par site, jouable (météo du toit, néons à promener, heure de la montagne, meuble à étirer), titres de 3 à 5 mots, entreprises inventées et dites telles en pied de page.
+- **Vraie 3D sans 3D dans le navigateur** : Blender rend chaque lampe ou météo à part (groupes de lumière), `tools/*-webp.py` les range en couches légères (racine cubique), la page les mélange en WebGL. 27 néons = 72 Ko à 270 Ko.
+- Refaire un site : `tools/pluie.py`, `coupe.py`, `tunnel.py` (rendu), puis `toit-webp.py`, `coupe-webp.py`, `tunnel-webp.py`, `teinte-webp.py`. Bandes du portfolio : `node tools/bandes.cjs garage|couvreur <dossier>`.
+- **Filmer une vraie page pour une pub** : `pub-portfolio/filme.cjs <scène> <début> <fin>` pilote l'horloge et les animations, une image exacte par 1/60 s (0,1 à 0,8 s l'image) ; scènes dans `scenes.cjs` (clics, défilement, code remplacé à la volée). Montage Remotion `src/Film.tsx`, instants dans `src/contenu.ts`, bruitages `son.py` calés dessus, rendu `rendre.sh`.
+- Photos aériennes utilisables commercialement : IGN, Regione Toscana 2021 et 2023, Sentinel-2 cloudless **2016** seulement (après : usage commercial interdit).
