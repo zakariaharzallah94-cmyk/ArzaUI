@@ -24,3 +24,9 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Refaire un site : `tools/pluie.py`, `coupe.py`, `tunnel.py` (rendu), puis `toit-webp.py`, `coupe-webp.py`, `tunnel-webp.py`, `teinte-webp.py`. Bandes du portfolio : `node tools/bandes.cjs garage|couvreur <dossier>`.
 - **Filmer une vraie page pour une pub** : `pub-portfolio/filme.cjs <scène> <début> <fin>` pilote l'horloge et les animations, une image exacte par 1/60 s (0,1 à 0,8 s l'image) ; scènes dans `scenes.cjs` (clics, défilement, code remplacé à la volée). Montage Remotion `src/Film.tsx`, instants dans `src/contenu.ts`, bruitages `son.py` calés dessus, rendu `rendre.sh`.
 - Photos aériennes utilisables commercialement : IGN, Regione Toscana 2021 et 2023, Sentinel-2 cloudless **2016** seulement (après : usage commercial interdit).
+
+## Vu dans « Créer un site à +10 000 € avec Claude Code » (YouTube, envoyée le 24/12)
+- Leur méthode : copier le style d'une grande marque (bibliothèque Refero Styles), un seul prompt, trois retouches, les autres pages, mise en ligne. Bon pour une agence ou un logiciel ; pour un artisan, les vraies photos et la 3D portent mieux.
+- À reprendre : une ou deux sections sur fond sombre pour casser un site tout blanc ; à la fin, un **calendrier animé** où un curseur choisit le jour et l'heure (parle à un artisan : « prendre rendez-vous ») ; retouches demandées section par section.
+- Refero refuse les robots de Claude (`robots.txt`) : ne pas l'explorer automatiquement ; l'utilisateur peut coller lui-même un style dans la conversation.
+- Hébergement : la vidéo est sponsorisée par un lien et un code promo ; les prix d'appel montent nettement au renouvellement. On garde le compte au nom du client.

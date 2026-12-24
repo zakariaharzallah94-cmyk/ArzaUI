@@ -6,7 +6,7 @@ src, D = sys.argv[1], sys.argv[2]; pas = float(sys.argv[3]) if len(sys.argv) > 3
 os.makedirs(D, exist_ok=True); V = src
 if '://' in src:
     V = f'{D}/v.mp4'
-    if not os.path.exists(V): subprocess.run(['yt-dlp', '-q', '--no-playlist', '-f', 'mp4/best', '-o', V, src], check=True)
+    if not os.path.exists(V): subprocess.run(['yt-dlp', '--js-runtimes', 'node', '-q', '--no-playlist', '-f', 'mp4/best', '-o', V, src], check=True)
 i = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', V], capture_output=True, text=True, check=True).stdout)
 d = float(i['format']['duration']); v = next(s for s in i['streams'] if s['codec_type'] == 'video'); son = any(s['codec_type'] == 'audio' for s in i['streams']); pas = pas or max(1, round(d / 80, 1)); F = f'{D}/images'
 if not os.path.isdir(F): os.makedirs(F); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V, '-vf', f'fps=1/{pas},scale=-2:480', '-q:v', '4', f'{F}/%04d.jpg'], check=True)
