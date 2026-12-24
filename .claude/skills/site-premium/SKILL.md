@@ -30,3 +30,10 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - À reprendre : une ou deux sections sur fond sombre pour casser un site tout blanc ; à la fin, un **calendrier animé** où un curseur choisit le jour et l'heure (parle à un artisan : « prendre rendez-vous ») ; retouches demandées section par section.
 - Refero refuse les robots de Claude (`robots.txt`) : ne pas l'explorer automatiquement ; l'utilisateur peut coller lui-même un style dans la conversation.
 - Hébergement : la vidéo est sponsorisée par un lien et un code promo ; les prix d'appel montent nettement au renouvellement. On garde le compte au nom du client.
+
+## Référencement Google du site vendu (24/12, vidéo TikTok « /seo audit », vérifiée dans la doc Google)
+- Personne ne peut « forcer » Google ni payer pour mieux se classer : ne jamais promettre la première place à un client.
+- Réponses IA de Google : aucun balisage ni fichier spécial n'est demandé ; il faut une page indexée, visible avec un extrait, et un contenu utile.
+- Commerce local : la fiche d'établissement Google compte autant que le site (pertinence, distance, notoriété, avis). La faire remplir par le client : catégorie, services, horaires, photos, lien du site.
+- À la mise en ligne, avec les vraies données du client : titre « métier + ville », description, nom, adresse et téléphone identiques à la fiche, données structurées `LocalBusiness`, `sitemap.xml`, `robots.txt`, Search Console.
+- Contrôle : skill `seo` seul. `AgriciDaniel/claude-seo` (MIT, relu mais pas installé) lance jusqu'à 18 agents à la fois : trop de tokens, et l'utilisateur en veut 2 au plus.
