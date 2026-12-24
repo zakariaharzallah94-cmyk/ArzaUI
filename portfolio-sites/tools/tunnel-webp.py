@@ -22,3 +22,7 @@ for v,zone in(('large',(.08,.42,.86,.90)),('haut',(.05,.46,1,.76))):
     c=1-np.exp(-som*1.15); Image.fromarray((np.clip(c,0,1)**(1/2.2)*255).astype(np.uint8)).resize((w*3//4,h*3//4),Image.LANCZOS).save(f'{S}/{v}.webp',quality=72,method=6)
     R.setdefault(v,{}).update(w=w,h=h,hex=d['hex'],bosses=d['bosses'],e=E,cadre=cadre(d,v)); print(v,w,h,round(tot/1024),'Ko')
 R['teintes']=[T.get(g,(1,.985,.95)) for g in G]; json.dump(R,open(S+'/neon.json','w'),separators=(',',':'))
+import base64  # tout dans un seul fichier par vue : l = voiture entière, b = zones avec bosses
+for v in ('large','haut'):
+    d=lambda q:[base64.b64encode(open(f'{sys.argv[2]}/{q}/{i:02d}.webp','rb').read()).decode() for i in range(27)]
+    if os.path.isdir(f'{sys.argv[2]}/{v}'): json.dump(dict(l=d(v),b=d(v+'-b')),open(f'{sys.argv[2]}/{v}.json','w'),separators=(',',':'))
