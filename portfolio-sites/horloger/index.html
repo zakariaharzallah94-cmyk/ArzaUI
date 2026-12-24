@@ -150,7 +150,7 @@ function dessine(){let a=-1,b=1e9;for(const i of deco.keys()){if(i<=cur&&i>a)a=i
  if(b-a>2)pose(deco.get(u<.5?a:b),1);else{pose(deco.get(a),1);if(u>.02&&b!==a)pose(deco.get(b),u)}cx.globalAlpha=1}
 const en=$('header'),CH=$$('.ch').map(e=>({e,a:+e.dataset.f.split(',')[0],b:+e.dataset.f.split(',')[1]})),ET=$$('.et').map(e=>({e,k:e.dataset.k})),cp=$('.cpt');
 function textes(){for(const c of CH){const v=cur>=c.a&&cur<=c.b;if(c.v!==v)c.e.classList.toggle('la',c.v=v)}
- cp.classList.toggle('la',cur>24&&cur<100);en.classList.toggle('film',cur>22&&cur<206);if(!portrait())cp.style.opacity=1-doux(188,198,cur);
+ cp.classList.toggle('la',cur>24&&cur<100);if(!portrait())cp.style.opacity=1-doux(188,198,cur);
  const f=Math.round(cur),q=info.etiquettes[f]||info.etiquettes[f-1]||info.etiquettes[f+1],v=cur>205&&!!q,s=innerWidth/W;for(const t of ET){if(t.v!==v)t.e.classList.toggle('la',t.v=v);if(!v||!q[t.k])continue;const x=(cadre[0]+q[t.k][0]*cadre[2])*s,y=(cadre[1]+q[t.k][1]*cadre[3])*s;t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
   if(portrait()){t.e.style.setProperty('--w',Math.max(8,innerWidth-(ET.l||(ET.l=Math.max(...ET.map(q=>q.e.firstElementChild.offsetWidth))))-22-x).toFixed(1)+'px')}}}
 /* compteur : une aiguille qui fait le tour en une seconde, soixante tierces */
@@ -186,7 +186,7 @@ function tour(t){const dt=Math.min(.05,(t-av)/1000||.016);av=t;const r=film.getB
  if(r.bottom>0){if(cur!==p||aRefaire){aRefaire=false;dessine();textes()}decode();vid.style.opacity=vid.readyState>2&&cur<1.2?1:0;compte()}
  loupe(t);const s=rg.getBoundingClientRect();if(s.top<innerHeight&&s.bottom>0){const u=born((innerHeight-s.top)/(innerHeight+s.height));rg.style.transform=`translate3d(${(-(rg.offsetWidth-innerWidth)*(calme?.5:u)).toFixed(1)}px,0,0)`}
  const m=mv.parentNode.getBoundingClientRect();if(!calme&&m.top<innerHeight&&m.bottom>0)mv.style.transform=`translate3d(0,${((m.top+m.height/2-innerHeight/2)*-.05).toFixed(1)}px,0)`;requestAnimationFrame(tour)}
-addEventListener('scroll',()=>{const y=scrollY,q=$('#pieces').getBoundingClientRect();en.classList.toggle('clair',q.top<34&&q.bottom>50);if(Math.abs(y-ys)>8){en.classList.toggle('cache',y>ys&&y>film.offsetHeight-innerHeight*.5);ys=y}},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,q=$('#pieces').getBoundingClientRect();en.classList.toggle('clair',q.top<34&&q.bottom>50);en.classList.toggle('film',y>innerHeight*.5&&y<film.offsetHeight-innerHeight*.4);if(Math.abs(y-ys)>8){en.classList.toggle('cache',y>ys&&y>film.offsetHeight-innerHeight*.5);ys=y}},{passive:true});
 const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('la');io.unobserve(e.target)}}),{threshold:.9});$$('.froid').forEach(e=>io.observe(e));
 addEventListener('resize',taille);taille();requestAnimationFrame(tour);window.__film={etat:()=>({cur,cible,brut:brut.size,deco:deco.size,F})};
 }
