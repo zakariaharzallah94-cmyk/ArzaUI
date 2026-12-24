@@ -125,6 +125,10 @@
 - Leçons : pas de GPU ici, donc fluidité à mesurer sur un vrai appareil ; le verrouillage de la souris ne marche pas dans le navigateur de test ; lumière très vive = pixels infinis, plafonner avant
   le filtre de netteté ; sol trop clair au loin = reflet rasant du ciel. **2 agents au plus** (demande de l'utilisateur : ils consomment trop de tokens).
 
+## Idée mise de côté : interface vocale « façon Jarvis » (24/12, l'utilisateur en reparle « demain ou quand tu pourras »)
+- D'après une vidéo TikTok envoyée (assistant « Zero » : cerveau lumineux 3D qui réagit à la voix, états « Listening » / « Thinking », panneaux de chiffres qui s'ouvrent).
+  Avis donné : page web à part (l'écran vocal de Claude ne se change pas), lune rouge à particules plutôt que le cerveau, en français, d'abord branchée sur Aplomb. **Rien à construire avant qu'il en reparle.**
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre
