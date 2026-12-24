@@ -8,27 +8,27 @@
 <meta name="description" content="Chocolats tempérés à 31 degrés, à la main, à Rennes. Composez votre boîte de neuf bouchées.">
 <meta name="theme-color" content="#0b0503">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..500,100,1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400..700&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 :root{--nuit:#0b0503;--ivoire:#f3e7d2;--creme:#fbf3e4;--cacao:#2a110a;--or:#efb758;--lait:#8f4a20;--gris:#75503a;--m:clamp(20px,4.6vw,76px)}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--nuit);color:var(--creme);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--nuit);color:var(--creme);font:450 18px/1.5 Jost,Futura,'Century Gothic',sans-serif;font-feature-settings:'kern','liga';overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,canvas,video,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:6px}
-h1,h2{font-weight:850;font-stretch:125%;letter-spacing:-.025em;line-height:.96;text-wrap:balance}
+h1,h2{font-family:'Rozha One',Didot,'Bodoni 72',serif;font-weight:400;letter-spacing:-.008em;line-height:1;text-wrap:balance}p{text-wrap:pretty}
 .et br{display:none}
-i.s{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-stretch:normal;letter-spacing:-.035em;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:1.13em;line-height:.92}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:700;font-stretch:112%;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:transform .25s,background .25s,color .25s,opacity .25s}
-.bt:active{transform:scale(.97)}.bt.o{background:var(--or);color:#24100a}.bt.f{box-shadow:inset 0 0 0 1.5px rgba(251,243,228,.38)}.bt.n{background:var(--cacao);color:var(--creme)}.bt[disabled]{opacity:.38;cursor:default}
-@media(hover:hover){.bt.o:hover{background:#ffd07c}.bt.f:hover{background:rgba(251,243,228,.12)}.bt.n:hover:not([disabled]){background:#4a2113}}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:2px;font-weight:600;font-size:17px;letter-spacing:.005em;text-decoration:none;white-space:nowrap;position:relative;transition:background .25s,color .25s,opacity .25s}
+.bt::after{content:"";position:absolute;inset:4px;border:1px solid currentColor;opacity:.42;pointer-events:none;transition:inset .25s,opacity .25s}
+.bt:active::after{inset:7px}.bt.o{background:var(--or);color:#24100a}.bt.r{box-shadow:inset 0 0 0 1px currentColor}.bt.n{background:var(--cacao);color:var(--creme)}.bt[disabled]{opacity:.4;cursor:default}
+@media(hover:hover){.bt.o:hover{background:#fbcb74}.bt.n:hover:not([disabled]){background:#451d10}.bt:hover:not([disabled])::after{inset:6px;opacity:.7}}
 
 /* en-tête */
 header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:34px;padding:calc(18px + env(safe-area-inset-top)) var(--m) 18px;transition:color .4s,transform .45s cubic-bezier(.3,.8,.3,1)}
 header.cache{transform:translateY(-110%)}header.clair{color:var(--cacao)}
-.logo{display:flex;align-items:center;gap:11px;font-weight:850;font-stretch:125%;font-size:20px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
-header nav{display:flex;gap:30px}header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
-header .bt{min-height:46px;padding:0 22px;font-size:14.5px}header.clair .bt.o{background:var(--cacao);color:var(--creme)}
+.logo{margin-right:auto;padding:6px 0}.logo svg{height:34px;width:auto;overflow:visible}
+header nav{display:flex;gap:30px}header nav a{text-decoration:none;font-weight:500;font-size:17px;padding:10px 0}
+header .bt{min-height:46px;padding:0 22px;font-size:16px}header.clair .bt.o{background:var(--cacao);color:var(--creme)}header.clair .ac{fill:#b9741c}
 
 /* le film */
 #film{position:relative;height:940vh;background:var(--nuit)}
@@ -37,80 +37,83 @@ header .bt{min-height:46px;padding:0 22px;font-size:14.5px}header.clair .bt.o{ba
 .scene>video{object-fit:cover;transition:opacity .3s}
 #or{pointer-events:none}
 .om{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,5,3,.62),transparent 19%),radial-gradient(75% 95% at 6% 100%,rgba(11,5,3,.93),rgba(11,5,3,.72) 42%,transparent 78%),radial-gradient(42% 46% at 98% 100%,rgba(11,5,3,.72),transparent 80%)}
-.gd{position:absolute;left:0;top:46%;white-space:nowrap;font-weight:900;font-stretch:125%;font-size:min(25vw,46vh);line-height:.8;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.6px rgba(255,214,150,.62);transform:translate3d(0,-50%,0);opacity:0;transition:opacity .5s;will-change:transform;pointer-events:none}
-.gd.la{opacity:1}
+.gd{position:absolute;left:0;top:46%;white-space:nowrap;font-family:'Rozha One',Didot,serif;font-size:min(27vw,52vh);line-height:.8;letter-spacing:-.02em;color:#ffe3b0;mix-blend-mode:overlay;transform:translate3d(0,-50%,0);opacity:0;transition:opacity .5s;will-change:transform;pointer-events:none}
+.gd.la{opacity:.78}.gd.v{mix-blend-mode:normal}.gd.v.la{opacity:.1}
 .ch{position:absolute;left:var(--m);bottom:calc(100lvh - 100svh + clamp(34px,8.4vh,92px));width:min(590px,43vw);visibility:hidden;transition:visibility 0s .5s}
 .ch.la{visibility:visible;transition-delay:0s}
-.ch h1,.ch h2{font-size:clamp(38px,4.7vw,86px);text-shadow:0 2px 40px rgba(11,5,3,.55)}
-.ch h1{font-size:clamp(42px,5.5vw,100px)}
-.li{display:block;overflow:hidden;padding:.06em .08em .16em 0;margin-bottom:-.12em}.li>*{display:block;transform:translateY(112%);transition:transform .5s cubic-bezier(.5,0,.8,.3)}
+.ch h1,.ch h2{font-size:clamp(40px,5.1vw,94px);text-shadow:0 2px 40px rgba(11,5,3,.55)}
+.ch h1{font-size:clamp(46px,6.5vw,122px)}
+.li{display:block;overflow:hidden;padding:.12em .08em .2em 0;margin:0 0 -.32em}.li:first-child{margin-top:-.12em}.li:last-child{margin-bottom:-.2em}.li>*{display:block;transform:translateY(112%);transition:transform .5s cubic-bezier(.5,0,.8,.3)}
 .la .li>*{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1)}.la .li+.li>*{transition-delay:.09s}
-.ch p{max-width:37ch;margin-top:20px;font-size:clamp(16.5px,1.25vw,20px);line-height:1.48;color:#f6e6cd;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;text-shadow:0 1px 18px rgba(11,5,3,.9)}
+.ch p{max-width:37ch;margin-top:20px;font-size:clamp(18px,1.36vw,22px);line-height:1.42;color:#f6e6cd;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;text-shadow:0 1px 18px rgba(11,5,3,.9)}
 .ch .ac{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
 .la p,.la .ac{opacity:1;transform:none;transition:opacity .8s .28s,transform .8s .28s cubic-bezier(.16,1,.3,1)}.la .ac{transition-delay:.4s}
 #c0{bottom:auto;top:calc(50svh + 14px);transform:translateY(-50%)}
 /* la courbe de tempérage */
 .jauge{position:absolute;right:var(--m);bottom:calc(100lvh - 100svh + clamp(30px,6.6vh,70px));width:clamp(210px,19vw,300px);text-align:right;transition:opacity .5s}
-.jauge output{display:block;font-weight:800;font-stretch:125%;font-size:clamp(28px,2.7vw,44px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 20px rgba(11,5,3,.8)}
+.jauge output{display:block;font-weight:500;font-size:clamp(32px,2.9vw,48px);letter-spacing:-.01em;line-height:1;text-shadow:0 1px 20px rgba(11,5,3,.8)}
+.jauge b{display:inline-block;width:.56em;text-align:center;font-weight:inherit}
 .jauge svg{width:100%;height:auto;margin-top:12px;overflow:visible}
 /* étiquettes de la bouchée ouverte */
-.et{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s;font-weight:700;font-stretch:112%;font-size:clamp(14.5px,1.15vw,18px);line-height:1.2;pointer-events:none;white-space:nowrap}
+.et{position:absolute;left:0;top:0;opacity:0;transition:opacity .45s;font-weight:500;font-size:clamp(16px,1.25vw,20px);line-height:1.2;pointer-events:none;white-space:nowrap}
 .et.la{opacity:1}.et::before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--or);left:-4.5px;top:-4.5px}
 .et::after{content:"";position:absolute;left:0;width:1.5px;height:var(--h);background:linear-gradient(var(--or),rgba(239,183,88,.25))}.et.ht::after{bottom:0}.et.bs::after{top:0}
 .et span{position:absolute;left:0;transform:translateX(-50%)}.et.ht span{bottom:calc(var(--h) + 8px)}.et.bs span{top:calc(var(--h) + 8px)}
 
 /* la boîte */
-.iv{background:var(--ivoire);color:var(--cacao);position:relative}
-.coule{position:absolute;left:0;top:-1px;width:100%;height:clamp(110px,17vw,250px);z-index:2;pointer-events:none}
-#boite{padding:clamp(190px,21vw,330px) var(--m) clamp(80px,9vw,150px);display:grid;grid-template:"b t" auto "b p" 1fr/minmax(0,1.02fr) minmax(0,1fr);column-gap:clamp(36px,6vw,110px);max-width:1560px;margin:auto}#boite h2{grid-area:t}.pan{grid-area:p}
-.tt h2,#boite h2{font-size:clamp(40px,5vw,88px)}
+.iv{background:var(--ivoire);color:var(--cacao);position:relative;overflow-x:clip}
+.coule{position:absolute;left:0;top:-1px;width:100%;max-width:none;height:auto;z-index:2;pointer-events:none;transform-origin:50% 0;will-change:transform}
+#boite{scroll-margin-top:-13vw;padding:clamp(200px,22vw,400px) var(--m) clamp(80px,9vw,150px);display:grid;grid-template:"b t" auto "b p" 1fr/minmax(0,1.02fr) minmax(0,1fr);column-gap:clamp(36px,6vw,110px);max-width:1560px;margin:auto}#boite h2{grid-area:t}.pan{grid-area:p}
+.tt h2,#boite h2{font-size:clamp(42px,5vw,90px)}
 .bx{grid-area:b;position:relative;width:100%;max-width:680px;margin:auto;aspect-ratio:1;filter:drop-shadow(0 34px 34px rgba(66,28,10,.34))}
 .bx>img{width:100%}
 .sl{position:absolute;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:14px}
 .sl img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 7px rgba(0,0,0,.6));animation:tombe .5s cubic-bezier(.2,1.25,.4,1)}
 @keyframes tombe{from{transform:translateY(-46%) scale(1.32);opacity:0}}
 .sorte{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 8px;margin:clamp(26px,3vw,46px) 0 clamp(26px,3vw,40px)}
-.sorte button{display:block;width:100%;text-align:center;font-weight:700;font-stretch:106%;font-size:15.5px;line-height:1.2;border-radius:18px;padding:4px 2px 10px}
-.sorte small{display:block;font-weight:500;font-stretch:100%;font-size:14px;color:var(--gris);margin-top:4px}
+.sorte button{display:block;width:100%;text-align:center;font-weight:600;font-size:18px;line-height:1.2;border-radius:2px;padding:4px 2px 10px}
+.sorte small{display:block;font-weight:450;font-size:16px;line-height:1.25;color:var(--gris);margin-top:3px;text-wrap:balance}
 .sorte img{width:min(108px,78%);aspect-ratio:1;margin:0 auto 8px;filter:drop-shadow(0 11px 9px rgba(66,28,10,.34));transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
 @media(hover:hover){.sorte button:hover img{transform:translateY(-8px) rotate(-5deg)}}.sorte button:active img{transform:scale(.9)}
-.tot{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}.tot output{font-weight:800;font-stretch:120%;font-size:clamp(24px,2.1vw,32px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:4.6em}
-.tot .bt.r{box-shadow:inset 0 0 0 1.5px rgba(42,17,10,.3)}.msg{min-height:1.6em;margin-top:18px;font-weight:600}
+.tot{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}.tot output{font-weight:500;font-size:clamp(27px,2.2vw,34px);letter-spacing:-.01em;min-width:3.9em}
+.msg{min-height:1.6em;margin-top:18px;font-weight:600}
 
 /* les autres */
 #autres{padding:0 var(--m) clamp(90px,10vw,170px);max-width:1560px;margin:auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.4vw,24px);align-items:end}
-#autres figure{position:relative;overflow:hidden;border-radius:clamp(14px,1.5vw,24px)}#autres img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+#autres figure{position:relative;overflow:hidden}#autres img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 @media(hover:hover){#autres figure:hover img{transform:scale(1.045)}}
-#autres figcaption{position:absolute;left:0;right:0;top:0;padding:clamp(18px,1.8vw,30px);display:flex;justify-content:space-between;gap:12px;font-weight:800;font-stretch:118%;font-size:clamp(17px,1.5vw,25px);letter-spacing:-.02em;line-height:1.1}
+#autres figcaption{position:absolute;left:0;right:0;top:0;padding:clamp(18px,1.8vw,30px);display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:clamp(19px,1.5vw,25px);line-height:1.15}#autres small{display:block;font-size:.8em;font-weight:450;color:#5f3d28}
 
 /* samedi */
 #samedi{position:relative;min-height:112vh;display:flex;align-items:flex-end;overflow:hidden;padding:120px var(--m) clamp(50px,7vw,110px)}
 #samedi>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}#samedi::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,5,3,.94),rgba(11,5,3,.55) 38%,rgba(11,5,3,0) 72%)}
-#samedi>div{position:relative;z-index:1;max-width:900px}#samedi h2{font-size:clamp(42px,6.4vw,116px)}#samedi p{margin:22px 0 28px;max-width:46ch;font-size:clamp(17px,1.35vw,21px)}
+#samedi>div{position:relative;z-index:1;max-width:900px}#samedi h2{font-size:clamp(44px,6.6vw,120px)}#samedi p{margin:22px 0 28px;max-width:46ch;font-size:clamp(17px,1.35vw,21px)}
 /* venir */
 #venir{padding:clamp(70px,8vw,130px) var(--m) 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;font-size:clamp(18px,1.5vw,23px);line-height:1.5}
-#venir b{display:block;font-stretch:118%;letter-spacing:-.02em;margin-bottom:8px;color:var(--or)}#venir table{border-spacing:0}#venir td:first-child{padding-right:26px}
-footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08f76;font-size:14px;line-height:1.6}
+#venir b{display:block;font:400 1.25em/1.2 'Rozha One',serif;margin-bottom:8px;color:var(--or)}#venir table{border-spacing:0}#venir td:first-child{padding-right:26px}
+footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08f76;font-size:15.5px;line-height:1.6}
 
-@media(max-width:1000px){header nav{display:none}#boite{grid-template:"t" "b" "p"/minmax(0,1fr);row-gap:30px;padding-top:clamp(170px,30vw,300px)}#autres{grid-template-columns:1fr 1fr}#autres figure:first-child{grid-column:1/-1}#autres figure:first-child img{aspect-ratio:1}}
+.tel{display:inline-block;padding:9px 0;margin:-9px 0}
+@media(max-width:1240px){.tot output{flex-basis:100%}}
+@media(max-width:1000px){header nav{display:none}#boite{grid-template:"t" "b" "p"/minmax(0,1fr);row-gap:30px;padding-top:clamp(176px,32vw,320px)}#autres{grid-template-columns:1fr 1fr}#autres figure:first-child{grid-column:1/-1}#autres figure:first-child img{aspect-ratio:1}}
 @media(max-aspect-ratio:4/5),(max-width:620px){
  #film{height:820vh}.ch,#c0{width:auto;right:var(--m);top:auto;transform:none;bottom:calc(100lvh - 100svh + 26px + env(safe-area-inset-bottom))}
- .ch h1{font-size:clamp(39px,11.4vw,84px)}.ch h2{font-size:clamp(35px,10.2vw,74px)}.ch p{margin-top:14px}.ch .ac{margin-top:20px}.ch .ac .bt{flex:1}
+ .ch h1{font-size:clamp(42px,12.4vw,92px)}.ch h2{font-size:clamp(38px,10.9vw,80px)}.ch p{margin-top:14px}.ch .ac{margin-top:20px}.ch .ac .bt{flex:0 1 420px}.ch .ac span{flex-basis:100%;max-width:420px;text-align:center}
  .scene::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(0deg,rgba(11,5,3,.93) 22%,rgba(11,5,3,.6) 62%,transparent);z-index:0;pointer-events:none}.ch,.jauge,.et{z-index:1}.om{background:linear-gradient(180deg,rgba(11,5,3,.66),transparent 24%)}
  .et br{display:inline}.et.ht span,.et.bs span{line-height:1.15}.et[data-c]::after{height:1.5px;width:var(--w);top:-.75px;bottom:auto;background:linear-gradient(90deg,var(--or),rgba(239,183,88,.25))}.et[data-c=g]::after{left:auto;right:0;background:linear-gradient(270deg,var(--or),rgba(239,183,88,.25))}
  .et[data-c] span{top:0!important;bottom:auto!important;transform:translateY(-50%)}.et[data-c=d] span{left:calc(var(--w) + 8px)}.et[data-c=g] span{left:auto;right:calc(var(--w) + 8px)}
- .gd{top:41%;font-size:34vw;-webkit-text-stroke-width:1.3px}
- .jauge{bottom:auto;top:calc(76px + env(safe-area-inset-top));width:132px}.jauge output{font-size:23px}.jauge svg{margin-top:7px}
+ .gd{top:41%;font-size:38vw}
+ .jauge{bottom:auto;top:calc(76px + env(safe-area-inset-top));width:132px}.jauge output{font-size:26px}.jauge svg{margin-top:7px}
  #venir{grid-template-columns:1fr;gap:30px}
 }
-@media(max-width:620px){body{font-size:16.5px}#autres{grid-template-columns:1fr}.sorte{gap:18px 2px}.sorte button{font-size:14.5px}.tot .bt{flex:1}.tot output{flex-basis:100%}#samedi{min-height:92vh}}
+@media(max-width:620px){.coule{width:210%;left:-72%}body{font-size:17.5px}#autres{grid-template-columns:1fr}.sorte{gap:18px 2px}.sorte button{font-size:17px}.sorte small{font-size:15px}.tot .bt{flex:1}.tot output{flex-basis:100%}#samedi{min-height:92vh}}
 @media(max-height:640px) and (min-aspect-ratio:4/5){.ch h1,.ch h2{font-size:clamp(30px,8.6vh,60px)}.ch p{margin-top:10px;font-size:15.5px}.ch .ac{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
 <header>
- <a class="logo" href="#film"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 0c3.4 6.2 9.8 9.6 9.8 16A9.8 9.8 0 0 1 11 26a9.8 9.8 0 0 1-9.8-10C1.200 9.600 7.600 6.200 11 0z" fill="#efb758"/><path d="M11 21.500a5.200 5.200 0 0 1-5.200-5" fill="none" stroke="#2a110a" stroke-width="2.200" stroke-linecap="round"/></svg>Vesprée</a>
+ <a class="logo" href="#film" aria-label="Vesprée, accueil"><svg viewBox="0 -745 3669 990" width="126" height="34" aria-hidden="true"><path fill="currentColor" d="M616 -560V-540H548L335 0H309L58 -540H10V-560H293V-540H244L390 -205L522 -540H442V-560ZM1070 -200H768Q778 -24 905 -24Q939 -24 982 -40Q1026 -56 1046 -85L1060 -75Q1038 -38 985 -14Q932 10 880 10Q827 10 785 0Q743 -11 703 -36Q663 -61 640 -111Q618 -161 618 -232Q618 -353 685 -412Q752 -470 848 -470Q943 -470 1006 -406Q1070 -342 1070 -200ZM767 -220H930Q930 -312 910 -381Q891 -450 848 -450Q805 -450 786 -384Q767 -317 767 -231ZM1368 -8Q1472 -8 1472 -65Q1472 -97 1436 -118Q1400 -138 1349 -151Q1298 -164 1248 -181Q1199 -198 1166 -235Q1134 -272 1140 -332Q1146 -392 1202 -431Q1257 -470 1338 -470Q1420 -470 1470 -444Q1520 -418 1526 -374Q1530 -347 1518 -324Q1505 -301 1476 -300Q1448 -299 1430 -315Q1411 -331 1412 -352Q1413 -373 1428 -390Q1443 -406 1443 -416Q1443 -433 1410 -442Q1378 -450 1336 -450Q1293 -450 1266 -431Q1239 -412 1239 -384Q1239 -356 1272 -336Q1306 -316 1354 -304Q1402 -291 1450 -276Q1497 -260 1530 -226Q1564 -192 1564 -140Q1564 -71 1515 -30Q1466 12 1367 12Q1268 12 1206 -18Q1145 -48 1139 -95Q1135 -122 1148 -145Q1161 -168 1189 -169Q1217 -170 1236 -154Q1254 -138 1253 -117Q1252 -96 1237 -80Q1222 -63 1222 -53Q1222 -33 1268 -20Q1315 -8 1368 -8ZM1798 -241V-76Q1825 -22 1868 -22Q1912 -22 1943 -72Q1974 -122 1974 -232Q1974 -343 1950 -388Q1926 -432 1877 -432Q1828 -432 1813 -392Q1798 -352 1798 -241ZM1798 -414Q1832 -472 1920 -472Q2008 -472 2067 -408Q2126 -344 2126 -227Q2126 -110 2068 -44Q2010 22 1927 22Q1886 22 1850 5Q1814 -12 1798 -46V190H1848V210H1648V-440H1598V-460H1798ZM2446 0H2196V-20H2246V-440H2196V-460H2396V-341Q2405 -390 2428 -421Q2452 -452 2480 -462Q2509 -472 2536 -472Q2562 -472 2586 -462Q2611 -453 2623 -424Q2635 -396 2624 -368Q2613 -339 2586 -327Q2558 -315 2535 -324Q2512 -333 2502 -348Q2492 -364 2488 -378Q2478 -415 2461 -415Q2442 -415 2419 -350Q2396 -284 2396 -211V-20H2446ZM3121 -200H2819Q2829 -24 2956 -24Q2990 -24 3034 -40Q3077 -56 3097 -85L3111 -75Q3089 -38 3036 -14Q2983 10 2930 10Q2878 10 2836 0Q2794 -11 2754 -36Q2714 -61 2692 -111Q2669 -161 2669 -232Q2669 -353 2736 -412Q2803 -470 2898 -470Q2994 -470 3058 -406Q3121 -342 3121 -200ZM2818 -220H2981Q2981 -312 2962 -381Q2942 -450 2899 -450Q2856 -450 2837 -384Q2818 -317 2818 -231ZM3636 -200H3334Q3344 -24 3471 -24Q3505 -24 3548 -40Q3592 -56 3612 -85L3626 -75Q3604 -38 3551 -14Q3498 10 3446 10Q3393 10 3351 0Q3309 -11 3269 -36Q3229 -61 3206 -111Q3184 -161 3184 -232Q3184 -353 3251 -412Q3318 -470 3414 -470Q3509 -470 3572 -406Q3636 -342 3636 -200ZM3333 -220H3496Q3496 -312 3476 -381Q3457 -450 3414 -450Q3371 -450 3352 -384Q3333 -317 3333 -231Z"/><path class="ac" fill="#efb758" d="M2849-505C2866-600 2902-702 2972-702C3032-702 3040-634 2996-594C2954-556 2894-532 2849-505Z"/></svg></a>
  <nav aria-label="Principal"><a href="#boite">La boîte</a><a href="#autres">La boutique</a><a href="#samedi">L’atelier</a><a href="#venir">Venir</a></nav>
  <a class="bt o" href="#boite">Commander</a>
 </header>
@@ -119,31 +122,31 @@ footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08
  <div class="scene">
   <canvas id="c" aria-hidden="true"></canvas><video id="b" muted loop playsinline preload="none" aria-hidden="true"></video><canvas id="or" aria-hidden="true"></canvas>
   <div class="om" aria-hidden="true"></div><div class="gd" data-f="28,54" aria-hidden="true">FONTE</div><div class="gd" data-f="60,90" aria-hidden="true">TOURNE</div><div class="gd" data-f="107,138" aria-hidden="true">PRALINÉ</div>
-  <div class="ch la" id="c0" data-f="-9,19"><h1><span class="li"><span>31 degrés,</span></span><span class="li"><i class="s">pas un de plus.</i></span></h1><p>À 31 °C, le chocolat noir brille, casse net et fond en bouche. À 35, il faut tout recommencer.</p><div class="ac"><a class="bt o" href="#boite">Composer ma boîte</a></div></div>
-  <div class="ch" data-f="28,53"><h2><span class="li"><span>50 degrés,</span></span><span class="li"><i class="s">il oublie tout.</i></span></h2><p>Ses cristaux ont fondu. Plus de brillant, plus de casse : on repart de zéro.</p></div>
-  <div class="ch" data-f="60,89"><h2><span class="li"><span>On tourne</span></span><span class="li"><i class="s">jusqu’à 28.</i></span></h2><p>Sans s’arrêter. C’est le mouvement qui fait naître les bons cristaux.</p></div>
-  <div class="ch" data-f="107,137"><h2><span class="li"><span>Des noisettes,</span></span><span class="li"><i class="s">du sucre, du feu.</i></span></h2><p>Torréfiées, caramélisées à sec, puis broyées ensemble.</p></div>
-  <div class="ch" data-f="153,194"><h2><span class="li"><span>Deux couches,</span></span><span class="li"><i class="s">une seule chance.</i></span></h2><p>Le praliné d’abord. Puis le chocolat noir, à 31 degrés.</p></div>
-  <div class="ch" data-f="209,999"><h2><span class="li"><span>Rien</span></span><span class="li"><i class="s">à cacher.</i></span></h2></div>
-  <div class="et ht" data-k="or_" style="--h:44px"><span>Feuille<br>d’or</span></div><div class="et bs" data-k="noisette" data-c="d" style="--h:104px"><span>Noisette<br>entière</span></div><div class="et ht" data-k="praline" data-c="g" style="--h:56px"><span>Praliné<br>maison</span></div><div class="et bs" data-k="coque" data-c="g" style="--h:86px"><span>Chocolat<br>noir 70 %</span></div>
+  <div class="ch la" id="c0" data-f="-9,19"><h1><span class="li"><span>31 degrés,</span></span><span class="li"><span>pas un de plus.</span></span></h1><p>Chocolatier à Rennes. À 31 °C, le chocolat noir brille, casse net et fond en bouche. À 35, il faut tout recommencer.</p><div class="ac"><a class="bt o" href="#boite">Composer ma boîte</a><span>9 chocolats pour 17,10 €</span></div></div>
+  <div class="ch" data-f="28,53"><h2><span class="li"><span>50 degrés,</span></span><span class="li"><span>il oublie tout.</span></span></h2><p>Ses cristaux ont fondu. Plus de brillant, plus de casse : on repart de zéro.</p></div>
+  <div class="ch" data-f="60,89"><h2><span class="li"><span>On tourne</span></span><span class="li"><span>jusqu’à 28.</span></span></h2><p>Sans s’arrêter : c’est le mouvement qui fait naître les bons cristaux.</p></div>
+  <div class="ch" data-f="107,137"><h2><span class="li"><span>Noisettes, sucre,</span></span><span class="li"><span>et du feu.</span></span></h2><p>Torréfiées, caramélisées à sec, puis broyées jusqu’à ce que ça coule.</p></div>
+  <div class="ch" data-f="153,194"><h2><span class="li"><span>Le praliné,</span></span><span class="li"><span>puis le noir.</span></span></h2><p>Il fige en moins de cinq minutes. Ce n’est pas le moment de répondre au téléphone.</p></div>
+  <div class="ch" data-f="209,999"><h2><span class="li"><span>Et voilà</span></span><span class="li"><span>une vesprée.</span></span></h2><p>En vieux français, c’est la fin de la journée. L’heure d’en manger une.</p></div>
+  <div class="et ht" data-k="or_" style="--h:44px"><span>Feuille <br>d’or</span></div><div class="et bs" data-k="noisette" data-c="d" style="--h:104px"><span>Noisette <br>entière</span></div><div class="et ht" data-k="praline" data-c="g" style="--h:56px"><span>Praliné <br>maison</span></div><div class="et bs" data-k="coque" data-c="g" style="--h:86px"><span>Chocolat <br>noir 70 %</span></div>
   <div class="jauge" aria-hidden="true"><output>45,0 °C</output><svg viewBox="0 0 300 74"><path id="j0" fill="none" stroke="rgba(251,243,228,.28)" stroke-width="2"/><path id="j1" fill="none" stroke="#efb758" stroke-width="3.500" stroke-linecap="round"/><circle id="j2" r="6.500" fill="#fbf3e4"/></svg></div>
  </div>
 </section>
 
-<div class="iv"><svg class="coule" preserveAspectRatio="none" viewBox="0 0 1000 200" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#0b0503"/><stop offset=".25" stop-color="#180a05"/><stop offset=".95" stop-color="#4a1f0f"/></linearGradient></defs><path fill="url(#gc)"/></svg>
-<section id="boite"><h2>Neuf cases. <i class="s">À vous.</i></h2>
+<div class="iv"><img class="coule" src="img/coulure.webp" width="2400" height="587" alt="">
+<section id="boite"><h2>Neuf cases à remplir</h2>
  <div class="bx" id="bx"><img src="img/boite.webp" width="1100" height="1100" alt="Boîte de neuf cases"></div>
  <div class="pan"><ul class="sorte" id="so"></ul>
- <div class="tot"><output id="px">0 / 9</output><button type="button" class="bt r" id="ha">Au hasard</button><button type="button" class="bt n" id="co" disabled>Commander</button></div><p class="msg" id="ms" role="status"></p></div>
+ <div class="tot"><output id="px">9 à choisir</output><button type="button" class="bt r" id="ha">Au hasard</button><button type="button" class="bt n" id="co" disabled>Commander</button></div><p class="msg" id="ms" role="status"></p></div>
 </section>
 <section id="autres" aria-label="La boutique">
- <figure><img src="img/tablette.webp" width="880" height="1100" alt="Tablette de chocolat noir, deux carrés cassés" loading="lazy"><figcaption><span>Tablette noire 70 %</span><span>7,50 €</span></figcaption></figure>
- <figure><img src="img/truffes.webp" width="880" height="1100" alt="Truffes roulées dans le cacao" loading="lazy"><figcaption><span>Truffes</span><span>16 €</span></figcaption></figure>
- <figure><img src="img/mendiants.webp" width="880" height="1100" alt="Mendiants aux noisettes, amandes, pistaches et orange" loading="lazy"><figcaption><span>Mendiants</span><span>12 €</span></figcaption></figure>
+ <figure><img src="img/tablette.webp" width="880" height="1100" alt="Tablette de chocolat noir, deux carrés cassés" loading="lazy"><figcaption><span>Tablette noire 70 %<small>100 g</small></span><span>7,50 €</span></figcaption></figure>
+ <figure><img src="img/truffes.webp" width="880" height="1100" alt="Truffes roulées dans le cacao" loading="lazy"><figcaption><span>Truffes<small>boîte de 150 g</small></span><span>16 €</span></figcaption></figure>
+ <figure><img src="img/mendiants.webp" width="880" height="1100" alt="Mendiants aux noisettes, amandes, pistaches et orange" loading="lazy"><figcaption><span>Mendiants<small>sachet de 120 g</small></span><span>12 €</span></figcaption></figure>
 </section></div>
 
-<section id="samedi"><img src="img/cuve.webp" alt="" loading="lazy" id="cu"><div><h2>Le samedi, <i class="s">on tempère devant vous.</i></h2><p>45 minutes autour de la cuve, huit personnes, et vous repartez avec ce que vous avez coulé. 12 € par personne.</p><a class="bt o" href="tel:+33261911431">Réserver au 02 61 91 14 31</a></div></section>
-<section id="venir"><p><b>La boutique</b>14 rue des Fèves<br>35000 Rennes</p><div><b>Ouvert</b><table><tr><td>Mardi au vendredi</td><td>10 h – 19 h</td></tr><tr><td>Samedi</td><td>9 h – 19 h</td></tr></table></div><p><b>Une question</b><a href="tel:+33261911431">02 61 91 14 31</a></p></section>
+<section id="samedi"><img src="img/cuve.webp" alt="" loading="lazy" id="cu"><div><h2>Le samedi, on tempère devant vous</h2><p>45 minutes autour de la cuve, huit personnes, et vous repartez avec ce que vous avez coulé. 12 € par personne.</p><a class="bt o" href="tel:+33261911431">Réserver au 02 61 91 14 31</a></div></section>
+<section id="venir"><p><b>La boutique</b>14 rue des Fèves<br>35000 Rennes</p><div><b>Ouvert</b><table><tr><td>Mardi au vendredi</td><td>10 h – 19 h</td></tr><tr><td>Samedi</td><td>9 h – 19 h</td></tr></table></div><p><b>Une question</b><a class="tel" href="tel:+33261911431">02 61 91 14 31</a></p></section>
 </main>
 <footer>Site de démonstration. Vesprée, son adresse, son numéro et ses prix sont inventés. Images 3D faites pour ce site.</footer>
 <script>
@@ -168,9 +171,9 @@ function dessine(){let a=-1,b=1e9;for(const i of deco.keys()){if(i<=cur&&i>a)a=i
 const cle=[[0,45],[34,50],[92,28],[162,31],[231,31]],T=f=>{for(let i=1;i<cle.length;i++)if(f<=cle[i][0]){const[a,p]=cle[i-1],[b,q]=cle[i];return p+(q-p)*doux(a,b,f)}return 31},X=f=>f/231*300,Y=t=>70-(t-26)*2.75;
 let d='';for(let f=0;f<=231;f+=3)d+=(f?'L':'M')+X(f).toFixed(1)+' '+Y(T(f)).toFixed(1);const j0=$('#j0'),j1=$('#j1'),j2=$('#j2'),jo=$('.jauge output');j0.setAttribute('d',d);j1.setAttribute('d',d);const lg=j1.getTotalLength();j1.style.strokeDasharray=lg;let tt='';
 const pts=[...Array(78)].map((_,i)=>j1.getPointAtLength(lg*i/77));
-function courbe(){const f=Math.min(231,cur),x=X(f),y=Y(T(f));let i=pts.findIndex(p=>p.x>=x);if(i<0)i=77;j1.style.strokeDashoffset=lg*(1-(i?(i-1+(x-pts[i-1].x)/Math.max(.01,pts[i].x-pts[i-1].x))/77:0));j2.setAttribute('cx',x);j2.setAttribute('cy',y);const s=T(f).toFixed(1).replace('.',',')+' °C';if(s!==tt)jo.textContent=tt=s}
+function courbe(){const f=Math.min(231,cur),x=X(f),y=Y(T(f));let i=pts.findIndex(p=>p.x>=x);if(i<0)i=77;j1.style.strokeDashoffset=lg*(1-(i?(i-1+(x-pts[i-1].x)/Math.max(.01,pts[i].x-pts[i-1].x))/77:0));j2.setAttribute('cx',x);j2.setAttribute('cy',y);const s=T(f).toFixed(1).replace('.',',')+'\u00a0°C';if(s!==tt){tt=s;jo.innerHTML=s.replace(/\d/g,'<b>$&</b>')}}
 /* textes */
-const CH=$$('.ch,.gd').map(e=>({e,a:+e.dataset.f.split(',')[0],b:+e.dataset.f.split(',')[1],g:e.className.startsWith('gd')})),ET=$$('.et').map(e=>({e,k:e.dataset.k,c:e.dataset.c}));
+$$('.gd').forEach(e=>{const v=e.cloneNode(true);v.classList.add('v');e.before(v)});const CH=$$('.ch,.gd').map(e=>({e,a:+e.dataset.f.split(',')[0],b:+e.dataset.f.split(',')[1],g:e.className.startsWith('gd')})),ET=$$('.et').map(e=>({e,k:e.dataset.k,c:e.dataset.c}));
 function textes(){for(const c of CH){const v=cur>=c.a&&cur<=c.b;if(c.v!==v)c.e.classList.toggle('la',c.v=v);if(c.g&&v){const u=(cur-c.a)/(c.b-c.a),l=c.l||(c.l=c.e.offsetWidth);c.e.style.transform=`translate3d(${(innerWidth*.10-u*Math.max(innerWidth*.16,l-innerWidth*.8)).toFixed(1)}px,-50%,0)`}}
  const f=Math.round(cur),q=info.etiquettes[f]||info.etiquettes[f-1]||info.etiquettes[f+1],v=cur>213&&!!q,s=innerWidth/W;for(const t of ET){if(t.v!==v)t.e.classList.toggle('la',t.v=v);if(v&&q[t.k]){const x=(cadre[0]+q[t.k][0]*cadre[2])*s,y=(cadre[1]+q[t.k][1]*cadre[3])*s;t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(t.c&&portrait()){const l=t.l||(t.l=t.e.firstElementChild.offsetWidth);t.e.style.setProperty('--w',Math.max(16,(t.c==='g'?x:innerWidth-x)-l-28)+'px')}}}
  $('.jauge').style.opacity=cur>204?0:1;om.style.opacity=(Math.max(doux(30,40,cur)*(1-doux(94,100,cur)),doux(104,112,cur)*(1-doux(140,152,cur)))).toFixed(2)}
@@ -179,8 +182,8 @@ const om=$('.om');
 const oc=$('#or'),ox=oc.getContext('2d'),P=[...Array(portrait()?22:46)].map(()=>[Math.random(),Math.random(),.3+Math.random()*.9,Math.random()*6.28]);let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
 function poussiere(t){const w=oc.width,h=oc.height;ox.clearRect(0,0,w,h);const a=1-doux(100,112,cur)*(1-doux(140,156,cur));if(a<.02)return;for(const p of P){const x=((p[0]+Math.sin(t*.00016+p[3])*.03-mx*.03*p[2])%1+1)%1,y=((p[1]-t*.0000085*p[2]-cur*.0035*p[2]-my*.03*p[2])%1+1)%1;ox.globalAlpha=a*(.18+.5*Math.abs(Math.sin(t*.0011*p[2]+p[3]*3)))*p[2];ox.fillStyle='#ffcf7d';ox.beginPath();ox.arc(x*w,y*h,p[2]*h*.0016,0,6.3);ox.fill()}}
 /* coulures de chocolat */
-const co=$('.coule path'),G=[[.03,.55,.030],[.105,.95,.036],[.175,.42,.024],[.25,.70,.034],[.335,.34,.026],[.42,.86,.038],[.505,.50,.028],[.58,.68,.030],[.665,.38,.026],[.745,1,.038],[.825,.54,.028],[.90,.76,.034],[.97,.40,.026]];
-function coulures(){const r=$('.iv').getBoundingClientRect(),u=doux(1.0,-.1,r.top/innerHeight);if(r.top>innerHeight*1.1||r.bottom<0)return;const lx=innerWidth<700?1.9:1;let q='M0 0H1000V'+(16+10*u);const L=innerWidth<700?G.filter((_,i)=>i%2===1):G;for(let i=L.length-1;i>=0;i--){const[x,l,w0]=L[i],w=w0*1000*lx,c=x*1000,b=18+10*u,y=b+l*155*u;q+=`L${c+w*1.5} ${b}C${c+w*.7} ${b} ${c+w*.52} ${b+(y-b)*.25} ${c+w*.5} ${b+(y-b)*.55}L${c+w*.52} ${y-7}C${c+w*.55} ${y+16} ${c-w*.55} ${y+16} ${c-w*.52} ${y-7}L${c-w*.5} ${b+(y-b)*.55}C${c-w*.52} ${b+(y-b)*.25} ${c-w*.7} ${b} ${c-w*1.5} ${b}`}co.setAttribute('d',q+'L0 '+(16+10*u)+'Z')}
+const co=$('.coule');
+function coulures(){const y=$('.iv').getBoundingClientRect().top/innerHeight;if(y>1.1||y<-1)return;co.style.transform=`scaleY(${calme?1:.3+.7*doux(1,.05,y)})`}
 function taille(){const r=Math.min(devicePixelRatio||1,portrait()?2.1:1.5);W=cv.width=Math.round(innerWidth*r);H=cv.height=Math.round(cv.clientHeight*r);oc.width=Math.round(innerWidth*.75);oc.height=Math.round(oc.clientHeight*.75);CH.forEach(c=>c.l=0);vid.style.objectPosition=(portrait()?50:(.5+.22*born((1.6-W/H)/.6))*100)+'% 50%';cx.imageSmoothingQuality='high';const f=portrait()?'h':'l';if(f!==F)charge(f);aRefaire=true}
 let av=0,ys=0;const en=$('header'),cu=$('#cu');
 function tour(t){const dt=Math.min(.05,(t-av)/1000||.016);av=t;const r=film.getBoundingClientRect(),c=born(-r.top/(r.height-innerHeight))*231;if(Math.abs(c-cible)>.01)sens=c>cible?1:-1;cible=c;const p=cur;cur+=(cible-cur)*(calme?1:1-Math.exp(-dt*8.5));if(Math.abs(cible-cur)<.02)cur=cible;
@@ -194,7 +197,7 @@ addEventListener('resize',taille);taille();requestAnimationFrame(tour);window.__
 const S=[['Vesprée','Praliné noisette, or'],['Caramel','Beurre salé, lait'],['Yuzu','Ganache acidulée'],['Sel','Noir 75 %, fleur de sel'],['Framboise','Pulpe et noir'],['Truffe','Crème, cacao brut']],PX=1.9,Z=[.2234,.5,.7766],V=[.2336,.4931,.7526],bo=Array(9).fill(-1),bx=$('#bx');
 $('#so').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}" aria-label="Ajouter ${s[0]}, ${s[1]}"><img src="img/b${i+1}.webp" width="380" height="380" alt="">${s[0]}<small>${s[1]}</small></button></li>`).join('');
 const sl=bo.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='sl';b.style.left=Z[i%3]*100+'%';b.style.top=V[i/3|0]*100-1.500+'%';b.onclick=()=>{bo[i]=-1;maj(i)};bx.append(b);return b});
-function maj(i){const k=bo[i];sl[i].innerHTML=k<0?'':`<img src="img/b${k+1}.webp" alt="">`;sl[i].disabled=k<0;sl[i].setAttribute('aria-label',k<0?`Case ${i+1} vide`:`Case ${i+1} : ${S[k][0]}, retirer`);const n=bo.filter(x=>x>=0).length;$('#px').textContent=n===9?(9*PX).toFixed(2).replace('.',',')+' €':n+' / 9';$('#co').disabled=n<9;$('#ms').textContent=''}
+function maj(i){const k=bo[i];sl[i].innerHTML=k<0?'':`<img src="img/b${k+1}.webp" alt="">`;sl[i].disabled=k<0;sl[i].setAttribute('aria-label',k<0?`Case ${i+1} vide`:`Case ${i+1} : ${S[k][0]}, retirer`);const n=bo.filter(x=>x>=0).length;$('#px').textContent=n===9?(9*PX).toFixed(2).replace('.',',')+' €':n?'Encore '+(9-n):'9 à choisir';$('#co').disabled=n<9;$('#ms').textContent=''}
 bo.forEach((_,i)=>maj(i));const met=k=>{const i=bo.indexOf(-1);if(i<0){$('#ms').textContent='La boîte est pleine. Touchez un chocolat pour le retirer.';return}bo[i]=k;maj(i)};
 $('#so').onclick=e=>{const b=e.target.closest('button');if(b)met(+b.dataset.i)};
 $('#ha').onclick=()=>{bo.fill(-1);bo.forEach((_,i)=>maj(i));let l=-1;for(let i=0;i<9;i++)setTimeout(()=>{let k;do k=Math.random()*6|0;while(k===l);l=k;met(k)},calme?0:i*85)};

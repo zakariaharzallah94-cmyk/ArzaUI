@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Six sites à essayer. 1 000 €, tout compris : pages, fiches, textes, images, nom de domaine et hébergement la première année.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Besley:wght@800&family=Familjen+Grotesk:wght@700&family=Caprasimo&family=Marcellus&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Besley:wght@800&family=Familjen+Grotesk:wght@700&family=Caprasimo&family=Marcellus&family=Mona+Sans:wdth,wght@75..125,200..900&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 :root{--n:#101010;--j:#ffd61f;--m:clamp(18px,3.4vw,54px);--ease:cubic-bezier(.6,.02,.1,1)}
 *{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -60,7 +60,7 @@ footer{font-size:14px;color:#a9a9a9;border-top:1px solid #3a3a3a;padding-top:18p
  .o,.k,.mesol{transition:transform .8s var(--ease),left .8s var(--ease),top .8s var(--ease),bottom .8s var(--ease),height .8s var(--ease)}
  .p{width:320px;top:44%;left:73%}.k{width:228px;bottom:45%;left:64%}.mesol{height:47.5%}.mt{width:max(108%,600px);height:auto;bottom:auto;top:-44px;left:66%;translate:-50% 0}
  .b:not(.la) .o{transform:scale(.8)}.b:not(.la) .k{left:80%;bottom:6%}.b:not(.la) .mesol{height:16%}.b:not(.la) .p{left:78%;top:52%}.b:not(.la) .mt{transform:translateY(-30px)}
- .f{object-position:var(--q,var(--p))}.f~.voile{height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 82%,transparent),transparent 68%)}.la .f~.voile{background:linear-gradient(transparent 45%,var(--c))}
+ .f{object-position:var(--q,var(--p))}.f~.voile{height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 82%,transparent),transparent 68%)}.la .f~.voile{background:linear-gradient(transparent 18%,color-mix(in srgb,var(--c) 76%,transparent) 62%,var(--c))}
  .inclus{grid-template-columns:1fr 1fr}.etapes li{grid-template-columns:1fr}
 }
 @media(max-width:520px){.inclus{grid-template-columns:1fr;gap:22px}.pb p{display:none}}
@@ -86,12 +86,12 @@ footer{font-size:14px;color:#a9a9a9;border-top:1px solid #3a3a3a;padding-top:18p
 const CONTACT={tel:'',mail:''};
 const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,S=n=>`sites/${n}/`;
 const M=[
- {id:'chocolatier',c:'#2a0f05',t:'#fff0d8',f:"850 expanded clamp(27px,2.75vw,45px) Archivo",n:'Vesprée',m:'Chocolatier à Rennes',d:'<img class="f" style="--p:50% 40%;--q:50% 34%" src="img/vespree-a.webp" alt=""><img class="f neige" style="--p:50% 40%;--q:50% 42%" src="img/vespree-b.webp" alt=""><i class="voile"></i>'},
+ {id:'chocolatier',c:'#1f0b04',t:'#fff0d8',f:"400 clamp(31px,3.1vw,51px) 'Rozha One'",n:'Vesprée',m:'Chocolatier à Rennes',d:'<img class="f" style="--p:50% 40%;--q:50% 34%" src="img/vespree-a.webp" alt=""><img class="f neige" style="--p:50% 40%;--q:50% 42%" src="img/vespree-b.webp" alt=""><i class="voile"></i>'},
  {id:'restaurant',c:'#d1310f',t:'#ffeec2',f:"400 clamp(30px,3.1vw,50px) Caprasimo",n:'Trattoria',m:'Restaurant italien',d:`<div class="o p">${['pomodoro','ragu','boscaiola','spinaci'].map((x,i)=>`<img src="${S('restaurant')}img/${x}.webp" alt="" class="${i?'':'la'}">`).join('')}</div>`},
  {id:'couvreur',c:'#1d2831',t:'#ffffff',f:"700 clamp(32px,3.3vw,54px) 'Familjen Grotesk'",n:'Lormeau',m:'Couvreur à Angers',d:'<img class="f" style="--p:62% 46%;--q:62% 60%" src="img/toit-pluie.webp" alt=""><img class="f neige" style="--p:62% 46%;--q:62% 60%" src="img/toit-neige.webp" alt=""><i class="voile"></i>'},
  {id:'hotel',c:'#0c2233',t:'#f3f7f9',f:"400 clamp(34px,3.4vw,56px) Marcellus",n:'Altana',m:'Hôtel dans les Dolomites',d:`<div class="ciel" style="background:linear-gradient(#0a1c2c,#274a63 70%)"></div><div class="ciel la" style="background:linear-gradient(#6d7fae,#f3a48d 62%)"></div><img class="o mt m1" src="${S('hotel')}img/nuit.webp" alt=""><img class="o mt m2 la" src="${S('hotel')}img/rose.webp" alt="">`},
  {id:'garage',c:'#0a0a0c',t:'#f7f5f0',f:"650 clamp(30px,3.1vw,50px) 'Mona Sans'",n:'Lagrive',m:'Carrosserie à Beaune',d:'<img class="f" style="--p:46% 62%" src="img/neon-a.webp" alt=""><img class="f feu" style="--p:46% 62%" src="img/neon-b.webp" alt=""><i class="voile"></i>'},
- {id:'menuisier',c:'#c9bdea',t:'#26102f',f:"800 clamp(27px,2.85vw,46px) Besley",n:'Vauquelot',m:'Menuisier à Nancy',d:'<div class="mesol"></div><div class="o k"><img src="img/biblio-chene.webp" alt=""><img class="n" src="img/biblio-noyer.webp" alt=""></div>'}];
+ {id:'menuisier',c:'#c9bdea',t:'#26102f',f:"800 clamp(25px,2.45vw,42px) Besley",n:'Vauquelot',m:'Menuisier à Nancy',d:'<div class="mesol"></div><div class="o k"><img src="img/biblio-chene.webp" alt=""><img class="n" src="img/biblio-noyer.webp" alt=""></div>'}];
 $('bandes').innerHTML=M.map(m=>`<button type="button" class="b" data-id="${m.id}" style="--c:${m.c};--t:${m.t}" aria-label="Entrer dans le site : ${m.n}, ${m.m}"><div class="d">${m.d}<div class="nom"><b style="font:${m.f.replace(/"/g,'')};line-height:1">${m.n}</b><span>${m.m}</span><u>Entrer dans le site</u></div></div></button>`).join('');
 const B=[...document.querySelectorAll('.b')],haut=()=>innerWidth<=760||innerWidth<=innerHeight;
 

@@ -7,6 +7,7 @@
 - `film-narratif` : film 2D rétro ou 3D Blender ; `jeu-web-3d` : jeu three.js en Artifact ; `jeu-roblox` : code Roblox.
 - `site-film-3d` : images 3D de produit photoréalistes sous Blender et site « film au défilement » (niveau « 2 500 $ » demandé le 24/12) ; modèle « Vesprée ».
 - `site-premium` : site vitrine premium et vente de sites ; `remotion-*` : documentation Remotion officielle.
+- `regarder-video` : regarder un lien TikTok / YouTube ou un fichier vidéo (planches d'images + texte de la voix), sans clé.
 - `deleguer-ouvrier` : faire faire les tâches simples par l'agent gratuit Hermes (économie de tokens).
 - **ECC** (22/12, demande de l'utilisateur, affaan-m/ECC v2.2.3, MIT, licence dans `.claude/ecc/`) : sélection de 10 skills (`video-editing`, `taste`,
   `short-video-distribution`, `blender-motion-state-inspection`, `make-interfaces-feel-better`, `frontend-design-direction`, `production-audit`,

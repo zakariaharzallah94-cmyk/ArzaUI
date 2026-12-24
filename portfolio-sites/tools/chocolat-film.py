@@ -23,6 +23,8 @@ def image(f, n):
     if 90 < n < 108: i = None if a is None or c is None else iris(a, c, n)
     else: i = a if n <= 90 else None if c is None else c * teinte(n)
     if i is None: return None
+    if f == 'haut' and n < 58:  # fond l'arête de la table dans le noir (elle descend avec la caméra)
+        e = np.interp(n, (0, 12, 18, 24, 30, 36, 42, 48, 58), (.64, .65, .666, .686, .71, .735, .76, .785, .825)); q = np.clip((np.linspace(0, 1, i.shape[0], dtype=np.float32) - e + .17) / .165, 0, 1); q = q * q * (3 - 2 * q) * np.clip((58 - n) / 10, 0, 1); i = i * (1 - q)[:, None, None]
     ok, b = cv2.imencode('.webp', (fini(i, n) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, Q]); return n, b.tobytes()
 for f in FMTS:
     with ThreadPoolExecutor(3) as ex: D = dict(x for x in ex.map(lambda n: image(f, n), range(N)) if x)

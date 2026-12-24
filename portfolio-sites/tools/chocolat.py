@@ -299,6 +299,21 @@ def plan_p():
         if v == 'b6':
             rr = 1 + .06 * ondes(3, 6, (1, 5)) + .014 * ondes(4, 8, (6, 16)); objet('t', (DIR * rr[..., None] * (.47, .47, .43)).reshape(-1, 3), FS, poudre()).location = (0, 0, .38)
         return
+    if v == 'coulure':
+        def lisse(M, s):
+            q = np.arange(-12, 13); w = np.exp(-q * q / (2 * s * s)); w /= w.sum()
+            for ax in (0, 1):
+                P = np.pad(M, [(12, 12) if i == ax else (0, 0) for i in (0, 1)], mode='edge'); n = M.shape[ax]; M = sum(wi * np.take(P, np.arange(i, i + n), axis=ax) for i, wi in enumerate(w))
+            return M
+        r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.resolution_x, r.resolution_y = L, int(L * 4.4 / 18); CA.type = 'ORTHO'; CA.ortho_scale = 18; CO.location = (0, -2.2, 12); CO.rotation_quaternion = visee(CO.location, (0, -2.2, 0)); nx, ny = 1800, 440; X, Y = np.meshgrid(np.linspace(-9.1, 9.1, nx), np.linspace(.1, -4.3, ny), indexing='ij')
+        G = [(-8.5, .9, .20), (-7.35, 2.3, .27), (-6.45, 1.25, .17), (-5.2, 3.55, .31), (-4.0, 1.1, .20), (-2.7, 1.9, .25), (-1.55, 2.75, .22), (.2, 1.0, .19), (1.35, 3.0, .30), (2.75, 1.35, .21), (3.4, .95, .16), (5.0, 3.85, .29), (6.05, 1.75, .24), (7.7, 2.6, .27), (8.6, 1.2, .2)]
+        bas = -.62 - .16 * np.sin(1.1 * X + .6) - .10 * np.sin(2.7 * X + 2) - .05 * np.sin(5.9 * X + 1); acc = np.exp((Y - bas) / .16)
+        for gx, gl, gw in G:
+            cx = gx + .035 * np.sin(2.1 * Y + gx * 7); yy = np.clip(Y, -gl, .5); w = gw * (.78 + .34 * ss(-gl + .9, -gl, yy)); acc = acc + np.exp((w - np.hypot(X - cx, Y - yy)) / .16)
+        D = np.log(np.maximum(acc, 1e-9)) * .16; k = np.clip(D / .55, 0, 1); Z = .50 * np.sqrt(np.clip(1 - (1 - k) ** 2, 0, None)); Z = lisse(Z, 3.2) + .012 * np.sin(1.7 * X + Y) ; F = grille(nx, ny, False); F = F[(D.ravel()[F] > .004).any(1)]
+        gx, gy = np.gradient(D, X[1, 0] - X[0, 0], Y[0, 1] - Y[0, 0]); g2 = np.maximum(gx * gx + gy * gy, .25); hors = D < .004; X = np.where(hors, X - (D - .004) * gx / g2, X); Y = np.where(hors, Y - (D - .004) * gy / g2, Y); Z = np.where(hors, 0, Z)
+        o = objet('coulure', np.stack([X, Y, Z], -1).reshape(-1, 3), F[:, ::-1], choco('nappe', base=(.050, .0155, .0068), ru=.13, onde=.30)); W.node_tree.nodes['Background'].inputs[0].default_value = (.9, .72, .55, 1); W.node_tree.nodes['Background'].inputs[1].default_value = .10
+        aire((-7, 7, 7), (0, -2, 0), 9, .8, 1500, (1, .93, .84)); aire((9, 1, 6), (0, -2, 0), .7, 7, 700, (1, .80, .60)); aire((0, -9, 5), (0, -2, 0), 14, .5, 260, (1, .72, .48)); return
     # photos de produits, 4:5, sur papier ivoire
     r.resolution_x, r.resolution_y = L, L * 5 // 4; CA.dof.use_dof = True; m, N, Lk, b = mat('papier', (.78, .62, .44), .8); q = N.new('ShaderNodeTexCoord').outputs['Object']; relief(N, Lk, b, bruit(N, Lk, q, 60, 6, .7), .12, .01)
     a = np.linspace(0, PI / 2, 24); pr = [(-30., 0.), (5.5, 0.)] + [(5.5 + 3 * math.sin(t), 3 - 3 * math.cos(t)) for t in a] + [(8.5, 30.)]; V = np.array([[(x, y, z) for x in (-40, 40)] for y, z in pr]).reshape(-1, 3); objet('fond', V, grille(len(pr), 2, False)[:, ::-1], m)

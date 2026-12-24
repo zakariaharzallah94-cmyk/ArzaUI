@@ -12,7 +12,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - **Un seul plan sans coupe** : la caméra part du produit, plonge dedans, traverse la matière, ressort sur un seul objet, qui s'ouvre. Chaque étape = une phrase courte.
 - Une **vraie idée du métier** comme fil conducteur, avec des chiffres vrais (ici la courbe de tempérage : 50 °C, 28 °C, 31 °C). Ne pas recopier le produit ni les textes de la référence.
 - Fond presque noir, une seule famille de lumière (or chaud), un accent de matière (cuivre, marbre noir veiné d'or), objets flous devant et derrière.
-- Titre très large et gras mêlé à une italique à empattements ; grands mots en contour par-dessus l'image ; peu de texte.
+- Peu de texte, et un lettrage choisi pour le métier (voir « Pas trop IA »).
 
 ## Recettes d'images (Blender, Cycles sur processeur)
 - **Chocolat, laque, liquide sombre** : couleur de base très foncée (0,04 / 0,013 / 0,006), rugosité 0,13 à 0,20, vernis 0,35. C'est le reflet qui dessine la forme : 2 bandes lumineuses étroites sur les côtés, 1 fenêtre en haut, 1 liseré derrière.
@@ -29,3 +29,17 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 1. Essais à 800 px, 8 échantillons (5 à 10 s par image), 5 ou 6 images clés par passage, dans les deux formats ; regarder, corriger, deux ou trois fois.
 2. Rendu en arrière-plan, reprise automatique, **une image sur deux d'abord** (le site marche déjà), puis les autres. Téléphone d'abord : c'est là que l'utilisateur regarde.
 3. Pendant ce temps : la page et les produits.
+4. Page : copier `chocolatier/index.html` (moteur complet) ; `python3 tools/chocolat-film.py <rendus> <site> [haut|large]` monte les images (transition, halo, paquets JSON du plus grossier au plus fin, boucle vidéo du premier écran) ; `node tools/essai-film.cjs <site> <dossier> 1440x810 "0,40,.iv+-200,#boite+187"` capture à des moments précis.
+5. Bord liquide entre deux sections : vraie coulure rendue (`--voir coulure --l 2400 --ech 24`, 25 s), étirée de 30 à 100 % en hauteur au défilement. Le tracé SVG plat faisait dessin animé.
+
+## Pas trop IA (demande du 24/12 : « attention aux petits détails, aux typographies »)
+- **À éviter, ce sont les tics des sites générés** : gros titre large mêlé à un mot en italique, mots géants en contour vide, boutons en pilule, cartes très arrondies, petite icône devant le logo, phrases à deux temps (« Rien à cacher. », « À vous. »), Archivo, Fraunces, Inter.
+- **Choisir le lettrage sur la vraie image** : comparer 5 ou 6 polices dans le même cadre (ici Rozha One + Jost, esprit boîte de chocolats) ; une seule police de titre, une de texte ; logo en tracé avec un détail à lui (l'accent de Vesprée est une goutte dorée).
+- **Détail du métier dans chaque bouton ou cadre** : double filet comme une étiquette de boîte. Grands mots : dans la matière (`mix-blend-mode: overlay` + copie à 10 % pour le noir), pas posés dessus.
+- **Typographie française** : espaces insécables avant « : ; ? % € °C » et entre nombre et unité, `text-wrap: balance` / `pretty`, aucune fin de ligne d'un seul mot, chiffres qui défilent en largeur fixe, interligne identique entre deux lignes d'un titre découpé.
+- **Phrases concrètes, avec un peu d'humour vrai** (« Ce n'est pas le moment de répondre au téléphone. ») ; dire dès le premier écran ce que c'est, où, et combien (« Chocolatier à Rennes », « 9 chocolats, 17,10 € »).
+- Vérifier à 1440, 1024, 700 et 390 : débordement en largeur, mots collés quand un `<br>` disparaît, boutons qui passent seuls à la ligne, textes de moins de 15 px.
+
+## Autre voie vue sur TikTok (letsunami35, « Site animé avec GPT 6 Astra », 20 min)
+- Image du premier écran → vidéo IA de 9 s en 1080p (Seedance, payant) → découpée et pilotée par le défilement ; puis annotations sur la page et une relecture « est-ce que ça fait acheter ? ». Même principe que le nôtre ; ici les images 3D sont gratuites et exactes d'une image à l'autre.
+- À garder : la relecture finale (cohérence des étiquettes, sous-titre concret, une destination à l'envie d'acheter).
