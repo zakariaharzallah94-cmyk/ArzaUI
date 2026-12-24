@@ -37,7 +37,7 @@ h1{position:absolute;left:var(--m);right:var(--m);top:calc(var(--ih,100svh)*.200
 h1 span{display:block;color:transparent;background:radial-gradient(circle max(34vw,320px) at var(--lx,50vw) var(--ly,40vh),#fff 0,#e9e7e2 30%,#85868a 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em}
 h1 .b{position:absolute;inset:0;opacity:0;transform:translateY(.35em)}
 h1 .a,h1 .b{transition:opacity .7s,transform .9s var(--h)}
-.gagne h1 .a{opacity:0;transform:translateY(-.35em)}.gagne h1 .b{opacity:1;transform:none}
+.gagne h1 .a{opacity:0;transform:translateY(-.35em);transition:opacity .28s,transform .5s var(--h)}.gagne h1 .b{opacity:1;transform:none;transition-delay:.24s}
 .bas{position:absolute;inset:auto 0 0;padding:0 var(--m) max(28px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none}
 .bas>*{pointer-events:auto}
 .jeu{display:flex;align-items:center;gap:18px;pointer-events:none;font-size:18px;line-height:1.3;max-width:430px;text-wrap:balance}
@@ -51,7 +51,7 @@ h1 .a,h1 .b{transition:opacity .7s,transform .9s var(--h)}
 .creux.ok{pointer-events:none}.creux.ok::after{animation:fini .9s var(--h)}
 @keyframes fini{0%{opacity:1;transform:scale(1.2);border-color:#fff}100%{opacity:0;transform:scale(.1)}}
 .note{position:absolute;z-index:2;transform:translate(-50%,-50%);background:var(--neon);color:var(--encre);padding:7px 14px;border-radius:3px;font-size:16px;font-weight:560;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s,transform .5s var(--h)}
-.note.vu{opacity:1;transform:translate(-50%,-170%)}
+.note.vu{opacity:1;transform:translate(-50%,-170%)}@media(max-aspect-ratio:1/1){.note.vu{transform:translate(-50%,120%)}}
 #hex{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s}
 #hex svg{width:100%;height:100%;overflow:visible;transition:transform .35s var(--h)}#hex path{fill:none;stroke:var(--neon);stroke-width:1.6;transition:stroke .2s,fill .2s}
 #hex.la{opacity:1}#hex.chaud svg{transform:scale(.72) rotate(60deg)}#hex.chaud path{stroke:var(--rouge);fill:#ff3b1f33}
@@ -276,7 +276,7 @@ lum.addEventListener('pointerleave',()=>hex.classList.remove('la'));
 function repare(i){if(trouve[i])return;trouve[i]=1;boutons[i].classList.add('ok');boutons[i].disabled=true;dernier=performance.now();const n=trouve.reduce((a,b)=>a+b),[p,q]=M[vue].bosses[i];
   $$('.jeu li')[n-1].classList.add('ok');$$('.note').forEach(x=>x.remove());const e=document.createElement('div');e.className='note';e.textContent=BOSSE[i][1];e.style.left=clamp(B.x+p*B.w,150,B.W-150)+'px';e.style.top=B.y+q*B.h+'px';lum.append(e);setTimeout(()=>e.classList.add('vu'),30);setTimeout(()=>{e.classList.remove('vu');setTimeout(()=>e.remove(),500)},2600);
   if(!neon){rep[i]=0}mot.textContent=n<3?`${['','Une bosse de moins','Deux de moins'][n]}. Encore ${3-n}.`:'Trois bosses, zéro reflet tordu. À votre tour.';
-  hex.classList.remove('chaud');if(n===3){setTimeout(()=>{lum.classList.add('gagne');hex.classList.remove('la');$('h1 .b').removeAttribute('aria-hidden');$('h1 .a').setAttribute('aria-hidden','true')},900)}}
+  hex.classList.remove('chaud');if(n===3){setTimeout(()=>{lum.classList.add('gagne');$$('.note').forEach(x=>x.classList.remove('vu'));hex.classList.remove('la');$('h1 .b').removeAttribute('aria-hidden');$('h1 .a').setAttribute('aria-hidden','true')},900)}}
 setTimeout(()=>lum.classList.add('aide'),14000);
 addEventListener('resize',()=>{if(!M)return;const v=haut()&&M.haut?'haut':'large';if(v!==vue){vue=v;$('.fond').src=`img/neon/${v}.webp`;if(neon)neon.pose(v)}cadrage()});
 charge().catch(e=>console.warn(e));

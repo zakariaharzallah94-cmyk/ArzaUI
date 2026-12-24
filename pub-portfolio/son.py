@@ -30,7 +30,7 @@ def souffle(d, f0, f1, pic=0.6):
 
 def coup(f0=52, d=0.6, dur=0.16):
     t = np.arange(int(d * SR)) / SR; f = f0 + f0 * 2 * np.exp(-t / 0.03)
-    return np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / dur)) + 0.2 * filtre(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t / 0.012)
+    return 0.6 * np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / dur)) + 0.2 * filtre(rng.standard_normal(len(t)), 1500, 6000) * np.exp(-t / 0.012)
 
 def note(m, d=1.2):
     t = np.arange(int(d * SR)) / SR; f = 440 * 2 ** ((m - 69) / 12)
@@ -40,7 +40,7 @@ def note(m, d=1.2):
 SONS = '/home/user/pub3d/toit3/sons/'
 def bsb(n, a, d, lo=60, hi=16000):
     p = f'out/{n}.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-t', str(d), '-i', f'{SONS}{n}.mp3', '-ar', str(SR), p], check=True)
-    x = filtre(sf.read(p, always_2d=True)[0].mean(1), lo, hi); return x / np.abs(x).max()
+    x = filtre(sf.read(p, always_2d=True)[0].mean(1), lo, hi); return np.tanh(x / np.sqrt((x ** 2).mean()) / 5)
 def forme(x, ts, vs): return x * np.interp(np.arange(len(x)) / SR, ts, vs)
 def assiette(g=1.0, d=1.4, f0=930):
     t = np.arange(int(d * SR)) / SR; s = sum(a * np.sin(2 * np.pi * f0 * r * t + p) * np.exp(-t / q) for r, a, q, p in ((1, .5, .16, 0), (2.41, 1, .2, 1), (3.93, .7, .13, 2), (5.6, .5, .09, .5), (7.7, .3, .05, 1)))
@@ -54,7 +54,7 @@ def bois(f=210, d=0.3):
 tic, clic, pop, cloche = ken('click_002'), ken('click_001'), ken('drop_002'), ken('impactBell_heavy_000')
 P = T['plat']
 # la Terre : souffle grave, lettres, cible, chute
-g = bruit(P + 0.2, 35, 130); g /= np.abs(g).max(); pose(forme(g, [0, 0.4, 2.6, 5.6, P, P + 0.15], [0.05, 0.22, 0.22, 0.55, 0.5, 0]), 0, 0.8)
+g = bruit(P + 0.2, 35, 130); g /= np.abs(g).max(); pose(forme(g, [0, 0.4, 2.6, 5.6, P, P + 0.15], [0.05, 0.2, 0.2, 0.5, 0.45, 0]), 0, 0.6)
 v = np.zeros(int(3.9 * SR)); u = np.linspace(0, 1, len(v)); b = rng.standard_normal(len(v))
 for i in range(12):
     f = 260 * 13 ** (i / 11); v += filtre(b, f * 0.75, min(f * 1.35, 9000)) * np.exp(-((u - i / 11) * 7) ** 2)
@@ -78,11 +78,11 @@ while x < T['zoomHotel']: a = (x - h) / 4.9; pose(tic, x, 0.2 + 0.1 * np.sin(np.
 pose(note(64, 2.2), h + 4.15, 0.12, 0, 0.8); pose(note(71, 2.2), h + 4.22, 0.1, 0, 0.8)
 # fenêtre puis lucarne, pluie, orage, neige, soleil
 z = T['zoomHotel']; to = T['toit']; pose(souffle(0.62, 250, 3600, 0.82), z, 0.9); pose(coup(48, 0.8, 0.2), to, 0.85); pose(souffle(0.6, 2600, 400, 0.2), to, 0.5)
-pl = bsb('1289', 12, 5.0, 180, 14000); pose(forme(pl, [0, 0.35, 1.7, 2.1, 3.2, 3.75, 4.6, 5], [0, 0.42, 0.42, 0.75, 0.75, 0.6, 0, 0]), to, 0.9, 0, 0.05)
-s0 = to + 0.1; te = bsb('3114', 0, 5, 30, 9000)
+pl = bsb('1289', 12, 5.0, 180, 14000); pose(forme(pl, [0, 0.35, 1.7, 2.1, 3.2, 3.75, 4.6, 5], [0, 0.6, 0.6, 0.9, 0.9, 0.7, 0, 0]), to, 0.62, 0, 0.05)
+s0 = to + 0.1; te = bsb('3114', 0, 5, 55, 9000)
 pose(clic, s0 + 95 / 60, 0.5)
-for f, q in ((106, 1.0), (150, 0.55)): e = bruit(0.5, 1500, 12000); pose(e * np.exp(-np.arange(len(e)) / SR / 0.05) / np.abs(e).max(), s0 + f / 60, 0.55 * q); pose(coup(38, 1.2, 0.35), s0 + f / 60 + 0.04, 0.9 * q, 0, 0.5)
-pose(forme(te, [0, 0.05, 2.4, 3.4, 5], [0, 1, 0.7, 0, 0]), s0 + 106 / 60 + 0.05, 1.0, 0, 0.3)
+for f, q in ((106, 1.0), (150, 0.55)): e = bruit(0.5, 1500, 12000); pose(e * np.exp(-np.arange(len(e)) / SR / 0.05) / np.abs(e).max(), s0 + f / 60, 0.4 * q); pose(coup(38, 1.2, 0.35), s0 + f / 60 + 0.04, 0.36 * q, 0, 0.5)
+pose(forme(te, [0, 0.05, 1.5, 2.4, 5], [0, 1, 0.55, 0, 0]), s0 + 106 / 60 + 0.05, 0.33, 0, 0.3)
 pose(clic, s0 + 190 / 60, 0.5); w = bruit(1.9, 350, 1400); pose(forme(w / np.abs(w).max(), [0, 0.6, 1.3, 1.9], [0, 0.18, 0.16, 0]), s0 + 3.1, 1, 0, 0.3)
 for i in range(7): pose(note(93 + [0, 3, 7, 10, 5, 12, 8][i], 0.9), s0 + 3.35 + i * 0.19, 0.045, (-1) ** i * 0.6, 0.9)
 pose(clic, s0 + 290 / 60, 0.5)
@@ -117,10 +117,10 @@ L = T['lampe']; pose(ken('switch_002'), L, 0.85); pose(forme(neon(1.0), [0, 0.04
 for i in range(13): pose(tic, L + 0.14 + i * 0.018, 0.18, (i - 6) / 9)
 J = T['jaune']; pose(souffle(0.5, 320, 3400, 0.72), J - 0.06, 0.8); pose(coup(44, 1.0, 0.28), J + 0.36, 0.95, 0, 0.45)
 X = T['prix']
-for i in range(7): pose(tic, X + 0.1 + i * 0.03, 0.26, (i - 3) / 6)
-pose(coup(54, 0.7, 0.18), X + 0.28, 0.8, 0, 0.35); pose(ken('handleCoins2'), X + 0.3, 0.2, 0.2)
+for i in range(7): pose(tic, X + 0.16 + i * 0.03, 0.26, (i - 3) / 6)
+pose(coup(54, 0.7, 0.18), X + 0.34, 0.8, 0, 0.35); pose(ken('handleCoins2'), X + 0.3, 0.2, 0.2)
 M = T['marque']; pose(souffle(0.35, 500, 2600, 0.6), M - 0.1, 0.4)
-for i, m in enumerate((69, 73, 76, 81)): pose(note(m, 1.7), M + 0.14 + i * 0.055, 0.2, 0.4 - i * 0.2, 0.7)
+for i, m in enumerate((69, 73, 76, 81)): pose(note(m, 1.7), M + 0.24 + i * 0.055, 0.2, 0.4 - i * 0.2, 0.7)
 pose(pop, M + 0.4, 0.5); Z = T['ferme']; pose(clic, Z - 0.18, 0.7); pose(souffle(0.52, 3200, 380, 0.75), Z - 0.02, 0.7); pose(pop, Z + 0.5, 0.45)
 
 rv = Pedalboard([Reverb(room_size=0.55, damping=0.5, wet_level=1.0, dry_level=0.0)])
