@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const [outDir, ...frames] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
+const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), symlinkPublicDir: true });
 const browser = await openBrowser('chrome', { browserExecutable: process.env.CHROME ?? '/opt/pw-browsers/chromium_headless_shell' });
 const composition = await selectComposition({ serveUrl, id: process.env.COMPO ?? 'PubDevis', puppeteerInstance: browser });
 for (const frame of frames.map(Number)) {

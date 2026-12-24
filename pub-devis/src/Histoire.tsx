@@ -26,6 +26,7 @@ export type Reglages = {
   signature: number; // haut de la zone signée dans document.png (px)
   dySigne?: number; // décalage de l'écran de signature par rapport à la pub du 21/12 (px de l'app)
   cadrage?: 'bas'; // téléphone filmé autrement : il entre par la gauche et se voit d'en bas
+  envoi?: [string, string]; // nom du devis et heure dans le message envoyé (cadrage « bas »)
   vedette?: number; // ligne du devis entourée pendant la réplique 7
 };
 
@@ -260,9 +261,9 @@ const Telephone: React.FC = () => {
           <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.15 }}>Bonjour, voici votre devis !</div>
           <div style={{ marginTop: 28, background: '#fff', borderRadius: 30, padding: '26px 30px', display: 'flex', alignItems: 'center', gap: 28, color: K.encre }}>
             <div style={{ width: 96, height: 116, borderRadius: 16, background: '#e4f0ea', color: K.bleu, fontWeight: 900, fontSize: 34, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>PDF</div>
-            <div><div style={{ fontSize: 46, fontWeight: 900 }}>Devis salon</div><div style={{ fontSize: 36, fontWeight: 700, color: '#586660' }}>{euros(c.total)}</div></div>
+            <div><div style={{ fontSize: 46, fontWeight: 900 }}>{c.envoi?.[0] ?? 'Devis salon'}</div><div style={{ fontSize: 36, fontWeight: 700, color: '#586660' }}>{euros(c.total)}</div></div>
           </div>
-          <div style={{ marginTop: 20, textAlign: 'right', fontSize: 34, fontWeight: 700, opacity: 0.8 }}>12:37 ✓✓</div>
+          <div style={{ marginTop: 20, textAlign: 'right', fontSize: 34, fontWeight: 700, opacity: 0.8 }}>{c.envoi?.[1] ?? '12:37'} ✓✓</div>
         </div>
       )}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 100%)' }} />

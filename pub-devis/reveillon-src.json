@@ -1,7 +1,7 @@
 {
  "nom": "devis-reveillon",
  "sortie": "reveillon",
- "vitesse": {"A": 0.99, "B": 1.03},
+ "vitesse": {"A": 1.05, "B": 1.09},
  "pause": 0.2,
  "debut": 0.5,
  "fin": 2.0,
