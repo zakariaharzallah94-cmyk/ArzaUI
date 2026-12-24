@@ -6,7 +6,7 @@ export const DUREE = 45.25;
 export const MONDES: { nom: string; seq: string; de: number; n: number; y: number }[] = [
   { nom: 'Restaurant', seq: 'resto', de: 34, n: 60, y: 1328 },
   { nom: 'Hôtel', seq: 'hotel', de: 90, n: 130, y: 640 },
-  { nom: 'Toiture', seq: 'toit', de: 96, n: 85, y: 1120 },
-  { nom: 'Carrosserie', seq: 'auto', de: 90, n: 75, y: 1080 },
+  { nom: 'Toiture', seq: 'toit', de: 192, n: 78, y: 1315 },
+  { nom: 'Carrosserie', seq: 'auto', de: 54, n: 75, y: 1080 },
   { nom: 'Menuiserie', seq: 'bois', de: 60, n: 100, y: 940 },
 ];

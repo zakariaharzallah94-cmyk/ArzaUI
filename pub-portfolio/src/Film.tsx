@@ -79,7 +79,7 @@ const Envol: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* 3. hôtel : une journée, puis on entre par la fenêtre allumée. 4. toiture : on ressort par la lucarne */
-const FX = 562, FY = 1324, LX = 612, LY = 1120;
+const FX = 562, FY = 1324, LX = 639, LY = 1398;
 const Hotel: React.FC<{ t: number }> = ({ t }) => {
   if (t < T.envol || t > T.toit) return null;
   const z = Math.exp(k(t, T.zoomHotel, T.toit, 0, Math.log(26), Easing.bezier(0.55, 0, 0.75, 0.6))), v = k(t, T.zoomHotel + 0.12, T.toit - 0.06, 0, 1, E.in);

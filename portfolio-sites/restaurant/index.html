@@ -192,7 +192,7 @@ function texte(p){$('nom').innerHTML=p.n.map(m=>`<span><i>${m}</i></span>`).join
 let ondeA;
 function montre(i,tout){const p=plats[i];if(i===cur&&!tout)return;cur=i;const r=document.documentElement.style;texte(p);
  const fin=()=>{r.setProperty('--c',p.c);$('onde').style.clipPath='circle(0 at 50% 50%)'};r.setProperty('--t',p.t);
- if(ondeA){ondeA.cancel()}
+ if(ondeA){if(/running|paused/.test(ondeA.playState))r.setProperty('--c',$('onde').style.backgroundColor);ondeA.cancel()}
  if(calme||tout)return fin();
  const o=$('onde'),at=` at ${G.ax}px ${G.ay}px`;o.style.background=p.c;
  ondeA=o.animate([{clipPath:'circle(0px'+at+')'},{clipPath:`circle(${Math.hypot(scene.clientWidth,scene.clientHeight)}px${at})`}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});ondeA.onfinish=fin}
