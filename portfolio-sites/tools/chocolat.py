@@ -153,6 +153,9 @@ def plan_a():
     NZ, NC = 260, 40; TC = (np.arange(NC) / NC * 2 * PI)[None]; jet = objet('jet', np.zeros((NZ * NC, 3)), grille(NZ, NC), CHO)
     bol, F = tour([(.001, -.57), (.40, -.57), (.47, -.55), (.62, -.49), (.80, -.35), (.93, -.14), (1.005, .08), (1.03, .19), (1.052, .215), (1.055, .24), (1.035, .258), (1.008, .25), (.992, .215), (.968, .08), (.90, -.13), (.77, -.32), (.60, -.45), (.4, -.52), (.001, -.53)])
     o = bolo = objet('bol', bol, F[:, ::-1], cuivre()); s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 2
+    # le tourbillon descend sous le fond du bol : ce fond est noir, sinon le cuivre brille au centre
+    N_ = o.data.materials[0].node_tree; so = next(n for n in N_.nodes if n.type == 'OUTPUT_MATERIAL'); avant = so.inputs[0].links[0].from_socket; ge = N_.nodes.new('ShaderNodeNewGeometry'); pl = N_.nodes.new('ShaderNodeVectorMath'); pl.operation = 'MULTIPLY'; pl.inputs[1].default_value = (1, 1, 0); lg = N_.nodes.new('ShaderNodeVectorMath'); lg.operation = 'LENGTH'; inf = N_.nodes.new('ShaderNodeMath'); inf.operation = 'LESS_THAN'; inf.inputs[1].default_value = .5; nr = N_.nodes.new('ShaderNodeBsdfDiffuse'); nr.inputs[0].default_value = (.010, .004, .002, 1); mx = N_.nodes.new('ShaderNodeMixShader')
+    N_.links.new(ge.outputs['Position'], pl.inputs[0]); N_.links.new(pl.outputs[0], lg.inputs[0]); N_.links.new(lg.outputs['Value'], inf.inputs[0]); N_.links.new(inf.outputs[0], mx.inputs[0]); N_.links.new(avant, mx.inputs[1]); N_.links.new(nr.outputs[0], mx.inputs[2]); N_.links.new(mx.outputs[0], so.inputs[0])
     bpy.ops.mesh.primitive_cube_add(size=1); d = bpy.context.object; d.scale = (2.9, 2.1, .16); d.location = (.06, .12, -.655); bpy.ops.object.transform_apply(location=False); d.data.materials.append(marbre()); q = d.modifiers.new('b', 'BEVEL'); q.width = .018; q.segments = 3
     # coulure sur le bord du bol
     # halo doré derrière

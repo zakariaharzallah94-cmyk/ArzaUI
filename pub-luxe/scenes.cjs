@@ -1,0 +1,9 @@
+const js=c=>p=>p.evaluate(c),pause=async(p,t,n)=>{for(let i=0;i<n;i++)await t()},ease=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,lin=x=>x;
+const cles=(f,K)=>{for(let i=1;i<K.length;i++)if(f<=K[i][0]){const[a,x]=K[i-1],[b,y]=K[i],q=Math.max(0,(f-a)/(b-a));return x+(y-x)*(K[i][2]||ease)(q)}return K.at(-1)[1]};
+const clic=s=>js(`document.querySelector('${s}').click()`),sec=(id,d=0)=>js(`scrollTo(0,document.querySelector('${id}').getBoundingClientRect().top+scrollY+${d})`);
+const film=v=>`(()=>{const f=document.querySelector('#film');scrollTo(0,(f.offsetHeight-innerHeight)*${v}/231)})()`,pret=async(p,t)=>{await p.evaluate(()=>document.documentElement.style.scrollBehavior='auto');await p.waitForTimeout(3000);await pause(p,t,30)};
+module.exports={
+ choco1:{url:'chocolatier/index.html',prep:async(p,t)=>{await pret(p,t);for(const v of[60,120,176,0]){await p.evaluate(film(v));await pause(p,t,25);await p.waitForTimeout(500)}await pause(p,t,60)},chaque:(p,f)=>p.evaluate(film(cles(f,[[38,0],[62,44],[74,50],[92,80],[102,86],[122,180],[150,184]])))},
+ choco2:{url:'chocolatier/index.html',prep:async(p,t)=>{await pret(p,t);await sec('#boite',-40)(p);await pause(p,t,60)},actes:Object.fromEntries([24,40,56,72].map((f,i)=>[f,clic(`#so button[data-i="${[0,2,4,1][i]}"]`)]).concat([[96,clic('#ha')]]))},
+ tierce1:{url:'horloger/index.html',prep:async(p,t)=>{await pret(p,t);await sec('#votre',262)(p);await pause(p,t,60);console.log(await p.evaluate(()=>JSON.stringify([...document.querySelectorAll('#cad button i')].map(e=>{const r=e.getBoundingClientRect();return[(r.x+r.width/2)*8/3|0,(r.y+r.height/2)*8/3|0]}).concat([scrollY]))))},chaque:async(p,f)=>{if(f>=88&&f<=116)await sec('#votre',cles(f,[[88,262],[114,-14]]))(p)},actes:{26:clic('#cad button[data-c=nuit]'),54:clic('#cad button[data-c=celadon]'),82:clic('#cad button[data-c=saumon]'),104:js(`(()=>{const i=document.querySelector('#ini');i.value='É. R.';i.dispatchEvent(new Event('input'))})()`)}},
+};
