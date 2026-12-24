@@ -1,0 +1,31 @@
+---
+name: site-film-3d
+description: Images 3D photoréalistes de produit (chocolat, liquide qui coule, tourbillon, ingrédients qui flottent, bouchée enrobée puis ouverte en couches, packshots, boîte à composer) faites gratuitement sous Blender, et site « film au défilement » qui les fait avancer quand on fait défiler la page, façon sites à 2 500 $ vus sur TikTok. À utiliser quand l'utilisateur demande « des images comme ça », « cette qualité de site », un site cinéma, un site qui plonge dans le produit, ou un packshot 3D de nourriture ou de produit.
+---
+
+# Site-film 3D et ses images
+
+Demande du 24/12 (vidéo TikTok « Client paid 2500 $ », site de café) : « Cette qualité de site aussi », puis « les images comme ça, sauvegarde-les en skill ».
+Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun modèle téléchargé) et le site `portfolio-sites/chocolatier/` (« Vesprée », nom inventé).
+
+## Ce qui fait la qualité
+- **Un seul plan sans coupe** : la caméra part du produit, plonge dedans, traverse la matière, ressort sur un seul objet, qui s'ouvre. Chaque étape = une phrase courte.
+- Une **vraie idée du métier** comme fil conducteur, avec des chiffres vrais (ici la courbe de tempérage : 50 °C, 28 °C, 31 °C). Ne pas recopier le produit ni les textes de la référence.
+- Fond presque noir, une seule famille de lumière (or chaud), un accent de matière (cuivre, marbre noir veiné d'or), objets flous devant et derrière.
+- Titre très large et gras mêlé à une italique à empattements ; grands mots en contour par-dessus l'image ; peu de texte.
+
+## Recettes d'images (Blender, Cycles sur processeur)
+- **Chocolat, laque, liquide sombre** : couleur de base très foncée (0,04 / 0,013 / 0,006), rugosité 0,13 à 0,20, vernis 0,35. C'est le reflet qui dessine la forme : 2 bandes lumineuses étroites sur les côtés, 1 fenêtre en haut, 1 liseré derrière.
+- **Reflets interdits** : un carré au centre (lumière de face) et un arc en bas entre deux bandes, qui dessine un visage souriant. Lumières de face et du dessous avec `visible_glossy = False`.
+- **Tourbillon** : grille polaire recalculée à chaque image ; attribut `sw` = (cos a, sin a, ln r) avec a = angle + k·ln r + rotation, lu par un bruit → rubans en spirale ; entonnoir par la hauteur. Baisser la grande lumière quand la caméra passe au-dessus (sinon tout devient blanc) et cacher le bol quand il sort du cadre (l'entonnoir le traverse).
+- **Coulée** : tube dont le rayon ondule avec une période de 48 images (boucle parfaite), évasé en bas, puis sa queue tombe avant que la caméra passe.
+- **Milieu liquide (caramel, miel, ambre)** : dégradé radial dans le fond, brume par matière selon la distance (`voile`, 0,74 au plus), bulles IOR 1,12, paillettes d'or. Pas de Voronoï : on dirait des cellules.
+- **Noisette, fève** : sphère déformée + bruit très étiré le long des méridiens ; base claire et rugueuse. **Feuille d'or** : grille froissée, bords irréguliers (plusieurs harmoniques, jamais une seule, sinon trèfle ou chauve-souris), métal 0,86.
+- **Enrobage** : sphère dont le rayon passe de l'intérieur à la couche selon une limite qui descend, avec lèvre et coulures. **Vue éclatée** : demi-coques tournées sur le même axe ; axe en travers sur ordinateur, vertical sur téléphone.
+- **Packshots 4:5** : papier ivoire courbé, grande lumière en haut à gauche, 56 à 60 mm. Objets détourés pour la page : fond transparent, caméra orthographique inclinée de 20°.
+- Rendu : AgX contraste moyen-haut, 16 échantillons + débruitage, flou de mouvement réel (3 clés autour de l'image), 1600×900 et 810×1440.
+
+## Méthode
+1. Essais à 800 px, 8 échantillons (5 à 10 s par image), 5 ou 6 images clés par passage, dans les deux formats ; regarder, corriger, deux ou trois fois.
+2. Rendu en arrière-plan, reprise automatique, **une image sur deux d'abord** (le site marche déjà), puis les autres. Téléphone d'abord : c'est là que l'utilisateur regarde.
+3. Pendant ce temps : la page et les produits.
