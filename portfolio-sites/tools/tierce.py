@@ -165,7 +165,7 @@ def plan_p():
     v = K['voir']; studio(); r.film_transparent = True; r.image_settings.color_mode = 'RGBA'
     def vue(p_, c_, foc, dia, mm, w, h): CO.location = p_; CO.rotation_quaternion = visee(p_, c_); CA.lens = mm; CA.dof.focus_distance = foc; CA.dof.aperture_fstop = dia; r.resolution_x, r.resolution_y = w, h
     mecanique(0, lambda t, q=0: .5)
-    if v == 'montre': vue((0, -1.9, 7.6), (0, 0, .05), 7.6, 16, 78, L, L * 5 // 4)
+    if v == 'montre': vue((0, -1.95, 9.3), (0, -.34, .05), 9.3, 16, 78, L, L * 5 // 4)
     if v == 'loupe': vue((0, -.02, 8), (0, 0, .2), 7.8, 22, 125, L, L)
     if v == 'pieces':  # toutes les pièces posées à plat, bien rangées
         r.film_transparent = False; g = np.random.default_rng(3); fm, N, Lk, b = mat('feutre', (.011, .0135, .021), .78, Specular_IOR_Level=.25); co_ = N.new('ShaderNodeTexCoord').outputs['Object']; relief(N, Lk, b, bruit(N, Lk, co_, 70, 6), .35, .010); bpy.ops.mesh.primitive_plane_add(size=60); bpy.context.object.data.materials.append(fm)
