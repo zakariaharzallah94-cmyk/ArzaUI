@@ -21,3 +21,6 @@ toit en ruine Annie Spratt (Ka6eRr5gZlE), tuile Matthew Harris (D_R405s8tUM), zi
 Bibliothèque et assemblage à queues d'aronde en 3D temps réel faits pour le site (`menuisier/src/meuble.js`, three.js, licence MIT ; construire : `node tools/meuble-build.mjs`).
 Bois Poly Haven (CC0) : oak_veneer_01, walnut_veneer (assombri), white_maple_veneer. Photos Unsplash : cuisine GoodLifeConstruction (Jl5BfxX089Q), escalier Alex Shu (WzRAL_jsb2k),
 portes Clay Banks (tN1oFRA5saY), rabot Minh Đức (P4mxT-OgYho, cadré sur les mains). Polices Besley et Hanken Grotesk (OFL).
+
+## Portfolio « ARZA Studio » (`portfolio/`)
+Reprend les images des cinq sites ; bibliothèque et voiture capturées depuis les sites menuisier et garage. `portfolio/sites` est un lien vers `..` : à la publication, chaque site va dans `sites/<nom>/`. Police Archivo (OFL).
