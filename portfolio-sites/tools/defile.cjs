@@ -1,0 +1,5 @@
+// node tools/defile.cjs <site> <dossier> <largeurxhauteur> <arrêts> : captures à l'écran ; arrêt = "#id", "#id@0.4" (fraction de la section collante) ou pixels
+const {chromium}=require('playwright'),[,,site,out,l,ar]=process.argv,[w,h]=l.split('x').map(Number);
+(async()=>{require('fs').mkdirSync(out,{recursive:true});const b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1,localhost'}}:{}),p=await b.newPage({viewport:{width:w,height:h},hasTouch:w<800});
+ p.on('pageerror',e=>console.log('ERREUR',e.message));await p.goto(`http://127.0.0.1:8123/${site}/index.html`,{waitUntil:'load'});await p.waitForTimeout(+process.env.ATT||3800);
+ let i=0;for(const a of ar.split(',')){await p.evaluate(a=>{const[s,f]=a.split('@');let y=+s;if(s[0]==='#'){const e=document.querySelector(s);y=e.getBoundingClientRect().top+scrollY+(f?+f*(e.offsetHeight-innerHeight):0)}scrollTo({top:y,behavior:'instant'})},a);await p.waitForTimeout(1100);await p.screenshot({path:`${out}/${w}-${String(i++).padStart(2,'0')}.png`})}await b.close()})();
