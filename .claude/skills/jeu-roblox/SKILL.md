@@ -17,3 +17,8 @@ description: Code de jeu Roblox (Luau) pour l'utilisateur : règles imposées (c
 - Pas de Roblox Studio ici (Linux) : le jeu ne peut pas être lancé, le code se relit à la main.
 - Étape 1 (MVP) livrée le 07/12 : miner les cristaux → vendre l'énergie sur la zone verte → acheter Puissance et Sac →
   rebirth (gains ×2, ×3…).
+
+## Outils retenus (24/12, tableau « Roblox Dev Toolkit » envoyé par l'utilisateur)
+- Chez lui (PC ou Mac) : Roblox Studio pour tester, Creator Hub pour publier et monétiser, Moon Animator pour les animations. Miniatures : Canva.
+- Ici : Luau, Blender, TripoSR (`outils-gratos/OUTILS-3D.md`) pour les objets simples. Rojo (gratuit, pas installé) lirait `default.project.json` et donnerait un seul fichier à ouvrir dans Studio.
+- Inutiles pour Roblox : Unity, Unreal, Photoshop, Midjourney. Vetra3D : inconnu, sans doute de la pub.

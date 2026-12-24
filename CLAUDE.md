@@ -16,6 +16,13 @@
   Le reste (329 skills, 72 agents) est lisible dans le clone `/home/user/affaan-m/ecc`. En ajouter : `node …/ecc/scripts/install-apply.js --target claude-project
   --skills <noms> --no-hooks`, puis supprimer le `.claude/settings.json` qu'il crée (il coupe la mention Co-Authored-By).
 
+## Façon de travailler (24/12, « garde le meilleur de tout », deux vidéos TikTok vérifiées dans la doc officielle)
+- Partir du but, des contraintes et de ce qui fait que c'est réussi, puis choisir soi-même la méthode. Ne poser des questions sur une idée que s'il le demande.
+- Capture entourée ou annotée = corriger exactement ce qui est entouré, rien d'autre.
+- Tester ce qui vient d'être modifié, puis un seul contrôle complet à la fin.
+- Relecture par un agent indépendant : seulement pour un gros projet, avec un but précis (« trouve la faille »), et avec son accord (tokens).
+- Nouveau projet : 2 ou 3 lignes ici, tout le détail dans le skill du sujet.
+
 ## Production quotidienne (demandée par l'utilisateur)
 - **Arrêtée le 24/12 à la demande de l'utilisateur** (« arrête le fait de faire une vidéo de pub pour Aplomb ») : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q` en pause, à réactiver seulement
   s'il le redemande. « La place vide » (menuisier, réveillon), reprise à sa demande pour le 24/12 seulement ; la tâche quotidienne reste en pause.
