@@ -1,0 +1,22 @@
+{
+ "nom": "devis-reveillon",
+ "sortie": "reveillon",
+ "vitesse": {"A": 0.99, "B": 1.03},
+ "pause": 0.2,
+ "debut": 0.5,
+ "fin": 2.0,
+ "lignes": [
+  ["A", "Non, je suis encore à l'atelier.", 0.25],
+  ["B", "Quoi ? Mais c'est Noël, ce soir !", 0.25],
+  ["A", "Je sais… Ils sont tous à table. Ils m'attendent.", 0.4],
+  ["B", "Et toi, tu fais quoi, là ?", 0.25],
+  ["A", "Un devis. J'ai promis de l'envoyer ce soir… et je recompte tout, encore.", 0.6],
+  ["B", "Attends. Ouvre Aplomb. Tu lui dis ton chantier, il te fait le devis.", 0.2],
+  ["A", "Euh… un placard sur mesure, en chêne, trois portes coulissantes, avec la pose.", 1.5],
+  ["A", "Attends… il est déjà fait, là ?", 0.3],
+  ["B", "Avec tes prix. Tu l'envoies tout de suite, et ton client signe avec le doigt.", 1.6],
+  ["A", "Bon, ben… j'y vais, moi. Ils m'ont gardé une place.", 0.3],
+  ["B", "Allez, file. Et joyeux Noël !", 0.8],
+  ["B", "Aplomb. Quatorze jours gratuits, sans carte bancaire."]
+ ]
+}

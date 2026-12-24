@@ -67,7 +67,7 @@ def limite(x, p, rel=0.06):
     for i, q in enumerate(g): v = q if q < v else q + (v - q) * a; o[i] = v
     return x * o[:, None]
 mt = pyln.Meter(SR)
-for _ in range(3): x = x * 10 ** ((-14 - mt.integrated_loudness(x)) / 20); x = limite(x, 10 ** (-1.6 / 20))
+for _ in range(4): x = x * 10 ** ((-14 - mt.integrated_loudness(x)) / 20); x = limite(x, 10 ** (-3.4 / 20))
 k = int(.004 * SR); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]
 sf.write('public/son.wav', x, SR, subtype='PCM_24'); vx = np.sqrt((voix[env > .05] ** 2).mean()); print('LUFS', round(mt.integrated_loudness(x), 1), 'crête', round(20 * np.log10(np.abs(x).max()), 1))
 b = (x - 0)[env > .05]; print('voix/bruits pendant la parole :', round(20 * np.log10(np.sqrt((voix[env > .05] ** 2).mean()) * 1.25 / np.sqrt(((bruits * (0.2 + 0.8 * duck)[:, None] + fond * duck[:, None])[env > .05] ** 2).mean())), 1), 'dB')

@@ -57,6 +57,14 @@ function lignesDemo(metier: string, description: string, local: string): LigneSa
       l("Peinture du plafond, deux couches", 20, "m²", 16),
       l("Déplacement", 1, "forfait", 35),
     ];
+  if (/placard/i.test(description))
+    return [
+      l("Caisson sur mesure, panneaux chêne", 1, "forfait", 640),
+      l("Portes coulissantes en chêne", 3, "u", 185),
+      l("Rails, roulettes et quincaillerie", 1, "forfait", 120),
+      l("Fabrication et pose", 14, "h", 48),
+      l("Déplacement", 1, "forfait", 35),
+    ];
   if (/tableau/i.test(description) && /prise/i.test(description))
     return [
       l("Prises de courant 16 A encastrées", 3, "u", 42),

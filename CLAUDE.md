@@ -136,6 +136,13 @@
 - Pub verticale (53 s depuis le 24/12 : « montrer plus » restaurant, hôtel et toiture, très bref ; visites `Tour*` de `Film.tsx`, `bandes.cjs` + `bandes.py`, scènes `journee` et `carte` en sous-images ; sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
   Crédits obligatoires en description : `pub-portfolio/CREDITS.md`. Méthode : skill `site-premium`.
 
+## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`
+- Demande : reprendre la pub déjà tournée d'un client (restaurant 786, Ormesson-sur-Marne) dans le style des « adresses » TikTok. Livré : 27,6 s (au lieu de 49), accroche
+  « T'es dans le 94 ? », 7 plats numérotés, titres qui passent **derrière** les assiettes, « Tu prends lequel ? Ton numéro en commentaire », carte d'adresse, « Enregistre l'adresse ».
+- Chaîne : `outils/prep.py` (étalonnage + agrandissement image par image) → `outils/detourage.py` (SAM 2, boîte suivie par flux optique, ~13 min pour 316 images) → `outils/bords.py` →
+  `outils/voix.py` (DeepFilterNet, niveau par phrase, ×1,1) → `son.py` → `bash rendre.sh` (~4 min). Vidéo du client et clips jamais dans git. Reprendre pour un autre restaurant : tout est dans `src/contenu.ts`.
+- Ne rien inventer (prix, nom de plat, « halal », avis). Couleurs prises dans le lieu. Pas de musique : conseiller un son TikTok tendance à faible volume.
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre

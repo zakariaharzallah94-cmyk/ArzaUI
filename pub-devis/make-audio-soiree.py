@@ -1,5 +1,5 @@
 # Son d'une pub « deux artisans » : dialogue (dialogue.py) + bruitages, sans musique, -14 LUFS.
-# Usage : python make-audio-soiree.py [soiree | camion | peintre]
+# Usage : python make-audio-soiree.py [soiree | camion | peintre | reveillon]
 import subprocess, sys
 import numpy as np
 import soundfile as sf
@@ -103,6 +103,23 @@ elif NOM == 'peintre':  # salon vide le jour, puis la nuit : souffle de pièce, 
     for k, i in enumerate(range(N['a'] + 40, N['b'], 60)): poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.2)
     E2 = quand(8, 'Tu l'); poser(souffle(0.45, 500, 4500), E2 + 4, 0.4); message(E2 + 22, 0.24)
     poser(choc(), quand(4, "J'allume"), 0.32); poser(tinte(), P['fin3d'] + 10, 0.22)
+elif NOM == 'reveillon':  # la table en fête (rumeur, couverts : BigSoundBank, CC0) contre l'atelier silencieux
+    B = '/home/user/pub3d/786/sons/'; lit = lambda k: sf.read(f'{B}{k}.wav')[0]
+    def fete(a, b, g, d0):  # rumeur de repas entre deux images
+        x = sosfilt(butter(2, [120, 4200], 'bandpass', fs=SR, output='sos'), lit('3376'))[int(d0 * SR):][:fr(b - a)]; k = int(.12 * SR); x = x / np.sqrt((x ** 2).mean()); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); poser(x, a, g)
+    def objet(k, a, d, i, g):
+        x = lit(k)[int(a * SR):int((a + d) * SR)]; j = int(np.argmax(np.abs(x) > .3 * np.abs(x).max())); x = x[max(0, j - 100):]; x = x / np.abs(x).max(); x[-2000:] *= np.linspace(1, 0, 2000); poser(x, i, g)
+    p1, p2, p4, p5 = P['plans']
+    fete(0, p1['b'], .030, 12); objet('1191', 14.0, .6, 10, .16); objet('1191', 4.2, .6, 118, .12); poser(tinte(), 60, .10)
+    N = p2['b'] - p2['a']; x = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, fr(p4['b'] - p2['a']))) * .020; poser(x, p2['a'], 1)
+    for k, i in enumerate(range(p2['a'] + 24, p4['b'], 60)): poser(clic(0.03, 2100 if k % 2 else 1700), i, 0.2)
+    poser(souffle(0.5, 1400, 160), p2['a'] - 12, 0.32); poser(choc(), p2['a'], 0.35)
+    message = lambda i, g=0.3: (poser(note(988, 0.16), i, g), poser(note(1319, 0.32), i + 6, g), poser(vibre(0.3), i, g * 1.1))
+    message(quand(2, 'Ils sont') - 4, 0.26); message(quand(2, "Ils m'att") + 16, 0.32); poser(choc(), quand(2, "Ils m'att") + 24, 0.45)
+    poser(souffle(0.35, 200, 900), p4['a'] - 12, 0.22); poser(gratte(0.8), p4['a'] + 4, 0.30); poser(clic(0.05, 1300), p4['a'] + 70, 0.5)
+    for i in [8, 20, 29, 44, 53]: poser(clic(0.03, 1500), quand(4, 'et je recompte') + i, 0.32)
+    E2 = quand(8, 'Tu l'); poser(souffle(0.45, 500, 4500), E2 + 4, 0.4); poser(note(1319, 0.2), E2 + 22, 0.2)
+    fete(p5['a'], p5['b'], .034, 24); poser(tinte(), p5['a'] + 10, 0.24); objet('1191', 9.0, .6, p5['a'] + 90, .14); poser(tinte(), p5['b'] - 40, 0.18)
 else:
     # ambiance de nuit : souffle de pièce et tic-tac discret pendant les plans réels
     amb = sosfilt(butter(2, [60, 420], 'bandpass', fs=SR, output='sos'), rng.normal(0, 1, n)) * 0.022

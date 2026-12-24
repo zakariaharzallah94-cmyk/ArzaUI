@@ -20,7 +20,7 @@ const plein: React.CSSProperties = { position: 'absolute', left: 0, top: 0, widt
 const Titre: React.FC<{ p: Plan; t: number; contour?: boolean }> = ({ p, t, contour }) => {
   const [h1, h2] = p.taille!, y1 = p.haut!, d = t - p.t;
   return <AbsoluteFill>{p.titre!.map((mot, l) => {
-    const h = l ? h2 : h1, y = l ? y1 + h1 * 1.02 : y1;
+    const h = l ? h2 : h1, y = l ? y1 + h1 * 1.02 + (mot[0] === 'À' ? 44 : 0) : y1;
     return <div key={l} style={{ position: 'absolute', left: 0, width: 1080, top: y, height: h * 1.05, display: 'flex', justifyContent: 'center', fontFamily: 'Anton', fontSize: h, lineHeight: `${h * 1.05}px`, whiteSpace: 'pre', letterSpacing: h * 0.006 }}>
       {[...mot].map((c, i) => {
         const a = (p.num === 1 ? 0.14 : 0.02) + l * 0.07 + i * 0.016, u = lerp(d, a, a + 0.34, 0, 1, REB);
@@ -44,7 +44,7 @@ const Vue: React.FC<{ p: Plan; fin: number; t: number }> = ({ p, fin, t }) => {
     {p.titre ? <>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(20,0,18,.5), rgba(20,0,18,.18) 34%, transparent 46%)' }} />
       <Titre p={p} t={t} />
-      <div style={{ ...boite, filter: `${boite.filter ?? ''} drop-shadow(0 -6px 14px rgba(10,0,10,.42))` }}><Img src={staticFile(`coupe/${p.clip}/${f3(borne(Math.floor(i + 1e-6) - p.mat!, 0, NM[p.clip] - 1))}.webp`)} style={plein} /></div>
+      <div style={{ ...boite, filter: boite.filter }}><Img src={staticFile(`coupe/${p.clip}/${f3(borne(Math.floor(i + 1e-6) - p.mat!, 0, NM[p.clip] - 1))}.webp`)} style={plein} /></div>
       <Titre p={p} t={t} contour />
     </> : null}
   </AbsoluteFill>;
