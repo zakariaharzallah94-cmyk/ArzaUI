@@ -211,6 +211,10 @@ def plan_c():
     r1 = 1.0 + .012 * ondes(90, 6, (1, 6)); r2 = 1.10 + .006 * ondes(91, 5, (1, 4))
     def enrobe(o, c, rin, rex, co):
         zb = mel(1.45, -1.35, c) + .22 * co * math.sin(PI * min(1, max(0, c))); k = ss(0, .26, dz - zb); r = mel(rin * .96, rex, np.sqrt(k)) + .055 * np.exp(-((dz - zb - .13) / .085) ** 2) * math.sin(PI * min(1, max(0, c))) ** .5 * (k > 0); o.data.vertices.foreach_set('co', (DIR * r[..., None]).astype(np.float32).ravel()); o.data.update()
+    def taches(seed, n, f0, f1): h = np.random.default_rng(seed); q = h.normal(size=(n, 3)); q /= np.linalg.norm(q, axis=1, keepdims=True); return sum(np.sin(h.uniform(f0, f1) * (DIR @ v) + h.uniform(0, 6.28)) for v in q) / math.sqrt(n / 2)
+    n1 = np.clip(.5 + .28 * taches(41, 26, 5, 11), 0, 1); grains = np.clip(taches(43, 40, 22, 46), -2, 2)
+    def praline_pousse(c):
+        k = ss(0, 1, (c * 1.95 - .34 * (1 - dz) - .17 * n1) / 1.05); return mel(rn * .965, r1, k) + .006 * grains * np.sin(PI * k)
     # demi-coques, axe = z local
     def demi(nom, re, ri, m, ep=.012):
         a = np.linspace(0, PI / 2, 60); P = [(max(1e-3, re * math.sin(t)), -re * math.cos(t)) for t in a] + [(re - ep * .3, ep * .7), (re - ep, ep)] + [(ri + ep, ep), (ri + ep * .3, ep * .7)] + [(max(1e-3, ri * math.sin(t)), -ri * math.cos(t)) for t in a[::-1]]; V, F = tour(P, 220); return objet(nom, V, F[:, ::-1], m)
@@ -228,8 +232,8 @@ def plan_c():
     for i in range(70): sem(bu, float(g.uniform(.012, .06) ** 1.0), .3, 2.5, g.uniform(-5, 6))
     axe = Vector((.34, -.52, 1.)).normalized() if HAUT else Vector((1., -.46, .30)).normalized(); QA = axe.to_track_quat('Z', 'Y')
     def cam(f):
-        c = spline([(90, (0, -9.6, 0, 0, 3, 0)), (118, (.25, -5.6, .15, 0, 3, 0)), (150, (0, -3.0, .10, 0, 3, 0)), (178, (0, -3.7, .30, 0, 3, 0)), (196, (0, -3.8, .35, 0, 3, 0)), (222, (0, -6.3 if not HAUT else -6.5, .75, 0, 3, 0)), (231, (0, -6.5 if not HAUT else -6.7, .8, 0, 3, 0))], f); u = ss(126, 156, f) * (1 - ss(196, 220, f)); p, q = c[:3], c[3:]
-        sx, sy = ((0, -.17 * u - .10 * ss(196, 220, f)) if HAUT else (-.205 * u, -.035 * ss(196, 220, f))); return tuple(p), tuple(q), .5 * (1 - ss(90, 150, f)), sx, sy, float(np.linalg.norm(p - C)) - .55, mel(2.4, 5.6, ss(130, 160, f)) * (1.3 if HAUT else 1)
+        c = spline([(90, (0, -9.6, 0, 0, 3, 0)), (118, (.25, -5.6, .15, 0, 3, 0)), (150, (0, -3.0, .10, 0, 3, 0)), (178, (0, -3.7 if HAUT else -4.2, .30, 0, 3, 0)), (196, (0, -3.8 if HAUT else -4.35, .35, 0, 3, 0)), (222, (0, -6.5 if HAUT else -7.0, .75, 0, 3, 0)), (231, (0, -6.7 if HAUT else -7.2, .8, 0, 3, 0))], f); u = ss(126, 156, f) * (1 - ss(196, 220, f)); p, q = c[:3], c[3:]
+        sx, sy = ((0, -.17 * u - .10 * ss(196, 220, f)) if HAUT else (-.205 * u, .012 * ss(150, 178, f))); return tuple(p), tuple(q), .5 * (1 - ss(90, 150, f)), sx, sy, float(np.linalg.norm(p - C)) - .55, mel(2.4, 5.6, ss(130, 160, f)) * (1.3 if HAUT else 1)
     CA.lens = 62 if HAUT else 50
     def image(f, tau=0):
         amb = 1 - float(ss(132, 154, f)); bg.inputs[1].default_value = max(amb, .030); [setattr(v.outputs[0], 'default_value', amb) for v in VOILES]
@@ -238,7 +242,7 @@ def plan_c():
         c1, c2 = float(ss(150, 171, f)), float(ss(168, 189, f)); ouvre = float(ss(196, 222, f)); casse = f >= 196
         cle_obj(noi, f, tourne); e1.hide_render = c1 <= .02 or casse; e2.hide_render = c2 <= .02 or casse
         for o in (e1, e2): o.location = C
-        if not e1.hide_render: enrobe(e1, c1, rn, r1, co1)
+        if not e1.hide_render: e1.data.vertices.foreach_set('co', (DIR * praline_pousse(c1)[..., None]).astype(np.float32).ravel()); e1.data.update()
         if not e2.hide_render: enrobe(e2, c2, np.minimum(r1, 1.) * .985, r2, co2)
         for i in (0, 1):
             s = -1 if i == 0 else 1; q = QA @ Matrix.Rotation(0 if i == 0 else PI, 3, 'X').to_quaternion()
@@ -341,4 +345,5 @@ for n in (range(int(a), int(z or a) + 1, int(pas or 1))):
     p = f"{OUT}/{'B' if boucle else PLAN}_{FMT}_{n:04d}.png"
     if os.path.exists(p) and K.get('refaire') != '1': continue
     t = time.time(); image(0 if boucle else n, n if boucle else 0); lineaire(); sc.frame_set(100); r.filepath = p; bpy.ops.render.render(write_still=True); print('IMAGE', PLAN, FMT, n, round(time.time() - t, 1), 's', flush=True)
-if PROJ: json.dump(PROJ, open(f'{OUT}/etiquettes-{FMT}.json', 'w'))
+if PROJ:
+    q = f'{OUT}/etiquettes-{FMT}.json'; json.dump({**(json.load(open(q)) if os.path.exists(q) else {}), **PROJ}, open(q, 'w'))

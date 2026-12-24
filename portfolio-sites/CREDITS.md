@@ -22,5 +22,9 @@ Bibliothèque et assemblage à queues d'aronde en 3D temps réel faits pour le s
 Bois Poly Haven (CC0) : oak_veneer_01, walnut_veneer (assombri), white_maple_veneer. Photos Unsplash : cuisine GoodLifeConstruction (Jl5BfxX089Q), escalier Alex Shu (WzRAL_jsb2k),
 portes Clay Banks (tN1oFRA5saY), rabot Minh Đức (P4mxT-OgYho, cadré sur les mains). Polices Besley et Hanken Grotesk (OFL).
 
+## Chocolatier (Vesprée, nom inventé)
+Toutes les images et tout le film sont modelés en code et calculés dans Blender pour ce site (`tools/chocolat.py`, montage `tools/chocolat-film.py`, essai `tools/essai-film.cjs`) ; aucun modèle ni photo extérieurs.
+Numéro de téléphone pris dans la plage réservée à la fiction (02 61 91). Polices Archivo et Fraunces (OFL).
+
 ## Portfolio « ARZA Studio » (`portfolio/`)
-Reprend les images des cinq sites ; bibliothèque et voiture capturées depuis les sites menuisier et garage. `portfolio/sites` est un lien vers `..` : à la publication, chaque site va dans `sites/<nom>/`. Police Archivo (OFL).
+Reprend les images des six sites ; bibliothèque et voiture capturées depuis les sites menuisier et garage. `portfolio/sites` est un lien vers `..` : à la publication, chaque site va dans `sites/<nom>/`. Police Archivo (OFL).

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>ARZA Studio, sites pour artisans, restaurants et hôtels</title>
-<meta name="claude:search" content="Portfolio d'un studio de sites web : cinq mondes côte à côte (restaurant italien, couvreur, hôtel de montagne, carrosserie, menuisier), chacun ouvre un site complet à essayer dans la page. Offre à 1 000 € tout compris, étapes et contact.">
+<meta name="claude:search" content="Portfolio d'un studio de sites web : six mondes côte à côte (chocolatier, restaurant italien, couvreur, hôtel de montagne, carrosserie, menuisier), chacun ouvre un site complet à essayer dans la page. Offre à 1 000 € tout compris, étapes et contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cinq sites à essayer. 1 000 €, tout compris : pages, fiches, textes, images, nom de domaine et hébergement la première année.">
+<meta name="description" content="Six sites à essayer. 1 000 €, tout compris : pages, fiches, textes, images, nom de domaine et hébergement la première année.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Besley:wght@800&family=Familjen+Grotesk:wght@700&family=Caprasimo&family=Marcellus&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
 <style>
@@ -79,13 +79,14 @@ footer{font-size:14px;color:#a9a9a9;border-top:1px solid #3a3a3a;padding-top:18p
  <ol class="etapes"><li><b>Une conversation</b><span>Votre métier, vos clients, ce qu’ils vous demandent toujours. On repart avec vos photos.</span></li><li><b>Une première version</b><span>Un vrai site à essayer sur votre téléphone, pas un dessin.</span></li><li><b>Vos corrections</b><span>Vous dites ce qui ne va pas, on reprend.</span></li><li><b>En ligne</b><span>À votre adresse, sur votre compte. On vous montre comment ça marche.</span></li></ol></section>
 </main>
 <section id="parler"><h2>Et le vôtre, c’est quel métier ?</h2><div class="co" id="co"></div>
-<footer><p>Les cinq sites sont des démonstrations : les entreprises, adresses, numéros et prix qu’ils montrent sont inventés. Photos libres de droits (Unsplash), 3D faite pour ces sites.</p></footer></section>
+<footer><p>Les six sites sont des démonstrations : les entreprises, adresses, numéros et prix qu’ils montrent sont inventés. Photos libres de droits (Unsplash), 3D faite pour ces sites.</p></footer></section>
 <div id="porte" role="dialog" aria-modal="true" aria-labelledby="pn"><div class="pb"><button type="button" id="sortir"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Retour</button><p id="pn"></p></div><div id="att" aria-hidden="true"></div></div>
 <script>
 {
 const CONTACT={tel:'',mail:''};
 const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,S=n=>`sites/${n}/`;
 const M=[
+ {id:'chocolatier',c:'#2a0f05',t:'#fff0d8',f:"850 expanded clamp(27px,2.75vw,45px) Archivo",n:'Vesprée',m:'Chocolatier à Rennes',d:'<img class="f" style="--p:50% 40%;--q:50% 34%" src="img/vespree-a.webp" alt=""><img class="f neige" style="--p:50% 40%;--q:50% 42%" src="img/vespree-b.webp" alt=""><i class="voile"></i>'},
  {id:'restaurant',c:'#d1310f',t:'#ffeec2',f:"400 clamp(30px,3.1vw,50px) Caprasimo",n:'Trattoria',m:'Restaurant italien',d:`<div class="o p">${['pomodoro','ragu','boscaiola','spinaci'].map((x,i)=>`<img src="${S('restaurant')}img/${x}.webp" alt="" class="${i?'':'la'}">`).join('')}</div>`},
  {id:'couvreur',c:'#1d2831',t:'#ffffff',f:"700 clamp(32px,3.3vw,54px) 'Familjen Grotesk'",n:'Lormeau',m:'Couvreur à Angers',d:'<img class="f" style="--p:62% 46%;--q:62% 60%" src="img/toit-pluie.webp" alt=""><img class="f neige" style="--p:62% 46%;--q:62% 60%" src="img/toit-neige.webp" alt=""><i class="voile"></i>'},
  {id:'hotel',c:'#0c2233',t:'#f3f7f9',f:"400 clamp(34px,3.4vw,56px) Marcellus",n:'Altana',m:'Hôtel dans les Dolomites',d:`<div class="ciel" style="background:linear-gradient(#0a1c2c,#274a63 70%)"></div><div class="ciel la" style="background:linear-gradient(#6d7fae,#f3a48d 62%)"></div><img class="o mt m1" src="${S('hotel')}img/nuit.webp" alt=""><img class="o mt m2 la" src="${S('hotel')}img/rose.webp" alt="">`},
@@ -97,8 +98,8 @@ const B=[...document.querySelectorAll('.b')],haut=()=>innerWidth<=760||innerWidt
 /* les plats tournent, le jour tombe */
 const P=[...document.querySelectorAll('.p img')];let pl=0;function plat(){P.forEach(x=>x.classList.remove('av'));P[pl].className='av';pl=(pl+1)%4;P[pl].className='la'}
 const nuit=v=>{document.querySelectorAll('.ciel')[0].classList.toggle('la',v);document.querySelectorAll('.ciel')[1].classList.toggle('la',!v);document.querySelector('.m2').classList.toggle('la',!v)};
-let la=-1,tm,tp;function ouvre(i){if(i===la)return;la=i;B.forEach((b,k)=>b.classList.toggle('la',k===i));clearInterval(tp);nuit(false);if(!calme){if(i===0)tp=setInterval(plat,1500);if(i===2)tp=setTimeout(()=>nuit(true),1500)}}
-const suite=()=>{clearInterval(tm);if(!calme)tm=setInterval(()=>{if(document.body.classList.contains('dedans')||document.hidden||$('bandes').getBoundingClientRect().bottom<80)return;ouvre((la+1)%5)},5200)};
+let la=-1,tm,tp;function ouvre(i){if(i===la)return;la=i;B.forEach((b,k)=>b.classList.toggle('la',k===i));clearInterval(tp);nuit(false);if(!calme){if(M[i].id==='restaurant')tp=setInterval(plat,1500);if(M[i].id==='hotel')tp=setTimeout(()=>nuit(true),1500)}}
+const suite=()=>{clearInterval(tm);if(!calme)tm=setInterval(()=>{if(document.body.classList.contains('dedans')||document.hidden||$('bandes').getBoundingClientRect().bottom<80)return;ouvre((la+1)%M.length)},5200)};
 B.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearInterval(tm);ouvre(i)}};b.onfocus=()=>{if(b.matches(':focus-visible')){clearInterval(tm);ouvre(i)}};b.onclick=()=>{location.hash=b.dataset.id}});
 $('bandes').onpointerleave=e=>{if(e.pointerType==='mouse')suite()};
 /* sur téléphone, la bande au milieu de l'écran s'ouvre */
@@ -106,7 +107,7 @@ let vd=0;addEventListener('scroll',()=>{if(!haut()||vd)return;vd=requestAnimatio
 
 /* entrer dans un monde */
 const po=$('porte');let dedans=null,av;function cadre(b){const r=b.getBoundingClientRect();for(const[k,v]of[['a',r.top],['e',innerWidth-r.right],['f',innerHeight-r.bottom],['g',r.left]])po.style.setProperty('--'+k,Math.max(0,v)+'px')}
-function entre(id){const i=M.findIndex(m=>m.id===id);if(i<0||dedans===id)return;const m=M[i];dedans=id;av=document.activeElement;clearInterval(tm);ouvre(i);cadre(B[i]);po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, ${m.m.toLowerCase()} (démonstration)`.replace('angers','Angers').replace('dolomites','Dolomites').replace('nancy','Nancy').replace('beaune','Beaune');$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(40px,8vw,120px)');po.querySelector('iframe')?.remove();
+function entre(id){const i=M.findIndex(m=>m.id===id);if(i<0||dedans===id)return;const m=M[i];dedans=id;av=document.activeElement;clearInterval(tm);ouvre(i);cadre(B[i]);po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, ${m.m.toLowerCase()} (démonstration)`.replace('angers','Angers').replace('dolomites','Dolomites').replace('nancy','Nancy').replace('beaune','Beaune').replace('rennes','Rennes');$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(40px,8vw,120px)');po.querySelector('iframe')?.remove();
  po.classList.remove('pret');po.classList.add('vue');po.offsetWidth;po.classList.add('pleine');document.body.classList.add('dedans');$('sortir').focus({preventScroll:true});
  const f=document.createElement('iframe');f.title=`Site ${m.n}`;f.allow='autoplay';f.onload=()=>setTimeout(()=>po.classList.add('pret'),500);setTimeout(()=>{if(dedans===id){f.src=S(id)+'index.html';po.append(f)}},calme?0:620)}
 function sort(){if(!dedans)return;const b=B[M.findIndex(m=>m.id===dedans)];dedans=null;po.classList.remove('pret');document.body.classList.remove('dedans');cadre(b);po.classList.remove('pleine');setTimeout(()=>{if(!dedans){po.classList.remove('vue');po.querySelector('iframe')?.remove()}},calme?0:760);av?.focus?.({preventScroll:true});suite()}
