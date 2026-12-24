@@ -34,3 +34,5 @@
 - Technique : `scene3d/reveillon.py` (reprend les outils de `chantier.py`) ; 302 images en échelle 0,667 / 12 échantillons, 15 à 25 s par image seul sur la machine (2 fois plus lent avec un autre calcul).
   `envoi: [nom du devis, heure]` règle le message dans `Histoire.tsx`.
 - Pubs quotidiennes arrêtées par l'utilisateur le 24/12 ; celle-ci a été reprise à sa demande pour ce jour seulement. Pour la suivante, s'il en redemande : un sujet de jour, et une version plus courte (30 s).
+- Contrôle : −14,1 LUFS, pic −1,1 dB, aucun flash. Corrigé après le rendu : une image presque noire avant le carton vert (`coupeCarton: true`) et l'heure du message (20:47 comme la signature).
+  Pour corriger un passage sans tout refaire : `remotion render --frames=a-b --muted`, puis assembler avec `trim` + `concat` (ffmpeg).
