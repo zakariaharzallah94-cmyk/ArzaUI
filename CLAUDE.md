@@ -20,7 +20,9 @@
 - Partir du but, des contraintes et de ce qui fait que c'est réussi, puis choisir soi-même la méthode. Ne poser des questions sur une idée que s'il le demande.
 - Capture entourée ou annotée = corriger exactement ce qui est entouré, rien d'autre.
 - Tester ce qui vient d'être modifié, puis un seul contrôle complet à la fin.
-- Relecture par un agent indépendant : seulement pour un gros projet, avec un but précis (« trouve la faille »), et avec son accord (tokens).
+- **Relecteur (24/12, « un agent qui te note et qui trouve les erreurs… et qui te dit de refaire »)** : lancer l'agent `relecteur` (`.claude/agents/`) à la fin de chaque étape importante
+  (mode « étape ») et de chaque projet (mode « final »), avant de livrer. Lui donner la demande mot pour mot, où voir le résultat et le dossier temporaire, jamais mon avis ni ce que je crois réussi.
+  Corriger, puis le relancer jusqu'à 9/10, **3 passages au plus** ; ensuite livrer en disant la note et ce qui reste. Pas pour une petite retouche ou une réponse. Vérifier ses erreurs avant de corriger : il peut se tromper.
 - Nouveau projet : 2 ou 3 lignes ici, tout le détail dans le skill du sujet.
 
 ## Production quotidienne (demandée par l'utilisateur)
