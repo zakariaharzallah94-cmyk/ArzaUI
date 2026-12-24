@@ -15,4 +15,4 @@ partie() { # nom début fin (images) sous-images
 B=(0:4 376:8 458:4 602:8 652:1 942:16 1034:1 1466:16 1510:1 1826:28 1858:1 1974:8 2036:4 2144:8 2216:4 2664:8 2715:0); : > "$T/liste.txt"
 for ((i = 0; i < ${#B[@]} - 1; i++)); do a=${B[i]%:*}; z=${B[i + 1]%:*}; n=$(printf p%02d $i); partie $n $a $z ${B[i]#*:}; echo "file '$n.mp4'" >> "$T/liste.txt"; done
 [ -n "$P" ] && exit 0
-ffmpeg -v error -y -f concat -i "$T/liste.txt" -i public/son.wav -vf "noise=alls=5:allf=t,format=yuv420p" -c:v libx264 -crf ${CRF:-17} -preset slow -c:a aac -b:a 256k -movflags +faststart -shortest "$1"
+ffmpeg -v error -y -f concat -i "$T/liste.txt" -i public/son.wav -vf "noise=alls=${GRAIN:-2}:allf=t,format=yuv420p" -c:v libx264 -crf ${CRF:-20} -preset medium -c:a aac -b:a 256k -movflags +faststart -shortest "$1"

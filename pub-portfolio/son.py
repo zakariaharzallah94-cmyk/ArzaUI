@@ -125,7 +125,7 @@ pose(pop, M + 0.4, 0.5); Z = T['ferme']; pose(clic, Z - 0.18, 0.7); pose(souffle
 
 rv = Pedalboard([Reverb(room_size=0.55, damping=0.5, wet_level=1.0, dry_level=0.0)])
 m2 = np.concatenate([mouille, mouille]); x = sec + rv(m2.T.astype(np.float32), SR).T[N:] * 0.6
-def limite(x, p=10 ** (-1.2 / 20), rel=0.06):
+def limite(x, p=10 ** (-3.4 / 20), rel=0.06):
     e = np.maximum(1, np.abs(x).max(1) / p); L = int(0.004 * SR); g = np.empty(N); c = 1.0; a = np.exp(-1 / (rel * SR))
     av = np.lib.stride_tricks.sliding_window_view(np.pad(e, (0, L - 1), mode='edge'), L).max(1)
     for i in range(N): c = max(av[i], 1 + (c - 1) * a); g[i] = c
