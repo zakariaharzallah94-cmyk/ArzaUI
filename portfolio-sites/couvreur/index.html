@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lormeau, couvreur à Angers</title>
+<meta name="claude:search" content="Site vitrine d'un couvreur. En faisant défiler la page, le toit d'une maison en 3D se démonte puis se refait couche par couche, ardoise par ardoise. Choix des matières, calcul de la surface du toit, appel en cas de fuite. Site de démonstration, entreprise inventée.">
+<meta name="description" content="Lormeau, couvreur à Angers : toitures en ardoise, tuile et zinc, réparation de fuites, devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ciel:#8dcdf2;--ciel2:#d3ecfa;--ardoise:#182330;--zinc:#c3ced6;--chaux:#f5f8f9;--gilet:#ddf22f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:var(--chaux);color:var(--ardoise);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1,h2,h3,.logo,.mot,.gros{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(52px,8.4vw,132px)}
+a{color:inherit}img,canvas,svg{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:6px;background:var(--ardoise);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.bt:hover{transform:translateY(-3px)}.bt:active{transform:translateY(0)}
+.bt.g{background:var(--gilet);color:var(--ardoise)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:30px;height:76px;padding:0 max(20px,3.2vw);transition:background .35s,color .35s}
+header.plein{background:var(--chaux)}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:32px;text-decoration:none}
+.logo svg{width:34px;height:30px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:16px;font-weight:600;text-decoration:none;border-radius:6px}
+nav a:hover{background:rgb(24 35 48/.09)}
+header .bt{min-height:46px;padding:0 18px;font-size:16px}
+
+#chantier{position:relative;height:620vh;background:linear-gradient(var(--ciel) 0,var(--ciel) 45%,var(--ciel2) 100%)}
+.fixe{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.mot{position:absolute;left:0;right:0;top:0;text-align:center;font-size:29vw;line-height:.76;color:#fff;white-space:nowrap;will-change:transform,opacity;pointer-events:none;user-select:none}
+#toit{position:absolute;max-width:none;left:0;top:0;will-change:transform}
+.intro,.etape{position:absolute;left:max(20px,3.2vw)}
+.intro{bottom:max(34px,5vh);right:max(20px,3.2vw);display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none;will-change:transform,opacity}
+.intro>*{pointer-events:auto}
+.intro h1{font-size:clamp(34px,3.7vw,60px);line-height:.95;max-width:9em}
+.intro .bt{margin-top:20px}
+.ouvert{max-width:15em;text-align:right;font-weight:600}
+.etape{top:50%;width:min(34vw,480px);transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1),visibility .35s}
+.etape.la{opacity:1;visibility:visible}
+.etape.avant{transform:translateY(calc(-50% - 40px))}.etape.apres{transform:translateY(calc(-50% + 40px))}
+.etape .jour{font-size:clamp(24px,2.1vw,32px);display:inline-block;background:var(--gilet);padding:.24em .42em .2em;border-radius:5px}
+.etape h2{font-size:clamp(46px,6.3vw,104px);margin:.24em 0 .22em}
+.etape p{max-width:25em;font-size:clamp(17px,1.3vw,20px)}
+.rail{position:absolute;left:max(20px,3.2vw);bottom:max(26px,4vh);display:flex;gap:14px;opacity:0;transition:opacity .4s}
+.rail.la{opacity:1}
+.rail button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px;min-width:44px;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
+.rail i{width:44px;height:4px;border-radius:2px;background:var(--ardoise);opacity:.35;transition:width .3s,opacity .3s}
+.rail [aria-current] i{width:92px;opacity:1}
+.rail span{position:absolute;bottom:18px;white-space:nowrap;opacity:0;transition:opacity .2s}.rail [aria-current] span{opacity:1}
+
+#matieres{position:relative;height:max(660px,100svh);background:var(--ardoise);color:#fff;overflow:clip}
+#mc{position:absolute;inset:0;width:100%;height:100%}
+#matieres:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(12 19 28/.72),rgb(12 19 28/.1) 62%),linear-gradient(0deg,rgb(12 19 28/.6),transparent 45%);pointer-events:none}
+.mat{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr minmax(0,350px);align-items:end;gap:40px;padding:110px max(20px,3.2vw) max(40px,6vh)}
+.mat [role=tablist]{display:grid;justify-items:start}
+.mat [role=tab]{border:0;background:none;padding:.05em 0;color:#fff;font:900 clamp(74px,14vw,216px)/.84 "Big Shoulders Display","Arial Narrow",sans-serif;opacity:.42;cursor:pointer;transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1)}
+.mat [role=tab]:hover{opacity:.75}.mat [aria-selected=true]{opacity:1;transform:translateX(.08em)}
+.mat .info h3{font-size:clamp(44px,4.4vw,68px)}.mat .info p{margin-top:12px;font-size:18px}
+
+#calcul{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,90px);align-items:center;padding:clamp(80px,11vw,170px) max(20px,3.2vw);background:var(--chaux)}
+#calcul svg{width:100%;height:auto;overflow:visible}
+.res{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-variant-numeric:tabular-nums}
+.gros{font-size:clamp(110px,17vw,264px);line-height:.8}
+.res small{font:900 clamp(40px,5vw,80px)/1 "Big Shoulders Display",sans-serif}
+.regle{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-top:20px;font-weight:600}
+.regle output{font-variant-numeric:tabular-nums}
+.regle input{grid-column:1/-1;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+.regle input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ardoise) var(--p,50%),var(--zinc) var(--p,50%))}
+.regle input::-moz-range-track{height:8px;border-radius:4px;background:var(--zinc)}.regle input::-moz-range-progress{height:8px;border-radius:4px;background:var(--ardoise)}
+.regle input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:7px;background:var(--gilet);border:3px solid var(--ardoise)}
+.regle input::-moz-range-thumb{width:28px;height:28px;border-radius:7px;background:var(--gilet);border:3px solid var(--ardoise)}
+
+#fuite{position:relative;background:var(--gilet);display:grid;grid-template-columns:1.25fr 1fr}
+#fuite .t{padding:clamp(70px,9vw,140px) max(20px,3.2vw)}
+#fuite h2{font-size:15vw;line-height:.95;white-space:nowrap}
+#fuite ol{margin:34px 0 36px;display:grid;gap:10px;font-size:clamp(18px,1.5vw,22px);max-width:30em}
+#fuite li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+#fuite li svg{width:26px;height:26px;margin-top:2px}
+#fuite figure{margin:0;position:relative;min-height:420px;overflow:clip}
+#fuite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tel{font:900 clamp(42px,5.4vw,84px)/1 "Big Shoulders Display",sans-serif;display:inline-flex;align-items:center;min-height:56px;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.13em;white-space:nowrap}
+
+#equipe{display:grid;grid-template-columns:1.35fr 1fr;background:#b9e2f5}
+#equipe img{width:100%;height:min(820px,92vh);object-fit:cover;object-position:46% 70%}
+#equipe .t{align-self:center;padding:60px max(20px,3.2vw) 60px clamp(24px,4.5vw,80px)}#equipe h2{font-size:clamp(50px,6.6vw,104px)}
+#equipe p{margin-top:18px;font-size:19px;font-weight:500}
+
+#devis{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(30px,6vw,110px);padding:clamp(80px,9vw,130px) max(20px,3.2vw) clamp(50px,5vw,80px);background:var(--ardoise);color:#fff}
+#devis dl{margin-top:34px;display:grid;gap:14px;font-size:18px}#devis dt{font-weight:700}
+form,.recu{background:var(--chaux);color:var(--ardoise);border-radius:12px;padding:clamp(22px,2.6vw,38px);align-self:start}
+legend,.ch label{font-weight:600;margin-bottom:8px;display:block}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choix span{display:flex;align-items:center;min-height:48px;padding:0 17px;border-radius:6px;background:#dfe7ec;font-weight:600;transition:background .2s}
+.choix :checked+span{background:var(--gilet);box-shadow:inset 0 0 0 2px var(--ardoise)}.choix :focus-visible+span{outline:3px solid var(--ardoise);outline-offset:3px}
+.ch{margin-bottom:20px}
+.ch input{width:100%;height:54px;padding:0 15px;border:2px solid #9fb0bb;border-radius:6px;background:#fff;font-size:17px}
+.ch input:focus{border-color:var(--ardoise);outline:0}
+form .bt{width:100%}
+.note{margin-top:14px;font-size:14px;color:#4b5b68}
+.recu h3{font-size:54px}.recu p{margin-top:12px}.recu .bt{margin-top:22px}
+[hidden]{display:none!important}
+footer{padding:26px max(20px,3.2vw) 40px;background:var(--ardoise);color:#b9c6d0;font-size:15px}
+footer p{max-width:62em;border-top:1px solid rgb(255 255 255/.18);padding-top:24px}
+
+@media(max-width:1000px){
+ nav{display:none}header .bt{margin-left:auto}
+ .rail span{display:none}
+ #calcul,#devis,#fuite{grid-template-columns:1fr}
+ #fuite figure{min-height:min(110vw,560px)}
+ .mat{grid-template-columns:1fr;gap:26px;align-content:end}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .etape{top:auto;bottom:max(34px,5vh);width:auto;right:70px;transform:none}
+ .etape.avant{transform:translateY(-30px)}.etape.apres{transform:translateY(30px)}
+ .rail{left:auto;right:20px;bottom:max(34px,5vh);display:grid;gap:0}.rail button{align-items:flex-end;justify-content:center}.rail i{width:16px}.rail [aria-current] i{width:34px}
+ .intro{display:block}.ouvert{display:none}
+ .intro h1{font-size:clamp(40px,11vw,76px)}
+ #equipe{grid-template-columns:1fr}#equipe img{height:110vw}#equipe .t{padding:50px 20px 70px}#equipe h2{font-size:15vw}
+ #fuite h2{font-size:27vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="tete">
+ <a class="logo" href="#chantier"><svg viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M2 17 17 4l15 13"/><path d="M8 27 17 19l9 8"/></svg>Lormeau</a>
+ <nav aria-label="Menu"><a href="#matieres">Matières</a><a href="#calcul">Mon toit</a><a href="#fuite">Fuite</a><a href="#devis">Devis</a></nav>
+ <a class="bt g" href="tel:+33261914270">02 61 91 42 70</a>
+</header>
+<main>
+<section id="chantier" aria-label="Le chantier, du premier au dernier jour"><div class="fixe">
+ <div class="mot" id="mot" aria-hidden="true"><span id="motl">Lormeau</span></div>
+ <canvas id="toit" role="img" aria-label="Une maison dont le toit en ardoise se refait couche par couche"></canvas>
+ <div class="intro" id="intro"><div><h1>Couvreur à Angers. Ardoise, tuile et zinc.</h1><a class="bt" href="#devis">Demander un devis</a></div><p class="ouvert" id="ouvert"></p></div>
+ <div class="etape"><span class="jour gros">Jour 1</span><h2>On découvre</h2><p>L’ancien toit descend à la benne. La charpente est contrôlée, pièce par pièce.</p></div>
+ <div class="etape"><span class="jour gros">Jour 3</span><h2>L’écran</h2><p>Une membrane tendue sur les chevrons. S’il pleut cette nuit, la maison est déjà au sec.</p></div>
+ <div class="etape"><span class="jour gros">Jour 4</span><h2>Les liteaux</h2><p>Un tous les 11,8 cm. Cet écart décide de tout le reste.</p></div>
+ <div class="etape"><span class="jour gros">Jours 5 à 11</span><h2>Les ardoises</h2><p>Triées à la main, posées du bas vers le haut, au crochet inox.</p></div>
+ <div class="etape"><span class="jour gros">Jour 12</span><h2>Le faîtage</h2><p>Une bande de zinc pliée sur place ferme le toit. On balaie, et on vous rend la maison.</p></div>
+ <div class="rail" id="rail"></div>
+</div></section>
+
+<section id="matieres"><canvas id="mc" aria-hidden="true"></canvas><div class="mat">
+ <div role="tablist" aria-label="Matières"><button role="tab" type="button" id="m0" aria-controls="info">Ardoise</button><button role="tab" type="button" id="m1" aria-controls="info">Tuile</button><button role="tab" type="button" id="m2" aria-controls="info">Zinc</button></div>
+ <div class="info" id="info" role="tabpanel" aria-live="polite"><h3 id="mt"></h3><p id="mp"></p></div>
+</div></section>
+
+<section id="calcul">
+ <svg id="maison" viewBox="0 0 620 470" role="img" aria-label="Dessin de votre maison"></svg>
+ <div><h2>Votre toit fait</h2><div class="res" aria-live="polite"><span class="gros" id="m2v"></span><small>m²</small></div><p id="ardv"></p>
+ <label class="regle">Longueur de la maison<output id="ol"></output><input type="range" id="lo" min="6" max="20" step="0.5" value="11"></label>
+ <label class="regle">Largeur<output id="oa"></output><input type="range" id="la" min="5" max="13" step="0.5" value="8"></label>
+ <label class="regle">Pente du toit<output id="op"></output><input type="range" id="pe" min="25" max="60" step="1" value="45"></label>
+ <a class="bt g" href="#devis" style="margin-top:22px">Avoir un prix pour ce toit</a></div>
+</section>
+
+<section id="fuite"><div class="t"><h2>Ça fuit ?</h2>
+ <ol><li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11h20l-2.4 12H5.4z"/><path d="M13 2c2 2.6 2.4 3.6 2.4 4.6a2.4 2.4 0 0 1-4.8 0C10.600 5.600 11 4.600 13 2z" fill="currentColor"/></svg>Une bassine sous la goutte, et les meubles plus loin.</li>
+ <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"><path d="M14.500 2 5 15h7l-1.500 9L21 11h-7z"/></svg>Coupez l’électricité de la pièce.</li>
+ <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"><path d="M2.500 8h5l2-3h7l2 3h5v13h-21z"/><circle cx="13" cy="14" r="4"/></svg>Prenez la tache en photo, et appelez.</li></ol>
+ <a class="tel" href="tel:+33261914270">02 61 91 42 70</a><p style="margin-top:12px;font-weight:600">On bâche dans la journée, 7 jours sur 7.</p></div>
+ <figure><img src="img/ruine.webp" alt="Toit ancien dont plusieurs ardoises ont glissé" loading="lazy" width="1200" height="1762"></figure></section>
+
+<section id="equipe"><img src="img/couvreur.webp" alt="Un couvreur attaché par une corde travaille sur un toit" loading="lazy" width="2000" height="1333"><div class="t"><h2>Six couvreurs, tous attachés</h2><p>Aucun sous-traitant : ceux qui font le devis montent sur le toit. L’attestation de garantie décennale est jointe au devis.</p></div></section>
+
+<section id="devis"><div><h2>On passe voir le toit</h2><dl><div><dt>Visite et devis gratuits</dt><dd>Sous une semaine, à 40 km autour d’Angers.</dd></div><div><dt>L’atelier</dt><dd>12, chemin des Fendeurs, 49000 Angers</dd></div><div><dt>Du lundi au vendredi, 7 h 30 à 18 h</dt><dd>Fuites : tous les jours</dd></div></dl></div>
+ <form id="f" novalidate><fieldset><legend>De quoi s’agit-il ?</legend><div class="choix"><label><input type="radio" name="quoi" value="Toit à refaire" checked><span>Toit à refaire</span></label><label><input type="radio" name="quoi" value="Fuite"><span>Fuite</span></label><label><input type="radio" name="quoi" value="Entretien"><span>Entretien</span></label><label><input type="radio" name="quoi" value="Fenêtre de toit"><span>Fenêtre de toit</span></label></div></fieldset>
+ <div class="ch"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name"></div>
+ <div class="ch"><label for="tel">Votre téléphone</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+ <button class="bt g">Demander la visite</button><p class="note" id="dit">Pour un toit d’environ <b id="rap"></b> m², d’après votre calcul.</p></form>
+ <div class="recu" id="recu" tabindex="-1" hidden><h3 id="r1"></h3><p id="r2"></p><button class="bt" type="button" id="refaire">Changer</button><p class="note">Site de démonstration : aucune demande n’est envoyée.</p></div>
+</section>
+</main>
+<footer><p>Site de démonstration : cette entreprise, son adresse, ses délais et son numéro sont inventés. Maison en 3D créée pour ce site, photos libres de droits (Unsplash).</p></footer>
+<script>
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,borne=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lisse=x=>x*x*(3-2*x);
+/* le toit : 56 images, de la charpente nue (0) au toit fini (55) */
+const N=56,im=[],cv=$('toit'),cx=cv.getContext('2d'),mot=$('mot'),sec=$('chantier'),et=[...document.querySelectorAll('.etape')];
+const petit=innerWidth<760,charge=i=>new Promise(r=>{if(im[i])return r();const g=new Image;g.onload=g.onerror=()=>{g.decode?.().catch(()=>{});im[i]=g;r()};g.src=`toit/${String(i).padStart(3,'0')}.webp`});
+const proche=f=>{f=Math.round(f);for(let d=0;d<N;d++){for(const k of[f-d,f+d])if(im[k]?.naturalWidth)return k}return -1};
+/* moments du chantier : [défilement, image] */
+const REP=[[0,55],[.05,55],[.17,0],[.24,0],[.36,13],[.42,13],[.50,22],[.54,22],[.80,43],[.84,43],[.95,55],[1,55]],PAS=[.115,.30,.45,.56,.86],VA=[.21,.39,.515,.68,.97];
+const image=p=>{for(let i=1;i<REP.length;i++)if(p<=REP[i][0]){const[a,b]=REP[i-1],[c,d]=REP[i];return b+(d-b)*(c>a?(p-a)/(c-a):1)}return 55};
+let W=0,H=0,haut=false,cur=0,vu=-1,arr=calme?1:0,larg=0,px=0,py=0,dx=0;
+function taille(){W=document.documentElement.clientWidth;H=document.querySelector('.fixe').clientHeight;haut=W<=760||W<=H;
+ const bas=$('intro').querySelector('h1').getBoundingClientRect(),hi=H-bas.top+($('intro').getBoundingClientRect().bottom-H);
+ if(haut){larg=Math.min(W*1.16,(H*.60)/.82);mot.style.fontSize='29vw';const k=(W-32)/$('motl').offsetWidth*W*.29,tm=k*.76;mot.style.fontSize=k+'px';px=(W-larg)/2;py=Math.max(84+tm*.42,(H*.62-larg*.82)/1.4)+Math.max(0,H-700)*.32;mot.style.top=Math.max(84,py-tm*.62)+'px';dx=0}
+ else{larg=Math.min(W*.66,H*1.12);px=(W-larg)/2+W*.02;py=H-larg*.82-H*.01;dx=Math.min(W*.17,W-px-larg*.97);mot.style.fontSize='29vw';const k=(W-2*Math.max(20,W*.032))/$('motl').offsetWidth*W*.29,tm=k*.76;mot.style.fontSize=k+'px';mot.style.top=Math.max(88,Math.min(H*.13,(H-tm)*.3))+'px'}
+ const r=Math.min(devicePixelRatio||1,2);cv.width=Math.min(petit?1120:1760,Math.round(larg*r));cv.height=Math.round(cv.width*.82);cv.style.width=larg+'px';cv.style.height=larg*.82+'px';vu=-1}
+const NET=[55,0,13,22,43],hd={},charge2=()=>{if(!petit)NET.reduce((p,k)=>p.then(()=>new Promise(r=>{const g=new Image;g.onload=()=>{hd[k]=g;if(vu===k){vu=-1;dessine(k)}r()};g.onerror=r;g.src=`toit/net-${k}.webp`})),Promise.resolve())};
+function dessine(k){if(k<0||k===vu)return;vu=k;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(hd[k]||im[k],0,0,cv.width,cv.height)}
+let but=0,fin=false;
+function lit(){const r=sec.getBoundingClientRect();but=borne(-r.top/(r.height-H));fin=r.bottom<0;$('tete').classList.toggle('plein',r.bottom<90)}
+function pose(p){const s=lisse(borne((p-.05)/.09)),f=arr<1&&p<.04?55*arr:image(p);dessine(proche(f));
+ cv.style.transform=`translate(${px+dx*s}px,${py-(haut?H*.035*s:0)}px)`;
+ mot.style.transform=`translateY(${-s*H*.5}px)`;mot.style.opacity=1-s;
+ const o=1-borne(p/.05);$('intro').style.opacity=o;$('intro').style.transform=`translateY(${(1-o)*30}px)`;$('intro').inert=o<.2;
+ let e=-1;PAS.forEach((x,i)=>{if(p>=x)e=i});et.forEach((d,i)=>{d.className='etape '+(i===e?'la':i<e?'avant':'apres');d.setAttribute('aria-hidden',i!==e)});
+ $('rail').classList.toggle('la',e>=0);$('rail').inert=e<0;[...$('rail').children].forEach((b,i)=>i===e?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))}
+$('rail').innerHTML=['Charpente','Écran','Liteaux','Ardoises','Faîtage'].map(t=>`<button type="button" aria-label="${t}"><span>${t}</span><i></i></button>`).join('');
+[...$('rail').children].forEach((b,i)=>b.onclick=()=>scrollTo({top:sec.offsetTop+VA[i]*(sec.offsetHeight-H),behavior:calme?'auto':'smooth'}));
+let t0=0,marche=false;
+function boucle(t){if(t0&&arr<1)arr=borne((t-t0)/2600);const d=but-cur;cur=calme||Math.abs(d)<.0004?but:cur+d*.16;pose(cur);
+ if(arr<1||Math.abs(but-cur)>.0003){requestAnimationFrame(boucle)}else marche=false}
+const va=()=>{if(!marche){marche=true;requestAnimationFrame(boucle)}};
+addEventListener('scroll',()=>{lit();if(!fin)va()},{passive:true});
+let w0=0;addEventListener('resize',()=>{if(innerWidth===w0&&haut)return;w0=innerWidth;taille();lit();pose(cur);mTaille();dMaison()});
+
+/* matières : la nouvelle photo se pose ardoise par ardoise */
+const MAT=[['100 ans','Naturelle, fendue à la main. La matière des toits d’Anjou, légère et presque sans entretien.','ardoise'],['70 ans','Terre cuite, canal ou plate. Chaude au soleil, et facile à remplacer une par une.','tuile'],['80 ans','À joint debout, pour les faibles pentes, les lucarnes et les extensions.','zinc']];
+const mc=$('mc'),mx=mc.getContext('2d'),mi=MAT.map(m=>{const g=new Image;g.src=`img/${m[2]}.webp`;g.onload=()=>mPose(1);return g});let mat=0,mav=0,mt=1;
+function couvre(g,f){const r=Math.max(mc.width/g.naturalWidth,mc.height/g.naturalHeight),w=g.naturalWidth*r,h=g.naturalHeight*r;f((mc.width-w)/2,(mc.height-h)/2,w,h)}
+function mTaille(){const r=Math.min(devicePixelRatio||1,1.5);mc.width=Math.round(mc.clientWidth*r);mc.height=Math.round(mc.clientHeight*r);mPose(1)}
+function mPose(q){mt=q;const a=mi[mav],b=mi[mat];mx.clearRect(0,0,mc.width,mc.height);
+ if(q>=1){if(b.naturalWidth)couvre(b,(x,y,w,h)=>mx.drawImage(b,x,y,w,h));return}
+ if(a.naturalWidth)couvre(a,(x,y,w,h)=>mx.drawImage(a,x,y,w,h));if(!b.naturalWidth)return;
+ const nc=mc.width>mc.height?11:5,lw=mc.width/nc,pu=lw*.62,lh=lw*1.24,nr=Math.ceil(mc.height/pu)+1;
+ couvre(b,(x,y,w,h)=>{for(let r=nr;r>=0;r--){const yb=r*pu+pu*.4;for(let c=-1;c<=nc;c++){const cxx=c*lw+(r%2?lw/2:0),k=borne(q*2.1-(nr-r)/nr*.85-((c*7+r*5)%4)*.06);if(k<=0)continue;const e=1-(1-k)**3,dy=-(1-e)*lw*1.5;
+  mx.save();mx.globalAlpha=Math.min(1,k*4);mx.beginPath();const g=k<1?lw*.012:-.6,x0=cxx+g,x1=cxx+lw-g,y1=yb+dy,rr=lw*.42;mx.moveTo(x0,y1-lh);mx.lineTo(x1,y1-lh);mx.lineTo(x1,y1-rr);mx.quadraticCurveTo(x1,y1,cxx+lw/2,y1);mx.quadraticCurveTo(x0,y1,x0,y1-rr);mx.closePath();
+  if(k<1){mx.shadowColor='rgba(6,12,20,.55)';mx.shadowBlur=lw*.14;mx.shadowOffsetY=lw*.05;mx.fillStyle='#182330';mx.fill();mx.shadowColor='transparent'}mx.clip();mx.drawImage(b,x,y+dy,w,h);mx.restore()}}})}
+function choisit(i,anime=true){if(i===mat&&anime)return;mav=mat;mat=i;[0,1,2].forEach(k=>{$('m'+k).setAttribute('aria-selected',k===i);$('m'+k).tabIndex=k===i?0:-1});$('mt').textContent='Dure environ '+MAT[i][0];$('mp').textContent=MAT[i][1];garde();
+ if(!anime||calme)return mPose(1);const s=performance.now(),id=i;const pas=t=>{if(mat!==id)return;const q=borne((t-s)/1500);mPose(q);if(q<1)requestAnimationFrame(pas)};requestAnimationFrame(pas)}
+[0,1,2].forEach(k=>{$('m'+k).onclick=()=>choisit(k);$('m'+k).onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(k+d+3)%3;choisit(n);$('m'+n).focus()}}});
+
+/* surface du toit = longueur × largeur ÷ cos(pente) ; ardoises 32 × 22 posées à 11,8 cm */
+const nb=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:1});let m2=0;
+function dMaison(){const L=+$('lo').value,l=+$('la').value,p=+$('pe').value*Math.PI/180;m2=Math.round(L*l/Math.cos(p));$('m2v').textContent=nb(m2);$('rap').textContent=nb(m2);$('ardv').textContent=`Soit environ ${nb(Math.round(m2/(.22*.118)/100)*100)} ardoises de 32 × 22 cm.`;
+ $('ol').textContent=nb(L)+' m';$('oa').textContent=nb(l)+' m';$('op').textContent=$('pe').value+'°';for(const i of['lo','la','pe']){const e=$(i);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}
+ const e=Math.min(27,575/(l+L*.828+1.2),430/(2.7+l/2*Math.tan(p)+L*.304)),mh=2.7*e,w=l*e,r=w/2*Math.tan(p),ux=.90,uy=-.33,D=L*e*.92,x0=Math.max(14,(620-w-D*ux)/2),y0=452,P=(x,y,d)=>[x0+x+d*ux,y0-y+d*uy];
+ const pg=(a,f,x='')=>`<polygon points="${a.map(q=>q.map(v=>v.toFixed(1))).join(' ')}" fill="${f}" ${x}/>`,ov=10,co=Math.cos(p),si=Math.sin(p),S=w/2/co+ov,q=(s,d)=>P(w/2+s*co,mh+r-s*si,d);
+ let h=pg([P(0,0,0),P(w,0,0),P(w,0,D),[P(w,0,D)[0]+60,P(w,0,D)[1]+22],[P(w,0,0)[0]+60,y0+10]],'#dfe8ed')+pg([P(w,0,0),P(w,mh,0),P(w,mh,D),P(w,0,D)],'#dbe3e6')+pg([P(0,0,0),P(w,0,0),P(w,mh,0),P(w/2,mh+r,0),P(0,mh,0)],'#fff','stroke="#182330" stroke-width="2.500" stroke-linejoin="round"');
+ const pf=(x,y,W,H)=>[P(x,y,0),P(x+W,y,0),P(x+W,y+H,0),P(x,y+H,0)];h+=pg(pf(w*.5-e*.5,0,e,e*2.1),'#2f7f9f')+pg(pf(w*.2-e*.42,e*.95,e*.84,e*1.15),'#182330')+pg(pf(w*.8-e*.42,e*.95,e*.84,e*1.15),'#182330');
+ const nf=Math.max(2,Math.round(L/3.2));for(let i=0;i<nf;i++){const a=D*(i+.35)/nf,b=a+D/nf*.32;h+=pg([P(w,e*.95,a),P(w,e*.95,b),P(w,e*2.1,b),P(w,e*2.1,a)],'#182330')}
+ h+=pg([q(0,-7),q(S,-7),q(S,D+7),q(0,D+7)],'#2a3a4b');const nr=Math.round(S/8),nc=Math.round((D+14)/11);
+ for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){const a=(i*37+j*61+(i*j)%7*13)%10;if(a<4){const s0=S*i/nr,s1=S*(i+1)/nr,g=(i%2)*.5,d0=-7+(D+14)*borne((j+g)/nc),d1=-7+(D+14)*borne((j+1+g)/nc);h+=pg([q(s0,d0),q(s0,d1),q(s1,d1),q(s1,d0)],['#33465a','#223040','#3d5268','#1d2a38'][a])}}
+ const g=s=>P(w/2-s*co,mh+r-s*si,-7),ep=5;h+=pg([q(0,-7),q(S,-7),[q(S,-7)[0],q(S,-7)[1]+ep],[q(0,-7)[0],q(0,-7)[1]+ep*1.6],[g(S)[0],g(S)[1]+ep],g(S)],'#182330');
+ const f0=q(0,-9),f1=q(0,D+9);h+=`<path d="M${f0}L${f1}" stroke="#b8c6cf" stroke-width="7" stroke-linecap="round"/>`;$('maison').innerHTML=h}
+for(const i of['lo','la','pe'])$(i).oninput=()=>{dMaison();garde()};
+
+/* demande : rien n'est envoyé */
+const f=$('f');const recu=(m=true)=>{const n=f.nom.value.trim();$('r1').textContent=n?`Merci ${n}`:'C’est noté';$('r2').textContent=`${f.quoi.value}, environ ${nb(m2)} m². On vous rappelle au ${f.tel.value.trim()} pour fixer la visite.`;f.hidden=true;$('recu').hidden=false;if(m)$('recu').focus({preventScroll:true});garde()};
+f.onsubmit=e=>{e.preventDefault();if(f.tel.value.replace(/\D/g,'').length<10){$('dit').textContent='Il nous faut un numéro à 10 chiffres pour vous rappeler.';f.tel.focus();return}recu()};
+f.oninput=()=>garde();$('refaire').onclick=()=>{f.hidden=false;$('recu').hidden=true;garde()};
+let pret=false;const garde=()=>pret&&window.claude?.hot?.snapshot?.(()=>({m:mat,l:$('lo').value,a:$('la').value,p:$('pe').value,q:f.quoi.value,n:f.nom.value,t:f.tel.value,r:!$('recu').hidden}));
+function heure(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value])),h=+p.hour%24+p.minute/60,o=!['Sat','Sun'].includes(p.weekday)&&h>=7.5&&h<18;$('ouvert').textContent=o?'L’atelier est ouvert jusqu’à 18 h.':'Fermé pour le moment. Une fuite ? Appelez quand même.'}
+let parti=false;async function demarre(d){if(parti)return;parti=true;if(d){$('lo').value=d.l;$('la').value=d.a;$('pe').value=d.p;f.nom.value=d.n||'';f.tel.value=d.t||'';f.quoi.value=d.q||'Toit à refaire'}
+ heure();dMaison();choisit(d?.m||0,false);if(d?.r)recu(false);pret=true;taille();mTaille();lit();cur=but;
+ document.fonts?.ready.then(()=>{taille();pose(cur)});await charge(55);if(cur>.04)arr=1;pose(cur);
+ const suite=petit?[0,4,8,12,16,20,24,28,32,36,40,44,48,52,2,6,10,14,18,22,26,30,34,38,42,46,50,54]:[0,8,16,24,32,40,48,4,12,20,28,36,44,52,...[...Array(N).keys()]];
+ if(arr<1){pose(0)}await Promise.all(suite.slice(0,14).map(charge));if(arr<1){t0=performance.now();va()}for(let i=14;i<suite.length;i+=6)await Promise.all(suite.slice(i,i+6).map(charge));vu=-1;pose(cur)}
+window.claude?.hot?.ready?window.claude.hot.ready(demarre):demarre(window.claude?.hot?.data);
+</script>
+</body>
+</html>
