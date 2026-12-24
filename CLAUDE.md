@@ -146,6 +146,13 @@
 - Vesprée : https://claude.ai/artifact/Mq2CA9P5XzQHpLFGcVv8MK ; Tierce : https://claude.ai/artifact/K72tVzDso6g1hE2UD3EaXg (privés ; films téléphone définitifs le 24/12, films ordinateur ensuite).
 - Rendus hors dépôt : `/home/user/pub3d/choco/`, `/home/user/pub3d/tierce/` (`file.sh` = file de calcul des deux films, reprend seule). Dribbble bloque les visites automatiques.
 
+## Pub des deux sites de luxe (24/12, « fais une pub à la fin ») — `pub-luxe/`
+- Livrée le 24/12 : 27 s, vertical, bruitages seuls. « Devine le prix de ce site » → la page dans un téléphone → le tourbillon de chocolat devient le cadran guilloché → rouages, vue éclatée →
+  gravure des initiales → une aiguille balaie l'écran → 1 000 € tout compris → la coulure de chocolat reboucle.
+- Chaîne : `images.py choco|tierce` (images 3D étalonnées) → `../pub-portfolio/filme.cjs` avec `SCENES=./scenes.cjs` (les vraies pages, image par image) → `son.py` → `./rendre.sh <mp4>` (~6 min si rien d'autre
+  ne calcule ; mettre Blender en pause par `pkill -STOP -x blender`, reprendre par `-CONT`). Contrôle : `planche.mjs Vertical <jpg> <secondes…>`.
+- Filmer les pages révèle leurs défauts (fondus de textes, cadran transparent, cuivre au centre du tourbillon) : corriger le site, puis refilmer. Limiter la crête avant l'AAC (il dépasse de 3 dB sinon).
+
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`
 - Demande : reprendre la pub déjà tournée d'un client (restaurant 786, Ormesson-sur-Marne) dans le style des « adresses » TikTok. Livré : 27,6 s (au lieu de 49), accroche
   « T'es dans le 94 ? », 7 plats numérotés, titres qui passent **derrière** les assiettes, « Tu prends lequel ? Ton numéro en commentaire », carte d'adresse, « Enregistre l'adresse ».
