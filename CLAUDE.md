@@ -1,7 +1,8 @@
 # ArzaUI — projets de l'utilisateur (vidéos, jeux, sites, SaaS)
 
 ## Skills du projet (`.claude/skills/`) — charger celui du sujet AVANT de commencer
-- `videos-arza` : toute vidéo TikTok ARZA ou vidéo 3D à personnages (règles, rendu, leçons) ; `motion-design-2d` : showreel 2D.
+- `videos-arza` : toute vidéo TikTok ARZA ou vidéo 3D à personnages (règles, rendu, leçons) ; `motion-design-2d` : showreel 2D ;
+  `motion-lancement` : « lancement d'appli » sans coupe avec mur d'images 3D (modèle testé `motion-lancement/`, d'après la vidéo envoyée le 24/12).
 - `pub-produit` : pub vidéo d'un produit e-commerce ; `clip-live` : clips de live de l'utilisateur.
 - `film-narratif` : film 2D rétro ou 3D Blender ; `jeu-web-3d` : jeu three.js en Artifact ; `jeu-roblox` : code Roblox.
 - `site-premium` : site vitrine premium et vente de sites ; `remotion-*` : documentation Remotion officielle.
