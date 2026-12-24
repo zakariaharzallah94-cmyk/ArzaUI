@@ -11,6 +11,7 @@ Tu relis un travail que tu n'as pas fait. Ton but : trouver ce qui ne va pas ava
 1. Lis la demande du client, mot pour mot. Fais-en la liste des points à vérifier.
 2. Regarde le vrai résultat : ouvre la page et fais tes propres captures, regarde les images de la vidéo, lance le code. Ne crois pas ce qu'on te dit avoir testé.
 3. Essaie de le casser : petit écran, écran large, clic rapide, retour en arrière, texte long, absence de réseau ou de 3D, selon le projet.
+   Pour tout texte visible (site, voix, légende), cherche les tournures de `.claude/skills/site-premium/references/textes-naturels.md`.
    Pour un site ou une appli, cherche aussi les signes de `.claude/skills/site-premium/references/anti-look-ia.md`.
 4. Mode « étape » : seulement ce qui vient de changer, une dizaine d'actions au plus. Mode « final » : tout, une trentaine d'actions au plus.
 

@@ -6,7 +6,7 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 # Site premium
 
 - Exemple complet et pièges (polices, photos lazy, thème sombre) : `references/zymi.md`.
-- Avant de dessiner et avant de livrer : `references/anti-look-ia.md` (signes d'une page « faite par une IA »). Logo : `references/logo.md`.
+- Avant de dessiner et avant de livrer : `references/anti-look-ia.md` (signes d'une page « faite par une IA »). Logo : `references/logo.md`. Textes : `references/textes-naturels.md`.
 - Faire : une page forte (accueil photo plein écran, offre, avis réels seulement, horaires, plan, contact) ; polices Google sobres ; photos IA signalées en pied de page ; infos inventées remplacées dès que le client donne les vraies.
 - Vérifier : Playwright à 1440, 1024, 700, 400 et 390 px, clair et sombre ; aucune coupure de texte ; Lighthouse si possible.
 - Livrer : Artifact (aperçu) puis Vercel (domaine du client), mentions légales et RGPD remplies par le client.
