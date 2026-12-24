@@ -16,3 +16,8 @@ Texture de rouille ambientCG Rust004 (CC0). Moteur BigSoundBank n° 0534 (CC0). 
 ## Couvreur (Lormeau, nom inventé)
 Maison 3D faite pour le site (`tools/toit.py`, Blender, matières procédurales). Photos Unsplash : ardoise DDP (6ZaSS7e0T-4), couvreur Raze Solar (Scaj0T40nFI),
 toit en ruine Annie Spratt (Ka6eRr5gZlE), tuile Matthew Harris (D_R405s8tUM), zinc Meg (YldJ2NIz1Yo). Polices Big Shoulders et Instrument Sans (OFL).
+
+## Menuisier (Vauquelot, nom inventé)
+Bibliothèque et assemblage à queues d'aronde en 3D temps réel faits pour le site (`menuisier/src/meuble.js`, three.js, licence MIT ; construire : `node tools/meuble-build.mjs`).
+Bois Poly Haven (CC0) : oak_veneer_01, walnut_veneer (assombri), white_maple_veneer. Photos Unsplash : cuisine GoodLifeConstruction (Jl5BfxX089Q), escalier Alex Shu (WzRAL_jsb2k),
+portes Clay Banks (tN1oFRA5saY), rabot Minh Đức (P4mxT-OgYho, cadré sur les mains). Polices Besley et Hanken Grotesk (OFL).

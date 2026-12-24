@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vauquelot, menuisier à Nancy</title>
+<meta name="claude:search" content="Site de démonstration d'un menuisier sur mesure inventé, Vauquelot à Nancy : bibliothèque 3D à étirer à la taille de son mur, choix du bois, prix et délai estimés, assemblage à queues d'aronde, réalisations, demande de visite.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Vauquelot, menuisier à Nancy. Bibliothèques, cuisines, escaliers et portes sur mesure en bois massif.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lilas:#c9bdea;--sol:#a797d2;--prune:#26102f;--papier:#f5f1fc;--crayon:#d4301f;--metre:#ffd02e;--m:clamp(20px,3.6vw,56px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--lilas);color:var(--prune);font:500 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}h2{font-size:clamp(38px,5.6vw,84px)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--crayon);outline-offset:3px;border-radius:6px}
+.bt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:6px;background:var(--prune);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s}.bt:hover{background:var(--crayon)}.bt:active{transform:translateY(2px)}
+#tete{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:30px;height:72px;padding:0 var(--m);transition:background .3s,color .3s}
+#tete.plein{background:var(--papier)}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;min-height:44px;text-decoration:none;font:800 24px/1 Besley,serif;letter-spacing:-.03em}.logo svg{width:27px;height:27px}
+nav{display:flex;gap:4px}nav a{padding:11px 12px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tel{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid currentColor;border-radius:6px;font-weight:700;text-decoration:none;white-space:nowrap}.tel:hover{background:var(--prune);color:#fff;border-color:var(--prune)}
+
+#mur{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--lilas)}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cotes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s}#cotes path{fill:none;stroke:var(--crayon);stroke-width:2.2;stroke-linecap:round}.vu #cotes,.vu .cote,.vu .poi{opacity:1}
+.cote{position:absolute;left:0;top:0;padding:1px 9px;background:var(--lilas);color:#a3200f;font:800 20px/1.3 Besley,serif;white-space:nowrap;opacity:0;transition:opacity .5s;pointer-events:none}#cw{background:var(--sol);color:#7d1407}
+.poi{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--crayon);color:#fff;border:4px solid #fff;box-shadow:0 8px 22px rgba(38,16,47,.42);display:grid;place-items:center;cursor:ew-resize;touch-action:none;opacity:0;transition:opacity .5s;z-index:3}#ph{cursor:ns-resize}.poi svg{width:26px;height:26px;transition:transform .2s}.poi:hover svg,.poi.tire svg{transform:scale(1.18)}.poi i{position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--crayon);animation:onde 2.2s ease-out infinite;pointer-events:none}.touche .poi i{display:none}@keyframes onde{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.75);opacity:0}}
+#dire{position:absolute;left:var(--m);top:clamp(98px,14svh,150px);width:min(36vw,560px)}h1{font-size:clamp(40px,4.9vw,82px)}#dire p{margin-top:20px;max-width:23em;font-size:18px}
+#regle{position:absolute;left:var(--m);bottom:clamp(26px,5svh,52px);width:min(32vw,430px)}
+.bois{display:flex;gap:10px;border:0;padding:0}.bois legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bois label{position:relative;flex:1;cursor:pointer;font-weight:700}.bois input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}.bois span{display:block;height:62px;border-radius:6px;background-size:190px;box-shadow:inset 0 0 0 2px rgba(38,16,47,.12);transition:box-shadow .2s,transform .25s;margin-bottom:6px}.bois input:checked~span{box-shadow:0 0 0 3px var(--lilas),0 0 0 6px var(--prune);transform:translateY(-4px)}.bois input:focus-visible~span{outline:3px solid var(--crayon);outline-offset:8px}
+.prix{display:flex;align-items:baseline;gap:12px;margin:18px 0 16px}.prix b{font:800 clamp(36px,3.5vw,54px)/1 Besley,serif;letter-spacing:-.03em;white-space:nowrap}.prix span{line-height:1.25;white-space:nowrap}
+#sec{position:absolute;right:8%;bottom:14%;width:42%;display:none}.sans3d #sec{display:block}.sans3d #cv,.sans3d #cotes,.sans3d .cote,.sans3d .poi{display:none}
+
+#joint{position:relative;height:230vh;background:var(--prune);color:var(--papier)}
+.colle{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}#cj{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cj:active{cursor:grabbing}
+.colle div{position:absolute;left:var(--m);bottom:clamp(40px,11svh,110px);width:min(38vw,560px);pointer-events:none}.colle p{margin-top:20px;max-width:25em;font-size:19px}
+
+#poses{background:var(--papier);padding:clamp(80px,10vw,150px) var(--m)}
+.haut{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(26px,3.4vw,48px)}
+.choix{display:flex;gap:6px;flex-wrap:wrap}.choix button{min-height:50px;padding:0 20px;border:2px solid var(--prune);border-radius:6px;background:none;font-weight:700;cursor:pointer;transition:background .2s,color .2s}.choix button[aria-pressed=true]{background:var(--prune);color:#fff}.choix button:hover:not([aria-pressed=true]){background:var(--lilas)}
+#tri{position:relative;height:min(76vh,58vw);background:var(--prune);perspective:2600px;overflow:hidden;display:flex;cursor:pointer}
+.lame{position:relative;flex:1;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.62,.02,.2,1)}.lame i{position:absolute;inset:0 -.4px;background-repeat:no-repeat;backface-visibility:hidden}
+.fiche{display:flex;gap:10px 40px;flex-wrap:wrap;margin-top:22px;font-size:18px}.fiche h3{font-size:clamp(24px,2.2vw,32px);margin-right:auto}
+
+#delai{background:var(--lilas);padding:clamp(80px,10vw,150px) 0 clamp(70px,8vw,120px);overflow:hidden}#delai h2{padding:0 var(--m);max-width:12em}
+.ruban{position:relative;height:clamp(104px,11vw,150px);margin:clamp(44px,6vw,86px) 0 0;--v:0}
+.boit{position:absolute;left:0;top:-14%;bottom:-14%;width:clamp(46px,9vw,140px);background:var(--crayon);border-radius:0 14px 14px 0;z-index:2;box-shadow:12px 0 24px -10px rgba(38,16,47,.55)}.boit:after{content:"";position:absolute;right:16%;top:50%;width:min(46px,44%);aspect-ratio:1;border-radius:50%;background:var(--prune);transform:translateY(-50%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.22)}
+.lang{position:absolute;left:0;top:0;bottom:0;width:calc(clamp(46px,9vw,140px) + (100% - clamp(46px,9vw,140px) - var(--m)*1.6)*var(--v));overflow:hidden;background:linear-gradient(#ffe27a,var(--metre) 22%,var(--metre) 74%,#e5b012);box-shadow:0 16px 22px -14px rgba(38,16,47,.5)}
+.lang svg{position:absolute;right:auto;top:0;height:100%}.croc{position:absolute;top:-6%;height:124%;width:9px;background:linear-gradient(90deg,#8b8894,#e9e7ef 40%,#77747f);border-radius:2px;left:calc(clamp(46px,9vw,140px) + (100% - clamp(46px,9vw,140px) - var(--m)*1.6)*var(--v))}
+.pas{list-style:none;position:relative;padding:0;height:130px;margin-top:22px}.pas li{position:absolute;top:0;opacity:.0;transform:translateY(14px);transition:opacity .45s,transform .45s;max-width:15em;padding-right:14px}.pas li.la{opacity:1;transform:none}.pas b{display:block;font:800 22px/1.15 Besley,serif;letter-spacing:-.02em;margin-bottom:4px}
+
+#venir{position:relative;background:var(--prune);color:var(--papier);display:grid;grid-template-columns:1fr 1fr;min-height:92vh}
+#venir .ph{background:url(img/rabot.webp) 40% 100%/cover;min-height:320px}
+#venir .fo{padding:clamp(70px,8vw,120px) var(--m)}#venir .fo>p{margin:18px 0 30px;font-size:18px;max-width:30em}
+form{display:grid;gap:18px;max-width:520px}form label{font-weight:700;display:grid;gap:7px}form input,form select{height:56px;padding:0 16px;border:0;border-radius:6px;background:var(--papier);color:var(--prune);font-weight:600;width:100%;appearance:none}form select{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2326102f' stroke-width='2'/%3E%3C/svg%3E") right 18px center/13px no-repeat}
+#venir .bt{background:var(--metre);color:var(--prune)}#venir .bt:hover{background:#fff}#dit{color:#ffc9c0;font-weight:600;min-height:1.5em}#recu{background:var(--papier);color:var(--prune);padding:30px;border-radius:6px;max-width:520px}#recu h3{font-size:32px;margin-bottom:12px}#recu .bt{margin-top:18px;background:var(--prune);color:#fff}
+.ad{display:grid;gap:4px;margin-top:38px;color:#d9cdee}.ad a{color:#fff;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+footer{background:var(--prune);color:#b9a9d3;padding:22px var(--m) 34px;font-size:14px;border-top:1px solid rgba(255,255,255,.14)}footer p{max-width:70em}
+
+@media(max-width:980px){nav{display:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #mur{height:max(100svh,690px)}#dire{top:82px;width:auto;right:var(--m)}h1{font-size:clamp(33px,9.4vw,60px)}#dire p{margin-top:10px;font-size:16px;max-width:none}
+ #regle{width:auto;right:var(--m);bottom:18px}.bois span{height:44px}.bois label{font-size:15px}.prix{margin:12px 0 12px}.prix b{font-size:36px}.prix span{font-size:15px}#regle .bt{width:100%}#regle .bt{min-height:50px}.cote{font-size:17px;padding:0 6px}
+ #joint{height:200vh}.colle div{width:auto;right:var(--m);bottom:34px}.colle p{font-size:17px;margin-top:12px}
+ .haut{display:block}.choix{margin-top:20px}#tri{height:min(118vw,72vh);margin:0 calc(var(--m)*-1)}.fiche{font-size:16px}.fiche h3{width:100%}
+ .pas{height:auto;display:grid;gap:16px;padding:0 var(--m);margin-top:34px}.pas li{position:static;max-width:none;display:grid;grid-template-columns:7.2em 1fr;gap:12px;align-items:baseline}.pas b{font-size:18px}
+ #venir{grid-template-columns:1fr}#venir .ph{min-height:78vw}#sec{width:76%;right:12%;bottom:33%}
+}
+@media(max-width:400px){.tel{padding:0 13px;font-size:15px}.logo{font-size:21px}.choix button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after{animation:none!important;transition:none!important}#joint{height:auto}}
+@media(min-width:1180px) and (min-aspect-ratio:1/1){#regle{width:min(34vw,540px);bottom:0;height:calc(var(--so) + 112px);display:grid;grid-template-columns:1fr auto;grid-template-rows:112px 1fr;align-items:center}.bois{grid-column:1/3;align-self:start}.prix{margin:0;align-items:center}.prix b{font-size:clamp(32px,2.9vw,46px)}.prix span{font-size:15px}}
+</style>
+</head>
+<body>
+<header id="tete"><a class="logo" href="#mur" aria-label="Vauquelot, accueil"><svg viewBox="0 0 27 27" aria-hidden="true"><path d="M0 0h27v8h-6.2l2.4 11H27v8H0v-8h3.8L6.200 8H0z" fill="currentColor"/></svg>Vauquelot</a><nav aria-label="Rubriques"><a href="#joint">L’assemblage</a><a href="#poses">Posés</a><a href="#delai">Les délais</a></nav><a class="tel" href="tel:+33353017318">03 53 01 73 18</a></header>
+<main>
+<section id="mur" aria-label="Votre bibliothèque sur mesure">
+ <canvas id="cv" aria-hidden="true"></canvas><img id="sec" src="img/secours.webp" alt="Bibliothèque en chêne" loading="lazy">
+ <svg id="cotes" aria-hidden="true"><path id="lw"/><path id="lh"/></svg><div class="cote" id="cw" aria-hidden="true"></div><div class="cote" id="ch" aria-hidden="true"></div>
+ <div class="poi" id="pw" role="slider" tabindex="0" aria-label="Largeur de la bibliothèque" aria-valuemin="120" aria-valuemax="420"><i></i><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-6 6 6 6M18 7l6 6-6 6M3 13h20"/></svg></div>
+ <div class="poi" id="ph" role="slider" tabindex="0" aria-label="Hauteur de la bibliothèque" aria-orientation="vertical" aria-valuemin="100" aria-valuemax="260"><i></i><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l6-6 6 6M7 18l6 6 6-6M13 3v20"/></svg></div>
+ <div id="dire"><h1>Donnez‑nous la taille du mur</h1><p>Vauquelot, menuisier à Nancy. Bibliothèques, cuisines, escaliers et portes en bois massif.</p></div>
+ <div id="regle"><fieldset class="bois"><legend>Le bois</legend>
+  <label><input type="radio" name="b" value="chene" checked><span style="background-image:url(img/chene.webp)"></span>Chêne</label><label><input type="radio" name="b" value="noyer"><span style="background-image:url(img/noyer.webp)"></span>Noyer</label><label><input type="radio" name="b" value="erable"><span style="background-image:url(img/erable.webp)"></span>Érable</label></fieldset>
+  <div class="prix" aria-live="polite"><b id="eu"></b><span>posée chez vous,<br>en <span id="se1"></span> semaines</span></div><a class="bt" href="#venir">On vient mesurer</a></div>
+</section>
+<section id="joint" aria-label="L’assemblage"><div class="colle"><canvas id="cj" aria-hidden="true"></canvas><div><h2>Ça tient sans une vis</h2><p>La queue d’aronde s’évase : plus on tire sur le tiroir, plus elle serre. On la trace au crayon et on la coupe à la main.</p></div></div></section>
+<section id="poses"><div class="haut"><h2>Posés cette année</h2><div class="choix" role="group" aria-label="Choisir une réalisation"><button type="button">Cuisine</button><button type="button">Escalier</button><button type="button">Portes</button></div></div>
+ <div id="tri" role="img" aria-label=""></div><div class="fiche" aria-live="polite"><h3 id="ft"></h3><span id="fb"></span><span id="fd"></span></div></section>
+<section id="delai"><h2><span id="se2"></span> semaines, et c’est posé</h2><div class="ruban" id="ruban" aria-hidden="true"><div class="lang"><svg id="grad" preserveAspectRatio="none"></svg></div><div class="croc"></div><div class="boit"></div></div>
+ <ol class="pas" id="pas"></ol></section>
+<section id="venir"><div class="ph" role="img" aria-label="Un menuisier au rabot, dans l’atelier"></div><div class="fo"><h2>On vient mesurer</h2><p id="rec"></p>
+ <form id="f" novalidate><label>Le meuble<select name="q"><option>Cette bibliothèque</option><option>Une cuisine</option><option>Un escalier</option><option>Des portes</option></select></label><label>Votre ville<input name="v" autocomplete="address-level2" placeholder="Lunéville"></label><label>Votre téléphone<input name="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 39 98 00 00"></label><p id="dit" role="alert"></p><button class="bt" type="submit">Demander la visite</button></form>
+ <div id="recu" hidden tabindex="-1"><h3>C’est noté</h3><p id="r1"></p><p style="margin-top:10px;font-size:15px">Site de démonstration : aucune demande n’est envoyée.</p><button class="bt" type="button" id="re">Changer</button></div>
+ <div class="ad"><a href="tel:+33353017318">03 53 01 73 18</a><span>9, impasse du Rabot, 54000 Nancy</span><span>Atelier ouvert du lundi au vendredi, 8 h à 17 h 30</span></div></div></section>
+</main>
+<footer><p>Site de démonstration : cette entreprise, son adresse, son numéro, ses prix et ses délais sont inventés. Bibliothèque et assemblage en 3D faits pour ce site, bois Poly Haven, photos libres de droits (Unsplash).</p></footer>
+<script src="meuble.js"></script>
+<script>
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,borne=(x,a,b)=>Math.min(b,Math.max(a,x)),f=$('f'),nb=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const BOIS={chene:['chêne',760],noyer:['noyer',980],erable:['érable',820]};let W=3.2,H=2.35,bo='chene',M=null,J=null,sem=7,euros=0,pret=false;
+const haut=()=>innerWidth<=760||innerWidth<=innerHeight;
+const garde=()=>pret&&window.claude?.hot?.snapshot?.(()=>({W,H,b:bo,q:f.q.value,v:f.v.value,t:f.t.value,r:!$('recu').hidden}));
+function compte(){euros=Math.round((W*H*BOIS[bo][1]+480)/50)*50;const s=Math.round(4.4+W*H*.3+(bo==='noyer'?1:0));$('eu').textContent=nb(euros)+'\u00a0€';$('se1').textContent=s;if(s!==sem||!$('se2').textContent){sem=s;gradue()}$('se2').textContent=['','','','','','Cinq','Six','Sept','Huit','Neuf'][s]||s;
+ $('rec').textContent=`Votre bibliothèque en ${BOIS[bo][0]}, ${nb(W,2)} × ${nb(H,2)}\u00a0m, coûterait environ ${nb(euros)}\u00a0€. On passe la mesurer, puis le prix ne bouge plus.`;
+ for(const[p,v,n]of[['pw',W,'de large'],['ph',H,'de haut']]){$(p).setAttribute('aria-valuenow',Math.round(v*100));$(p).setAttribute('aria-valuetext',nb(v,2)+' mètres '+n)}}
+function regle(w,h){W=borne(Math.round(w*100)/100,1.2,haut()?3.4:4.2);H=borne(Math.round(h*100)/100,1,2.6);M?.taille(W,H);compte();garde()}
+/* cotes et poignées, calées sur le meuble */
+const tr=(e,x,y)=>e.style.transform=`translate(${x}px,${y}px)`;
+function image(o){const g=haut()?26:44,yb=o.y1+(haut()?30:46),xg=o.x0-g;$('lw').setAttribute('d',`M${o.x0} ${yb}H${o.x1}M${o.x0} ${yb-9}v18M${o.x1} ${yb-9}v18`);$('lh').setAttribute('d',`M${xg} ${o.y0}V${o.y1}M${xg-9} ${o.y0}h18M${xg-9} ${o.y1}h18`);
+ const a=$('cw'),b=$('ch');a.textContent=nb(o.W,2)+' m';b.textContent=nb(o.H,2)+' m';tr(a,(o.x0+o.x1)/2-a.offsetWidth/2,yb-a.offsetHeight/2);haut()?tr(b,Math.max(6,xg-14),o.y0-34):tr(b,xg-b.offsetWidth/2,(o.y0+o.y1)/2-b.offsetHeight/2);tr($('pw'),o.x1,(o.y0+o.y1)/2);tr($('ph'),(o.x0+o.x1)/2,o.y0)}
+function place(){if(!M)return;const s=$('mur'),w=s.clientWidth,h=s.clientHeight,r=s.getBoundingClientRect();if(haut()){const a=$('dire').getBoundingClientRect().bottom-r.top+48,b=$('regle').getBoundingClientRect().top-r.top-54;M.vue({w,h,x:w/2+8,b,lw:w-96,lh:b-a,mw:3.2,mh:2.6})}
+else{const sol=innerWidth<1180?Math.max(96,h*.125):Math.max(122,h*.155);s.style.setProperty('--so',sol+14+'px');M.vue({w,h,x:w*.69,b:h-sol,lw:w*.53,lh:h-sol-122,mw:4.2,mh:2.6})}}
+function poignee(id,axe){const e=$(id);let d=null;e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);d={x:v.clientX,y:v.clientY,W,H,k:M.k};e.classList.add('tire');document.body.classList.add('touche');e.focus({preventScroll:true})};
+ e.onpointermove=v=>{if(!d)return;axe?regle(d.W+(v.clientX-d.x)*2/d.k,H):regle(W,d.H-(v.clientY-d.y)/d.k)};e.onpointerup=e.onpointercancel=()=>{d=null;e.classList.remove('tire')};
+ e.onkeydown=v=>{const s={ArrowRight:.05,ArrowUp:.05,ArrowLeft:-.05,ArrowDown:-.05,PageUp:.3,PageDown:-.3}[v.key];if(s){v.preventDefault();document.body.classList.add('touche');axe?regle(W+s,H):regle(W,H+s)}}}
+document.querySelectorAll('[name=b]').forEach(i=>i.onchange=()=>{bo=i.value;M?.bois(bo);compte();garde()});
+/* panneau à trois faces : chaque lame est un prisme */
+const PO=[['cuisine','Cuisine à Toul','Frêne clair, plan en pierre noire','9 semaines',1700,1360],['escalier','Escalier à Lunéville','Merisier, douze marches','6 semaines',1360,1700],['porte','Portes à Pont-à-Mousson','Chêne huilé, trois vantaux','4 semaines',1133,1700]];let po=0,tour=0;
+function lames(){const t=$('tri'),w=t.clientWidth,h=t.clientHeight,n=haut()?6:12,l=w/n,z=l/(2*Math.sqrt(3));t.innerHTML='';for(let i=0;i<n;i++){const d=document.createElement('div');d.className='lame';d.style.transitionDelay=i*55+'ms';d.style.transformOrigin=`50% 50% ${-z}px`;
+ PO.forEach((p,k)=>{const f=document.createElement('i'),s=Math.max(w/p[4],h/p[5]);f.style.backgroundImage=`url(img/${p[0]}.webp)`;f.style.backgroundSize=`${p[4]*s}px ${p[5]*s}px`;f.style.backgroundPosition=`${-(p[4]*s-w)/2-i*l}px ${-(p[5]*s-h)*(k===1?.8:k===2?.35:.62)}px`;f.style.transformOrigin=`50% 50% ${-z}px`;f.style.transform=`rotateY(${k*120}deg)`;d.append(f)});t.append(d)}tourne()}
+function tourne(){[...$('tri').children].forEach(d=>d.style.transform=`rotateY(${-tour*120}deg)`)}
+function pose(i){tour+=((i-po)%3+3)%3;po=i;tourne();document.querySelectorAll('.choix button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('ft').textContent=PO[i][1];$('fb').textContent=PO[i][2];$('fd').textContent=PO[i][3];$('tri').setAttribute('aria-label','Photo : '+PO[i][1])}
+document.querySelectorAll('.choix button').forEach((b,k)=>b.onclick=()=>pose(k));$('tri').onclick=()=>pose((po+1)%3);
+/* mètre ruban : une graduation par semaine */
+function gradue(){const r=$('ruban'),w=r.clientWidth,h=r.clientHeight,c=r.querySelector('.boit').offsetWidth,mg=parseFloat(getComputedStyle(document.querySelector('#delai h2')).paddingLeft)*1.6,L=w-c-mg,u=L/sem;let d='',t='';
+ for(let i=0;i<=sem*10;i++){const x=c+u*i/10,l=i%10===0?.62:i%5===0?.42:.24;if(u<70&&i%5&&i%2)continue;d+=`M${x.toFixed(1)} 0v${(h*l).toFixed(1)}`}for(let i=1;i<=sem;i++)t+=`<text x="${c+u*i-8}" y="${h*.9}" text-anchor="end" font-family="Besley" font-weight="800" font-size="${Math.min(h*.42,u*.62)}" fill="${i===sem?'#d4301f':'#26102f'}">${i}</text>`;
+ const g=$('grad');g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.style.width=w+'px';g.innerHTML=`<path d="${d}" stroke="#26102f" stroke-width="1.6"/>${t}`;
+ const P=[[0,'Jour 1','On mesure chez vous'],[1,'Semaine 1','Vous validez le plan'],[2,`Semaines 2 à ${sem-2}`,'On débite, on assemble'],[sem-1,`Semaine ${sem-1}`,'On ponce, on huile'],[sem,`Semaine ${sem}`,'On pose en une journée']];
+ $('pas').innerHTML=P.map(([a,b,x])=>`<li data-a="${a/sem}" style="left:${c+u*(a===sem?a-.92:a===0?.0:a)+(a===0?10:0)}px"><b>${b}</b>${x}</li>`).join('');defile()}
+/* défilement */
+let vd=0;function defile(){vd=0;const h=innerHeight,m=$('mur').getBoundingClientRect(),j=$('joint').getBoundingClientRect(),r=$('ruban').getBoundingClientRect();$('tete').classList.toggle('plein',m.bottom<72);
+ M?.actif(m.bottom>0);J?.actif(j.top<h&&j.bottom>0);if(J)J.ouvre(calme?.45:1-borne((-j.top+h*.25)/(j.height-h*.75),0,1));const v=calme?1:borne((h*.96-r.top)/(h*.62),0,1);$('ruban').style.setProperty('--v',v);document.querySelectorAll('#pas li').forEach(l=>l.classList.toggle('la',v>=l.dataset.a-.02))}
+addEventListener('scroll',()=>{if(!vd)vd=requestAnimationFrame(defile)},{passive:true});
+function tailles(){place();lames();gradue();if(J){const c=$('cj').parentNode;J.taille(c.clientWidth,c.clientHeight)}defile()}
+let w0=0,tt;addEventListener('resize',()=>{if(innerWidth===w0&&haut())return;w0=innerWidth;clearTimeout(tt);tt=setTimeout(tailles,80)});
+addEventListener('pointermove',v=>{if(v.pointerType==='mouse'){M?.regard((v.clientX/innerWidth-.5)*.9);if(!jx)J?.regard((v.clientX/innerWidth-.5)*.5,(v.clientY/innerHeight-.5)*.18)}},{passive:true});
+let jx=null;$('cj').onpointerdown=v=>{jx={x:v.clientX};$('cj').setPointerCapture(v.pointerId)};$('cj').onpointermove=v=>{if(jx)J?.regard((v.clientX-jx.x)*.006,0)};$('cj').onpointerup=$('cj').onpointercancel=()=>{jx=null;J?.regard(0,0)};
+/* demande */
+const recu=()=>{$('r1').textContent=`${f.q.value}${f.v.value.trim()?', à '+f.v.value.trim():''}. On vous rappelle au ${f.t.value.trim()} pour fixer le jour de la visite.`;f.hidden=true;$('recu').hidden=false;garde()};
+f.onsubmit=e=>{e.preventDefault();if(f.t.value.replace(/\D/g,'').length<10){$('dit').textContent='Il nous faut un numéro à 10 chiffres pour vous rappeler.';f.t.focus();return}$('dit').textContent='';recu();$('recu').focus({preventScroll:true})};f.oninput=()=>garde();$('re').onclick=()=>{f.hidden=false;$('recu').hidden=true;garde()};
+let parti=false;async function demarre(d){if(parti)return;parti=true;w0=innerWidth;if(haut()){W=2.1;H=2.2}if(d){W=d.W;H=d.H;bo=d.b;f.q.value=d.q;f.v.value=d.v;f.t.value=d.t;document.querySelector(`[value=${bo}]`).checked=true;if(d.r)recu()}
+ compte();pose(0);const petit=haut();try{M=Meuble.meuble($('cv'),{calme,petit,image})}catch(e){document.body.classList.add('sans3d')}
+ if(M){poignee('pw',true);poignee('ph',false);place();if(!calme&&!d)M.taille(W*.4,1);else{M.taille(W,H);M.pose()}await M.bois(bo);M.actif(true);$('mur').classList.add('vu');if(!calme&&!d)setTimeout(()=>M.taille(W,H),260);try{J=Meuble.joint($('cj'),{calme,petit})}catch(e){}}
+ pret=true;document.fonts?.ready.then(tailles);tailles();window.__M=M}
+window.claude?.hot?.ready?window.claude.hot.ready(demarre):demarre(window.claude?.hot?.data);
+</script>
+</body>
+</html>
