@@ -36,3 +36,9 @@ description: Jeu 3D jouable dans le navigateur (three.js, PC + mobile) publié e
   conversation). Les Artifacts qui se connectent à d'autres sites ne peuvent pas être partagés ainsi.
 - Autre solution : le dépôt GitHub est public. GitHub Pages serait gratuit, mais l'API Pages est bloquée par le proxy :
   l'utilisateur doit l'activer lui-même dans les réglages du dépôt.
+
+## Si un jeu doit devenir plus gros : Godot (24/12, vidéo TikTok « 10 dépôts GitHub pour ton jeu » envoyée par l'utilisateur)
+- Rester en three.js pour un jeu qui s'ouvre par un lien, surtout sur téléphone. Godot (gratuit, `bash tools/install-godot.sh`, à relancer si `godot` a disparu) pour un vrai jeu PC à télécharger.
+- Déjà dans Godot, rien à installer : Jolt (physique, par défaut depuis la 4.6), meshoptimizer (modèles allégés, déjà utilisé dans nos jeux), Recast (les ennemis trouvent leur chemin).
+- À ajouter selon le jeu, un seul à la fois : Terrain3D (montagnes), LimboAI (ennemis qui patrouillent, encerclent, attaquent), Effekseer (explosions, magie), Material Maker (textures), Voxel Tools (monde à creuser).
+- godot-mcp laisse Claude piloter l'éditeur : à relire et à faire valider par l'utilisateur avant toute installation.
