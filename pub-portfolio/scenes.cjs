@@ -1,0 +1,20 @@
+const js=c=>p=>p.evaluate(c),pause=async(p,t,n)=>{for(let i=0;i<n;i++)await t()},ease=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,sortie=x=>1-(1-x)**4,lin=x=>x;
+const cles=(f,K)=>{for(let i=1;i<K.length;i++)if(f<=K[i][0]){const[a,x]=K[i-1],[b,y]=K[i],q=Math.max(0,(f-a)/(b-a));return x+(y-x)*(K[i][2]||ease)(q)}return K.at(-1)[1]};
+const clic=s=>js(`document.querySelector('${s}').click()`);
+module.exports={
+ resto:{url:'restaurant/index.html',prep:(p,t)=>pause(p,t,150),actes:{36:clic('#ap'),88:clic('#ap'),140:clic('#ap')}},
+ restovide:{url:'restaurant/index.html',prep:async(p,t)=>{await pause(p,t,150);for(let i=0;i<3;i++){await p.evaluate(()=>document.querySelector('#ap').click());await pause(p,t,70)}await p.evaluate(()=>document.querySelectorAll('.plat').forEach(e=>e.style.visibility='hidden'))}},
+ hotel:{url:'hotel/index.html',prep:async(p,t)=>{await pause(p,t,60);await p.evaluate(()=>{auto=null;enCours=true;hu=h=9.9;eclaire(9.9)});await pause(p,t,40)},chaque:(p,f)=>p.evaluate(v=>{auto=null;enCours=true;hu=h=v;eclaire(v)},cles(f,[[0,9.9],[110,16.2],[150,17.3,lin],[255,21.4],[330,21.6]]))},
+ toit:{url:'couvreur/index.html',change:[[/couvreur\/index\.html/,t=>t.replace("4.2:vers==='soleil'?2.6:1.6","1.3:vers==='soleil'?1.05:.6").replace('devicePixelRatio||1,1.5','devicePixelRatio||1,2').replace('prochain=t===\'orage\'?performance.now()+900:1e12','prochain=1e12').replace('/* son */','window.__foudre=foudre;')]],
+  prep:async(p,t)=>{await p.waitForFunction(()=>document.querySelector('#toit').classList.contains('pret'));await p.evaluate(()=>document.documentElement.style.scrollBehavior='auto');await pause(p,t,20)},
+  actes:{95:clic('button[data-t=orage]'),106:js('__foudre(.24)'),150:js('__foudre(.7)'),190:clic('button[data-t=neige]'),290:clic('button[data-t=soleil]')},
+  chaque:async(p,f)=>{if(f>=372)await p.evaluate(q=>{const s=document.querySelector('#couches');scrollTo(0,q<=1?s.offsetTop*q:s.offsetTop+(s.offsetHeight-innerHeight)*(q-1))},cles(f,[[372,0],[402,1],[470,1.19],[560,1.195]]))}},
+ auto:{url:'garage/index.html',change:[[/garage\/index\.html/,t=>t.replace("vue==='haut'?1.75:1.5",'2.7').replace('let tourne=false,avant=0,gagne=0,plein=0;','let tourne=false,avant=0,gagne=0,plein=0;window.__noir=()=>{allume=allume.map(()=>1e15)};window.__neon=o=>{const n=performance.now(),e=M[vue].e;allume=allume.map((a,i)=>n+(i>23?700:60+900*e[i][0]+160*((i*7)%5)/5))};window.__vise=(x,y)=>{dernier=performance.now()+1e6;vise(x,y)};window.__repare=repare;')]],
+  prep:async(p,t)=>{await p.waitForFunction(()=>document.querySelector('#lum').classList.contains('pret'));await p.waitForTimeout(3000);await p.evaluate(()=>{__noir();const s=document.createElement('style');s.textContent='header,#lum h1,#lum .bas{transition:opacity .5s!important}.eteint header,.eteint #lum h1,.eteint #lum .bas{opacity:0!important}';document.head.append(s);document.body.classList.add('eteint')});await pause(p,t,70)},
+  actes:{6:js('__neon()'),62:js("document.body.classList.remove('eteint')"),170:js('__repare(0)'),205:js('__repare(1)'),240:js('__repare(2)')},
+  chaque:(p,f)=>p.evaluate(([x,y])=>__vise(x,y),[cles(f,[[0,.10],[60,.16],[150,.86],[205,.30],[240,.72],[330,.5]]),cles(f,[[0,.6],[150,.58],[240,.62]])])},
+ teinte:{url:'garage/index.html',prep:async(p,t)=>{await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.querySelector('#teinte').scrollIntoView()});await p.waitForTimeout(4000);await pause(p,t,60)},
+  actes:{10:clic('.pots button[data-i="0"]'),52:clic('.pots button[data-i="1"]'),94:js("(()=>{const i=document.querySelector('.pots input');i.value='#a48fe0';i.dispatchEvent(new Event('input',{bubbles:true}))})()")}},
+ bois:{url:'menuisier/index.html',prep:async(p,t)=>{for(let i=0;i<14;i++){await pause(p,t,12);await p.waitForTimeout(100)}await p.evaluate(()=>{regle(1.5,1.6)});await pause(p,t,30)},actes:{98:clic('[name=b][value=noyer]')},
+  chaque:(p,f)=>f<96?p.evaluate(([w,h])=>regle(w,h),[cles(f,[[8,1.5],[56,3.25]]),cles(f,[[44,1.6],[90,2.45]])]):0},
+};
