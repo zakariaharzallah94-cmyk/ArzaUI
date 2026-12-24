@@ -26,6 +26,7 @@ export type Reglages = {
   signature: number; // haut de la zone signée dans document.png (px)
   dySigne?: number; // décalage de l'écran de signature par rapport à la pub du 21/12 (px de l'app)
   cadrage?: 'bas'; // téléphone filmé autrement : il entre par la gauche et se voit d'en bas
+  coupeCarton?: boolean; // le carton vert arrive en coupe franche, sans passer par le noir
   envoi?: [string, string]; // nom du devis et heure dans le message envoyé (cadrage « bas »)
   vedette?: number; // ligne du devis entourée pendant la réplique 7
 };
@@ -292,7 +293,7 @@ const Carton: React.FC = () => {
       <Tel3D cam={[715, 1500 + tel * 1500, 0.86, 195, 422, 12, -20 + rot, 5]} ecran={<Img src={img('ecoute5')} style={{ position: 'absolute', left: 0, top: 0, width: W }} />} />
       <div style={{ position: 'absolute', left: 130, top: 1370, width: 820, height: 136, borderRadius: 68, background: K.jaune, color: K.encre, fontFamily: 'Outfit', fontWeight: 900, fontSize: 45, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 30px 70px rgba(0,0,0,0.5)', opacity: Math.min(1, cta), transform: `scale(${(0.6 + 0.4 * cta) * pulse})` }}>Essaie gratuitement, lien en bio</div>
       <div style={{ position: 'absolute', left: 240, top: 1530, width: 600, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 42, color: '#fff', background: 'rgba(6,32,25,0.88)', borderRadius: 30, padding: '10px 0 14px', opacity: Math.min(1, cta) }}>aplombdevis.vercel.app</div>
-      <AbsoluteFill style={{ background: '#05070d', opacity: lerp(f, 0, Math.min(12, a), 1, 0) }} />
+      {!c.coupeCarton && <AbsoluteFill style={{ background: '#05070d', opacity: lerp(f, 0, Math.min(12, a), 1, 0) }} />}
     </AbsoluteFill>
   );
 };
