@@ -62,22 +62,22 @@ def carton(x, y, rz):  # carton plié : « Papa » des deux côtés
 
 BOUGIES = []
 if TABLE:
-    LIN = pbr('lin', 'rough_linen', .30, (1, .93, .82), .7)
+    LIN = pbr('lin', 'rough_linen', .30, (1.55, 1.30, 1.04), .7)
     pose(boite('nappe', 1.90, .98, .026, LIN, .010, 6), 0, 0, T - .013)
     for y in (-.485, .485): pose(boite('pend', 1.90, .010, .30, LIN, .004), 0, y, T - .165)
     chem = plaque('chemin', 1.9, .20, bruite(mat('chemin', (.30, .010, .014), .85), 300, .3, .0008)); pose(chem, 0, -.13, T + .0008)
     for x in (-.55, 0, .55): assiette(x, .30)
     for x in (-.55, .55): assiette(x, .30, .012, .098)
     assiette(0, .30, .012, .098)
-    for x in (-.55, 0, .55): couvert(x - .175, .30, 0, 0); couvert(x + .172, .30, 0, 1); verre(x + .165, .125, .137 if x else .0)
+    for x in (-.55, 0, .55): couvert(x - .175, .30, 0, 0); couvert(x + .172, .30, 0, 1); verre(x + .165, .125, .137 if x or FIN else .0)
     S1 = pose(boite('serv', .085, .150, .010, ROUGE, .004), 0, .30, T + .030, 0, 0, 12)
     pose(carton(0, .105, 0), 0, .105, T)
     pose(noel('wine_bottles_01', 0, 0, 0, garde=lambda n: 'burgundy' in n), -.41 - .33, -.10, T)
-    for x, y, h in ((-.215, -.115, .205), (.235, -.150, .170)): BOUGIES.append(Bougie(x, y, h))
+    for x, y, h in ((-.150, -.105, .205), (.225, -.150, .170)): BOUGIES.append(Bougie(x, y, h))
     r4 = random.Random(5)
-    for x, y in ((-.05, -.12), (.06, -.155), (-.33, -.16), (.36, -.10), (.02, -.075)):  # boules et branches sur le chemin de table
+    for x, y in ((-.05, -.12), (.06, -.155), (-.33, -.16), (.36, -.10), (.135, -.075)):  # boules et branches sur le chemin de table
         boule('bou', r4.uniform(.017, .026), mat('boum', r4.choice([(.55, .02, .03), (.80, .52, .18)]), .16, .9), x, y, T + .022)
-    for k, (x, y, a) in enumerate(((-.02, -.18, 80), (.13, -.09, -70), (-.12, -.09, 118), (.33, -.19, 100), (-.36, -.09, 60))):  # branches de sapin posées sur le chemin
+    for k, (x, y, a) in enumerate(((-.02, -.18, 80), (.13, -.09, -70), (-.24, -.10, 118), (.33, -.19, 100), (-.36, -.09, 60))):  # branches de sapin posées sur le chemin
         noel('fir_sapling', x, y, T + .012, 78, 0, a, s=.17, garde=lambda n: n.endswith('_c' if k % 2 else '_b'))
         for o in [o for o in bpy.data.objects if o.name.startswith('fir_sapling_') and o.parent and o.parent.name.startswith('fir_sapling_e') and not o.get('ok')]: o.location = (0, 0, 0); o['ok'] = 1
     # chaise vide, tirée face à nous
@@ -92,12 +92,12 @@ if TABLE:
         z = r5.uniform(.35, 1.9); R = .70 * (1 - (z - .10) / 2.35); a = r5.uniform(math.pi * 1.05, math.pi * 1.95); boule('orn', r5.uniform(.026, .038), mat('orn', r5.choice([(.60, .02, .03), (.85, .55, .18), (.75, .75, .78)]), .15, .9), -.62 + R * math.cos(a), 2.15 + R * math.sin(a), z)
     for k in range(38): boule('ville', .008, mat('ville', (1, .66, .30), 1, emi=r5.uniform(14, 30)), -.1 + k * .058, 2.86, 1.98 - .20 * math.sin(math.pi * ((k * .058 / .74) % 1)))
     if PLAN == 'FOND': pass
-    lampe('AREA', -.7, .6, 2.3, 10, (1, .72, .45), (0, .2, T), .7); lampe('AREA', 1.4, -1.2, 2.0, 1.6, (.75, .80, 1), (0, .1, T), 1.0); lampe('POINT', -.62, 1.55, 1.1, 7, (1, .58, .25), taille=.35); lampe('SPOT', .75, 1.9, 2.3, 26, (1, .70, .42), (0, .80, .85), .15, 60, .8)
+    lampe('AREA', -.7, .6, 2.3, 17 if FIN else 10, (1, .72, .45), (0, .2, T), .7); lampe('AREA', 1.4, -1.2, 2.0, 1.6, (.75, .80, 1), (0, .1, T), 1.0); lampe('POINT', -.62, 1.55, 1.1, 7, (1, .58, .25), taille=.35); lampe('SPOT', .75, 1.9, 2.3, 26, (1, .70, .42), (0, .80, .85), .15, 60, .8)
     fondm.inputs[0].default_value = (.05, .03, .02, 1); fondm.inputs[1].default_value = .35
     if FIN:  # il est rentré : son téléphone posé à côté de l'assiette
-        S1.location = (0, .30, T - 5); TE = pose(telephone('fini', 1.5), .010, .018, T + .0045, rz=-7)
-        bpy.data.objects['cart'].location = (-.118, .118, T); bpy.data.objects['cart'].rotation_euler = (0, 0, rad(14))
-        cr = tour('crayonm', [(.0004, 0), (.0040, .013), (.0040, .165), (.001, .166)], mat('crayonm', (.70, .10, .02), .4, coat=.4), 6); pose(cr, .072, -.045, T + .005, 0, 90, 74)
+        S1.location = (0, .30, T - 5); TE = pose(telephone('fini', 1.5), .018, .004, T + .0045, rz=-7)
+        bpy.data.objects['cart'].location = (-.012, .128, T); bpy.data.objects['cart'].rotation_euler = (0, 0, rad(5))
+        cr = tour('crayonm', [(.0004, 0), (.0040, .013), (.0040, .165), (.001, .166)], mat('crayonm', (.70, .10, .02), .4, coat=.4), 6); pose(cr, .085, -.060, T + .005, 0, 90, 76)
 else:
     # établi, le soir : bois, copeaux, lampe chaude ; panneaux de chêne au fond
     ETA = pbr('etabli', 'wood_table_worn', 1.1, (.95, .80, .62), .7); CHENE = pbr('chene', 'plywood', .8, (.86, .66, .44), .5); pose(boite('eta', 1.9, .95, .06, ETA, .004), 0, .15, T - .03)
@@ -106,14 +106,14 @@ else:
     r6 = random.Random(9)
     def copeau(x, y, z, r, tours, l, rz, rx):  # ruban de bois enroulé
         bm = bmesh.new(); n = int(26 * tours); V = []
-        for i in range(n + 1): a = 2 * math.pi * i / 26; q = r * (.55 + .45 * i / n); V.append((bm.verts.new((-l / 2, q * math.cos(a), q * math.sin(a))), bm.verts.new((l / 2, q * math.cos(a + .1), q * math.sin(a + .1)))))
+        for i in range(n + 1): a = 2 * math.pi * i / 26; q = r * (.32 + .68 * i / n); V.append((bm.verts.new((-l / 2, q * math.cos(a), q * math.sin(a))), bm.verts.new((l / 2, q * math.cos(a + .1), q * math.sin(a + .1)))))
         for (a, b), (c, d) in zip(V, V[1:]): f = bm.faces.new((a, b, d, c)); f.smooth = True
         me = bpy.data.meshes.new('cop'); bm.to_mesh(me); me.materials.append(COP); o = bpy.data.objects.new('cop', me); sc.collection.objects.link(o); o.modifiers.new('s', 'SOLIDIFY').thickness = .0004; return pose(o, x, y, z + r * .9, rx, 0, rz)
     COP = mat('copm', (.74, .50, .27), .6); COP.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .12
     for k in range(34):
         x, y = r6.uniform(-.46, .42), r6.uniform(-.16, .46)
         if -.20 < x < .20 and -.19 < y < .20: continue
-        copeau(x, y, T, r6.uniform(.007, .015), r6.uniform(1.1, 2.6), r6.uniform(.018, .034), r6.uniform(0, 180), r6.uniform(-20, 20))
+        copeau(x, y, T, r6.uniform(.011, .021), r6.uniform(1.3, 2.7), r6.uniform(.009, .019), r6.uniform(0, 180), r6.uniform(-20, 20))
     for k in range(420): a = r6.uniform(.0006, .0019); pose(boite('sci', a, a * 1.6, a * .5, COP, .0001, 1) if k % 60 == 0 else plaque('sci', a * 1.6, a, COP), r6.gauss(0, .26), r6.gauss(.12, .20), T + .0008 + k * 2e-6, rz=r6.uniform(0, 180))
     noel('hand_plane_no4', -.27, .33, T, rz=28); noel('wooden_hammer_01', .34, .40, T + .03, rz=-52)
     P = pose(plaque('devis', .210, .297, mat('devis', rug=.8, tex=TX + 'devis.png'), ondule=.004, graine=4), -.055, .075, T + .0015, rz=8)
@@ -130,7 +130,7 @@ patine(sauf=('ecran', 'tel', 'papa', 'devis', 'calc', 'ville', 'flamme', 'cire',
 def V1(t):  # la bougie fond, la place reste vide
     u = lis(0, duree, t); f = lis(-.2, duree * .93, t)
     for b, h1 in zip(BOUGIES, (.075, .050)): b.regle(b.h + (h1 - b.h) * f, t * 2.2)
-    vise(mel((-.16, -.80, 1.085), (.03, -.44, 1.03), u), mel((-.03, .42, .955), (0, .20, .868), u), 34, 2.8, mel((-.2, -.11, T), (0, .10, T), lis(.4, 1.8, t)))
+    vise(mel((-.16, -.80, 1.085), (-.075, -.56, 1.035), u), mel((-.03, .42, .955), (-.088, .16, .885), u), 34, 2.8, mel((-.2, -.11, T), (0, .10, T), lis(.4, 1.8, t)))
 
 
 def V2(t):  # les messages de sa fille
@@ -143,17 +143,17 @@ def V2(t):  # les messages de sa fille
 def V4(t):  # le devis raturé ; le crayon roule et s'arrête
     r = lis(.05, 1.15, t); CR.location = (.075 - .085 * r, .155 - .055 * r, T + .0062); CR.rotation_euler = (rad(560 * r), rad(90), 0); CR.rotation_mode = 'XYZ'
     CR.matrix_world = Matrix.Translation(CR.location) @ Matrix.Rotation(rad(-62 + 9 * r), 4, 'Z') @ Matrix.Rotation(rad(90), 4, 'Y') @ Matrix.Rotation(rad(-620 * r), 4, 'Z')
-    u = lis(-.3, duree + .3, t); c = mel((-.045, .150, T), (-.012, -.012, T), u); vise(mel((.075, -.170, T + .27), (.060, -.215, T + .165), u), c, 40, 4.2, c)
+    u = lis(-.3, duree + .3, t); c = mel((-.045, .150, T), (-.012, -.012, T), u); vise(mel((.075, -.170, T + .27), (.060, -.215, T + .165), u), c, 40, 7, c)
 
 
 def V5(t):  # il est rentré : devis signé, bougies presque finies
     for b, h in zip(BOUGIES, (.072, .047)): b.regle(h, t * 1.2)
-    u = lis(-.3, duree + .3, t); vise(mel((.045, -.205, T + .235), (.05, -.86, 1.20), u ** 1.1), mel((.006, .030, T), (0, .32, .92), u), 35, 3.2, mel((.01, .02, T), (0, .14, T), u))
+    u = lis(-.3, duree + .3, t); vise(mel((.045, -.205, T + .235), (.05, -.86, 1.20), u ** 1.1), mel((.012, .024, T), (-.02, .32, .92), u), 34, 3.6, mel((.01, .02, T), (0, .14, T), u))
 
 
 def FOND(t):
     for b in BOUGIES: b.regle(.12, 0)
-    vise((.10, -.50, 1.16), (-.28, 2.0, 1.22), 34, .9, (.08, -.1, 1.1))
+    vise((.10, -.50, 1.16), (-.28, 2.0, 1.22), 34, 2.4, (.08, -.1, 1.1))
 
 
 SOIR = True; exec(src2[src2.index('r = sc.render;'):].replace('max_bounces = 5', 'max_bounces = 7; c.transmission_bounces = 6'))
