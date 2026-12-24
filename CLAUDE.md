@@ -16,7 +16,7 @@
 
 ## Production quotidienne (demandée par l'utilisateur)
 - **Arrêtée le 24/12 à la demande de l'utilisateur** (« arrête le fait de faire une vidéo de pub pour Aplomb ») : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q` en pause, à réactiver seulement
-  s'il le redemande. « La place vide » (menuisier, réveillon) est en suspens : voix, son et téléphone prêts, 206 images 3D sur 302 dans `/home/user/pub3d/seqr` (reprise : `bash /home/user/pub3d/lance-r.sh`).
+  s'il le redemande. « La place vide » (menuisier, réveillon), reprise à sa demande pour le 24/12 seulement ; la tâche quotidienne reste en pause.
 - **Pub Aplomb du jour (21/12), en pause** : tâche `trig_01B5VzXJhzB81PKxxg5Wxj7q`, 12h38 Paris (préparation), publication 17:00 via
   TikTok (Composio, compte à connecter) sinon envoi du fichier. Gratuit par défaut (pub-devis/) ; vraies vidéos IA possibles via Higgsfield
   (instant Composio : Soul / images avec références 9:16, Seedance 2.5 image→vidéo ≈ 2,14 $ / 100 k jetons, refus au-delà de 2,50 $) : budget à valider.
