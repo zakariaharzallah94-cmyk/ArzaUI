@@ -8,14 +8,14 @@ Photos Unsplash (licence Unsplash) : montagne Stefano Bazzoli (6bav58U0kIU), dé
 balcon, bassin, sauna, chambres et salon Andreas Conrad / FrontRowSociety (01vAG5YsKgw, vIqSiFOtQ8g, IyhJouAn8fU, xVnHLX40qtg, q0A5P3yMrdw, Xs_SejNp_ew) ;
 osso buco Max Griss (x_ObRUc51S0). Le petit hôtel dans la forêt est dessiné par le script. Polices Marcellus et Karla (OFL).
 
-## Garage de voitures anciennes (Garage Lagrive, nom inventé)
-Photos Unsplash (licence Unsplash) : voiture Adam Griffith (T2606yIujjw), détourée, repeinte et rouillée par `tools/voiture.py` ; carburateurs Mathias Reding
-(fXCPZWK06dk) ; coupé sur le pont Markus Spiske (5kxiQzdHi9U) ; outils Georgy Boldyrev (fnOT1FTmxW0) ; phares atelierbyvineeth (EdRDVxg4ApQ, sigle effacé).
-Texture de rouille ambientCG Rust004 (CC0). Moteur BigSoundBank n° 0534 (CC0). Polices Michroma et Barlow (OFL).
+## Garage (Lagrive, carrosserie, nom inventé)
+Voiture 3D : CarConcept, Khronos Group, CC BY 4.0 (d'après un modèle CC0 de Unity Fan), repeinte et éclairée dans Blender (`tools/tunnel.py`, `tools/appret.py`) ; crédit en pied de page.
+Photos Unsplash : cabine Dylan Calluy, lustrage Vitali Adutskevich, finition Vladyslav Lytvyshchenko. Police Mona Sans (OFL).
 
 ## Couvreur (Lormeau, nom inventé)
-Maison 3D faite pour le site (`tools/toit.py`, Blender, matières procédurales). Photos Unsplash : ardoise DDP (6ZaSS7e0T-4), couvreur Raze Solar (Scaj0T40nFI),
-toit en ruine Annie Spratt (Ka6eRr5gZlE), tuile Matthew Harris (D_R405s8tUM), zinc Meg (YldJ2NIz1Yo). Polices Big Shoulders et Instrument Sans (OFL).
+Toit, neige, pluie et coupe en six couches faits pour le site (`tools/pluie.py`, `tools/coupe.py`, Blender) ; matières et ciels Poly Haven (CC0).
+Photo aérienne et contours des toits d'Angers : IGN, BD ORTHO et BD TOPO, Licence ouverte 2.0 (`tools/angers.py`). Sons : Joseph Sardin, BigSoundBank n° 1289 et 3114 (CC0).
+Photos Unsplash : ardoise DDP (6ZaSS7e0T-4), tuile Matthew Harris (D_R405s8tUM), zinc Meg (YldJ2NIz1Yo). Police Familjen Grotesk (OFL).
 
 ## Menuisier (Vauquelot, nom inventé)
 Bibliothèque et assemblage à queues d'aronde en 3D temps réel faits pour le site (`menuisier/src/meuble.js`, three.js, licence MIT ; construire : `node tools/meuble-build.mjs`).

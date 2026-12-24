@@ -1,5 +1,5 @@
 # python toit-webp.py <rendus final> <couvreur/img/toit> : un jeu d'images par temps (racine cubique, plafond 6), masques (R alpha pluie, V alpha neige, B versant principal), image d'attente
-import sys,json,os,numpy as np
+import sys,json,os,cv2,numpy as np
 from PIL import Image
 from exr import lire
 D,S=sys.argv[1:3]; os.makedirs(S,exist_ok=True); MAX=6.; e=lambda a:(np.cbrt(np.clip(a/MAX,0,1))*255+.5).astype(np.uint8); L=lambda v,t,n:lire(f'{D}/{v}-{t}/{n}.exr'); J=json.load(open(S+'/toit.json')) if os.path.exists(S+'/toit.json') else {}
@@ -21,5 +21,10 @@ for v in('large','haut'):
     m=np.clip(((n@ref)-.90)/.07,0,1)*al['pluie']; Image.fromarray((np.dstack([al['pluie'],al['neige'],m])*255+.5).astype(np.uint8)).save(f'{S}/{v}-masque.webp',lossless=True,method=6)
     c=P['pluie'][0]+P['pluie'][1]; c=1-np.exp(-c*1.25); c=np.clip(c,0,1)**(1/2.2); g=np.linspace(0,1,h)[:,None,None]; ciel=np.array([62,77,92])/255*(1-g)+np.array([150,166,178])/255*np.clip(g*1.5,0,1); A=al['pluie'][...,None]
     Image.fromarray(((c*A+ciel*(1-A))*255).clip(0,255).astype(np.uint8)).save(f'{S}/{v}.webp',quality=76,method=6)
+    if(v=='large'):
+        rg=np.random.default_rng(4); c=P['pluie'][0]*.62+P['pluie'][1]*1.05+k[...,None]*np.array([.80,.88,1.])*.55; c=np.clip(1-np.exp(-c*1.25),0,1)**(1/2.2); c=c*(.7+.3*c*(3-2*c)); g=np.linspace(0,1,h)[:,None,None]; ciel=np.array([30,38,50])/255*(1-g)+np.array([104,120,142])/255*np.clip(g*1.6,0,1); f=c*A+ciel*(1-A)
+        for n,l,e,o in((int(w*h/5200),h//7,1.1,.42),(int(w*h/2200),h//14,.7,.26)):
+            r=np.zeros((h,w),np.float32); r[rg.integers(0,h,n),rg.integers(0,w,n)]=1; q=np.zeros((l,l),np.float32); cv2.line(q,(int(l*.62),0),(int(l*.38),l-1),1,1); r=cv2.GaussianBlur(cv2.filter2D(r,-1,q),(0,0),e*w/1920); f=f+np.clip(r/r.max()*2.2,0,1)[...,None]*o*np.array([.72,.80,.90])
+        Image.fromarray((np.clip(f,0,1)*255).astype(np.uint8)).save(f'{S}/{v}-orage.webp',quality=78,method=6)
     J[v]=dict(w=w,h=h,H=hom(d['uv'],d['px']),fumee=d['fumee'],fenetre=d['fenetre']); print(v,w,h,ref,sum(os.path.getsize(f'{S}/{q}') for q in os.listdir(S) if q.startswith(v))//1024,'Ko')
 json.dump(J,open(S+'/toit.json','w'),separators=(',',':'))

@@ -22,7 +22,7 @@ a{color:inherit}img,canvas,svg{display:block;max-width:100%}button,input,textare
 [hidden]{display:none!important}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border:0;border-radius:4px;background:var(--rouge);color:#120402;font-weight:640;font-stretch:108%;text-decoration:none;transition:background .2s,transform .2s var(--h)}
 .bt:hover{background:#ff5b43}.bt:active{transform:scale(.97)}
-.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:560;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:560;text-decoration:none;white-space:nowrap}
 .tel:hover,nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
 /* accueil : la lumière */
@@ -76,7 +76,7 @@ h1 .a,h1 .b{transition:opacity .7s,transform .9s var(--h)}
 .seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{min-height:44px;padding:0 15px;border:0;border-radius:3px;background:#0d0e1012;font-size:16px;font-weight:500}.seg button:hover{background:#0d0e1022}.seg button[aria-pressed=true]{background:var(--encre);color:#fff}
 .ote{width:44px;height:44px;border:0;background:none;border-radius:3px;font-size:26px;line-height:1;font-weight:400}.ote:hover{background:#0d0e1015}
 .somme{display:grid;align-content:start;gap:18px}
-.somme dl{display:flex;gap:clamp(24px,3vw,60px);flex-wrap:wrap}.somme dt{font-size:16px}.somme dd{font-size:clamp(46px,5vw,84px);font-weight:640;font-stretch:112%;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.somme dl{display:flex;gap:clamp(24px,3vw,60px);flex-wrap:wrap}.somme dt{font-size:16px}.somme dd{font-size:clamp(46px,5vw,84px);font-weight:640;font-stretch:112%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .somme small{font-size:15px;line-height:1.4}
 
 /* teinte */
@@ -90,7 +90,7 @@ h1 .a,h1 .b{transition:opacity .7s,transform .9s var(--h)}
 .pots label{background:conic-gradient(from 90deg,#e33,#ec3,#3b5,#2bd,#33d,#c3b,#e33)}.pots input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pots label:focus-within{outline:3px solid var(--rouge);outline-offset:3px}
 .recette{width:min(340px,100%);display:grid;gap:8px;font-size:16px}
 .recette strong{font-size:24px;font-weight:640;font-stretch:112%;line-height:1.1}
-.recette div{display:grid;grid-template-columns:92px 1fr 62px;gap:12px;align-items:center}.recette i{display:block;height:8px;border-radius:2px;background:#ffffff1f;overflow:hidden}.recette i::after{content:"";display:block;height:100%;width:100%;background:var(--k);transform:scaleX(var(--v));transform-origin:0;transition:transform .8s var(--h)}.recette b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.recette div{display:grid;grid-template-columns:92px 1fr 62px;gap:12px;align-items:center}.recette i{display:block;height:8px;border-radius:2px;background:#ffffff1f;overflow:hidden}.recette i::after{content:"";display:block;height:100%;width:100%;background:var(--k);transform:scaleX(var(--v));transform-origin:0;transition:transform .8s var(--h)}.recette b{font-weight:500;text-align:right}
 
 /* atelier */
 #atelier{background:var(--gris);color:var(--encre);padding:clamp(70px,9vw,150px) var(--m);color-scheme:light}
@@ -122,7 +122,7 @@ form input[type=tel]:focus,form textarea:focus{outline:2px solid var(--neon);out
 .recu{font-size:clamp(24px,2.2vw,32px);line-height:1.25;font-weight:560}
 footer{padding:26px var(--m) 40px;border-top:1px solid #ffffff22;color:#a9abb0;font-size:15px;display:grid;gap:4px}footer a{text-underline-offset:3px}
 
-@media(max-width:1000px){header nav{display:none}header .tel{margin-left:auto}.recette{width:290px}.jours .f1{grid-column:1/7}.f2{grid-column:7/13}.f2 img{aspect-ratio:1}.fait{grid-column:7/13}.f3{display:none}#venir{grid-template-columns:1fr}.devis{grid-template-columns:1fr}}
+@media(max-width:1000px){header nav{display:none}header .tel{margin-left:auto}.recette{width:290px}.jours .f1{grid-column:1/7}.f2{grid-column:7/13}.f2 img{aspect-ratio:1}.fait{grid-column:7/13}.jours .f3{display:none}#venir{grid-template-columns:1fr}.devis{grid-template-columns:1fr}}
 @media(max-aspect-ratio:1/1){
  h1{top:calc(var(--ih)*.325 + var(--iy,0px));font-size:min(9.6vw,82px)}
  .bas{flex-direction:column;align-items:stretch;gap:18px}.jeu{max-width:none;font-size:17px}.agir{justify-content:space-between;gap:16px}.agir .bt{flex:1}

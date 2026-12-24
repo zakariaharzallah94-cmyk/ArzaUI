@@ -30,8 +30,8 @@ a{color:inherit}img,canvas,svg{display:block;max-width:100%}button,input,textare
 header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:30px;padding:16px var(--m)}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:25px;letter-spacing:-.04em;text-decoration:none}.logo svg{width:30px;height:24px}
 header nav{margin-left:auto;display:flex;gap:28px}header nav a,.tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}.tel{font-weight:700;font-variant-numeric:tabular-nums}header nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}
-h1{position:absolute;z-index:0;left:0;right:0;top:var(--ty,12svh);text-align:center;font-size:var(--tf,12vw);white-space:nowrap;line-height:.9;text-shadow:0 .02em .3em #1d2a3638}
-h1 span{display:inline-block}h1 .mot{display:inline-grid;overflow:hidden;padding:.12em .06em .24em 0;margin:-.12em -.06em -.24em 0;vertical-align:bottom;text-align:left}h1 .mot>span{grid-area:1/1;transition:transform .7s var(--h),opacity .4s}h1 .mot>[aria-hidden=true]{transform:translateY(105%);opacity:0}h1 .mot>.sort{transform:translateY(-105%);opacity:0}
+h1{position:absolute;z-index:0;left:calc(var(--m) - .05em);top:var(--ty,12svh);font-size:var(--tf,12vw);white-space:nowrap;line-height:.9;text-shadow:0 .02em .3em #1d2a3638}
+h1 span{display:inline-block}h1 .mot{display:inline-grid;overflow:clip;padding:.12em .06em .24em 0;margin:-.12em -.06em -.24em 0;vertical-align:bottom;text-align:left}h1 .mot>span{grid-area:1/1;transition:transform .7s var(--h),opacity .4s}h1 .mot>[aria-hidden=true]{transform:translateY(105%);opacity:0}h1 .mot>.sort{transform:translateY(-105%);opacity:0}
 .bas{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--m) max(26px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .temps{display:flex;gap:4px;padding:5px;border-radius:34px;background:#101820ea}
 .temps button{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 13px;border:0;border-radius:24px;background:none;color:#fff;font-weight:600;font-size:17px;transition:background .25s,color .25s}.temps svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -58,13 +58,13 @@ h1 span{display:inline-block}h1 .mot{display:inline-grid;overflow:hidden;padding
 .carte .t{fill:#fff;fill-opacity:0;stroke:none;cursor:pointer;outline:none;transition:fill-opacity .15s}.carte .t:hover{fill-opacity:.26}.carte .t:focus-visible{fill-opacity:.4;stroke:var(--lampe);stroke-width:.8}
 .carte .ombre{fill:#0b1219;fill-opacity:0;fill-rule:evenodd;pointer-events:none;transition:fill-opacity .5s}.carte.choisi .ombre{fill-opacity:.58}
 .carte .trait{fill:none;stroke:var(--lampe);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 1.5px #ffb547)}
-.fiche{position:absolute;left:var(--m);bottom:clamp(20px,3vw,46px);width:min(400px,calc(100% - 2*var(--m)));background:var(--encre);color:#fff;border-radius:14px;padding:22px 24px 24px;display:grid;gap:16px}
-.fiche dl{display:flex;gap:30px;align-items:flex-end}.fiche dt{font-size:16px;color:#b8c3cc}.fiche dd{font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.fiche #surf{font-size:62px}.fiche #cout{font-size:27px;padding-bottom:5px}
+.fiche{position:absolute;left:var(--m);bottom:clamp(20px,3vw,46px);width:min(470px,calc(100% - 2*var(--m)));background:var(--encre);color:#fff;border-radius:14px;padding:22px 24px 24px;display:grid;gap:16px}
+.fiche dl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end}.fiche dt{font-size:16px;color:#b8c3cc}.fiche dd{font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.fiche #surf{font-size:58px}.fiche #cout{font-size:28px;padding-bottom:5px;letter-spacing:-.02em}
 .fiche small{font-size:15px;line-height:1.35;color:#b8c3cc}
 
 /* fuite */
 #fuite{position:relative;background:#0c1319;color:#fff;overflow:hidden;isolation:isolate}
-#fuite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;z-index:-1}
+#fuite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;z-index:-2}
 #fuite::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c1319 8%,#0c1319b0 42%,#0c131910 74%)}
 #fuite>div{padding:clamp(80px,11vw,190px) var(--m);display:grid;gap:30px;justify-items:start}
 #fuite .num{font-size:clamp(40px,6vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--lampe);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:44px}#fuite .num:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.14em}
@@ -73,7 +73,7 @@ h1 span{display:inline-block}h1 .mot{display:inline-grid;overflow:hidden;padding
 /* matières */
 #mat{padding:clamp(70px,9vw,150px) var(--m)}
 .trois{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(12px,1.4vw,24px);margin-top:clamp(30px,4vw,64px)}
-.trois figure{margin:0;display:grid;gap:14px}.trois img{width:100%;height:clamp(300px,38vw,600px);object-fit:cover;border-radius:12px}
+.trois figure{margin:0;display:grid;gap:14px;align-content:start}.trois img{width:100%;height:clamp(300px,38vw,600px);object-fit:cover;border-radius:12px}
 .trois figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px}.trois b{font-size:clamp(28px,2.8vw,46px);letter-spacing:-.045em;line-height:1}
 
 /* devis */
@@ -155,7 +155,7 @@ footer{background:#fff;padding:26px var(--m) 40px;color:#55616b;font-size:15.5px
     <button class="bt">Envoyer</button>
   </form>
 </section>
-<footer><p>Site de démonstration : l’entreprise Lormeau, ses prix et ses coordonnées sont inventés.</p><p>Photo aérienne et contours des toits : IGN, BD ORTHO et BD TOPO, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence ouverte 2.0</a>. Matières du toit 3D : Poly Haven (CC0). Sons : Joseph Sardin, BigSoundBank (CC0). Photos : DDP, Jose Losada et Spencer Davis, Unsplash.</p></footer>
+<footer><p>Site de démonstration : l’entreprise Lormeau, ses prix et ses coordonnées sont inventés.</p><p>Photo aérienne et contours des toits : IGN, BD ORTHO et BD TOPO, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence ouverte 2.0</a>. Matières du toit 3D : Poly Haven (CC0). Sons : Joseph Sardin, BigSoundBank (CC0). Photos : DDP, Meg et Matthew Harris, Unsplash.</p></footer>
 
 <script type="module">
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calme=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lisse=x=>x*x*(3-2*x);
@@ -201,7 +201,7 @@ function scene(){
   void main(){vec2 p=vec2(v.x*ra,v.y);vec3 H=mix(ha,hb,k),L=mix(ba,bb,k);vec4 c=mix(a,b,k);vec3 col=mix(H,L,smoothstep(0.,.62,v.y));
   vec2 q=vec2(p.x*1.15,p.y*2.6)*(1.+.5*v.y);float w=t*c.w;float n=fb(q+vec2(w,w*.15)+fb(q*1.7+w*.6)*.9);float m=smoothstep(c.x-.16,c.x+.20,n);float o2=fb(q*2.3+vec2(w*1.7,3.));vec3 nu=mix(mix(H,vec3(1),c.z*.55),mix(L,vec3(1),c.z),smoothstep(.25,.8,o2*.6+m*.5));col=mix(col,nu*(1.-(1.-c.z)*.42*smoothstep(.35,.75,o2)),m*c.y);
   if(ecl>.001){float x=fr.x*ra;float bo=trait(p,x,fr.y,-.02,.58,.05)+.45*trait(p,x+.02,fr.y+9.,.16,.42,.75)+.35*trait(p,x-.01,fr.y+21.,.26,.50,-.6);col+=vec3(.55,.66,1.)*ecl*(.16+.5*exp(-abs(p.x-x)*2.2)*(.4+m))+vec3(.86,.90,1.)*bo*ecl*1.3;}
-  o=vec4(col+(h1(gl_FragCoord.xy)-.5)/200.,1);}`);
+  col*=mix(.76,1.,smoothstep(0.,.20,v.y));o=vec4(col+(h1(gl_FragCoord.xy)-.5)/200.,1);}`);
   const r=prog(R,`uniform sampler2D P,N,L,FP,FN,E,A;uniform float t,ecl,ra,vt,ht,px,cal;uniform vec4 vu;uniform mat3 H;uniform vec2 fu[3],fe;uniform vec4 wa,wb;uniform float k;
   vec3 dc(vec3 c){return c*c*c*6.;}
   vec3 ton(vec3 c){c=1.-exp(-c*1.25);c=pow(c,vec3(1./2.2));return mix(c,c*c*(3.-2.*c),.30);}
@@ -213,7 +213,7 @@ function scene(){
   float vac=.94+.10*sin(t*2.3)*sin(t*.71);
   // eau qui ruisselle et impacts sur le versant
   float co=br(vec2(uv.x*7.+br(uv*3.)*1.2,uv.y*1.1+t*.55))*br(vec2(uv.x*19.,uv.y*2.6+t*1.1));float im=0.;float fo=mix(wa.w*wa.x,wb.w*wb.x,k);
-  if(ver>.2&&fo>.01&&cal<.5){for(int i=0;i<2;i++){float e=i==0?4.2:6.5;vec2 g=uv*e+float(i)*7.3,c=floor(g);float z=h1(c+float(i)*13.),T=t*(1.5+z)+z*17.,ph=fract(T);vec2 ce=vec2(h1(c+floor(T)*1.31),h1(c*1.9+floor(T)*.77))*.7+.15;float d=length(fract(g)-ce)/e;float ry=ph*.085;im+=(smoothstep(.013,.0,abs(d-ry))*(1.-ph)*(1.-ph)*.9+smoothstep(.022,.0,d)*smoothstep(.20,.0,ph)*2.2)*step(.25,z);}}
+  if(ver>.2&&fo>.01&&cal<.5){for(int i=0;i<2;i++){float e=i==0?4.2:6.5;vec2 g=uv*e+float(i)*7.3,c=floor(g);float z=h1(c+float(i)*13.),T=t*(1.5+z)+z*17.,ph=fract(T);vec2 ce=vec2(h1(c+floor(T)*1.31),h1(c*1.9+floor(T)*.77))*.7+.15;float d=length(fract(g)-ce)/e;float ry=ph*.060;im+=(smoothstep(.010,.0,abs(d-ry))*(1.-ph)*(1.-ph)*.34+smoothstep(.017,.0,d)*smoothstep(.20,.0,ph)*2.0)*step(.25,z);}}
   vec3 pl=cp*(1.+ver*(co*1.6-.32)*step(cal,.5))+fp*vac+im*ver*vec3(.50,.58,.68)*.55*fo;
   // neige qui prend, puis nuages qui passent au soleil
   float sg=fb(uv*vec2(1.6,2.2))*.62+br(uv*vec2(9.,17.))*.22+(1.-clamp(uv.y/5.4,0.,1.))*.16;float ng=mix(wa.y,wb.y,k),kn=smoothstep(sg-.10,sg+.10,ng*1.30-.12);kn=mix(smoothstep(.1,.9,ng),kn,clamp(ver+.15,0.,1.));
@@ -251,7 +251,7 @@ const pile=$('.pile'),liste=$('.liste'),sec=$('#couches');let ici=-1,ouv=0,ouvC=
 liste.innerHTML=C.map(([a,b],i)=>`<li><button type="button"><i>${i+1}</i><b>${a}</b><span><em>${b}</em></span></button></li>`).join('');
 pile.innerHTML=[6,5,4,3,2,1].map(n=>`<figure data-n="${n}">${n>1?`<img class="f" src="img/coupe/${n}-f.webp" alt="" loading="lazy">`:''}<img class="o" src="img/coupe/${n}-o.webp" alt="" loading="lazy"></figure>`).join('');
 fetch('img/coupe/echelle.json').then(r=>r.json()).then(e=>{pile.style.setProperty('--r',e.w/e.h);echM=e.h/e.w;poseP()}).catch(()=>{});
-function poseP(){const W=pile.clientWidth,H=pile.clientHeight,pas=.225,l=Math.min(W*1.02,H/(echM*.86+pas*5*.86));pile.style.setProperty('--l',l+'px');const n=lisse(clamp(ouv));for(const f of pile.children){const i=6-f.dataset.n,y=(2.5-i)*n*l*pas*.86;f.style.transform=`translate3d(0,${y}px,0)`;f.classList.toggle('pale',ici>=0&&n>.6&&+f.dataset.n!==ici+1&&fort);const o=$('.o',f),q=$('.f',f);if(q){const a=clamp(n*2.2);o.style.opacity=a;q.style.opacity=1}}}
+function poseP(){const W=pile.clientWidth,H=pile.clientHeight,pas=.175,l=Math.min(W*1.04,H*.97/(echM+pas*5));pile.style.setProperty('--l',l+'px');const n=lisse(clamp(ouv));for(const f of pile.children){const i=6-f.dataset.n,y=(2.5-i)*n*l*pas;f.style.transform=`translate3d(0,${y}px,0)`;f.classList.toggle('pale',ici>=0&&n>.6&&+f.dataset.n!==ici+1&&fort);const o=$('.o',f),q=$('.f',f);if(q){const a=clamp(n*2.2);o.style.opacity=a;q.style.opacity=1}}}
 let fort=false;
 function suit(){const r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));ouvC=clamp(p/.22)-clamp((p-.93)/.07)*0;const i=p<.05?0:Math.min(5,Math.floor(clamp((p-.16)/.80)*6));if(i!==ici){ici=i;$$('li',liste).forEach((l,j)=>{l.classList.toggle('ici',j===i);$('button',l).setAttribute('aria-current',j===i)})}fort=p>.2&&p<.985;if(!cour&&r.bottom>0&&r.top<innerHeight){cour=true;requestAnimationFrame(glisse)}}
 function glisse(){ouv+=(ouvC-ouv)*(calme?1:.14);poseP();if(Math.abs(ouvC-ouv)>.001)requestAnimationFrame(glisse);else{ouv=ouvC;poseP();cour=false}}
@@ -259,12 +259,12 @@ addEventListener('scroll',suit,{passive:true});addEventListener('resize',()=>{po
 liste.onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=$$('button',liste).indexOf(b),r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(.16+.80*(j+.5)/6),behavior:calme?'auto':'smooth'})};
 
 /* ---------- touchez un toit ---------- */
-const carte=$('.carte'),sv=$('.carte svg'),eur=n=>n.toLocaleString('fr-FR')+' €';let choisi=null;
+const carte=$('.carte'),sv=$('.carte svg'),mil=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00a0'),eur=n=>mil(n)+'\u00a0€';let choisi=null;
 fetch('img/angers.json').then(r=>r.json()).then(d=>{sv.setAttribute('viewBox',`0 0 ${d.w} ${d.h}`);const cadre=`M0 0H${d.w}V${d.h}H0Z`;sv.innerHTML=d.t.map((t,i)=>`<path class="t" data-i="${i}" d="${t.d}" role="button" tabindex="${i<40?0:-1}" aria-label="Toit de ${t.s} mètres carrés"/>`).join('')+'<path class="ombre"/><path class="trait"/>';const om=$('.ombre',sv),tr=$('.trait',sv);let an;
   const prends=i=>{const t=d.t[i],bas=Math.round(t.s*(t.p?165:110)/500)*500,ht=Math.round(t.s*(t.p?215:150)/500)*500;om.setAttribute('d',cadre+t.d);tr.setAttribute('d',t.d);carte.classList.add('choisi');const l=tr.getTotalLength();if(!calme)tr.animate([{strokeDasharray:`${l*8} ${l*8}`,strokeDashoffset:l*8},{strokeDasharray:`${l*8} ${l*8}`,strokeDashoffset:0}],{duration:900,easing:'cubic-bezier(.3,.7,.2,1)'});
-    cancelAnimationFrame(an);const a=choisi?.s||0,t0=performance.now();choisi=t;$('#cout').textContent=`${bas.toLocaleString('fr-FR')} à ${eur(ht)}`;$('#info').textContent=t.p?'Ardoise naturelle, liteaux et crochets neufs, dépose comprise.':'Toit presque plat : étanchéité ou zinc plutôt que de l’ardoise.';$('textarea').value=`Toit d’environ ${t.s} m², repéré sur la photo aérienne.`;$('[value="d’une réfection"]').checked=true;(function f(n){const q=calme?1:clamp((n-t0)/700),e=1-(1-q)**4;$('#surf').textContent=Math.round(a+(t.s-a)*e)+' m²';if(q<1)an=requestAnimationFrame(f)})(t0)};
+    cancelAnimationFrame(an);const a=choisi?.s||0,t0=performance.now();choisi=t;$('#cout').textContent=`${mil(bas)} à ${eur(ht)}`;$('#info').textContent=t.p?'Ardoise naturelle, liteaux et crochets neufs, dépose comprise.':'Toit presque plat : étanchéité ou zinc plutôt que de l’ardoise.';$('textarea').value=`Toit d’environ ${t.s} m², repéré sur la photo aérienne.`;$('[value="d’une réfection"]').checked=true;(function f(n){const q=calme?1:clamp((n-t0)/700),e=1-(1-q)**4;$('#surf').textContent=Math.round(a+(t.s-a)*e)+' m²';if(q<1)an=requestAnimationFrame(f)})(t0)};
   sv.onclick=e=>{const p=e.target.closest('.t');if(p)prends(+p.dataset.i)};sv.onkeydown=e=>{const p=e.target.closest('.t');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();prends(+p.dataset.i)}};
-  const deb=d.t.findIndex(t=>t.p&&t.s>300&&t.s<470);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(innerWidth<=700)carte.scrollLeft=innerWidth*.62;if(!choisi)setTimeout(()=>choisi||prends(d.demo??deb),500)}},{threshold:.35}).observe(carte)});
+  const mi=t=>{const n=t.d.match(/[\d.]+/g).map(Number);let x=0,y=0;n.forEach((v,i)=>i%2?y+=v:x+=v);return[x/n.length*2,y/n.length*2]},deb=d.t.map((t,i)=>[i,t.p&&t.s>110&&t.s<330&&t.d.split('L').length<8?Math.hypot(...mi(t).map((v,j)=>v-[d.w*.58,d.h*.44][j])):1e9]).sort((a,b)=>a[1]-b[1])[0][0];new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(innerWidth<=700)carte.scrollLeft=mi(d.t[deb])[0]/d.w*carte.scrollWidth-innerWidth/2;if(!choisi)setTimeout(()=>choisi||prends(d.demo??deb),500)}},{threshold:.35}).observe(carte)});
 
 /* ---------- demande ---------- */
 const f=$('form');f.onsubmit=e=>{e.preventDefault();const t=f.tel,ok=t.value.replace(/\D/g,'').replace(/^33/,'0').length===10;$('.err').hidden=ok;t.setAttribute('aria-invalid',!ok);if(!ok){t.focus();return}const q=f.q.value;f.innerHTML=`<p class="recu" tabindex="-1">C’est noté : votre toit a besoin ${q}. Sur un vrai site, l’équipe vous rappellerait dans la journée ; ici, rien n’est envoyé.</p>`;$('.recu').focus()};
