@@ -37,6 +37,6 @@ if __name__ == '__main__':
         b = [lis('B', f, n) for n in range(0, 48)]; b = [x for x in b if x is not None]
         if len(b) in (24, 48):
             t = tempfile.mkdtemp(); [cv2.imwrite(f'{t}/{i:03d}.png', fini(x, 0) * 255) for i, x in enumerate(b + b[:2] if len(b) == 24 else b)]; vf = 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,trim=end_frame=48,setpts=PTS-STARTPTS' if len(b) == 24 else 'null'
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(len(b) // 2), '-i', f'{t}/%03d.png', '-vf', vf, '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(len(b) // 2), '-i', f'{t}/%03d.png', '-vf', vf + ',scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
         e = f'{R}/etiquettes-{f}.json'; et = json.load(open(e)) if os.path.exists(e) else {}
         print(f, len(D), 'images', len(P), 'paquets', round(sum(map(len, D.values())) / 1e6, 1), 'Mo'); json.dump(dict(paquets=len(P), etiquettes={k: v for k, v in et.items() if int(k) >= 204}, boucle=os.path.exists(f'{SITE}/film/{L}-boucle.mp4')), open(f'{SITE}/film/{L}.json', 'w'))

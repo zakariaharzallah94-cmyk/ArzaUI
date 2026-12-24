@@ -22,6 +22,6 @@ if __name__ == '__main__':
         b = [x for x in (lis('B', f, n) for n in range(8)) if x is not None]
         if len(b) == 8:
             t = tempfile.mkdtemp(); [cv2.imwrite(f'{t}/{i:03d}.png', etalonne(b[i % 8]) * 255) for i in range(48)]
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', f'{t}/%03d.png', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', f'{t}/%03d.png', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', f'{SITE}/film/{L}-boucle.mp4'], check=True)
         e = f'{R}/etiquettes-{f}.json'; et = json.load(open(e)) if os.path.exists(e) else {}
         print(f, len(D), 'images', len(P), 'paquets', round(sum(map(len, D.values())) / 1e6, 1), 'Mo'); json.dump(dict(paquets=len(P), etiquettes={k: v for k, v in et.items() if int(k) >= 198}, boucle=os.path.exists(f'{SITE}/film/{L}-boucle.mp4')), open(f'{SITE}/film/{L}.json', 'w'))
