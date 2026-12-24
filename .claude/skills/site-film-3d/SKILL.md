@@ -73,3 +73,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Reprendre pour un autre client : garder la matière unique (les points) du premier écran au pied de page, changer objets, teinte et textes. Images de cartes = captures du même moteur en version nuit.
 - Pièges : première image d'une boucle `requestAnimationFrame` antérieure à `performance.now()` = durée négative (borner à 0) ; voile sombre sur du blanc = gris sale, préférer `mix-blend-mode: multiply` avec un bleu ;
   titre à placer selon l'horizon : vérifier aussi 820×1180 et 844×390.
+- **Retour de l'utilisateur (24/12, 8/10)** : « les écrits font très site de mairie » → linéale fine + empattements clairs + « nous installons… chaque pôle » = administration. Corrigé par une linéale grasse
+  (Schibsted Grotesk 620, serrée), un mot en couleur, « on » au lieu de « nous », une phrase d'accroche qui parle de l'image (« Il vous manque quelqu'un. On vous l'amène. »).
+  « Les 6 étapes stoppent le client » → **une seule section bloquée par site (l'entrée)** ; le reste défile librement, les objets changent seuls ou au doigt (1 écran au lieu de 5,6).
+- Touches façon Dribbble, à petite dose : étiquettes d'interface flottantes autour du sujet qui racontent le service (place vide → remplie), lumière et inclinaison légère des cartes sous la souris, menu à repère glissant.

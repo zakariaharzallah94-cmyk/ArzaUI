@@ -155,6 +155,7 @@
 
 ## Site de l'agence d'un ami : « Renfort » (24/12, « tout ce qu'il a envoyé à son Claude… améliore tout ») — `portfolio-sites/agence/`
 - https://claude.ai/artifact/AazSebqz4gfKqAJDG4jZjo (privé). Une silhouette au centre d'un tourbillon bleu et blanc, on plonge dedans pour entrer dans le site. Méthode : skill `site-film-3d`, troisième modèle.
+- Version 2 (24/12, retour « 8/10 ») : écriture plus directe (Schibsted Grotesk), les 6 métiers ne bloquent plus le défilement, petites touches façon Dribbble.
 - **Provisoire** : le nom « Renfort » et l'e-mail (vide) sont en haut de `page.js` ; pôles marketing, finance et opérations proposés par Claude (son texte ne cite que sales, juridique, stratégie). Ni faux avis, ni faux logos clients, ni chiffres.
 
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`
