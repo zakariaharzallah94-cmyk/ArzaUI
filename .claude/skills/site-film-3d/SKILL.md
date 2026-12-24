@@ -43,3 +43,16 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 ## Autre voie vue sur TikTok (letsunami35, « Site animé avec GPT 6 Astra », 20 min)
 - Image du premier écran → vidéo IA de 9 s en 1080p (Seedance, payant) → découpée et pilotée par le défilement ; puis annotations sur la page et une relecture « est-ce que ça fait acheter ? ». Même principe que le nôtre ; ici les images 3D sont gratuites et exactes d'une image à l'autre.
 - À garder : la relecture finale (cohérence des étiquettes, sous-titre concret, une destination à l'envie d'acheter).
+
+## Second modèle : « Tierce », montre de luxe (24/12, « façon marque de luxe », « comment ça se fait qu'il ne coûte que 1 000 balles ? ») — `portfolio-sites/horloger/`
+- Chaîne : `python3 tools/tierce-pieces.py <travail>` (shapely : roues, ponts, ancre, guilloché, gravures → `pieces.json`, `.npy`, `.png` ; il faut `Federo.ttf` dans le dossier)
+  → `blender … -P tools/tierce.py -- --travail <travail> --plan A|C --fmt haut|large --images 0-102:2 --l 810|1600 --ech 14 --sortie <film>` (images en webp, 100 à 300 Ko)
+  → `Q=84 python3 tools/tierce-film.py <film> horloger haut large`. Photos fixes : `--plan P --voir montre|loupe|fond|pieces`, `--cadran saumon|nuit|celadon`, puis `tools/tierce-photos.py`.
+- Objet mécanique = dessiner les pièces plates en 2D (shapely : union, congés par `buffer`), les extruder avec un biseau (`forme`), matière différente sur le biseau (anglage poli). Tout devient crédible d'un coup.
+- Fond clair : le mettre dans Blender (rayons caméra → dégradé, `Is Camera Ray`), pas en transparence : le débruiteur ne nettoie pas les bords transparents flous.
+- Métal sur fond clair : le ciel du studio doit avoir une bande presque noire à l'horizon, sinon l'acier est gris et plat. Reflet blanc rectangulaire sur l'émail → rugosité du vernis .20.
+- Raccord : finir un plan au plus près d'un objet (rubis) et commencer le suivant au plus près d'un objet identique ailleurs ; aucun effet à fabriquer.
+- Vue éclatée : étiquettes en colonne à droite sur téléphone, au-dessus / au-dessous sur ordinateur ; points projetés par Blender (`etiquettes-*.json`).
+- Détails qui font monter la valeur perçue : bouton qui bleuit comme l'acier chauffé (dégradé large qu'on déplace), compteur de battements depuis l'arrivée, son du mouvement synthétisé, loupe avec
+  commentaire selon la zone visée, initiales gravées sur le fond, planche de toutes les pièces rangées qui défile de côté, cartels de musée au lieu de texte sur l'image, titres qui font la mise au point (flou → net).
+- Polices : une linéale à empattements discrets (Federo) + un elzévir au plomb (Linden Hill, italique pour les étiquettes) + une anglaise pour la gravure (Pinyon Script). Une paire différente par site.

@@ -140,6 +140,11 @@
 - Pub verticale (53 s depuis le 24/12 : « montrer plus » restaurant, hôtel et toiture, très bref ; visites `Tour*` de `Film.tsx`, `bandes.cjs` + `bandes.py`, scènes `journee` et `carte` en sous-images ; sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
   Crédits obligatoires en description : `pub-portfolio/CREDITS.md`. Méthode : skill `site-premium`.
 
+## Sites « film au défilement » : Vesprée et Tierce (24/12) — `portfolio-sites/chocolatier/`, `portfolio-sites/horloger/`
+- Demande : « cette qualité de site », puis « façon marque de luxe », valeur perçue de 2 500 € pour un site vendu 1 000 €. Méthode complète : skill `site-film-3d`.
+- Vesprée (chocolatier à Rennes) et Tierce (horloger à Besançon) sont des marques inventées ; numéros pris dans la tranche réservée à la fiction. Toutes les images sont modelées sous Blender, sans rien payer.
+- Rendus hors dépôt : `/home/user/pub3d/choco/`, `/home/user/pub3d/tierce/` (`file.sh` = file de calcul des deux films, reprend seule). Dribbble bloque les visites automatiques.
+
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`
 - Demande : reprendre la pub déjà tournée d'un client (restaurant 786, Ormesson-sur-Marne) dans le style des « adresses » TikTok. Livré : 27,6 s (au lieu de 49), accroche
   « T'es dans le 94 ? », 7 plats numérotés, titres qui passent **derrière** les assiettes, « Tu prends lequel ? Ton numéro en commentaire », carte d'adresse, « Enregistre l'adresse ».

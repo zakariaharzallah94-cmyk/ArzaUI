@@ -29,8 +29,6 @@ def image(f, n):
 for f in FMTS:
     with ThreadPoolExecutor(3) as ex: D = dict(x for x in ex.map(lambda n: image(f, n), range(N)) if x)
     ordre = sorted(D, key=lambda n: (0 if n % 16 == 0 or n == N - 1 else 1 if n % 8 == 0 else 2 if n % 4 == 0 else 3 if n % 2 == 0 else 4, n)); L = f[0]
-    for q in os.listdir(f'{SITE}/film'):
-        if q.startswith(L + '-') and q.endswith('.json'): os.remove(f'{SITE}/film/{q}')
     P = [ordre[i:i + PAR] for i in range(0, len(ordre), PAR)]
     for k, l in enumerate(P): json.dump({str(n): base64.b64encode(D[n]).decode() for n in l}, open(f'{SITE}/film/{L}-{k:02d}.json', 'w'))
     if 0 in D: open(f'{SITE}/film/{L}-0.webp', 'wb').write(D[0])
