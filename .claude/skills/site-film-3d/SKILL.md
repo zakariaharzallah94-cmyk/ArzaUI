@@ -64,3 +64,12 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Détails qui font monter la valeur perçue : bouton qui bleuit comme l'acier chauffé (dégradé large qu'on déplace), compteur de battements depuis l'arrivée, son du mouvement synthétisé, loupe avec
   commentaire selon la zone visée, initiales gravées sur le fond, planche de toutes les pièces rangées qui défile de côté, cartels de musée au lieu de texte sur l'image, titres qui font la mise au point (flou → net).
 - Polices : une linéale à empattements discrets (Federo) + un elzévir au plomb (Linden Hill, italique pour les étiquettes) + une anglaise pour la gravure (Pinyon Script). Une paire différente par site.
+
+## Troisième modèle : « Renfort », agence, plongée dans un tourbillon de points en direct (24/12, site pour un ami de l'utilisateur) — `portfolio-sites/agence/`
+- Ici pas de film : `tourbillon.js` calcule tout dans la page (WebGL sans bibliothèque, ~145 000 points, 83 000 sur téléphone). `Tourbillon.cible.p` de 0 à 1 suit le défilement ; `nuit`, `perso`, `calme`, `actif`.
+- Silhouettes : maillages Rocketbox (MIT) réduits → `hommes.json` (`tools/silhouettes.py`) ; marche en 24 images → `img/marche.webp`. Une ombre suffit, jamais de visage.
+- Objets en pointillés : rendu Blender (`tools/objets.py`) → `tools/pointille.py` (points répartis selon la lumière, appariés d'un objet au suivant pour la métamorphose) → `objets.json`.
+- Paysage gravé : `ECH=.5 python3 tools/dunes.py <image> <crête>` pour un essai (25 s), sans `ECH` pour le final (1 min) ; la crête sert de chemin aux marcheurs.
+- Reprendre pour un autre client : garder la matière unique (les points) du premier écran au pied de page, changer objets, teinte et textes. Images de cartes = captures du même moteur en version nuit.
+- Pièges : première image d'une boucle `requestAnimationFrame` antérieure à `performance.now()` = durée négative (borner à 0) ; voile sombre sur du blanc = gris sale, préférer `mix-blend-mode: multiply` avec un bleu ;
+  titre à placer selon l'horizon : vérifier aussi 820×1180 et 844×390.

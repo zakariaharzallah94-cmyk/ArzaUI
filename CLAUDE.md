@@ -153,6 +153,10 @@
   ne calcule ; mettre Blender en pause par `pkill -STOP -x blender`, reprendre par `-CONT`). Contrôle : `planche.mjs Vertical <jpg> <secondes…>`.
 - Filmer les pages révèle leurs défauts (fondus de textes, cadran transparent, cuivre au centre du tourbillon) : corriger le site, puis refilmer. Limiter la crête avant l'AAC (il dépasse de 3 dB sinon).
 
+## Site de l'agence d'un ami : « Renfort » (24/12, « tout ce qu'il a envoyé à son Claude… améliore tout ») — `portfolio-sites/agence/`
+- https://claude.ai/artifact/AazSebqz4gfKqAJDG4jZjo (privé). Une silhouette au centre d'un tourbillon bleu et blanc, on plonge dedans pour entrer dans le site. Méthode : skill `site-film-3d`, troisième modèle.
+- **Provisoire** : le nom « Renfort » et l'e-mail (vide) sont en haut de `page.js` ; pôles marketing, finance et opérations proposés par Claude (son texte ne cite que sales, juridique, stratégie). Ni faux avis, ni faux logos clients, ni chiffres.
+
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`
 - Demande : reprendre la pub déjà tournée d'un client (restaurant 786, Ormesson-sur-Marne) dans le style des « adresses » TikTok. Livré : 27,6 s (au lieu de 49), accroche
   « T'es dans le 94 ? », 7 plats numérotés, titres qui passent **derrière** les assiettes, « Tu prends lequel ? Ton numéro en commentaire », carte d'adresse, « Enregistre l'adresse ».
