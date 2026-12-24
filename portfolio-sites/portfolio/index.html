@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>ARZA Studio, sites pour artisans, restaurants et hôtels</title>
-<meta name="claude:search" content="Portfolio d'un studio de sites web : cinq mondes côte à côte (restaurant italien, couvreur, hôtel de montagne, garage de voitures anciennes, menuisier), chacun ouvre un site complet à essayer dans la page. Offre à 1 000 € tout compris, étapes et contact.">
+<meta name="claude:search" content="Portfolio d'un studio de sites web : cinq mondes côte à côte (restaurant italien, couvreur, hôtel de montagne, carrosserie, menuisier), chacun ouvre un site complet à essayer dans la page. Offre à 1 000 € tout compris, étapes et contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Cinq sites à essayer. 1 000 €, tout compris : pages, fiches, textes, images, nom de domaine et hébergement la première année.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Besley:wght@800&family=Big+Shoulders+Display:wght@800&family=Caprasimo&family=Marcellus&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Besley:wght@800&family=Familjen+Grotesk:wght@700&family=Caprasimo&family=Marcellus&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
 <style>
 :root{--n:#101010;--j:#ffd61f;--m:clamp(18px,3.4vw,54px);--ease:cubic-bezier(.6,.02,.1,1)}
 *{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -30,13 +30,12 @@ h1{font-size:clamp(34px,5.6vw,92px)}.haut p{max-width:14.5em;font-size:18px;line
 /* restaurant */
 .p img{position:absolute;inset:0;width:100%;opacity:0;transform:rotate(-120deg) scale(.86);transition:opacity .5s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.p img.la{opacity:1;transform:none}.p img.av{transform:rotate(120deg) scale(.86)}
 .p{width:clamp(340px,37vw,680px);aspect-ratio:1;top:42%;translate:-50% -50%}.b:not(.la) .p{transform:scale(.84)}
-/* couvreur */
-#toit{width:clamp(460px,40vw,700px);top:42%;translate:-50% -50%}
+/* couvreur, garage : deux photos plein cadre, la seconde arrive à l'ouverture */
+.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);transition:transform 1.2s var(--ease),opacity .9s}.b:not(.la) .f{transform:scale(1.06)}.f+.f{opacity:0}
+.la .neige{opacity:1!important;transition:opacity 2.6s 1.5s}.la .feu{animation:feu .7s .35s both}@keyframes feu{0%{opacity:0}12%{opacity:.9}20%{opacity:.1}34%{opacity:.8}44%{opacity:.25}60%,100%{opacity:1}}
+.f~.voile{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,var(--c))}
 /* hôtel */
 .ciel{position:absolute;inset:0;background:linear-gradient(#f9c3a8,#f6d9cd 62%);opacity:0;transition:opacity 1.2s}.ciel.la{opacity:1}.mt{width:auto;height:min(118%,86vw);max-width:none;bottom:-2%;translate:-54% 0}.mt.m2{opacity:0;transition:opacity 1.2s,transform .9s var(--ease)}.mt.m2.la{opacity:1}
-/* garage */
-.v{width:clamp(520px,46vw,820px);aspect-ratio:1200/586;top:50%;translate:-50% -50%}.v img{position:absolute;inset:0;width:100%}.v .neuf{clip-path:inset(0 100% 0 0)}.la .v .neuf{animation:frotte 2.6s .5s var(--ease) both}@keyframes frotte{to{clip-path:inset(0 0 0 0)}}.garsol{position:absolute;left:0;right:0;bottom:0;height:35%;background:rgba(16,24,26,.1)}
-.v:before{content:"";position:absolute;left:4%;right:4%;bottom:1%;height:13%;background:radial-gradient(closest-side,rgba(10,22,18,.62),transparent);filter:blur(5px)}
 /* menuisier */
 .k{width:clamp(430px,37vw,660px);aspect-ratio:925/681;bottom:max(26%,164px);translate:-50% 0}.k img{position:absolute;inset:0;width:100%}.k .n{clip-path:inset(0 100% 0 0)}.la .k .n{animation:frotte2 6s 1.2s var(--ease) infinite}@keyframes frotte2{0%{clip-path:inset(0 100% 0 0)}28%,55%{clip-path:inset(0 0 0 0)}83%,100%{clip-path:inset(0 0 0 100%)}}.mesol{position:absolute;left:0;right:0;bottom:0;height:max(27.5%,172px);background:#a797d2;border-top:9px solid #dbd2f3}
 
@@ -59,12 +58,12 @@ footer{font-size:14px;color:#a9a9a9;border-top:1px solid #3a3a3a;padding-top:18p
  #bandes{flex-direction:column;margin:0;overflow:visible;background:none}.b{flex:none;height:150px;transform:none;margin:0;transition:height .8s var(--ease);clip-path:polygon(0 0,100% 22px,100% 100%,0 calc(100% - 22px));margin-top:-23px;width:100%}.b:first-child{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 22px));margin-top:0}.b:last-child{clip-path:polygon(0 0,100% 22px,100% 100%,0 100%)}.b.la{height:310px}
  .d{inset:0;transform:none}.nom,.b:first-child .nom,.b:first-child:not(.la) .nom{padding:0 18px 34px}.b:last-child .nom{padding-bottom:26px}.b.la{height:340px}.b:not(.la) .nom span{max-width:9em;min-height:0}.b:not(.la) .nom b,.b:first-child:not(.la) .nom b{transform:scale(.86)}.b:first-child:not(.la) .nom span{max-width:none}
  .o,.k,.mesol{transition:transform .8s var(--ease),left .8s var(--ease),top .8s var(--ease),bottom .8s var(--ease),height .8s var(--ease)}
- .p{width:320px;top:44%;left:73%}#toit{width:330px;top:42%;left:64%}.v{width:348px;top:35%;left:56%}.k{width:228px;bottom:45%;left:64%}.mesol{height:47.5%}.mt{width:max(108%,600px);height:auto;bottom:auto;top:-44px;left:66%;translate:-50% 0}
- .b:not(.la) .o{transform:scale(.8)}.b:not(.la) #toit{left:76%;top:52%}.b:not(.la) .v{left:78%;top:52%}.b:not(.la) .k{left:80%;bottom:6%}.b:not(.la) .mesol{height:16%}.b:not(.la) .p{left:78%;top:52%}.b:not(.la) .mt{transform:translateY(-30px)}
+ .p{width:320px;top:44%;left:73%}.k{width:228px;bottom:45%;left:64%}.mesol{height:47.5%}.mt{width:max(108%,600px);height:auto;bottom:auto;top:-44px;left:66%;translate:-50% 0}
+ .b:not(.la) .o{transform:scale(.8)}.b:not(.la) .k{left:80%;bottom:6%}.b:not(.la) .mesol{height:16%}.b:not(.la) .p{left:78%;top:52%}.b:not(.la) .mt{transform:translateY(-30px)}
  .inclus{grid-template-columns:1fr 1fr}.etapes li{grid-template-columns:1fr}
 }
 @media(max-width:520px){.inclus{grid-template-columns:1fr;gap:22px}.pb p{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}.la .v .neuf{clip-path:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}.la .neige,.la .feu{opacity:1}}
 </style>
 </head>
 <body>
@@ -87,20 +86,17 @@ const CONTACT={tel:'',mail:''};
 const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,S=n=>`sites/${n}/`;
 const M=[
  {id:'restaurant',c:'#d1310f',t:'#ffeec2',f:"400 clamp(30px,3.1vw,50px) Caprasimo",n:'Trattoria',m:'Restaurant italien',d:`<div class="o p">${['pomodoro','ragu','boscaiola','spinaci'].map((x,i)=>`<img src="${S('restaurant')}img/${x}.webp" alt="" class="${i?'':'la'}">`).join('')}</div>`},
- {id:'couvreur',c:'#8dcdf2',t:'#16222d',f:"800 clamp(36px,3.8vw,62px) 'Big Shoulders Display'",n:'Lormeau',m:'Couvreur à Angers',d:'<canvas class="o" id="toit" width="960" height="787"></canvas>'},
+ {id:'couvreur',c:'#1d2831',t:'#ffffff',f:"700 clamp(32px,3.3vw,54px) 'Familjen Grotesk'",n:'Lormeau',m:'Couvreur à Angers',d:'<img class="f" style="--p:62% 46%" src="img/toit-pluie.webp" alt=""><img class="f neige" style="--p:62% 46%" src="img/toit-neige.webp" alt=""><i class="voile"></i>'},
  {id:'hotel',c:'#0c2233',t:'#f3f7f9',f:"400 clamp(34px,3.4vw,56px) Marcellus",n:'Altana',m:'Hôtel dans les Dolomites',d:`<div class="ciel" style="background:linear-gradient(#0a1c2c,#274a63 70%)"></div><div class="ciel la" style="background:linear-gradient(#6d7fae,#f3a48d 62%)"></div><img class="o mt m1" src="${S('hotel')}img/nuit.webp" alt=""><img class="o mt m2 la" src="${S('hotel')}img/rose.webp" alt="">`},
- {id:'garage',c:'#a3c7a0',t:'#10181a',f:"400 clamp(23px,2.35vw,38px) Michroma",n:'Lagrive',m:'Garage de voitures anciennes',d:'<div class="garsol"></div><div class="o v"><img src="img/auto-rouille.webp" alt=""><img class="neuf" src="img/auto.webp" alt=""></div>'},
+ {id:'garage',c:'#0a0a0c',t:'#f7f5f0',f:"650 clamp(30px,3.1vw,50px) 'Mona Sans'",n:'Lagrive',m:'Carrosserie à Beaune',d:'<img class="f" style="--p:46% 62%" src="img/neon-a.webp" alt=""><img class="f feu" style="--p:46% 62%" src="img/neon-b.webp" alt=""><i class="voile"></i>'},
  {id:'menuisier',c:'#c9bdea',t:'#26102f',f:"800 clamp(27px,2.85vw,46px) Besley",n:'Vauquelot',m:'Menuisier à Nancy',d:'<div class="mesol"></div><div class="o k"><img src="img/biblio-chene.webp" alt=""><img class="n" src="img/biblio-noyer.webp" alt=""></div>'}];
 $('bandes').innerHTML=M.map(m=>`<button type="button" class="b" data-id="${m.id}" style="--c:${m.c};--t:${m.t}" aria-label="Entrer dans le site : ${m.n}, ${m.m}"><div class="d">${m.d}<div class="nom"><b style="font:${m.f.replace(/"/g,'')};line-height:1">${m.n}</b><span>${m.m}</span><u>Entrer dans le site</u></div></div></button>`).join('');
 const B=[...document.querySelectorAll('.b')],haut=()=>innerWidth<=760||innerWidth<=innerHeight;
 
-/* le toit se pose quand la bande s'ouvre */
-const cv=$('toit'),cx=cv.getContext('2d'),im=[],charge=i=>new Promise(r=>{if(im[i])return r();const g=new Image;g.onload=g.onerror=()=>{im[i]=g;r()};g.src=`${S('couvreur')}toit/${String(i).padStart(3,'0')}.webp`}),dess=i=>{for(let d=0;d<56;d++)for(const k of[i-d,i+d])if(im[k]?.naturalWidth){cx.clearRect(0,0,960,787);cx.drawImage(im[k],0,0,960,787);return}};
-let tr=0;charge(55).then(()=>dess(55));async function toit(){const id=++tr;if(calme)return dess(55);await Promise.all([...Array(28).keys()].map(i=>charge(i*2)));const t=performance.now();const p=n=>{if(id!==tr)return;const q=Math.min(1,(n-t)/3000);dess(Math.round(q*55));if(q<1)requestAnimationFrame(p)};requestAnimationFrame(p)}
 /* les plats tournent, le jour tombe */
 const P=[...document.querySelectorAll('.p img')];let pl=0;function plat(){P.forEach(x=>x.classList.remove('av'));P[pl].className='av';pl=(pl+1)%4;P[pl].className='la'}
 const nuit=v=>{document.querySelectorAll('.ciel')[0].classList.toggle('la',v);document.querySelectorAll('.ciel')[1].classList.toggle('la',!v);document.querySelector('.m2').classList.toggle('la',!v)};
-let la=-1,tm,tp;function ouvre(i){if(i===la)return;la=i;B.forEach((b,k)=>b.classList.toggle('la',k===i));clearInterval(tp);nuit(false);if(i===1)toit();if(!calme){if(i===0)tp=setInterval(plat,1500);if(i===2)tp=setTimeout(()=>nuit(true),1500)}}
+let la=-1,tm,tp;function ouvre(i){if(i===la)return;la=i;B.forEach((b,k)=>b.classList.toggle('la',k===i));clearInterval(tp);nuit(false);if(!calme){if(i===0)tp=setInterval(plat,1500);if(i===2)tp=setTimeout(()=>nuit(true),1500)}}
 const suite=()=>{clearInterval(tm);if(!calme)tm=setInterval(()=>{if(document.body.classList.contains('dedans')||document.hidden||$('bandes').getBoundingClientRect().bottom<80)return;ouvre((la+1)%5)},5200)};
 B.forEach((b,i)=>{b.onpointerenter=e=>{if(e.pointerType==='mouse'){clearInterval(tm);ouvre(i)}};b.onfocus=()=>{if(b.matches(':focus-visible')){clearInterval(tm);ouvre(i)}};b.onclick=()=>{location.hash=b.dataset.id}});
 $('bandes').onpointerleave=e=>{if(e.pointerType==='mouse')suite()};
@@ -109,7 +105,7 @@ let vd=0;addEventListener('scroll',()=>{if(!haut()||vd)return;vd=requestAnimatio
 
 /* entrer dans un monde */
 const po=$('porte');let dedans=null,av;function cadre(b){const r=b.getBoundingClientRect();for(const[k,v]of[['a',r.top],['e',innerWidth-r.right],['f',innerHeight-r.bottom],['g',r.left]])po.style.setProperty('--'+k,Math.max(0,v)+'px')}
-function entre(id){const i=M.findIndex(m=>m.id===id);if(i<0||dedans===id)return;const m=M[i];dedans=id;av=document.activeElement;clearInterval(tm);ouvre(i);cadre(B[i]);po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, ${m.m.toLowerCase()} (démonstration)`.replace('angers','Angers').replace('dolomites','Dolomites').replace('nancy','Nancy');$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(40px,8vw,120px)');po.querySelector('iframe')?.remove();
+function entre(id){const i=M.findIndex(m=>m.id===id);if(i<0||dedans===id)return;const m=M[i];dedans=id;av=document.activeElement;clearInterval(tm);ouvre(i);cadre(B[i]);po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, ${m.m.toLowerCase()} (démonstration)`.replace('angers','Angers').replace('dolomites','Dolomites').replace('nancy','Nancy').replace('beaune','Beaune');$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(40px,8vw,120px)');po.querySelector('iframe')?.remove();
  po.classList.remove('pret');po.classList.add('vue');po.offsetWidth;po.classList.add('pleine');document.body.classList.add('dedans');$('sortir').focus({preventScroll:true});
  const f=document.createElement('iframe');f.title=`Site ${m.n}`;f.allow='autoplay';f.onload=()=>setTimeout(()=>po.classList.add('pret'),500);setTimeout(()=>{if(dedans===id){f.src=S(id)+'index.html';po.append(f)}},calme?0:620)}
 function sort(){if(!dedans)return;const b=B[M.findIndex(m=>m.id===dedans)];dedans=null;po.classList.remove('pret');document.body.classList.remove('dedans');cadre(b);po.classList.remove('pleine');setTimeout(()=>{if(!dedans){po.classList.remove('vue');po.querySelector('iframe')?.remove()}},calme?0:760);av?.focus?.({preventScroll:true});suite()}

@@ -189,7 +189,7 @@ function tonne(r){if(!son.t)return;const s=son.ctx.createBufferSource(),g=son.ct
 function cale(){const W=toit.clientWidth,H=toit.clientHeight,m=J[vue],r=m.w/m.h;let w,h,x,y;if(vue==='large'){h=Math.max(H,W/r);w=h*r;x=(W-w)*.62;y=H-h}else{w=Math.max(W*1.06,H*.86*r);h=w/r;x=(W-w)*.56;y=H-h+(H>h?0:0)}
   B={W,H,w,h,x,y};const h1=$('h1'),deux=W/H<.95;$('h1>span').style.display=deux?'block':'inline-block';
   h1.style.setProperty('--tf','100px');const l=deux?Math.max($('h1>span').firstChild?.length?mesure('Laissez'):0,mesure('pleuvoir.')):mesure('Laissez pleuvoir.');const f=Math.min((W-2*Math.max(18,W*.036))/l*100,deux?H*.17:H*.30);h1.style.setProperty('--tf',f+'px');
-  const crete=y+h*(vue==='large'?.292:.405);h1.style.setProperty('--ty',Math.max(64,(deux?crete-f*1.72:crete-f*.80))+'px')}
+  const crete=y+h*(vue==='large'?.268:.405);h1.style.setProperty('--ty',Math.max(64,(deux?crete-f*1.72:crete-f*.80))+'px')}
 const cm=document.createElement('canvas').getContext('2d');function mesure(t){cm.font='700 100px "Familjen Grotesk"';return cm.measureText(t).width-t.length*4.5}
 
 async function charge(){J=await(await fetch('img/toit/toit.json')).json();const v=()=>innerWidth/innerHeight<.95&&J.haut?'haut':'large';vue=v();if(vue==='haut')$('.fond').src='img/toit/haut.webp';await document.fonts.load('700 100px "Familjen Grotesk"').catch(()=>{});cale();

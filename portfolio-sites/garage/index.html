@@ -274,7 +274,7 @@ for(const n of['pointermove','pointerdown'])lum.addEventListener(n,e=>{if(!B.w)r
   if(e.pointerType==='mouse'){hex.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const s=e.target.closest('.creux:not(.ok)');hex.classList.toggle('chaud',!!s);hex.classList.toggle('la',!e.target.closest('a')&&lum.classList.contains('pret')&&!lum.classList.contains('gagne'))}});
 lum.addEventListener('pointerleave',()=>hex.classList.remove('la'));
 function repare(i){if(trouve[i])return;trouve[i]=1;boutons[i].classList.add('ok');boutons[i].disabled=true;dernier=performance.now();const n=trouve.reduce((a,b)=>a+b),[p,q]=M[vue].bosses[i];
-  $$('.jeu li')[n-1].classList.add('ok');const e=document.createElement('div');e.className='note';e.textContent=BOSSE[i][1];e.style.left=clamp(B.x+p*B.w,150,B.W-150)+'px';e.style.top=B.y+q*B.h+'px';lum.append(e);setTimeout(()=>e.classList.add('vu'),30);setTimeout(()=>{e.classList.remove('vu');setTimeout(()=>e.remove(),500)},2600);
+  $$('.jeu li')[n-1].classList.add('ok');$$('.note').forEach(x=>x.remove());const e=document.createElement('div');e.className='note';e.textContent=BOSSE[i][1];e.style.left=clamp(B.x+p*B.w,150,B.W-150)+'px';e.style.top=B.y+q*B.h+'px';lum.append(e);setTimeout(()=>e.classList.add('vu'),30);setTimeout(()=>{e.classList.remove('vu');setTimeout(()=>e.remove(),500)},2600);
   if(!neon){rep[i]=0}mot.textContent=n<3?`${['','Une bosse de moins','Deux de moins'][n]}. Encore ${3-n}.`:'Trois bosses, zéro reflet tordu. À votre tour.';
   hex.classList.remove('chaud');if(n===3){setTimeout(()=>{lum.classList.add('gagne');hex.classList.remove('la');$('h1 .b').removeAttribute('aria-hidden');$('h1 .a').setAttribute('aria-hidden','true')},900)}}
 setTimeout(()=>lum.classList.add('aide'),14000);
