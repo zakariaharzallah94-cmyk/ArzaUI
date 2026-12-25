@@ -14,7 +14,7 @@ const mode=film.dataset.mode||'';let jeu=null,voulue=0;const douce=u=>u*u*(3-2*u
 function vers(v,d){v=born(v,0,FIN);jeu=calme||Math.abs(v-voulue)<.5?null:{de:voulue,a:v,u:0,d:d||Math.max(.8,Math.abs(v-voulue)/(+film.dataset.vitesse||24))};if(!jeu)voulue=v}
 function fixe(v){jeu=null;voulue=born(v,0,FIN)}
 const scene=$('.scene',film),cv=$('canvas',scene),cx=cv.getContext('2d',{alpha:false}),suite=[];
-let F='',W=0,H=0,V=null,D=null,SV=null,O=[],buf=null,recu=0,FIN=160,rep={},coupes=[],cur=0,mi=0,cible=0,sens=1,vit=0,bouge=0,gen=0,refaire=true,cadre=[0,0,1,1],affiche=null;
+let F='',W=0,H=0,V=null,D=null,SV=null,O=[],buf=null,recu=0,FIN=160,rep={},coupes=[],cur=0,mi=0,cible=0,sens=1,vit=0,bouge=0,gen=0,refaire=true,cadre=[0,0,1,1],affiche=null,panne=false,attente=0,vus=0,essais=0;
 const img=new Map(),grp=new Map(),portrait=()=>innerWidth/innerHeight<.85,octets=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fx=()=>+(portrait()?film.dataset.fxh:film.dataset.fxl)||.5,fy=()=>+(portrait()?film.dataset.fyh:film.dataset.fyl)||.5;
 function vide(){img.forEach(b=>b.close());img.clear();grp.clear();if(D&&D.state!=='closed')D.close();D=null}
 function ouvre(){vide();const g=gen;D=new VideoDecoder({output:f=>{const i=Math.round(f.timestamp/1e3),k=i/V.gop|0;if(g!==gen||!grp.has(k))return f.close();createImageBitmap(f).then(b=>{f.close();if(g!==gen||!grp.has(k)||img.has(i))return b.close();img.set(i,b);if(Math.abs(i-cur/V.pas)<3)refaire=true},()=>{img.set(i,f);refaire=true})},error:()=>{D=null;grp.clear()}});
@@ -25,15 +25,17 @@ async function charge(f){F=f;const g=++gen;vide();V=null;recu=0;affiche=null;if(
  let ok=false;try{ok='VideoDecoder'in window&&(await VideoDecoder.isConfigSupported({codec:V.codec,codedWidth:V.l,codedHeight:V.h})).supported}catch(e){}if(g!==gen)return;
  if(ok){buf=new Uint8Array(V.taille);const l=(await fetch(`film/${f}.mp4`)).body.getReader();for(;;){const{done,value}=await l.read();if(g!==gen)return l.cancel();if(done)break;buf.set(value,recu);recu+=value.length}}
  else{SV=document.createElement('video');SV.muted=SV.playsInline=true;SV.preload='auto';SV.onseeked=SV.onloadeddata=()=>refaire=true;SV.src=`film/${f}.mp4`;recu=V.taille;SV.onloadedmetadata=async()=>{SV.onloadedmetadata=null;if(!SV.seekable.length||!SV.seekable.end(0)){const b=await(await fetch(SV.src)).blob();if(g===gen)SV.src=URL.createObjectURL(b)}}}
- }catch(e){if(g===gen&&!V){if(f==='l')charge('h');else setTimeout(()=>g===gen&&charge(f),1500)}}}
+ }catch(e){if(g===gen){if(f==='l'&&!V&&!essais){essais=1;charge('h')}else if(++essais<4)setTimeout(()=>g===gen&&charge(f),1500);else lache()}}}
+/* film introuvable ou réseau bloqué : la première image reste, les textes et la page continuent */
+function lache(){panne=true;scene.classList.add('panne');scene.classList.remove('attend');refaire=true}
 /* quatre groupes d'images en mémoire : celui qu'on regarde, ceux qui arrivent, celui qu'on quitte */
 function prevoit(){if(!V||SV||!recu)return;if(!D||D.state==='closed')ouvre();const G=V.gop,x=cur/V.pas,n=O.length-1,der=Math.ceil(n/G)-1,b=born(Math.round(x),0,n-1)/G|0,loin=born(Math.round(x+vit*70),0,n-1)/G|0,L=[...new Set([loin,b,b+sens,b+2*sens,b-sens])].filter(k=>k>=0&&k<=der).slice(0,4);
  for(const k of grp.keys())if(!L.includes(k)){for(let i=k*G;i<(k+1)*G;i++)if(img.has(i)){img.get(i).close();img.delete(i)}grp.delete(k)}
  let q=0;for(const k of L){if(grp.has(k)||D.decodeQueueSize>G)continue;const fin=Math.min(n,(k+1)*G);if(O[fin]>recu)continue;grp.set(k,1);for(let i=k*G;i<fin;i++)D.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i*1e3,duration:1e3,data:buf.subarray(O[i],O[i+1])}));q=1}
  if(q)D.flush().catch(()=>{})}
-const limite=()=>{if(!V)return 0;if(recu>=V.taille||SV)return FIN;let k=0;while(k<O.length-1&&O[Math.min(O.length-1,k+V.gop)]<=recu)k+=V.gop;return Math.max(0,(k-1)*V.pas)};
+const limite=()=>{if(panne)return FIN;if(!V)return 0;if(recu>=V.taille||SV)return FIN;let k=0;while(k<O.length-1&&O[Math.min(O.length-1,k+V.gop)]<=recu)k+=V.gop;return Math.max(0,(k-1)*V.pas)};
 function pose(b,a){const r=b.width/b.height||V.l/V.h,s=W/H;let w,h;if(s>r){w=W;h=W/r}else{h=H;w=H*r}cx.globalAlpha=a;cadre=[(W-w)*fx(),(H-h)*fy(),w,h];cv.style.opacity=1;cx.drawImage(b,...cadre)}
-function dessine(){if(SV&&SV.readyState>1){cx.globalAlpha=1;const r=V.l/V.h,s=W/H;let w=W,h=W/r;if(s<=r){h=H;w=H*r}cadre=[(W-w)*fx(),(H-h)*fy(),w,h];cv.style.opacity=1;cx.drawImage(SV,...cadre);return}if(!V||!img.size){if(affiche&&cur<1)pose(affiche,1);return}const x=cur/V.pas,a=Math.floor(x+.001),u=x-a;if(img.has(a)){pose(img.get(a),1);if(u>.04&&img.has(a+1))pose(img.get(a+1),u)}else{let m=-1,d=1e9;for(const i of img.keys()){const e=Math.abs(i-x);if(e<d){d=e;m=i}}pose(img.get(m),1)}cx.globalAlpha=1}
+function dessine(){if(SV&&SV.readyState>1){cx.globalAlpha=1;const r=V.l/V.h,s=W/H;let w=W,h=W/r;if(s<=r){h=H;w=H*r}cadre=[(W-w)*fx(),(H-h)*fy(),w,h];cv.style.opacity=1;cx.drawImage(SV,...cadre);return}if(!V||!img.size){if(affiche&&(panne||cur<1))pose(affiche,1);return}const x=cur/V.pas,a=Math.floor(x+.001),u=x-a;if(img.has(a)){pose(img.get(a),1);if(u>.04&&img.has(a+1))pose(img.get(a+1),u)}else{let m=-1,d=1e9;for(const i of img.keys()){const e=Math.abs(i-x);if(e<d){d=e;m=i}}pose(img.get(m),1)}cx.globalAlpha=1}
 function deplace(){if(!SV||!V||SV.seeking||SV.readyState<1)return;const q=(Math.round(cur/V.pas)+.5)/60;if(Math.abs(SV.currentTime-q)>.009)SV.currentTime=q}
 /* [data-haut] : le premier écran est une autre section, le film est une tuile plus bas dans la page */
 const haut=$('[data-haut]');
@@ -41,7 +43,7 @@ const haut=$('[data-haut]');
 const cotes={film:0,long:1,vh:1,bas:1,tete:1},place=p=>.02+.94*p,inv=u=>born((u-.02)/.94,0,1);
 /* arrêté au milieu d'un fondu entre deux plans : on finit sur le plan le plus proche */
 const net=c=>{for(const[a,b]of coupes)if(c>a&&c<b)return c<(a+b)/2?a:b;return c};
-function avance(t,dt){let c;if(mode){if(jeu){const u=Math.min(1,jeu.u+dt/jeu.d),q=jeu.de+(jeu.a-jeu.de)*douce(u),ok=q<=limite()+.01;scene.classList.toggle('attend',!ok);if(ok){jeu.u=u;voulue=q;if(u===1)jeu=null}}c=voulue}else c=inv(born((scrollY-cotes.film)/cotes.long,0,1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(net(c)/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
+function avance(t,dt){let c;if(mode){if(jeu){const u=Math.min(1,jeu.u+dt/jeu.d),q=jeu.de+(jeu.a-jeu.de)*douce(u),ok=q<=limite()+.01;scene.classList.toggle('attend',!ok);if(panne){voulue=jeu.a;jeu=null}else if(!ok){if(recu!==vus){vus=recu;attente=0}attente+=dt;if(attente>5)lache()}else{attente=0;jeu.u=u;voulue=q;if(u===1)jeu=null}}c=voulue}else c=inv(born((scrollY-cotes.film)/cotes.long,0,1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(net(c)/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
 /* chapitres et étiquettes : on ne touche la page que quand l'état change */
 /* data-h="début fin" : autre créneau sur téléphone */
 const ch=$$('.ch',scene).map(e=>({e,l:[+e.dataset.de,+e.dataset.a],h:e.dataset.h&&e.dataset.h.split(' ').map(Number),la:null})),pas=$$('[data-va]',scene).map(e=>({e,v:+e.dataset.va,la:null,b:e.querySelector('i')})),et=$$('[data-rep]',scene).map(e=>({e,n:e.dataset.rep,la:null,de:+e.dataset.de,a:+e.dataset.a}));
