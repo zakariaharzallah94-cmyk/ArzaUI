@@ -124,3 +124,6 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   (image de fin `film/{h,l}-fin.webp` ou première image, textes et page continuent). Essai : couper `film/*.mp4|json` dans Playwright. Vignette d'une rafale : finir sur 2 s d'image calme.
 - Film qui finit au milieu de l'écran alors que le texte arrive à gauche : reculer l'image vers la droite dans le moteur (`pose()`, bords fondus dans le fond) plutôt que de recalculer sous Blender.
 - Lancer `tools/chocolat-film.py` réécrit `film/l.json` sans la vidéo : la page n'a plus de film tant que `tools/fluide.py … video` n'a pas fini.
+- **Téléphone tenu en largeur (25/12, 3e passage du relecteur)** : 844×390, 667×375, 932×430. Bloc `<style id="paysage">` par site (`max-height:500px` et `min-aspect-ratio:5/4`) : barre du bas masquée, chapitres collés en bas, texte à gauche en 45 % de large, aucun `min-height` en pixels.
+- **Vignettes du portfolio** : jamais de texte filmé dedans (nom en double, bouts de phrase) ; `tools/cartes-direct.cjs`, `tools/carte-lagrive.cjs`.
+- **Premier écran d'un film** : `data-debl="12"` fait commencer le film plus loin sur ordinateur quand sa première image est floue (remplacer aussi `l-0.webp`).
