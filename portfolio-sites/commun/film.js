@@ -3,14 +3,14 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],born=(v,a,b)=>v<a?a:v>b?b:v,lisse=(a,b,x)=>{x=born((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,film=$('#film'),scene=film.firstElementChild,cv=$('canvas',scene),cx=cv.getContext('2d',{alpha:false}),suite=[];
-let F='',W=0,H=0,V=null,D=null,SV=null,O=[],buf=null,recu=0,FIN=160,rep={},cur=0,mi=0,cible=0,sens=1,vit=0,bouge=0,gen=0,refaire=true,cadre=[0,0,1,1],affiche=null;
+let F='',W=0,H=0,V=null,D=null,SV=null,O=[],buf=null,recu=0,FIN=160,rep={},coupes=[],cur=0,mi=0,cible=0,sens=1,vit=0,bouge=0,gen=0,refaire=true,cadre=[0,0,1,1],affiche=null;
 const img=new Map(),grp=new Map(),portrait=()=>innerWidth/innerHeight<.85,octets=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fx=()=>+(portrait()?film.dataset.fxh:film.dataset.fxl)||.5,fy=()=>+(portrait()?film.dataset.fyh:film.dataset.fyl)||.5;
 function vide(){img.forEach(b=>b.close());img.clear();grp.clear();if(D&&D.state!=='closed')D.close();D=null}
 function ouvre(){vide();const g=gen;D=new VideoDecoder({output:f=>{const i=Math.round(f.timestamp/1e3),k=i/V.gop|0;if(g!==gen||!grp.has(k))return f.close();createImageBitmap(f).then(b=>{f.close();if(g!==gen||!grp.has(k)||img.has(i))return b.close();img.set(i,b);if(Math.abs(i-cur/V.pas)<3)refaire=true},()=>{img.set(i,f);refaire=true})},error:()=>{D=null;grp.clear()}});
  D.configure({codec:V.codec,codedWidth:V.l,codedHeight:V.h,description:octets(V.desc),optimizeForLatency:true})}
 async function charge(f){F=f;const g=++gen;vide();V=null;recu=0;affiche=null;if(SV){SV.remove();SV=null}
  const a=new Image;a.src=`film/${f}-0.webp`;a.decode().then(()=>{if(g===gen){affiche=a;refaire=true}},()=>{});
- try{const r=await fetch(`film/${f}.json`);if(!r.ok)throw 0;const info=await r.json();if(g!==gen)return;V=info.video;FIN=info.fin;rep=info.reperes||{};let o=V.debut;O=V.s.map(s=>(o+=s)-s);O.push(o);
+ try{const r=await fetch(`film/${f}.json`);if(!r.ok)throw 0;const info=await r.json();if(g!==gen)return;V=info.video;FIN=info.fin;rep=info.reperes||{};coupes=info.coupes||[];let o=V.debut;O=V.s.map(s=>(o+=s)-s);O.push(o);
  let ok=false;try{ok='VideoDecoder'in window&&(await VideoDecoder.isConfigSupported({codec:V.codec,codedWidth:V.l,codedHeight:V.h})).supported}catch(e){}if(g!==gen)return;
  if(ok){buf=new Uint8Array(V.taille);const l=(await fetch(`film/${f}.mp4`)).body.getReader();for(;;){const{done,value}=await l.read();if(g!==gen)return l.cancel();if(done)break;buf.set(value,recu);recu+=value.length}}
  else{SV=document.createElement('video');SV.muted=SV.playsInline=true;SV.preload='auto';SV.onseeked=SV.onloadeddata=()=>refaire=true;SV.src=`film/${f}.mp4`;recu=V.taille;SV.onloadedmetadata=async()=>{SV.onloadedmetadata=null;if(!SV.seekable.length||!SV.seekable.end(0)){const b=await(await fetch(SV.src)).blob();if(g===gen)SV.src=URL.createObjectURL(b)}}}
@@ -26,7 +26,9 @@ function dessine(){if(SV&&SV.readyState>1){cx.globalAlpha=1;const r=V.l/V.h,s=W/
 function deplace(){if(!SV||!V||SV.seeking||SV.readyState<1)return;const q=(Math.round(cur/V.pas)+.5)/60;if(Math.abs(SV.currentTime-q)>.009)SV.currentTime=q}
 /* la page défile, le film suit en deux temps : ni à-coup au départ, ni à l'arrêt. Au début et à la fin, une petite marge où le film attend */
 const cotes={film:0,long:1,vh:1,bas:1},place=p=>.02+.94*p,inv=u=>born((u-.02)/.94,0,1);
-function avance(t,dt){const c=inv(born((scrollY-cotes.film)/cotes.long,0,1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(c/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
+/* arrêté au milieu d'un fondu entre deux plans : on finit sur le plan le plus proche */
+const net=c=>{for(const[a,b]of coupes)if(c>a&&c<b)return c<(a+b)/2?a:b;return c};
+function avance(t,dt){const c=inv(born((scrollY-cotes.film)/cotes.long,0,1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(net(c)/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
 /* chapitres et étiquettes : on ne touche la page que quand l'état change */
 /* data-h="début fin" : autre créneau sur téléphone */
 const ch=$$('.ch',scene).map(e=>({e,l:[+e.dataset.de,+e.dataset.a],h:e.dataset.h&&e.dataset.h.split(' ').map(Number),la:null})),pas=$$('[data-va]',scene).map(e=>({e,v:+e.dataset.va,la:null,b:e.querySelector('i')})),et=$$('[data-rep]',scene).map(e=>({e,n:e.dataset.rep,la:null,de:+e.dataset.de,a:+e.dataset.a}));

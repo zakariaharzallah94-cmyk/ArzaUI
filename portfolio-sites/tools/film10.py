@@ -38,6 +38,7 @@ def video():
     P = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_packets', '-show_entries', 'packet=pos,size,flags', '-of', 'json', S], capture_output=True, text=True).stdout)['packets']; b = open(S, 'rb').read(); i = b.index(b'avcC'); c = b[i + 4:i - 4 + struct.unpack('>I', b[i - 4:i])[0]]
     assert len(P) == n and all((k % GOP == 0) == ('K' in p['flags']) for k, p in enumerate(P)) and all(int(P[k + 1]['pos']) == int(P[k]['pos']) + int(P[k]['size']) for k in range(n - 1))
     o = dict(fin=(n - 1) * PAS, video=dict(codec='avc1.' + c[1:4].hex(), desc=base64.b64encode(c).decode(), l=w2, h=h2, pas=PAS, gop=GOP, taille=len(b), debut=int(P[0]['pos']), s=[int(p['size']) for p in P])); q = f'{R}/reperes-{FMT}.json'
+    if COUPES: o['coupes'] = [[round(max(0, z[0] - z[2] * .7), 2), round(z[1] + z[2] * .7, 2)] for z in COUPES]  # à l'arrêt, le film ne reste jamais au milieu d'un fondu
     if FMT in C.get('reperes', {}): o['reperes'] = C['reperes'][FMT]
     elif os.path.exists(q): o['reperes'] = json.load(open(q))
     json.dump(o, open(f'{F}/{l}.json', 'w'), separators=(',', ':')); cv2.imwrite(f'{F}/{l}-0.webp', cv2.resize(i0, (w2, h2), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82]); print('VIDEO', NOM, l, n, 'images', round(len(b) / 1e6, 1), 'Mo', flush=True)
