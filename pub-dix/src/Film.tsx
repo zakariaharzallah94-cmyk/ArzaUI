@@ -70,7 +70,7 @@ const OMB = '0 4px 46px rgba(0,0,0,.42)', clair = (c: string) => c.startsWith('#
 const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
   const a = dep(m), r = rep(m), p = tel(m), fin = finDe(i), z = k(t, p, p + 0.42, 0, 1, E.inOut), gl = k(t, p + 0.04, p + 0.5, 0, 1, E.inOut), f = Math.min(m.id === 'lunettes' ? (T.a_trattoria - AV[2] - p - 0.36) * 60 : 1e9, (t - p - 0.36) * 60);
   const ry = k(t, p, fin + 0.3, m.ry, -m.ry * 0.55, E.lin), noirci = m.id === 'cape' && t > 1.8, cr = noirci ? interpolateColors(t, [1.8, 1.94], ['#ffffff', '#2a0f1e']) : m.enr ?? m.enc, ombre = clair(m.enc) ? OMB : undefined;
-  const pop = k(t, r, r + 0.34, 1.32, 1), pousse = 1 + 0.045 * k(t, a, p, 0, 1, E.lin);
+  const pop = k(t, r, r + 0.34, 1.14, 1), pousse = 1 + 0.045 * k(t, a, p, 0, 1, E.lin);
   return <div style={{ ...plein, background: m.fond, overflow: 'hidden' }}>
     <Mots texte={m.s} t={t} a={p + 0.2} y={262} corps={88} coul={m.txt} />
     <Telephone z={z} ry={ry} rx={2.5}>
@@ -80,7 +80,7 @@ const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
     </Telephone>
     {gl < 0.5 && <div style={{ ...plein, transform: `translateY(${-gl * 900}px)`, opacity: 1 - gl * 1.8 }}>
       {i ? <Mots texte={m.q} t={t} a={a + 0.08} b={r - 0.22} y={m.yq ?? 300} corps={128} coul={m.enc} s={{ textShadow: ombre }} /> : <Accroche t={t} a={-1} b={r - 0.2} />}
-      {t >= r && <div style={{ ...plein, transform: `scale(${pop})`, transformOrigin: `50% ${m.corps * 0.55 + 290}px` }}><div style={{ position: 'absolute', left: 0, width: W, top: 290, textAlign: 'center', fontFamily: m.pol, fontSize: m.corps, lineHeight: 1.05, color: cr, letterSpacing: '-.015em', whiteSpace: 'nowrap', textShadow: !noirci && clair(cr) ? OMB : undefined }}>{m.r}</div></div>}
+      {t >= r && <div style={{ ...plein, transform: `scale(${pop})`, transformOrigin: `50% ${m.corps * 0.55 + 290}px` }}><div style={{ position: 'absolute', left: 0, width: W, top: 290, textAlign: 'center', fontFamily: m.pol, fontSize: m.corps, lineHeight: 1.05, color: cr, letterSpacing: '-.015em', whiteSpace: 'nowrap', textShadow: m.id === 'piscine' ? '0 0 50px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.75)' : !noirci && clair(cr) ? OMB : undefined }}>{m.r}</div></div>}
     </div>}
     <Compteur i={i} c={z > 0.5 ? m.txt : '#fff'} fond={1 - z} o={i ? 1 : k(t, r, r + 0.2, 0, 1)} />
   </div>;
@@ -108,11 +108,11 @@ const Passage: React.FC<{ i: number; t: number; children: React.ReactNode }> = (
     const x1 = -80 + (W + 860) * k(u, 0, 0.8, 0, 1, E.inOut), x2 = -80 + (W + 860) * k(u, 0.2, 1, 0, 1, E.inOut), A = li(x1, 1), B2 = li(x2, 5);
     return <><svg width={W} height={H} style={plein}><polygon points={`-900,0 ${A.map((q) => q.map((z) => z.toFixed(1)).join(',')).join(' ')} -900,${H}`} fill="#f6b900" />{Array.from({ length: 620 }, (_, j) => { const q = A[Math.floor(random('py' + j) * n)], d = random('pd' + j) ** 2.6 * 330; return <circle key={j} cx={q[0] + d} cy={q[1] + (random('pz' + j) - 0.5) * 30} r={1.2 + (1 - d / 330) ** 2 * 7 * random('pr' + j)} fill="#f6b900" opacity={1 - d / 420} />; })}</svg><div style={{ ...plein, clipPath: `polygon(0px 0px, ${B2.map((q) => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(', ')}, 0px ${H}px)` }}>{children}</div></>;
   }
-  if (i === 9) { const [x0, y0] = ecran(54, ARCHE[0]), [x1, y1] = ecran(1026, ARCHE[1]), q = E.inOut(u), l = x0 * (1 - q), r = x1 + (W - x1) * q, h = y0 * (1 - q), b = y1 + (H - y1) * q, R = ((r - l) / 2) * (1 - q ** 3); return <div style={{ ...plein, clipPath: `path('M${l} ${b}V${h + R}A${(r - l) / 2} ${R} 0 0 1 ${r} ${h + R}V${b}Z')`, opacity: k(u, 0, 0.12, 0, 1, E.lin) }}><div style={{ ...plein, transform: `scale(${k(u, 0, 1, 1.35, 1)})` }}>{children}</div></div>; }
+  if (i === 9) { const [x0, y0] = ecran(54, ARCHE[0]), [x1, y1] = ecran(1026, ARCHE[1]), q = E.inOut(u), l = x0 * (1 - q), r = x1 + (W - x1) * q, h = y0 * (1 - q), b = y1 + (H - y1) * q, R = ((r - l) / 2) * 0.75 * (1 - q ** 3); return <div style={{ ...plein, clipPath: `path('M${l} ${b}V${h + R}A${(r - l) / 2} ${R} 0 0 1 ${r} ${h + R}V${b}Z')`, opacity: k(u, 0, 0.12, 0, 1, E.lin) }}><div style={{ ...plein, transform: `scale(${k(u, 0, 1, 1.35, 1)})` }}>{children}</div></div>; }
   return <>{children}</>;
 };
 /* demi-durée de chaque passage (s) et bord haut / bas de l'arche sur la page de l'hôtel */
-const AV = [0, 0.32, 0.26, 0.2, 0.34, 0.24, 0.3, 0.36, 0.34, 0.3], ARCHE = [139, 1109], VERRE = [412, 985];
+const AV = [0, 0.32, 0.26, 0.2, 0.34, 0.24, 0.3, 0.36, 0.34, 0.3], ARCHE = [2, 849], VERRE = [412, 985];
 
 const Mur: React.FC<{ t: number }> = ({ t }) => {
   const a = T.a_mur; if (t < a - 0.35 || t > T.a_fin + 0.6) return null;
@@ -133,7 +133,7 @@ const Mur: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const PV = 0.36;
-const VERBES: [string, string][] = [['cuisinent', 'trattoria'], ['réparent', 'lagrive'], ['accueillent', 'altana'], ['cousent', 'cape'], ['construisent', 'piscine']];
+const VERBES: [string, string][] = [['cuisinent', 'trattoria'], ['réparent', 'lagrive'], ['accueillent', 'altana'], ['cousent', 'cape'], ['creusent', 'piscine']];
 const Fin: React.FC<{ t: number }> = ({ t }) => {
   const a = T.a_fin; if (t < a - 0.3) return null;
   const v = k(t, a - 0.3, a + 0.3, 0, 1, E.inOut), n = Math.min(4, Math.floor(Math.max(0, t - a - 0.3) / PV)), vide = t >= T.vide, o = k(t, T.boucle, T.fin - 0.02, 0, 1, E.inOut);
@@ -163,7 +163,7 @@ export const Film: React.FC<{ sous: number }> = () => {
   const { fps } = useVideoConfig(), t = useCurrentFrame() / fps;
   return <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
     <style>{POL.map(([n, f, s]) => `@font-face{font-family:${n};src:url(${staticFile('polices/' + f)});font-display:block;${s || ''}}`).join('')}</style>
-    {MONDES.map((m, i) => { const av = AV[i], ap = i < 9 ? AV[i + 1] : 0.4, f = finDe(i); if (t < dep(m) - av || t > f + ap) return null; const u = (t - (f - ap)) / (2 * ap), st: S = i === 0 && u > 0 ? { transformOrigin: '540px 900px', transform: `scale(${k(u, 0, 0.8, 1, 7, E.in)})` } : i === 2 && u > 0 ? { transform: `translateY(${-H * E.inOut(Math.min(1, u))}px)` } : {}; return <Passage key={m.id} i={i} t={t}><div style={{ ...plein, ...st }}><Un m={m} i={i} t={t} /></div></Passage>; })}
+    {MONDES.map((m, i) => { const av = AV[i], ap = i < 9 ? AV[i + 1] : 0.4, f = finDe(i); if (t < dep(m) - av || t > f + ap) return null; const u = (t - (f - ap)) / (2 * ap), st: S = i === 0 && u > 0 ? { transformOrigin: '540px 900px', transform: `scale(${k(u, 0, 0.8, 1, 7, E.in)})` } : i === 2 && u > 0 ? { transform: `translateY(${-H * E.inOut(Math.min(1, u))}px)` } : {}; const v = i > 0 && t < dep(m) + av; /* opacité .999 : sinon le navigateur découpe des trous carrés dans ce qui est derrière */ return <div key={m.id} style={{ ...plein, opacity: v ? 0.999 : 1 }}><Passage i={i} t={t}><div style={{ ...plein, ...st }}><Un m={m} i={i} t={t} /></div></Passage></div>; })}
     <Mur t={t} /><Fin t={t} />
   </AbsoluteFill>;
 };
