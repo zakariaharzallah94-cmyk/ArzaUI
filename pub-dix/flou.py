@@ -29,6 +29,7 @@ def monde(nom, lux, K):
     for n in range(int((a - AV[i]) * 60) - 1, int((p + .52) * 60) + 2):
         if n < 0: continue
         t0, t1 = n / 60, (n + .75) / 60; x0, x1 = fa(t0), fa(t1); J = range(int(min(x0, x1)), min(der - 1, int(max(x0, x1))) + 1); v = max([flux(j)[2] for j in list(J)[:: max(1, len(J) // 3)]] or [0]); N = int(np.clip(np.ceil(abs(x1 - x0) * v / 3.5), 1, 40)); S = np.zeros((1920, 1080, 3), np.float32)
+        if nom == 'lormeau' and 100 <= x0 * .75 <= 141: N = 1  # une seule image nette, sinon ardoises fantômes
         for q in range(N):
             x = fa(t0 + (t1 - t0) * (q + .5) / N); j = min(der - 1, int(x)); u = x - j
             if u < .02: S += img(j); continue

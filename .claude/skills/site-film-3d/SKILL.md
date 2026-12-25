@@ -95,7 +95,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Pub filmée dans ces pages : flou de mouvement calculé une fois par image vidéo (`pub-dix/flou.py`, flux optique) au lieu de sous-images du film ; trous carrés pendant une transition = le navigateur saute les zones cachées, `opacity:.999` sur chaque plan ;
 - **Où l'interpolation bave** (objets nombreux qui volent, découpe, rideau, zoom rapide) : comparer la netteté de l'image interpolée à celle de ses deux voisines rendues, par zones de 60 px ; au-delà de 35 % de perte, calculer de vraies images 3D
   à ces positions (`tools/vraies-images.sh <site> 114-141:0.75 7`, ~11 s chacune ; `atelier.py` et `film10.py` acceptent les positions à virgule). Ardoises du couvreur : de la bouillie avant, nettes après.
-- Texte qui file dans une pub : jamais de copies empilées (« code-barres »). Flouter chaque sous-image de l'écart jusqu'à la suivante (`Glisse` dans `pub-dix/src/Film.tsx`) : 16 sous-images suffisent alors.
+- Texte qui file dans une pub : jamais de copies empilées (« code-barres »). Flouter chaque sous-image de l'écart jusqu'à la suivante (`Glisse` dans `pub-dix/src/Film.tsx`) : 16 sous-images suffisent alors. Mieux encore (3e avis, 8/10) : ne pas faire filer le texte du tout. La page est posée à sa place et c'est l'image qui se lève comme un store ; un mur d'écrans arrive de près (340 px, pas 1 500).
   bruitages = vrais enregistrements CC0 (BigSoundBank, Kenney, foley sur GitHub), un son par geste visible, presque aucun « whoosh ».
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)

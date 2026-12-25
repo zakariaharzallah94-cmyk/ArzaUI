@@ -81,8 +81,9 @@ const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
   return <div style={{ ...plein, background: m.fond, overflow: 'hidden' }}>
     <Mots texte={m.s} t={t} a={p + 0.2} y={262} corps={88} coul={m.txt} />
     <Telephone z={z} ry={ry} rx={2.5}>
-      {gl < 1 && <Net id={m.id} t={t} s={{ transform: `translateY(${-gl * H * 0.42}px) scale(${pousse})` }} />}
-      {gl > 0 && <Glisse t={t} d={(x) => (1 - k(x, p + 0.04, p + 0.5, 0, 1, E.inOut)) * H}><Page q={m.id} f={f} /></Glisse>}
+      {/* la page est déjà en place : c'est le film qui se lève comme un store, le texte ne file jamais */}
+      {gl > 0 && <Page q={m.id} f={f} />}
+      {gl < 1 && <Glisse t={t} d={(x) => -k(x, p + 0.04, p + 0.5, 0, 1, E.inOut) * H} s={{ overflow: 'hidden', boxShadow: gl > 0 ? '0 30px 80px rgba(0,0,0,.45)' : undefined }}><Net id={m.id} t={t} s={{ transform: `scale(${pousse})` }} /></Glisse>}
       {gl > 0.6 && <Doigt f={f} P={m.d} />}
     </Telephone>
     {m.id === 'choco' && t > r && gl < 0.5 && <div style={{ ...plein, height: 520, background: 'linear-gradient(#0a0301 82%,rgba(10,3,1,0))', opacity: k(t, r + 0.04, r + 0.2, 0, 1, E.lin) * (1 - gl * 2) }} />}
@@ -90,7 +91,7 @@ const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
       {i ? <Mots texte={m.q} t={t} a={a + 0.08} b={r - 0.22} y={m.yq ?? 300} corps={128} coul={m.enc} s={{ textShadow: ombre }} /> : <Accroche t={t} a={-1} b={r - 0.2} />}
       {t >= r && <div style={{ ...plein, transform: `scale(${pop})`, transformOrigin: `50% ${m.corps * 0.55 + 290}px` }}><div style={{ position: 'absolute', left: 0, width: W, top: 290, textAlign: 'center', fontFamily: m.pol, fontSize: m.corps, lineHeight: 1.05, color: cr, letterSpacing: '-.015em', whiteSpace: 'nowrap', textShadow: m.id === 'piscine' ? '0 0 50px rgba(255,255,255,.95),0 0 16px rgba(255,255,255,.75)' : !noirci && clair(cr) ? OMB : undefined }}>{m.r}</div></div>}
     </div>}
-    <Compteur i={i} c={z > 0.5 ? m.txt : '#fff'} fond={1 - z} o={i ? 1 : k(t, r, r + 0.2, 0, 1)} />
+    <Compteur i={i} c={z > 0.5 ? m.txt : '#fff'} fond={1 - z} o={i === 8 && t > fin - AV[9] ? 0 : i ? 1 : k(t, r, r + 0.2, 0, 1)} />
   </div>;
 };
 
@@ -123,13 +124,13 @@ const Passage: React.FC<{ i: number; t: number; children: React.ReactNode }> = (
 const AV = [0, 0.32, 0.26, 0.2, 0.34, 0.24, 0.3, 0.36, 0.34, 0.3], ARCHE = [2, 849], VERRE = [412, 985];
 
 const Mur: React.FC<{ t: number }> = ({ t }) => {
-  const a = T.a_mur, g = useGlisse((x) => (1 - k(x, a + 0.15, a + 1, 0, 1)) * 1500, t); if (t < a - 0.35 || t > T.a_fin + 0.6) return null;
+  const a = T.a_mur, g = useGlisse((x) => (1 - k(x, a + 0.15, a + 1, 0, 1)) * 340, t); if (t < a - 0.35 || t > T.a_fin + 0.6) return null;
   const v = k(t, a - 0.35, a + 0.35, 0, 1, E.inOut), y = H * 1.12 * (1 - v) - 60, pts = Array.from({ length: 28 }, (_, i) => `${(i / 27) * W},${y + Math.sin(i * 0.55 + t * 7) * 34 * (1 - v * 0.6) + Math.sin(i * 0.21 - t * 5) * 26}`), poly = pts.map((p) => p.split(',').map((n) => `${n}px`).join(' ')).join(', ');
   const q = 0.45 * k(t, a + 0.35, a + 0.75, 0, 1, E.inOut) + 0.55 * k(t, T.prix - 0.15, T.prix + 0.35, 0, 1, E.inOut), s = k(t, a + 0.15, a + 1, 0, 1);
   return <div style={{ ...plein, clipPath: v < 1 ? `polygon(${poly}, ${W}px ${H + 20}px, 0px ${H + 20}px)` : undefined, background: '#0b5561' }}>
     <Vue m={{ id: 'piscine' }} f={k(t, a - 0.35, T.a_fin + 0.6, 108, 126, E.lin)} s={{ transform: 'scale(1.06)' }} />
     <div style={{ ...plein, background: `rgba(4,34,41,${0.25 + 0.5 * q})` }} />
-    {g.def}<div style={{ ...plein, perspective: 1900 }}><div style={{ position: 'absolute', left: -260, top: -420, width: 1600, height: 2800, transform: `translateY(${(1 - s) * 1500}px) rotateX(18deg) rotateZ(-9deg) scale(${1.02 + 0.06 * k(t, a, T.a_fin, 0, 1, E.lin)})`, filter: `${g.filtre} ${q > 0.01 ? `brightness(${1 - 0.55 * q})` : ''}`.trim() || undefined }}>
+    {g.def}<div style={{ ...plein, perspective: 1900 }}><div style={{ position: 'absolute', left: -260, top: -420, width: 1600, height: 2800, transform: `translateY(${(1 - s) * 340}px) rotateX(18deg) rotateZ(-9deg) scale(${1.02 + 0.06 * k(t, a, T.a_fin, 0, 1, E.lin)})`, filter: `${g.filtre} ${q > 0.01 ? `brightness(${1 - 0.55 * q})` : ''}`.trim() || undefined }}>
       {[0, 1, 2, 3].map((c) => <div key={c} style={{ position: 'absolute', left: c * 402, top: (c % 2 ? -1 : 1) * (t - a) * 90 + (c % 2 ? 120 : -260) }}>{[0, 1, 2, 3].map((l) => { const m = MONDES[(c * 3 + l + (c === 3 ? 1 : 0)) % 10]; return <div key={l} style={{ position: 'absolute', top: l * 716, width: 372, height: 686, borderRadius: 46, overflow: 'hidden', border: '9px solid #0a0a0a', boxShadow: '0 40px 70px rgba(0,20,26,.5)' }}><Img src={`${SEQ}/pub/mini/${m.id}-${l % 2}.jpg`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>; })}</div>)}
     </div></div>
     <Mots texte="10 métiers." t={t} a={a + 0.5} b={T.prix - 0.3} y={720} corps={138} coul="#fff" s={{ textShadow: '0 6px 60px rgba(0,20,26,.9)' }} />
