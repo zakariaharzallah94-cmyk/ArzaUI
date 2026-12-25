@@ -5,11 +5,13 @@ Nombre d'entreprises : registre public (API recherche-entreprises, 24/12/2026), 
 
 | Ordre | Niche | Entreprises trouvées | Site à montrer | Pourquoi |
 |---|---|---|---|---|
-| 1 | Couvreurs et charpentiers | 411 + 228 | Couvreur | Un chantier vaut des milliers d'euros : un seul client de plus paie le site. Déjà contrôlés : beaucoup d'adresses web mortes. |
-| 2 | Menuisiers | 1 068 | Menuisier | Même logique, et des photos de chantiers déjà prêtes. |
-| 3 | Hôtels de montagne | 393 (2 006 hôtels en France) | Hôtel | Chaque réservation en direct évite la commission d'une plateforme. Appeler hors saison. |
-| 4 | Garages et carrosseries indépendants | 1 738 | Carrosserie | L'assuré choisit son réparateur : un site qui estime le choc sur photo ramène des dossiers sans passer par l'assureur. |
-| 5 | Restaurants | 3 892 | Restaurant | Le plus grand nombre, mais les plus sollicités et des marges plus faibles : à faire près de chez soi, en passant. |
+| 1 | Couvreurs et charpentiers | 411 + 228 | Lormeau | Un chantier vaut des milliers d'euros : un seul client de plus paie le site. Déjà contrôlés : beaucoup d'adresses web mortes. |
+| 2 | Menuisiers | 1 068 | Vauquelot | Même logique, et des photos de chantiers déjà prêtes. |
+| 3 | Hôtels de montagne | 393 (2 006 hôtels en France) | Altana | Chaque réservation en direct évite la commission d'une plateforme. Appeler hors saison. |
+| 4 | Garages et carrosseries indépendants | 1 738 | Lagrive | L'assuré choisit son réparateur : un site qui estime le choc sur photo ramène des dossiers sans passer par l'assureur. |
+| 5 | Restaurants | 3 892 | Quattro Piatti | Le plus grand nombre, mais les plus sollicités et des marges plus faibles : à faire près de chez soi, en passant. |
+
+Ajoutés le 25/12, sans comptage ni contrôle : piscinistes (Aiguevive ; sites déjà corrects dans l'échantillon regardé), lunetiers et opticiens indépendants (Cillard), maisons de couture (Roncière), chocolatiers (Vesprée), horlogers (Tierce). Ils servent surtout à montrer le niveau.
 
 L'ordre et les raisons sont un avis, pas une mesure. Contrôlé pour de vrai : environ 500 entreprises des niches 1 et 2, une trentaine d'adresses web mortes. Pas encore contrôlé : hôtels, garages, restaurants.
 

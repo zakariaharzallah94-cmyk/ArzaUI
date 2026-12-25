@@ -78,6 +78,14 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   « Les 6 étapes stoppent le client » → **une seule section bloquée par site (l'entrée)** ; le reste défile librement, les objets changent seuls ou au doigt (1 écran au lieu de 5,6).
 - Touches façon Dribbble, à petite dose : étiquettes d'interface flottantes autour du sujet qui racontent le service (place vide → remplie), lumière et inclinaison légère des cartes sous la souris, menu à repère glissant.
 
+## Quatrième modèle : dix sites d'un coup avec un moteur commun (25/12, « remplace ce que tu as déjà fait… très fluide… intuitif… que le client ne s'ennuie pas »)
+- `portfolio-sites/commun/` : `base.css` (en-tête, menu plein écran, barre du bas à deux gros boutons sur téléphone, section film collée) et `film.js` (lecture image par image, chapitres qu'on peut toucher, étiquettes qui suivent l'objet, `data-h="début fin"` = autre moment sur téléphone).
+- Un film = un seul mouvement continu de 0 à 160, une image rendue sur trois (55 images) → RIFE → 214 images → `film/h.mp4` ou `l.mp4` (≈ 3 Mo). Scène : `tools/films/<site>.py`, étalonnage et étiquettes : `tools/films/films.json`, montage : `tools/film10.py`.
+  Essais : 5 ou 6 images clés par format, regarder, corriger. Rythme mesuré : 12,5 s par image rendue, 5,5 min de montage par film. File de calcul qui reprend seule : `/home/user/pub3d/dix/file.sh`.
+- **Un seul film bloquant, un seul outil utile par site** (réserver, trouver son problème de toit, montrer la bosse, régler l'escalier, choisir la couleur, dessiner le bassin, essayer le verre) : c'est lui qu'on montre dans la pub.
+- Idées de films qui marchent : la matière en très gros plan, sans dire ce que c'est, puis on recule jusqu'à l'objet entier (tissage → cape, copeau → escalier, jaune d'œuf → assiette).
+- Contrôle avec le vrai film en 390×844, 360×640, 768×1024 et 1440×900 : titres par-dessus l'objet et étiquettes hors cadre ne se voient qu'à ce moment-là (`tools/essai10.cjs`, `tools/coup.cjs`).
+
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
 - Formulaire ou schéma : tout cocher, puis vérifier de 320 à 1440 px, surtout entre 1021 et 1279 (`minmax(0,1fr)`, jamais `1fr` seul).

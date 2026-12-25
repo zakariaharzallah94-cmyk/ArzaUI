@@ -1,4 +1,13 @@
-# Photos (licence Unsplash, usage commercial permis)
+# Les 10 sites (25/12)
+Huit entreprises inventées + Vesprée et Tierce. Numéros pris dans les plages réservées à la fiction. Chaque film est modelé et calculé dans Blender (`tools/films/<site>.py`),
+images intermédiaires RIFE 4.9 (MIT), lu image par image (`commun/film.js`). Photos fixes Unsplash : mêmes auteurs que les anciennes versions, listés plus bas.
+- **Quattro Piatti** (restaurant), **Lormeau** (toiture), **Altana** (hôtel ; relief réel IGN RGE ALTI, Licence ouverte 2.0), **Lagrive** (carrosserie ; voiture CarConcept, Khronos Group d'après Unity Fan, **CC BY 4.0**, crédit en pied de page),
+  **Vauquelot** (menuiserie), **Roncière** (couture ; tissu simulé), **Aiguevive** (piscines), **Cillard** (lunettes).
+- Matières et ciels Poly Haven (CC0) : aerial_grass_rock, caban, concrete_floor_02, leafy_grass, marble_01, oak_veneer_01, rock_wall_10, rough_linen, slate_floor_03, walnut_veneer, white_maple_veneer ;
+  belfast_sunset, industrial_sunset, kloofendal_43d_clear, kloofendal_overcast, kloppenheim_07, qwantani_dawn (puresky).
+- Pub « Devine le métier » (`../pub-dix/`) : bruitages wyzowl/sfx-kit et constructive-io/media-engine-library-foley (CC0), Kenney (CC0).
+
+# Versions d'avant : photos (licence Unsplash, usage commercial permis)
 ## restaurant
 Aleksandra Tanasiienko (0y6eMd8vevA), Natalia Y. (ljVSRqHCP2U), Danijela Prijovic (qits91IZv1o), Rodrigo Lezcano (iZQPLaerwos),
 Jorge Zapata (4nXkhLCrkLo), takahiro taguchi (8l_RuuZrOyY), Anima Visual (RAw5_TwkaBI), Jahanzeb Ahsan (nMwm6JeNxTI), Victoria Aleksandrova (XKzfIg-LVcU)
