@@ -3,12 +3,12 @@
 import sys, os, json, glob, base64, struct, subprocess, time
 import numpy as np, cv2
 NOM, FMT, R, SITE = sys.argv[1:5]; QUOI = sys.argv[5] if len(sys.argv) > 5 else 'tout'; ICI = os.path.dirname(os.path.abspath(__file__)); C = json.load(open(f'{ICI}/films/films.json')).get(NOM, {}); D = f'{R}/flu-{FMT}'; os.makedirs(D, exist_ok=True); GOP = 6
-N = sorted(int(os.path.basename(p)[len(FMT) + 1:-5]) for p in glob.glob(f'{R}/{FMT}_????.webp')); FIN = N[-1]; PAS = float(C.get('pas', .75)); COUPES = C.get('coupes', []); memo = {}
+N = sorted({float(os.path.basename(p)[len(FMT) + 1:-5]): p for p in glob.glob(f'{R}/{FMT}_????.webp') + glob.glob(f'{R}/{FMT}_????.??.webp')}.items()); FICH = dict(N); N = [n for n, _ in N]; FIN = N[-1]; PAS = float(C.get('pas', .75)); COUPES = C.get('coupes', []); memo = {}
 def ss(a, b, x): u = min(1, max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u)
 def brute(n):
     if n not in memo:
         for k in sorted(memo)[:-5]: del memo[k]
-        memo[n] = cv2.imread(f'{R}/{FMT}_{n:04d}.webp').astype(np.float32) / 255
+        memo[n] = cv2.imread(FICH[n]).astype(np.float32) / 255
     return memo[n]
 def lis(x):
     a = max((n for n in N if n <= x + 1e-6), default=N[0]); b = min((n for n in N if n >= x - 1e-6), default=N[-1])

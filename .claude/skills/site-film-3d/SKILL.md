@@ -93,6 +93,9 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   étiquettes de chapitres en `flex:1 1 auto` ; « regardez là » = montrer du doigt (cercle `data-rep`). Aplat de matière vide = y poser le geste du métier : tracé de patron à la craie (`tools/craie.py`, dessiné sur les images intermédiaires, sans refaire la 3D).
 - Image refaite après coup : supprimer les `flu-*` voisines avant `film10.py` (il garde celles qui existent). Pièce sortie toute noire malgré sa matière : `tools/broche.py` la repeint.
 - Pub filmée dans ces pages : flou de mouvement calculé une fois par image vidéo (`pub-dix/flou.py`, flux optique) au lieu de sous-images du film ; trous carrés pendant une transition = le navigateur saute les zones cachées, `opacity:.999` sur chaque plan ;
+- **Où l'interpolation bave** (objets nombreux qui volent, découpe, rideau, zoom rapide) : comparer la netteté de l'image interpolée à celle de ses deux voisines rendues, par zones de 60 px ; au-delà de 35 % de perte, calculer de vraies images 3D
+  à ces positions (`tools/vraies-images.sh <site> 114-141:0.75 7`, ~11 s chacune ; `atelier.py` et `film10.py` acceptent les positions à virgule). Ardoises du couvreur : de la bouillie avant, nettes après.
+- Texte qui file dans une pub : jamais de copies empilées (« code-barres »). Flouter chaque sous-image de l'écart jusqu'à la suivante (`Glisse` dans `pub-dix/src/Film.tsx`) : 16 sous-images suffisent alors.
   bruitages = vrais enregistrements CC0 (BigSoundBank, Kenney, foley sur GitHub), un son par geste visible, presque aucun « whoosh ».
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)

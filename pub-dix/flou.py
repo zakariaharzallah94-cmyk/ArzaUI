@@ -23,7 +23,8 @@ def monde(nom, lux, K):
         a, b = [cv2.cvtColor(cv2.resize(img(q), (360, 640), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for q in (j, j + 1)]; f, g = dis.calc(a, b, None), dis.calc(b, a, None)
         x, y = np.meshgrid(np.arange(360, dtype=np.float32), np.arange(640, dtype=np.float32)); w = cv2.remap(b, x + f[..., 0], y + f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         if np.abs(w.astype(float) - a).mean() > .85 * np.abs(b.astype(float) - a).mean(): f, g = f * 0, g * 0  # fondu entre deux plans : pas de flux
-        return [cv2.resize(cv2.GaussianBlur(q, (0, 0), 1.2), (1080, 1920)) * 3 for q in (f, g)] + [float(np.percentile(np.hypot(f[..., 0], f[..., 1]), 95)) * 3]
+        lisse = 14 if nom == 'lormeau' and j * .75 < 14 else 1.2  # toit mouillé vu de près : mouvement de caméra seul, sinon les gouttes déforment les ardoises
+        return [cv2.resize(cv2.GaussianBlur(q, (0, 0), lisse), (1080, 1920)) * 3 for q in (f, g)] + [float(np.percentile(np.hypot(f[..., 0], f[..., 1]), 95)) * 3]
     i = [m[0] for m in M].index(nom); a, p = T['a_' + nom], T['t_' + nom]; fa = lambda t: min(der, max(0, temps(K, t - a) / (2 if lux else .75))); tot = 0
     for n in range(int((a - AV[i]) * 60) - 1, int((p + .52) * 60) + 2):
         if n < 0: continue
@@ -31,6 +32,7 @@ def monde(nom, lux, K):
         for q in range(N):
             x = fa(t0 + (t1 - t0) * (q + .5) / N); j = min(der - 1, int(x)); u = x - j
             if u < .02: S += img(j); continue
+            if nom == 'lormeau' and 100 <= x * .75 <= 141: S += img(j + (u > .5)); continue  # ardoises qui volent : images 3D telles quelles
             if u > .98: S += img(j + 1); continue
             f, g, _ = flux(j); S += (1 - u) * warp(img(j), -(1 - u) * u * f + u * u * g).astype(np.float32) + u * warp(img(j + 1), (1 - u) ** 2 * f - u * (1 - u) * g)
         cv2.imwrite(f'{O}/{n:04d}.jpg', np.clip(S / N + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 91]); tot += N

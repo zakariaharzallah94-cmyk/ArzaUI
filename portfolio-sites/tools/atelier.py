@@ -186,8 +186,9 @@ def rendu(image, photos=None):
         return
     for seg in K['images'].split(','):
         bornes, _, pas = seg.partition(':'); a, _, z = bornes.partition('-')
-        for n in range(int(a), int(z or a) + 1, int(pas or 1)):
-            p = f'{OUT}/{FMT}_{n:04d}.webp'
+        pas = float(pas or 1); a = float(a); z = float(z or a)  # positions intermédiaires possibles (114-141:0.75) : haut_0114.75.webp
+        for n in [a + k * pas for k in range(int((z - a) / pas + 1e-6) + 1)]:
+            n = int(n) if n == int(n) else n; p = f'{OUT}/{FMT}_{n:04d}.webp' if n == int(n) else f'{OUT}/{FMT}_{n:07.2f}.webp'
             if os.path.exists(p) and K.get('refaire') != '1': continue
             t = time.time(); image(n); r.filepath = p + '.tmp.webp'; bpy.ops.render.render(write_still=True); os.replace(p + '.tmp.webp', p); print('IMAGE', FMT, n, round(time.time() - t, 1), 's', flush=True)
     if PROJ: q = f'{OUT}/reperes-{FMT}.json'; o = json.load(open(q)) if os.path.exists(q) else {}; [o.setdefault(k, {}).update({str(a): [b, c] for a, b, c in v}) for k, v in PROJ.items()]; json.dump(o, open(q, 'w'))
