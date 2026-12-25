@@ -23,6 +23,7 @@ header .bt{min-height:48px;padding:0 20px;font-size:18px}
 #film{--ecrans:4.4}
 .ch{left:var(--m);top:clamp(104px,15vh,170px);width:min(620px,44vw)}
 .ch h1{font-size:clamp(64px,8.2vw,150px)}.ch h2{font-size:clamp(46px,5.4vw,100px)}
+@media(min-width:900px){.ch:not(#c0){background:#f3f6f8;padding:26px 30px 28px;border-radius:3px;width:min(520px,40vw)}.ch:not(#c0) h2{font-size:clamp(44px,4.4vw,80px)}}
 .ch p{margin-top:18px;max-width:32ch;font-size:clamp(18px,1.45vw,23px)}.ch .bt{margin-top:26px}
 .pas{left:var(--m);bottom:calc(100lvh - 100svh + 28px);width:min(560px,44vw);gap:8px;color:#fff;background:var(--e);padding:10px 14px 2px;border-radius:3px}
 .pas button{font-weight:600;font-size:16px;padding-top:6px}
@@ -83,8 +84,9 @@ footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}fo
 <section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un toit d’ardoise s’ouvre couche par couche, puis se referme">
  <div class="scene"><canvas aria-hidden="true"></canvas>
   <div class="ch" id="c0" data-de="0" data-a="24" data-h="0 7"><h1>Il pleut. Pas chez vous.</h1><p>Lormeau, couvreur à Angers. Fuites, ardoises envolées, toits complets.</p><a class="bt" href="#aide">Dites-nous ce qui se passe</a></div>
+  <div class="ch" id="c4" data-de="26" data-a="39" data-h="11 37"><h2>Là-haut, 4&nbsp;000&nbsp;ardoises.</h2><p>Il suffit qu’une seule glisse pour que le plafond le raconte.</p></div>
   <div class="ch" id="c1" data-de="42" data-a="98" data-h="57 98"><h2>Ce que vous payez vraiment.</h2><p>Cinq couches. L’ardoise se voit, le reste vous garde au sec et au chaud.</p></div>
-  <div class="ch" id="c2" data-de="106" data-a="140"><h2>Reposées une à une.</h2><p>Chaque ardoise est tenue par son crochet d’inox. Pas de colle, jamais.</p></div>
+  <div class="ch" id="c2" data-de="106" data-a="140"><h2>Reposées une à une.</h2><p>Un crochet d’inox par ardoise. Dans trente ans, on pourra en changer une seule.</p></div>
   <div class="ch" data-de="146" data-a="161"><h2>Et vous n’y pensez plus.</h2><p>Travaux garantis dix ans, par écrit.</p><a class="bt" href="#rappel">Être rappelé</a></div>
   <div class="rep" data-rep="ardoise" data-de="58" data-a="97"><span>Ardoise</span></div>
   <div class="rep" data-rep="liteaux" data-de="60" data-a="97"><span>Liteaux</span></div>

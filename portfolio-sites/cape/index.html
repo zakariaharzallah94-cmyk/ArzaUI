@@ -15,7 +15,7 @@
 h1,h2,h3{font-weight:300;line-height:1;letter-spacing:-.035em}
 header{color:#fff}header.clair{background:var(--f);color:var(--e)}
 .logo{font:400 30px/1 var(--ti);letter-spacing:-.03em;padding:12px 0 4px}
-header nav a{font-size:17px}
+@media(min-width:900px){header nav a{font-size:17px}}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:3px 32px 0;font:500 18px/1 var(--ti);letter-spacing:-.01em;text-decoration:none;background:var(--e);color:#fff;border-radius:50%/50%;border-radius:28px;transition:background-color .3s,color .3s}
 @media(hover:hover){.bt:hover{background:var(--a)}}.bt.c{background:#fff;color:var(--a)}@media(hover:hover){.bt.c:hover{background:#ffd9ec}}
 header:not(.clair) .bt{background:#fff;color:var(--a)}header .bt{min-height:48px;padding:3px 26px 0;font-size:17px}
@@ -64,6 +64,7 @@ footer{background:var(--e);color:#d8c3cd;padding:40px var(--m);font-size:16px}fo
  .ro{grid-template-columns:104px 1fr}.pr .bt{width:100%}
  #venir{grid-template-columns:minmax(0,1fr)}#tissu div{padding-top:30vh}
 }
+@media(max-width:899px){.scene::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:calc(150px + env(safe-area-inset-bottom));background:var(--f);opacity:calc(1 - var(--ombre,1));transition:opacity .3s;pointer-events:none}}
 @media(max-width:899px) and (max-height:700px){.scene>canvas{transform:translateY(-8%)}.ch h1{font-size:52px}.ch h2{font-size:42px}.ch p{font-size:16px;margin-top:8px}.pl{padding:16px var(--m) 66px}}
 </style>
 </head>
@@ -97,7 +98,7 @@ footer{background:var(--e);color:#d8c3cd;padding:40px var(--m);font-size:16px}fo
 <section id="tissu"><img src="img/tissage.webp" alt="Le tissu vu de tout près, fil par fil" loading="lazy" width="1280" height="720"><div><h2>De la laine, tissée&nbsp;serré.</h2><p>Assez lourde pour tomber droit, assez fine pour un soir de mai. Elle vient d’un tisseur à trente minutes de l’atelier, et la pluie glisse dessus.</p></div></section>
 
 <section id="venir">
- <div><h2>Poussez la porte.</h2><p>Une heure, un thé, une cape de chaque couleur sur les épaules. Vous repartez avec une idée, pas avec une facture.</p><p>18, rue Burdeau, Lyon 1<sup>er</sup><br>du mardi au samedi, de 10 h à 19 h<br><a href="tel:+33465711806">04&nbsp;65&nbsp;71&nbsp;18&nbsp;06</a></p></div>
+ <div><h2>Poussez la porte.</h2><p>Une heure, un thé, une cape de chaque couleur sur les épaules. Vous repartez avec un bout de laine dans la poche, et vous y pensez tranquillement.</p><p>18, rue Burdeau, Lyon 1<sup>er</sup><br>du mardi au samedi, de 10 h à 19 h<br><a href="tel:+33465711806">04&nbsp;65&nbsp;71&nbsp;18&nbsp;06</a></p></div>
  <form data-ok=""><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Téléphone ou e-mail<input name="joindre" required></label><label>Plutôt<select name="quand"><option>mardi matin</option><option>mercredi après-midi</option><option selected>samedi matin</option><option>samedi après-midi</option></select></label><button class="bt" type="submit">Demander ce rendez-vous</button></form>
 </section>
 </main>
@@ -111,7 +112,7 @@ v.innerHTML=C.map((c,i)=>`<img src="img/${c[0]}.webp" alt="Cape ${c[2].toLowerCa
 co.innerHTML=C.map(c=>`<button type="button" style="--c:${c[1]}" aria-label="${c[2]}"></button>`).join('');let k=0;
 const coul=i=>{k=i;$$('button',co).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$$('img',v).forEach((b,j)=>{b.classList.toggle('la',j===i);b.setAttribute('aria-hidden',j!==i)});$('.nomc').textContent=`${C[i][2]}, ${C[i][3]}`};$$('button',co).forEach((b,i)=>b.onclick=()=>coul(i));coul(0);
 const S=$('.ro svg');function dit(){const h=+t.value,r=Math.round(h*.585),q=r/112*62;$('#vt').textContent=(h/100).toFixed(2).replace('.',',')+' m';$('#dt').textContent=`On trace un cercle de ${r} cm de rayon. Il vous arrivera juste sous le genou.`;S.innerHTML=`<circle cx="66" cy="66" r="${q.toFixed(1)}" fill="#b00a66"/><circle cx="66" cy="66" r="6" fill="#e9e2d8"/><path d="M66 72V${(66+q).toFixed(1)}" stroke="#e9e2d8" stroke-width="1.6"/>`}t.oninput=dit;dit();
-f.message=()=>`Merci ${f.nom.value}. ${f.quand.value[0].toUpperCase()+f.quand.value.slice(1)}, on sort la ${C[k][2].toLowerCase()}. (Démonstration : rien n’est envoyé.)`}
+f.message=()=>`Merci ${f.nom.value}. ${f.quand.value[0].toUpperCase()+f.quand.value.slice(1)}, on sort la cape ${C[k][2].toLowerCase()}. (Démonstration : rien n’est envoyé.)`}
 </script>
 </body>
 </html>

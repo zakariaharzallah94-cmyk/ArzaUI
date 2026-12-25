@@ -51,6 +51,7 @@ header .bt{min-height:46px;padding:0 22px;font-size:16px}header.clair .bt.o{back
 #c0{bottom:auto;top:calc(50svh + 14px);transform:translateY(-50%)}
 /* la courbe de tempérage */
 .jauge{position:absolute;right:var(--m);bottom:calc(100lvh - 100svh + clamp(30px,6.6vh,70px));width:clamp(210px,19vw,300px);text-align:right;transition:opacity .5s}
+.jauge span{display:block;margin-bottom:7px;font-size:17px;line-height:1.2;text-shadow:0 1px 14px rgba(11,5,3,.8)}
 .jauge output{display:block;font-weight:500;font-size:clamp(32px,2.9vw,48px);letter-spacing:-.01em;line-height:1;text-shadow:0 1px 20px rgba(11,5,3,.8)}
 .jauge b{display:inline-block;width:.56em;text-align:center;font-weight:inherit}
 .jauge svg{width:100%;height:auto;margin-top:12px;overflow:visible}
@@ -134,7 +135,7 @@ footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08
   <div class="ch" data-f="209,999"><h2><span class="li"><span>Et voilà</span></span><span class="li"><span>une vesprée.</span></span></h2><p>En vieux français, c’est la fin de la journée. L’heure d’en manger une.</p></div>
   <div class="pas"><button type="button" data-va="0" data-vers="40"><i></i>Fondre</button><button type="button" data-va="56" data-vers="76"><i></i>Tourner</button><button type="button" data-va="98" data-vers="122"><i></i>Praliné</button><button type="button" data-va="145" data-vers="176"><i></i>Enrober</button><button type="button" data-va="200" data-vers="231"><i></i>Goûter</button></div>
   <div class="et ht" data-k="or_" style="--h:44px"><span>Feuille <br>d’or</span></div><div class="et bs" data-k="noisette" data-c="d" style="--h:104px"><span>Noisette <br>entière</span></div><div class="et ht" data-k="praline" data-c="g" style="--h:56px"><span>Praliné <br>maison</span></div><div class="et bs" data-k="coque" data-c="g" style="--h:86px"><span>Chocolat <br>noir 70 %</span></div>
-  <div class="jauge" aria-hidden="true"><output>45,0 °C</output><svg viewBox="0 0 300 74"><path id="j0" fill="none" stroke="rgba(251,243,228,.28)" stroke-width="2"/><path id="j1" fill="none" stroke="#efb758" stroke-width="3.500" stroke-linecap="round"/><circle id="j2" r="6.500" fill="#fbf3e4"/></svg></div>
+  <div class="jauge" aria-hidden="true"><span>Dans la cuve</span><output>45,0 °C</output><svg viewBox="0 0 300 74"><path id="j0" fill="none" stroke="rgba(251,243,228,.28)" stroke-width="2"/><path id="j1" fill="none" stroke="#efb758" stroke-width="3.500" stroke-linecap="round"/><circle id="j2" r="6.500" fill="#fbf3e4"/></svg></div>
  </div>
 </section>
 

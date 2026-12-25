@@ -163,6 +163,7 @@ def courbe(x, y):  # interpolation monotone (Fritsch-Carlson) : aucune oscillati
         t = min(max(t, x[0]), x[-1]); i = min(len(x) - 2, max(0, int(np.searchsorted(x, t, 'right')) - 1)); u = (t - x[i]) / h[i, 0]; H = h[i]; r = (1 + 2 * u) * (1 - u) ** 2 * y[i] + u * (1 - u) ** 2 * H * m[i] + u * u * (3 - 2 * u) * y[i + 1] + u * u * (u - 1) * H * m[i + 1]; return float(r[0]) if len(r) == 1 else r
     return f
 def camera(cles):  # (image, position, cible, focale, [mise au point, ouverture, roulis])
+    if len(cles[0]) > 4 and any(c[4] for c in cles): cles = [(*c[:4], c[4] or (Vector(c[2]) - Vector(c[1])).length, *c[5:]) for c in cles]
     X = [c[0] for c in cles]; p = courbe(X, [c[1] for c in cles]); t = courbe(X, [c[2] for c in cles]); l = courbe(X, [math.log(c[3]) for c in cles]); foc = len(cles[0]) > 4; CA.dof.use_dof = foc
     if foc: d = courbe(X, [c[4] for c in cles]); o = courbe(X, [math.log(c[5]) for c in cles]); ro = courbe(X, [c[6] if len(c) > 6 else 0 for c in cles])
     def f(n):

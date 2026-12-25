@@ -85,6 +85,10 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - **Un seul film bloquant, un seul outil utile par site** (réserver, trouver son problème de toit, montrer la bosse, régler l'escalier, choisir la couleur, dessiner le bassin, essayer le verre) : c'est lui qu'on montre dans la pub.
 - Idées de films qui marchent : la matière en très gros plan, sans dire ce que c'est, puis on recule jusqu'à l'objet entier (tissage → cape, copeau → escalier, jaune d'œuf → assiette).
 - Contrôle avec le vrai film en 390×844, 360×640, 768×1024 et 1440×900 : titres par-dessus l'objet et étiquettes hors cadre ne se voient qu'à ce moment-là (`tools/essai10.cjs`, `tools/coup.cjs`).
+- Pièges trouvés sur ces films : `use_persistent_data` fait perdre la matière d'un tissu animé (images noires : `noir.py`) ; mise au point à 0 à une clé et réglée à une autre = image toute floue entre les deux ;
+  arrêt au milieu d'un fondu = image rayée (`coupes` dans le json, le film se cale sur une image nette) ; sur téléphone, remonter le film (`.scene>canvas{transform:translateY(-12%)}`) pour que le texte ne cache pas l'objet.
+- **Relecteur (25/12, 7/10)** : jamais plus de 400 px de défilement sans texte sur téléphone ; un texte sombre posé sur l'image reçoit un cartouche ou un voile ; la tournure « X, pas Y » une fois par site au plus,
+  et jamais la même formule sur deux sites ; relire les phrases fabriquées par le code (« on sort la sapin ») avec toutes les valeurs possibles ; jours fériés à retirer des dates proposées.
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
