@@ -62,4 +62,5 @@ def image(n):
     e = ss(65, 81, n); EXT.location = (0, 0, 2.35); W = EXV + 0.; W[..., 0] += 8.5 * e ** 1.2; W[..., 2] += e * (.35 + .16 * np.sin(EXV[..., 0] * 3.1 - e * 5) + .08 * np.sin(EXV[..., 1] * 4 + e * 4)); bouge(EXT, W); EXT.hide_render = n > 80
     er = ss(68, 80, n); ROND.location = (.0, 0, 2.352 + .5 * er - 3 * er ** 3); ROND.rotation_euler = (1.8 * er, .9 * er, 0); ROND.hide_render = n > 78
     t = max(0, (n - 77) * 1.9); i = min(len(SI) - 1.001, t); j = int(i); W = SI[j] * (1 - i + j) + SI[j + 1] * (i - j); bouge(CAPE, W); c = W[:NA].mean(0); COLO.location = (0, 0, c[2] + .004); COLO.hide_render = n < 80; k = ss(78, 84, n); COLO.scale = (1, 1, max(.02, k)); AGR.location = (0, -.094, c[2] + .012); [setattr(q, 'hide_render', n < 104) for q in AGR.children]; AGR.scale = (max(.01, ss(104, 112, n)),) * 3; CAM2(n)
+r.use_persistent_data = False  # sinon la cape sort noire après l'image 78 quand tout le film est calculé d'une traite
 rendu(image)
