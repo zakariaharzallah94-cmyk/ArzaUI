@@ -52,3 +52,9 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - **Le client hésite : ajouter, ne pas baisser le prix.** Question à poser : « Qu'est-ce qui vous ferait dire oui aujourd'hui ? » Cadeau proposé : un an d'articles. À faire à raison d'un article utile par mois, relu par le client :
   40 à 60 articles générés d'un coup sont ce que Google sanctionne (contenu produit en masse).
 - **Ne jamais promettre la première place sur Google.** Promettre ce qu'on contrôle : titre et description par page, ville et métier dans les titres, fiche Google Business, vitesse, données structurées, site sur mobile.
+
+## Note 100/100 et référencement (25/12, vidéo TikTok envoyée : PageSpeed Insights + plugin « Claude SEO »)
+- `bash tools/audit-site/audit.sh <adresse>` donne la même note que PageSpeed et la liste exacte des erreurs ; corriger, relancer. À faire avant de livrer chaque site. La vitesse (`perf`) ne se mesure que machine au repos.
+- Ce que la note ne voit pas et qui compte : `robots.txt` (« /app » bloque aussi « /apple-icon.png » : écrire `/app$` et `/app/`), plan du site, données structurées (métier, adresse, horaires ou offres, questions), titre qui dit le métier et la ville.
+- Une note de 100 en référencement veut dire « rien ne bloque Google », pas « premier sur Google » : ne jamais le promettre à un client. Argument de vente honnête : « votre site passe le contrôle de Google à 100/100 ».
+- Plugin de la vidéo : AgriciDaniel/claude-seo (MIT, 30 skills et 20 agents), pas installé : trop gourmand en tokens, et nos skills `seo` et l'agent `seo-specialist` couvrent le besoin.
