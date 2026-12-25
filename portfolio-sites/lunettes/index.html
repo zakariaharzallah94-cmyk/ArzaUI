@@ -32,7 +32,7 @@ header .bt{min-height:48px;padding:0 24px;font-size:17px;border-radius:12px 12px
 #net>p{padding:0 var(--m);max-width:40em;font-size:19px}
 .flou{position:relative;margin-top:clamp(18px,2.4vw,40px);touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .flou div{padding:clamp(24px,3vw,50px) var(--m);font:500 clamp(40px,7.6vw,132px)/1.08 var(--ti);letter-spacing:-.045em}
-@media(min-width:900px){#c0::before{content:"";position:absolute;z-index:-1;inset:-100vh -34vw -60vh -20vw;background:linear-gradient(90deg,#cbc5de 46%,rgba(203,197,222,.82) 62%,rgba(203,197,222,0) 92%);pointer-events:none}}
+@media(min-width:900px){.pas{z-index:3}#c0{z-index:2}#c0::before{content:"";position:absolute;z-index:-1;inset:-100vh -34vw -60vh -20vw;background:linear-gradient(90deg,#cbc5de 46%,rgba(203,197,222,.82) 62%,rgba(203,197,222,0) 92%);pointer-events:none}}
 .flou .b{filter:blur(clamp(7px,.75vw,13px));opacity:.62}.flou .n{position:absolute;inset:0;background:#3a2c5c;clip-path:circle(var(--r) at var(--x) var(--y));color:var(--miel)}
 .flou{--r:clamp(74px,9.6vw,150px);--x:30%;--y:50%}
 .flou::after{content:"";position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:clamp(9px,1vw,15px) solid #c96a17;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.4);pointer-events:none}
@@ -80,9 +80,9 @@ footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}fo
 <main>
 <section id="film" data-fxh=".5" data-fxl=".5" aria-label="Une paire de lunettes est découpée dans une plaque d’acétate, puis montée pièce par pièce">
  <div class="scene"><canvas aria-hidden="true"></canvas>
-  <div class="ch" data-de="0" data-a="26"><h1>Vos lunettes sont là-dedans.</h1><p>Cillard, lunetier à Oyonnax. On les découpe dans la plaque, une par une.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
+  <div class="ch" id="c0" data-de="0" data-a="26"><h1>Vos lunettes sont <span style="white-space:nowrap">là-dedans.</span></h1><p>Cillard, lunetier à Oyonnax. On les découpe dans la plaque, une par une.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
   <div class="ch" data-de="56" data-a="86"><h2>Neuf pièces, trois&nbsp;réglages.</h2><p>Tout se démonte. Une branche cassée se change, on ne rachète pas la paire.</p></div>
-  <div class="ch" data-de="112" data-a="161"><h2>Et on n’y pense plus.</h2><p>Vingt-huit grammes. Vous les chercherez alors qu’elles sont sur votre nez.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
+  <div class="ch" data-de="112" data-a="161"><h2>Et on oublie qu’on les porte.</h2><p>Vingt-huit grammes. Vous les chercherez alors qu’elles sont sur votre nez.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
   <div class="rep" data-rep="face" data-de="62" data-a="86"><span>La face</span></div><div class="rep" data-rep="verre" data-de="62" data-a="86"><span>Le verre</span></div><div class="rep" data-rep="branche" data-de="62" data-a="86"><span>La branche</span></div>
   <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>La plaque</button><button type="button" data-va="44" data-vers="74"><i></i>Les pièces</button><button type="button" data-va="100" data-vers="160"><i></i>La paire</button></div>
  </div>
