@@ -120,4 +120,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Un petit outil vrai par métier, dessiné dans le style du site : cuve à régler, fournée au vrai compte à rebours, huit tabliers ; couronne à remonter (heure d'arrêt réelle), pied à coulisse, cadran de 60 numéros ;
   ardoises qu'on retire (le prix suit) puis « Reposer », semaine de chantier où l'on met la pluie. Jamais de carte de statistiques inventées.
 - Contrôle : `tools/cartes-direct.cjs` filme une vraie page image par image pour les vignettes du portfolio. Un SVG dans une grille CSS sans hauteur fixe déborde : `position:absolute;inset:0;margin:auto`.
+- Relecteur (25/12, 8/10) : pendant une animation plein écran, bloquer molette, doigt et flèches, puis revenir en haut ; cacher les boutons dès que « Passer » arrive ; film introuvable → `lache()` après 5 s
+  (image de fin `film/{h,l}-fin.webp` ou première image, textes et page continuent). Essai : couper `film/*.mp4|json` dans Playwright. Vignette d'une rafale : finir sur 2 s d'image calme.
+- Film qui finit au milieu de l'écran alors que le texte arrive à gauche : reculer l'image vers la droite dans le moteur (`pose()`, bords fondus dans le fond) plutôt que de recalculer sous Blender.
 - Lancer `tools/chocolat-film.py` réécrit `film/l.json` sans la vidéo : la page n'a plus de film tant que `tools/fluide.py … video` n'a pas fini.

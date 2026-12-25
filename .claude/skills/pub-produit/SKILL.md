@@ -36,3 +36,6 @@ Exemple complet : `references/organiseur-auto.md`.
 - Ordre fixe des plans dans `rendre`. Un essai par plan au **début et à la fin** avant le rendu long : macro à f/14 (sinon floue), packshot sans toucher les bords.
 - Ombres trop noires : `OMBRES` (courbe ffmpeg) évite un nouveau rendu. Contrôle : `COMPO=PubHabitacle node stills.mjs`.
 - L'habitacle sert aussi à d'autres pubs : `scene.py --jour --ciel konigsallee.hdr --plans <fichier>` (voir `pub-devis/scene3d/plans-camion.py`).
+
+## Accroche (vidéo TikTok envoyée par l'utilisateur le 25/12, sur la taille du marché)
+- Ouvrir large (un problème que tout le monde reconnaît), puis resserrer sur le métier visé : la première phrase ne doit pas nommer la niche, sinon la vidéo n'est montrée qu'à elle.
