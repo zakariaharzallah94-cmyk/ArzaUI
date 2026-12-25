@@ -107,6 +107,8 @@ footer{background:var(--papier);padding:30px var(--m) calc(34px + env(safe-area-
 .num{touch-action:none;cursor:pointer}.num svg{position:absolute;inset:0;margin:auto;height:93%;width:auto;overflow:visible}.num text{font-family:Federo,sans-serif;fill:var(--encre)}
 @media(max-width:1100px){.eg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eg>div:first-child{grid-column:1/-1}}@media(max-width:700px){.eg{grid-template-columns:minmax(0,1fr)}.eg .o{height:min(76vw,330px)}.eg p,.eg output{min-height:0}}
 .panne .et{display:none}
+header.film.fond::before{opacity:1!important}
+@media(max-height:740px) and (min-width:900px) and (min-aspect-ratio:4/5){#c4{left:auto!important;right:var(--m);bottom:calc(100lvh - 100svh + 24px)!important;width:auto!important;max-width:none;margin:0;transform:none!important;text-align:right}#c4 h2{font-size:clamp(28px,5.6vh,40px)}#c4 p{margin-top:4px}}
 </style>
 <link rel="stylesheet" href="../commun/nav.css">
 <style>:root{--fm:#141a29;--em:var(--papier);--tim:Federo,Optima,sans-serif}.pas{width:min(560px,46vw)}.pas button{font:400 17px/1.2 Federo,sans-serif}.pas{background:var(--papier);padding:12px 18px 0}body.finfilm header.film::before{opacity:0}.ch{bottom:calc(100lvh - 100svh + clamp(88px,12vh,126px))}#c0{bottom:auto}header.film nav{opacity:1;visibility:visible}header.film::before{opacity:1}.barre a{font:400 18px/1 Federo,sans-serif;background:var(--papier);color:var(--encre)}.barre a+a{background:#17307d;color:#fff}
@@ -180,21 +182,24 @@ function prevoit(){if(!V||SV||!recu)return;if(!D||D.state==='closed')ouvre();con
  let q=0;for(const k of L){if(grp.has(k)||D.decodeQueueSize>G)continue;const fin=Math.min(n,(k+1)*G);if(O[fin]>recu)continue;grp.set(k,1);for(let i=k*G;i<fin;i++)D.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i*1e3,duration:1e3,data:buf.subarray(O[i],O[i+1])}));q=1}
  if(q)D.flush().catch(()=>{})}
 const limite=()=>{if(panne)return FIN;if(!V)return 0;if(recu>=V.taille||SV)return FIN;let k=0;while(k<O.length-1&&O[Math.min(O.length-1,k+V.gop)]<=recu)k+=V.gop;return Math.max(0,(k-1)*V.pas)};
-function pose(b,a){const r=V?V.l/V.h:b.width/b.height,s=W/H;let w,h;if(s>r){w=W;h=W/r}else{h=H;w=H*r}cx.globalAlpha=a;cadre=[(W-w)*fx(),(H-h)/2,w,h];cx.drawImage(b,...cadre)}
+/* vue éclatée sur un écran bas : on descend l'image de ce que le menu cache déjà, pour que les étiquettes du haut restent lisibles */
+function descend(h){if(portrait()||cur<185)return 0;const e=H/cv.clientHeight,m=cotes.men;return Math.max(0,Math.min(m,m+66-((H-h)/2+.214*h)/e))*e*doux(185,198,cur)}
+function pose(b,a){const r=V?V.l/V.h:b.width/b.height,s=W/H;let w,h;if(s>r){w=W;h=W/r}else{h=H;w=H*r}cx.globalAlpha=a;cadre=[(W-w)*fx(),(H-h)/2+descend(h),w,h];cx.drawImage(b,...cadre)}
 function dessine(){if(SV){if(SV.readyState>1)pose(SV,1);return}if(!V||!img.size){if(affiche&&(panne||cur<1))pose(affiche,1);return}const x=cur/V.pas,a=Math.floor(x+.001),u=x-a;if(img.has(a)){pose(img.get(a),1);if(u>.04&&img.has(a+1))pose(img.get(a+1),u)}else{let m=-1,d=1e9;for(const i of img.keys()){const e=Math.abs(i-x);if(e<d){d=e;m=i}}pose(img.get(m),1)}cx.globalAlpha=1}
 function deplace(){if(!SV||!V||SV.seeking||SV.readyState<1)return;const q=(Math.round(cur/V.pas)+.5)/60;if(Math.abs(SV.currentTime-q)>.009)SV.currentTime=q}
 /* la page défile, le film suit en deux temps : ni à-coup au départ, ni à l'arrêt */
-function avance(t,dt){const c=born((scrollY-cotes.film)/(cotes.long||1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(c/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
+function avance(t,dt){const c=born((scrollY-cotes.film)/(cotes.long||1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?(c>101&&c<104?(c<103?101:104):Math.round(c/V.pas)*V.pas):c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
 const cotes={film:0,long:1};
-function mesure(){const y=scrollY,p=e=>{const r=e.getBoundingClientRect();return[r.top+y,r.height]};[cotes.film]=p(film);cotes.long=film.offsetHeight-scene.offsetHeight;cotes.vh=innerHeight;cotes.bas=cotes.film+film.offsetHeight;reperes(p)}
+function mesure(){const y=scrollY,p=e=>{const r=e.getBoundingClientRect();return[r.top+y,r.height]};[cotes.film]=p(film);cotes.long=film.offsetHeight-scene.offsetHeight;cotes.vh=innerHeight;cotes.men=en.offsetHeight;cotes.bas=cotes.film+film.offsetHeight;reperes(p)}
 const fx=()=>portrait()?.5:.5-.5*born((1.6-W/H)/.26)*(1-doux(60,90,cur));
 const en=$('header'),SE=$$('main section,body>section');let sv='';
 function teinte(){const y=scrollY+34,s=SE.find(e=>e.hy&&e.hy[0]<y&&e.hy[0]+e.hy[1]>y);if(!s)return;const c=s.dataset.c||'',k=s.id+c;if(k===sv)return;sv=k;en.style.setProperty('--h',s.id==='votre'?getComputedStyle(s).getPropertyValue('--f'):({pieces:'#14181f',loupe:'#d3cfc7'}[s.id]||'var(--papier)'))}
 const CH=$$('.ch').map(e=>({e,a:+e.dataset.f.split(',')[0],b:+e.dataset.f.split(',')[1]})),ET=$$('.et').map(e=>({e,k:e.dataset.k})),cp=$('.cpt');let cpl;
 function textes(){for(const c of CH){const v=cur>=c.a&&cur<=c.b;if(c.v!==v)c.e.classList.toggle('la',c.v=v)}
- const cq=cur>24&&cur<100;if(cq!==cpl)cp.classList.toggle('la',cpl=cq);if(!portrait())cp.style.opacity=1-doux(188,198,cur);
+ en.classList.toggle('fond',cur>87&&cur<186);const cq=cur>24&&cur<100;if(cq!==cpl)cp.classList.toggle('la',cpl=cq);if(!portrait())cp.style.opacity=1-doux(188,198,cur);
  const f=Math.round(cur),q=info.etiquettes[f]||info.etiquettes[f-1]||info.etiquettes[f+1],v=cur>205&&!!q,s=innerWidth/W;en.classList.toggle('eclate',v);for(const t of ET){if(t.v!==v)t.e.classList.toggle('la',t.v=v);if(!v||!q[t.k])continue;const x=(cadre[0]+q[t.k][0]*cadre[2])*s,y=(cadre[1]+q[t.k][1]*cadre[3])*s;t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-  if(portrait()){t.e.style.setProperty('--w',Math.max(8,innerWidth-(ET.l||(ET.l=Math.max(...ET.map(q=>q.e.firstElementChild.offsetWidth))))-22-x).toFixed(1)+'px')}}}
+  if(portrait()){t.e.style.setProperty('--w',Math.max(8,innerWidth-(ET.l||(ET.l=Math.max(...ET.map(q=>q.e.firstElementChild.offsetWidth))))-22-x).toFixed(1)+'px')}
+  else if(t.h??=t.e.classList.contains('ht')&&parseFloat(t.e.style.getPropertyValue('--h')))t.e.style.setProperty('--h',Math.max(10,Math.min(t.h,y-cotes.men-36)).toFixed(1)+'px')}}
 /* compteur : une aiguille qui fait le tour en une seconde, soixante tierces */
 let td='';for(let i=0;i<60;i++){const a=i*Math.PI/30,r=i%5?41:36;td+=`M${(Math.sin(a)*r).toFixed(1)} ${(-Math.cos(a)*r).toFixed(1)}L${(Math.sin(a)*45).toFixed(1)} ${(-Math.cos(a)*45).toFixed(1)}`}$('#tr').setAttribute('d',td);
 const ai=$('#ai'),nb=$('#nb'),t0=performance.now();let bat=-1;
