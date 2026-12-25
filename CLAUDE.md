@@ -155,7 +155,7 @@
 - Demande : refaire les 5 premiers sites avec de la vraie 3D, garder Vesprée et Tierce (navigation plus simple), en ajouter 3 (Roncière couture `cape/`, Aiguevive piscines `piscine/`, lunetier `lunettes/`). « Renfort » n'est pas compté.
 - Règles : images fluides sur téléphone et ordinateur, navigation évidente (menu + barre de 2 boutons sur téléphone, chapitres cliquables), une seule section bloquée par site, un vrai outil par métier. Commun : `commun/base.css`, `commun/film.js`.
 - Méthode et outils : skill `site-film-3d`, « Quatrième modèle ». Rendus hors dépôt : `/home/user/pub3d/dix/` (`file.sh` = file de calcul, reprend seule ; `controle.sh <site> "<positions>"` ; `noir.py` = images à matière perdue).
-- Pub `pub-dix/` (37,6 s, vertical, vrais bruitages CC0, sans musique) : `prep.py` → `filme-tout.sh` → `mini.py` → `son.py` → `rendre.sh <mp4>`.
+- Pub `pub-dix/` (37,8 s, envoyée le 25/12, vertical, vrais bruitages CC0, sans musique) : `prep.py` → `filme-tout.sh` → `mini.py` → `son.py` → `rendre.sh <mp4>`.
 
 ## Sites « film au défilement » : Vesprée et Tierce (24/12) — `portfolio-sites/chocolatier/`, `portfolio-sites/horloger/`
 - Demande : « cette qualité de site », puis « façon marque de luxe », valeur perçue de 2 500 € pour un site vendu 1 000 €. Méthode complète : skill `site-film-3d`.
