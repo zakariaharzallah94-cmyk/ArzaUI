@@ -57,6 +57,7 @@ fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:12p
 footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
 
 @media(max-width:899px){
+ .scene>canvas{transform:translateY(-12%)}.scene .rep{top:-12%}.scene::after{content:"";position:absolute;inset:auto 0 0;height:54%;pointer-events:none;background:linear-gradient(0deg,#cbc5de 50%,rgba(203,197,222,.72) 68%,rgba(203,197,222,0))}.ch,.pas,.rep{z-index:2}.rep[data-rep=branche] span{left:auto;right:-5px;transform:none;white-space:nowrap}
  .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(40px,11.4vw,58px)}.ch h2{font-size:clamp(34px,9.8vw,50px)}.ch p{margin-top:12px}.ch .bt{display:none}
  .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{white-space:nowrap}
  .barre a{font-weight:700;font-size:18px;background:var(--miel);color:var(--e);border-radius:12px 12px 24px 24px}.barre a+a{background:#fff}
@@ -64,6 +65,7 @@ footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}fo
  .vue{height:80vw}.cho{grid-template-columns:1fr auto}.co{grid-column:1/3}.cho .bt{grid-column:1/3}
  #comment dl,#venir{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:899px) and (max-height:700px){.ch h1{font-size:36px}.ch h2{font-size:32px}.ch p{font-size:16px;margin-top:8px}}
 </style>
 </head>
 <body>
