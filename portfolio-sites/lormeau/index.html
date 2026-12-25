@@ -59,6 +59,18 @@ header .bt{min-height:48px;padding:0 20px;font-size:18px}
 .ok{font-weight:650}
 footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}footer p{max-width:76ch}
 
+/* le pan de toit et la semaine */
+#pan{padding:clamp(72px,8.4vw,140px) var(--m) 0}#pan>h2{font-size:clamp(50px,6vw,108px)}
+.pg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(12px,1.4vw,22px);margin-top:clamp(28px,3.4vw,54px)}
+.ard{position:relative;border-radius:3px;overflow:hidden;background:#b98b5b;min-height:clamp(330px,33vw,500px);touch-action:manipulation}
+.ard .ra{position:absolute;left:-5%;right:-5%;height:31%;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px}.ard .ra::before{content:"";position:absolute;left:0;right:0;top:44%;height:15%;background:linear-gradient(#d9b182,#a87a49);box-shadow:0 7px 9px rgba(38,20,6,.4)}
+.ard button{position:relative;border-radius:1px 1px 3px 3px;background:linear-gradient(176deg,rgba(255,255,255,.2),transparent 26%,rgba(0,0,0,.2)),linear-gradient(94deg,rgba(255,255,255,.09),transparent 40%,rgba(0,0,0,.13)),var(--c);box-shadow:0 4px 5px rgba(12,18,26,.55),inset 0 -2px 0 rgba(255,255,255,.13);transition:filter .2s}.ard button::after{content:"";position:absolute;left:50%;bottom:-3px;width:3px;height:11px;margin-left:-1.5px;background:#dfe6ec;border-radius:2px;box-shadow:0 1px 2px #0008}
+@media(hover:hover){.ard button:hover{filter:brightness(1.17)}}.ard button.non{opacity:0;transform:translate(var(--dx),150px) rotate(var(--rz));transition:transform .55s cubic-bezier(.5,0,.9,.5),opacity .2s .34s}.ard button.pose{transition:transform .42s cubic-bezier(.2,1.2,.4,1) var(--at,0s),opacity .1s var(--at,0s)}.ard button.tombe0{opacity:0;transform:translateY(-70px) rotate(-4deg);transition:none}
+.nt{background:var(--e);color:#fff;border-radius:3px;padding:clamp(22px,2.3vw,38px);display:flex;flex-direction:column}.nt output{font:700 clamp(66px,7vw,118px)/.86 var(--ti);font-variant-numeric:tabular-nums}.nt output small{display:block;font:700 clamp(30px,2.5vw,42px)/1 var(--ti)}.nt p{margin:14px 0 22px;color:#d3dde6}.nt dl{margin:auto 0 20px;display:grid;gap:9px}.nt dl div{display:flex;justify-content:space-between;gap:14px;border-top:1.5px solid #3b4f65;padding-top:9px}.nt dd{margin:0;font-weight:700}.nt .bt{width:100%}.nt .bt[disabled]{background:#3b4f65;cursor:default}
+.sem{grid-column:1/-1;background:#fff;border-radius:3px;padding:clamp(20px,2vw,34px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px clamp(22px,3vw,54px);align-items:center}.sem h3{font-size:clamp(34px,2.8vw,48px)}.sem p{margin-top:8px}.sem p b{color:var(--a)}
+.jo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.jo button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 13px;min-width:0;border-radius:3px;background:#e6f0ee;color:#0d4d57;font-size:16px;line-height:1.15;transition:background-color .2s}.jo b{font:700 22px/1 var(--ti)}.jo svg{width:36px;height:36px}.jo span{font-weight:600;min-height:2.3em;display:grid;place-items:center;text-align:center}.jo .pl{background:#d5dde5;color:#3a4a5b}.jo .li{background:#f3f6f8;color:#66788a}.jo .fi{background:var(--canard);color:#fff}
+@media(max-width:899px){.pg,.sem{grid-template-columns:minmax(0,1fr)}.ard{min-height:min(86vw,440px)}.jo{grid-template-columns:repeat(4,minmax(0,1fr))}.nt dl{margin-top:0}}
+
 .scene{--vo:216,222,228;--vf:.9}@media(min-width:900px){.ch,.rep,.pas{z-index:2}.voile .ch:not(#c0)::before{content:none}}@media(max-width:899px){
  .ch{width:auto;right:var(--m);top:calc(84px + env(safe-area-inset-top))}
  #c0{top:calc(100px + env(safe-area-inset-top))}.ch h1{font-size:clamp(56px,17.5vw,88px)}.ch h2{font-size:clamp(40px,12vw,62px)}.ch p{margin-top:10px;font-size:18px}.ch .bt{display:none}
@@ -112,6 +124,14 @@ footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}fo
  </div>
 </section>
 
+<section id="pan">
+ <h2>Touchez celles qui&nbsp;manquent.</h2>
+ <div class="pg"><div class="ard" role="group" aria-label="Pan de toit en ardoise"></div>
+  <div class="nt"><output aria-live="polite"></output><p></p><dl><div><dt>Le déplacement</dt><dd>138&nbsp;€</dd></div><div><dt>Les ardoises, posées</dt><dd id="pxa"></dd></div><div><dt>En tout</dt><dd id="pxt"></dd></div></dl><button class="bt" type="button" id="repo">Reposer tout ça</button></div>
+  <div class="sem"><div><h3>Et s’il pleut&nbsp;?</h3><p aria-live="polite" id="fin"></p></div><div class="jo" role="group" aria-label="Jours du chantier"></div></div>
+ </div>
+</section>
+
 <section id="pose">
  <h2>On monte, on regarde, on&nbsp;vous&nbsp;dit.</h2>
  <ol><li><b>La visite</b><span>Une échelle, des photos de votre toit, et on vous montre tout à la table de la cuisine. C’est gratuit.</span></li><li><b>Le devis</b><span>Écrit, ligne par ligne, sous 48 heures. S’il suffit de changer trois ardoises, on écrit trois ardoises.</span></li><li><b>Le chantier</b><span>Bâché chaque soir, balayé chaque soir. On ramasse aussi les clous dans l’herbe.</span></li></ol>
@@ -134,7 +154,19 @@ const C=[['Ça goutte à l’intérieur','Mettez-vous au sec d’abord',['Une ba
 const b=$('.cas'),r=$('.rep2');b.innerHTML=C.map((c,i)=>`<button type="button" aria-pressed="false">${c[0]}${fl}</button>`).join('');
 const dit=i=>{$$('button',b).forEach((e,k)=>e.setAttribute('aria-pressed',k===i));const c=C[i];r.innerHTML=`<h3>${c[1]}</h3><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="fait"><p>On passe<b>${c[3]}</b></p><p>Prix<b>${c[4]}</b></p></div><a class="bt" href="tel:+33261914270">Appeler maintenant</a>`};
 $$('button',b).forEach((e,i)=>e.onclick=()=>{dit(i);if(innerWidth<900)r.scrollIntoView({block:'nearest',behavior:'smooth'})});dit(0);
-const f=$('#rappel form');f.message=()=>`C’est noté, ${f.nom.value}. On vous rappelle ${f.quand.value}. (Démonstration : rien n’est envoyé.)`}
+const f=$('#rappel form');f.message=()=>`C’est noté, ${f.nom.value}. On vous rappelle ${f.quand.value}. (Démonstration : rien n’est envoyé.)`
+/* le pan de toit : on retire, on repose */
+{const A=$('.ard'),T=['#5b6b7c','#526171','#647586','#4b5a6a','#5f6d7a','#566a7b','#6b7884'],pt=innerWidth<900,N=pt?6:10,R=5;let g=7;const h=()=>(g=(g*16807)%2147483647)/2147483647;
+A.innerHTML=[...Array(R)].map((_,r)=>`<div class="ra" style="--n:${N};top:${r*21-6}%;z-index:${r+1};${r%2?`transform:translateX(${50/N}%)`:''}">${[...Array(N)].map((_,k)=>`<button type="button" aria-label="Ardoise ${r*N+k+1}" aria-pressed="false" style="--c:${T[h()*7|0]};--dx:${(h()*50-25).toFixed(0)}px;--rz:${(h()*70-35).toFixed(0)}deg"></button>`).join('')}</div>`).join('');
+const L=$$('button',A),o=$('.nt output'),p=$('.nt p'),bt=$('#repo'),e=n=>n+'\u00a0€';
+const dit=()=>{const n=L.filter(x=>x.classList.contains('non')).length,gros=n>L.length*.36;o.innerHTML=n?`${n}<small>ardoise${n>1?'s':''} à reposer</small>`:'0<small>rien à signaler</small>';p.textContent=!n?'Le toit est sec. On ne vous vend rien.':gros?'Là, ce n’est plus une réparation. On monte voir, et la visite est gratuite.':n===1?'Une seule suffit pour faire une tache au plafond.':'Une matinée sur l’échelle, et vous n’en entendez plus parler.';$('#pxa').textContent=gros?'à voir':e(12*n);$('#pxt').textContent=gros?'sur devis':n?e(138+12*n):e(0);bt.disabled=!n};
+A.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;b.classList.remove('pose');const v=b.classList.toggle('non');if(!v)b.classList.add('pose');b.style.setProperty('--at','0s');b.setAttribute('aria-pressed',v);dit()};
+bt.onclick=()=>{const v=L.filter(x=>x.classList.contains('non'));v.forEach((b,i)=>{b.classList.add('tombe0');b.classList.remove('non');b.offsetWidth;b.style.setProperty('--at',Film.calme?'0s':(i*.09).toFixed(2)+'s');b.classList.add('pose');b.classList.remove('tombe0');b.setAttribute('aria-pressed',false)});dit()};
+(pt?[8,15,16]:[13,24,25,37]).forEach(i=>{L[i].classList.add('non');L[i].setAttribute('aria-pressed',true)});dit();
+/* la semaine : cinq jours de travail, la pluie les décale */
+const S='<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="18" r="6.500"/><path d="M18 4v3M18 29v3M4 18h3M29 18h3M8 8l2 2M26 26l2 2M8 28l2-2M26 10l2-2"/></svg>',P='<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21a6 6 0 0 1 1-12 8 8 0 0 1 15 2 5 5 0 0 1 0 10z"/><path d="M12 26l-1.500 5M19 26l-1.500 5M26 26l-1.500 5"/></svg>',D=['lun.','mar.','mer.','jeu.','ven.','lun.','mar.','mer.'],DL=['lundi','mardi','mercredi','jeudi','vendredi','le lundi suivant','le mardi suivant','le mercredi suivant'],W=['On monte','On ouvre','On isole','On pose','On balaie'],jo=$('.jo'),pl=new Set([1]);
+const sem=()=>{let k=0,f=-1;jo.innerHTML=D.map((d,i)=>{const w=pl.has(i),t=w?(k&&k<5?'Bâché':k?'':'On attend'):k<5?W[k++]:'';if(k===5&&f<0)f=i;return`<button type="button" aria-pressed="${w}" aria-label="${DL[i]}, ${w?'pluie':'soleil'}" class="${w&&t?'pl':t?f===i?'fi':'':'li'}"><b>${d}</b>${w?P:S}<span>${t||(!w&&i===f+1?'chez vous, au sec':'')}</span></button>`}).join('');$('#fin').innerHTML=f<0?'Trop de pluie pour ces deux semaines. On bâche, et on revient.':`On bâche, on attend, on reprend. Fini <b>${DL[f]}</b>.`;$$('button',jo).forEach((b,i)=>b.onclick=()=>{pl.has(i)?pl.delete(i):pl.add(i);sem();$$('button',jo)[i].focus({preventScroll:true})})};sem()}
+}
 </script>
 </body>
 </html>
