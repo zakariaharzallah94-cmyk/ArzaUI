@@ -60,7 +60,7 @@ footer{font-size:14px;color:#a9a9a9;border-top:1px solid #3a3a3a;padding-top:18p
  .pouce{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ddd}.pouce a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:6px;font-weight:750;font-size:17px;text-decoration:none;background:var(--n);color:#fff}.pouce a+a{background:var(--j);color:var(--n)}
  #parler{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
-@media(max-width:520px){.inclus{grid-template-columns:1fr;gap:22px}.haut nav a:last-child{padding-right:0}.pb{gap:4px}.pb p{font-size:15px}}
+@media(max-width:520px){.haut nav a:first-child{display:none}.inclus{grid-template-columns:1fr;gap:22px}.haut nav a:last-child{padding-right:0}.pb{gap:4px}.pb p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -105,7 +105,7 @@ else{const o=new IntersectionObserver(l=>l.forEach(e=>joue(e.target,e.isIntersec
 
 /* entrer dans un site, passer au suivant, revenir */
 const po=$('porte');let dedans=null,av;const cadre=b=>{const r=b.getBoundingClientRect(),h=r.bottom<0||r.top>innerHeight;for(const[k,v]of[['a',h?innerHeight*.4:r.top],['e',innerWidth-r.right],['f',h?innerHeight*.4:innerHeight-r.bottom],['g',r.left]])po.style.setProperty('--'+k,Math.max(0,v)+'px')};
-function pose(m){po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, démonstration`;$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(38px,8vw,120px)');po.querySelector('iframe')?.remove();po.classList.remove('pret');
+function pose(m){po.style.setProperty('--c',m.c);po.style.setProperty('--t',m.t);$('pn').textContent=`${m.n}, démo${innerWidth<520?"":"nstration"}`;$('att').textContent=m.n;$('att').style.font=m.f.replace(/clamp\([^)]*\)/,'clamp(38px,8vw,120px)');po.querySelector('iframe')?.remove();po.classList.remove('pret');
  const f=document.createElement('iframe');f.title=`Site ${m.n}`;f.allow='autoplay';f.onload=()=>setTimeout(()=>po.classList.add('pret'),350);return f}
 function entre(id){const m=M.find(m=>m.id===id);if(!m||dedans===id)return;const deja=dedans;dedans=id;W.forEach(b=>joue(b,0));const f=pose(m),va=()=>{if(dedans===id){f.src=`sites/${id}/index.html`;po.append(f)}};if(deja)return va();
  av=document.activeElement;const o=av&&av.matches('h1 a')?av.querySelector('img'):W[M.indexOf(m)];cadre(o);po.classList.add('vue');po.offsetWidth;po.classList.add('pleine');document.body.classList.add('dedans');$('sortir').focus({preventScroll:true});setTimeout(va,calme?0:560)}
