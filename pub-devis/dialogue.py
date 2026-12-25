@@ -20,7 +20,7 @@ model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False) if manque
 sr = model.tts_model.sample_rate if model else 48000
 
 oreille = None
-NB = {"quatorze": "14", "deux": "2", "cents": "", "sans": "", "cent": "", "100": "", "200": "2", "trois": "3"}
+NB = {"2014": "deux mille 14", "1000": "mille", "quatorze": "14", "deux": "2", "cents": "", "sans": "", "cent": "", "100": "", "200": "2", "trois": "3"}
 UN = dict(zip("23456789", "deux trois quatre cinq six sept huit neuf".split()))
 chiffres = lambda t: re.sub(r"\b1[ .\u202f\u00a0]?([2-9])00\b", lambda m: f"mille {UN[m[1]]} cents", re.sub(r"\b2[ .\u202f\u00a0]?000\b", "deux mille", t)).replace("€", " euros").replace("m²", "mètres carrés").replace("18", "dix huit")
 norme = lambda t: " ".join(NB.get(m, m).rstrip("s") for m in re.findall(r"[a-zà-ÿœ0-9]+", re.sub(r"\bde[sx]? vies?\b|\bdevise\b", "devis", chiffres(t.lower()))))

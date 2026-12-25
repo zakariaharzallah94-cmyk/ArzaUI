@@ -1,0 +1,19 @@
+{
+ "nom": "arza-message",
+ "sortie": "voix",
+ "vitesse": {"A": 1.0, "B": 1.04},
+ "pause": 0.2,
+ "debut": 0.6,
+ "fin": 1.6,
+ "lignes": [
+  ["B", "Ce client allait t'écrire.", 2.7],
+  ["B", "Mais avant d'envoyer, il est allé voir ton site.", 1.6],
+  ["B", "Ton site… de deux mille quatorze.", 1.9],
+  ["B", "Il a tout effacé.", 1.5],
+  ["B", "Et toi, tu ne sauras jamais qu'il a existé.", 1.5],
+  ["B", "On recommence. Même client, même fuite. Un autre site.", 4.2],
+  ["B", "Et là, il envoie.", 1.6],
+  ["B", "Un bon site, ça sert à ça : donner envie d'écrire.", 2.4],
+  ["B", "Mille euros, tout compris. ARZA Studio, le lien est dans la bio.", 1.2]
+ ]
+}

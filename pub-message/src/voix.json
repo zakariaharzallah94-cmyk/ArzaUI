@@ -1,0 +1,59 @@
+{
+ "duree": 2464,
+ "lignes": [
+  {
+   "qui": "B",
+   "texte": "Ce client allait t'écrire.",
+   "a": 36,
+   "b": 103
+  },
+  {
+   "qui": "B",
+   "texte": "Mais avant d'envoyer, il est allé voir ton site.",
+   "a": 277,
+   "b": 382
+  },
+  {
+   "qui": "B",
+   "texte": "Ton site… de deux mille quatorze.",
+   "a": 490,
+   "b": 633
+  },
+  {
+   "qui": "B",
+   "texte": "Il a tout effacé.",
+   "a": 759,
+   "b": 808
+  },
+  {
+   "qui": "B",
+   "texte": "Et toi, tu ne sauras jamais qu'il a existé.",
+   "a": 910,
+   "b": 1026
+  },
+  {
+   "qui": "B",
+   "texte": "On recommence. Même client, même fuite. Un autre site.",
+   "a": 1128,
+   "b": 1297
+  },
+  {
+   "qui": "B",
+   "texte": "Et là, il envoie.",
+   "a": 1561,
+   "b": 1649
+  },
+  {
+   "qui": "B",
+   "texte": "Un bon site, ça sert à ça : donner envie d'écrire.",
+   "a": 1757,
+   "b": 1921
+  },
+  {
+   "qui": "B",
+   "texte": "Mille euros, tout compris. ARZA Studio, le lien est dans la bio.",
+   "a": 2077,
+   "b": 2284
+  }
+ ]
+}

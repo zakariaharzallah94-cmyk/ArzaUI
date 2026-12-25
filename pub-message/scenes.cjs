@@ -11,5 +11,5 @@ module.exports = {
   piscine: { url: 'piscine/index.html', prep: pret([40, 100, 150, 4].map(fixe)), chaque: (p, f) => fixe(cles(f, [[0, 4], [6, 4], [78, 150]]))(p) },
   lagrive: { url: 'lagrive/index.html', prep: pret(), actes: { 8: clic('#ouvre') } },
   horloger: { url: 'horloger/index.html', prep: pret([60, 120, 200, 0].map(v => defile(v, 231))), chaque: (p, f) => defile(cles(f, [[0, 0], [6, 0], [80, 130]]), 231)(p) },
-  restaurant: { url: 'restaurant/index.html', prep: pret(), actes: { 14: clic('#ap'), 50: clic('#ap') } },
+  restaurant: { url: 'restaurant/index.html', prep: pret(), actes: { 14: clic('#ap') } },
 };
