@@ -5,7 +5,7 @@ images intermédiaires RIFE 4.9 (MIT), lu image par image (`commun/film.js`). Ph
   **Vauquelot** (menuiserie), **Roncière** (couture ; tissu simulé), **Aiguevive** (piscines), **Cillard** (lunettes).
 - Matières et ciels Poly Haven (CC0) : aerial_grass_rock, caban, concrete_floor_02, leafy_grass, marble_01, oak_veneer_01, rock_wall_10, rough_linen, slate_floor_03, walnut_veneer, white_maple_veneer ;
   belfast_sunset, industrial_sunset, kloofendal_43d_clear, kloofendal_overcast, kloppenheim_07, qwantani_dawn (puresky).
-- Pub « Devine le métier » (`../pub-dix/`) : bruitages wyzowl/sfx-kit et constructive-io/media-engine-library-foley (CC0), Kenney (CC0).
+- Pub « Devine le métier » (`../pub-dix/`) : bruitages wyzowl/sfx-kit et constructive-io/media-engine-library-foley (CC0), Kenney (CC0), Joseph Sardin, BigSoundBank n° 8, 48, 50, 150, 492, 1022, 1104, 1188, 1190, 1335, 1384, 1529, 1721, 1771, 1776, 2531 et 2655 (CC0).
 
 # Versions d'avant : photos (licence Unsplash, usage commercial permis)
 ## restaurant

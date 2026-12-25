@@ -34,4 +34,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  .barre a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;white-space:nowrap}
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+/* ordinateur : voile de la couleur du fond derrière le texte du film (--vo : rouge,vert,bleu), part et revient avec lui */
+@media(min-width:900px){.voile .ch{z-index:2}.voile .pas{z-index:3}.voile .ch::before{content:"";position:absolute;z-index:-1;inset:-120vh -28vw -120vh -20vw;background:linear-gradient(90deg,rgba(var(--vo),var(--vf,.9)) 48%,rgba(var(--vo),calc(var(--vf,.9)*.62)) 68%,rgba(var(--vo),0) 96%);pointer-events:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

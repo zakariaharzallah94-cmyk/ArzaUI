@@ -61,7 +61,8 @@ footer{background:var(--noir);color:#b9b9b4;padding:34px var(--m);font-size:16px
  .scene>canvas{transform:translateY(-13%)}.scene::after{height:72%;background:linear-gradient(0deg,#0d0e0f 20%,rgba(12,13,14,.55) 50%,transparent)}
  .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}
  .ch h1{font-size:clamp(44px,13vw,66px)}.ch h2{font-size:clamp(38px,11vw,56px)}.ch p{margin-top:12px}.ch .bt{display:none}
- .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{font-size:15px;white-space:nowrap}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{font-size:15px;white-space:nowrap;flex:1 1 auto}
+ .rep[data-rep=bosse] i{position:absolute;--u:max(100lvh/1280,100vw/720);left:calc(var(--u)*-203);top:calc(var(--u)*-230);width:calc(var(--u)*164);height:calc(var(--u)*228);border:2px solid var(--a);border-radius:50%;animation:la 1.9s ease-out infinite}@media(prefers-reduced-motion:reduce){.rep[data-rep=bosse] i{animation:none!important}}@keyframes la{0%{transform:scale(1.25);opacity:0}30%,70%{transform:none;opacity:1}100%{transform:none;opacity:0}}
  .barre a{font-weight:620;font-size:18px;background:var(--a);color:#161718;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}.barre a+a{background:#fff}
  .est,.fa li,.fa li:nth-child(even),#assur,#nous{grid-template-columns:minmax(0,1fr)}.fa li:nth-child(even) img{order:0}.fa img{height:68vw}
  .auto{margin:18px calc(var(--m)*-1 + 4px) 0}.dev .bt{width:100%}
@@ -85,6 +86,7 @@ footer{background:var(--noir);color:#b9b9b4;padding:34px var(--m);font-size:16px
   <div class="ch" data-de="62" data-a="86"><h2>L’apprêt, poncé à&nbsp;la&nbsp;main.</h2><p>Si la peinture a cassé, on repart de la tôle. C’est ici que ça se joue.</p></div>
   <div class="ch" data-de="94" data-a="124"><h2>La teinte, au&nbsp;code&nbsp;près.</h2><p>Votre jaune a pris le soleil. On le mélange tel qu’il est aujourd’hui.</p></div>
   <div class="ch" data-de="136" data-a="161"><h2>Cherchez la bosse.</h2><p>Nous non plus, on ne la voit plus.</p><a class="bt" href="#ou">Estimer ma réparation</a></div>
+  <div class="rep" data-rep="bosse" data-de="0" data-a="9" aria-hidden="true"><i></i></div>
   <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Bosse</button><button type="button" data-va="25" data-vers="44"><i></i>Tôle</button><button type="button" data-va="57" data-vers="76"><i></i>Apprêt</button><button type="button" data-va="89" data-vers="110"><i></i>Peinture</button><button type="button" data-va="129" data-vers="160"><i></i>Fini</button></div>
  </div>
 </section>
