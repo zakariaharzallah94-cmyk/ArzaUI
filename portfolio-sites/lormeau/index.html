@@ -71,7 +71,7 @@ footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}fo
 .jo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.jo button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 13px;min-width:0;border-radius:3px;background:#e6f0ee;color:#0d4d57;font-size:16px;line-height:1.15;transition:background-color .2s}.jo b{font:700 22px/1 var(--ti)}.jo svg{width:36px;height:36px}.jo span{font-weight:600;min-height:2.3em;display:grid;place-items:center;text-align:center}.jo .pl{background:#d5dde5;color:#3a4a5b}.jo .li{background:#f3f6f8;color:#66788a}.jo .fi{background:var(--canard);color:#fff}
 @media(max-width:899px){.pg,.sem{grid-template-columns:minmax(0,1fr)}.ard{min-height:min(86vw,440px)}.jo{grid-template-columns:repeat(4,minmax(0,1fr))}.nt dl{margin-top:0}}
 
-.scene{--vo:216,222,228;--vf:.9}@media(min-width:900px){.ch,.rep,.pas{z-index:2}.voile .ch:not(#c0)::before{content:none}}@media(max-width:899px){
+.scene{--vo:216,222,228;--vf:.9}@media(min-width:900px){.ch,.rep,.pas{z-index:2}.voile .ch:not(#c0)::before{content:none}.voile #c0::before{right:-9vw}}@media(max-width:899px){
  .ch{width:auto;right:var(--m);top:calc(84px + env(safe-area-inset-top))}
  #c0{top:calc(100px + env(safe-area-inset-top))}.ch h1{font-size:clamp(56px,17.5vw,88px)}.ch h2{font-size:clamp(40px,12vw,62px)}.ch p{margin-top:10px;font-size:18px}.ch .bt{display:none}
  #c1 p,#c2 p{display:none}
@@ -94,7 +94,7 @@ footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}fo
  <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main>
-<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un toit d’ardoise s’ouvre couche par couche, puis se referme">
+<section id="film" data-fxh=".5" data-fxl=".5" data-debl="12" aria-label="Un toit d’ardoise s’ouvre couche par couche, puis se referme">
  <div class="scene voile"><canvas aria-hidden="true"></canvas>
   <div class="ch" id="c0" data-de="0" data-a="24" data-h="0 7"><h1>Il pleut. Pas chez vous.</h1><p>Lormeau, couvreur à Angers. Fuites, ardoises envolées, toits complets.</p><a class="bt" href="#aide">Dites-nous ce qui se passe</a></div>
   <div class="ch" id="c4" data-de="26" data-a="39" data-h="11 37"><h2>Là-haut, 4&nbsp;000&nbsp;ardoises.</h2><p>Il suffit qu’une seule glisse pour que le plafond le raconte.</p></div>
