@@ -59,7 +59,7 @@ header .bt{min-height:48px;padding:0 20px;font-size:18px}
 .ok{font-weight:650}
 footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}footer p{max-width:76ch}
 
-.scene{--vo:216,222,228;--vf:.9}@media(min-width:900px){.voile .ch:not(#c0)::before{content:none}}@media(max-width:899px){
+.scene{--vo:216,222,228;--vf:.9}@media(min-width:900px){.scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(rgba(214,220,226,.94) 34%,rgba(214,220,226,.6) 66%,rgba(214,220,226,0));pointer-events:none}.ch,.rep,.pas{z-index:2}.voile .ch:not(#c0)::before{content:none}}@media(max-width:899px){
  .ch{width:auto;right:var(--m);top:calc(84px + env(safe-area-inset-top))}
  .ch h1{font-size:clamp(56px,17.5vw,88px)}.ch h2{font-size:clamp(40px,12vw,62px)}.ch p{margin-top:10px;font-size:18px}.ch .bt{display:none}
  #c1 p,#c2 p{display:none}
@@ -89,11 +89,11 @@ footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}fo
   <div class="ch" id="c1" data-de="42" data-a="98" data-h="57 98"><h2>Ce que vous payez vraiment.</h2><p>Cinq couches. L’ardoise se voit, le reste vous garde au sec et au chaud.</p></div>
   <div class="ch" id="c2" data-de="106" data-a="140"><h2>Reposées une à une.</h2><p>Un crochet d’inox par ardoise. Dans trente ans, on pourra en changer une seule.</p></div>
   <div class="ch" data-de="146" data-a="161"><h2>Et vous n’y pensez plus.</h2><p>Travaux garantis dix ans, par écrit.</p><a class="bt" href="#rappel">Être rappelé</a></div>
-  <div class="rep" data-rep="ardoise" data-de="58" data-a="97"><span>Ardoise</span></div>
-  <div class="rep" data-rep="liteaux" data-de="60" data-a="97"><span>Liteaux</span></div>
-  <div class="rep" data-rep="ecran" data-de="64" data-a="97"><span>Écran de pluie</span></div>
-  <div class="rep" data-rep="isolant" data-de="68" data-a="97"><span>Isolant</span></div>
-  <div class="rep" data-rep="charpente" data-de="72" data-a="97"><span>Charpente</span></div>
+  <div class="rep" data-bord data-rep="ardoise" data-de="58" data-a="97"><span>Ardoise</span></div>
+  <div class="rep" data-bord data-rep="liteaux" data-de="60" data-a="97"><span>Liteaux</span></div>
+  <div class="rep" data-bord data-rep="ecran" data-de="64" data-a="97"><span>Écran de pluie</span></div>
+  <div class="rep" data-bord data-rep="isolant" data-de="68" data-a="97"><span>Isolant</span></div>
+  <div class="rep" data-bord data-rep="charpente" data-de="72" data-a="97"><span>Charpente</span></div>
   <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Le toit</button><button type="button" data-va="36" data-vers="82"><i></i>Dessous</button><button type="button" data-va="100" data-vers="122"><i></i>La pose</button><button type="button" data-va="143" data-vers="160"><i></i>Fini</button></div>
  </div>
 </section>
