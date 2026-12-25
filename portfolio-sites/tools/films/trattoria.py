@@ -3,6 +3,7 @@ exec(open('/home/user/ArzaUI/portfolio-sites/tools/atelier.py').read())
 ROUGE = (.42, .012, .003)
 def table():
     m = mat('table', ROUGE, .42, Coat_Weight=.25, Coat_Roughness=.18); N, Lk, b = nl(m); q = coord(N); relief(N, Lk, b, bruit(N, Lk, vmul(N, Lk, q, (1, 7, 1)), 1.6, 8, .62), .10, .02); s = 60
+    cr = (.50, .040, .026); sx = N.new('ShaderNodeSeparateXYZ'); Lk.new(q, sx.inputs[0]); f = ma(N, Lk, 'MULTIPLY', plage(N, Lk, sx.outputs[1], 2.2, 7.5, 0, 1), N.new('ShaderNodeLightPath').outputs['Is Camera Ray']); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*cr, 1); mx = N.new('ShaderNodeMixShader'); Lk.new(f, mx.inputs[0]); Lk.new(b.outputs[0], mx.inputs[1]); Lk.new(e.outputs[0], mx.inputs[2]); Lk.new(mx.outputs[0], N['Material Output'].inputs[0]); fond([(0, cr), (1, cr)])
     objet('table', [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], [(0, 1, 2, 3)], m); return m
 FAR = mat('farine', (.86, .80, .71), .92); N, Lk, b = nl(FAR); q = coord(N); n0 = relief(N, Lk, b, bruit(N, Lk, q, 9, 8, .68), .55, .03); relief(N, Lk, b, bruit(N, Lk, q, 70, 4, .8), .45, .006, n0)
 table(); P1, P2 = [], []
