@@ -18,7 +18,7 @@ def feuillage(nom, lobes, n, t, bas, haut):  # lobes : (centre, rayon) ; les feu
     return brut(nom, *(lambda q: (q[0], q[1], FE_v, q[2]))(quads(P, d + gp.normal(0, .55, (n, 3)), t * gp.uniform(.6, 1.25, n), C)))
 AR_v = []
 for i in range(5):
-    lo = [((0, 0, 1.05), .50)] + [((math.cos(a) * q, math.sin(a) * q, h), s) for a, q, h, s in [(gp.uniform(0, 6.3), gp.uniform(.28, .56), gp.uniform(.66, 1.42), gp.uniform(.24, .40)) for _ in range(15)]] + [((gp.normal(0, .10), gp.normal(0, .10), 1.55 + .1 * i), .28)]
+    lo = [((0, 0, 1.05), .50)] + [((math.cos(a) * q, math.sin(a) * q, h), s) for a, q, h, s in [(gp.uniform(0, 6.3), gp.uniform(.28, .56), gp.uniform(.66, 1.42), gp.uniform(.24, .40)) for _ in range(15)]] + [((gp.normal(0, .10), gp.normal(0, .10), 1.36 + .04 * i), .36)]
     f = feuillage(f'arbre{i}', lo, 38000, .023, (.026, .052, .013), ((.170, .255, .050), (.125, .220, .055), (.215, .265, .048), (.145, .235, .042), (.110, .195, .060))[i]); tr = []
     for (c, s) in lo[1:9]: A = np.array((0, 0, .42)); B = np.array(c); L_ = np.linspace(0, 1, 5); tr.append(np.array([A + (B - A) * x + np.array((0, 0, -.10 * math.sin(math.pi * x))) for x in L_]))
     V, F = [], []
