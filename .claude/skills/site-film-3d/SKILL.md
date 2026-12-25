@@ -100,6 +100,8 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   titre à côté du détail qu'il montre, jamais dessus ; voile de texte allégé (`--vf`) quand il efface l'objet ; point noir au pôle d'une sphère = le retoucher sur les images rendues.
 - Texte qui file dans une pub : jamais de copies empilées (« code-barres »). Flouter chaque sous-image de l'écart jusqu'à la suivante (`Glisse` dans `pub-dix/src/Film.tsx`) : 16 sous-images suffisent alors. Mieux encore (3e avis, 8/10) : ne pas faire filer le texte du tout. La page est posée à sa place et c'est l'image qui se lève comme un store ; un mur d'écrans arrive de près (340 px, pas 1 500).
   bruitages = vrais enregistrements CC0 (BigSoundBank, Kenney, foley sur GitHub), un son par geste visible, presque aucun « whoosh ».
+- **Paysage qui ne fait pas jouet (3e avis, 8/10)** : `tools/films/paysage.py` (arbres en milliers de vraies feuilles, haie, lavande, herbe en brins, le tout instancié). Boules de feuillage bien imbriquées, sinon une cime flotte.
+  En-tête de couleur pleine plutôt que voile ou brume sur l'image ; `scroll-padding-top:0` si l'en-tête se cache, pour que le menu tombe pile sur la section. Image refaite : remettre aussi les vraies images intermédiaires, sinon les ardoises ondulent.
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
