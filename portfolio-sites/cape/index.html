@@ -54,6 +54,7 @@ header:not(.clair) .bt{background:#fff;color:var(--a)}header .bt{min-height:48px
 footer{background:var(--e);color:#d8c3cd;padding:40px var(--m);font-size:16px}footer p{max-width:80ch}
 
 @media(max-width:899px){
+ .scene>canvas{transform:translateY(-6%)}
  .scene::after{background:linear-gradient(0deg,rgba(70,0,40,.72),rgba(70,0,40,.35) 40%,transparent 62%)}
  .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(56px,17.5vw,92px)}.ch h2{font-size:clamp(48px,14.5vw,78px)}.ch p{margin-top:12px}.ch .bt{display:none}
  .pl{left:0;right:0;bottom:calc(100lvh - 100svh + 72px + env(safe-area-inset-bottom));background:var(--f);padding:22px var(--m) 74px}
@@ -63,6 +64,7 @@ footer{background:var(--e);color:#d8c3cd;padding:40px var(--m);font-size:16px}fo
  .ro{grid-template-columns:104px 1fr}.pr .bt{width:100%}
  #venir{grid-template-columns:minmax(0,1fr)}#tissu div{padding-top:30vh}
 }
+@media(max-width:899px) and (max-height:700px){.scene>canvas{transform:translateY(-8%)}.ch h1{font-size:52px}.ch h2{font-size:42px}.ch p{font-size:16px;margin-top:8px}.pl{padding:16px var(--m) 66px}}
 </style>
 </head>
 <body>
