@@ -46,3 +46,9 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - **Rébus typographique** : petites images glissées dans la phrase du titre, à la hauteur des lettres. **Glassmorphism** : panneau translucide, fond flouté, liseré clair. **Typographie modulaire** : lettres construites avec un même
   bloc sur une grille (pas « texte pixelisé »). Autres noms utiles : grille bento, brutalisme web, typographie cinétique, duotone, demi-teinte (halftone), éditorial suisse, néomorphisme, dégradé de maille (mesh gradient), isométrie.
 - Un seul de ces styles par site, choisi pour le métier ; le glassmorphism partout est devenu un tic de site généré.
+
+## Vendre : ce qui convertit (vidéo TikTok envoyée le 25/12, un vendeur de sites)
+- **Montrer avant de parler prix** : maquette de la page d'accueil aux couleurs de l'entreprise, envoyée par lien, puis l'appel (« je vous ai déjà fait la page d'accueil »). Nos 10 sites servent de base : changer nom, textes, photos.
+- **Le client hésite : ajouter, ne pas baisser le prix.** Question à poser : « Qu'est-ce qui vous ferait dire oui aujourd'hui ? » Cadeau proposé : un an d'articles. À faire à raison d'un article utile par mois, relu par le client :
+  40 à 60 articles générés d'un coup sont ce que Google sanctionne (contenu produit en masse).
+- **Ne jamais promettre la première place sur Google.** Promettre ce qu'on contrôle : titre et description par page, ville et métier dans les titres, fiche Google Business, vitesse, données structurées, site sur mobile.

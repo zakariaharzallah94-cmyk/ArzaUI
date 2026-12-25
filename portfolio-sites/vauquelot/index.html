@@ -88,7 +88,7 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
   <div class="reg"><label for="l">Place au sol<output id="vl"></output></label><input id="l" type="range" min="260" max="560" value="400" step="5"></div>
   <div class="bil" aria-live="polite"><p><b id="nm"></b><span>marches à monter</span></p><p><b id="hm"></b><span>par marche</span></p><p><b id="gi"></b><span>pour poser le pied</span></p></div>
   <p class="conf" aria-live="polite"></p></div>
- <div class="plan"><svg viewBox="0 0 720 560" aria-hidden="true"></svg></div>
+ <div class="plan"><svg viewBox="0 0 720 562" aria-hidden="true"></svg></div>
 </section>
 
 <section id="bois">
@@ -116,8 +116,8 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
 function dit(){const H=+h.value,L=+l.value;let n=Math.round(H/17.5),m=1e9;for(let k=Math.ceil(H/21);k<=Math.floor(H/16);k++){const e=Math.abs(2*H/k+Math.min(30,L/(k-1))-63);if(e<m){m=e;n=k}}const c=H/n,g=Math.min(30,L/(n-1)),p=2*c+g;
  $('#vh').textContent=fr(H/100,2)+' m';$('#vl').textContent=fr(L/100,2)+' m';$('#nm').textContent=n;$('#hm').textContent=fr(c)+' cm';$('#gi').textContent=fr(g)+' cm';
  $('.conf').textContent=g<20?'Trop raide pour monter droit : ici, on vous fera un colimaçon, comme dans le film.':p<60?'Un peu court sous le pied. Un quart tournant le rendra plus doux.':p<=64.6?'Le bon pas : vous monterez sans y penser, même avec un panier de linge.':'De grandes marches, très confortables. Il y a la place, profitons-en.';
- const E=Math.min(600/Math.max(L,1),430/H),x0=60,y0=500;let d=`M${x0} ${y0}`,b='';for(let i=0;i<n;i++){const x=x0+i*g*E,y=y0-(i+1)*c*E;d+=`V${y.toFixed(1)}H${(x+g*E).toFixed(1)}`;if(i<n-1)b+=`<rect x="${(x-4).toFixed(1)}" y="${y.toFixed(1)}" width="${(g*E+4).toFixed(1)}" height="9" fill="#a8632c"/>`}
- const xe=x0+(n-1)*g*E,ye=y0-H*E,rx=x0+g*E/2,ry=y0-c*E-92*E;svg.innerHTML=`<path d="M0 ${y0}H720" stroke="#2f4633" stroke-width="5"/><path d="M${xe} ${ye+13}H720V${ye}H${xe}z" fill="#2f4633"/>${b}<path d="M${rx} ${ry}L${xe} ${(ye-92*E).toFixed(1)}H716" fill="none" stroke="#2f4633" stroke-width="6" stroke-linecap="round"/>${[...Array(n-1)].map((_,i)=>{const x=x0+(i+.5)*g*E,y=y0-(i+1)*c*E,u=(x-rx)/Math.max(1,xe-rx);return`<path d="M${x.toFixed(1)} ${y.toFixed(1)}V${(ry+(ye-92*E-ry)*u).toFixed(1)}" stroke="#2f4633" stroke-width="2"/>`}).join('')}<text x="${x0}" y="540">${fr(L/100,2)} m au sol</text><text x="708" y="${Math.min(488,(y0+ye)/2+10)}" text-anchor="end">${fr(H/100,2)} m</text>`;
+ const E=Math.min(600/L,470/(H+97)),x0=60,y0=506,X=i=>x0+i*g*E,Y=i=>y0-i*c*E,q=v=>v.toFixed(1),xe=X(n-1),ye=Y(n),rh=94*E;let b='',r='';for(let i=0;i<n-1;i++){b+=`<rect x="${q(X(i)-5)}" y="${q(Y(i+1))}" width="${q(g*E+7)}" height="10" rx="2" fill="#a8632c"/>`;const x=X(i)+g*E*.5;r+=`<path d="M${q(x)} ${q(Y(i+1))}V${q(Y(i+1)-rh)}" stroke="#2f4633" stroke-width="2.4"/>`}
+ const xa=X(0)+g*E*.5,ya=Y(1)-rh,xb=X(n-2)+g*E*.5,yb=Y(n-1)-rh;svg.innerHTML=`<path d="M${q(x0-6)} ${y0}L${q(xe)} ${q(ye+8)}V${q(ye+44)}L${q(x0+34)} ${y0}z" fill="#c98a4f"/><path d="M0 ${y0+3}H720" stroke="#2f4633" stroke-width="6"/><path d="M${q(xe)} ${q(ye)}H720v20H${q(xe)}z" fill="#2f4633"/>${r}${b}<path d="M${q(xa-16)} ${q(ya)}H${q(xa)}L${q(xb)} ${q(yb)}L${q(xe+10)} ${q(ye-rh)}H720" fill="none" stroke="#2f4633" stroke-width="7" stroke-linejoin="round"/><text x="${x0}" y="548">${fr(L/100,2)} m au sol</text><text x="708" y="${q((y0+ye)/2+24)}" text-anchor="end">${fr(H/100,2)} m</text>`;
  f.quoi.value=`Un escalier : ${fr(H/100,2)} m de haut, ${fr(L/100,2)} m au sol, ${n} marches.`}
 h.oninput=l.oninput=dit;dit();
 const B=[['Chêne','Le classique d’ici. Dur, il encaisse les chaussures de ski et les enfants qui descendent sur les fesses.'],['Noyer','Le plus sombre. Il se patine et devient plus beau à l’endroit où l’on pose la main.'],['Érable','Le plus clair. Il fait entrer la lumière dans une cage d’escalier sans fenêtre.']],e=$('.ess'),s=$('#bois');

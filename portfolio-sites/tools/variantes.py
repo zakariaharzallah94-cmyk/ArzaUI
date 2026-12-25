@@ -15,3 +15,13 @@ def film(nom, fmt, n, o, sat, w=None):
 film('cape', 'haut', 160, 'cape/img/fuchsia.webp', 1.12, 900)
 film('cape', 'large', 18, 'cape/img/tissage.webp', 1.12, 1600)
 film('piscine', 'large', 160, 'piscine/img/nuit.webp', 1, 1600)
+def coupe(nom, essais, o, sat, w=None):
+    for fmt, n, (x, y, l, h) in essais:
+        p = D + f'rendus/{nom}/{fmt}_{n:04d}.webp'
+        if os.path.exists(p):
+            i = net(p, sat); H, L = i.shape[:2]; i = i[int(y * H):int((y + h) * H), int(x * L):int((x + l) * L)]
+            if w: i = cv2.resize(i, (w, round(i.shape[0] * w / i.shape[1])), interpolation=cv2.INTER_LANCZOS4)
+            return ecrit(o, i)
+    print('attente', o)
+coupe('lagrive', [('large', 24, (0, 0, 1, 1)), ('haut', 21, (0, .42, 1, .375))], 'lagrive/img/bosse.webp', 1.1, 1080)
+coupe('piscine', [('large', 93, (0, 0, 1, 1)), ('haut', 93, (0, .3, 1, .4))], 'piscine/img/eau.webp', 1.1, 960)
