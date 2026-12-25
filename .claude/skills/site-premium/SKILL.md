@@ -40,3 +40,9 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Commerce local : la fiche d'établissement Google compte autant que le site (pertinence, distance, notoriété, avis). La faire remplir par le client : catégorie, services, horaires, photos, lien du site.
 - À la mise en ligne, avec les vraies données du client : titre « métier + ville », description, nom, adresse et téléphone identiques à la fiche, données structurées `LocalBusiness`, `sitemap.xml`, `robots.txt`, Search Console.
 - Contrôle : skill `seo` seul. `AgriciDaniel/claude-seo` (MIT, relu mais pas installé) lance jusqu'à 18 agents à la fois : trop de tokens, et l'utilisateur en veut 2 au plus.
+
+## Nommer le style exactement (25/12, vidéo TikTok « Les designs que tout le monde veut faire »)
+- Une demande floue donne un design banal : traduire d'abord la demande ou la capture de l'utilisateur par le nom exact du style, puis travailler avec ce nom.
+- **Rébus typographique** : petites images glissées dans la phrase du titre, à la hauteur des lettres. **Glassmorphism** : panneau translucide, fond flouté, liseré clair. **Typographie modulaire** : lettres construites avec un même
+  bloc sur une grille (pas « texte pixelisé »). Autres noms utiles : grille bento, brutalisme web, typographie cinétique, duotone, demi-teinte (halftone), éditorial suisse, néomorphisme, dégradé de maille (mesh gradient), isométrie.
+- Un seul de ces styles par site, choisi pour le métier ; le glassmorphism partout est devenu un tic de site généré.

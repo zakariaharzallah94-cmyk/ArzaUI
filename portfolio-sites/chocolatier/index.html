@@ -31,7 +31,7 @@ header nav{display:flex;gap:30px}header nav a{text-decoration:none;font-weight:5
 header .bt{min-height:46px;padding:0 22px;font-size:16px}header.clair .bt.o{background:var(--cacao);color:var(--creme)}header.clair .ac{fill:#b9741c}
 
 /* le film */
-#film{position:relative;height:940vh;background:var(--nuit)}
+#film{position:relative;height:620vh;background:var(--nuit)}
 .scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .scene>canvas,.scene>video{position:absolute;inset:0;width:100%;height:100%}
 .scene>video{object-fit:cover;transition:opacity .3s}
@@ -97,7 +97,7 @@ footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08
 @media(max-width:1240px){.tot output{flex-basis:100%}}
 @media(max-width:1000px){header nav{display:none}#boite{grid-template:"t" "b" "p"/minmax(0,1fr);row-gap:30px;padding-top:clamp(176px,32vw,320px)}#autres{grid-template-columns:1fr 1fr}#autres figure:first-child{grid-column:1/-1}#autres figure:first-child img{aspect-ratio:1}}
 @media(max-aspect-ratio:4/5),(max-width:620px){
- #film{height:820vh}.ch,#c0{width:auto;right:var(--m);top:auto;transform:none;bottom:calc(100lvh - 100svh + 26px + env(safe-area-inset-bottom))}
+ #film{height:560vh}.ch,#c0{width:auto;right:var(--m);top:auto;transform:none;bottom:calc(100lvh - 100svh + 26px + env(safe-area-inset-bottom))}
  .ch h1{font-size:clamp(42px,12.4vw,92px)}.ch h2{font-size:clamp(38px,10.9vw,80px)}.ch p{margin-top:14px}.ch .ac{margin-top:20px}.ch .ac .bt{flex:0 1 420px}.ch .ac span{flex-basis:100%;max-width:420px;text-align:center}
  .scene::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(0deg,rgba(11,5,3,.93) 22%,rgba(11,5,3,.6) 62%,transparent);z-index:0;pointer-events:none}.ch,.jauge,.et{z-index:1}.om{background:linear-gradient(180deg,rgba(11,5,3,.66),transparent 24%)}
  .et br{display:inline}.et.ht span,.et.bs span{line-height:1.15}.et[data-c]::after{height:1.5px;width:var(--w);top:-.75px;bottom:auto;background:linear-gradient(90deg,var(--or),rgba(239,183,88,.25))}.et[data-c=g]::after{left:auto;right:0;background:linear-gradient(270deg,var(--or),rgba(239,183,88,.25))}
@@ -110,12 +110,16 @@ footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08
 @media(max-height:640px) and (min-aspect-ratio:4/5){.ch h1,.ch h2{font-size:clamp(30px,8.6vh,60px)}.ch p{margin-top:10px;font-size:15.5px}.ch .ac{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
+<link rel="stylesheet" href="../commun/nav.css">
+<style>:root{--fm:#1d0b05;--em:var(--creme);--tim:'Rozha One',Didot,serif}.pas{width:min(590px,43vw)}.pas button{font-weight:500;font-size:16px}.ch{bottom:calc(100lvh - 100svh + clamp(92px,13vh,132px))}#c0{bottom:auto}.barre a{border-radius:2px;font-weight:600;font-size:18px;background:var(--or);color:#24100a}.barre a+a{background:none;box-shadow:inset 0 0 0 1px var(--creme);color:var(--creme)}
+@media(max-aspect-ratio:4/5),(max-width:620px){.ch,#c0{top:auto;bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.scene::after{inset:42% 0 0!important}.ch .ac .bt{display:none!important}.ch .ac span{text-align:left!important}}
+@media(max-width:899px){.pas{width:auto}.pas button{font-size:15.5px}}@media(max-width:620px) and (max-height:700px){.ch[data-f="209,999"] p{display:none}.ch[data-f="209,999"] h2{font-size:30px}.barre a{font-size:16.5px}}</style>
 </head>
 <body>
 <header>
  <a class="logo" href="#film" aria-label="Vesprée, accueil"><svg viewBox="0 -745 3669 990" width="126" height="34" aria-hidden="true"><path fill="currentColor" d="M616 -560V-540H548L335 0H309L58 -540H10V-560H293V-540H244L390 -205L522 -540H442V-560ZM1070 -200H768Q778 -24 905 -24Q939 -24 982 -40Q1026 -56 1046 -85L1060 -75Q1038 -38 985 -14Q932 10 880 10Q827 10 785 0Q743 -11 703 -36Q663 -61 640 -111Q618 -161 618 -232Q618 -353 685 -412Q752 -470 848 -470Q943 -470 1006 -406Q1070 -342 1070 -200ZM767 -220H930Q930 -312 910 -381Q891 -450 848 -450Q805 -450 786 -384Q767 -317 767 -231ZM1368 -8Q1472 -8 1472 -65Q1472 -97 1436 -118Q1400 -138 1349 -151Q1298 -164 1248 -181Q1199 -198 1166 -235Q1134 -272 1140 -332Q1146 -392 1202 -431Q1257 -470 1338 -470Q1420 -470 1470 -444Q1520 -418 1526 -374Q1530 -347 1518 -324Q1505 -301 1476 -300Q1448 -299 1430 -315Q1411 -331 1412 -352Q1413 -373 1428 -390Q1443 -406 1443 -416Q1443 -433 1410 -442Q1378 -450 1336 -450Q1293 -450 1266 -431Q1239 -412 1239 -384Q1239 -356 1272 -336Q1306 -316 1354 -304Q1402 -291 1450 -276Q1497 -260 1530 -226Q1564 -192 1564 -140Q1564 -71 1515 -30Q1466 12 1367 12Q1268 12 1206 -18Q1145 -48 1139 -95Q1135 -122 1148 -145Q1161 -168 1189 -169Q1217 -170 1236 -154Q1254 -138 1253 -117Q1252 -96 1237 -80Q1222 -63 1222 -53Q1222 -33 1268 -20Q1315 -8 1368 -8ZM1798 -241V-76Q1825 -22 1868 -22Q1912 -22 1943 -72Q1974 -122 1974 -232Q1974 -343 1950 -388Q1926 -432 1877 -432Q1828 -432 1813 -392Q1798 -352 1798 -241ZM1798 -414Q1832 -472 1920 -472Q2008 -472 2067 -408Q2126 -344 2126 -227Q2126 -110 2068 -44Q2010 22 1927 22Q1886 22 1850 5Q1814 -12 1798 -46V190H1848V210H1648V-440H1598V-460H1798ZM2446 0H2196V-20H2246V-440H2196V-460H2396V-341Q2405 -390 2428 -421Q2452 -452 2480 -462Q2509 -472 2536 -472Q2562 -472 2586 -462Q2611 -453 2623 -424Q2635 -396 2624 -368Q2613 -339 2586 -327Q2558 -315 2535 -324Q2512 -333 2502 -348Q2492 -364 2488 -378Q2478 -415 2461 -415Q2442 -415 2419 -350Q2396 -284 2396 -211V-20H2446ZM3121 -200H2819Q2829 -24 2956 -24Q2990 -24 3034 -40Q3077 -56 3097 -85L3111 -75Q3089 -38 3036 -14Q2983 10 2930 10Q2878 10 2836 0Q2794 -11 2754 -36Q2714 -61 2692 -111Q2669 -161 2669 -232Q2669 -353 2736 -412Q2803 -470 2898 -470Q2994 -470 3058 -406Q3121 -342 3121 -200ZM2818 -220H2981Q2981 -312 2962 -381Q2942 -450 2899 -450Q2856 -450 2837 -384Q2818 -317 2818 -231ZM3636 -200H3334Q3344 -24 3471 -24Q3505 -24 3548 -40Q3592 -56 3612 -85L3626 -75Q3604 -38 3551 -14Q3498 10 3446 10Q3393 10 3351 0Q3309 -11 3269 -36Q3229 -61 3206 -111Q3184 -161 3184 -232Q3184 -353 3251 -412Q3318 -470 3414 -470Q3509 -470 3572 -406Q3636 -342 3636 -200ZM3333 -220H3496Q3496 -312 3476 -381Q3457 -450 3414 -450Q3371 -450 3352 -384Q3333 -317 3333 -231Z"/><path class="ac" fill="#efb758" d="M2849-505C2866-600 2902-702 2972-702C3032-702 3040-634 2996-594C2954-556 2894-532 2849-505Z"/></svg></a>
  <nav aria-label="Principal"><a href="#boite">La boîte</a><a href="#autres">La boutique</a><a href="#samedi">L’atelier</a><a href="#venir">Venir</a></nav>
- <a class="bt o" href="#boite">Commander</a>
+ <a class="bt o" href="#boite">Commander</a><button class="bm" type="button" aria-expanded="false">Menu</button>
 </header>
 <main>
 <section id="film" aria-label="Du chocolat fondu à la bouchée">
@@ -128,6 +132,7 @@ footer{padding:26px var(--m) calc(34px + env(safe-area-inset-bottom));color:#b08
   <div class="ch" data-f="107,137"><h2><span class="li"><span>Noisettes, sucre,</span></span><span class="li"><span>et du feu.</span></span></h2><p>Torréfiées, caramélisées à sec, puis broyées jusqu’à ce que ça coule.</p></div>
   <div class="ch" data-f="153,194"><h2><span class="li"><span>Le praliné,</span></span><span class="li"><span>puis le noir.</span></span></h2><p>Il fige en moins de cinq minutes. Ce n’est pas le moment de répondre au téléphone.</p></div>
   <div class="ch" data-f="209,999"><h2><span class="li"><span>Et voilà</span></span><span class="li"><span>une vesprée.</span></span></h2><p>En vieux français, c’est la fin de la journée. L’heure d’en manger une.</p></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="40"><i></i>Fondre</button><button type="button" data-va="56" data-vers="76"><i></i>Tourner</button><button type="button" data-va="98" data-vers="122"><i></i>Praliné</button><button type="button" data-va="145" data-vers="176"><i></i>Enrober</button><button type="button" data-va="200" data-vers="231"><i></i>Goûter</button></div>
   <div class="et ht" data-k="or_" style="--h:44px"><span>Feuille <br>d’or</span></div><div class="et bs" data-k="noisette" data-c="d" style="--h:104px"><span>Noisette <br>entière</span></div><div class="et ht" data-k="praline" data-c="g" style="--h:56px"><span>Praliné <br>maison</span></div><div class="et bs" data-k="coque" data-c="g" style="--h:86px"><span>Chocolat <br>noir 70 %</span></div>
   <div class="jauge" aria-hidden="true"><output>45,0 °C</output><svg viewBox="0 0 300 74"><path id="j0" fill="none" stroke="rgba(251,243,228,.28)" stroke-width="2"/><path id="j1" fill="none" stroke="#efb758" stroke-width="3.500" stroke-linecap="round"/><circle id="j2" r="6.500" fill="#fbf3e4"/></svg></div>
  </div>
@@ -205,7 +210,7 @@ function tour(t){const dt=Math.min(.05,(t-av)/1000||.016);av=t;const y=scrollY,v
  const s=cotes.sam-y;if(!calme&&s<vh&&s+cotes.samh>0)cu.style.transform=`translate3d(0,${((s+cotes.samh/2-vh/2)*-.06).toFixed(1)}px,0)`;
  requestAnimationFrame(tour)}
 addEventListener('scroll',()=>{const y=scrollY;en.classList.toggle('clair',cotes.iv-y<30&&cotes.iv+cotes.ivh-y>60);if(Math.abs(y-ys)>8){en.classList.toggle('cache',y>ys&&y>cotes.iv-cotes.vh*.5);ys=y}},{passive:true});
-addEventListener('resize',taille);new ResizeObserver(mesure).observe(document.body);taille();requestAnimationFrame(tour);window.__film={etat:()=>({cur,cible,recu,img:img.size,F,mode:SV?'video':D?'webcodecs':'-'})};
+addEventListener('resize',taille);new ResizeObserver(mesure).observe(document.body);taille();requestAnimationFrame(tour);window.Film={etat:()=>({cur,cible,images:SV?1:img.size,F}),va:(v,d=true)=>scrollTo({top:cotes.film+Math.min(1,v/FIN)*cotes.long,behavior:d&&!calme?'smooth':'instant'}),FIN};window.__film={etat:()=>({cur,cible,recu,img:img.size,F,mode:SV?'video':D?'webcodecs':'-'})};
 
 /* la boîte */
 const S=[['Vesprée','Praliné noisette, or'],['Caramel','Beurre salé, lait'],['Yuzu','Ganache acidulée'],['Sel','Noir 75 %, fleur de sel'],['Framboise','Pulpe et noir'],['Truffe','Crème, cacao brut']],PX=1.9,Z=[.2234,.5,.7766],VB=[.2336,.4931,.7526],bo=Array(9).fill(-1),bx=$('#bx');
@@ -219,5 +224,7 @@ $('#co').onclick=()=>{$('#ms').textContent='Votre boîte est prête à partir. S
 [1,3,0].forEach((k,i)=>{bo[[0,4,8][i]]=k;maj([0,4,8][i])});
 }
 </script>
+<div class="barre"><a href="#boite">Composer ma boîte</a><a href="tel:+33261911431">Appeler</a></div>
+<script src="../commun/nav.js"></script>
 </body>
 </html>
