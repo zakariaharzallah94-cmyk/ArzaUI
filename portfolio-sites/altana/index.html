@@ -60,13 +60,15 @@ header .bt{min-height:48px;padding:0 24px;font-size:16px}
 footer{background:var(--nuit);color:#b9c4dc;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
 
 @media(max-width:899px){
- .scene::after{background:linear-gradient(180deg,rgba(11,26,51,.34),transparent 15%),linear-gradient(180deg,transparent 24%,rgba(11,20,42,.6) 40%,rgba(11,20,42,.46) 58%,transparent 72%)}
- .ch{width:auto;right:var(--m);top:34svh;transform:none}.ch h1{font-size:clamp(38px,11.2vw,58px)}.ch h2{font-size:clamp(36px,10.6vw,54px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .scene>canvas{transform:translateY(-8.5%)}
+ .scene::after{background:linear-gradient(0deg,rgba(11,22,46,.7) 9%,transparent 24%),linear-gradient(180deg,rgba(11,26,51,.34),transparent 15%),linear-gradient(180deg,transparent 24%,rgba(11,20,42,.6) 40%,rgba(11,20,42,.46) 58%,transparent 72%)}
+ .ch{width:auto;right:var(--m);top:31svh;transform:none}.ch h1{font-size:clamp(38px,11.2vw,58px)}.ch h2{font-size:clamp(36px,10.6vw,54px)}.ch p{margin-top:12px}.ch .bt{display:none}
  .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 76px + env(safe-area-inset-bottom))}
  .barre a{font-weight:600;font-size:17px;background:var(--rose);color:#2b0f08;border-radius:20px 20px 0 0/16px 16px 0 0}.barre a+a{background:#fff;color:var(--e)}
  .res,#venir{grid-template-columns:minmax(0,1fr)}.vue{aspect-ratio:1/1}
  .tot .bt{width:100%}
 }
+@media(max-width:899px) and (max-height:700px){.ch{top:30svh}.ch h1{font-size:36px}.ch h2{font-size:35px}.ch p{font-size:16px;margin-top:8px}}
 </style>
 </head>
 <body>
