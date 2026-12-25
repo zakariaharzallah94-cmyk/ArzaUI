@@ -109,3 +109,15 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Canevas 3D collé en haut (`sticky`) puis recouvert par une section blanche opaque : le navigateur de test n'affiche plus la partie haute du canevas. Rendre le canevas transparent ne fait que cacher le trou ; fond de la section à 0,996 d'opacité = réglé.
 - Fin de plongée : le blanc s'ouvre depuis le centre et la section suivante entre au même moment (0,73 de la course), sinon écran vide.
 - Sans WebGL et avec animations réduites : l'en-tête doit quand même changer de couleur.
+
+## Entrées variées et outils à manipuler (25/12, « alterne, ça plaît », « rajoute du dribbble dans les sites »)
+- L'utilisateur trouvait que toutes les entrées se ressemblaient (défilement partout) : l'entrée change d'un site à l'autre. **Bouton puis animation** (voiture, menuiserie, chocolat), **on manipule**
+  (hôtel : on tire le soleil ; piscine : on maintient pour remplir), **rien à passer** (couture : vestiaire de six capes ; lunettes : texte net à travers les verres), **défilement** (montre, toiture).
+  Le restaurant reste dans sa première version : ne plus y toucher.
+- Moteur `commun/film.js` : `<section id="film" data-mode="clic|glisse|seul" data-vitesse="21">`, `Film.vers(pos, secondes?)` joue, `Film.fixe(pos)` suit le doigt, `Film.suit(cb)`. Film en « tuile » plus bas dans la page :
+  mettre `data-haut` sur la première section (couleur de l'en-tête, barre du téléphone).
+- Chocolatier, moteur à lui : `Film.plonge()`, 10 s avec départ et arrivée doux (`elan`), textes de deux ou trois mots, « Passer » toujours visible, Échap, animation finie d'office si on défile, réglage « animations réduites » respecté.
+- Un petit outil vrai par métier, dessiné dans le style du site : cuve à régler, fournée au vrai compte à rebours, huit tabliers ; couronne à remonter (heure d'arrêt réelle), pied à coulisse, cadran de 60 numéros ;
+  ardoises qu'on retire (le prix suit) puis « Reposer », semaine de chantier où l'on met la pluie. Jamais de carte de statistiques inventées.
+- Contrôle : `tools/cartes-direct.cjs` filme une vraie page image par image pour les vignettes du portfolio. Un SVG dans une grille CSS sans hauteur fixe déborde : `position:absolute;inset:0;margin:auto`.
+- Lancer `tools/chocolat-film.py` réécrit `film/l.json` sans la vidéo : la page n'a plus de film tant que `tools/fluide.py … video` n'a pas fini.

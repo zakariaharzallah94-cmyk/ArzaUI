@@ -155,6 +155,8 @@
 - Demande : refaire les 5 premiers sites avec de la vraie 3D, garder Vesprée et Tierce (navigation plus simple), en ajouter 3 (Roncière couture `cape/`, Aiguevive piscines `piscine/`, lunetier `lunettes/`). « Renfort » n'est pas compté.
 - Règles : images fluides sur téléphone et ordinateur, navigation évidente (menu + barre de 2 boutons sur téléphone, chapitres cliquables), une seule section bloquée par site, un vrai outil par métier. Commun : `commun/base.css`, `commun/film.js`.
 - Méthode et outils : skill `site-film-3d`, « Quatrième modèle ». Rendus hors dépôt : `/home/user/pub3d/dix/` (`file.sh` = file de calcul, reprend seule ; `controle.sh <site> "<positions>"` ; `noir.py` = images à matière perdue).
+- **Entrées variées (25/12, « alterne, ça plaît »)** : bouton (voiture, menuiserie, chocolat), à manipuler (hôtel, piscine), sans animation (couture, lunettes), défilement (montre, toiture) ; petits outils façon Dribbble
+  sur 9 sites. **Restaurant = première version, ne plus y toucher.** La pub `pub-dix/` montre encore les sites d'avant.
 - Pub `pub-dix/` (37,8 s, envoyée le 25/12, vertical, vrais bruitages CC0, sans musique) : `prep.py` → `filme-tout.sh` → `mini.py` → `son.py` → `rendre.sh <mp4>`.
 
 ## Sites « film au défilement » : Vesprée et Tierce (24/12) — `portfolio-sites/chocolatier/`, `portfolio-sites/horloger/`
