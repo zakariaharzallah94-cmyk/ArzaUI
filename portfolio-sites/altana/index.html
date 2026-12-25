@@ -20,14 +20,21 @@ header nav a{font-weight:550}
 @media(hover:hover){.bt:hover{background:#ffc9b6}}
 header .bt{min-height:48px;padding:0 24px;font-size:16px}
 
-#film{--ecrans:4.6}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,26,51,.42),transparent 16%),radial-gradient(70% 46% at 12% 54%,rgba(11,22,46,.62),transparent)}
 .ch,.pas{z-index:2}
 .ch{left:var(--m);top:44svh;transform:translateY(-34%);width:min(640px,46vw);color:#fff}
 .ch h1{font-size:clamp(50px,5.4vw,96px)}.ch h2{font-size:clamp(44px,4.8vw,84px)}
 .ch p{margin-top:16px;max-width:34ch;font-size:clamp(18px,1.4vw,22px)}.ch .bt{margin-top:28px}
 .heure{color:var(--rose);font-weight:600}
-.pas{left:var(--m);bottom:calc(100lvh - 100svh + 26px);width:min(520px,42vw);gap:12px;color:#fff}.pas button{padding-top:12px;font-weight:550;font-size:16px}
+/* le soleil qu’on fait descendre : tout le film suit */
+.sol0{position:absolute;z-index:4;left:calc(var(--m) - 14px);bottom:calc(100lvh - 100svh + 26px);width:min(600px,46vw);color:#fff;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.sol0.tire{cursor:grabbing}
+.sol0 svg{width:100%;height:auto;overflow:visible}.sol0 .li{fill:none;stroke:#ffffff59;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}.sol0 .fa{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round}.sol0 .as{fill:var(--as,#ffd9a8)}.sol0 .ha{fill:var(--as,#ffd9a8);opacity:.28}.sol0 .on{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:onde 2.4s ease-out infinite}.sol0.vu .on{display:none}@keyframes onde{from{transform:scale(.7);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.sol0 dl{display:flex;gap:34px;padding:0 14px;align-items:baseline}.sol0 dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sol0 dd{margin:0;font:400 clamp(30px,2.5vw,42px)/1 var(--ti);font-variant-numeric:tabular-nums;white-space:nowrap}.sol0 .di{margin-left:auto;font:550 16px/1.3 'Albert Sans',sans-serif;transition:opacity .4s}.sol0.vu .di{opacity:0}
+.sol0 input{position:absolute;opacity:0;pointer-events:none;height:10px}.sol0:has(:focus-visible){outline:3px solid #fff;outline-offset:6px}
+/* la clé : une chambre libre, quand la nuit est tombée */
+.cle{position:absolute;z-index:4;right:var(--m);top:calc(96px + 5svh);width:300px;background:#fff;color:var(--e);padding:12px 12px 16px;border-radius:150px 150px 6px 6px;box-shadow:0 40px 80px -30px #000c;opacity:0;visibility:hidden;transform:translateY(36px);transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}.cle.la{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.cle img{width:100%;height:230px;object-fit:cover;border-radius:140px 140px 0 0}.cle b{display:flex;justify-content:space-between;gap:10px;font:400 23px/1.15 var(--ti);margin:14px 4px 2px}.cle span{margin:0 4px;font-size:16px;color:#4a5876}.cle .bt{display:flex;margin:14px 0 0;min-height:52px;border-radius:4px;background:var(--e);color:#fff}
+@media(max-height:720px) and (min-width:900px){.cle img{height:150px}}
 
 #dates{padding:clamp(76px,9vw,150px) var(--m) clamp(70px,8vw,130px);max-width:1560px;margin:auto}
 #dates h2,#place h2,#venir h2{font-size:clamp(40px,4.6vw,82px)}
@@ -41,19 +48,20 @@ header .bt{min-height:48px;padding:0 24px;font-size:16px}
 .quand{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:26px}.quand label,.pl{font-weight:600;display:grid;gap:8px}
 .quand input{min-height:56px;width:100%;border:1px solid #9aa7c0;background:#fff;padding:0 14px;border-radius:0;font-weight:500}
 .pl{grid-template-columns:auto}.pl div{display:grid;grid-template-columns:56px 1fr 56px;border:1px solid #9aa7c0;background:#fff;height:56px;align-items:center;text-align:center;font-weight:500}.pl button{height:54px;font-size:26px;text-align:center;line-height:1}
-.sol{margin-top:24px;font:400 clamp(21px,1.6vw,26px)/1.35 var(--ti);min-height:2.7em}
+.cad{position:relative}.sol{position:absolute;right:clamp(-26px,-1.6vw,-10px);bottom:clamp(18px,2.4vw,40px);width:min(310px,74%);background:#fff;padding:18px 20px;border-radius:6px;box-shadow:0 26px 50px -24px #101f3b80;font:550 17px/1.4 'Albert Sans',sans-serif}.sol svg{width:100%;height:auto;margin-bottom:10px}
 .tot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}.tot output{font:400 clamp(34px,2.8vw,50px)/1 var(--ti);font-variant-numeric:tabular-nums}.tot small{display:block;font:450 16px/1.4 'Albert Sans',sans-serif;color:#4a5876;margin-top:6px}
 #dates .bt{background:var(--e);color:#fff}@media(hover:hover){#dates .bt:hover{background:#22375f}}
 .ok{margin-top:18px;font-weight:600;color:var(--a)}
 
 #place{background:var(--nuit);color:#fff;padding:clamp(76px,9vw,150px) 0 clamp(70px,8vw,130px)}
 #place h2{padding:0 var(--m)}
-.bande{display:flex;gap:clamp(12px,1.5vw,24px);overflow-x:auto;scroll-snap-type:x proximity;padding:clamp(28px,3.4vw,54px) var(--m) 20px;scroll-padding:var(--m);scrollbar-width:thin;scrollbar-color:#6f82aa transparent}
-.bande figure{flex:none;scroll-snap-align:start;width:min(78vw,560px);margin:0}.bande figure:nth-child(even){width:min(66vw,400px)}
-.bande img{width:100%;height:clamp(320px,34vw,520px);object-fit:cover}
-.bande figcaption{margin-top:14px;font-size:18px;max-width:36ch}.bande b{display:block;font:400 26px/1.2 var(--ti);margin-bottom:4px}
-@media(min-width:1000px){.bande{overflow:visible;padding-bottom:0}.bande figure,.bande figure:nth-child(even){flex:1.35 1 0;width:auto;min-width:0}.bande figure:nth-child(even){flex-grow:1}}
-
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(230px,21vw,340px);gap:clamp(10px,1vw,16px);padding:clamp(28px,3.4vw,54px) var(--m) 0}
+.bento>*{margin:0;position:relative;overflow:hidden;border-radius:6px;isolation:isolate}.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.bento>*:hover img{transform:scale(1.045)}}
+.bento figure::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(6,14,30,.86),transparent)}.bento figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-size:17px;line-height:1.4;max-width:34ch}.bento figcaption b,.bento h3{display:block;font:400 26px/1.2 var(--ti);margin-bottom:2px}
+.b1{grid-column:1/6;grid-row:1/3}.b2{grid-column:6/10}.b3{grid-column:10/13}.b4{grid-column:6/9}.b5{grid-column:9/13}
+.neige{background:#dfe6f3;color:var(--e);padding:20px 22px}.neige strong,.eau strong{display:block;font:400 clamp(44px,4.4vw,74px)/1 var(--ti);font-variant-numeric:tabular-nums}.neige p,.eau p{font-size:17px;line-height:1.35}.neige i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;animation:flo linear infinite}@keyframes flo{to{transform:translate(22px,380px)}}
+.neige ol{position:absolute;left:22px;right:22px;bottom:0;height:42%;display:flex;gap:8px;align-items:flex-end}.neige li{flex:1;background:#fff;height:calc(var(--h)*1%);transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s calc(var(--n)*70ms) cubic-bezier(.2,.8,.2,1);border-radius:40px 40px 0 0/14px 14px 0 0}.neige li:last-child{background:var(--rose)}.vu.neige li{transform:none}
+.eau img{z-index:-1}.eau{padding:22px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.eau::after{content:"";position:absolute;inset:25% 0 0;z-index:-1;background:linear-gradient(0deg,rgba(6,14,30,.88),transparent)}
 #venir{padding:clamp(76px,9vw,150px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,110px)}
 #venir dl{display:grid;gap:22px}#venir dt{font-weight:650}#venir dd{margin:2px 0 0}
 #venir .bt{margin-top:28px;background:var(--e);color:#fff}
@@ -63,7 +71,10 @@ footer{background:var(--nuit);color:#b9c4dc;padding:34px var(--m);font-size:16px
  .scene>canvas{transform:translateY(-8.5%)}
  .scene::after{background:linear-gradient(0deg,rgba(11,22,46,.7) 9%,transparent 24%),linear-gradient(180deg,rgba(11,26,51,.34),transparent 15%),linear-gradient(180deg,transparent 24%,rgba(11,20,42,.6) 40%,rgba(11,20,42,.46) 58%,transparent 72%)}
  .ch{width:auto;right:var(--m);top:31svh;transform:none}.ch h1{font-size:clamp(38px,11.2vw,58px)}.ch h2{font-size:clamp(36px,10.6vw,54px)}.ch p{margin-top:12px}.ch .bt{display:none}
- .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 76px + env(safe-area-inset-bottom))}
+ .scene::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:30%;pointer-events:none;background:linear-gradient(0deg,#17243f 30%,transparent)}
+ .sol0{left:8px;right:8px;width:auto;bottom:calc(100lvh - 100svh + 14px + env(safe-area-inset-bottom))}.sol0 dl{gap:18px}.sol0 dd{font-size:30px}.sol0 .di{font-size:15px;position:absolute;right:14px;top:-6px;white-space:nowrap}
+ .cle{width:auto;left:var(--m);right:var(--m);top:auto;bottom:calc(100lvh - 100svh + 158px + env(safe-area-inset-bottom));display:grid;grid-template-columns:86px 1fr auto;grid-template-rows:auto auto;gap:0 14px;align-items:center;padding:8px 10px 8px 8px;border-radius:50px 6px 6px 50px}.cle img{grid-row:1/3;height:78px;border-radius:44px 0 0 44px}.cle b{display:block;margin:0;font-size:20px;align-self:end}.cle span{margin:0;font-size:15px;align-self:start}.cle .bt{grid-area:1/3/3/4;margin:0;padding:0 16px;min-height:48px;font-size:16px}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}.bento>*{grid-column:1/3!important;grid-row:auto;height:72vw}.bento .neige{height:290px}.sol{right:-6px}
  .barre a{font-weight:600;font-size:17px;background:var(--rose);color:#2b0f08;border-radius:20px 20px 0 0/16px 16px 0 0}.barre a+a{background:#fff;color:var(--e)}
  .res,#venir{grid-template-columns:minmax(0,1fr)}.vue{aspect-ratio:1/1}
  .tot .bt{width:100%}
@@ -80,23 +91,23 @@ footer{background:var(--nuit);color:#b9c4dc;padding:34px var(--m);font-size:16px
  <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main>
-<section id="film" data-fxh=".5" data-fxl=".6" aria-label="Le soir tombe sur les Drus, l’hôtel s’allume">
+<section id="film" data-mode="glisse" data-fxh=".5" data-fxl=".6" aria-label="Le soir tombe sur les Drus, l’hôtel s’allume">
  <div class="scene"><canvas aria-hidden="true"></canvas>
-  <div class="ch" data-de="0" data-a="36" data-h="0 42"><h1>Là-haut, le soleil se couche en&nbsp;dernier.</h1><p>Altana, vingt-deux chambres face aux Drus, à Chamonix. <span class="heure" id="ce-soir"></span></p><a class="bt" href="#dates">Choisir mes dates</a></div>
-  <div class="ch" data-de="48" data-a="104" data-h="46 112"><h2>L’ombre monte.</h2><p>Il reste un quart d’heure de rose sur les Drus. C’est l’heure du vin chaud, dehors, sous une couverture.</p></div>
-  <div class="ch" data-de="118" data-a="161"><h2>On a laissé allumé.</h2><p>Poussez la porte, le poêle tourne déjà.</p><a class="bt" href="#dates">Choisir mes dates</a></div>
-  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Le couchant</button><button type="button" data-va="44" data-vers="78"><i></i>L’ombre</button><button type="button" data-va="112" data-vers="160"><i></i>La nuit</button></div>
+  <div class="ch" data-de="0" data-a="40"><h1>Là-haut, le soleil se couche en&nbsp;dernier.</h1><p>Altana, vingt-deux chambres face aux Drus, à Chamonix. <span class="heure" id="ce-soir"></span></p><a class="bt" href="#dates">Choisir mes dates</a></div>
+  <div class="ch" data-de="48" data-a="104"><h2>L’ombre monte.</h2><p>Il reste un quart d’heure de rose sur les Drus. C’est l’heure du vin chaud, dehors, sous une couverture.</p></div>
+  <div class="ch" data-de="118" data-a="161"><h2>On a laissé allumé.</h2><p>Poussez la porte, le poêle tourne déjà.</p></div>
+  <aside class="cle"><img src="img/chambre.webp" alt="" loading="lazy" width="600" height="400"><b>Face aux Drus</b><span>340 € la nuit</span><a class="bt" href="#dates">La voir</a></aside>
+  <div class="sol0"><svg viewBox="0 0 600 116" aria-hidden="true"><path class="li" d="M34 30C190 6 420 20 566 92"/><path class="fa" d="M34 30C190 6 420 20 566 92" pathLength="100" stroke-dasharray="0 100"/><g><circle class="ha" r="27"/><circle class="on" r="27"/><circle class="as" r="17"/></g></svg><dl><div><dt>Heure</dt><dd id="hr"></dd></div><div><dt>Température</dt><dd id="tp"></dd></div><div class="di" aria-hidden="true">Faites descendre le soleil</div></dl><input type="range" min="0" max="160" value="0" step="2" aria-label="Faire descendre le soleil"></div>
  </div>
 </section>
 
 <section id="dates">
  <h2>Votre chambre, votre date.</h2>
  <form class="res" data-ok="">
-  <div class="vue" aria-hidden="true"><img src="img/balcon.webp" alt="" loading="lazy" width="1200" height="800"><img src="img/chambre2.webp" alt="" loading="lazy" width="1200" height="800"><img class="la" src="img/chambre.webp" alt="" width="1200" height="800"></div>
+  <div class="cad"><div class="vue" aria-hidden="true"><img src="img/balcon.webp" alt="" loading="lazy" width="1200" height="800"><img src="img/chambre2.webp" alt="" loading="lazy" width="1200" height="800"><img class="la" src="img/chambre.webp" alt="" width="1200" height="800"></div><p class="sol" aria-live="polite"></p></div>
   <div>
    <div class="chs" role="group" aria-label="Chambre"></div>
    <div class="quand"><label>Arrivée<input type="date" name="d" required></label><div class="pl"><span id="ln">Nuits</span><div role="group" aria-labelledby="ln"><button type="button" aria-label="Une nuit de moins">−</button><output id="nn">2</output><button type="button" aria-label="Une nuit de plus">+</button></div></div></div>
-   <p class="sol" aria-live="polite"></p>
    <div class="tot"><output id="prix"></output><button class="bt" type="submit">Demander ces dates</button></div>
   </div>
  </form>
@@ -104,11 +115,12 @@ footer{background:var(--nuit);color:#b9c4dc;padding:34px var(--m);font-size:16px
 
 <section id="place">
  <h2>Vous n’êtes pas obligé de skier.</h2>
- <div class="bande" tabindex="0" role="region" aria-label="Photos de l’hôtel">
-  <figure><img src="img/sauna.webp" alt="Sauna en bois ouvert sur les prés" loading="lazy" width="1200" height="800"><figcaption><b>Le sauna</b>Chaud dès 15 h. La fenêtre donne sur la montagne, pas sur le parking.</figcaption></figure>
-  <figure><img src="img/table.webp" alt="Osso buco et polenta" loading="lazy" width="800" height="1000"><figcaption><b>La table</b>Un plat qui a mijoté tout l’après-midi. Lui aussi.</figcaption></figure>
-  <figure><img src="img/piscine.webp" alt="Bassin extérieur fumant au clair de lune" loading="lazy" width="1200" height="800"><figcaption><b>Le bassin</b>Dehors, à 36 °C, même quand il neige. Surtout quand il neige.</figcaption></figure>
-  <figure><img src="img/salon.webp" alt="Salon avec grande fenêtre" loading="lazy" width="1200" height="800"><figcaption><b>Le salon</b>Un canapé, une fenêtre, des livres qu’on a vraiment lus.</figcaption></figure>
+ <div class="bento">
+  <figure class="b1"><img src="img/sauna.webp" alt="Sauna en bois ouvert sur les prés" loading="lazy" width="1200" height="800"><figcaption><b>Le sauna</b>Chaud dès 15 h. La fenêtre donne sur la montagne, pas sur le parking.</figcaption></figure>
+  <figure class="b2"><img src="img/salon.webp" alt="Salon avec grande fenêtre" loading="lazy" width="1200" height="800"><figcaption><b>Le salon</b>Un canapé, une fenêtre, des livres qu’on a vraiment lus.</figcaption></figure>
+  <div class="b3 neige"><i style="left:0%;animation-duration:5.0s;animation-delay:-0.0s"></i><i style="left:37%;animation-duration:6.3s;animation-delay:-0.9s"></i><i style="left:74%;animation-duration:7.6s;animation-delay:-1.8s"></i><i style="left:11%;animation-duration:8.9s;animation-delay:-2.7s"></i><i style="left:48%;animation-duration:5.0s;animation-delay:-3.6s"></i><i style="left:85%;animation-duration:6.3s;animation-delay:-4.5s"></i><i style="left:22%;animation-duration:7.6s;animation-delay:-5.4s"></i><i style="left:59%;animation-duration:8.9s;animation-delay:-6.3s"></i><i style="left:96%;animation-duration:5.0s;animation-delay:-7.2s"></i><strong>22 cm</strong><p>tombés cette nuit devant la porte</p><ol aria-hidden="true"><li style="--h:38;--n:0"></li><li style="--h:22;--n:1"></li><li style="--h:64;--n:2"></li><li style="--h:30;--n:3"></li><li style="--h:12;--n:4"></li><li style="--h:48;--n:5"></li><li style="--h:82;--n:6"></li></ol></div>
+  <figure class="b4"><img src="img/table.webp" alt="Osso buco et polenta" loading="lazy" width="800" height="1000"><figcaption><b>La table</b>Un plat qui a mijoté tout l’après-midi.</figcaption></figure>
+  <div class="b5 eau"><img src="img/piscine.webp" alt="Bassin extérieur fumant au clair de lune" loading="lazy" width="1200" height="800"><strong><span id="deg">36</span> °C</strong><p>dans le bassin, dehors, même quand il neige. Surtout quand il neige.</p></div>
  </div>
 </section>
 
@@ -129,8 +141,16 @@ const R=[['Petit balcon','La plus petite, et son fauteuil dehors',210],['Côté 
 l.innerHTML=R.map(r=>`<button type="button"><b>${r[0]}</b><span>${r[1]}</span><em>${r[2]} €</em></button>`).join('');
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,o=new Date,d0=new Date(o.getFullYear(),o.getMonth(),o.getDate()+21);f.d.min=iso(o);f.d.value=iso(d0);
 const jour=()=>{const[a,m,j]=(f.d.value||iso(d0)).split('-').map(Number);return new Date(a,m-1,j)},dd=d=>`${d.getDate()===1?'1er':d.getDate()} ${MOIS[d.getMonth()]}`;
-function dit(){$$('button',l).forEach((e,i)=>e.setAttribute('aria-pressed',i===ch));im.forEach((e,i)=>e.classList.toggle('la',i===ch));$('#nn').textContent=n;const d=jour();$('.sol').textContent=`Le ${dd(d)}, les Drus rougissent vers ${couchant(d)}. On vous garde une chaise.`;$('#prix').innerHTML=`${(R[ch][2]*n).toLocaleString('fr-FR')} €<small>${n} nuit${n>1?'s':''} pour deux, petit déjeuner compris</small>`;const k=$('.ok',f);if(k)k.textContent=''}
+function dit(){$$('button',l).forEach((e,i)=>e.setAttribute('aria-pressed',i===ch));im.forEach((e,i)=>e.classList.toggle('la',i===ch));$('#nn').textContent=n;const d=jour();const [H,m]=couchant(d).split(' h ').map(Number),u=Film.born((H+m/60-16.4)/5.2,0,1),X=20+230*(.12+.76*u);$('.sol').innerHTML=`<svg viewBox="0 0 270 62" aria-hidden="true"><path d="M0 54H270" stroke="#cbd3e2" stroke-width="2"/><path d="M20 54C80 -10 190 -10 250 54" fill="none" stroke="#cbd3e2" stroke-width="2" stroke-dasharray="2 6"/><circle cx="${X.toFixed(1)}" cy="40" r="13" fill="#ff9d78"/></svg>Le ${dd(d)}, les Drus rougissent vers ${couchant(d)}. On vous garde une chaise.`;$('#prix').innerHTML=`${(R[ch][2]*n).toLocaleString('fr-FR')} €<small>${n} nuit${n>1?'s':''} pour deux, petit déjeuner compris</small>`;const k=$('.ok',f);if(k)k.textContent=''}
 $$('button',l).forEach((e,i)=>e.onclick=()=>{ch=i;dit()});const[mo,pl]=$$('.pl button');mo.onclick=()=>{n=Math.max(1,n-1);dit()};pl.onclick=()=>{n=Math.min(14,n+1);dit()};f.d.onchange=dit;dit();
+/* le soleil : on le prend, on le descend, le film suit */
+{const s=$('.sol0'),g=$('.sol0 g'),li=$('.sol0 .li'),fa=$('.sol0 .fa'),i=$('.sol0 input'),L=li.getTotalLength(),cl=$('.cle'),[H,M]=couchant(new Date).split(' h ').map(Number),deb=H*60+M-14;let prise=0,vu=false,dh='';
+const touche=()=>{if(!vu){vu=true;s.classList.add('vu')}};
+Film.suit(c=>{const u=c/160,p=li.getPointAtLength(L*u);g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);fa.setAttribute('stroke-dasharray',`${(u*100).toFixed(1)} 200`);const k=Math.max(0,1-u*1.25);s.style.setProperty('--as',u<.72?`rgb(255 ${Math.round(150+75*k)} ${Math.round(110+70*k)})`:'#e8eefc');const m=Math.round(deb+u*105),h=`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`;if(h!==dh){dh=h;$('#hr').textContent=h;$('#tp').textContent=`−${Math.round(2+u*9)} °C`}cl.classList.toggle('la',c>126);if(!prise)i.value=Math.round(c)});
+const va=e=>{const b=s.firstElementChild.getBoundingClientRect();Film.fixe(Film.born((e.clientX-b.left)/b.width*600-34,0,532)/532*160)};
+s.addEventListener('pointerdown',e=>{prise=1;s.setPointerCapture(e.pointerId);s.classList.add('tire');touche();va(e)});s.addEventListener('pointermove',e=>prise&&va(e));for(const n of ['pointerup','pointercancel'])s.addEventListener(n,()=>{prise=0;s.classList.remove('tire')});i.oninput=()=>{touche();Film.fixe(+i.value)};
+if(!Film.calme)setTimeout(()=>{if(!vu)Film.vers(13,2.6)},900)}
+{const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('vu')),{threshold:.4});o.observe($('.neige'))}
 f.message=()=>`Merci. ${R[ch][0]}, ${n} nuit${n>1?'s':''} à partir du ${dd(jour())} : on vous confirme dans la journée. (Démonstration : rien n’est envoyé.)`}
 </script>
 </body>

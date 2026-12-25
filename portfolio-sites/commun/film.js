@@ -13,7 +13,7 @@ if(!film){const h=$('[data-haut]');let py=0;const f=()=>{const y=scrollY,b=h?h.o
 const mode=film.dataset.mode||'';let jeu=null,voulue=0;const douce=u=>u*u*(3-2*u)*.6+u*.4;
 function vers(v,d){v=born(v,0,FIN);jeu=calme||Math.abs(v-voulue)<.5?null:{de:voulue,a:v,u:0,d:d||Math.max(.8,Math.abs(v-voulue)/(+film.dataset.vitesse||24))};if(!jeu)voulue=v}
 function fixe(v){jeu=null;voulue=born(v,0,FIN)}
-const scene=film.firstElementChild,cv=$('canvas',scene),cx=cv.getContext('2d',{alpha:false}),suite=[];
+const scene=$('.scene',film),cv=$('canvas',scene),cx=cv.getContext('2d',{alpha:false}),suite=[];
 let F='',W=0,H=0,V=null,D=null,SV=null,O=[],buf=null,recu=0,FIN=160,rep={},coupes=[],cur=0,mi=0,cible=0,sens=1,vit=0,bouge=0,gen=0,refaire=true,cadre=[0,0,1,1],affiche=null;
 const img=new Map(),grp=new Map(),portrait=()=>innerWidth/innerHeight<.85,octets=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fx=()=>+(portrait()?film.dataset.fxh:film.dataset.fxl)||.5,fy=()=>+(portrait()?film.dataset.fyh:film.dataset.fyl)||.5;
 function vide(){img.forEach(b=>b.close());img.clear();grp.clear();if(D&&D.state!=='closed')D.close();D=null}
@@ -35,8 +35,10 @@ const limite=()=>{if(!V)return 0;if(recu>=V.taille||SV)return FIN;let k=0;while(
 function pose(b,a){const r=b.width/b.height||V.l/V.h,s=W/H;let w,h;if(s>r){w=W;h=W/r}else{h=H;w=H*r}cx.globalAlpha=a;cadre=[(W-w)*fx(),(H-h)*fy(),w,h];cv.style.opacity=1;cx.drawImage(b,...cadre)}
 function dessine(){if(SV&&SV.readyState>1){cx.globalAlpha=1;const r=V.l/V.h,s=W/H;let w=W,h=W/r;if(s<=r){h=H;w=H*r}cadre=[(W-w)*fx(),(H-h)*fy(),w,h];cv.style.opacity=1;cx.drawImage(SV,...cadre);return}if(!V||!img.size){if(affiche&&cur<1)pose(affiche,1);return}const x=cur/V.pas,a=Math.floor(x+.001),u=x-a;if(img.has(a)){pose(img.get(a),1);if(u>.04&&img.has(a+1))pose(img.get(a+1),u)}else{let m=-1,d=1e9;for(const i of img.keys()){const e=Math.abs(i-x);if(e<d){d=e;m=i}}pose(img.get(m),1)}cx.globalAlpha=1}
 function deplace(){if(!SV||!V||SV.seeking||SV.readyState<1)return;const q=(Math.round(cur/V.pas)+.5)/60;if(Math.abs(SV.currentTime-q)>.009)SV.currentTime=q}
+/* [data-haut] : le premier écran est une autre section, le film est une tuile plus bas dans la page */
+const haut=$('[data-haut]');
 /* la page défile, le film suit en deux temps : ni à-coup au départ, ni à l'arrêt. Au début et à la fin, une petite marge où le film attend */
-const cotes={film:0,long:1,vh:1,bas:1},place=p=>.02+.94*p,inv=u=>born((u-.02)/.94,0,1);
+const cotes={film:0,long:1,vh:1,bas:1,tete:1},place=p=>.02+.94*p,inv=u=>born((u-.02)/.94,0,1);
 /* arrêté au milieu d'un fondu entre deux plans : on finit sur le plan le plus proche */
 const net=c=>{for(const[a,b]of coupes)if(c>a&&c<b)return c<(a+b)/2?a:b;return c};
 function avance(t,dt){let c;if(mode){if(jeu){const u=Math.min(1,jeu.u+dt/jeu.d),q=jeu.de+(jeu.a-jeu.de)*douce(u),ok=q<=limite()+.01;scene.classList.toggle('attend',!ok);if(ok){jeu.u=u;voulue=q;if(u===1)jeu=null}}c=voulue}else c=inv(born((scrollY-cotes.film)/cotes.long,0,1))*FIN;if(Math.abs(c-cible)>.01){sens=c>cible?1:-1;bouge=t}cible=c;const v=Math.min(limite(),t-bouge>160&&V?Math.round(net(c)/V.pas)*V.pas:c),p=cur,k=calme?1:1-Math.exp(-dt*17);mi+=(v-mi)*k;cur+=(mi-cur)*k;if(Math.abs(v-cur)<.01&&Math.abs(v-mi)<.01)cur=mi=v;vit=vit*.7+(V&&dt?(cur-p)/V.pas/dt/1e3:0)*.3;return cur!==p}
@@ -47,15 +49,15 @@ function suit(){for(const c of ch){const z=voulu==='h'&&c.h||c.l,l=cur>=z[0]&&cu
  pas.forEach((p,i)=>{const s=pas[i+1]?pas[i+1].v:FIN,q=born((cur-p.v)/(s-p.v),0,1);if(p.b)p.b.style.transform=`scaleX(${q.toFixed(3)})`;const l=cur>=p.v-.5&&(cur<s-.5||!pas[i+1]);if(l!==p.la){p.la=l;l?p.e.setAttribute('aria-current','step'):p.e.removeAttribute('aria-current')}});
  for(const o of et){const r=rep[o.n],l=!!r&&cur>=o.de&&cur<=o.a;if(l!==o.la){o.la=l;o.e.classList.toggle('la',l);if(l&&'bord'in o.e.dataset)o.w=o.e.firstElementChild.offsetWidth+4}if(l){const ks=o.k||(o.k=Object.keys(r).map(Number).sort((a,b)=>a-b)),i=Math.max(0,ks.findLastIndex?ks.findLastIndex(k=>k<=cur):ks.filter(k=>k<=cur).length-1),A=r[ks[i]],B=r[ks[Math.min(ks.length-1,i+1)]],u=ks[i+1]?(cur-ks[i])/(ks[i+1]-ks[i]):0,d=W/scene.clientWidth,x=(cadre[0]+(A[0]+(B[0]-A[0])*u)*cadre[2])/d;if(voulu==='l'&&!o.w)o.e.style.visibility=x>lw-46?'hidden':'';o.e.style.transform=`translate3d(${(o.w?Math.min(x,lw-o.w):x).toFixed(1)}px,${((cadre[1]+(A[1]+(B[1]-A[1])*u)*cadre[3])/d).toFixed(1)}px,0)`}}
  for(const f of suite)f(cur,FIN)}
-function va(v,doux=true){if(mode){vers(v);if(scrollY>cotes.film+innerHeight*.4)scrollTo({top:cotes.film,behavior:'smooth'});return}scrollTo({top:cotes.film+place(v/FIN)*cotes.long,behavior:doux&&!calme?'smooth':'auto'})}
+function va(v,doux=true){if(mode){vers(v);if(!haut&&scrollY>cotes.film+innerHeight*.4)scrollTo({top:cotes.film,behavior:'smooth'});return}scrollTo({top:cotes.film+place(v/FIN)*cotes.long,behavior:doux&&!calme?'smooth':'auto'})}
 for(const p of pas)p.e.onclick=()=>va(+(p.e.dataset.vers||Math.min(160,p.v+6)));
 let lw=0,lh=0;
 function mesure(){const w=scene.clientWidth,h=scene.clientHeight,v=portrait()?[720,1280]:[1280,720],k=Math.min(devicePixelRatio||1,portrait()?Math.max(v[0]/w,v[1]/h):Math.max(v[0]/w,v[1]/h,1)),y=scrollY;if(w!==lw||h!==lh){lw=w;lh=h;W=cv.width=Math.round(w*k);H=cv.height=Math.round(h*k)}
- cotes.film=film.getBoundingClientRect().top+y;cotes.long=Math.max(1,film.offsetHeight-h);cotes.vh=innerHeight;cotes.bas=cotes.film+film.offsetHeight;refaire=true;const f=portrait()?'h':'l';if(f!==voulu){voulu=f;charge(f)}}
+ cotes.film=film.getBoundingClientRect().top+y;cotes.long=Math.max(1,film.offsetHeight-h);cotes.vh=innerHeight;cotes.bas=cotes.film+film.offsetHeight;cotes.tete=haut?haut.offsetTop+haut.offsetHeight:cotes.bas;refaire=true;const f=portrait()?'h':'l';if(f!==voulu){voulu=f;charge(f)}}
 let voulu='',av=0,py=0;
-function boucle(t){requestAnimationFrame(boucle);const dt=Math.min(.05,Math.max(0,(t-av)/1e3));av=t;const y=scrollY;document.body.classList.toggle('haut',!!mode&&y<cotes.bas-cotes.vh*.55);
- if(tete&&Math.abs(y-py)>6){const b=y>cotes.bas-90;tete.classList.toggle('clair',b);tete.classList.toggle('cache',y>py&&y>cotes.vh*.6&&!document.body.classList.contains('menu'));py=y}
- if(y>cotes.bas+200&&!refaire)return;const m=avance(t,dt);prevoit();deplace();if(m||refaire){refaire=false;dessine();suit()}}
+function boucle(t){requestAnimationFrame(boucle);const dt=Math.min(.05,Math.max(0,(t-av)/1e3));av=t;const y=scrollY;document.body.classList.toggle('haut',!!mode&&y<cotes.tete-cotes.vh*.55);
+ if(tete&&Math.abs(y-py)>6){const b=y>cotes.tete-90;tete.classList.toggle('clair',b);tete.classList.toggle('cache',y>py&&y>cotes.vh*.6&&!document.body.classList.contains('menu'));py=y}
+ if((y>cotes.bas+200||y+cotes.vh<cotes.film-600)&&!refaire&&!jeu)return;const m=avance(t,dt);prevoit();deplace();if(m||refaire){refaire=false;dessine();suit()}}
 addEventListener('resize',mesure);addEventListener('load',mesure);if('ResizeObserver'in window)new ResizeObserver(mesure).observe(document.body);mesure();requestAnimationFrame(t=>{av=t;boucle(t)});
 if(mode==='seul')vers(FIN);
 window.Film={va,vers,fixe,joue:()=>!!jeu,suit:f=>{suite.push(f);refaire=true},born,lisse,calme,$,$$,etat:()=>({cur,cible,F,recu,taille:V&&V.taille,images:img.size,webcodecs:!SV})};

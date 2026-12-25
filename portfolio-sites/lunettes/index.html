@@ -6,7 +6,7 @@
 <title>Cillard, lunetier à Oyonnax</title>
 <meta name="description" content="Des lunettes taillées dans une plaque d’acétate, à Oyonnax. Choisissez la couleur, essayez-les à l’atelier.">
 <meta name="theme-color" content="#b9b2d6">
-<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preload" as="image" href="img/miel.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hepta+Slab:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../commun/base.css">
@@ -20,35 +20,29 @@ header nav a{font-weight:700}
 @media(hover:hover){.bt:hover{background:#40305f}}.bt.c{background:var(--miel);color:var(--e)}@media(hover:hover){.bt.c:hover{background:#ffb95f}}
 header .bt{min-height:48px;padding:0 24px;font-size:17px;border-radius:12px 12px 24px 24px}
 
-#film{--ecrans:4.8}
-.ch{left:var(--m);bottom:calc(100lvh - 100svh + 124px);width:min(560px,40vw)}
-.ch h1{font-size:clamp(48px,5.3vw,96px)}.ch h2{font-size:clamp(42px,4.4vw,80px)}
-.ch p{margin-top:16px;max-width:32ch;font-size:clamp(18px,1.4vw,22px)}.ch .bt{margin-top:26px}
-.pas{left:var(--m);bottom:calc(100lvh - 100svh + 30px);width:min(500px,38vw);gap:10px}.pas button{padding-top:12px;font-weight:700;font-size:16px}
-.rep{font-weight:700;font-size:clamp(16px,1.25vw,19px)}.rep span{position:absolute;left:0;bottom:14px;transform:translateX(-50%);padding:3px 0}.rep::before{content:"";position:absolute;width:9px;height:9px;left:-4.5px;top:-4.5px;border-radius:50%;background:var(--e)}
-
-/* promener le verre */
-#net{background:var(--e);color:#fff;padding:clamp(72px,8vw,130px) 0 clamp(64px,7vw,110px)}
-#net>p{padding:0 var(--m);max-width:40em;font-size:19px}
-.flou{position:relative;margin-top:clamp(18px,2.4vw,40px);touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;overflow:hidden}
-.flou div{padding:clamp(24px,3vw,50px) var(--m);font:500 clamp(40px,7.6vw,132px)/1.08 var(--ti);letter-spacing:-.045em}
-.scene{--vo:203,197,222;--vf:.95}
-.flou .b{filter:blur(clamp(7px,.75vw,13px));opacity:.62}.flou .n{position:absolute;inset:0;background:#3a2c5c;clip-path:circle(var(--r) at var(--x) var(--y));color:var(--miel)}
-.flou{--r:clamp(74px,9.6vw,150px);--x:30%;--y:50%}
-.flou::after{content:"";position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:clamp(9px,1vw,15px) solid #c96a17;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.4);pointer-events:none}
-
-/* la monture */
-#monture{padding:clamp(72px,8vw,130px) 0 clamp(70px,8vw,130px)}
-#monture h2,#comment h2,#venir h2{font-size:clamp(40px,4.6vw,84px)}
-#monture>h2{padding:0 var(--m)}
-.vue{position:relative;margin-top:clamp(18px,2.4vw,40px);height:clamp(300px,46vw,760px);background:var(--lilas);overflow:hidden}
-.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;opacity:0;transition:opacity .45s}.vue img.la{opacity:1}
-.cho{display:grid;grid-template-columns:auto 1fr auto auto;gap:22px clamp(28px,4vw,72px);align-items:center;padding:clamp(22px,2.6vw,40px) var(--m) 0}
-.co{display:flex;gap:12px}.co button{width:60px;height:60px;border-radius:50%;background:var(--c);box-shadow:inset 0 3px 6px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.28);position:relative}.co button[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border:3px solid var(--e);border-radius:50%}
-.cho p b{display:block;font:500 clamp(24px,2vw,34px)/1.15 var(--ti);letter-spacing:-.03em}.cho .px{text-align:right}
-
-#comment{background:var(--lilas);padding:clamp(72px,8vw,130px) var(--m)}
-#comment dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,72px);margin-top:clamp(28px,3.6vw,58px)}#comment dt{font:500 clamp(24px,1.9vw,32px)/1.15 var(--ti);letter-spacing:-.03em}#comment dd{margin:10px 0 0}
+/* la paire : le texte passe derrière, flou ; à travers les verres, il devient net */
+#paire{position:relative;height:100svh;min-height:600px;max-height:1300px;overflow:hidden;background:linear-gradient(#a4a0c2 30%,#cdcadb 72%)}
+.cad{position:absolute;left:50%;top:46%;width:max(100vw,min(177.8svh,2311px));aspect-ratio:16/9;transform:translate(-50%,-50%);container-type:inline-size}.cad>*{position:absolute;inset:0}
+.cad img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}.cad img.la{opacity:1}.dev{-webkit-mask:url(img/monture.webp) 0 0/100% 100%;mask:url(img/monture.webp) 0 0/100% 100%}
+.li{overflow:hidden;font:600 8.6cqw/1 var(--ti);letter-spacing:-.045em;white-space:nowrap;user-select:none;-webkit-user-select:none}.li div{position:absolute;left:0;top:35%;will-change:transform}.li div+div{top:48.5%}
+.li.f{color:transparent;text-shadow:0 0 .1em rgba(58,40,98,.5)}.li.f{clip-path:url(#dehors)}.li.n{clip-path:url(#verres);color:var(--net,#2f1f56)}
+.cad svg path{fill:#2a1c22;mix-blend-mode:multiply;opacity:var(--tt,0)}.cad .rf{fill:url(#rf);mix-blend-mode:screen;opacity:.5}
+.sol{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 90% at 82% 0,rgba(255,214,120,.75),transparent);mix-blend-mode:soft-light;opacity:var(--so,0)}
+.dit{position:absolute;left:var(--m);bottom:clamp(26px,3.4vw,56px);width:min(620px,44vw)}.dit h1{font-size:clamp(40px,4.3vw,80px)}.dit p{margin-top:14px;max-width:34ch}
+.regl{position:absolute;right:var(--m);bottom:clamp(26px,3.4vw,56px);width:min(440px,38vw);background:#fff;border-radius:18px 18px 34px 34px;padding:20px 22px 22px;box-shadow:0 34px 70px -34px #241a3ab3}
+.lg{display:flex;justify-content:space-between;align-items:center;gap:16px}.co{display:flex;gap:10px}.co button{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:inset 0 3px 6px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.28);position:relative}.co button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:3px solid var(--e);border-radius:50%}
+.nc{text-align:right;font-size:16px;line-height:1.35}.nc b{display:block;font:500 23px/1.15 var(--ti);letter-spacing:-.03em}
+.regl label{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:700;font-size:16px}.regl output{font-weight:400}.regl input{margin:6px 0 10px}.regl .lg>b{font:500 26px/1 var(--ti)}
+/* neuf pièces : le film se promène au curseur */
+#pieces{padding:clamp(72px,8vw,130px) var(--m) 0}#pieces h2,#comment h2,#venir h2{font-size:clamp(40px,4.6vw,84px)}#pieces>p{margin-top:14px;max-width:40em}
+#film[data-mode]{height:auto;background:none}.scene{position:relative;margin-top:clamp(24px,3vw,48px);aspect-ratio:16/9;height:auto;max-height:86svh;width:100%;border-radius:22px 22px 44px 44px;background:var(--lilas)}
+.rep{font-weight:700;font-size:clamp(16px,1.25vw,19px);z-index:2}.rep span{position:absolute;left:0;bottom:16px;transform:translateX(-50%);padding:5px 12px;background:#fff;border-radius:9px 9px 16px 16px;white-space:nowrap}.rep::before{content:"";position:absolute;width:11px;height:11px;left:-5.5px;top:-5.5px;border-radius:50%;background:var(--e);border:2px solid #fff}
+.cur{position:absolute;left:50%;bottom:clamp(14px,1.8vw,28px);transform:translateX(-50%);width:min(560px,calc(100% - 28px));background:#fff;border-radius:14px 14px 28px 28px;padding:12px 22px 10px}.cur div{display:flex;justify-content:space-between;font-weight:700;font-size:16px}.cur input{display:block}
+#comment{padding:clamp(72px,8vw,130px) var(--m) 0}
+.pat{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(10px,1vw,16px);margin-top:clamp(28px,3.4vw,54px)}.pat>div{border-radius:18px 18px 38px 38px;background:var(--lilas);padding:clamp(22px,2vw,32px);display:flex;flex-direction:column;min-height:clamp(360px,30vw,480px);position:relative;overflow:hidden}.pat h3{font:500 clamp(24px,1.9vw,32px)/1.15 var(--ti);letter-spacing:-.03em}.pat p{margin-top:8px;font-size:17px}
+.yeux svg{width:100%;height:auto;margin:auto 0 6px;overflow:visible}.yeux b{font:500 34px/1 var(--ti);font-variant-numeric:tabular-nums}
+.pat>.pol{background:var(--e);color:#fff}.pol svg{margin:auto;width:min(210px,70%);display:block}.pol .to{transform-origin:100px 100px;animation:to 9s linear infinite}@keyframes to{to{transform:rotate(360deg)}}.pol b{color:var(--miel)}
+.pat>.vis{background:var(--miel)}.vis svg{margin:auto;width:min(210px,70%);display:block;cursor:pointer}.vis g{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.2,.9,.3,1)}
 #venir{padding:clamp(72px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,110px)}
 #venir p{margin-top:16px;max-width:36ch}
 fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:12px;padding:0}fieldset+fieldset{margin-top:24px}
@@ -57,53 +51,49 @@ fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:12p
 .ok{margin-top:16px;font-weight:700}
 footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
 
-@media(min-width:900px){#c0{width:min(820px,56vw)}}@media(max-width:899px){
- .scene>canvas{transform:translateY(-12%)}.scene .rep{top:-12%}.scene::after{content:"";position:absolute;inset:auto 0 0;height:54%;pointer-events:none;background:linear-gradient(0deg,#cbc5de 50%,rgba(203,197,222,.72) 68%,rgba(203,197,222,0))}.ch,.pas,.rep{z-index:2}.rep[data-rep=branche] span{left:auto;right:-5px;transform:none;white-space:nowrap}
- .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(40px,11.4vw,58px)}.ch h2{font-size:clamp(34px,9.8vw,50px)}.ch p{margin-top:12px}.ch .bt{display:none}
- .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{white-space:nowrap}
+@media(max-width:899px){
+ #paire{height:auto;min-height:100svh;max-height:none;padding:calc(76px + 82vw) var(--m) calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+ .cad{left:-20vw;top:70px;width:145vw;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}.dit,.regl{position:relative;left:auto;right:auto;bottom:auto;width:auto}.dit h1{font-size:clamp(33px,9.2vw,48px)}.dit p{margin-top:8px;font-size:17px;line-height:1.45;max-width:none}.regl{padding:16px 16px 16px;margin:0 -6px}.regl label{margin-top:12px}.regl input{margin:2px 0 6px}.co{gap:8px}
+ .rep[data-rep=branche] span{left:auto;right:-8px;transform:none}.scene{aspect-ratio:9/16;max-height:78svh;width:calc(100% + 2*var(--m) - 20px);margin-left:calc(10px - var(--m))}
  .barre a{font-weight:700;font-size:18px;background:var(--miel);color:var(--e);border-radius:12px 12px 24px 24px}.barre a+a{background:#fff}
- .flou{cursor:auto}.flou div{font-size:clamp(44px,13.4vw,72px)}
- .vue{height:80vw}.cho{grid-template-columns:1fr auto}.co{grid-column:1/3}.cho .bt{grid-column:1/3}
- #comment dl,#venir{grid-template-columns:minmax(0,1fr)}
+ .pat{grid-template-columns:minmax(0,1fr)}.pat>div{min-height:380px}
+ #venir{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:899px) and (max-height:700px){.ch h1{font-size:36px}.ch h2{font-size:32px}.ch p{font-size:16px;margin-top:8px}}
+@media(max-width:899px) and (max-height:700px){.dit p{display:none}.dit h1{font-size:29px}#paire{padding-top:calc(56px + 66vw);gap:10px}.regl{padding:12px 14px}.co button{width:42px;height:42px}.regl label{margin-top:8px}.cad{top:38px}}
+@media(min-width:900px) and (max-height:760px){.cad{top:41%}}
 </style>
 </head>
 <body>
-<a class="ev" href="#monture">Aller aux lunettes</a>
+<a class="ev" href="#pieces">Aller au contenu</a>
 <header>
- <a class="logo" href="#film">Cillard</a>
- <nav id="nav" aria-label="Menu"><a href="#monture">Les lunettes</a><a href="#comment">Comment on fait</a><a href="#venir">Essayer</a></nav>
+ <a class="logo" href="#paire">Cillard</a>
+ <nav id="nav" aria-label="Menu"><a href="#pieces">Les pièces</a><a href="#comment">Comment on fait</a><a href="#venir">Essayer</a></nav>
  <a class="bt" href="#venir">Venir essayer</a>
  <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main>
-<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Une paire de lunettes est découpée dans une plaque d’acétate, puis montée pièce par pièce">
- <div class="scene voile"><canvas aria-hidden="true"></canvas>
-  <div class="ch" id="c0" data-de="0" data-a="26" data-h="0 40"><h1>Vos lunettes sont <span style="white-space:nowrap">là-dedans.</span></h1><p>Cillard, lunetier à Oyonnax. On les découpe dans la plaque, une par une.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
-  <div class="ch" style="--vf:.35" data-de="56" data-a="86" data-h="52 104"><h2>Neuf pièces, trois&nbsp;réglages.</h2><p>Tout se démonte. Une branche cassée se change, on ne rachète pas la paire.</p></div>
-  <div class="ch" style="--vf:.45" data-de="112" data-a="161"><h2>Et on oublie qu’on les porte.</h2><p>Vingt-huit grammes. Vous les chercherez alors qu’elles sont sur votre nez.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
-  <div class="rep" data-rep="face" data-de="62" data-a="86"><span>La face</span></div><div class="rep" data-rep="verre" data-de="62" data-a="86"><span>Le verre</span></div><div class="rep" data-rep="branche" data-de="62" data-a="86"><span>La branche</span></div>
-  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>La plaque</button><button type="button" data-va="44" data-vers="74"><i></i>Les pièces</button><button type="button" data-va="100" data-vers="160"><i></i>La paire</button></div>
- </div>
+<section id="paire" data-haut aria-label="La paire, à régler">
+ <div class="cad" aria-hidden="true"><div class="ba"></div><div class="li f"><div></div><div></div></div>
+  <svg viewBox="0 0 1280 720"><defs><clipPath id="verres" clipPathUnits="objectBoundingBox"><path transform="scale(.00078125 .00138889)" d="M941 200L954 203L967 208L979 215L988 226L994 239L998 252L1000 266L1000 279L1000 293L999 308L997 321L993 335L989 348L983 361L977 373L969 384L959 395L948 403L936 410L923 415L910 418L896 419L882 419L868 416L855 412L843 405L833 395L825 383L818 371L814 358L811 345L808 331L806 317L805 303L806 289L808 276L811 262L816 248L824 237L835 229L847 223L860 218L873 212L886 207L899 202L913 200L927 199zM578 225L595 225L613 227L630 230L646 236L661 244L675 256L685 270L691 286L695 303L696 321L695 338L693 355L690 372L684 389L677 405L668 419L656 433L643 444L629 454L613 461L596 467L579 470L562 472L545 473L527 472L510 468L494 462L479 454L465 443L453 430L444 415L437 399L431 383L427 366L424 349L423 331L425 314L429 297L437 282L448 268L462 257L476 247L492 240L509 235L526 231L543 228L560 226z"/></clipPath><clipPath id="dehors" clipPathUnits="objectBoundingBox"><path transform="scale(.00078125 .00138889)" clip-rule="evenodd" d="M-9 -9H1300V730H-9zM941 200L954 203L967 208L979 215L988 226L994 239L998 252L1000 266L1000 279L1000 293L999 308L997 321L993 335L989 348L983 361L977 373L969 384L959 395L948 403L936 410L923 415L910 418L896 419L882 419L868 416L855 412L843 405L833 395L825 383L818 371L814 358L811 345L808 331L806 317L805 303L806 289L808 276L811 262L816 248L824 237L835 229L847 223L860 218L873 212L886 207L899 202L913 200L927 199zM578 225L595 225L613 227L630 230L646 236L661 244L675 256L685 270L691 286L695 303L696 321L695 338L693 355L690 372L684 389L677 405L668 419L656 433L643 444L629 454L613 461L596 467L579 470L562 472L545 473L527 472L510 468L494 462L479 454L465 443L453 430L444 415L437 399L431 383L427 366L424 349L423 331L425 314L429 297L437 282L448 268L462 257L476 247L492 240L509 235L526 231L543 228L560 226z"/></clipPath><linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff" stop-opacity=".5"/><stop offset=".46" stop-color="#fff" stop-opacity=".18"/><stop offset=".47" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M941 200L954 203L967 208L979 215L988 226L994 239L998 252L1000 266L1000 279L1000 293L999 308L997 321L993 335L989 348L983 361L977 373L969 384L959 395L948 403L936 410L923 415L910 418L896 419L882 419L868 416L855 412L843 405L833 395L825 383L818 371L814 358L811 345L808 331L806 317L805 303L806 289L808 276L811 262L816 248L824 237L835 229L847 223L860 218L873 212L886 207L899 202L913 200L927 199zM578 225L595 225L613 227L630 230L646 236L661 244L675 256L685 270L691 286L695 303L696 321L695 338L693 355L690 372L684 389L677 405L668 419L656 433L643 444L629 454L613 461L596 467L579 470L562 472L545 473L527 472L510 468L494 462L479 454L465 443L453 430L444 415L437 399L431 383L427 366L424 349L423 331L425 314L429 297L437 282L448 268L462 257L476 247L492 240L509 235L526 231L543 228L560 226z"/></svg>
+  <div class="li n"><div></div><div></div></div><div class="dev"></div><div class="sol"></div></div>
+ <div class="dit"><h1>À travers, tout redevient&nbsp;net.</h1><p>Cillard, lunetier à Oyonnax. On les découpe dans la plaque, une par une.</p></div>
+ <div class="regl"><div class="lg"><div class="co" role="group" aria-label="Couleur"></div><p class="nc" aria-live="polite"></p></div>
+  <label for="te">Teinte des verres<output id="tv" for="te"></output></label><input id="te" type="range" min="0" max="85" value="0">
+  <div class="lg"><b>240&nbsp;€</b><a class="bt" href="#venir">Les essayer</a></div></div>
 </section>
-
-<section id="net">
- <p>Promenez le verre avec le doigt ou la souris.</p>
- <div class="flou"><div class="b" aria-hidden="true">Vous plissez les yeux depuis la première ligne. Venez, ça se règle.</div><div class="n">Vous plissez les yeux depuis la première ligne. Venez, ça se règle.</div></div>
-</section>
-
-<section id="monture">
- <h2>Une forme, quatre plaques.</h2>
- <div class="vue"></div>
- <div class="cho"><div class="co" role="group" aria-label="Couleur"></div><p aria-live="polite" class="nc"></p><p class="px"><b>240&nbsp;€</b>la monture</p><a class="bt" href="#venir">Les essayer</a></div>
-</section>
-
+<section id="film" data-mode="clic" aria-label="Une paire de lunettes, de la plaque à la paire montée"><div id="pieces">
+ <h2>Neuf pièces, trois réglages.</h2><p>Tout se démonte. Une branche cassée se change, on ne rachète pas la paire.</p>
+ <div class="scene"><canvas aria-hidden="true"></canvas><div class="rep" data-rep="face" data-de="60" data-a="90"><span>La face</span></div><div class="rep" data-rep="verre" data-de="60" data-a="90"><span>Le verre</span></div><div class="rep" data-rep="branche" data-de="60" data-a="90"><span>La branche</span></div>
+  <div class="cur"><input type="range" min="0" max="159" value="0" aria-label="Monter ou démonter la paire"><div><span>La plaque</span><span>Les pièces</span><span>La paire</span></div></div></div>
+</div></section>
 <section id="comment">
  <h2>Ce qu’on fait pour ce prix.</h2>
- <dl><div><dt>On mesure votre nez</dt><dd>Et l’écart entre vos yeux, et vos oreilles, qui ne sont jamais à la même hauteur. C’est normal.</dd></div><div><dt>On polit trois jours</dt><dd>Dans un tonneau de copeaux de bois, comme avant. L’acétate en sort brillant sans vernis.</dd></div><div><dt>On les garde en état</dt><dd>Réglage, vis, plaquettes : passez quand vous voulez, c’est compris, même dans dix ans.</dd></div></dl>
+ <div class="pat">
+  <div class="yeux"><h3>On mesure vos yeux</h3><p>L’écart entre les deux, et vos oreilles, qui ne sont jamais à la même hauteur. C’est normal.</p><svg viewBox="0 0 400 150" aria-hidden="true"></svg><b id="ev"></b><input id="ec" type="range" min="54" max="74" value="63" aria-label="Écart entre les yeux, en millimètres"></div>
+  <div class="pol"><h3>On polit <b>trois jours</b></h3><p>Dans un tonneau de copeaux de bois, comme avant. L’acétate en sort brillant sans vernis.</p><svg viewBox="0 0 200 200" aria-hidden="true"><g class="to"><path d="M100 8l65 27 27 65-27 65-65 27-65-27L8 100l27-65z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g class="cp"></g></g></svg></div>
+  <div class="vis"><h3>On les garde en état</h3><p>Réglage, vis, plaquettes : passez quand vous voulez, c’est compris, même dans dix ans.</p><svg viewBox="0 0 200 200" role="button" tabindex="0" aria-label="Resserrer la vis"><circle cx="100" cy="100" r="84" fill="#241a3a"/><circle cx="100" cy="100" r="66" fill="#c9a24b"/><circle cx="100" cy="100" r="66" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><g><circle cx="100" cy="100" r="60" fill="none"/><path d="M44 100h112" stroke="#5b3f0c" stroke-width="15"/></g></svg></div>
+ </div>
 </section>
-
 <section id="venir">
  <div><h2>Venez les essayer.</h2><p>Prenez votre ordonnance si vous l’avez, et vos lunettes actuelles, même tordues.</p><p>7, cours de Verdun, 01100 Oyonnax<br><a href="tel:+33465713055">04&nbsp;65&nbsp;71&nbsp;30&nbsp;55</a></p></div>
  <form data-ok=""><fieldset><legend>Quel jour ?</legend><div class="ju" id="jo"></div></fieldset><fieldset><legend>À quelle heure ?</legend><div class="ju" id="he"></div></fieldset><button class="bt" type="submit"></button></form>
@@ -113,14 +103,21 @@ footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}fo
 <div class="barre"><a href="#venir">Essayer</a><a href="tel:+33465713055">Appeler</a></div>
 <script src="../commun/film.js"></script>
 <script>
-{const {$,$$,born,calme}=Film;
-/* le verre : il suit le doigt ; sinon il lit la phrase tout seul quand la section passe */
-const z=$('.flou');let main=0,vu=false,tx=.2,ty=.3,x=.2,y=.3;const va=e=>{const r=z.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;main=performance.now()};z.onpointermove=va;z.onpointerdown=va;
-new IntersectionObserver(e=>{vu=e[0].isIntersecting;if(vu)requestAnimationFrame(tour)}).observe(z);
-function tour(t){if(!vu)return;if(t-main>2600&&!calme){const h=$('.n',z).clientHeight,l=Math.max(1,Math.round(h/(parseFloat(getComputedStyle($('.n',z)).fontSize)*1.08))),u=t/4200%l,k=Math.floor(u);tx=.08+.84*(u-k);ty=(k+.5)/l}x+=(tx-x)*.14;y+=(ty-y)*.14;z.style.setProperty('--x',(x*100).toFixed(2)+'%');z.style.setProperty('--y',(y*100).toFixed(2)+'%');requestAnimationFrame(tour)}
-const C=[['miel','radial-gradient(circle at 35% 30%,#f7a63b,#a8480c 75%)','Miel','la plaque du film'],['encre','#1d2132','Encre','avec tout, tout le temps'],['sapin','radial-gradient(circle at 35% 30%,#3c8a56,#0e3a26 75%)','Sapin','noire de loin, verte de près'],['grenade','radial-gradient(circle at 35% 30%,#e8413c,#7c0b16 75%)','Grenade','pour les jours de réunion']],v=$('.vue'),c=$('.co');
-v.innerHTML=C.map((q,i)=>`<img src="img/${q[0]}.webp" alt="Lunettes ${q[2].toLowerCase()}"${i?' loading="lazy"':''} width="1280" height="720">`).join('');c.innerHTML=C.map(q=>`<button type="button" style="--c:${q[1]}" aria-label="${q[2]}"></button>`).join('');
-const coul=i=>{$$('button',c).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$$('img',v).forEach((b,j)=>{b.classList.toggle('la',j===i);b.setAttribute('aria-hidden',j!==i)});$('.nc').innerHTML=`<b>${C[i][2]}</b>${C[i][3]}`};$$('button',c).forEach((b,i)=>b.onclick=()=>coul(i));coul(0);
+{const {$,$$,born,calme}=Film,s=$('#paire');
+const C=[['miel','radial-gradient(circle at 35% 30%,#f7a63b,#a8480c 75%)','Miel','la plus demandée'],['encre','#1d2132','Encre','avec tout, tout le temps'],['sapin','radial-gradient(circle at 35% 30%,#3c8a56,#0e3a26 75%)','Sapin','verte de tout près'],['grenade','radial-gradient(circle at 35% 30%,#e8413c,#7c0b16 75%)','Grenade','pour les réunions']],c=$('.co'),P=['.ba','.dev'].map(q=>$(q));
+P.forEach(e=>e.innerHTML=C.map(q=>`<img src="img/${q[0]}.webp" alt="" width="1280" height="720">`).join(''));c.innerHTML=C.map(q=>`<button type="button" style="--c:${q[1]}" aria-label="${q[2]}"></button>`).join('');
+const coul=i=>{$$('button',c).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));P.forEach(e=>$$('img',e).forEach((b,j)=>b.classList.toggle('la',j===i)));$('.nc').innerHTML=`<b>${C[i][2]}</b>${C[i][3]}`};$$('button',c).forEach((b,i)=>b.onclick=()=>coul(i));coul(0);
+/* deux phrases qui défilent en sens contraire ; la copie nette suit au même pas */
+const T=['Vous plissez les yeux depuis la première ligne. ','Venez, ça se règle. On a tout le temps. '],R=[0,1].map(i=>$$('.li',s).map(l=>l.children[i]));R.forEach((l,i)=>l.forEach(e=>e.textContent=T[i].repeat(4)));
+if(!calme)R.forEach((l,i)=>l.forEach(e=>{const a=[{transform:'translate3d(0,0,0)'},{transform:'translate3d(-25%,0,0)'}];const n=e.animate(i?a.reverse():a,{duration:i?30000:38000,iterations:Infinity});n.startTime=0}));else R[0].forEach(e=>e.style.transform='translateX(-3%)');
+const te=$('#te'),tv=$('#tv');(te.oninput=()=>{const v=+te.value;s.style.setProperty('--tt',(v/100*1.04).toFixed(3));s.style.setProperty('--so',(v/85*.9).toFixed(2));s.style.setProperty('--net',v>38?'#ffdca6':'#2f1f56');tv.textContent=v<20?'verres clairs':v<57?'légère, catégorie 1':v<82?'moyenne, catégorie 2':'plein soleil, catégorie 3'})();
+/* neuf pièces */
+const cu=$('.cur input');let pr=false;Film.suit(p=>{if(!pr)cu.value=p});cu.onpointerdown=()=>pr=true;cu.onpointerup=cu.onpointercancel=()=>pr=false;cu.oninput=()=>Film.fixe(+cu.value);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();Film.vers(159.75,8)}},{threshold:.4}).observe($('.scene'));
+/* l’écart des yeux, les copeaux, la vis */
+const ec=$('#ec'),oe=$('.yeux svg');(ec.oninput=()=>{const v=+ec.value,d=(v-54)*2.6+66,g=200-d,h=200+d,o=x=>`<path d="M${x-56} 74q56 -56 112 0q-56 50 -112 0z" fill="#fff"/><circle cx="${x}" cy="72" r="23" fill="#7a4a1c"/><circle cx="${x}" cy="72" r="11" fill="#241a3a"/><circle cx="${x+7}" cy="65" r="4" fill="#fff"/><path d="M${x} 104v26" stroke="#241a3a" stroke-width="2.500"/>`;oe.innerHTML=o(g)+o(h)+`<path d="M${g} 122H${h}" stroke="#241a3a" stroke-width="2.500"/>`+[...Array(9)].map((_,i)=>`<path d="M${g+(h-g)*(i+1)/10} 122v${i===4?-14:-8}" stroke="#241a3a" stroke-width="2"/>`).join('');$('#ev').textContent=v+' mm'})();
+$('.cp').innerHTML=[...Array(26)].map((_,i)=>{const a=i*2.4,q=12+i*2.1;return`<rect x="${(94+Math.cos(a)*q).toFixed(1)}" y="${(118+Math.sin(a)*q*.72).toFixed(1)}" width="13" height="6" rx="3" fill="${i%5?'#e7c48a':'#f0a03c'}" transform="rotate(${i*47%180} ${(100+Math.cos(a)*q).toFixed(1)} ${(121+Math.sin(a)*q*.72).toFixed(1)})"/>`}).join('');
+const vi=$('.vis svg');let tr=-24;const vs=()=>{tr+=114;$('g',vi).style.transform=`rotate(${tr}deg)`};$('g',vi).style.transform='rotate(-24deg)';vi.onclick=vs;vi.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vs()}};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(vs,500)}},{threshold:.7}).observe(vi);
 const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],o=new Date,L=[];for(let i=1;L.length<5;i++){const d=new Date(o.getFullYear(),o.getMonth(),o.getDate()+i);if(d.getDay()>1&&!['1/1','1/5','8/5','14/7','15/8','1/11','11/11','25/12'].includes(d.getDate()+'/'+(d.getMonth()+1)))L.push(J[d.getDay()]+' '+d.getDate())}
 const p=(n,q,i,k)=>`<label><input type="radio" name="${n}" value="${q}"${i===k?' checked':''}><span>${q}</span></label>`;$('#jo').innerHTML=L.map((q,i)=>p('j',q,i,0)).join('');$('#he').innerHTML=['9 h 30','11 h','14 h','16 h 30','18 h'].map((q,i)=>p('h',q,i,2)).join('');
 const f=$('#venir form'),lit=()=>Object.fromEntries(new FormData(f)),dit=()=>{const r=lit();$('button',f).textContent=`Venir ${r.j} à ${r.h}`;const k=$('.ok',f);if(k)k.textContent=''};f.onchange=dit;dit();f.message=()=>{const r=lit();return`On vous attend ${r.j} à ${r.h}. (Démonstration : rien n’est vraiment réservé.)`}}

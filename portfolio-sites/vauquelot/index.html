@@ -13,20 +13,26 @@
 <style>
 :root{--f:#f3ede0;--ff:#7d957c;--e:#2b2117;--a:#8a4a1c;--sauge:#c5d1bd;--foret:#2f4633;--trait:#cdbfa5;--fb:#2f4633;--m:clamp(20px,4.6vw,76px);--ti:Besley,Rockwell,Georgia,serif;--t:430 18px/1.55 'Hanken Grotesk','Segoe UI',sans-serif}
 h1,h2,h3{font-weight:500;line-height:1.05;letter-spacing:-.022em}
-header{color:#fdf8ec}header.clair{background:var(--f);color:var(--e)}
+header{color:#fdf8ec}header.fonce{color:var(--e)}header.fonce .bt{background:var(--foret)!important;color:#fdf8ec!important}header.clair{background:var(--f);color:var(--e)}
 .logo{font:600 25px/1 var(--ti);letter-spacing:-.02em;padding:10px 0}
 header nav a{font-weight:600}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:620;font-size:18px;text-decoration:none;background:var(--foret);color:#fdf8ec;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%);transition:background-color .2s}
 @media(hover:hover){.bt:hover{background:#3f5c44}}.bt.c{background:#fdf8ec;color:var(--foret)}@media(hover:hover){.bt.c:hover{background:#fff}}
 header .bt{min-height:46px;padding:0 20px;font-size:17px}header:not(.clair) .bt{background:#fdf8ec;color:var(--foret)}
 
-#film{--ecrans:4.4}
 .ch{left:var(--m);width:min(620px,44vw)}
 #c0{top:clamp(110px,17vh,190px);color:#fdf8ec}
 .ch h1{font-size:clamp(48px,5.5vw,98px)}.ch h2{font-size:clamp(36px,3.6vw,64px)}
 .ch p{margin-top:16px;max-width:34ch;font-size:clamp(18px,1.35vw,21px)}.ch .bt{margin-top:26px}
-.et{bottom:calc(100lvh - 100svh + 118px);background:var(--f);padding:clamp(24px,2.4vw,40px);width:min(500px,38vw)}
-.pas{left:var(--m);bottom:calc(100lvh - 100svh + 28px);width:min(500px,38vw);gap:8px;background:var(--f);padding:12px 16px 0}.pas button{padding-top:9px;font-weight:600;font-size:16px}
+.et{bottom:calc(100lvh - 100svh + 132px);background:var(--f);padding:clamp(24px,2.4vw,40px) clamp(24px,2.4vw,40px) 18px;width:min(520px,40vw)}
+/* « Continuer » : le film ne bouge que quand on le demande */
+.com{position:absolute;z-index:4;left:var(--m);bottom:calc(100lvh - 100svh + 28px);width:min(520px,40vw);display:flex;align-items:center;gap:22px;background:var(--f);padding:22px clamp(24px,2.4vw,40px) 26px;transition:background-color .3s}
+.e0 .com{background:none;padding-left:0;--po:#fdf8ec}.com .bt{border:0;min-width:178px}.e0 .com .bt{background:#fdf8ec;color:var(--foret)}
+.pas{position:static;gap:0;flex:1}.pas button{flex:none;width:44px;min-height:44px;display:grid;place-items:center}.pas button::before{left:14px;right:14px;top:14px;width:12px;height:12px;border-radius:50%;background:none;border:2px solid var(--po,var(--foret));opacity:1}.pas i{left:18px;right:auto;top:18px;width:8px;height:8px;border-radius:50%;background:var(--po,var(--foret));transform:scale(0)!important;transition:transform .3s}.pas .fait i,.pas [aria-current] i{transform:scale(1)!important}.pas .fait::before{opacity:.5}
+/* le plan qui se remplit marche par marche */
+.fp{position:absolute;z-index:3;right:var(--m);bottom:calc(100lvh - 100svh + 28px);width:238px;background:#fdf8ec;color:var(--e);padding:16px 18px 18px;border-radius:3px;box-shadow:0 26px 50px -22px #1c241d99;opacity:0;transform:translateY(24px) rotate(1.4deg);transition:opacity .3s,transform .6s cubic-bezier(.2,.8,.2,1)}.fp.la{opacity:1;transform:rotate(-1.2deg)}
+.fp svg{width:100%;height:auto}.fp path{fill:#e7dcc3;transition:fill .25s}.fp path.p{fill:#c98a4f}.fp path.d{fill:var(--a)}
+.fp p{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 0;max-width:none;font-size:16px}.fp b{font:500 34px/1 var(--ti);font-variant-numeric:tabular-nums}
 
 /* le calcul de l'escalier */
 #calc{padding:clamp(72px,8.4vw,140px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px clamp(32px,6vw,110px);align-items:center;max-width:1620px;margin:auto}
@@ -37,6 +43,7 @@ header .bt{min-height:46px;padding:0 20px;font-size:17px}header:not(.clair) .bt{
 .plan text{font:600 21px 'Hanken Grotesk',sans-serif;fill:var(--foret)}
 .bil{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;border-top:2px solid var(--e);padding-top:18px}.bil b{display:block;font:500 clamp(30px,2.6vw,46px)/1.05 var(--ti);font-variant-numeric:tabular-nums;white-space:nowrap}.bil span{font-size:17px;line-height:1.3;display:block;margin-top:4px}
 .conf{margin-top:20px;font-weight:600;min-height:3em}
+.plan{position:relative}.fiche{position:absolute;left:clamp(16px,2.4vw,38px);top:clamp(16px,2.4vw,38px);width:clamp(150px,13vw,206px);background:#fdf8ec;padding:14px 16px 16px;border-radius:3px;box-shadow:0 20px 40px -22px #1c241d99;transform:rotate(-1.6deg)}.fiche b{font-weight:620;font-size:16px;display:block;margin-top:10px;line-height:1.25}.fiche svg{height:clamp(84px,8vw,124px)}.fiche path{fill:#c98a4f;stroke:#fdf8ec;stroke-width:2}
 
 /* bois */
 #bois{position:relative;padding:clamp(72px,8.4vw,140px) var(--m);color:#fdf8ec;overflow:hidden;isolation:isolate}
@@ -46,8 +53,13 @@ header .bt{min-height:46px;padding:0 20px;font-size:17px}header:not(.clair) .bt{
 
 /* réalisations */
 #faits{padding:clamp(72px,8.4vw,140px) var(--m)}
+@media(min-width:900px) and (max-width:1250px){.com{gap:10px}.com .bt{min-width:160px;padding:0 16px;font-size:17px;white-space:nowrap}.pas button{width:30px}.pas button::before{left:7px;right:7px}.pas i{left:11px}}
 .ga{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(14px,1.6vw,26px);margin-top:clamp(28px,3.4vw,56px)}.ga figure{margin:0}.ga img{width:100%;height:clamp(320px,42vw,680px);object-fit:cover}.ga figcaption{margin-top:12px;font-weight:550}
-.suite{display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(18px,3vw,56px);margin-top:clamp(40px,5vw,80px)}.suite b{display:block;font:500 26px/1.15 var(--ti);margin-bottom:6px}
+.suite{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:clamp(14px,1.6vw,26px);margin-top:clamp(14px,1.6vw,26px)}.suite li{padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;min-height:clamp(330px,27vw,440px);background:var(--sauge);overflow:hidden;position:relative}.suite li:nth-child(2){background:#e3d2b3}.suite li:nth-child(3){background:var(--foret);color:#fdf8ec}.suite b{display:block;font:500 clamp(24px,2vw,32px)/1.1 var(--ti);margin-bottom:8px}.suite .v{margin-bottom:auto;position:relative;height:clamp(130px,12vw,200px)}
+/* le mètre se déroule, l’éventail s’ouvre, l’agenda se remplit */
+.metre{position:absolute;left:calc(-1*clamp(20px,2vw,32px));top:32%;height:58px;width:calc(100% + 40px);background:#f0bf3f;color:#2b2117;clip-path:inset(0 88% 0 0);transition:clip-path 1.7s .15s cubic-bezier(.3,.7,.1,1);background-image:repeating-linear-gradient(90deg,#2b2117 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,#2b2117 0 1px,transparent 1px 8.8px);background-size:100% 26px,100% 13px;background-repeat:no-repeat;background-position:0 100%}.metre span{position:absolute;top:7px;font-weight:620;font-size:16px;font-variant-numeric:tabular-nums}.vu .metre{clip-path:inset(0 22% 0 0)}.metre::after{content:"";position:absolute;right:22%;top:0;bottom:0;width:9px;background:#8d8d88}
+.even i{position:absolute;left:50%;bottom:-18%;width:clamp(86px,8vw,128px);height:128%;margin-left:calc(clamp(86px,8vw,128px)/-2);background-size:cover;border-radius:3px;box-shadow:0 10px 22px -12px #2b211799;transform-origin:50% 120%;transition:transform .9s cubic-bezier(.2,1.2,.3,1)}.vu .even i:nth-child(1){transform:rotate(-24deg)}.vu .even i:nth-child(3){transform:rotate(24deg)}@media(hover:hover){.suite li:hover .even i:nth-child(1){transform:rotate(-31deg)}.suite li:hover .even i:nth-child(3){transform:rotate(31deg)}}
+.agen{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-content:start}.agen i{aspect-ratio:1;border-radius:2px;background:#ffffff1f;transition:background-color .3s calc(var(--n)*34ms)}.vu .agen i{background:#c5d1bd}.vu .agen i.pose{background:#f0bf3f}
 #parler{background:var(--foret);color:#fdf8ec;padding:clamp(64px,7.4vw,120px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,110px);--foc:#fdf8ec}
 #parler p{margin-top:16px;max-width:36ch}.tel{display:inline-block;margin-top:18px;font:500 clamp(34px,3.4vw,60px)/1.1 var(--ti);text-decoration:none;white-space:nowrap}
 #parler form{display:grid;gap:16px}#parler label{display:grid;gap:7px;font-weight:600}#parler input,#parler textarea{min-height:56px;border:0;border-radius:0;background:#fdf8ec;color:var(--e);padding:14px 16px;width:100%;font-weight:450}#parler .bt{justify-self:start}
@@ -56,8 +68,10 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
 
 @media(max-width:899px){
  .ch{width:auto;right:var(--m)}#c0{top:calc(80px + env(safe-area-inset-top))}.ch h1{font-size:clamp(40px,11.6vw,60px)}.ch h2{font-size:clamp(30px,8.6vw,44px)}.ch .bt{display:none}.ch p{margin-top:12px}
- .et{left:0;right:0;bottom:calc(100lvh - 100svh + 132px + env(safe-area-inset-bottom));padding:20px var(--m) 14px}.et p{margin-top:8px}
- .pas{left:0;right:0;width:auto;bottom:calc(100lvh - 100svh + 68px + env(safe-area-inset-bottom));padding:12px var(--m) 4px}
+ .et{left:0;right:0;width:auto;bottom:calc(100lvh - 100svh + 87px + env(safe-area-inset-bottom));padding:20px var(--m) 8px}.et p{margin-top:8px;font-size:17px}
+ .com{left:0;right:0;width:auto;bottom:calc(100lvh - 100svh);padding:14px var(--m) calc(18px + env(safe-area-inset-bottom));gap:12px;justify-content:space-between}.e0 .com{padding-left:var(--m)}.com .bt{min-width:0;flex:1;white-space:nowrap;padding:0 14px}.pas{flex:none}.com .bt{font-size:17px}.pas button{width:28px}.pas button::before{left:6px;right:6px}.pas i{left:10px}
+ .fp{right:16px;bottom:auto;top:calc(82px + env(safe-area-inset-top));width:140px;padding:10px 12px 12px}.fp p{margin-top:6px;font-size:14px}.fp b{font-size:24px}
+ .fiche{position:static;display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;width:auto;margin-top:12px;transform:none;box-shadow:none}.fiche svg{height:74px}.fiche b{margin:0}.suite li{min-height:310px}.suite .even i{bottom:14%;height:104%;width:92px;margin-left:-46px}.ess{gap:20px}.ess button{font-size:clamp(28px,8.4vw,40px)}
  .barre a{font-weight:620;font-size:18px;background:var(--foret);color:#fdf8ec}.barre a+a{background:#fdf8ec;color:var(--foret)}.barre{gap:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
  #calc,.ga,.suite,#parler{grid-template-columns:minmax(0,1fr)}#calc{gap:0}#calc>div:first-child{display:contents}#calc h2{order:0}#calc>div>p:not(.conf){order:1}.plan{order:2;margin-top:22px;padding:12px}.plan text{font-size:32px}#calc .reg{order:3;margin-top:18px}#calc .bil{order:4;margin-top:16px}#calc .conf{order:5}.ga img{height:88vw}.ga figure+figure img{height:66vw}.bil{gap:10px}.bil span{font-size:16px}
 }
@@ -72,14 +86,15 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
  <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main>
-<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un copeau de rabot devient un escalier en colimaçon">
+<section id="film" data-mode="clic" data-vitesse="21" data-fxh=".5" data-fxl=".5" aria-label="Un copeau de rabot devient un escalier en colimaçon">
  <div class="scene"><canvas aria-hidden="true"></canvas>
-  <div class="ch" id="c0" data-de="0" data-a="30" data-h="0 17"><h1>Tout part d’un copeau.</h1><p>Vauquelot, menuisier à Nancy. Escaliers, portes et cuisines en bois massif.</p><a class="bt c" href="#calc">Dessiner mon escalier</a></div>
-  <div class="ch et" data-de="33" data-a="53" data-h="22 53"><h2>Fin comme du papier.</h2><p>Quand le copeau s’enroule tout seul, la lame est bien réglée.</p></div>
-  <div class="ch et" data-de="58" data-a="88"><h2>Marche après marche.</h2><p>Chacune est taillée pour sa place. Aucune ne va ailleurs.</p></div>
-  <div class="ch et" data-de="94" data-a="122"><h2>Collé, puis chevillé.</h2><p>C’est plus long qu’avec des vis, et l’escalier se tait quand vous rentrez tard.</p></div>
-  <div class="ch et" data-de="136" data-a="161"><h2>Et il tient tout seul.</h2><p>Donnez-nous la hauteur de votre pièce, on vous dessine le vôtre.</p></div>
-  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Le copeau</button><button type="button" data-va="56" data-vers="80"><i></i>Les marches</button><button type="button" data-va="130" data-vers="160"><i></i>L’escalier</button></div>
+  <div class="ch" id="c0" data-de="0" data-a="12"><h1>Tout part d’un copeau.</h1><p>Vauquelot, menuisier à Nancy. Escaliers, portes et cuisines en bois massif.</p></div>
+  <div class="ch et" data-de="36" data-a="50"><h2>Fin comme du papier.</h2><p>Quand le copeau s’enroule tout seul, la lame est bien réglée.</p></div>
+  <div class="ch et" data-de="64" data-a="92"><h2>Marche après marche.</h2><p>Chacune est taillée pour sa place. Aucune ne va ailleurs.</p></div>
+  <div class="ch et" data-de="103" data-a="116"><h2>Collé, puis chevillé.</h2><p>C’est plus long qu’avec des vis, et l’escalier se tait quand vous rentrez tard.</p></div>
+  <div class="ch et" data-de="146" data-a="161"><h2>Et il tient tout seul.</h2><p>Donnez-nous la hauteur de votre pièce, on vous dessine le vôtre.</p></div>
+  <aside class="fp" aria-hidden="true"><svg viewBox="-104 -104 208 208"></svg><p><span>Marche</span><b>1</b></p></aside>
+  <div class="com"><button class="bt" type="button" id="suite">Continuer</button><div class="pas" aria-label="Étapes"><button type="button" data-va="0" data-vers="0" aria-label="Le copeau"><i></i></button><button type="button" data-va="30" data-vers="46" aria-label="La spirale"><i></i></button><button type="button" data-va="60" data-vers="84" aria-label="Les marches"><i></i></button><button type="button" data-va="100" data-vers="110" aria-label="L’assemblage"><i></i></button><button type="button" data-va="140" data-vers="160" aria-label="L’escalier fini"><i></i></button></div></div>
  </div>
 </section>
 
@@ -89,7 +104,7 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
   <div class="reg"><label for="l">Place au sol<output id="vl"></output></label><input id="l" type="range" min="260" max="560" value="400" step="5"></div>
   <div class="bil" aria-live="polite"><p><b id="nm"></b><span>marches à monter</span></p><p><b id="hm"></b><span>par marche</span></p><p><b id="gi"></b><span>pour poser le pied</span></p></div>
   <p class="conf" aria-live="polite"></p></div>
- <div class="plan"><svg viewBox="0 0 720 562" aria-hidden="true"></svg></div>
+ <div class="plan"><svg viewBox="0 0 720 562" aria-hidden="true"></svg><div class="fiche"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg><b></b></div></div>
 </section>
 
 <section id="bois">
@@ -100,7 +115,7 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
 <section id="faits">
  <h2>Ce qui sort de l’atelier.</h2>
  <div class="ga"><figure><img src="img/porte.webp" alt="Double porte ancienne en bois" loading="lazy" width="800" height="1200"><figcaption>Porte à deux vantaux, refaite à l’identique</figcaption></figure><figure><img src="img/cuisine.webp" alt="Cuisine en bois clair" loading="lazy" width="1200" height="960"><figcaption>Cuisine en érable, tiroirs à queues d’aronde</figcaption></figure></div>
- <ol class="suite"><li><b>On vient mesurer</b>Une heure chez vous. On repart avec les cotes et une idée du prix.</li><li><b>Vous touchez le bois</b>À l’atelier, sur une vraie marche. On ne choisit pas un escalier sur un écran.</li><li><b>On pose en deux jours</b>Six semaines d’atelier, deux jours de bruit, et vous montez.</li></ol>
+ <ol class="suite"><li><div class="v" aria-hidden="true"><div class="metre"><span style="left:24px">10</span><span style="left:112px">20</span><span style="left:200px">30</span><span style="left:288px">40</span><span style="left:376px">50</span><span style="left:464px">60</span></div></div><b>On vient mesurer</b>Une heure chez vous. On repart avec les cotes et une idée du prix.</li><li><div class="v even" aria-hidden="true"><i style="background-image:url(img/noyer.webp)"></i><i style="background-image:url(img/chene.webp)"></i><i style="background-image:url(img/erable.webp)"></i></div><b>Vous touchez le bois</b>À l’atelier, sur une vraie marche. On ne choisit pas un escalier sur un écran.</li><li><div class="v agen" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i><i style="--n:28"></i><i style="--n:29"></i><i style="--n:30" class=pose></i><i style="--n:31" class=pose></i></div><b>On pose en deux jours</b>Six semaines d’atelier, deux jours de bruit, et vous montez.</li></ol>
 </section>
 
 <section id="parler">
@@ -112,17 +127,24 @@ footer{background:var(--e);color:#cfc0a8;padding:34px var(--m);font-size:16px}fo
 <div class="barre"><a href="#calc">Mon escalier</a><a href="tel:+33353017318">Appeler</a></div>
 <script src="../commun/film.js"></script>
 <script>
-{const {$,$$}=Film,h=$('#h'),l=$('#l'),svg=$('.plan svg'),f=$('#parler form'),fr=(v,d=1)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+{const {$,$$}=Film,part=(n,k,r=100)=>{const a=k/n*2*Math.PI-2.36,b=(k+1)/n*2*Math.PI-2.36,p=(q,s)=>`${(s*Math.cos(q)).toFixed(1)} ${(s*Math.sin(q)).toFixed(1)}`;return`M${p(a,26)}L${p(a,r)}A${r} ${r} 0 0 1 ${p(b,r)}L${p(b,26)}A26 26 0 0 0 ${p(a,26)}z`},h=$('#h'),l=$('#l'),svg=$('.plan svg'),f=$('#parler form'),fr=(v,d=1)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
 /* règle de Blondel : deux hauteurs + un giron = le pas, entre 60 et 64 cm */
 function dit(){const H=+h.value,L=+l.value;let n=Math.round(H/17.5),m=1e9;for(let k=Math.ceil(H/21);k<=Math.floor(H/16);k++){const e=Math.abs(2*H/k+Math.min(30,L/(k-1))-63);if(e<m){m=e;n=k}}const c=H/n,g=Math.min(30,L/(n-1)),p=2*c+g;
  $('#vh').textContent=fr(H/100,2)+' m';$('#vl').textContent=fr(L/100,2)+' m';$('#nm').textContent=n;$('#hm').textContent=fr(c)+' cm';$('#gi').textContent=fr(g)+' cm';
  $('.conf').textContent=g<20?'Trop raide pour monter droit : ici, on vous fera un colimaçon, comme dans le film.':p<60?'Un peu court sous le pied. Un quart tournant le rendra plus doux.':p<=64.6?'Le bon pas : vous monterez sans y penser, même avec un panier de linge.':'De grandes marches, très confortables. Il y a la place, profitons-en.';
+ const tour=g<20,fi=$('.fiche svg');fi.innerHTML=tour?Array.from({length:n},(_,i)=>`<path d="${part(n,i)}"/>`).join(''):Array.from({length:n-1},(_,i)=>`<path d="M${(-100+i*200/(n-1)).toFixed(1)} -34h${(200/(n-1)).toFixed(1)}v68h${(-200/(n-1)).toFixed(1)}z"/>`).join('');$('.fiche b').textContent=(tour?'Vu de dessus : colimaçon, ':'Vu de dessus : droit, ')+n+' marches';
  const E=Math.min(600/L,470/(H+97)),x0=60,y0=506,X=i=>x0+i*g*E,Y=i=>y0-i*c*E,q=v=>v.toFixed(1),xe=X(n-1),ye=Y(n),rh=94*E;let b='',r='';for(let i=0;i<n-1;i++){b+=`<rect x="${q(X(i)-5)}" y="${q(Y(i+1))}" width="${q(g*E+7)}" height="10" rx="2" fill="#a8632c"/>`;const x=X(i)+g*E*.5;r+=`<path d="M${q(x)} ${q(Y(i+1))}V${q(Y(i+1)-rh)}" stroke="#2f4633" stroke-width="2.4"/>`}
  const xa=X(0)+g*E*.5,ya=Y(1)-rh,xb=X(n-2)+g*E*.5,yb=Y(n-1)-rh;svg.innerHTML=`<path d="M${q(x0-6)} ${y0}L${q(xe)} ${q(ye+8)}V${q(ye+44)}L${q(x0+34)} ${y0}z" fill="#c98a4f"/><path d="M0 ${y0+3}H720" stroke="#2f4633" stroke-width="6"/><path d="M${q(xe)} ${q(ye)}H720v20H${q(xe)}z" fill="#2f4633"/>${r}${b}<path d="M${q(xa-16)} ${q(ya)}H${q(xa)}L${q(xb)} ${q(yb)}L${q(xe+10)} ${q(ye-rh)}H720" fill="none" stroke="#2f4633" stroke-width="7" stroke-linejoin="round"/><text x="${x0}" y="548">${fr(L/100,2)} m au sol</text><text x="708" y="${q((y0+ye)/2+24)}" text-anchor="end">${fr(H/100,2)} m</text>`;
  f.quoi.value=`Un escalier : ${fr(H/100,2)} m de haut, ${fr(L/100,2)} m au sol, ${n} marches.`}
 h.oninput=l.oninput=dit;dit();
 const B=[['Chêne','Le classique d’ici. Dur, il encaisse les chaussures de ski et les enfants qui descendent sur les fesses.'],['Noyer','Le plus sombre. Il se patine et devient plus beau à l’endroit où l’on pose la main.'],['Érable','Le plus clair. Il fait entrer la lumière dans une cage d’escalier sans fenêtre.']],e=$('.ess'),s=$('#bois');
 e.innerHTML=B.map(b=>`<button type="button">${b[0]}</button>`).join('');const bois=i=>{$$('button',e).forEach((x,k)=>x.setAttribute('aria-pressed',k===i));$$(':scope>img',s).forEach((x,k)=>x.classList.toggle('la',k===i));$('p',s).textContent=B[i][1];s.classList.toggle('sombre',i!==1)};$$('button',e).forEach((x,i)=>x.onclick=()=>bois(i));bois(1);
+/* l’entrée : « Continuer » joue l’étape suivante, le plan compte les marches posées */
+{const su=$('#suite'),sc=$('.scene'),P=$$('.pas button'),st=[0,46,84,110,160],s=$('.fp svg'),fp=$('.fp'),nb=$('.fp b');s.innerHTML=Array.from({length:16},(_,i)=>`<path d="${part(16,i)}"/>`).join('');const w=[...s.children];let e=-1,m=-1;
+su.onclick=()=>{const n=st.find(v=>v>cible+2);if(n===undefined)$('#calc').scrollIntoView();else{cible=n;Film.vers(n)}};P.forEach((b,i)=>b.addEventListener('click',()=>cible=st[i]));let cible=0;
+Film.suit(c=>{const k=st.reduce((a,v,i)=>c>=v-2?i:a,0);if(k!==e){e=k;P.forEach((b,i)=>b.classList.toggle('fait',i<k));su.textContent=k===4?'Dessiner le mien':'Continuer'}sc.classList.toggle('e0',c<24);$('header').classList.toggle('fonce',c>57);
+ const n=Math.min(21,Math.max(1,Math.floor(5+(c-56)/50*20)));fp.classList.toggle('la',c>60&&c<128);if(n!==m){m=n;nb.textContent=n;w.forEach((x,i)=>x.setAttribute('class',i===(n-1)%16?'d':i<n?'p':''))}})}
+{const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('vu')),{threshold:.4});$$('.suite li').forEach(x=>o.observe(x))}
 f.message=()=>`Merci ${f.nom.value}, on regarde ça ce soir à l’établi. (Démonstration : rien n’est envoyé.)`}
 </script>
 </body>
