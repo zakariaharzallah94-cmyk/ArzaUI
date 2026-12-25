@@ -133,4 +133,15 @@ def V2(t):  # un seul prix ; la main se retire
     camera(-.0125, LIG[0] - .003, .225 - .022 * lis(0, duree, t), net=(0, LIG[0] + .006, 0))
 
 
+def V3(t):  # le téléphone posé à côté du bloc, écran éteint : l'écran de l'app est posé au montage
+    main_a((.5, -.6, .3), (.5, -.6, .3)); temps(30); EM.default_value = 0; CRA.location = (.0625, .137, SOL + .0043); CRA.rotation_quaternion = Vector((.10, 1, .002)).to_track_quat('Z', 'Y'); camera(.013, .197, .335, gauche=5, bas=17, rol=1, net=(.012, .206, 0), ouv=11)
+
+
+if '--reperes' in sys.argv:  # positions à l'écran (px) des prix pendant V1, et des coins de l'écran du téléphone dans V3
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    sc.render.resolution_x, sc.render.resolution_y = 1080, 1920; px = lambda p: (lambda q: [round(q.x * 1080, 1), round((1 - q.y) * 1920, 1)])(wc(sc, cam, Vector(p))); suit = []
+    for n in range(int(duree * 30) + 1): V1(n / 30); bpy.context.view_layer.update(); suit.append([px((x, y, 0)) for y in LIG for x in (-.034, .020)])
+    V3(0); bpy.context.view_layer.update(); e = next(o for o in bpy.data.objects if o.name.startswith('ecran') and o.parent == tel); coins = [px(e.matrix_world @ Vector((sx * .0695 / 2, sy * .1495 / 2, 0))) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+    json.dump(dict(prix=suit, coins=coins), open(f'{ICI2}/../src/crayon-reperes.json', 'w')); print('coins', coins, 'prix à 13 s', suit[390]); os._exit(0)
+
 SOIR = False; exec(src2[src2.index('r = sc.render;'):].replace('AgX - High Contrast', 'AgX - Medium High Contrast').replace("file_format = 'PNG'", "file_format = 'JPEG'; r.image_settings.quality = 96").replace('.png', '.jpg').replace("opt('expo', .55 if SOIR else .10)", "opt('expo', .55)"))
