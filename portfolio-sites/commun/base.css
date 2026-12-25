@@ -1,6 +1,6 @@
 /* Socle commun : film, chapitres, menu, barre du téléphone. Chaque site apporte ses couleurs, ses lettres et sa mise en page. */
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:0}
 body{background:var(--f);color:var(--e);font:var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 img,canvas,video,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 h1,h2,h3{font-family:var(--ti);text-wrap:balance}p,li,dd{text-wrap:pretty}ul,ol{list-style:none;padding:0}

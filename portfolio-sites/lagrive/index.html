@@ -58,12 +58,13 @@ header .bt{min-height:48px;padding:0 24px;font-size:17px}
 footer{background:var(--noir);color:#b9b9b4;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
 
 @media(min-width:900px){#c0{left:37vw}}
+.rep[data-rep=bosse] i{position:absolute;--u:max(100lvh/1280,100vw/720);left:calc(var(--u)*-203);top:calc(var(--u)*-230);width:calc(var(--u)*164);height:calc(var(--u)*228);border:2px solid var(--a);border-radius:50%;animation:la 1.9s ease-out infinite}@media(min-width:900px){.rep[data-rep=bosse] i{--u:max(100lvh/720,100vw/1280);left:calc(var(--u)*-118);top:calc(var(--u)*-52);width:calc(var(--u)*170);height:calc(var(--u)*152)}}@media(prefers-reduced-motion:reduce){.rep[data-rep=bosse] i{animation:none!important}}@keyframes la{0%{transform:scale(1.25);opacity:0}30%,70%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @media(max-width:899px){
  .scene>canvas{transform:translateY(-13%)}.scene::after{height:72%;background:linear-gradient(0deg,#0d0e0f 20%,rgba(12,13,14,.55) 50%,transparent)}
  .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}
  .ch h1{font-size:clamp(44px,13vw,66px)}.ch h2{font-size:clamp(38px,11vw,56px)}.ch p{margin-top:12px}.ch .bt{display:none}
  .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{font-size:15px;white-space:nowrap;flex:1 1 auto}
- .rep[data-rep=bosse] i{position:absolute;--u:max(100lvh/1280,100vw/720);left:calc(var(--u)*-203);top:calc(var(--u)*-230);width:calc(var(--u)*164);height:calc(var(--u)*228);border:2px solid var(--a);border-radius:50%;animation:la 1.9s ease-out infinite}@media(prefers-reduced-motion:reduce){.rep[data-rep=bosse] i{animation:none!important}}@keyframes la{0%{transform:scale(1.25);opacity:0}30%,70%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+
  .barre a{font-weight:620;font-size:18px;background:var(--a);color:#161718;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}.barre a+a{background:#fff}
  .est,.fa li,.fa li:nth-child(even),#assur,#nous{grid-template-columns:minmax(0,1fr)}.fa li:nth-child(even) img{order:0}.fa img{height:68vw}
  .auto{margin:18px calc(var(--m)*-1 + 4px) 0}.dev .bt{width:100%}
