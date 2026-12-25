@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, random, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { DUREE, JAUNE, Monde, MONDES, NOIR, SEQ, T } from './contenu';
 
 const W = 1080, H = 1920, CY = 1096, ZP = 0.735;
@@ -67,7 +67,7 @@ const OMB = '0 4px 46px rgba(0,0,0,.42)', clair = (c: string) => c.startsWith('#
 /* un monde : gros plan mystère, réponse, puis le site dans le téléphone */
 const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
   const a = dep(m), r = rep(m), p = tel(m), fin = finDe(i), z = k(t, p, p + 0.42, 0, 1, E.inOut), gl = k(t, p + 0.04, p + 0.5, 0, 1, E.inOut), f = Math.min(m.id === 'lunettes' ? (T.a_trattoria - AV[2] - p - 0.36) * 60 : 1e9, (t - p - 0.36) * 60);
-  const ry = k(t, p, fin + 0.3, m.ry, -m.ry * 0.55, E.lin), cr = m.enr ?? m.enc, ombre = clair(m.enc) ? OMB : undefined;
+  const ry = k(t, p, fin + 0.3, m.ry, -m.ry * 0.55, E.lin), noirci = m.id === 'cape' && t > 2.1, cr = noirci ? interpolateColors(t, [2.1, 2.24], ['#ffffff', '#2a0f1e']) : m.enr ?? m.enc, ombre = clair(m.enc) ? OMB : undefined;
   const pop = k(t, r, r + 0.34, 1.32, 1), pousse = 1 + 0.045 * k(t, a, p, 0, 1, E.lin);
   return <div style={{ ...plein, background: m.fond, overflow: 'hidden' }}>
     <Mots texte={m.s} t={t} a={p + 0.2} y={262} corps={88} coul={m.txt} />
@@ -78,7 +78,7 @@ const Un: React.FC<{ m: Monde; i: number; t: number }> = ({ m, i, t }) => {
     </Telephone>
     {gl < 0.5 && <div style={{ ...plein, transform: `translateY(${-gl * 900}px)`, opacity: 1 - gl * 1.8 }}>
       {i ? <Mots texte={m.q} t={t} a={a + 0.08} b={r - 0.12} y={m.yq ?? 300} corps={128} coul={m.enc} s={{ textShadow: ombre }} /> : <Accroche t={t} a={-1} b={r - 0.12} />}
-      {t >= r && <div style={{ ...plein, transform: `scale(${pop})`, transformOrigin: `50% ${m.corps * 0.55 + 290}px` }}><div style={{ position: 'absolute', left: 0, width: W, top: 290, textAlign: 'center', fontFamily: m.pol, fontSize: m.corps, lineHeight: 1.05, color: cr, letterSpacing: '-.015em', whiteSpace: 'nowrap', textShadow: clair(cr) ? OMB : undefined }}>{m.r}</div></div>}
+      {t >= r && <div style={{ ...plein, transform: `scale(${pop})`, transformOrigin: `50% ${m.corps * 0.55 + 290}px` }}><div style={{ position: 'absolute', left: 0, width: W, top: 290, textAlign: 'center', fontFamily: m.pol, fontSize: m.corps, lineHeight: 1.05, color: cr, letterSpacing: '-.015em', whiteSpace: 'nowrap', textShadow: !noirci && clair(cr) ? OMB : undefined }}>{m.r}</div></div>}
     </div>}
     <Compteur i={i} c={z > 0.5 ? m.txt : t > r ? cr : m.enc === '#fff' && m.enr ? m.enr : m.enc} o={i ? 1 : k(t, r, r + 0.2, 0, 1)} />
   </div>;
@@ -134,17 +134,18 @@ const VERBES: [string, string][] = [['cuisinent', 'trattoria'], ['couvrent', 'lo
 const Fin: React.FC<{ t: number }> = ({ t }) => {
   const a = T.a_fin; if (t < a - 0.3) return null;
   const v = k(t, a - 0.3, a + 0.3, 0, 1, E.inOut), n = Math.min(9, Math.floor(Math.max(0, t - a - 0.42) / 0.145)), vide = t >= T.vide, o = k(t, T.boucle, T.fin - 0.02, 0, 1, E.inOut);
-  const x = 80, y = 760, l = 440, h = 250, s = k(t, a + 0.1, a + 0.55, 0, 1), curseur = Math.floor((t - T.vide) * 2.2) % 2 === 0, bat = vide ? 0 : k((t - a - 0.42) % 0.145, 0, 0.12, 0.94, 1);
+  const x = 80, y = 660, l = 440, h = 250, s = k(t, a + 0.1, a + 0.55, 0, 1), curseur = Math.floor((t - T.vide) * 2.2) % 2 === 0, bat = vide ? 0 : k((t - a - 0.42) % 0.145, 0, 0.12, 0.94, 1);
   return <div style={{ ...plein, clipPath: v < 1 ? `circle(${v * 1150}px at 540px 960px)` : undefined, background: '#fff', overflow: 'hidden' }}>
-    <Mots texte="On fait des sites" t={t} a={a + 0.05} y={430} corps={112} coul={NOIR} gauche={80} />
-    <Mots texte="pour ceux qui" t={t} a={a + 0.15} y={562} corps={112} coul={NOIR} gauche={80} />
+    <Mots texte="On fait des sites" t={t} a={a + 0.05} y={330} corps={112} coul={NOIR} gauche={80} />
+    <Mots texte="pour ceux qui" t={t} a={a + 0.15} y={462} corps={112} coul={NOIR} gauche={80} />
     {!vide && <div style={{ position: 'absolute', left: x, top: y, width: l, height: h, borderRadius: 40, overflow: 'hidden', transform: `scale(${s * bat})` }}><Img src={`${SEQ}/pub/mini/${VERBES[n][1]}-r.jpg`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>}
-    {!vide && s > 0.5 && <div style={{ position: 'absolute', left: 80, top: 1040, fontFamily: 'Archivo', fontWeight: 850, fontStretch: '112%', letterSpacing: '-.05em', fontSize: 150, lineHeight: 1, color: NOIR }}><span style={{ background: `linear-gradient(${JAUNE},${JAUNE}) 0 92%/100% .3em no-repeat` }}>{VERBES[n][0]}.</span></div>}
+    {!vide && s > 0.5 && <div style={{ position: 'absolute', left: 80, top: 940, fontFamily: 'Archivo', fontWeight: 850, fontStretch: '112%', letterSpacing: '-.05em', fontSize: 150, lineHeight: 1, color: NOIR }}><span style={{ background: `linear-gradient(${JAUNE},${JAUNE}) 0 92%/100% .3em no-repeat` }}>{VERBES[n][0]}.</span></div>}
     {vide && <>
-      <div style={{ position: 'absolute', left: 80, top: 1040, width: 920, height: 150, borderBottom: `14px solid ${JAUNE}` }}>{curseur && <div style={{ position: 'absolute', left: 6, top: 4, width: 13, height: 134, background: NOIR }} />}</div>
-      <Mots texte="Et toi ?" t={t} a={T.vide + 0.12} b={T.boucle} y={1260} corps={150} coul={NOIR} gauche={80} />
-      <Mots texte="Dis ton métier en commentaire." t={t} a={T.vide + 0.5} b={T.boucle} y={1450} corps={60} coul={NOIR} gauche={84} s={{ letterSpacing: '-.035em', fontWeight: 700 }} />
-      <div style={{ position: 'absolute', left: 84, top: 262, fontFamily: 'Archivo', fontWeight: 900, fontStretch: '125%', letterSpacing: '-.05em', fontSize: 54, color: NOIR }}>ARZA Studio</div>
+      <div style={{ position: 'absolute', left: 80, top: 940, width: 920, height: 150, borderBottom: `14px solid ${JAUNE}` }}>{curseur && <div style={{ position: 'absolute', left: 6, top: 4, width: 13, height: 134, background: NOIR }} />}</div>
+      <Mots texte="Et toi ?" t={t} a={T.vide + 0.12} b={T.boucle} y={1150} corps={150} coul={NOIR} gauche={80} />
+      <Mots texte="Dis ton métier" t={t} a={T.vide + 0.5} b={T.boucle} y={1330} corps={78} coul={NOIR} gauche={84} s={{ letterSpacing: '-.035em', fontWeight: 700 }} />
+      <Mots texte="en commentaire." t={t} a={T.vide + 0.62} b={T.boucle} y={1420} corps={78} coul={NOIR} gauche={84} s={{ letterSpacing: '-.035em', fontWeight: 700 }} />
+      <div style={{ position: 'absolute', left: 84, top: 190, fontFamily: 'Archivo', fontWeight: 900, fontStretch: '125%', letterSpacing: '-.05em', fontSize: 54, color: NOIR }}>ARZA Studio</div>
       <div style={{ position: 'absolute', left: x * (1 - o), top: y * (1 - o), width: l + (W - l) * o, height: h + (H - h) * o, borderRadius: 40 * (1 - o), overflow: 'hidden', background: '#ececec', boxShadow: o ? undefined : 'inset 0 0 0 5px #cfcfcf' }}>
         {o > 0 && <div style={{ position: 'absolute', left: (l + (W - l) * o - W) / 2, top: (h + (H - h) * o - H) / 2, width: W, height: H }}><Vue m={MONDES[0]} f={0} s={{ opacity: k(o, 0, 0.25, 0, 1, E.lin) }} /></div>}
         {o < 0.02 && <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: 'Archivo', fontWeight: 850, fontSize: 170, color: '#b4b4b4' }}>?</div>}
