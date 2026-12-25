@@ -39,3 +39,15 @@ Exemple complet : `references/organiseur-auto.md`.
 
 ## Accroche (vidéo TikTok envoyée par l'utilisateur le 25/12, sur la taille du marché)
 - Ouvrir large (un problème que tout le monde reconnaît), puis resserrer sur le métier visé : la première phrase ne doit pas nommer la niche, sinon la vidéo n'est montrée qu'à elle.
+
+## Faire rester jusqu'au bout (demande du 25/12 : « un bon hook… un moment où le personnage écrit… l'emmener jusqu'à la fin »)
+- **Durée libre** (25 à 35 s en général), rythme tranquille : une situation qu'on regarde se dérouler vaut mieux qu'une suite d'arguments. Pas de musique.
+- **1. L'accroche** : dès la première image, un geste déjà commencé et une phrase de moins de 12 mots qui annonce ce qui va se passer sans dire comment (« Regarde-le perdre 600 € avec un crayon »).
+  Écrire 10 accroches, garder celle que la vidéo tient vraiment. Pas de logo, pas de nom de produit, pas de présentation avant le problème.
+- **2. Quelqu'un écrit** : crayon sur un devis, message tapé puis effacé, « écrit… ». Le spectateur lit au même rythme et attend la suite du mot : ne jamais montrer la phrase finie d'un coup.
+  Hésitations, ratures et effacements disent l'émotion à la place de la voix off ; le son du crayon ou du clavier suffit.
+- **3. L'escalier** : chaque étape aggrave la précédente (1 800, 1 600, 1 400…), toutes les 2 à 3 s. On reste pour savoir où ça s'arrête.
+- **4. La chute avant le produit** : l'information qui change le sens de ce qu'on vient de voir (la cliente avait prévu plus). Elle arrive vers la moitié, jamais dès l'accroche.
+- **5. Le produit répare la scène exacte** : même objet, même nombre, même personne ; une démonstration de 8 à 10 s, une seule promesse.
+- **6. La fin répond à l'accroche** et reboucle sur la première image (même cadre, même geste).
+- Contrôle : couper le son et lire seulement les images ; puis se demander à 1 s, 3 s, 10 s et à la moitié « qu'est-ce que j'attends encore ? ». Sans réponse, la scène est à refaire.
