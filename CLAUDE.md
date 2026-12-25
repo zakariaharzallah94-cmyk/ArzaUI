@@ -151,6 +151,12 @@
 - Pub verticale (53 s depuis le 24/12 : « montrer plus » restaurant, hôtel et toiture, très bref ; visites `Tour*` de `Film.tsx`, `bandes.cjs` + `bandes.py`, scènes `journee` et `carte` en sous-images ; sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
   Crédits obligatoires en description : `pub-portfolio/CREDITS.md`. Méthode : skill `site-premium`.
 
+## Portfolio à 10 sites et pub « Devine le métier » (25/12) — `portfolio-sites/`, `pub-dix/`
+- Demande : refaire les 5 premiers sites avec de la vraie 3D, garder Vesprée et Tierce (navigation plus simple), en ajouter 3 (Roncière couture `cape/`, Aiguevive piscines `piscine/`, lunetier `lunettes/`). « Renfort » n'est pas compté.
+- Règles : images fluides sur téléphone et ordinateur, navigation évidente (menu + barre de 2 boutons sur téléphone, chapitres cliquables), une seule section bloquée par site, un vrai outil par métier. Commun : `commun/base.css`, `commun/film.js`.
+- Méthode et outils : skill `site-film-3d`, « Quatrième modèle ». Rendus hors dépôt : `/home/user/pub3d/dix/` (`file.sh` = file de calcul, reprend seule ; `controle.sh <site> "<positions>"` ; `noir.py` = images à matière perdue).
+- Pub `pub-dix/` (37,6 s, vertical, vrais bruitages CC0, sans musique) : `prep.py` → `filme-tout.sh` → `mini.py` → `son.py` → `rendre.sh <mp4>`.
+
 ## Sites « film au défilement » : Vesprée et Tierce (24/12) — `portfolio-sites/chocolatier/`, `portfolio-sites/horloger/`
 - Demande : « cette qualité de site », puis « façon marque de luxe », valeur perçue de 2 500 € pour un site vendu 1 000 €. Méthode complète : skill `site-film-3d`.
 - Vesprée (chocolatier à Rennes) et Tierce (horloger à Besançon) sont des marques inventées ; numéros pris dans la tranche réservée à la fiction. Toutes les images sont modelées sous Blender, sans rien payer.
