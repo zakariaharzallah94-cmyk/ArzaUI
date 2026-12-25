@@ -65,6 +65,14 @@ function lignesDemo(metier: string, description: string, local: string): LigneSa
       l("Fabrication et pose", 14, "h", 48),
       l("Déplacement", 1, "forfait", 35),
     ];
+  if (/carrelage/i.test(description) && /plinthes/i.test(description))
+    return [
+      l("Dépose de l'ancien carrelage", 18, "m²", 16),
+      l("Ragréage du sol", 18, "m²", 14),
+      l("Pose du carrelage 60 × 60", 18, "m²", 52),
+      l("Plinthes et joints", 17, "m", 17),
+      l("Déplacement", 1, "forfait", 35),
+    ];
   if (/tableau/i.test(description) && /prise/i.test(description))
     return [
       l("Prises de courant 16 A encastrées", 3, "u", 42),

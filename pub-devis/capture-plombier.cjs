@@ -9,7 +9,7 @@ const MOTS = H.mots;
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   await c.addInitScript((H) => {
     window.webkitSpeechRecognition = class { start() { window.__r = this; } stop() { this.onend && this.onend(); } };
-    localStorage.setItem('devis-express:entreprise', JSON.stringify({ nom: H.nom, adresse: '18 rue des Artisans\n69003 Lyon', telephone: '06 00 00 00 00', email: 'contact@exemple.fr', siret: '12345678900012', tva_intra: 'FR00123456789', franchise_tva: false, mediateur: 'Médiateur', metier: H.metier, taux_horaire: 55, deplacement: 35, assureur: 'Assureur Pro', numero_police: 'DEC-000000', zone_couverture: 'France métropolitaine' }));
+    localStorage.setItem('devis-express:entreprise', JSON.stringify({ nom: H.nom, adresse: '18 rue des Artisans\n69003 Lyon', telephone: '06 00 00 00 00', email: 'contact@exemple.fr', siret: '12345678900012', tva_intra: H.franchise ? '' : 'FR00123456789', franchise_tva: !!H.franchise, mediateur: 'Médiateur', metier: H.metier, taux_horaire: 55, deplacement: 35, assureur: 'Assureur Pro', numero_police: 'DEC-000000', zone_couverture: 'France métropolitaine' }));
     localStorage.setItem('devis-express:devis', '[]');
   }, H);
   const p = await c.newPage(); p.setDefaultTimeout(6000); await p.clock.setFixedTime(new Date(H.quand));

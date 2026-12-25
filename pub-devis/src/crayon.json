@@ -1,0 +1,83 @@
+{
+ "duree": 2493,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Bon… mille huit cents.",
+   "a": 30,
+   "b": 137
+  },
+  {
+   "qui": "A",
+   "texte": "Non… elle va trouver ça cher.",
+   "a": 170,
+   "b": 279
+  },
+  {
+   "qui": "A",
+   "texte": "Mille six cents.",
+   "a": 312,
+   "b": 371
+  },
+  {
+   "qui": "A",
+   "texte": "Et si elle a déjà un autre devis ?",
+   "a": 401,
+   "b": 540
+  },
+  {
+   "qui": "A",
+   "texte": "Allez, mille quatre cents.",
+   "a": 573,
+   "b": 647
+  },
+  {
+   "qui": "A",
+   "texte": "Bon, mille deux cents. Comme ça, c'est sûr.",
+   "a": 680,
+   "b": 811
+  },
+  {
+   "qui": "A",
+   "texte": "Deux mille ? Mais quel idiot…",
+   "a": 1003,
+   "b": 1145
+  },
+  {
+   "qui": "B",
+   "texte": "Elle n'avait encore rien dit. T'as négocié tout seul.",
+   "a": 1193,
+   "b": 1351
+  },
+  {
+   "qui": "B",
+   "texte": "Dans Aplomb, tes prix sont déjà réglés. Tu dis juste le chantier.",
+   "a": 1393,
+   "b": 1550
+  },
+  {
+   "qui": "A",
+   "texte": "Carrelage de la cuisine, dix-huit mètres carrés, avec les plinthes.",
+   "a": 1577,
+   "b": 1738
+  },
+  {
+   "qui": "B",
+   "texte": "Et le devis sort avec tes vrais prix.",
+   "a": 1828,
+   "b": 1923
+  },
+  {
+   "qui": "A",
+   "texte": "Mille huit cents. Voilà. Et là, je touche plus à rien.",
+   "a": 1953,
+   "b": 2064
+  },
+  {
+   "qui": "B",
+   "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
+   "a": 2166,
+   "b": 2349
+  }
+ ]
+}
