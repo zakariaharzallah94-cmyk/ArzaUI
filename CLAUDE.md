@@ -146,6 +146,8 @@
 - Portfolio « ARZA Studio » : https://claude.ai/artifact/JuKnGoiVEe79fCHiN8qpsF ; restaurant TZR7VJk2yY2EA4Z4w8WeiC, couvreur UtVjvohdN9zjCymCWGw7yE, hôtel KQj8X7CExLrrNvCYWKCMfk,
   carrosserie NECMzjj6NNTfWonqFXCSrg, menuisier B9MURPWevbXWdgGxxD3njs (même adresse, privés : seul l'utilisateur peut les partager). Voiture et toit refaits le 24/12 à sa demande.
   Téléphone et e-mail à afficher : `const CONTACT` du portfolio, vide tant qu'il ne les a pas donnés pour cet usage. Niches à démarcher : `portfolio-sites/NICHES.md`.
+- Depuis le 25/12 : 7 sites dans le portfolio (Vesprée et Tierce compris, films ordinateur encore provisoires) ; un seul lien à partager, tous les sites sont dedans. Sans contact renseigné, la page invite à écrire « là où vous avez trouvé cette page ».
+- **Linktree de l'utilisateur (25/12)** : branchement officiel `https://mcp.linktr.ee/mcp` (connecteur personnalisé claude.ai, réservé aux offres payantes de Linktree). Nom, bio, liens et images prêts dans `out/linktree/` ; photo `logo-profil/arza-studio-profil.png`.
 - Pub verticale (53 s depuis le 24/12 : « montrer plus » restaurant, hôtel et toiture, très bref ; visites `Tour*` de `Film.tsx`, `bandes.cjs` + `bandes.py`, scènes `journee` et `carte` en sous-images ; sans voix ni musique) : Terre → Lucques → chaque transition change de monde (assiette = soleil, fenêtre = lucarne, ardoise = nuit, peinture = mur lilas, étagères = cinq mondes).
   Crédits obligatoires en description : `pub-portfolio/CREDITS.md`. Méthode : skill `site-premium`.
 
