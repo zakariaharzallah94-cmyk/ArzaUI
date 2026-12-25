@@ -89,6 +89,11 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
   arrêt au milieu d'un fondu = image rayée (`coupes` dans le json, le film se cale sur une image nette) ; sur téléphone, remonter le film (`.scene>canvas{transform:translateY(-12%)}`) pour que le texte ne cache pas l'objet.
 - **Relecteur (25/12, 7/10)** : jamais plus de 400 px de défilement sans texte sur téléphone ; un texte sombre posé sur l'image reçoit un cartouche ou un voile ; la tournure « X, pas Y » une fois par site au plus,
   et jamais la même formule sur deux sites ; relire les phrases fabriquées par le code (« on sort la sapin ») avec toutes les valeurs possibles ; jours fériés à retirer des dates proposées.
+- **2e avis (25/12, 8/10)** : classe `voile` + `--vo` (couleur du fond) sur `.scene` = voile latéral derrière le texte sur ordinateur ; texte en filigrane retiré sur téléphone (coupé, il ressemble à un bug) ;
+  étiquettes de chapitres en `flex:1 1 auto` ; « regardez là » = montrer du doigt (cercle `data-rep`). Aplat de matière vide = y poser le geste du métier : tracé de patron à la craie (`tools/craie.py`, dessiné sur les images intermédiaires, sans refaire la 3D).
+- Image refaite après coup : supprimer les `flu-*` voisines avant `film10.py` (il garde celles qui existent). Pièce sortie toute noire malgré sa matière : `tools/broche.py` la repeint.
+- Pub filmée dans ces pages : flou de mouvement calculé une fois par image vidéo (`pub-dix/flou.py`, flux optique) au lieu de sous-images du film ; trous carrés pendant une transition = le navigateur saute les zones cachées, `opacity:.999` sur chaque plan ;
+  bruitages = vrais enregistrements CC0 (BigSoundBank, Kenney, foley sur GitHub), un son par geste visible, presque aucun « whoosh ».
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
