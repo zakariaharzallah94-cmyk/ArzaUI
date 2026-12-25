@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aiguevive, piscines à Uzès</title>
+<meta name="description" content="Piscines en béton et mosaïque autour d’Uzès. Réglez la taille du bassin : volume, démarches et longueurs s’affichent tout de suite.">
+<meta name="theme-color" content="#0b5561">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Red+Hat+Text:wght@400..650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#f1eadd;--ff:#d9d2c6;--e:#0a333b;--a:#0c7f8c;--eau:#0b5561;--clair:#9fe0df;--trait:#cfc3ae;--fb:#0b5561;--m:clamp(20px,4.8vw,84px);--ti:Philosopher,Optima,Georgia,serif;--t:430 18px/1.55 'Red Hat Text','Segoe UI',sans-serif}
+h1,h2,h3{font-weight:400;line-height:1.02;letter-spacing:-.022em}
+header{color:var(--e);transition:transform .4s cubic-bezier(.3,.8,.3,1),color .3s}header.eau{color:#fff}header.clair{background:var(--f);color:var(--e)}
+.logo{font:700 28px/1 var(--ti);letter-spacing:-.02em;padding:9px 0}
+header nav a{font-weight:600}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:620;font-size:18px;text-decoration:none;background:var(--eau);color:#fff;border-radius:4px 22px 4px 22px;transition:background-color .2s}
+@media(hover:hover){.bt:hover{background:#0f6e7c}}.bt.c{background:#fff;color:var(--e)}@media(hover:hover){.bt.c:hover{background:#d9f3f2}}
+header .bt{min-height:48px;padding:0 22px;font-size:17px}
+
+#film{--ecrans:5}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,38,46,.62),transparent 56%);opacity:var(--ombre,0);transition:opacity .4s}
+.ch,.pas{z-index:2}
+.ch{left:var(--m);bottom:calc(100lvh - 100svh + 124px);width:min(660px,46vw);color:#fff}
+#c0{color:var(--e)}
+.ch h1{font-size:clamp(58px,6.8vw,124px)}.ch h2{font-size:clamp(50px,5.8vw,104px)}
+.ch p{margin-top:16px;max-width:33ch;font-size:clamp(18px,1.4vw,22px)}#c0 p{font-weight:550}.ch .bt{margin-top:26px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 30px);width:min(580px,46vw);gap:10px;color:var(--e)}.pas.sombre{color:#fff}.pas button{padding-top:12px;font-weight:600;font-size:16px}
+
+/* le bassin à régler */
+#taille{padding:clamp(72px,8.4vw,140px) var(--m);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px clamp(32px,5vw,90px);align-items:center;max-width:1640px;margin:auto}
+#taille h2,#suite h2,#nuit h2,#visite h2{font-size:clamp(44px,5vw,90px)}
+.ter{position:relative;aspect-ratio:12/8.4;background:#e2d6c1;background-image:linear-gradient(#d3c5ab 1.5px,transparent 1.5px),linear-gradient(90deg,#d3c5ab 1.5px,transparent 1.5px);background-size:8.333% 11.9%;overflow:hidden}
+.bas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:3px;outline:clamp(5px,.7vw,11px) solid #fbf6ec;box-shadow:0 0 0 clamp(6px,.8vw,12px) rgba(120,98,62,.25);background:#16a3ad url(img/eau.webp) center/520px;transition:width .12s linear,height .12s linear;overflow:hidden}
+.bas i{position:absolute;right:0;top:0;bottom:0;width:9%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.42) 0 2px,transparent 2px 33%)}
+.bas svg{position:absolute;left:8%;top:50%;height:auto;transform:translateY(-50%)}
+.cote{position:absolute;font-weight:650;font-size:17px;background:var(--e);color:#fff;padding:4px 10px;border-radius:3px;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap}
+.reg{margin-top:22px}.reg label{display:flex;justify-content:space-between;gap:14px;font-weight:620}.reg output{font-variant-numeric:tabular-nums}
+.bil{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:20px;border-top:2px solid var(--e);padding-top:20px}.bil b{display:block;font:400 clamp(32px,2.7vw,48px)/1.02 var(--ti);font-variant-numeric:lining-nums tabular-nums}.bil span{display:block;margin-top:3px;font-size:17px;line-height:1.35}
+.pap{margin:20px 0 22px;font-weight:550;min-height:6.2em}.reg+.bil{margin-top:18px}
+
+#nuit{position:relative;min-height:min(100svh,940px);color:#fff;background:#07191f;display:flex;align-items:end;overflow:hidden}
+#nuit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#nuit div{position:relative;width:100%;padding:44vh var(--m) clamp(40px,5vw,84px);background:linear-gradient(0deg,rgba(4,18,23,.88),rgba(4,18,23,.4) 50%,transparent)}#nuit p{margin-top:16px;max-width:42ch;font-size:19px}
+
+#suite{padding:clamp(76px,9vw,150px) var(--m)}
+.sem{display:grid;margin-top:clamp(28px,3.6vw,56px)}
+.sem li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:8px 28px;padding:20px 0;border-top:1.5px solid var(--trait);align-items:center}.sem li:last-child{border-bottom:1.5px solid var(--trait)}
+.sem b{font:400 clamp(28px,2.3vw,40px)/1.05 var(--ti)}.sem .ba{height:14px;border-radius:2px 7px 2px 7px;background:#e2d6c1;position:relative;overflow:hidden}.sem .ba i{position:absolute;top:0;bottom:0;left:var(--g);width:var(--w);background:var(--a);border-radius:inherit}
+#visite{background:var(--eau);color:#fff;padding:clamp(64px,7.4vw,124px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,110px);--foc:#fff}
+#visite p{margin-top:16px;max-width:36ch}.tel{display:inline-block;margin-top:16px;font:400 clamp(40px,4vw,72px)/1.05 var(--ti);font-variant-numeric:lining-nums;text-decoration:none;white-space:nowrap}
+#visite form{display:grid;gap:16px}#visite label{display:grid;gap:7px;font-weight:600}#visite input,#visite textarea{min-height:56px;border:0;border-radius:4px;background:#fff;color:var(--e);padding:14px 16px;width:100%;font-weight:450}#visite form .bt{justify-self:start}
+.ok{font-weight:600;margin-top:0!important}
+footer{background:var(--e);color:#b9cfd1;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
+
+@media(max-width:899px){
+ .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(50px,15vw,78px)}.ch h2{font-size:clamp(46px,13.6vw,70px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom));gap:8px}.pas button{font-size:15px;white-space:nowrap}
+ .barre a{font-weight:620;font-size:18px;background:#fff;color:var(--e);border-radius:4px 20px 4px 20px}.barre a+a{background:var(--clair)}
+ #taille,#visite{grid-template-columns:minmax(0,1fr)}.ter{margin:0 calc(var(--m)*-1)}.bas{background-size:360px}
+ .sem li{grid-template-columns:1fr 1fr}.sem li p{grid-column:1/3}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#taille">Aller au contenu</a>
+<header>
+ <a class="logo" href="#film">Aiguevive</a>
+ <nav id="nav" aria-label="Menu"><a href="#taille">Mon bassin</a><a href="#suite">Le chantier</a><a href="#visite">Nous voir</a></nav>
+ <a class="bt" href="#visite">Demander une visite</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un bassin de béton se couvre de mosaïque, se remplit, puis on plonge dedans">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" id="c0" data-de="0" data-a="20"><h1>En mai, vous êtes dedans.</h1><p>Aiguevive, piscines en béton et mosaïque, autour d’Uzès.</p><a class="bt" href="#taille">Régler mon bassin</a></div>
+  <div class="ch" data-de="32" data-a="56"><h2>Carreau par&nbsp;carreau.</h2><p>De la mosaïque de verre, posée à la main. Le bleu vient de là, pas d’un produit.</p></div>
+  <div class="ch" data-de="68" data-a="98"><h2>On ouvre l’eau.</h2><p>Deux jours pour remplir. Personne n’a jamais attendu la fin.</p></div>
+  <div class="ch" data-de="110" data-a="134"><h2>Et là, silence.</h2></div>
+  <div class="ch" data-de="142" data-a="161"><h2>Encore cinq minutes.</h2><p>Vous direz ça tous les soirs, on préfère prévenir.</p><a class="bt c" href="#taille">Régler mon bassin</a></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Béton</button><button type="button" data-va="26" data-vers="46"><i></i>Mosaïque</button><button type="button" data-va="62" data-vers="88"><i></i>Eau</button><button type="button" data-va="102" data-vers="122"><i></i>Dedans</button><button type="button" data-va="138" data-vers="160"><i></i>Le soir</button></div>
+ </div>
+</section>
+
+<section id="taille">
+ <div class="ter" aria-hidden="true"><div class="bas"><i></i></div><span class="cote"></span></div>
+ <div><h2>Réglez votre bassin.</h2>
+  <div class="reg"><label for="lo">Longueur<output id="vlo"></output></label><input id="lo" type="range" min="4" max="12" step=".5" value="9"></div>
+  <div class="reg"><label for="la">Largeur<output id="vla"></output></label><input id="la" type="range" min="2" max="6" step=".5" value="4"></div>
+  <div class="bil" aria-live="polite"><p><b id="su"></b><span>de surface</span></p><p><b id="vo"></b><span>d’eau, à 1,45 m de fond</span></p><p><b id="nl"></b><span>longueurs pour nager 1 km</span></p><p><b id="ja"></b><span>pour remplir au tuyau</span></p></div>
+  <p class="pap" aria-live="polite"></p><a class="bt" href="#visite">Demander une visite</a></div>
+</section>
+
+<section id="nuit"><img src="img/nuit.webp" alt="Le bassin éclairé, la nuit" loading="lazy" width="1280" height="720"><div><h2>Le soir, elle éclaire&nbsp;le&nbsp;jardin.</h2><p>Quatre lampes dans l’eau, six au pied des arbres. On les règle avec vous, une fois la nuit tombée, pas sur un plan.</p></div></section>
+
+<section id="suite">
+ <h2>Douze semaines, dans l’ordre.</h2>
+ <ol class="sem"><li><b>Creuser</b><div class="ba" style="--g:0%;--w:9%"><i></i></div><p>Une semaine. La pelle passe à deux mètres, on protège l’olivier.</p></li><li><b>Couler</b><div class="ba" style="--g:9%;--w:41%"><i></i></div><p>Cinq semaines : le béton sèche à son rythme, on ne le presse pas.</p></li><li><b>Habiller</b><div class="ba" style="--g:50%;--w:34%"><i></i></div><p>Quatre semaines de mosaïque et de pierre autour.</p></li><li><b>Remplir</b><div class="ba" style="--g:84%;--w:16%"><i></i></div><p>Eau, filtration, alarme ou volet : la loi demande une sécurité, elle est comprise.</p></li></ol>
+</section>
+
+<section id="visite">
+ <div><h2>On vient voir le terrain.</h2><p>Une heure chez vous, un croquis sur place, un prix écrit dans la semaine.</p><a class="tel" href="tel:+33465711942">04&nbsp;65&nbsp;71&nbsp;19&nbsp;42</a></div>
+ <form data-ok=""><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre téléphone<input name="tel" type="tel" autocomplete="tel" required></label><label>Votre bassin<textarea name="quoi" rows="2"></textarea></label><button class="bt c" type="submit">Demander une visite</button></form>
+</section>
+</main>
+<footer><p>Site de démonstration : cette entreprise, son numéro et ses délais sont inventés. Règles d’urbanisme : service-public.fr, cas général. Film 3D fait pour ce site, matières Poly Haven (CC0).</p></footer>
+<div class="barre"><a href="#taille">Mon bassin</a><a href="tel:+33465711942">Appeler</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$,suit}=Film,sc=$('.scene'),pa=$('.pas'),te=$('header');let so=null;suit(c=>{const s=c>28;if(s!==so){so=s;sc.style.setProperty('--ombre',s?1:0);pa.classList.toggle('sombre',s);te.classList.toggle('eau',c>104)}te.classList.toggle('eau',c>104)});
+const lo=$('#lo'),la=$('#la'),b=$('.bas'),f=$('#visite form'),fr=(v,d=1)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d});
+function dit(){const L=+lo.value,l=Math.min(+la.value,L),s=L*l,v=s*1.45;$('#vlo').textContent=fr(L)+' m';$('#vla').textContent=fr(l)+' m';b.style.width=L/13.6*100+'%';b.style.height=l/(13.6*8.4/12)*100+'%';$('.cote').textContent=`${fr(L)} × ${fr(l)} m`;$('#su').textContent=fr(s,0)+' m²';$('#vo').textContent=fr(v,0)+' m³';$('#nl').textContent=Math.ceil(1000/L);const h=v/1.5;$('#ja').textContent=h<48?Math.round(h)+' heures':fr(h/24,0)+' jours';
+$('.pap').textContent=s<=10?'Jusqu’à 10 m², aucune démarche en mairie. On peut commencer lundi.':'Entre 10 et 100 m², il faut une déclaration préalable en mairie : un mois de réponse. On remplit et on dépose le dossier pour vous.';f.quoi.value=`${fr(L)} × ${fr(l)} m, ${fr(v,0)} m³`}
+lo.oninput=la.oninput=dit;dit();f.message=()=>`Merci ${f.nom.value}. On vous appelle pour fixer l’heure de la visite. (Démonstration : rien n’est envoyé.)`}
+</script>
+</body>
+</html>

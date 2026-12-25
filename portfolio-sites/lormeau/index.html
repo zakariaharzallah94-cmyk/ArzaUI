@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lormeau, couvreur à Angers</title>
+<meta name="description" content="Fuite, ardoises tombées, toit à refaire : dites-nous ce qui se passe là-haut, on monte voir. Couvreur à Angers.">
+<meta name="theme-color" content="#dfe5ea">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..700&family=Sofia+Sans+Extra+Condensed:wght@600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#eef2f4;--ff:#c9d1d8;--e:#1a2735;--a:#c4532a;--canard:#0f6875;--trait:#c3ced6;--fb:#1a2735;--m:clamp(20px,4.6vw,72px);--ti:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--t:450 18px/1.5 'Sofia Sans','Segoe UI',sans-serif}
+h1,h2,h3{font-weight:700;line-height:.94;letter-spacing:-.005em}
+header.clair{background:var(--f)}
+.logo{font:750 34px/1 var(--ti);display:flex;align-items:center;gap:10px}.logo svg{width:30px;height:26px}
+header nav a{font-weight:600}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:3px;font-weight:650;font-size:19px;text-decoration:none;background:var(--a);color:#fff;transition:background-color .2s}
+@media(hover:hover){.bt:hover{background:#a8431f}}.bt.s{background:var(--e)}
+header .bt{min-height:48px;padding:0 20px;font-size:18px}
+
+#film{--ecrans:4.4}
+.ch{left:var(--m);top:clamp(104px,15vh,170px);width:min(620px,44vw)}
+.ch h1{font-size:clamp(64px,8.2vw,150px)}.ch h2{font-size:clamp(46px,5.4vw,100px)}
+.ch p{margin-top:18px;max-width:32ch;font-size:clamp(18px,1.45vw,23px)}.ch .bt{margin-top:26px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 28px);width:min(560px,44vw);gap:8px;color:#fff;background:var(--e);padding:10px 14px 2px;border-radius:3px}
+.pas button{font-weight:600;font-size:16px;padding-top:6px}
+.rep{font-weight:650;font-size:clamp(16px,1.3vw,20px);line-height:1}
+.rep span{position:absolute;left:0;top:0;transform:translate(-12px,-50%);background:#fff;color:var(--e);padding:9px 12px;border-radius:3px;box-shadow:0 5px 18px rgba(20,32,45,.28)}
+
+/* le diagnostic */
+#aide{background:var(--e);color:#eef2f4;padding:clamp(72px,8.4vw,140px) var(--m)}
+#aide h2,#pose h2,#rappel h2,#toits h2{font-size:clamp(50px,6vw,108px)}
+.dia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,72px);margin-top:clamp(28px,3.6vw,56px);align-items:start}
+.cas{display:grid;gap:2px}
+.cas button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:12px 20px;font:650 clamp(26px,2.3vw,38px)/1 var(--ti);background:#24364a;border-radius:3px;transition:background-color .18s,color .18s}
+@media(hover:hover){.cas button:hover{background:#2d435b}}
+.cas button[aria-pressed=true]{background:#fff;color:var(--e)}.cas svg{width:26px;height:26px;flex:none}
+.rep2{background:#fff;color:var(--e);border-radius:3px;padding:clamp(22px,2.6vw,42px)}
+.rep2 h3{font-size:clamp(32px,2.8vw,48px)}.rep2 ol{margin:18px 0 0;display:grid;gap:12px;counter-reset:n}
+.rep2 li{padding-left:44px;position:relative;counter-increment:n}.rep2 li::before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--canard);color:#fff;font-weight:700;display:grid;place-items:center;font-size:17px}
+.fait{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1.5px solid var(--trait);margin-top:24px;padding-top:20px}.fait b{display:block;font:700 clamp(28px,2.2vw,38px)/1.05 var(--ti)}
+.rep2 .bt{width:100%;margin-top:24px}
+
+/* les toits */
+#toits{padding:clamp(72px,8.4vw,140px) var(--m) 0}
+.tr{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(12px,1.4vw,22px);margin-top:clamp(28px,3.4vw,54px)}
+.tr img{width:100%;height:clamp(220px,29vw,460px);object-fit:cover;border-radius:3px}.tr h3{font-size:clamp(32px,2.5vw,44px);margin-top:16px}.tr p{margin-top:6px;max-width:34ch}
+/* comment ça se passe */
+#pose{padding:clamp(76px,9vw,150px) var(--m);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(32px,6vw,110px)}
+#pose ol{display:grid}#pose li{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:6px 26px;padding:24px 0;border-top:1.5px solid var(--trait)}#pose li:last-child{border-bottom:1.5px solid var(--trait)}
+#pose li b{font:700 clamp(30px,2.3vw,40px)/1 var(--ti)}
+/* rappel */
+#rappel{background:var(--canard);color:#fff;padding:clamp(64px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,110px);--foc:#fff}
+.tel{display:inline-block;margin-top:18px;font:700 clamp(50px,5.6vw,104px)/1 var(--ti);text-decoration:none;white-space:nowrap}
+#rappel form{display:grid;gap:16px}#rappel label{font-weight:650;display:grid;gap:7px}#rappel input,#rappel select{min-height:56px;border:0;border-radius:3px;background:#fff;color:var(--e);padding:0 16px;font-weight:500;width:100%}
+.ok{font-weight:650}
+footer{background:var(--e);color:#c2cfda;padding:34px var(--m);font-size:16px}footer p{max-width:76ch}
+
+@media(max-width:899px){
+ .ch{width:auto;right:var(--m);top:calc(84px + env(safe-area-inset-top))}
+ .ch h1{font-size:clamp(56px,17.5vw,88px)}.ch h2{font-size:clamp(40px,12vw,62px)}.ch p{margin-top:10px;font-size:18px}.ch .bt{display:none}
+ #c1 p,#c2 p{display:none}
+ .pas{left:0;right:0;width:auto;border-radius:0;bottom:calc(100lvh - 100svh + 72px + env(safe-area-inset-bottom));padding:10px var(--m) 0}.pas button{font-size:16px}
+ .barre{padding-top:4px}.barre a{border-radius:3px;font-weight:650;font-size:19px;background:var(--a);color:#fff}.barre a+a{background:#eef2f4;color:var(--e)}
+ .dia,.tr,#pose,#rappel{grid-template-columns:minmax(0,1fr)}.tr{gap:34px}.tr img{height:60vw}
+ #pose li{grid-template-columns:1fr}
+ .cas button{min-height:64px}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#aide">Aller au contenu</a>
+<header>
+ <a class="logo" href="#film"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M1 14 15 2l14 12" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M6 17h7v7H6zM17 17h7v7h-7z" fill="#c4532a"/></svg>Lormeau</a>
+ <nav id="nav" aria-label="Menu"><a href="#aide">Un problème ?</a><a href="#toits">Nos toits</a><a href="#pose">Comment ça se passe</a></nav>
+ <a class="bt" href="tel:+33261914270">02 61 91 42 70</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un toit d’ardoise s’ouvre couche par couche, puis se referme">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" id="c0" data-de="0" data-a="24"><h1>Il pleut. Pas chez vous.</h1><p>Lormeau, couvreur à Angers. Fuites, ardoises envolées, toits complets.</p><a class="bt" href="#aide">Dites-nous ce qui se passe</a></div>
+  <div class="ch" id="c1" data-de="42" data-a="98"><h2>Ce que vous payez vraiment.</h2><p>Cinq couches. L’ardoise se voit, le reste vous garde au sec et au chaud.</p></div>
+  <div class="ch" id="c2" data-de="106" data-a="140"><h2>Reposées une à une.</h2><p>Chaque ardoise est tenue par son crochet d’inox. Pas de colle, jamais.</p></div>
+  <div class="ch" data-de="146" data-a="161"><h2>Et vous n’y pensez plus.</h2><p>Travaux garantis dix ans, par écrit.</p><a class="bt" href="#rappel">Être rappelé</a></div>
+  <div class="rep" data-rep="ardoise" data-de="48" data-a="97"><span>Ardoise</span></div>
+  <div class="rep" data-rep="liteaux" data-de="54" data-a="97"><span>Liteaux</span></div>
+  <div class="rep" data-rep="ecran" data-de="60" data-a="97"><span>Écran de pluie</span></div>
+  <div class="rep" data-rep="isolant" data-de="66" data-a="97"><span>Isolant</span></div>
+  <div class="rep" data-rep="charpente" data-de="72" data-a="97"><span>Charpente</span></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Le toit</button><button type="button" data-va="36" data-vers="82"><i></i>Dessous</button><button type="button" data-va="100" data-vers="122"><i></i>La pose</button><button type="button" data-va="143" data-vers="160"><i></i>Fini</button></div>
+ </div>
+</section>
+
+<section id="aide">
+ <h2>Que se passe‑t‑il là&#8209;haut&nbsp;?</h2>
+ <div class="dia"><div class="cas" role="group" aria-label="Votre problème"></div><div class="rep2" aria-live="polite"></div></div>
+</section>
+
+<section id="toits">
+ <h2>Trois métiers, un seul toit.</h2>
+ <div class="tr">
+  <div><img src="img/ardoise.webp" alt="Rangs d’ardoises naturelles" loading="lazy" width="1200" height="800"><h3>L’ardoise</h3><p>La pierre d’ici. Bien posée, elle passe à la génération suivante.</p></div>
+  <div><img src="img/tuile.webp" alt="Toits de tuiles au soleil couchant" loading="lazy" width="800" height="1000"><h3>La tuile</h3><p>Terre cuite, plate ou canal, assortie aux voisines.</p></div>
+  <div><img src="img/zinc.webp" alt="Toit en zinc à joint debout avec lucarne" loading="lazy" width="1200" height="800"><h3>Le zinc</h3><p>Pour les pentes faibles, les lucarnes et les gouttières.</p></div>
+ </div>
+</section>
+
+<section id="pose">
+ <h2>On monte, on regarde, on&nbsp;vous&nbsp;dit.</h2>
+ <ol><li><b>La visite</b><span>Une échelle, des photos de votre toit, et on vous montre tout à la table de la cuisine. C’est gratuit.</span></li><li><b>Le devis</b><span>Écrit, ligne par ligne, sous 48 heures. S’il suffit de changer trois ardoises, on écrit trois ardoises.</span></li><li><b>Le chantier</b><span>Bâché chaque soir, balayé chaque soir. On ramasse aussi les clous dans l’herbe.</span></li></ol>
+</section>
+
+<section id="rappel">
+ <div><h2>Un humain décroche.</h2><a class="tel" href="tel:+33261914270">02&nbsp;61&nbsp;91&nbsp;42&nbsp;70</a><p>Du lundi au samedi, de 7 h 30 à 19 h. Par gros temps, la nuit aussi.</p></div>
+ <form data-ok=""><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre téléphone<input name="tel" type="tel" autocomplete="tel" required></label><label>On vous rappelle<select name="quand"><option>dans l’heure</option><option>ce soir</option><option>demain matin</option></select></label><button class="bt s" type="submit">Rappelez-moi</button></form>
+</section>
+</main>
+<footer><p>Site de démonstration : cette entreprise, son numéro, ses prix et ses délais sont inventés. Film 3D fait pour ce site ; photos libres de droits (Unsplash).</p></footer>
+<div class="barre"><a href="tel:+33261914270">Appeler</a><a href="#aide">Un problème ?</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$}=Film,fl='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 13h17M14 6l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
+const C=[['Ça goutte à l’intérieur','Mettez-vous au sec d’abord',['Une bassine dessous, et percez la poche d’eau si le plafond gonfle : il tombera moins.','Coupez l’électricité de la pièce si l’eau est près d’une lampe.','Une photo depuis le jardin nous aide. Ne montez pas.'],'dans la journée','à partir de 180 €'],
+['Il manque des ardoises','Quelques-unes, ça se remplace',['Ramassez celles qui sont entières, on les reposera.','Éloignez la voiture et les enfants du bas de la pente.','Regardez au grenier s’il fait jour à travers.'],'sous 5 jours','à partir de 150 €'],
+['C’est vert de mousse','Doucement avec le nettoyeur',['Pas de haute pression : elle use l’ardoise et ouvre les tuiles.','On brosse, on rince, on traite, on débouche les gouttières.','On en profite pour vérifier tous les crochets.'],'sous 3 semaines','à partir de 18 €/m²'],
+['Le toit est à refaire','On regarde ce qui est encore bon',['Souvent la charpente est saine et reste en place.','C’est le bon moment pour isoler par-dessus, sans perdre un centimètre dedans.','On vous dit quelles aides demander, et on remplit les papiers.'],'chantier au printemps','sur devis, visite gratuite']];
+const b=$('.cas'),r=$('.rep2');b.innerHTML=C.map((c,i)=>`<button type="button" aria-pressed="false">${c[0]}${fl}</button>`).join('');
+const dit=i=>{$$('button',b).forEach((e,k)=>e.setAttribute('aria-pressed',k===i));const c=C[i];r.innerHTML=`<h3>${c[1]}</h3><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><div class="fait"><p>On passe<b>${c[3]}</b></p><p>Prix<b>${c[4]}</b></p></div><a class="bt" href="tel:+33261914270">Appeler maintenant</a>`};
+$$('button',b).forEach((e,i)=>e.onclick=()=>{dit(i);if(innerWidth<900)r.scrollIntoView({block:'nearest',behavior:'smooth'})});dit(0);
+const f=$('#rappel form');f.message=()=>`C’est noté, ${f.nom.value}. On vous rappelle ${f.quand.value}. (Démonstration : rien n’est envoyé.)`}
+</script>
+</body>
+</html>

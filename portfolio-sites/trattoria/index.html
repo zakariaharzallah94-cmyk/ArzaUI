@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quattro Piatti, trattoria à Nantes</title>
+<meta name="description" content="Quatre plats de pâtes fraîches, roulées chaque matin au 8, rue du Four à Nantes. Réservez en trois touches.">
+<meta name="theme-color" content="#b8230c">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#fff3df;--ff:#b8230c;--e:#3a130b;--a:#b8230c;--jaune:#ffc24a;--vert:#1f4a2c;--fb:#b8230c;--m:clamp(20px,4.6vw,72px);--ti:Caprasimo,'Cooper Black',Georgia,serif;--t:450 18px/1.5 Figtree,'Segoe UI',sans-serif}
+h1,h2,h3{font-weight:400;line-height:1.02;letter-spacing:-.012em}
+header{color:#fff3df}header.clair{background:var(--f);color:var(--a)}
+.logo{font:400 25px/1 var(--ti);letter-spacing:-.01em;padding:10px 0}
+header nav a{font-weight:600}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:9px;font-weight:650;font-size:18px;text-decoration:none;background:var(--jaune);color:#3a130b;transition:background-color .2s,transform .15s}
+.bt:active{transform:scale(.97)}@media(hover:hover){.bt:hover{background:#ffd277}}
+header .bt{min-height:46px;padding:0 20px;font-size:17px}
+
+#film{--ecrans:4.4}
+.ch h1{font-size:clamp(54px,7vw,124px)}.ch h2{font-size:clamp(38px,4.8vw,84px)}
+.ch p{margin-top:16px;max-width:31ch;font-size:clamp(18px,1.4vw,22px)}
+.ch{left:var(--m);bottom:calc(100lvh - 100svh + 118px);width:min(600px,42vw);color:#fff3df}
+.ch .bt{margin-top:24px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 26px);width:min(560px,42vw);gap:10px;color:#fff3df}
+.pas button{font-weight:600;font-size:16px;padding-top:12px}
+
+/* la carte */
+#carte{background:var(--a);color:#fff3df;padding:clamp(72px,9vw,150px) var(--m) clamp(64px,7vw,120px)}
+.hc{display:flex;align-items:end;justify-content:space-between;gap:20px 60px;flex-wrap:wrap}
+#carte h2,#table h2,#venir h2{font-size:clamp(42px,5.4vw,96px)}
+.hc p{max-width:34ch}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,56px) clamp(16px,2.4vw,44px);margin-top:clamp(34px,4.4vw,72px)}
+.plats img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 16px rgba(70,8,0,.5));transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+@media(hover:hover){.plats li:hover img{transform:rotate(14deg)}}
+.plats h3{font-size:clamp(24px,1.9vw,34px);margin-top:18px}
+.plats p{margin-top:6px;font-size:17px;line-height:1.4;color:#ffe2c4}
+.plats b{display:block;margin-top:8px;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.des{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:26px;align-items:center;margin-top:clamp(48px,6vw,96px);max-width:640px}
+.des img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.des p{font-size:clamp(19px,1.5vw,23px);line-height:1.4}
+
+/* réserver */
+#table{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(40px,7vw,120px);padding:clamp(76px,9vw,150px) var(--m);max-width:1500px;margin:auto}
+#table h2,#venir h2{color:var(--a)}#table>div>p{margin-top:18px;max-width:32ch}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:12px;padding:0}fieldset+fieldset{margin-top:28px}
+.ju{display:flex;gap:8px;flex-wrap:wrap}
+.ju label{position:relative;cursor:pointer}.ju input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.ju span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;min-height:54px;padding:7px 14px;border-radius:9px;background:#fbe3c3;font-weight:650;line-height:1.15;transition:background-color .18s,color .18s}
+.ju small{font-size:15px;font-weight:500}
+.ju input:checked+span{background:var(--a);color:#fff3df}.ju input:focus-visible+span{outline:3px solid var(--a);outline-offset:3px}.ju input:disabled+span{background:none;color:#8f6a58;box-shadow:inset 0 0 0 1.5px #ead0af}
+.res{width:100%;margin-top:32px;min-height:64px;font-size:20px;background:var(--a);color:#fff3df}
+@media(hover:hover){.res:hover{background:#9c1c08}}
+.ok{margin-top:18px;font-weight:600;color:var(--vert)}
+
+/* venir */
+#venir{display:grid;grid-template-columns:1.25fr 1fr;background:#fbe3c3}
+#venir>img{width:100%;height:100%;min-height:340px;object-fit:cover}
+#venir>div{padding:clamp(48px,6vw,110px) var(--m)}
+#venir dl{margin:28px 0 30px;display:grid;gap:18px}#venir dt{font-weight:700}#venir dd{margin:0}
+#venir .bt{background:var(--a);color:#fff3df}
+footer{background:var(--e);color:#f0cfb4;padding:44px var(--m);font-size:16px}footer b{display:block;font:400 clamp(44px,9vw,150px)/.95 var(--ti);color:var(--jaune);margin-bottom:22px}footer p{max-width:66ch}
+
+@media(max-width:899px){
+ .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 148px + env(safe-area-inset-bottom))}
+ .ch h1{font-size:clamp(46px,13.6vw,72px)}.ch h2{font-size:clamp(34px,10vw,54px)}
+ #c0{color:var(--a)}#c0 p{color:#5a1a0d;font-weight:500}
+ .et{background:var(--a);margin:0 calc(var(--m)*-1);padding:22px var(--m) 20px}.et p{margin-top:10px}.ch .bt{display:none}
+ .pas{left:0;right:0;width:auto;bottom:calc(100lvh - 100svh + 72px + env(safe-area-inset-bottom));background:var(--a);padding:8px var(--m) 0;gap:8px}.pas button{font-size:15px;padding-top:10px;white-space:nowrap}
+ .barre{background:var(--a);padding-top:4px}.barre a{border-radius:9px;font-weight:650;font-size:18px;background:var(--jaune);color:#3a130b}.barre a+a{background:#fff3df}
+ .plats{grid-template-columns:1fr 1fr}.plats h3{font-size:23px;margin-top:12px}.plats p{font-size:16px}
+ #table,#venir{grid-template-columns:minmax(0,1fr)}#venir>img{height:64vw}
+ .des{grid-template-columns:112px 1fr;gap:18px}
+ .ju span{min-width:62px;padding:7px 12px}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#carte">Aller à la carte</a>
+<header>
+ <a class="logo" href="#film">Quattro Piatti</a>
+ <nav id="nav" aria-label="Menu"><a href="#carte">La carte</a><a href="#table">Réserver</a><a href="#venir">Nous trouver</a></nav>
+ <a class="bt" href="#table">Réserver une table</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".6" aria-label="Du jaune d’œuf à l’assiette">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" id="c0" data-de="0" data-a="32"><h1>Quatre plats. Pas&nbsp;un&nbsp;de&nbsp;plus.</h1><p>Des pâtes fraîches roulées chaque matin, au 8, rue du Four à Nantes.</p><a class="bt" href="#table">Réserver une table</a></div>
+  <div class="ch et" data-de="57" data-a="86"><h2>Coupées ce matin.</h2><p>De la farine, des œufs, un grand couteau. Il n’y a rien d’autre dedans.</p></div>
+  <div class="ch et" data-de="93" data-a="126"><h2>Trois minutes dans l’eau.</h2><p>Une de plus et on recommence. Demandez à Bruno, il a déjà jeté une casserole.</p></div>
+  <div class="ch et" data-de="140" data-a="161"><h2>À table.</h2><p>Midi et soir, du mardi au samedi.</p><a class="bt" href="#table">Réserver une table</a></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Les œufs</button><button type="button" data-va="54" data-vers="66"><i></i>La pâte</button><button type="button" data-va="90" data-vers="106"><i></i>La cuisson</button><button type="button" data-va="136" data-vers="160"><i></i>L’assiette</button></div>
+ </div>
+</section>
+
+<section id="carte">
+ <div class="hc"><h2>La carte tient en quatre assiettes.</h2><p>On préfère en réussir quatre. Elles changent avec le marché, les prix non.</p></div>
+ <ul class="plats">
+  <li><img src="img/ragu.webp" alt="Assiette de tagliatelles à la viande mijotée" loading="lazy" width="640" height="640"><h3>Al ragù</h3><p>Bœuf et porc, quatre heures à petit feu.</p><b>16 €</b></li>
+  <li><img src="img/pomodoro.webp" alt="Assiette de fusilli à la tomate et au basilic" loading="lazy" width="640" height="640"><h3>Al pomodoro</h3><p>Tomate, ail, basilic. Le test d’une cuisine.</p><b>13 €</b></li>
+  <li><img src="img/boscaiola.webp" alt="Assiette de tagliatelles aux champignons" loading="lazy" width="640" height="640"><h3>Boscaiola</h3><p>Champignons poêlés, lard, un peu de crème.</p><b>17 €</b></li>
+  <li><img src="img/spinaci.webp" alt="Assiette de spaghetti aux épinards et parmesan" loading="lazy" width="640" height="640"><h3>Agli spinaci</h3><p>Épinards, parmesan, citron. Sans viande.</p><b>14 €</b></li>
+ </ul>
+ <div class="des"><img src="img/tiramisu.webp" alt="Tiramisu servi à la cuillère" loading="lazy" width="380" height="380"><p>Et un seul dessert, le tiramisu, à 7&nbsp;€. On&nbsp;vous&nbsp;donne deux cuillères sans juger.</p></div>
+</section>
+
+<section id="table">
+ <div><h2>Trois touches et&nbsp;c’est&nbsp;réservé.</h2><p>Plus de six ? Appelez-nous, on pousse les tables.<br><a href="tel:+33261914218"><b>02&nbsp;61&nbsp;91&nbsp;42&nbsp;18</b></a></p></div>
+ <form data-ok="">
+  <fieldset><legend>Quel jour ?</legend><div class="ju" id="jours"></div></fieldset>
+  <fieldset><legend>À quelle heure ?</legend><div class="ju" id="heures"></div></fieldset>
+  <fieldset><legend>Vous serez combien ?</legend><div class="ju" id="nb"></div></fieldset>
+  <button class="bt res" type="submit"></button>
+ </form>
+</section>
+
+<section id="venir">
+ <img src="img/terrasse.webp" alt="La terrasse le soir, sous les lanternes" loading="lazy" width="1200" height="980">
+ <div><h2>Suivez l’odeur d’ail.</h2>
+  <dl><div><dt>Adresse</dt><dd>8, rue du Four, 44000 Nantes</dd></div><div><dt>Midi</dt><dd>du mardi au samedi, de 12 h à 14 h</dd></div><div><dt>Soir</dt><dd>du mardi au samedi, de 19 h à 22 h 30</dd></div></dl>
+  <a class="bt" href="tel:+33261914218">Appeler le 02 61 91 42 18</a></div>
+</section>
+</main>
+<footer><b>Quattro Piatti</b><p>Site de démonstration : ce restaurant, son adresse, ses prix et son numéro sont inventés. Film 3D fait pour ce site ; photos libres de droits (Unsplash).</p></footer>
+<div class="barre"><a href="tel:+33261914218">Appeler</a><a href="#table">Réserver</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$}=Film,J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],f=$('#table form'),o=new Date();
+const puce=(n,v,h,c,d)=>`<label><input type="radio" name="${n}" value="${v}"${c?' checked':''}${d?' disabled':''}><span>${h}</span></label>`;
+let pris=false;$('#jours').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(o.getFullYear(),o.getMonth(),o.getDate()+i+1),k=d.getDay(),ferme=k<2,c=!ferme&&!pris;if(c)pris=true;return puce('jour',J[k]+' '+d.getDate(),`${J[k].slice(0,3)}.<small>${ferme?'fermé':d.getDate()}</small>`,c,ferme)}).join('');
+$('#heures').innerHTML=['12 h','13 h','19 h','19 h 30','20 h','21 h'].map((h,i)=>puce('heure',h,h,i===4)).join('');
+$('#nb').innerHTML=[1,2,3,4,5,6].map(n=>puce('nb',n,n,n===2)).join('');
+const lit=()=>Object.fromEntries(new FormData(f)),dit=()=>{const r=lit();$('.res').textContent=`Réserver ${r.jour}, ${r.heure}, pour ${r.nb}`;const k=$('.ok',f);if(k)k.textContent=''};
+f.onchange=dit;dit();f.message=()=>{const r=lit();return`C’est noté : ${r.jour} à ${r.heure}, pour ${r.nb}. (Démonstration : rien n’est vraiment réservé.)`}}
+</script>
+</body>
+</html>

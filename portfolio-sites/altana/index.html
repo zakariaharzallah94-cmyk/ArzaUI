@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Altana, hôtel face aux Drus, Chamonix</title>
+<meta name="description" content="Vingt-deux chambres face aux Drus, aux Praz de Chamonix. Choisissez votre date : on vous dit à quelle heure la montagne rougit.">
+<meta name="theme-color" content="#0b1a33">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..650&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#f2f4f9;--ff:#24365c;--e:#101f3b;--a:#b5523a;--rose:#ffb59d;--nuit:#0b1a33;--trait:#cbd3e2;--fb:#0b1a33;--m:clamp(20px,4.8vw,84px);--ti:'Tenor Sans',Optima,'Gill Sans',sans-serif;--t:420 18px/1.55 'Albert Sans','Segoe UI',sans-serif}
+h1,h2,h3{font-weight:400;line-height:1.08;letter-spacing:-.012em}
+header{color:#fff}header.clair{background:var(--f);color:var(--e)}
+.logo{font:400 27px/1 var(--ti);letter-spacing:.02em;padding:8px 0}
+header nav a{font-weight:550}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;font-weight:600;font-size:17px;text-decoration:none;background:var(--rose);color:#2b0f08;border-radius:28px 28px 0 0/22px 22px 0 0;transition:background-color .25s}
+@media(hover:hover){.bt:hover{background:#ffc9b6}}
+header .bt{min-height:48px;padding:0 24px;font-size:16px}
+
+#film{--ecrans:4.6}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,26,51,.42),transparent 16%),radial-gradient(70% 46% at 12% 54%,rgba(11,22,46,.62),transparent)}
+.ch,.pas{z-index:2}
+.ch{left:var(--m);top:44svh;transform:translateY(-34%);width:min(640px,46vw);color:#fff}
+.ch h1{font-size:clamp(50px,5.4vw,96px)}.ch h2{font-size:clamp(44px,4.8vw,84px)}
+.ch p{margin-top:16px;max-width:34ch;font-size:clamp(18px,1.4vw,22px)}.ch .bt{margin-top:28px}
+.heure{color:var(--rose);font-weight:600}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 26px);width:min(520px,42vw);gap:12px;color:#fff}.pas button{padding-top:12px;font-weight:550;font-size:16px}
+
+#dates{padding:clamp(76px,9vw,150px) var(--m) clamp(70px,8vw,130px);max-width:1560px;margin:auto}
+#dates h2,#place h2,#venir h2{font-size:clamp(40px,4.6vw,82px)}
+.res{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4.6vw,84px);margin-top:clamp(30px,3.6vw,60px);align-items:start}
+.vue{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:46% 46% 0 0/26% 26% 0 0}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.vue img.la{opacity:1}
+.chs{display:grid;border-top:1px solid var(--trait)}
+.chs button{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:18px 0;border-bottom:1px solid var(--trait);position:relative}
+.chs b{font:400 clamp(24px,1.9vw,32px)/1.15 var(--ti)}.chs span{grid-column:1;color:#4a5876}.chs em{font-style:normal;font-weight:600;grid-row:1/3;grid-column:2;align-self:center;white-space:nowrap}
+.chs button::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--a);transform:scaleX(0);transform-origin:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.chs button[aria-pressed=true]::before{transform:none}
+.quand{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:26px}.quand label,.pl{font-weight:600;display:grid;gap:8px}
+.quand input{min-height:56px;width:100%;border:1px solid #9aa7c0;background:#fff;padding:0 14px;border-radius:0;font-weight:500}
+.pl{grid-template-columns:auto}.pl div{display:grid;grid-template-columns:56px 1fr 56px;border:1px solid #9aa7c0;background:#fff;height:56px;align-items:center;text-align:center;font-weight:500}.pl button{height:54px;font-size:26px;text-align:center;line-height:1}
+.sol{margin-top:24px;font:400 clamp(21px,1.6vw,26px)/1.35 var(--ti);min-height:2.7em}
+.tot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:18px}.tot output{font:400 clamp(34px,2.8vw,50px)/1 var(--ti);font-variant-numeric:tabular-nums}.tot small{display:block;font:450 16px/1.4 'Albert Sans',sans-serif;color:#4a5876;margin-top:6px}
+#dates .bt{background:var(--e);color:#fff}@media(hover:hover){#dates .bt:hover{background:#22375f}}
+.ok{margin-top:18px;font-weight:600;color:var(--a)}
+
+#place{background:var(--nuit);color:#fff;padding:clamp(76px,9vw,150px) 0 clamp(70px,8vw,130px)}
+#place h2{padding:0 var(--m)}
+.bande{display:flex;gap:clamp(12px,1.5vw,24px);overflow-x:auto;scroll-snap-type:x proximity;padding:clamp(28px,3.4vw,54px) var(--m) 20px;scroll-padding:var(--m);scrollbar-width:thin;scrollbar-color:#6f82aa transparent}
+.bande figure{flex:none;scroll-snap-align:start;width:min(78vw,560px);margin:0}.bande figure:nth-child(even){width:min(66vw,400px)}
+.bande img{width:100%;height:clamp(320px,34vw,520px);object-fit:cover}
+.bande figcaption{margin-top:14px;font-size:18px;max-width:36ch}.bande b{display:block;font:400 26px/1.2 var(--ti);margin-bottom:4px}
+
+#venir{padding:clamp(76px,9vw,150px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,110px)}
+#venir dl{display:grid;gap:22px}#venir dt{font-weight:650}#venir dd{margin:2px 0 0}
+#venir .bt{margin-top:28px;background:var(--e);color:#fff}
+footer{background:var(--nuit);color:#b9c4dc;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
+
+@media(max-width:899px){
+ .scene::after{background:linear-gradient(180deg,rgba(11,26,51,.34),transparent 15%),linear-gradient(180deg,transparent 24%,rgba(11,20,42,.6) 40%,rgba(11,20,42,.46) 58%,transparent 72%)}
+ .ch{width:auto;right:var(--m);top:34svh;transform:none}.ch h1{font-size:clamp(38px,11.2vw,58px)}.ch h2{font-size:clamp(36px,10.6vw,54px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 76px + env(safe-area-inset-bottom))}
+ .barre a{font-weight:600;font-size:17px;background:var(--rose);color:#2b0f08;border-radius:20px 20px 0 0/16px 16px 0 0}.barre a+a{background:#fff;color:var(--e)}
+ .res,#venir{grid-template-columns:minmax(0,1fr)}.vue{aspect-ratio:1/1}
+ .tot .bt{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#dates">Aller aux chambres</a>
+<header>
+ <a class="logo" href="#film">Altana</a>
+ <nav id="nav" aria-label="Menu"><a href="#dates">Chambres et dates</a><a href="#place">Sur place</a><a href="#venir">Venir</a></nav>
+ <a class="bt" href="#dates">Choisir mes dates</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".6" aria-label="Le soir tombe sur les Drus, l’hôtel s’allume">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" data-de="0" data-a="36"><h1>Là-haut, le soleil se couche en&nbsp;dernier.</h1><p>Altana, vingt-deux chambres face aux Drus, à Chamonix. <span class="heure" id="ce-soir"></span></p><a class="bt" href="#dates">Choisir mes dates</a></div>
+  <div class="ch" data-de="48" data-a="104"><h2>L’ombre monte.</h2><p>Il reste un quart d’heure de rose sur les Drus. C’est l’heure du vin chaud, dehors, sous une couverture.</p></div>
+  <div class="ch" data-de="118" data-a="161"><h2>On a laissé allumé.</h2><p>Poussez la porte, le poêle tourne déjà.</p><a class="bt" href="#dates">Choisir mes dates</a></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Le couchant</button><button type="button" data-va="44" data-vers="78"><i></i>L’ombre</button><button type="button" data-va="112" data-vers="160"><i></i>La nuit</button></div>
+ </div>
+</section>
+
+<section id="dates">
+ <h2>Votre chambre, votre date.</h2>
+ <form class="res" data-ok="">
+  <div class="vue" aria-hidden="true"><img src="img/balcon.webp" alt="" loading="lazy" width="1200" height="800"><img src="img/chambre2.webp" alt="" loading="lazy" width="1200" height="800"><img class="la" src="img/chambre.webp" alt="" width="1200" height="800"></div>
+  <div>
+   <div class="chs" role="group" aria-label="Chambre"></div>
+   <div class="quand"><label>Arrivée<input type="date" name="d" required></label><div class="pl"><span id="ln">Nuits</span><div role="group" aria-labelledby="ln"><button type="button" aria-label="Une nuit de moins">−</button><output id="nn">2</output><button type="button" aria-label="Une nuit de plus">+</button></div></div></div>
+   <p class="sol" aria-live="polite"></p>
+   <div class="tot"><output id="prix"></output><button class="bt" type="submit">Demander ces dates</button></div>
+  </div>
+ </form>
+</section>
+
+<section id="place">
+ <h2>Vous n’êtes pas obligé de skier.</h2>
+ <div class="bande" tabindex="0" role="region" aria-label="Photos de l’hôtel">
+  <figure><img src="img/sauna.webp" alt="Sauna en bois ouvert sur les prés" loading="lazy" width="1200" height="800"><figcaption><b>Le sauna</b>Chaud dès 15 h. La fenêtre donne sur la montagne, pas sur le parking.</figcaption></figure>
+  <figure><img src="img/table.webp" alt="Osso buco et polenta" loading="lazy" width="800" height="1000"><figcaption><b>La table</b>Un plat qui a mijoté tout l’après-midi. Lui aussi.</figcaption></figure>
+  <figure><img src="img/piscine.webp" alt="Bassin extérieur fumant au clair de lune" loading="lazy" width="1200" height="800"><figcaption><b>Le bassin</b>Dehors, à 36 °C, même quand il neige. Surtout quand il neige.</figcaption></figure>
+  <figure><img src="img/salon.webp" alt="Salon avec grande fenêtre" loading="lazy" width="1200" height="800"><figcaption><b>Le salon</b>Un canapé, une fenêtre, des livres qu’on a vraiment lus.</figcaption></figure>
+ </div>
+</section>
+
+<section id="venir">
+ <h2>Le train s’arrête aux&nbsp;Praz.</h2>
+ <div><dl><div><dt>En train</dt><dd>Gare des Praz-de-Chamonix, cinq minutes à pied. On vient chercher les valises.</dd></div><div><dt>En voiture</dt><dd>Parking couvert, compris. Pneus neige ou chaînes obligatoires du 1er novembre au 31 mars.</dd></div><div><dt>Une question</dt><dd>Quelqu’un répond jour et nuit, le même qui a fait votre café.</dd></div></dl><a class="bt" href="tel:+33465712819">Appeler le 04 65 71 28 19</a></div>
+</section>
+</main>
+<footer><p>Site de démonstration : cet hôtel, son numéro et ses prix sont inventés. Le relief du film est le vrai (IGN, licence ouverte) ; film 3D fait pour ce site ; photos libres de droits (Unsplash).</p></footer>
+<div class="barre"><a href="#dates">Mes dates</a><a href="tel:+33465712819">Appeler</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$}=Film,MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+/* heure du coucher du soleil aux Praz (45,945° N, 6,887° E), formule de l’almanach nautique */
+function couchant(d){const r=Math.PI/180,j0=Date.UTC(d.getFullYear(),0,0),j=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-j0)/864e5),lh=6.887/15,t=j+(18-lh)/24,M=.9856*t-3.289;let L=(M+1.916*Math.sin(M*r)+.02*Math.sin(2*M*r)+282.634+720)%360,A=(Math.atan(.91764*Math.tan(L*r))/r+360)%360;A=(A+Math.floor(L/90)*90-Math.floor(A/90)*90)/15;const s=.39782*Math.sin(L*r),c=Math.cos(Math.asin(s)),h=(Math.cos(90.833*r)-s*Math.sin(45.945*r))/(c*Math.cos(45.945*r)),T=Math.acos(h)/r/15+A-.06571*t-6.622,u=((T-lh)%24+24)%24,x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())+u*36e5);return new Intl.DateTimeFormat('fr-FR',{hour:'numeric',minute:'2-digit',timeZone:'Europe/Paris'}).format(x).replace(':',' h ')}
+$('#ce-soir').textContent=`Ce soir, ils rougissent vers ${couchant(new Date)}.`;
+const R=[['Petit balcon','La plus petite, et son fauteuil dehors',210],['Côté forêt','La baignoire est devant la fenêtre',260],['Face aux Drus','Tout en bois, la montagne au pied du lit',340]],l=$('.chs'),f=$('.res'),im=$$('.vue img');let ch=2,n=2;
+l.innerHTML=R.map(r=>`<button type="button"><b>${r[0]}</b><span>${r[1]}</span><em>${r[2]} €</em></button>`).join('');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,o=new Date,d0=new Date(o.getFullYear(),o.getMonth(),o.getDate()+21);f.d.min=iso(o);f.d.value=iso(d0);
+const jour=()=>{const[a,m,j]=(f.d.value||iso(d0)).split('-').map(Number);return new Date(a,m-1,j)},dd=d=>`${d.getDate()===1?'1er':d.getDate()} ${MOIS[d.getMonth()]}`;
+function dit(){$$('button',l).forEach((e,i)=>e.setAttribute('aria-pressed',i===ch));im.forEach((e,i)=>e.classList.toggle('la',i===ch));$('#nn').textContent=n;const d=jour();$('.sol').textContent=`Le ${dd(d)}, les Drus rougissent vers ${couchant(d)}. On vous garde une chaise.`;$('#prix').innerHTML=`${(R[ch][2]*n).toLocaleString('fr-FR')} €<small>${n} nuit${n>1?'s':''} pour deux, petit déjeuner compris</small>`;const k=$('.ok',f);if(k)k.textContent=''}
+$$('button',l).forEach((e,i)=>e.onclick=()=>{ch=i;dit()});const[mo,pl]=$$('.pl button');mo.onclick=()=>{n=Math.max(1,n-1);dit()};pl.onclick=()=>{n=Math.min(14,n+1);dit()};f.d.onchange=dit;dit();
+f.message=()=>`Merci. ${R[ch][0]}, ${n} nuit${n>1?'s':''} à partir du ${dd(jour())} : on vous confirme dans la journée. (Démonstration : rien n’est envoyé.)`}
+</script>
+</body>
+</html>

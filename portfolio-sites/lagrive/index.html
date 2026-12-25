@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lagrive, carrosserie à Beaune</title>
+<meta name="description" content="Bosse, rayure, pare-chocs : touchez l’endroit abîmé, on vous dit comment on répare, en combien de temps et à quel prix.">
+<meta name="theme-color" content="#121314">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#dcdcd8;--ff:#121314;--e:#161718;--a:#f6b900;--noir:#161718;--trait:#aeaeaa;--fb:#161718;--m:clamp(20px,4.4vw,70px);--ti:Saira,'Segoe UI',sans-serif;--t:430 18px/1.5 Saira,'Segoe UI',sans-serif}
+body{font-stretch:100%}h1,h2,h3{font-weight:600;font-stretch:88%;line-height:1;letter-spacing:-.022em}
+header{color:#fff}header.clair{background:var(--f);color:var(--e)}
+.logo{font-weight:650;font-stretch:118%;font-size:22px;letter-spacing:-.01em;padding:10px 0}
+header nav a{font-weight:550}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:620;font-size:18px;text-decoration:none;background:var(--a);color:#161718;clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);transition:background-color .2s}
+@media(hover:hover){.bt:hover{background:#ffcd33}}.bt.n{background:var(--noir);color:#fff}@media(hover:hover){.bt.n:hover{background:#333637}}
+header .bt{min-height:48px;padding:0 24px;font-size:17px}
+
+#film{--ecrans:4.4}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:62%;pointer-events:none;background:linear-gradient(0deg,rgba(12,13,14,.82),rgba(12,13,14,.5) 45%,transparent)}
+.ch,.pas{z-index:2;color:#fff}
+.ch{left:var(--m);bottom:calc(100lvh - 100svh + 112px);width:min(660px,48vw)}
+.ch h1{font-size:clamp(52px,6vw,108px)}.ch h2{font-size:clamp(44px,5vw,88px)}
+.ch p{margin-top:16px;max-width:33ch;font-size:clamp(18px,1.4vw,22px)}.ch .bt{margin-top:26px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 26px);width:min(600px,46vw);gap:6px}.pas button{padding-top:12px;font-weight:550;font-size:16px}.pas i{background:var(--a)}.pas i,.pas button::before{height:5px}
+
+/* la voiture à toucher */
+#ou{padding:clamp(70px,8vw,130px) var(--m) clamp(64px,7vw,110px)}
+#ou h2,#facons h2,#assur h2,#nous h2{font-size:clamp(42px,5vw,88px)}
+.auto{position:relative;margin:clamp(10px,2vw,30px) calc(var(--m)*-.4) 0}
+.auto svg{width:100%;height:auto;overflow:visible}
+.auto path{fill:#161718;fill-opacity:0;stroke:#161718;stroke-opacity:.0;stroke-width:1.5;cursor:pointer;transition:fill .18s,fill-opacity .18s;outline:none}
+@media(hover:hover){.auto path:hover{fill-opacity:.16}}.auto path:focus-visible{stroke-opacity:1;stroke-width:3}.auto path.la{fill:var(--a);fill-opacity:.88;stroke-opacity:.9}
+.aide{font-weight:550;margin-top:10px}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px clamp(28px,5vw,90px);margin-top:clamp(20px,2.6vw,40px);align-items:start}
+.pa{display:grid;gap:8px}.pa button{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:16px;min-height:70px;padding:8px 18px 8px 10px;background:#efefec;font-weight:600;font-size:19px;transition:background-color .18s,color .18s}
+.pa button[aria-pressed=true]{background:var(--noir);color:#fff}.pa i{justify-self:center;border-radius:50%;background:currentColor}
+.dev{background:#fff;padding:clamp(22px,2.6vw,42px);clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+.dev h3{font-size:clamp(28px,2.4vw,40px)}.dev>p{margin-top:12px;max-width:46ch}.dev dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 24px;border-top:2px solid var(--noir);padding-top:18px}.dev dd{margin:2px 0 0;font-weight:620;font-size:clamp(24px,1.9vw,32px);line-height:1.15;font-variant-numeric:tabular-nums}
+
+/* trois façons */
+#facons{background:var(--noir);color:#f1f1ee;padding:clamp(70px,8vw,130px) var(--m)}
+.fa{display:grid;gap:clamp(40px,5vw,84px);margin-top:clamp(32px,4vw,64px)}
+.fa li{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,3.4vw,60px);align-items:end}.fa li:nth-child(even){grid-template-columns:1fr 1.35fr}.fa li:nth-child(even) img{order:2}
+.fa img{width:100%;height:clamp(260px,34vw,560px);object-fit:cover}.fa h3{font-size:clamp(30px,2.8vw,48px)}.fa p{margin-top:12px;max-width:36ch;font-size:19px}
+
+#assur{background:var(--a);padding:clamp(60px,7vw,120px) var(--m);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(28px,5vw,90px);align-items:end}
+#assur p{font-size:clamp(19px,1.5vw,24px);max-width:36ch}
+#nous{padding:clamp(70px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,90px)}
+#nous dl{display:grid;gap:16px;margin-top:26px}#nous dt{font-weight:650}#nous dd{margin:0}
+#nous form{display:grid;gap:16px}#nous label{display:grid;gap:7px;font-weight:600}#nous input,#nous textarea{font:inherit;font-weight:450;min-height:56px;border:0;background:#fff;padding:14px 16px;width:100%;border-radius:0;color:var(--e)}
+#nous .ph input{padding:14px 16px}
+.ok{font-weight:600}
+footer{background:var(--noir);color:#b9b9b4;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
+
+@media(max-width:899px){
+ .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}
+ .ch h1{font-size:clamp(44px,13vw,66px)}.ch h2{font-size:clamp(38px,11vw,56px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{font-size:15px;white-space:nowrap}
+ .barre a{font-weight:620;font-size:18px;background:var(--a);color:#161718;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}.barre a+a{background:#fff}
+ .est,.fa li,.fa li:nth-child(even),#assur,#nous{grid-template-columns:minmax(0,1fr)}.fa li:nth-child(even) img{order:0}.fa img{height:68vw}
+ .auto{margin:18px calc(var(--m)*-1 + 4px) 0}.dev .bt{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#ou">Aller à l’estimation</a>
+<header>
+ <a class="logo" href="#film">Lagrive</a>
+ <nav id="nav" aria-label="Menu"><a href="#ou">Estimer ma réparation</a><a href="#facons">Comment on répare</a><a href="#nous">Venir</a></nav>
+ <a class="bt" href="tel:+33353016427">03 53 01 64 27</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Une bosse disparaît, l’apprêt puis la peinture recouvrent la carrosserie">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" data-de="0" data-a="21"><h1>Regardez les reflets, là.</h1><p>C’est une bosse. Lagrive, carrossier à Beaune, la fait disparaître.</p><a class="bt" href="#ou">Estimer ma réparation</a></div>
+  <div class="ch" data-de="29" data-a="54"><h2>Repoussée par-derrière.</h2><p>Quand la peinture n’a pas cassé, on n’y touche pas. Une demi-journée et c’est fini.</p></div>
+  <div class="ch" data-de="62" data-a="86"><h2>L’apprêt, poncé à&nbsp;la&nbsp;main.</h2><p>Si la peinture a cassé, on repart de la tôle. C’est ici que ça se joue.</p></div>
+  <div class="ch" data-de="94" data-a="124"><h2>La teinte, au&nbsp;code&nbsp;près.</h2><p>Votre jaune a pris le soleil. On le mélange tel qu’il est aujourd’hui.</p></div>
+  <div class="ch" data-de="136" data-a="161"><h2>Cherchez la bosse.</h2><p>Nous non plus, on ne la voit plus.</p><a class="bt" href="#ou">Estimer ma réparation</a></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Bosse</button><button type="button" data-va="25" data-vers="44"><i></i>Tôle</button><button type="button" data-va="57" data-vers="76"><i></i>Apprêt</button><button type="button" data-va="89" data-vers="110"><i></i>Peinture</button><button type="button" data-va="129" data-vers="160"><i></i>Fini</button></div>
+ </div>
+</section>
+
+<section id="ou">
+ <h2>Touchez l’endroit abîmé.</h2>
+ <div class="auto"></div>
+ <div class="est"><div class="pa" role="group" aria-label="Taille des dégâts"></div><div class="dev" aria-live="polite"></div></div>
+</section>
+
+<section id="facons">
+ <h2>Le moins possible, mais&nbsp;bien.</h2>
+ <ul class="fa">
+  <li><img src="img/finition.webp" alt="Polissage d’une aile" loading="lazy" width="900" height="1200"><div><h3>Débosser sans peindre</h3><p>On masse la tôle par l’intérieur, avec des tiges et une lampe. La peinture d’origine reste.</p></div></li>
+  <li><img src="img/cabine.webp" alt="Peintre en combinaison dans la cabine" loading="lazy" width="900" height="1100"><div><h3>Redresser et peindre</h3><p>Une seule pièce, raccordée sur ses voisines pour que l’œil ne trouve pas la limite.</p></div></li>
+  <li><img src="img/lustrage.webp" alt="Lustrage d’un capot noir" loading="lazy" width="1200" height="800"><div><h3>Rendre comme neuf</h3><p>Lustrée, lavée, aspirée. On vous la rend plus propre qu’à l’arrivée, c’est une manie.</p></div></li>
+ </ul>
+</section>
+
+<section id="assur"><h2>L’assurance n’a pas à&nbsp;choisir à votre place.</h2><p>La loi vous laisse libre de votre carrossier. On appelle l’expert, on remplit le dossier, vous signez.</p></section>
+
+<section id="nous">
+ <div><h2>Passez sans rendez-vous.</h2><dl><div><dt>Atelier</dt><dd>4, chemin des Forges, 21200 Beaune</dd></div><div><dt>Ouvert</dt><dd>du lundi au vendredi, de 8 h à 18 h 30</dd></div><div><dt>Voiture de prêt</dt><dd>oui, pour toute réparation d’un jour ou plus</dd></div></dl></div>
+ <form data-ok=""><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre téléphone<input name="tel" type="tel" autocomplete="tel" required></label><label>Les dégâts<textarea name="quoi" rows="2"></textarea></label><button class="bt n" type="submit">Envoyer à l’atelier</button></form>
+</section>
+</main>
+<footer><p>Site de démonstration : cette carrosserie, son adresse, son numéro, ses prix et ses délais sont inventés. Voiture 3D : « Car Concept », Khronos Group, d’après Unity Fan, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, repeinte et animée pour ce site ; photos libres de droits (Unsplash).</p></footer>
+<div class="barre"><a href="#ou">Estimer</a><a href="tel:+33353016427">Appeler</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$}=Film,N={'aile-av':'l’aile avant',porte:'la porte','aile-ar':'l’aile arrière','parechoc-av':'le pare-chocs avant','parechoc-ar':'le pare-chocs arrière',capot:'le capot',pavillon:'le toit',bas:'le bas de caisse',retro:'le rétroviseur','jante-av':'la jante avant','jante-ar':'la jante arrière',parebrise:'le pare-brise'},T=[['Une pièce de 2 €',12],['La paume de la main',26],['Plus grand que ça',44]];
+let z='porte',t=0;const pa=$('.pa'),dv=$('.dev'),f=$('#nous form');
+pa.innerHTML=T.map(x=>`<button type="button"><i style="width:${x[1]}px;height:${x[1]}px"></i>${x[0]}</button>`).join('');
+function cas(){if(z.startsWith('jante'))return['On rectifie la jante','Ponçage, vernis, équilibrage. Le pneu est remonté dans la foulée.','1 journée','90 à 140 €'];if(z==='parebrise')return t?['On remplace le pare-brise','Avec le recalage de la caméra si votre voiture en a une.','une demi-journée','souvent pris en charge']:['On répare l’impact','Une résine, vingt minutes, et la fissure ne court plus.','20 minutes','souvent pris en charge'];if(z==='retro')return['On change la coque','Peinte à votre teinte avant la pose.','2 jours','110 à 240 €'];
+ const pc=z.startsWith('parechoc');return t===0?pc?['On raccorde sur place','Ponçage fin et retouche locale : le pare-chocs reste sur la voiture.','1 journée','120 à 190 €']:['On débosse sans peindre','La tôle est repoussée par l’intérieur, la peinture d’origine reste.','une demi-journée','90 à 160 €']:t===1?['On redresse et on peint','La pièce est redressée, apprêtée, puis peinte et raccordée à ses voisines.','3 jours','320 à 540 €']:['On remplace la pièce','Neuve ou d’occasion, à vous de voir. Peinte avant la pose, à votre teinte.','5 à 7 jours','650 à 1 100 €']}
+function dit(){$$('.auto path').forEach(p=>{const l=p.dataset.z===z;p.classList.toggle('la',l);p.setAttribute('aria-pressed',l)});$$('button',pa).forEach((b,i)=>b.setAttribute('aria-pressed',i===t));const c=cas();dv.innerHTML=`<h3>${c[0]}</h3><p>${N[z][0].toUpperCase()+N[z].slice(1)}, ${T[t][0].toLowerCase()}. ${c[1]}</p><dl><div><dt>Durée</dt><dd>${c[2]}</dd></div><div><dt>Prix</dt><dd>${c[3]}</dd></div></dl><a class="bt n" href="#nous">Prendre rendez-vous</a>`;f.quoi.value=`${N[z][0].toUpperCase()+N[z].slice(1)}, ${T[t][0].toLowerCase()}`}
+$$('button',pa).forEach((b,i)=>b.onclick=()=>{t=i;dit()});
+fetch('img/cote.json').then(r=>r.json()).then(j=>{$('.auto').innerHTML=`<svg viewBox="30 ${j.y} 940 ${j.h}" role="group" aria-label="Voiture vue de côté">${`<image href="img/cote.webp" y="${j.y}" width="1000" height="${j.h}"/>`}${Object.entries(j.z).filter(([k])=>N[k]).sort((a,b)=>b[1].a-a[1].a).map(([k,v])=>`<path data-z="${k}" d="${v.d}" role="button" tabindex="0" aria-label="${N[k]}"/>`).join('')}</svg>`;$$('.auto path').forEach(p=>{p.onclick=()=>{z=p.dataset.z;dit()};p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick()}}});dit()});
+f.message=()=>`Bien reçu, ${f.nom.value}. On vous rappelle avant 18 h 30. (Démonstration : rien n’est envoyé.)`}
+</script>
+</body>
+</html>

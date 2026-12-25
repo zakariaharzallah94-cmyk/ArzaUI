@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cillard, lunetier à Oyonnax</title>
+<meta name="description" content="Des lunettes taillées dans une plaque d’acétate, à Oyonnax. Choisissez la couleur, essayez-les à l’atelier.">
+<meta name="theme-color" content="#b9b2d6">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hepta+Slab:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#efecf7;--ff:#b9b2d6;--e:#241a3a;--a:#a8480c;--lilas:#bdb6da;--miel:#f0a03c;--trait:#c6bfe0;--fb:#241a3a;--m:clamp(20px,4.8vw,84px);--ti:'Hepta Slab',Rockwell,Georgia,serif;--t:400 18px/1.55 'Atkinson Hyperlegible',Verdana,sans-serif}
+h1,h2,h3{font-weight:500;line-height:1.06;letter-spacing:-.035em}
+header{color:var(--e)}header.clair{background:var(--f)}
+.logo{font:650 24px/1 var(--ti);letter-spacing:-.03em;padding:11px 0}
+header nav a{font-weight:700}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:700;font-size:18px;text-decoration:none;background:var(--e);color:#fff;border-radius:14px 14px 28px 28px;transition:background-color .2s}
+@media(hover:hover){.bt:hover{background:#40305f}}.bt.c{background:var(--miel);color:var(--e)}@media(hover:hover){.bt.c:hover{background:#ffb95f}}
+header .bt{min-height:48px;padding:0 24px;font-size:17px;border-radius:12px 12px 24px 24px}
+
+#film{--ecrans:4.8}
+.ch{left:var(--m);bottom:calc(100lvh - 100svh + 124px);width:min(560px,40vw)}
+.ch h1{font-size:clamp(48px,5.3vw,96px)}.ch h2{font-size:clamp(42px,4.4vw,80px)}
+.ch p{margin-top:16px;max-width:32ch;font-size:clamp(18px,1.4vw,22px)}.ch .bt{margin-top:26px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 30px);width:min(500px,38vw);gap:10px}.pas button{padding-top:12px;font-weight:700;font-size:16px}
+.rep{font-weight:700;font-size:clamp(16px,1.25vw,19px)}.rep span{position:absolute;left:0;bottom:14px;transform:translateX(-50%);padding:3px 0}.rep::before{content:"";position:absolute;width:9px;height:9px;left:-4.5px;top:-4.5px;border-radius:50%;background:var(--e)}
+
+/* promener le verre */
+#net{background:var(--e);color:#fff;padding:clamp(72px,8vw,130px) 0 clamp(64px,7vw,110px)}
+#net>p{padding:0 var(--m);max-width:40em;font-size:19px}
+.flou{position:relative;margin-top:clamp(18px,2.4vw,40px);touch-action:pan-y;cursor:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.flou div{padding:clamp(24px,3vw,50px) var(--m);font:500 clamp(40px,7.6vw,132px)/1.08 var(--ti);letter-spacing:-.045em}
+.flou .b{filter:blur(clamp(7px,.75vw,13px));opacity:.62}.flou .n{position:absolute;inset:0;background:#3a2c5c;clip-path:circle(var(--r) at var(--x) var(--y));color:var(--miel)}
+.flou{--r:clamp(74px,9.6vw,150px);--x:30%;--y:50%}
+.flou::after{content:"";position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;border:clamp(9px,1vw,15px) solid #c96a17;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.4);pointer-events:none}
+
+/* la monture */
+#monture{padding:clamp(72px,8vw,130px) 0 clamp(70px,8vw,130px)}
+#monture h2,#comment h2,#venir h2{font-size:clamp(40px,4.6vw,84px)}
+#monture>h2{padding:0 var(--m)}
+.vue{position:relative;margin-top:clamp(18px,2.4vw,40px);height:clamp(300px,46vw,760px);background:var(--lilas);overflow:hidden}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%;opacity:0;transition:opacity .45s}.vue img.la{opacity:1}
+.cho{display:grid;grid-template-columns:auto 1fr auto;gap:22px clamp(28px,4vw,72px);align-items:center;padding:clamp(22px,2.6vw,40px) var(--m) 0}
+.co{display:flex;gap:12px}.co button{width:60px;height:60px;border-radius:50%;background:var(--c);box-shadow:inset 0 3px 6px rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.28);position:relative}.co button[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border:3px solid var(--e);border-radius:50%}
+.cho p b{display:block;font:500 clamp(24px,2vw,34px)/1.15 var(--ti);letter-spacing:-.03em}.cho .px{text-align:right}
+
+#comment{background:var(--lilas);padding:clamp(72px,8vw,130px) var(--m)}
+#comment dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,72px);margin-top:clamp(28px,3.6vw,58px)}#comment dt{font:500 clamp(24px,1.9vw,32px)/1.15 var(--ti);letter-spacing:-.03em}#comment dd{margin:10px 0 0}
+#venir{padding:clamp(72px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,110px)}
+#venir p{margin-top:16px;max-width:36ch}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;margin-bottom:12px;padding:0}fieldset+fieldset{margin-top:24px}
+.ju{display:flex;gap:8px;flex-wrap:wrap}.ju label{position:relative;cursor:pointer}.ju input{position:absolute;inset:0;opacity:0;cursor:pointer}.ju span{display:grid;place-items:center;min-width:74px;min-height:54px;padding:6px 16px;background:#dcd6ee;border-radius:12px 12px 22px 22px;font-weight:700}.ju input:checked+span{background:var(--e);color:#fff}.ju input:focus-visible+span{outline:3px solid var(--e);outline-offset:3px}
+#venir form>.bt{margin-top:26px;width:100%;min-height:62px}
+.ok{margin-top:16px;font-weight:700}
+footer{background:var(--e);color:#c9c1e2;padding:34px var(--m);font-size:16px}footer p{max-width:78ch}
+
+@media(max-width:899px){
+ .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(40px,11.4vw,58px)}.ch h2{font-size:clamp(34px,9.8vw,50px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom))}.pas button{white-space:nowrap}
+ .barre a{font-weight:700;font-size:18px;background:var(--miel);color:var(--e);border-radius:12px 12px 24px 24px}.barre a+a{background:#fff}
+ .flou{cursor:auto}.flou div{font-size:clamp(44px,13.4vw,72px)}
+ .vue{height:80vw}.cho{grid-template-columns:1fr auto}.co{grid-column:1/3}.cho .bt{grid-column:1/3}
+ #comment dl,#venir{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#monture">Aller aux lunettes</a>
+<header>
+ <a class="logo" href="#film">Cillard</a>
+ <nav id="nav" aria-label="Menu"><a href="#monture">Les lunettes</a><a href="#comment">Comment on fait</a><a href="#venir">Essayer</a></nav>
+ <a class="bt" href="#venir">Venir essayer</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Une paire de lunettes est découpée dans une plaque d’acétate, puis montée pièce par pièce">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" data-de="0" data-a="26"><h1>Vos lunettes sont là-dedans.</h1><p>Cillard, lunetier à Oyonnax. On les découpe dans la plaque, une par une.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
+  <div class="ch" data-de="56" data-a="86"><h2>Neuf pièces, trois&nbsp;réglages.</h2><p>Tout se démonte. Une branche cassée se change, on ne rachète pas la paire.</p></div>
+  <div class="ch" data-de="112" data-a="161"><h2>Et on n’y pense plus.</h2><p>Vingt-huit grammes. Vous les chercherez alors qu’elles sont sur votre nez.</p><a class="bt" href="#monture">Voir les couleurs</a></div>
+  <div class="rep" data-rep="face" data-de="62" data-a="86"><span>La face</span></div><div class="rep" data-rep="verre" data-de="62" data-a="86"><span>Le verre</span></div><div class="rep" data-rep="branche" data-de="62" data-a="86"><span>La branche</span></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>La plaque</button><button type="button" data-va="44" data-vers="74"><i></i>Les pièces</button><button type="button" data-va="100" data-vers="160"><i></i>La paire</button></div>
+ </div>
+</section>
+
+<section id="net">
+ <p>Promenez le verre avec le doigt ou la souris.</p>
+ <div class="flou"><div class="b" aria-hidden="true">Vous plissez les yeux depuis la première ligne. Venez, ça se règle.</div><div class="n">Vous plissez les yeux depuis la première ligne. Venez, ça se règle.</div></div>
+</section>
+
+<section id="monture">
+ <h2>Une forme, quatre plaques.</h2>
+ <div class="vue"></div>
+ <div class="cho"><div class="co" role="group" aria-label="Couleur"></div><p aria-live="polite" class="nc"></p><p class="px"><b>240&nbsp;€</b>la monture</p><a class="bt" href="#venir">Les essayer</a></div>
+</section>
+
+<section id="comment">
+ <h2>Ce qu’on fait pour ce prix.</h2>
+ <dl><div><dt>On mesure votre nez</dt><dd>Et l’écart entre vos yeux, et vos oreilles, qui ne sont jamais à la même hauteur. C’est normal.</dd></div><div><dt>On polit trois jours</dt><dd>Dans un tonneau de copeaux de bois, comme avant. L’acétate en sort brillant sans vernis.</dd></div><div><dt>On les garde en état</dt><dd>Réglage, vis, plaquettes : passez quand vous voulez, c’est compris, même dans dix ans.</dd></div></dl>
+</section>
+
+<section id="venir">
+ <div><h2>Venez les essayer.</h2><p>Prenez votre ordonnance si vous l’avez, et vos lunettes actuelles, même tordues.</p><p>7, cours de Verdun, 01100 Oyonnax<br><a href="tel:+33465713055">04&nbsp;65&nbsp;71&nbsp;30&nbsp;55</a></p></div>
+ <form data-ok=""><fieldset><legend>Quel jour ?</legend><div class="ju" id="jo"></div></fieldset><fieldset><legend>À quelle heure ?</legend><div class="ju" id="he"></div></fieldset><button class="bt" type="submit"></button></form>
+</section>
+</main>
+<footer><p>Site de démonstration : ce lunetier, son adresse, son numéro et ses prix sont inventés. Film 3D fait pour ce site.</p></footer>
+<div class="barre"><a href="#venir">Essayer</a><a href="tel:+33465713055">Appeler</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$,born,calme}=Film;
+/* le verre : il suit le doigt ; sinon il lit la phrase tout seul quand la section passe */
+const z=$('.flou');let main=0,vu=false,tx=.2,ty=.3,x=.2,y=.3;const va=e=>{const r=z.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;main=performance.now()};z.onpointermove=va;z.onpointerdown=va;
+new IntersectionObserver(e=>{vu=e[0].isIntersecting;if(vu)requestAnimationFrame(tour)}).observe(z);
+function tour(t){if(!vu)return;if(t-main>2600&&!calme){const h=$('.n',z).clientHeight,l=Math.max(1,Math.round(h/(parseFloat(getComputedStyle($('.n',z)).fontSize)*1.08))),u=t/4200%l,k=Math.floor(u);tx=.08+.84*(u-k);ty=(k+.5)/l}x+=(tx-x)*.14;y+=(ty-y)*.14;z.style.setProperty('--x',(x*100).toFixed(2)+'%');z.style.setProperty('--y',(y*100).toFixed(2)+'%');requestAnimationFrame(tour)}
+const C=[['miel','radial-gradient(circle at 35% 30%,#f7a63b,#a8480c 75%)','Miel','la plaque du film'],['encre','#1d2132','Encre','avec tout, tout le temps'],['sapin','radial-gradient(circle at 35% 30%,#3c8a56,#0e3a26 75%)','Sapin','noire de loin, verte de près'],['grenade','radial-gradient(circle at 35% 30%,#e8413c,#7c0b16 75%)','Grenade','pour les jours de réunion']],v=$('.vue'),c=$('.co');
+v.innerHTML=C.map((q,i)=>`<img src="img/${q[0]}.webp" alt="Lunettes ${q[2].toLowerCase()}"${i?' loading="lazy"':''} width="1280" height="720">`).join('');c.innerHTML=C.map(q=>`<button type="button" style="--c:${q[1]}" aria-label="${q[2]}"></button>`).join('');
+const coul=i=>{$$('button',c).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$$('img',v).forEach((b,j)=>{b.classList.toggle('la',j===i);b.setAttribute('aria-hidden',j!==i)});$('.nc').innerHTML=`<b>${C[i][2]}</b>${C[i][3]}`};$$('button',c).forEach((b,i)=>b.onclick=()=>coul(i));coul(0);
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],o=new Date,L=[];for(let i=1;L.length<5;i++){const d=new Date(o.getFullYear(),o.getMonth(),o.getDate()+i);if(d.getDay()>1)L.push(J[d.getDay()]+' '+d.getDate())}
+const p=(n,q,i,k)=>`<label><input type="radio" name="${n}" value="${q}"${i===k?' checked':''}><span>${q}</span></label>`;$('#jo').innerHTML=L.map((q,i)=>p('j',q,i,0)).join('');$('#he').innerHTML=['9 h 30','11 h','14 h','16 h 30','18 h'].map((q,i)=>p('h',q,i,2)).join('');
+const f=$('#venir form'),lit=()=>Object.fromEntries(new FormData(f)),dit=()=>{const r=lit();$('button',f).textContent=`Venir ${r.j} à ${r.h}`;const k=$('.ok',f);if(k)k.textContent=''};f.onchange=dit;dit();f.message=()=>{const r=lit();return`On vous attend ${r.j} à ${r.h}. (Démonstration : rien n’est vraiment réservé.)`}}
+</script>
+</body>
+</html>

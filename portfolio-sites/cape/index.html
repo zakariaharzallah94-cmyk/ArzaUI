@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roncière, maison de couture à Lyon</title>
+<meta name="description" content="Une cape, un seul rond de tissu, une seule couture. Choisissez la couleur et la longueur, essayez-la à l’atelier.">
+<meta name="theme-color" content="#a80a63">
+<link rel="preload" as="image" href="film/h-0.webp" media="(max-aspect-ratio:85/100)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#e9e2d8;--ff:#a80a63;--e:#2a0f1e;--a:#b00a66;--trait:#c7bbab;--fb:#2a0f1e;--m:clamp(20px,5vw,96px);--ti:'Josefin Sans',Futura,'Century Gothic',sans-serif;--t:400 17px/1.65 'Libre Caslon Text',Georgia,serif}
+h1,h2,h3{font-weight:300;line-height:1;letter-spacing:-.035em}
+header{color:#fff}header.clair{background:var(--f);color:var(--e)}
+.logo{font:400 30px/1 var(--ti);letter-spacing:-.03em;padding:12px 0 4px}
+header nav a{font-size:17px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:3px 32px 0;font:500 18px/1 var(--ti);letter-spacing:-.01em;text-decoration:none;background:var(--e);color:#fff;border-radius:50%/50%;border-radius:28px;transition:background-color .3s,color .3s}
+@media(hover:hover){.bt:hover{background:var(--a)}}.bt.c{background:#fff;color:var(--a)}@media(hover:hover){.bt.c:hover{background:#ffd9ec}}
+header:not(.clair) .bt{background:#fff;color:var(--a)}header .bt{min-height:48px;padding:3px 26px 0;font-size:17px}
+
+#film{--ecrans:4.6}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 8% 84%,rgba(70,0,40,.5),transparent);opacity:var(--ombre,1);transition:opacity .4s}
+.ch,.pas{z-index:2;color:#fff;transition-property:opacity,visibility,color}
+.ch{left:var(--m);bottom:calc(100lvh - 100svh + 128px);width:min(700px,46vw)}
+.ch h1{font-size:clamp(64px,8.6vw,168px)}.ch h2{font-size:clamp(54px,6.6vw,128px)}
+.ch p{margin-top:20px;max-width:32ch}.ch .bt{margin-top:26px}
+.pl{color:var(--e)}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 30px);width:min(480px,40vw);gap:14px}.pas button{padding-top:14px;font:400 17px/1.2 var(--ti)}.pas i,.pas button::before{height:1.5px}.pas.sombre{color:var(--e)}
+
+/* la commander */
+#cape{padding:clamp(70px,8vw,140px) 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.vue{position:relative;min-height:clamp(520px,58vw,980px);overflow:hidden;background:#d8cfc4}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .7s}.vue img.la{opacity:1}
+.ch2{padding:0 var(--m) 0 clamp(28px,5vw,96px);align-self:center}
+#cape h2,#tissu h2,#venir h2{font-size:clamp(54px,6.2vw,120px)}
+.ch2>p{margin-top:18px;max-width:36ch}
+.co{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.co button{width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(42,15,30,.18);position:relative}
+.co button[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border:1.5px solid var(--e);border-radius:50%}
+.nomc{margin-top:16px;font:400 24px/1.2 var(--ti)}
+.ta{margin-top:26px;--a:#2a0f1e}.ta label{display:flex;justify-content:space-between;gap:14px;font:500 19px/1.3 var(--ti)}
+.ro{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center;margin-top:10px}.ro svg{width:100%}.ro p{max-width:30ch}
+.pr{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--trait);padding-top:24px}.pr b{font:300 clamp(40px,3.4vw,60px)/1 var(--ti);font-variant-numeric:tabular-nums}.pr span{display:block;font-size:16px;margin-top:4px}
+
+#tissu{position:relative;margin-top:clamp(70px,8vw,140px);min-height:min(100svh,900px);display:flex;align-items:end;color:#fff;overflow:hidden;background:#8d0752}
+#tissu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tissu div{position:relative;padding:40vh var(--m) clamp(40px,5vw,84px);width:100%;background:linear-gradient(0deg,rgba(60,0,34,.86),rgba(60,0,34,.5) 45%,transparent)}
+#tissu p{margin-top:18px;max-width:44ch;font-size:19px}
+
+#venir{padding:clamp(76px,9vw,160px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,7vw,130px)}
+#venir p{margin-top:18px;max-width:38ch}#venir form{display:grid;gap:18px}#venir label{display:grid;gap:6px;font:500 19px/1.3 var(--ti)}#venir input,#venir select{min-height:56px;border:0;border-bottom:1.5px solid var(--e);background:none;font:400 18px/1.4 'Libre Caslon Text',serif;padding:0 2px;width:100%;border-radius:0}#venir form .bt{justify-self:start;margin-top:8px}
+.ok{margin-top:0!important;color:var(--a)}
+footer{background:var(--e);color:#d8c3cd;padding:40px var(--m);font-size:16px}footer p{max-width:80ch}
+
+@media(max-width:899px){
+ .scene::after{background:linear-gradient(0deg,rgba(70,0,40,.72),rgba(70,0,40,.35) 40%,transparent 62%)}
+ .ch{width:auto;right:var(--m);bottom:calc(100lvh - 100svh + 146px + env(safe-area-inset-bottom))}.ch h1{font-size:clamp(56px,17.5vw,92px)}.ch h2{font-size:clamp(48px,14.5vw,78px)}.ch p{margin-top:12px}.ch .bt{display:none}
+ .pl{left:0;right:0;bottom:calc(100lvh - 100svh + 72px + env(safe-area-inset-bottom));background:var(--f);padding:22px var(--m) 74px}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 76px + env(safe-area-inset-bottom))}
+ .barre a{font:500 18px/1 var(--ti);padding-top:3px;border-radius:26px;background:#fff;color:var(--a)}.barre a+a{background:var(--a);color:#fff}
+ #cape{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:64px}.ch2{padding:0 var(--m)}.vue{min-height:0;height:min(118vw,72svh);order:2}.ch2{display:contents}.ch2>*{margin-left:var(--m);margin-right:var(--m)}.ch2>h2,.ch2>.intro{order:1}.ch2>*{order:3}.ch2>h2{order:0}.co,.nomc,.ta,.pr{margin-top:0}.co{gap:0;justify-content:space-between}.co button{width:48px;height:48px}
+ .ro{grid-template-columns:104px 1fr}.pr .bt{width:100%}
+ #venir{grid-template-columns:minmax(0,1fr)}#tissu div{padding-top:30vh}
+}
+</style>
+</head>
+<body>
+<a class="ev" href="#cape">Aller à la cape</a>
+<header>
+ <a class="logo" href="#film">Roncière</a>
+ <nav id="nav" aria-label="Menu"><a href="#cape">La cape</a><a href="#tissu">Le tissu</a><a href="#venir">L’atelier</a></nav>
+ <a class="bt" href="#venir">Venir l’essayer</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="film" data-fxh=".5" data-fxl=".5" aria-label="Un rond de tissu se tisse, se coupe, tombe et devient une cape">
+ <div class="scene"><canvas aria-hidden="true"></canvas>
+  <div class="ch" data-de="0" data-a="36"><h1>Un seul rond de&nbsp;tissu.</h1><p>Roncière, couture à Lyon. Une cape, une coupe, une couture.</p><a class="bt c" href="#cape">Choisir la mienne</a></div>
+  <div class="ch" data-de="50" data-a="70"><h2>On coupe une&nbsp;fois.</h2><p>À la craie, puis aux ciseaux, sans s’arrêter. S’arrêter, ça se voit.</p></div>
+  <div class="ch pl" data-de="80" data-a="108"><h2>On lâche.</h2><p>C’est le poids du tissu qui fait les plis. Personne ne les dessine.</p></div>
+  <div class="ch pl" data-de="122" data-a="161"><h2>Elle est finie.</h2><p>Quatre agrafes, un col, et vous dedans.</p><a class="bt" href="#cape">Choisir la mienne</a></div>
+  <div class="pas"><button type="button" data-va="0" data-vers="0"><i></i>Tisser</button><button type="button" data-va="47" data-vers="62"><i></i>Couper</button><button type="button" data-va="77" data-vers="90"><i></i>Lâcher</button><button type="button" data-va="116" data-vers="160"><i></i>Porter</button></div>
+ </div>
+</section>
+
+<section id="cape">
+ <div class="vue"></div>
+ <div class="ch2"><h2>La vôtre.</h2><p class="intro">Il n’y a qu’un modèle. On le refait pour chaque personne, à sa taille et dans sa couleur.</p>
+  <div class="co" role="group" aria-label="Couleur"></div><p class="nomc" aria-live="polite"></p>
+  <div class="ta"><label for="t">Vous mesurez<output id="vt"></output></label><input id="t" type="range" min="150" max="190" value="168"><div class="ro"><svg viewBox="0 0 132 132" aria-hidden="true"></svg><p id="dt" aria-live="polite"></p></div></div>
+  <div class="pr"><p><b>1&nbsp;280&nbsp;€</b><span>prête en six semaines, retouches comprises</span></p><a class="bt" href="#venir">Venir l’essayer</a></div></div>
+</section>
+
+<section id="tissu"><img src="img/tissage.webp" alt="Le tissu vu de tout près, fil par fil" loading="lazy" width="1280" height="720"><div><h2>De la laine, tissée&nbsp;serré.</h2><p>Assez lourde pour tomber droit, assez fine pour un soir de mai. Elle vient d’un tisseur à trente minutes de l’atelier, et la pluie glisse dessus.</p></div></section>
+
+<section id="venir">
+ <div><h2>Poussez la porte.</h2><p>Une heure, un thé, une cape de chaque couleur sur les épaules. Vous repartez avec une idée, pas avec une facture.</p><p>18, rue Burdeau, Lyon 1<sup>er</sup><br>du mardi au samedi, de 10 h à 19 h<br><a href="tel:+33465711806">04&nbsp;65&nbsp;71&nbsp;18&nbsp;06</a></p></div>
+ <form data-ok=""><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Téléphone ou e-mail<input name="joindre" required></label><label>Plutôt<select name="quand"><option>mardi matin</option><option>mercredi après-midi</option><option selected>samedi matin</option><option>samedi après-midi</option></select></label><button class="bt" type="submit">Demander ce rendez-vous</button></form>
+</section>
+</main>
+<footer><p>Site de démonstration : cette maison, son adresse, son numéro et ses prix sont inventés. Le tissu du film est calculé comme un vrai : un rond qui tombe sur un mannequin. Film 3D fait pour ce site.</p></footer>
+<div class="barre"><a href="#cape">Choisir la mienne</a><a href="#venir">L’essayer</a></div>
+<script src="../commun/film.js"></script>
+<script>
+{const {$,$$,suit}=Film,sc=$('.scene'),pa=$('.pas');let so=null;suit(c=>{const s=c>78;if(s!==so){so=s;sc.style.setProperty('--ombre',s?0:1);pa.classList.toggle('sombre',s)}});
+const C=[['fuchsia','#c0096b','Fuchsia','celle du film'],['nuit','#1d2c57','Bleu de nuit','presque noire, sauf au soleil'],['sapin','#12482f','Sapin','celle qu’on garde vingt ans'],['safran','#dd9a1c','Safran','pour qu’on vous voie arriver'],['ivoire','#e3d6bf','Ivoire','naturelle, sans teinture'],['encre','#232026','Encre','la plus sage']],v=$('.vue'),co=$('.co'),t=$('#t'),f=$('#venir form');
+v.innerHTML=C.map((c,i)=>`<img src="img/${c[0]}.webp" alt="Cape ${c[2].toLowerCase()} sur un mannequin"${i?' loading="lazy"':''} width="900" height="1600">`).join('');
+co.innerHTML=C.map(c=>`<button type="button" style="--c:${c[1]}" aria-label="${c[2]}"></button>`).join('');let k=0;
+const coul=i=>{k=i;$$('button',co).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$$('img',v).forEach((b,j)=>{b.classList.toggle('la',j===i);b.setAttribute('aria-hidden',j!==i)});$('.nomc').textContent=`${C[i][2]}, ${C[i][3]}`};$$('button',co).forEach((b,i)=>b.onclick=()=>coul(i));coul(0);
+const S=$('.ro svg');function dit(){const h=+t.value,r=Math.round(h*.585),q=r/112*62;$('#vt').textContent=(h/100).toFixed(2).replace('.',',')+' m';$('#dt').textContent=`On trace un cercle de ${r} cm de rayon. Il vous arrivera juste sous le genou.`;S.innerHTML=`<circle cx="66" cy="66" r="${q.toFixed(1)}" fill="#b00a66"/><circle cx="66" cy="66" r="6" fill="#e9e2d8"/><path d="M66 72V${(66+q).toFixed(1)}" stroke="#e9e2d8" stroke-width="1.6"/>`}t.oninput=dit;dit();
+f.message=()=>`Merci ${f.nom.value}. ${f.quand.value[0].toUpperCase()+f.quand.value.slice(1)}, on sort la ${C[k][2].toLowerCase()}. (Démonstration : rien n’est envoyé.)`}
+</script>
+</body>
+</html>

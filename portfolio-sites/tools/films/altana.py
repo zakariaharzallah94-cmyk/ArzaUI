@@ -1,4 +1,4 @@
-# Hôtel de montagne : la nuit sous les étoiles (0-40) -> la première lumière descend du sommet (45-115) -> devant l'hôtel allumé (160). Un seul plan. Unité : 10 m
+# Hôtel de montagne : les Drus rougissent au couchant (0) -> l'ombre monte et avale la montagne (105) -> nuit, devant l'hôtel allumé (160). Un seul plan. Unité : 10 m
 # Relief : IGN (licence ouverte), massif du Mont-Blanc. Hôtel, sapins et lumière inventés.
 exec(open('/home/user/ArzaUI/portfolio-sites/tools/atelier.py').read())
 E_ = np.load('/home/user/pub3d/dix/relief2.npy') / 10.; NE_ = E_.shape[0]; DE = 500.; HX_, HY_ = -330., 168.; CAP = math.radians(113); cx_, sx_ = math.cos(CAP), math.sin(CAP)  # repère : l'hôtel à l'origine, y vers le sommet
@@ -62,11 +62,11 @@ for i in range(7):
         if i < 6: li = bpy.data.lights.new('p', 'POINT'); li.color = (1, .58, .24); li.energy = .55; li.shadow_soft_size = .02; o = bpy.data.objects.new('p', li); sc.collection.objects.link(o); o.location = (x, y, z + .20); LP.append(li)
 for x, y, w_, e in ((-.55, -.45, 1.5, 7.), (1.55, .0, 1.0, 3.6), (2.45, .30, 1.2, 3.2)): o = aire((x, y + .32, .36), (x, y - 1.2, -.1), w_, .3, e, (1, .60, .28)); LP.append(o.data)
 # ---------- soleil rasant et son ombre qui descend
-SD_ = Vector((-.80, -.60, .115)).normalized(); SO = soleil(SD_, 0, (1, .50, .27), .008); OMB = objet('cache', [(-1, 0, -1), (1, 0, -1), (1, 0, 0), (-1, 0, 0)], [(0, 1, 2, 3)], mat('cache', (0, 0, 0))); OMB.scale = (6000, 1, 3000); OMB.rotation_euler = (0, 0, math.atan2(SD_.y, SD_.x) - PI / 2); OMB.visible_camera = OMB.visible_diffuse = OMB.visible_glossy = False; DC = 900.
+SD_ = Vector((-.80, -.60, .115)).normalized(); SO = soleil(SD_, 0, (1, .44, .25), .008); OMB = objet('cache', [(-1, 0, -1), (1, 0, -1), (1, 0, 0), (-1, 0, 0)], [(0, 1, 2, 3)], mat('cache', (0, 0, 0))); OMB.scale = (6000, 1, 3000); OMB.rotation_euler = (0, 0, math.atan2(SD_.y, SD_.x) - PI / 2); OMB.visible_camera = OMB.visible_diffuse = OMB.visible_glossy = False; DC = 900.
 r.use_persistent_data = True
 if HAUT: CAM = camera([(0, (-3.5, -42, 21.0), (12, 300, 14), 18.5, 0, 11), (50, (-3.2, -31, 13.2), (8, 300, 22), 19.5, 0, 11), (110, (-2.6, -16, 4.6), (.2, 60, 10.5), 23, 0, 11), (160, (-1.25, -7.4, .72), (.10, 10, 3.45), 27, 0, 11)])
 else: CAM = camera([(0, (-5.5, -42, 20.0), (-70, 300, 17), 19, 0, 11), (50, (-5.0, -31, 13.2), (-60, 300, 19), 20, 0, 11), (110, (-3.4, -16, 4.2), (-8.0, 60, 7.5), 24, 0, 11), (160, (-1.6, -6.4, .70), (-2.0, 10, 2.75), 28, 0, 11)])
 def image(n):
-    j = ss(18, 105, n); [setattr(v.outputs[0], 'default_value', j) for v in JOUR]; SO.data.energy = 7.5 * ss(38, 70, n); h = mel(330, 14, lin(42, 150, n)); OMB.location = Vector((SD_.x, SD_.y, 0)).normalized() * DC + Vector((0, 0, h + DC * SD_.z / math.hypot(SD_.x, SD_.y))); FV.outputs[0].default_value = mel(2.6, 1.8, j); BG.inputs[1].default_value = mel(2.3, .85, j)
+    j = 1 - ss(48, 138, n); [setattr(v.outputs[0], 'default_value', j) for v in JOUR]; SO.data.energy = 10.5 * (1 - ss(84, 112, n)); h = mel(8, 330, lin(6, 104, n) ** .85); OMB.location = Vector((SD_.x, SD_.y, 0)).normalized() * DC + Vector((0, 0, h + DC * SD_.z / math.hypot(SD_.x, SD_.y))); FV.outputs[0].default_value = mel(2.3, 1.6, j); BG.inputs[1].default_value = mel(2.0, .85, j)
     CAM(n)
 rendu(image)
