@@ -24,9 +24,10 @@ for i, q in enumerate(np.linspace(D0 + .75, T['envoi'] - .25, 13)): pose(ardoise
 pose(k('impact-light-firm'), V['c4']['a'] + .2, .45); pose(k('impact-heavy-firm', 1.2), T['envoi'] + .1, .75, 0, .25); pose(k('foley-card-touch', 1.1), V['c5']['a'] - .05, .7); pose(k('click-tap-firm', 1.1), T['envoi'], .8); pose(ken('confirmation_001'), T['envoi'] + .1, .16)
 # un métier par mot, chacun son bruit ; la carte claque
 for i, (a, m) in enumerate(zip(T['mots'], (b('1190', 15.66, .7, 1., .3), k('click-latch-firm', .9), k('foley-fabric-slide', .9), k('foley-card-slide', 1.2)))): pose(k('impact-medium-firm', .95 + .06 * i), a, .55, (-1) ** i * .15, .1); pose(m, a + .03, .55, (-1) ** i * .3, .15)
+pose(k('foley-card-touch', 1.2), T['mots'][0] + .1, .6, -.2, .08)
 # le prix tombe, les étiquettes se posent, on tape SITE
 pose(k('impact-heavy-hard'), T['prix'], 1.0, 0, .3); pose(coup(44), T['prix'], .8); pose(k('impact-heavy-firm', 1.15), T['compris'], .7, 0, .2)
-for i in range(3): pose(k('foley-card-touch', 1.05 + .06 * i), T['prix'] + .22 + .12 * i, .5, (-1) ** i * .3, .08)
+for i in range(3): pose(k('foley-card-touch', 1.05 + .06 * i), T['prix'] + .16 + .09 * i, .5, (-1) ** i * .3, .08)
 pose(k('impact-medium-firm', 1.1), T['ecris'], .6); tp = T['site']
 for i in range(4): pose(k('keyboard-letter-medium', .95 + .05 * i), tp + .07 * i - .01, .75, .1, .05)
 pose(k('click-tap-firm'), tp + .36, .85, .3, .05); pose(ken('confirmation_001'), tp + .44, .16); pose(k('impact-medium-firm', 1.0), T['avant'], .7, 0, .15); pose(k('foley-card-slide', .9), T['fin'] - .26, .7, 0, .1)
