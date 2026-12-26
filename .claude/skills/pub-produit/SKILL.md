@@ -94,3 +94,14 @@ Exemple complet : `references/organiseur-auto.md`.
 - **Épuré** : **une seule chose à regarder par plan**. C'est le défaut du « Suivant » de 6 à 8 s (étiquettes + bulle + titre + voix en même temps, montage 7,5/10) : quand un élément arrive, l'ancien part.
 - **Très bon hook** : sujet compris sur l'image 0, sans le son.
 - **Interdits** : mouvement à vitesse constante, dégradé décoratif, logo géant au milieu, musique, souffle générique, texte à droite de x = 940, promesse de ventes, vraie marque.
+
+## Motion design avec de vrais objets, en un seul plan (26/12, « fais du motion design bien réaliste avec des trucs de la vraie vie… pas juste un montage ») — `pub-marteau/`
+- Principe : le mur d'un atelier descend comme une page web, une seule caméra, aucune coupe. Chaque phrase de la voix déclenche un vrai geste d'outil : marteau qui « tape » les lettres, plaques qui claquent, pancarte qui
+  tombe de son clou, rabot qui épluche l'ancien site, mètre qui file jusqu'au prix. Outils 3D Poly Haven (CC0), textures en HTML (`textures/faire.cjs`), sons BigSoundBank (CC0).
+- Ordre : `voix.py` → `prises.json` (prise, vitesse, découpe) → `temps.py` + `pose.py` (la voix fixe l'instant de chaque geste, `src/temps.json`) → `scene.py` (décor, 2 s) qui lit `anime.py` (mouvements écrits en secondes)
+  → `rendu.py` (reprend seul) → `son.py` → `montage.sh`. Changer une phrase recale tout.
+- Toujours faire d'abord un **brouillon complet** (30 %, 4 échantillons, une image sur deux : ~4 min) avec le son, le faire noter, corriger, et seulement ensuite lancer le vrai rendu (62 %, ~10 s par image).
+- Ce que la note a appris (6,7/10 au premier brouillon) : le **problème doit être visible dès l'image 0** au-dessus de y = 1500 (la pancarte « site en construction »), pas en bas du cadre ; un choc ne tombe jamais sur un mot (0,1 s avant) ;
+  étiqueter un site montré en exemple (« Ton nouveau site, exemple : un couvreur ») ; ouvrir une question avant le prix (« devine combien ça coûte ») et faire tomber les chiffres un par un ; dire « un vrai site » et non « refait ».
+- Contrôle de la voix sous les bruits : transcrire le mélange final et le comparer à la voix seule ; si un mot change, baisser le bruit à cet endroit.
+

@@ -7,21 +7,22 @@ const im = f => 'data:image/' + path.extname(f).slice(1).replace('jpg', 'jpeg') 
 const pages = {
   pochoir1: [1400, 560, `<div style="font:900 250px/.98 Po;color:#fff;text-align:center;letter-spacing:.01em;padding-top:26px">TAPE LE NOM<br>DE TA BOÎTE</div>`, 1],
   pochoir2: [1400, 170, `<div style="font:900 128px/1 Po;color:#fff;text-align:center;letter-spacing:.02em;padding-top:20px">CE QUE TES CLIENTS VOIENT</div>`, 1],
-  plaque1: [1360, 430, `<div class=em style="--c:#0d5a45"><b style="font-size:186px">UN CONCURRENT</b><i>site à jour · photos · devis en ligne</i></div>`],
-  plaque2: [1360, 430, `<div class=em style="--c:#123c78"><b>UN AUTRE</b><i>site à jour · photos · avis clients</i></div>`],
+  plaque1: [1360, 430, `<div class=em style="--c:#0d5a45"><b style="font-size:190px;line-height:.86">UN CONCURRENT</b><i style="font-size:104px;font-weight:700;margin-top:4px">site à jour, photos</i></div>`],
+  plaque2: [1360, 430, `<div class=em style="--c:#123c78"><b style="font-size:190px;line-height:.86">UN AUTRE</b><i style="font-size:104px;font-weight:700;margin-top:4px">site neuf, avis clients</i></div>`],
   final: [1360, 500, `<div class=em style="--c:#c4571c"><b style="font-size:196px;line-height:.86">ÉCRIS-MOI<br>TON MÉTIER</b></div>`],
-  vieux: [1120, 1520, `<div style="padding:70px 60px;color:#1c2c6b;font:400 78px/1.02 Pi;text-align:center"><div style="font-size:236px;line-height:.86;color:#9c1f16">Ta boîte</div>
-    <div style="margin:26px auto 34px;height:12px;background:#1c2c6b;border-radius:6px"></div><div style="font-size:124px;line-height:.95">site en<br>construction</div>
-    <svg width=430 height=390 viewBox="0 0 430 390" style="margin:34px auto 14px;display:block"><path d="M215 18 402 356H28Z" fill="none" stroke="#9c1f16" stroke-width="30" stroke-linejoin="round"/><path d="M205 140h22l-4 116h-14zM202 284h28v28h-28z" fill="#1c2c6b"/></svg>
-    <div style="font-size:92px">dernière mise à jour : 2014</div><div style="font-size:70px;margin-top:30px;opacity:.85">visiteurs : 000012</div></div>`, 1],
+  vieux: [1120, 1520, `<div style="padding:62px 40px;color:#14225c;font:400 78px/1.02 Pi;text-align:center;-webkit-text-stroke:5px currentColor"><div style="font-size:256px;line-height:.86;color:#a5140b;-webkit-text-stroke:9px currentColor">Ta boîte</div>
+    <div style="margin:26px auto 34px;height:12px;background:#1c2c6b;border-radius:6px"></div><div style="font-size:176px;line-height:.86">site en<br>construction</div>
+    <svg width=400 height=362 viewBox="0 0 430 390" style="margin:26px auto 14px;display:block"><path d="M215 18 402 356H28Z" fill="none" stroke="#9c1f16" stroke-width="30" stroke-linejoin="round"/><path d="M205 140h22l-4 116h-14zM202 284h28v28h-28z" fill="#1c2c6b"/></svg>
+    <div style="font-size:100px;margin-top:24px">dernière mise à jour : 2014</div></div>`, 1],
   neuf: [1120, 3040, `<div style="background:#f4f1ec;color:#14181d;font-family:Ha;height:3040px">
     <div style="position:relative;height:1520px;background:url(${im(IMG + 'tuile.webp')}) 50% 45%/cover;color:#fff"><div style="position:absolute;inset:0;background:linear-gradient(#0a1016b0,#0a101610 34%,#0a101622 52%,#0a1016e6)"></div>
       <div style="position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center;font:800 54px Ha"><span>Ta boîte</span><span style="display:flex;flex-direction:column;gap:13px"><i class=l></i><i class=l></i><i class=l style="width:46px"></i></span></div>
       <div style="position:absolute;left:64px;right:40px;bottom:70px"><div style="font:800 196px/.9 Ha;letter-spacing:-.045em">Un toit<br>posé pour<br>longtemps.</div>
       <div style="display:flex;gap:26px;margin-top:52px;font:700 52px Ha"><span style="background:#f2662b;padding:34px 48px;border-radius:14px">Demander un devis</span><span style="border:4px solid #fff;padding:30px 44px;border-radius:14px">Appeler</span></div></div></div>
     <div style="padding:84px 64px"><div style="font:800 116px/.95 Ha;letter-spacing:-.04em">Nos chantiers</div><div style="display:grid;gap:30px;margin-top:50px"><img src="${im(IMG + 'ardoise.webp')}" style="height:560px"><img src="${im(IMG + 'zinc.webp')}" style="height:560px"></div></div></div>`],
-  et5: [900, 420, `<div class=et style="gap:36px"><b style="font-size:440px">5</b><span style="font-size:250px">pages</span></div>`], et10: [900, 420, `<div class=et style="gap:34px"><b style="font-size:430px;letter-spacing:-.03em">10</b><span style="font-size:166px;line-height:.92">fiches<br>produits</span></div>`],
-  etn: [900, 420, `<div class=et style="gap:30px"><b style="font-size:300px">.fr</b><span style="font-size:112px;line-height:1.02">domaine et<br>hébergement<br>1 an</span></div>`],
+  et5: [900, 420, `<div class=et style="gap:36px"><b style="font-size:440px">5</b><span style="font-size:250px">pages</span></div>`], et10: [900, 420, `<div class=et style="gap:34px"><b style="font-size:430px;letter-spacing:-.03em">10</b><span style="font-size:150px;line-height:.96">fiches<br>produits</span></div>`],
+  etn: [900, 420, `<div class=et style="gap:30px"><b style="font-size:270px;letter-spacing:-.02em">.fr</b><span style="font-size:122px;line-height:.98">domaine et<br>hébergement<br>1 an</span></div>`],
+  titre: [1360, 420, `<div class=em style="--c:#f1e9d6;color:#15181c"><b style="font-size:168px;line-height:.9">TON NOUVEAU SITE</b><i style="font-size:100px;font-weight:700;margin-top:2px">exemple : un couvreur</i></div><style>.em:before{border-color:#15181c!important}</style>`],
   offre: [1360, 400, `<div class=em style="--c:#123c78"><b style="font-size:178px;line-height:.9">SITE COMPLET</b><i style="font-size:104px;font-weight:700;margin-top:2px">1 000 € tout compris</i></div>`],
   compris: [1360, 330, `<div class=em style="--c:#15181c"><b style="font-size:210px">TOUT COMPRIS</b></div>`], arza: [1240, 280, `<div class=em style="--c:#f1e9d6;color:#15181c"><b style="font-size:158px;letter-spacing:.1em;margin-right:-.1em">ARZA STUDIO</b></div><style>.em:before{border-color:#15181c!important;inset:16px!important;border-width:7px!important;border-radius:22px!important}</style>`],
 };

@@ -8,6 +8,7 @@ S = re.sub(r"BLOCS = \[.*?\]\n", '''BLOCS = [
  ('B3', 'B', '(confident, warm, natural)', "Bouge pas, on te refait ton site. Et voilà. Là, on t'appelle."),
  ('B6', 'B', '(punchy, natural, energetic, talking to a friend)', "Vas-y, tape le nom de ta boîte ! Tes clients, ils voient quoi ?"),
  ('B7', 'B', '(confident, playful, natural, fast)', "Bouge pas, on te refait ton site. Et voilà ! Là, ça donne envie."),
+ ('B9', 'B', '(confident, playful, natural, fast)', "Bouge pas, on te fait un vrai site. Et voilà ! Devine combien ça coûte."),
  ('B8', 'B', '(amused, dry, fast)', "Un concurrent, un autre concurrent, et toi… Aïe !"),
  ('B4', 'B', '(energetic, fast, proud)', "Cinq pages, dix fiches produits, ton nom de domaine : mille euros, tout compris."),
  ('B5', 'B', '(very energetic, smiling)', "Allez, écris-moi ton métier !")]

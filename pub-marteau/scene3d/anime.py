@@ -16,17 +16,19 @@ def cle(sock, v, k):
 
 # ---------- caméra : hauteur visée, largeur du cadre, azimut (deg), plongée (deg)
 ZPL = ETAG + HP / 2; NEUFZ = ZPL
-KZ = [(0, -.040), (H[-1], -.036), (T['p1'] - .1, -.135), (T['p2'], -.205), (T['p2'] + .30, -.235), (T['toi'] + .02, -.505), (T['aie'] + .02, -.540), (T['pose'] + .05, ZPL - .02), (T['neuf'], ZPL - .012), (T['et'][0] - .45, ZPL + .01), (T['et'][0], -2.235), (T['et'][1], -2.365), (T['et'][2], -2.52), (T['prix'], ZP - .045), (T['retour'], ZP - .055), (T['retour'] + .42, -.040), (T['fin'], -.040)]
-KW = [(0, .400), (.10, .398), (H[-1], .425), (T['p1'], .455), (T['p2'], .462), (T['toi'] + .3, .455), (T['aie'], .435), (T['pose'], .43), (T['r'][0], .385), (T['r'][2], .368), (T['neuf'] + .3, .355), (T['et'][0] - .5, .375), (T['et'][0], .482), (T['et'][2], .482), (T['prix'], .47), (T['compris'], .455), (T['retour'], .445), (T['retour'] + .42, .44), (T['offre'], .435), (T['fin'], .400)]
+KZ = [(0, -.118), (H[-1], -.122), (T['p1'] - .1, -.158), (T['p2'], -.215), (T['p2'] + .30, -.240), (T['toi'] + .02, -.505), (T['aie'] + .02, -.540), (T['pose'] + .05, ZPL - .02), (T['r'][2], ZPL - .012), (T['neuf'] + .06, ZPL + .032), (T['et'][0] - .45, ZPL + .036), (T['et'][0], -2.235), (T['et'][1], -2.365), (T['et'][2], -2.52), (T['prix'], ZP - .045), (T['retour'], ZP - .055), (T['retour'] + .42, -.052), (T['boum'], -.056), (T['fin'], -.118)]
+KW = [(0, .428), (.10, .425), (H[-1], .436), (T['p1'], .458), (T['p2'], .462), (T['toi'] + .3, .455), (T['aie'], .435), (T['pose'], .43), (T['r'][0], .385), (T['r'][2], .368), (T['neuf'] + .1, .392), (T['et'][0] - .5, .385), (T['et'][0], .476), (T['et'][2], .476), (T['prix'], .47), (T['compris'], .455), (T['retour'], .445), (T['retour'] + .42, .44), (T['offre'], .435), (T['fin'], .428)]
 KA = [(0, -9), (H[-1], -12), (T['p1'], 6), (T['p2'], 12), (T['toi'] + .2, 7), (T['pose'], -4), (T['r'][0], -17), (T['r'][2], -9), (T['neuf'] + .4, 0), (T['et'][0], 11), (T['et'][1], -9), (T['et'][2], 9), (T['prix'], 0), (T['compris'], -7), (T['retour'], -9), (T['retour'] + .42, -12), (T['fin'], -9)]
+KX = [(0, 0), (T['et'][0] - .6, 0), (T['et'][0] - .1, .013), (T['compris'], .013), (T['retour'], .010), (T['retour'] + .42, 0), (T['fin'], 0)]
 KP = [(0, 7), (H[-1], 3), (T['p1'], 5), (T['toi'] + .3, -2), (T['pose'], 8), (T['neuf'], 3), (T['et'][0], 5), (T['prix'], 9), (T['retour'], 7), (T['retour'] + .42, 4), (T['fin'], 7)]
-CHOCS = [(T['prix'] + .055 * i, .45) for i in range(1, 5)] + [(h, .55) for h in H[:-1]] + [(H[-1], 1.0), (T['p1'], .9), (T['p2'], .9), (T['pose'], 1.3), (T['prix'], 1.5), (T['compris'], .9), (T['f0'], .8)] + [(g, .5) for g in T['g']] + [(T['offre'], .7), (T['boum'], 1.5)]
+AT_ = T['fin'] - .12
+CHOCS = [(T['prix'] + .055 * i, .45) for i in range(1, 4)] + [(h, .55) for h in H[:-1]] + [(H[-1], 1.0), (T['p1'], .9), (T['p2'], .9), (T['pose'], 1.3), (T['prix'], 1.5), (T['compris'], .9), (T['f0'], .8)] + [(g, .5) for g in T['g']] + [(T['offre'], .7), (T['boum'], 1.5), (AT_, .8), (T['titre'], .7)]
 def camera(t):
     z, w, a, p = ligne(t, KZ), ligne(t, KW), rad(ligne(t, KA)), rad(ligne(t, KP)); z += .0012 * math.sin(t * 1.7); a += .004 * math.sin(t * 2.3)
     for c, q in CHOCS:
         d = t - c
         if 0 < d < .4: z += .0042 * q * amorti(d, 11, 13); a += .008 * q * amorti(d, 9, 12)
-    d = w / (20.25 / 45); v = Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p))) * d; c = Vector((0, 0, z)); pos = c + v; r = (c - pos).to_track_quat('-Z', 'Y').to_euler(); roulis = .010 * math.sin(t * 1.1) + sum(.012 * q * amorti(t - c_, 8, 11) for c_, q in CHOCS if 0 < t - c_ < .4)
+    d = w / (20.25 / 45); v = Vector((math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p))) * d; c = Vector((ligne(t, KX), 0, z)); pos = c + v; r = (c - pos).to_track_quat('-Z', 'Y').to_euler(); roulis = .010 * math.sin(t * 1.1) + sum(.012 * q * amorti(t - c_, 8, 11) for c_, q in CHOCS if 0 < t - c_ < .4)
     m = r.to_matrix() @ Euler((0, 0, roulis)).to_matrix(); pose(CAM, pos, m.to_euler('XYZ')); pose(RIG, (0, 0, ligne(t, KZ)))
     cd.dof.focus_distance = d - .012; cd.dof.keyframe_insert('focus_distance', frame=F_)
 
@@ -63,7 +65,7 @@ def loupe(t):
     a, b = V_['B61'][0] - .02, T['p1'] + .16; hors = a < t < T['retour'] + .2; pose(LOUPE, CACHE if hors else (-.122, -.0125, -.026))
     if not a < t < b: return pose(LOUPE2, CACHE)
     K = lambda *v: ligne(t, [(a + d, x) for d, x in v]); w = b - a
-    x = K((0, LX), (.24, -.040), (.62, .062), (.78, .066), (w, .32)); z = K((0, LZ), (.26, .012), (.58, .004), (w - .16, -.13), (w, -.24)); y = K((0, -.012), (.24, -.085), (.60, -.080), (w, -.26)); e = K((0, .262), (.24, .92), (w, 1.0))
+    x = K((0, LX), (.26, -.050), (.66, .045), (.80, .058), (w, .34)); z = K((0, LZ), (.26, -.205), (.66, -.222), (w - .14, -.215), (w, -.20)); y = K((0, -.012), (.24, -.125), (.60, -.120), (w, -.28)); e = K((0, .262), (.24, .92), (w, 1.0))
     pose(LOUPE2, (x, y, z), (K((0, 0), (.24, .22), (.6, .08), (w, .5)), rad(K((0, -42), (.26, -30), (.58, -50), (w, -86))), K((0, 0), (.24, -.25), (.58, .12), (w, .3))), e)
 
 # ---------- plaques qui claquent sur le mur
@@ -76,13 +78,23 @@ def claque(o, t, t0, p, i=0, chute=None, d_=.17, dep=(.10, -.55, .20)):
     pose(o, (x, y, z), (rx, ry, rz))
 
 # ---------- la planche : pendue à un clou, elle lâche, tombe sur l'étagère
-NX, NZ = -.062, .172; ACC = Vector((.012, Z0 - .010, -.402)); INC = math.atan2(-NX, NZ)
+NX, NZ = -.062, .172; ACC = ACC_ = Vector((.012, Z0 - .010, -.402)); INC = math.atan2(-NX, NZ)
+CR1, CR2, AT = T['p1'] - .075, T['p2'] - .075, T['fin'] - .12   # chaque concurrent pousse la planche d'un cran ; à la fin elle retombe à sa place
+def crans(t): return [(1 if d > .075 else (max(0, d) / .075) ** 1.4) - (.07 * amorti(d - .075, 7, 9) if d > .075 else 0) for d in (t - CR1, t - CR2)]
+def accroche(t): a, b = crans(t); s = a + b; return Vector((lerp(-.050, .012, s / 2), ACC_.y, ACC_.z + .285 - .1425 * s))
 def pendue(t):
-    d = t - (T['p2'] + .02); th = INC + rad(9) * math.exp(-1.0 * max(0, d)) * (math.sin(6.2 * d) if d > 0 else 0)
+    d0 = t + .12 if t < AT else t - AT; th = rad(3) + rad(2.6) * math.exp(-3.2 * d0) * math.sin(13 * d0); a, b = t - CR1, t - CR2
+    if t >= AT: return th
+    if a > 0: th = INC * .5 + (th - INC * .5) * math.exp(-4 * a) * math.cos(9 * a)
+    if b > 0: th = INC + (INC * .5 - INC) * math.exp(-1.5 * b) * math.cos(6.4 * b)
     if t > T['aie'] - .16: th += rad(5) * math.sin((t - T['aie'] + .16) * 40) * .5
     return th
 def planche(t):
-    th = pendue(min(t, T['aie'])); c = ACC - Vector((NX * math.cos(th) + NZ * math.sin(th), 0, -NX * math.sin(th) + NZ * math.cos(th))); gliss = born((t - T['aie'] + .14) / .14); c.z -= .010 * gliss ** 2
+    if t > T['boum']:
+        q = (t - AT) / .24; A = accroche(0); th = pendue(t) if q > 0 else rad(3 + 16 * min(1, -q)); pose(CLOU, (A.x, -.001, A.z) if t > T['boum'] + .06 else CACHE, (0, 0, 0))
+        if q < -1.3: return pose(PL, CACHE)
+        c = A - Vector((NX * math.cos(th) + NZ * math.sin(th), 0, -NX * math.sin(th) + NZ * math.cos(th))); q = min(0, q); c.z += .85 * (1 - (1 + q) ** 2) if q > -1 else .85 - 1.7 * (q + 1); c.y += .07 * q; return pose(PL, c, (0, th, 0))
+    th = pendue(min(t, T['aie'])); ACC = accroche(min(t, T['aie'])); c = ACC - Vector((NX * math.cos(th) + NZ * math.sin(th), 0, -NX * math.sin(th) + NZ * math.cos(th))); gliss = born((t - T['aie'] + .14) / .14); c.z -= .010 * gliss ** 2
     pose(CLOU, (ACC.x, -.001 - .045 * gliss * 0, ACC.z - .004 * gliss) if t < T['aie'] else (ACC.x + .1 * (t - T['aie']), -.03 - .35 * (t - T['aie']), ACC.z + .35 * (t - T['aie']) - 5 * (t - T['aie']) ** 2) if t < T['aie'] + .8 else CACHE, (rad(20) * gliss + (9 * (t - T['aie']) if t > T['aie'] else 0), 0, 0))
     if t < T['aie']: return pose(PL, c, (0, th, 0))
     D, u = T['pose'] - T['aie'], (t - T['aie']) / (T['pose'] - T['aie']); zf = ZPL; h0 = c.z - zf
@@ -104,7 +116,7 @@ def rabot(t):
         X, Y, Z = Vector((0, 0, 1)), Vector((-1, 0, 0)), Vector((0, -1, 0)); M = Matrix((X, Y, Z)).transposed(); tr = .0015 * math.sin(t * 190) if k < 3 and t >= R0[k] else 0
         pose(RABOT, (x, y + tr * .4, z), (Euler((rx, 0, 0)).to_matrix() @ M).to_euler('XYZ')); lame = (k, z - BL)
     for k in range(3):
-        cut = 0 if t < R0[k] else 1 if t >= R0[k] + RP else None
+        cut = 0 if t < R0[k] or t > T['boum'] else 1 if t >= R0[k] + RP else None
         if cut is None: zl = lame[1] - ZPL; cut = born((HP / 2 - zl) / HP)
         h = max(.0001, 1 - cut); pose(BANDES[k], ((k - 1) * LB, -.0008 - EV / 2 if cut < .999 else .008, -HP / 2 * (1 - h)), None, (1, 1, h))
         for j in range(NC):
@@ -114,7 +126,7 @@ def rabot(t):
             if t < b and lame: g = born((t - a) / (b - a)); pose(o, (lame[1] * 0 + (k - 1) * LB, -.040 - .042 * g, lame[1] + .012), (w * min(d, b - a), .05, 0), .22 + .62 * g ** .6)
             else:
                 zb = ZPL + HP / 2 - HP * born((b - R0[k]) / RP) - .02; q = t - b; vx = (.34, -.30, .22)[j] * (1 if k != 1 else -1); o_z = zb + .55 * q - .5 * 6.2 * q * q; pose(o, ((k - 1) * LB + vx * q, -.082 - .34 * q + .05 * q * q, o_z), (w * (b - a) + 7 * q, .05 + 2.2 * q * (1 if j % 2 else -1), 1.4 * q), .84)
-    e = ligne(t, [(0, 0), (R0[0] - .02, 0), (R0[0] + .1, .85), (T['neuf'] - .05, .9), (T['neuf'] + .10, 1.9), (T['neuf'] + .45, 1.15), (T['fin'], 1.15)]); cle(LUEUR, e, 'lueur'); cle(DEFILE, ligne(t, [(0, .5), (T['neuf'] + .35, .5), (T['neuf'] + 1.35, .06), (T['fin'], .06)]), 'defile')
+    e = ligne(t, [(0, 0), (R0[0] - .02, 0), (R0[0] + .1, .85), (T['neuf'] - .05, .9), (T['neuf'] + .10, 1.9), (T['neuf'] + .45, 1.15), (T['boum'], 1.15), (T['boum'] + .03, 0), (T['fin'], 0)]); cle(LUEUR, e, 'lueur'); cle(DEFILE, ligne(t, [(0, .5), (T['neuf'] + .35, .5), (T['neuf'] + 1.35, .06), (T['fin'], .06)]), 'defile')
 
 # ---------- le mètre file jusqu'au prix, puis tout remonte
 ZB0, ZB1 = ZM - .055, ZP + .070
@@ -130,7 +142,7 @@ def metre(t):
     for (e, s, z), a in zip(ETIQ, T['et']):
         d = t - a; an = rad(94) if d < 0 else rad(94) * math.exp(-11 * d) * math.cos(24 * d); pose(e, (s * .033, -.006, z), (0, 0, -s * abs(an)))
     for i, (e, x) in enumerate(CH):
-        claque(e, t, T['prix'] + .055 * i, (x, -.002, 0), i, None, .13, (.03 * (i - 2), -.50, .30))
+        claque(e, t, T['prix'] + .055 * i, (x, -.002, 0), i, None, .13, (.03 * (i - 2), -.50, .30)) if i < 4 else pose(e, (x, -.002, 0), (0, .10 * amorti(t - T['prix'] - .19, 5, 8), 0))
     claque(TC, t, T['compris'], (0, Z0 + .008, ZT), 0)
 
 def eclats(t):
@@ -141,13 +153,13 @@ def eclats(t):
 for (h, x, z, a), nb in zip(COUPS1, (12, 8, 8, 8, 14)): gerbe(h, (x, -.014, z - .01), nb, .75)
 gerbe(T['p1'], (0, -.01, -.20), 8, .6, 1.4); gerbe(T['p2'], (0, -.01, -.33), 8, .6, 1.4); gerbe(T['aie'], (0, -.02, -.40), 6, .4); gerbe(T['pose'], (-.08, -.05, ETAG + .01), 14, .9, 1.2); gerbe(T['pose'], (.09, -.05, ETAG + .01), 10, .9, 1.2)
 for k, r in enumerate(T['r']): [gerbe(r + RP * u, ((k - 1) * LB, -.05, ZPL + HP / 2 - HP * u), 5, .7) for u in (.25, .55, .85)]
-for i, (_, x_) in enumerate(CH): gerbe(T['prix'] + .055 * i, (x_, -.02, ZP - .03), 5, .7, 1.2)
+for i, (_, x_) in enumerate(CH[:4]): gerbe(T['prix'] + .055 * i, (x_, -.02, ZP - .03), 5, .7, 1.2)
 
 for F_ in range(0, N + 1):
     t = F_ / IPS; camera(t); boum = T['boum']
     marteau(t, COUPS1) if t < H[-1] + .5 else marteau(t, COUPS2, T['f0'] - .30)
     lettres(t, MOT1, GR1, H[:-1], None) if t < T['retour'] + .2 else [pose(e, CACHE) for e, *_ in MOT1]; lettres(t, MOT2, GR2, T['g'], boum)
     b = sum(q * amorti(t - c, 13, 12) for c, q in [(h, .5) for h in H] + [(g, .5) for g in T['g']] + [(boum, 1.2)] if 0 < t - c < .5); pose(BARRE, (0, .0015 * b - .002, -.0025 * b), (.010 * b, .010 * b, 0))
-    if t < T['retour'] + .2: claque(P1, t, T['p1'], (0, Z0 + .008, -.146)); claque(P2, t, T['p2'], (0, Z0 + .008, -.266), 1); pose(PF, CACHE); pose(PA, CACHE); pose(PO, CACHE)
-    else: pose(P1, CACHE); pose(P2, CACHE); claque(PF, t, T['f0'], (0, Z0 + .006, .120), 0, boum); claque(PA, t, T['offre'] - 9, (0, Z0 + .008, -.082), 1, boum); claque(PO, t, T['offre'], (0, Z0 + .008, -.176), 0, boum)
+    if t < T['retour'] + .2: claque(P1, t, T['p1'], (0, Z0 + .008, -.146)); claque(P2, t, T['p2'], (0, Z0 + .008, -.266), 1); claque(PT, t, T['titre'], (0, Z0 + .008, ZPL + HP / 2 + .068), 1); pose(PF, CACHE); pose(PA, CACHE); pose(PO, CACHE)
+    else: pose(P1, CACHE); pose(P2, CACHE); pose(PT, CACHE); claque(PF, t, T['f0'], (0, Z0 + .006, .120), 0, boum); claque(PA, t, T['offre'] - 9, (0, Z0 + .008, -.082), 1, boum); claque(PO, t, T['offre'], (0, Z0 + .008, -.176), 0, boum)
     loupe(t); planche(t); rabot(t); metre(t); eclats(t)
