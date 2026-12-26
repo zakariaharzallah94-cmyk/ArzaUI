@@ -139,6 +139,17 @@ h1 em { display: block; font-style: normal; font-size: .34em; letter-spacing: .1
   #boatDist { font-size: 24px; }
   #radioText { font-size: 15px; }
 }
+/* téléphone tenu droit : bateau en bandeau, pause dans le coin, consigne en dessous sur toute la largeur */
+@media (max-width: 520px) and (orientation: portrait) {
+  #btnPause { left: auto; right: calc(var(--gut) + var(--sar)); margin-left: 0; width: 46px; height: 46px; top: calc(14px + var(--sat)); }
+  #boatCard { left: calc(var(--gut) + var(--sal)); right: calc(var(--gut) + var(--sar) + 56px); width: auto; box-sizing: border-box; text-align: left; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 7px; padding: 9px 12px 11px; }
+  #boatCard .lbl, #boatCard .bar { grid-column: 1 / -1; }
+  #boatDist { font-size: 24px; margin-top: 3px; }
+  #boatSub { font-size: 14px; }
+  #toast { white-space: normal; width: max-content; max-width: 86vw; box-sizing: border-box; text-align: center; text-wrap: balance; }
+  #obj { top: calc(94px + var(--sat)); right: calc(var(--gut) + var(--sar)); max-width: none; }
+  #objText { font-size: 15px; }
+}
 @media (max-height: 600px) {
   #title { background: linear-gradient(90deg, rgba(4, 7, 10, .92) 0%, rgba(4, 7, 10, .75) 45%, rgba(4, 7, 10, 0) 75%); }
   .tpanel { width: min(470px, 62%); padding-top: calc(14px + var(--sat)); padding-bottom: calc(14px + var(--sab)); gap: 10px; }

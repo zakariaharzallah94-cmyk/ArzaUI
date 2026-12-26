@@ -216,7 +216,7 @@ function boot(hotData) {
     return;
   }
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = input.touch ? 1.6 : 1.25; // téléphone : souvent en plein jour, la nuit doit rester lisible
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x05080b);
