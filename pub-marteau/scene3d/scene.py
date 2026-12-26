@@ -164,14 +164,14 @@ ETAG = -1.95; boite('rail', 2.2, .0245, .046, bois('etag', 'wood_table_worn', (.
 RABOT = vide('rabot'); rm_ = modele('hand_plane_no4', 1.16, RABOT); rm_.rotation_euler = (0, 0, 0)
 COP, n, l, b = mat('copeau'); geo = n.new('ShaderNodeNewGeometry'); i = image(n, l, MOD + 'tex/oak_veneer_01/diffuse.jpg'); v = image(n, l, MOD + 'tex/rough_wood/diffuse.jpg'); x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; l.new(geo.outputs['Backfacing'], x.inputs[0]); l.new(i.outputs[0], x.inputs[7]); l.new(v.outputs[0], x.inputs[6]); l.new(x.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .7; b.inputs['Transmission Weight'].default_value = 0; b.inputs['Subsurface Weight'].default_value = .25; b.inputs['Subsurface Radius'].default_value = (.01, .006, .003)
 def copeau(nom, larg, tours, r0, r1, ph=0):
-    ns, V, F, U = 90, [], [], []; h = random.uniform(-.25, .25)
+    ns, V, F, U = 150, [], [], []; h = random.choice((-1, 1)) * random.uniform(1.12, 1.4); fr = [random.uniform(0, 6) for _ in range(4)]   # boucle de ruban : les tours s'écartent, bords déchirés
     for i in range(ns + 1):
         u = i / ns; a = ph + u * tours * 2 * math.pi; r = lerp(r0, r1, u ** .8)
-        for s in (-1, -.33, .33, 1): V.append((s * larg / 2 + h * larg * u * tours * .5, r * math.cos(a), r * math.sin(a) + .0016 * s * s)); U.append((s * .06 + .3, u * tours * .09))
+        for s in (-1, -.33, .33, 1): e = 1 + .07 * math.sin(a * 3.1 + fr[0]) + .06 * math.sin(a * 7.3 + fr[1]); eff = min(1, u / .10, (1 - u) / .07) ** .5; rr = r * (1 + .10 * math.sin(a * .8 + fr[2])); V.append((s * larg / 2 * e * max(.12, eff) + h * larg * (u - .5) * tours, rr * math.cos(a), rr * math.sin(a) + .0016 * s * s)); U.append((s * .06 + .3, u * tours * .09))
     for i in range(ns):
         for j in range(3): k = i * 4 + j; F.append((k, k + 1, k + 5, k + 4))
     me = bpy.data.meshes.new(nom); me.from_pydata(V, [], F); q = me.uv_layers.new(); [setattr(q.data[li], 'uv', U[me.loops[li].vertex_index]) for li in range(len(me.loops))]; me.polygons.foreach_set('use_smooth', [True] * len(F)); return lier(bpy.data.objects.new(nom, me), COP)
-NC = 3; COPEAUX = [[copeau(f'cop{k}{j}', LB * random.uniform(.86, .98), random.uniform(1.5, 2.3), .036, .010, random.uniform(0, 6)) for j in range(NC)] for k in range(3)]
+etat_ = random.getstate(); NC = 3; COPEAUX = [[copeau(f'cop{k}{j}', LB * random.uniform(.30, .42), random.uniform(1.9, 2.9), random.uniform(.026, .034), random.uniform(.012, .018), random.uniform(0, 6)) for j in range(NC)] for k in range(3)]; random.setstate(etat_); [random.random() for _ in range(36)]   # le reste du décor garde exactement ses places
 
 # ---------- mètre ruban
 METRE = vide('metre'); mt = modele('measuring_tape_01', 1.75, METRE); ZM = ETAG - .03
@@ -191,6 +191,8 @@ TP = .142; larg = sum(avance(c) if c != ' ' else .13 for c in '1 000 €') * TP;
 for c in '1 000 €':
     if c == ' ': xs += .13 * TP; continue
     e = vide('p-' + c, parent=PRIX); o = texte(c, TP, .011, ORANGE, bis=.0016, parent=e, aligne='CENTER'); o.rotation_euler = (rad(90), 0, 0); o.location = (0, -.012, -TP * .35); CH.append((e, xs + avance(c) * TP / 2)); xs += avance(c) * TP
+QM = []   # quatre « ? » tiennent la place du prix : on comprend sans le son qu'un chiffre arrive, et chaque chiffre fait tomber le sien
+for i in range(4): e = vide(f'q{i}', parent=PRIX); o = texte('?', TP * .94, .009, EMAIL, bis=.0014, parent=e, aligne='CENTER'); o.rotation_euler = (rad(90), 0, 0); o.location = (0, -.010, -TP * .34); QM.append((e, CH[i][1]))
 TC = enseigne('compris', .30, .073, TEX + 'compris.png', .007); ZT = ZP - .110
 
 # ---------- décor accroché, qu'on croise en descendant

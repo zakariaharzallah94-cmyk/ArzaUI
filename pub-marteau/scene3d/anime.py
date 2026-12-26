@@ -38,7 +38,8 @@ def marteau(t, coups, entree=None, sortie=None):
     """coups : [(instant, x, z, amplitude°)] ; l'angle vaut 0 à l'impact."""
     k = next((i for i, c in enumerate(coups) if t < c[0]), len(coups)); x = z = None
     if k < len(coups):
-        a = coups[k - 1] if k else (coups[0][0] - .42, .152, 0, 0); b = coups[k]; u = born((t - a[0]) / (b[0] - a[0])); x, z = lerp(a[1], b[1], dd(u / .75)), lerp(a[2], b[2], dd(u / .75)); amp = b[3]
+        a = coups[k - 1] if k else (T['boum'] - T['fin'], .152, 0, 0); b = coups[k]; u = born((t - a[0]) / (b[0] - a[0])); x, z = lerp(a[1], b[1], dd(u / .75)), lerp(a[2], b[2], dd(u / .75)); amp = b[3]; long = b[0] - a[0]
+        if long > .5: e = (.42 if long > .8 else .24) * math.sin(math.pi * born(u / .93)) ** .8; x += e; z -= .35 * e   # entre deux coups éloignés, il sort du champ au lieu de rester devant les mots
         th = amp * (sort(u / .52) if u < .52 else 1 - born((u - .52) / .48) ** 2.4)
     else:
         a = coups[-1]; u = born((t - a[0]) / .42); x, z = a[1] + .42 * u ** 2.2, a[2] - .30 * u ** 2.2; th = 62 * sort(u)
@@ -140,9 +141,14 @@ def metre(t):
         if t > T['retour']: zb = lerp(ZB1, ZB0, entre((t - T['retour']) / .24))
         pose(BOUT, (XT, -.012, zb), (0, rad(.7) * math.sin(t * 13) * (1 if t < T['prix'] else math.exp(-6 * (t - T['prix']))), 0))
     for (e, s, z), a in zip(ETIQ, T['et']):
-        d = t - a; an = rad(94) if d < 0 else rad(94) * math.exp(-11 * d) * math.cos(24 * d); pose(e, (XT + .033, -.006, z), (0, 0, -s * abs(an)))
+        d = t - a; an = rad(94) if d < 0 else rad(94) * math.exp(-11 * d) * math.cos(24 * d); pose(e, (XT + .033 - .34 * born(-d / .10) ** 1.6, -.006, z) if d > -.10 else CACHE, (0, 0, -s * abs(an)))
     for i, (e, x) in enumerate(CH):
         claque(e, t, T['prix'] + .055 * i, (x, -.002, 0), i, None, .13, (.03 * (i - 2), -.50, .30)) if i < 4 else pose(e, (x, -.002, 0), (0, .10 * amorti(t - T['prix'] - .19, 5, 8), 0))
+    for i, (e, x) in enumerate(QM):
+        q = t - T['prix'] - .055 * i; s = (-1) ** i
+        if q > .5: pose(e, CACHE)
+        elif q > 0: pose(e, (x, -.004 - .34 * q, .12 * q - .5 * G9 * 1.7 * q * q), (2.4 * q, s * 3.2 * q, 0))
+        else: pose(e, (x, -.004, 0), (0, s * (.05 + sum(.16 * amorti(t - a - .03 * i, 4.5, 7) for a in T['et'] if t > a + .03 * i)), 0))
     claque(TC, t, T['compris'], (0, Z0 + .008, ZT), 0)
 
 def eclats(t):
