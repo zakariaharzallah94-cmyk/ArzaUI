@@ -4,9 +4,9 @@ import { Anneau, Barre, Bulles, Choix, Commande, Demande, film, Hero, Offre, Rou
 import { choc, E, G, k, Ligne, Plan, Pose, Rayons, ressort, Seq, Svg, vie } from './base';
 
 /** version courte : accroche, le site défile dans un téléphone, les dix sites, l'offre ; son.py court lit ces nombres */
-export const DUREE_C = 15.3;
+export const DUREE_C = 15.7;
 export const TEL = 1.7;
-export const COURT = [[0, 0], [0.5, 0.8], [1.7, 2], [5.3, 20.9], [7.8, 24], [10.3, 26.6], [11.8, 27.5], [13.95, 29.25], [15.3, 30.6]];
+export const COURT = [[0, 0], [0.5, 0.8], [1.7, 2], [5.3, 20.9], [8.2, 24], [10.7, 26.6], [12.2, 27.5], [14.35, 29.25], [15.7, 30.6]];
 /** dans le téléphone (secondes après TEL) : départs des trois glissades, clic sur le goût, clic sur envoyer, message reçu */
 export const G3 = [0.25, 1.05, 1.8], GOUT = 1.45, ENVOI = 2.85, RECU = 3.12;
 const CREME = '#FFF6DE', Z = 0.62, CY = 1140;

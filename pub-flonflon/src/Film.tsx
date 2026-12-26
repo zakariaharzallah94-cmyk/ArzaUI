@@ -306,9 +306,16 @@ const Telephone: React.FC<{ t: number }> = ({ t }) => {
 
 /* ---------- 6. les dix vrais sites tournent et deviennent la canette ---------- */
 const SITES = ['flonflon', 'restaurant', 'altana', 'cape', 'chocolatier', 'lunettes', 'lagrive', 'piscine', 'horloger', 'lormeau', 'vauquelot'];
+/** la roue s'arrête cinq fois, deux sites nets à chaque arrêt, puis s'emballe et devient la canette (même angle et même vitesse que la 3D à T.S5) */
+const CRAN = 0.41, PAS = 720 / 11;
+const roue = (t: number) => {
+  let a = 0;
+  for (let j = 0; j < 5; j++) { const d = T.ANNEAU + 0.45 + j * CRAN; a += k(t, d, d + 0.2, 0, j ? PAS : PAS * 0.75, E.inOut) + k(t, d + 0.2, d + CRAN + 0.2, 0, 0.5, E.lin); }
+  return a + 956 * (Math.max(0, t - T.SERRE) / (T.S5 - T.SERRE)) ** 2.1;
+};
 export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }> = ({ t, premier = 'flonflon', depart = [1.296, 984] }) => {
   const ev = k(t, T.ANNEAU, T.ANNEAU + 0.75, 0, 1, E.inOut), se = k(t, T.SERRE, T.S5 + 0.02, 0, 1, E.inOut), n = SITES.length, R = 760 + (243 - 760) * se, sx = 1 + (0.345 - 1) * se, sy = 1 + (1.3 - 1) * se;
-  const phi = k(t, T.ANNEAU + 0.25, T.SERRE, 0, 372, (x) => x * x * (1.6 - 0.6 * x)) + (t > T.SERRE ? 175 * (t - T.SERRE) + 2700 * (t - T.SERRE) ** 2.4 : 0), z = depart[0] + (1.166 - depart[0]) * ev - 0.166 * se, cy = depart[1] + (970 - depart[1]) * ev + 185 * se, inc = -7 * ev * (1 - se);
+  const phi = roue(t), aOuv = (2 * Math.PI * ev) / n, avance = Math.max(0, 206 * Math.sin(aOuv) - 760 * (1 - Math.cos(aOuv))) / Math.cos(aOuv) + 6 * (1 - ev ** 4), z = depart[0] + (1.166 - depart[0]) * ev - 0.166 * se, cy = depart[1] + (970 - depart[1]) * ev + 185 * se, inc = -7 * ev * (1 - se);
   return (
     <>
       <Plan s={{ background: SOMBRE }} /><Svg><Rayons c="#25104A" x={540} y={1030} a={t * 5} /></Svg>
@@ -320,7 +327,7 @@ export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }
           {SITES.map((s, i) => {
             const b = i <= n / 2 ? i : i - n, a = (b * 360 * ev) / n - phi, p = (Math.cos((a * Math.PI) / 180) + 1) / 2;
             return (
-              <div key={s} style={{ position: 'absolute', left: -200, top: -355, width: 400, height: 710, transform: `rotateY(${a}deg) translateZ(${R - (1 - ev) * Math.abs(b) * 6}px) scale(${sx},${sy})`, borderRadius: 34 * (1 - se), overflow: 'hidden', background: '#0B0713', boxShadow: `0 0 0 ${9 * (1 - se)}px #0B0713, 0 0 0 ${12 * (1 - se)}px #4A3478`, filter: `brightness(${(0.32 + 0.68 * p).toFixed(3)})` }}>
+              <div key={s} style={{ position: 'absolute', left: -200, top: -355, width: 400, height: 710, transform: `rotateY(${a}deg) translateZ(${R - avance * Math.abs(b) * 1.35}px) scale(${sx},${sy})`, borderRadius: 34 * (1 - se), overflow: 'hidden', background: '#0B0713', boxShadow: `0 0 0 ${9 * (1 - se)}px #0B0713, 0 0 0 ${12 * (1 - se)}px #4A3478`, filter: `brightness(${(0.32 + 0.68 * p).toFixed(3)})` }}>
                 <Img src={staticFile(`sites/${i ? s : premier}.webp`)} style={{ width: 400, height: 711, display: 'block' }} />
               </div>
             );

@@ -130,8 +130,13 @@ A = T['ANNEAU']
 # 10. la roue des sites : une carte qui claque à chaque passage devant
 for i in range(10): pose(ken('card-slide-1', .9 + .05 * i), A + .04 + i * .058, .6, -.5 + i / 9, .1)
 lettres(21.3, 11, .026, .4); lettres(22.0, 13, .026, .45, .9)
-t = np.arange(A, T['S5'], .0005); q = np.clip((t - A - .25) / (T['SERRE'] - A - .25), 0, 1); s = np.maximum(0, t - T['SERRE']); phi = 372 * q * q * (1.6 - .6 * q) + 175 * s + 2700 * s ** 2.4
-for i in np.nonzero(np.diff(np.floor((phi + 16.4) / 32.73)))[0]: h = min(1, (t[i] - A) / 3); pose(k('foley-card-touch', 1.05 + .5 * h), t[i], .75 - .2 * h, .12 * (-1) ** i, .12); pose(k('foley-wood-touch', 1.2 + .4 * h), t[i], .3, 0, .1)
+CRAN = float(re.search(r'CRAN = ([\d.]+)', C).group(1))
+for j in range(5):  # cinq crans : la roue file, puis clac, deux sites nets
+    d = A + .45 + j * CRAN; pose(ken('card-slide-1', 1. + .06 * j), d, .6, .3 - .15 * j, .1)
+    for i in range(5): pose(k('mechanical-ratchet-light', 1.15 + .05 * j, 0, .05), d + .03 + i * .026, .35, .3 - .15 * i, .05)
+    pose(k('mechanical-latch-light', .92 + .05 * j), d + .165, 1., 0, .12); pose(k('foley-wood-touch', 1. + .06 * j), d + .175, .75, 0, .12); pose(coup(70 + 5 * j, .3, .08), d + .175, .55)
+t = np.arange(T['SERRE'], T['S5'], .0005); phi = 956 * ((t - T['SERRE']) / (T['S5'] - T['SERRE'])) ** 2.1
+for i in np.nonzero(np.diff(np.floor((phi + 16.4) / 32.73)))[0]: h = i / len(t); pose(k('foley-card-touch', 1.3 + .4 * h), t[i], .7 - .2 * h, .12 * (-1) ** i, .12); pose(k('foley-wood-touch', 1.4 + .3 * h), t[i], .3, 0, .1)
 pose(k('foley-paper-slide', 1.1), T['SERRE'] + .2, .6)
 # 11. la canette tourne comme une pièce, se pose, clac : l'offre
 pose(k('props-page-turn', 1.2), T['S5'] - .1, .7); piece('2700', 13.68, T['ARZA'] - .04, 1.15, .75, 1.)
