@@ -24,6 +24,7 @@
   (mode « étape ») et de chaque projet (mode « final »), avant de livrer. Lui donner la demande mot pour mot, où voir le résultat et le dossier temporaire, jamais mon avis ni ce que je crois réussi.
   Corriger, puis le relancer jusqu'à 9/10, **3 passages au plus** ; ensuite livrer en disant la note et ce qui reste. Pas pour une petite retouche ou une réponse. Vérifier ses erreurs avant de corriger : il peut se tromper.
 - **Pubs TikTok (26/12, « un agent spécial ads TikTok »)** : agent `ads-tiktok`, à lancer avant de produire (3 accroches), avant d'envoyer (une note par partie : hook, envie de rester, montage, fin…) et à chaque capture de statistiques (bilan).
+  **Règle de l'utilisateur (26/12) : « DYNAMIQUE ET TRÈS BON HOOK et rajoute des voix »** : toute pub a des voix naturelles, un nouvel événement toutes les secondes environ, et un hook compris dès la première image. Toujours pas de musique.
   Vrais chiffres : `.claude/skills/pub-produit/references/resultats-tiktok.md`. Il passe **avant** le relecteur, qui ne juge que la fabrication.
 - Nouveau projet : 2 ou 3 lignes ici, tout le détail dans le skill du sujet.
 

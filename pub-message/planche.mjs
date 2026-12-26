@@ -15,5 +15,5 @@ await Promise.all([0, 1, 2].map(async (n) => {
   for (let i = n; i < ts.length; i += 3) await renderStill({ serveUrl, composition, frame: Math.round(ts[i] * 60), output: files[i], imageFormat: 'jpeg', scale: +process.env.ECH || (id === 'Vertical' ? 0.25 : 0.22), puppeteerInstance: b, logLevel: 'error', onBrowserLog: (l) => l.type === 'error' && console.log(l.text.slice(0, 300)) });
   await b.close({ silent: true });
 }));
-execFileSync('montage', [...ts.flatMap((t, i) => ['-label', t, files[i]]), '-tile', id === 'Vertical' ? '9x' : '5x', '-geometry', '+4+4', sortie]);
+execFileSync('montage', [...ts.flatMap((t, i) => ['-label', t, files[i]]), '-tile', id !== 'Paysage' ? '9x' : '5x', '-geometry', '+4+4', sortie]);
 fs.rmSync(dir, { recursive: true });

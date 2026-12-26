@@ -56,6 +56,9 @@ Termine par celui à fabriquer en premier, et ce que le test nous apprendra.
 4. Une seule chose à changer pour la prochaine version, sinon on ne saura pas ce qui a marché.
 5. Donne la ligne à ajouter au tableau des résultats.
 
+## Règle du client (26/12) : « DYNAMIQUE ET TRÈS BON HOOK et rajoute des voix »
+- Une voix naturelle dès la première demi-seconde, un nouvel événement visible toutes les secondes environ, aucune phrase qui traîne. Une pub sans voix ou molle ne dépasse pas 6 en « Envie de rester » ni en « Montage ».
+
 ## Ton français
 - Tutoiement, phrases qu'on dirait à voix haute, un peu d'humour ou d'agacement vrai. Le public français fuit le ton vendeur, les superlatifs et les formules traduites de l'anglais (« game changer », « secret », « tu ne vas pas y croire »).
 - Parler d'un ennui précis de la vie du commerçant ou de l'artisan (le client qui repart, le site pas à jour, le téléphone qui ne sonne pas), pas de « présence digitale ».

@@ -67,8 +67,8 @@ export const Conversation: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** Le vieux site : page d'ordinateur réduite, qui charge mal et n'est pas à jour. Entreprise inventée, aucun nom. */
-export const VieuxSite: React.FC<{ t: number }> = ({ t }) => {
-  const u = t - T.site1, y = F.glisses.slice(0, 2).reduce((s, g) => s + lerp(t, g[0], g[0] + 1.0, 0, 390, out), 0), charge = lerp(u, 0.35, 1.5), W = 760, k = L / W, sf = 'Verdana, "DejaVu Sans", sans-serif';
+export const VieuxSite: React.FC<{ t: number; defile?: number }> = ({ t, defile }) => {
+  const u = t - T.site1, y = defile ?? F.glisses.slice(0, 2).reduce((s, g) => s + lerp(t, g[0], g[0] + 1.0, 0, 390, out), 0), charge = lerp(u, 0.35, 1.5), W = 760, k = L / W, sf = 'Verdana, "DejaVu Sans", sans-serif';
   const vide = (w: number, h: number) => <div style={{ width: w, height: h, border: '2px solid #aaa', background: '#fff', font: `17px ${sf}`, color: '#333', padding: 8, boxSizing: 'border-box' }}><span style={{ display: 'inline-block', width: 26, height: 26, border: '2px solid #888', color: '#c00', font: `700 19px/24px ${sf}`, textAlign: 'center', marginRight: 8 }}>×</span>photo_chantier_0{w % 7}.jpg</div>;
   return <div style={{ position: 'absolute', inset: 0, background: '#e9e6d8', overflow: 'hidden' }}>
     <div style={{ position: 'absolute', left: 0, top: 176, width: W, transformOrigin: '0 0', transform: `scale(${k}) translateY(${-y}px)`, fontFamily: sf, color: '#222' }}>
