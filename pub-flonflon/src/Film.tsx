@@ -212,7 +212,7 @@ export const Commande: React.FC<{ t: number; y?: number }> = ({ t, y = 0 }) => {
             })}</Svg>}
           </>
         )}
-        <Message t={t} />
+        {!court && <Message t={t} />}
         {!court && <>
         <TitreRam t={t} c={ENCRE} cible={540 - 2.587 * tm + 0.399 * tm} mot="il" a={15.78} taille={tm} />
         <TitreRam t={t} c={ENCRE} cible={540 + 2.587 * tm - 2.063 * tm} mot="t’écrit." a={15.86} taille={tm} />
@@ -236,8 +236,8 @@ export const Barre: React.FC<{ t: number; c: string; arza?: boolean; n: number; 
       {arza && <span>Sites pour artisans et commerces</span>}
       {!arza && <><span style={{ marginRight: 38 }}>Parfums</span><span>Ma demande</span><span style={{ display: n < 0 ? 'none' : undefined, marginLeft: 12, minWidth: 46, height: 46, borderRadius: 23, border: `4px solid ${c}`, boxSizing: 'border-box', font: '700 27px/38px Fam', textAlign: 'center', transform: `scale(${1 + choc(t, 15.9, 0.4, 20, 7)})` }}>{n}</span></>}
     </div>
-    <div style={{ position: 'absolute', right: 9, top: 14, width: 11, height: 1892, borderRadius: 6, background: c, opacity: 0.14 }} />
-    <div style={{ position: 'absolute', right: 9, top: 14 + pos * (1892 - 360), width: 11, height: 360, borderRadius: 6, background: c, opacity: 0.75 }} />
+    {!arza && <><div style={{ position: 'absolute', right: 9, top: 14, width: 11, height: 1892, borderRadius: 6, background: c, opacity: 0.14 }} />
+    <div style={{ position: 'absolute', right: 9, top: 14 + pos * (1892 - 360), width: 11, height: 360, borderRadius: 6, background: c, opacity: 0.75 }} /></>}
   </>
 );
 
@@ -265,8 +265,8 @@ export const Site: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------- 5. tout tient dans un téléphone ---------- */
-export const Demande: React.FC<{ g: Gout; txt: string; y: number; e: number }> = ({ g, txt, y, e }) => (
-  <Pose x={540} y={y} o={Math.min(1, e * 4)} t={`scale(${0.55 + 0.45 * e})`}>
+export const Demande: React.FC<{ g: Gout; txt: string; y: number; e: number; z?: number }> = ({ g, txt, y, e, z = 1 }) => (
+  <Pose x={540} y={y} o={Math.min(1, e * 4)} t={`scale(${(0.55 + 0.45 * e) * z})`}>
     <div style={{ width: 800, height: 140, borderRadius: 40, background: '#FFFDF6', display: 'flex', alignItems: 'center', padding: '0 34px 0 24px', boxSizing: 'border-box', gap: 24, boxShadow: '0 24px 60px rgba(0,0,0,.38)', color: '#1C0B38' }}>
       <svg width={96} height={96} viewBox="-50 -50 100 100"><rect x={-50} y={-50} width={100} height={100} rx={26} fill={G[g].f} /><Tranche g={g} R={36} /></svg>
       <div style={{ flex: 1 }}><div style={{ font: '700 41px/48px Fam' }}>Nouvelle demande</div><div style={{ font: '500 33px/42px Fam', opacity: 0.72 }}>{txt}</div></div><div style={{ alignSelf: 'flex-start', marginTop: 28, font: '500 27px/36px Fam', opacity: 0.5 }}>à l’instant</div>
@@ -315,7 +315,7 @@ const roue = (t: number) => {
 };
 export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }> = ({ t, premier = 'flonflon', depart = [1.296, 984] }) => {
   const ev = k(t, T.ANNEAU, T.ANNEAU + 0.75, 0, 1, E.inOut), se = k(t, T.SERRE, T.S5 + 0.02, 0, 1, E.inOut), n = SITES.length, R = 760 + (243 - 760) * se, sx = 1 + (0.345 - 1) * se, sy = 1 + (1.3 - 1) * se;
-  const phi = roue(t), aOuv = (2 * Math.PI * ev) / n, avance = Math.max(0, 206 * Math.sin(aOuv) - 760 * (1 - Math.cos(aOuv))) / Math.cos(aOuv) + 6 * (1 - ev ** 4), z = depart[0] + (1.166 - depart[0]) * ev - 0.166 * se, cy = depart[1] + (970 - depart[1]) * ev + 185 * se, inc = -7 * ev * (1 - se);
+  const phi = roue(t), aOuv = (2 * Math.PI * ev) / n, avance = Math.max(0, 206 * Math.sin(aOuv) - 760 * (1 - Math.cos(aOuv))) / Math.cos(aOuv) + 6 * (1 - ev ** 4), z = depart[0] + (1.32 - depart[0]) * ev - 0.32 * se, cy = depart[1] + (950 - depart[1]) * ev + 205 * se, inc = -7 * ev * (1 - se);
   return (
     <>
       <Plan s={{ background: SOMBRE }} /><Svg><Rayons c="#25104A" x={540} y={1030} a={t * 5} /></Svg>
@@ -334,23 +334,23 @@ export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }
           })}
         </div>
       </div>
-      <Pose x={540} y={premier === 'flonflon' ? 1510 : 158} o={k(t, 21.6, 21.8, 0, 0.92, E.lin) - k(t, 23.35, 23.5, 0, 0.92, E.lin)} s={{ font: '600 38px/44px Fam', color: CREME }}>Dix sites de démonstration signés ARZA Studio</Pose>
+      <Pose x={540} y={158} o={k(t, 21.6, 21.8, 0, 0.92, E.lin) - k(t, 23.35, 23.5, 0, 0.92, E.lin)} s={{ font: '600 38px/44px Fam', color: CREME }}>Dix sites de démonstration signés ARZA Studio</Pose>
     </>
   );
 };
 
 /* ---------- 7. la canette ARZA, puis retour à l'accueil ---------- */
-const LIGNES: [string, string][] = [['Pages', '5'], ['Fiches produits', '10'], ['Images', 'incluses'], ['Nom de domaine', '1 an'], ['Hébergement', '1 an']];
+const LIGNES: [string, string][] = [['Pages', '5'], ['Fiches produits', '10'], ['Images', 'incluses'], ['Domaine', '1re année'], ['Hébergement', '1re année']];
 export const Offre: React.FC<{ t: number }> = ({ t }) => {
   const e = ressort(t, T.PANNEAU, 0.62, 13), s = k(t, T.BIO - 0.12, T.BIO + 0.25, 0, 1, E.in), court = React.useContext(Version), dx = -272 * (k(t, T.PANNEAU - 0.12, T.PANNEAU + 0.42, 0, 1, E.inOut) - k(t, T.BIO, T.BIO + 0.5, 0, 1, E.inOut)), arza = t < 29.5;
   return (
     <>
       <FondCitron t={t} />
-      <Ligne t="TOUT EST" y={286} taille={200} w={93} c={G.citron.e} f={(i, n, u) => vie(t, T.ARZA - 0.15, T.BIO - 0.1, i, u, 92, 0.026)} />
-      <Ligne t="DEDANS." y={452} taille={200} w={101} c={G.citron.a} f={(i, n, u) => vie(t, T.ARZA, T.BIO - 0.06, i, u, 100, 0.026)} />
+      <Ligne t="TOUT EST" y={294} taille={200} w={93} c={G.citron.e} f={(i, n, u) => vie(t, T.ARZA - 0.15, T.BIO - 0.1, i, u, 92, 0.026, 16)} />
+      <Ligne t="DEDANS." y={452} taille={200} w={101} c={G.citron.a} f={(i, n, u) => vie(t, T.ARZA, T.BIO - 0.06, i, u, 100, 0.026, 16)} />
       {court ? <>
-        <Ligne t="ÉCRIS « SITE »" y={290} taille={180} w={66} c={G.citron.e} f={(i, n, u) => vie(t, T.BIO + 0.05, T.RETOUR + 0.12, i, u, 65, 0.018)} />
-        <Ligne t="EN COMMENTAIRE." y={430} taille={150} w={66} c={G.citron.a} f={(i, n, u) => vie(t, T.BIO + 0.15, T.RETOUR + 0.16, i, u, 65, 0.016)} />
+        <Ligne t="ÉCRIS « SITE »" y={284} taille={180} w={66} c={G.citron.e} f={(i, n, u) => vie(t, T.BIO + 0.05, T.RETOUR - 0.1, i, u, 65, 0.018, 12)} />
+        <Ligne t="EN COMMENTAIRE." y={414} taille={150} w={66} c={G.citron.a} f={(i, n, u) => vie(t, T.BIO + 0.15, T.RETOUR - 0.08, i, u, 65, 0.016, 5)} />
       </> : <>
       <Ligne t="LE LIEN EST" y={290} taille={180} w={88} c={G.citron.e} f={(i, n, u) => vie(t, T.BIO + 0.08, T.RETOUR + 0.12, i, u, 87, 0.022)} />
       <Ligne t="DANS LA BIO." y={442} taille={180} w={75} c={G.citron.a} f={(i, n, u) => { const v = vie(t, T.BIO + 0.2, T.RETOUR + 0.16, i, u, 74, 0.022), b = i > 7 ? choc(t, 28.35, 0.16, 18, 5) : 0; return { ...v, sy: (v.sy ?? 1) * (1 + b) }; }} />
@@ -358,10 +358,10 @@ export const Offre: React.FC<{ t: number }> = ({ t }) => {
       {t > 29.6 && <TitreHero t={t - DUREE} />}
       <Seq nom="S5" f={Math.max(0, Math.floor((film(t) - film(T.S5)) * 60 + 0.001))} s={{ transform: `translateX(${dx}px)` }} />
       {e > 0 && s < 1 && (
-        <div style={{ position: 'absolute', left: 476, top: 668, width: 474, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
+        <div style={{ position: 'absolute', left: 458, top: 668, width: 492, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
           <div style={{ font: '900 63px/64px Any', fontVariationSettings: "'wght' 900,'wdth' 78" }}>INGRÉDIENTS</div>
           <div style={{ height: 15, background: '#1C0B38', margin: '10px 0 4px' }} />
-          {LIGNES.map(([a, b], i) => { const q = k(t, T.PANNEAU + 0.28 + i * 0.13, T.PANNEAU + 0.6 + i * 0.13, 0, 1); return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '3px solid #1C0B38', font: '700 42px/68px Fam', opacity: Math.min(1, q * 3), transform: `translateX(${(1 - q) * 60}px)` }}><span>{a}</span><span style={{ fontWeight: 500 }}>{b}</span></div>; })}
+          {LIGNES.map(([a, b], i) => { const q = k(t, T.PANNEAU + 0.28 + i * 0.13, T.PANNEAU + 0.6 + i * 0.13, 0, 1); return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '3px solid #1C0B38', font: '700 42px/68px Fam', opacity: Math.min(1, q * 3), transform: `translateX(${(1 - q) * 60}px)` }}><span>{a}</span><span style={{ fontWeight: 500, fontSize: 37, whiteSpace: 'nowrap' }}>{b[1] === 'r' ? <>1<sup style={{ fontSize: '0.62em', lineHeight: 0 }}>re</sup> année</> : b}</span></div>; })}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 12, font: '700 42px/72px Fam', opacity: k(t, T.PANNEAU + 1, T.PANNEAU + 1.1, 0, 1), transform: `scale(${1 + 0.35 * (1 - k(t, T.PANNEAU + 1, T.PANNEAU + 1.2, 0, 1))})` }}>Total<span style={{ font: '900 72px/72px Any', fontVariationSettings: "'wght' 900,'wdth' 84", color: '#E2331A' }}>1 000 €</span></div>
         </div>
       )}
@@ -371,6 +371,10 @@ export const Offre: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** on toque à l'écran : deux petits chocs, calés sur les sons */
+/** l'écran répond aux deux coups : un point, puis une onde */
+export const Onde: React.FC<{ v: number }> = ({ v }) => (
+  <Svg>{[0.02, 0.25].map((d) => { const u = k(v, d, d + 0.34, 0, 1); return u > 0 && u < 1 ? <g key={d} fill="none" stroke="#FFFDF6"><circle cx={610} cy={1130} r={52 + 300 * u} strokeWidth={26 * (1 - u)} opacity={1 - u * 0.6} /><circle cx={610} cy={1130} r={64 * (1 - u * 0.4)} fill="#FFFDF6" stroke="none" opacity={0.75 * (1 - u)} /></g> : null; })}</Svg>
+);
 export const secousse = (v: number) => { const toc = v < 0.5 ? choc(v, 0.02, 0.05, 30, 16) + choc(v, 0.25, 0.075, 30, 14) : 0; const pousse = 0.09 * k(v, 0, 0.5, 0, 1, E.in) * (v < 0.5 ? 1 : Math.exp(-9 * (v - 0.5)) * Math.cos(16 * (v - 0.5)) ** 2); return `scale(${1 + 1.6 * Math.abs(toc) + pousse}) rotate(${toc * 10}deg)`; };
 
 export const Film: React.FC<{ sous: number }> = ({ sous }) => {
@@ -383,6 +387,7 @@ export const Film: React.FC<{ sous: number }> = ({ sous }) => {
       {t >= T.ZOOM && t < T.ANNEAU + 0.08 && <Telephone t={t} />}
       {t >= T.ANNEAU && t < T.S5 + 0.05 && <Plan s={{ opacity: k(t, T.ANNEAU, T.ANNEAU + 0.07, 0, 1, E.lin) }}><Anneau t={t} /></Plan>}
       {t >= T.S5 - 0.05 && <Plan s={{ opacity: o5 }}><Offre t={t} /></Plan>}
+      <Onde v={v} />
     </AbsoluteFill>
   );
 };

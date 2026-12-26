@@ -90,8 +90,8 @@ export const Ligne: React.FC<{ t: string; x?: number; y: number; taille: number;
   );
 };
 /** apparition : la lettre pousse depuis sa ligne de base et dépasse un peu ; sortie : elle s'écrase vers le haut */
-export const vie = (t: number, a: number, b: number, i: number, u: number, w: number, d = 0.03): Lettre => {
+export const vie = (t: number, a: number, b: number, i: number, u: number, w: number, d = 0.03, onde = 34): Lettre => {
   const e = ressort(t, a + i * d, 0.5, 19), s = k(t, b + i * d * 0.6, b + i * d * 0.6 + 0.17, 0, 1, E.in);
   const v = Math.max(0, 1 - Math.abs((t - a) * 2.1 - u * 1.1 - 0.25) * 3.4);
-  return { sy: Math.max(0, e) * (1 - s), sx: 0.8 + 0.2 * Math.min(1, e) - s * 0.2, y: -s * 90, w: w + 34 * v, o: e <= 0 || s >= 1 ? 0 : 1 };
+  return { sy: Math.max(0, e) * (1 - s), sx: 0.8 + 0.2 * Math.min(1, e) - s * 0.2, y: -s * 90, w: w + onde * v, o: e <= 0 || s >= 1 ? 0 : 1 };
 };
