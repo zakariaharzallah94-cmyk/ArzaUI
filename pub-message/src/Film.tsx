@@ -31,7 +31,7 @@ const Phrase: React.FC<{ t: number; p: (typeof PHRASES)[0] }> = ({ t, p }) => {
 };
 
 export const GOUTTES = [0.45, 1.35, 2.75, 4.35, 5.95, 7.5, 9.0, 10.6, 12.0, T.goutte2]; // dans la casserole, avant le bon site
-const CX = 588, CYE = 163;
+const CX = 588, CYE = 174;
 const Fond: React.FC<{ t: number }> = ({ t }) => <AbsoluteFill><Img src={staticFile('fond.jpg')} style={{ width: 1080, height: 1920 }} />
   {GOUTTES.map((g) => {
     if (t < g - 0.3 || t > g + 1.1) return null;
@@ -44,7 +44,7 @@ const Fond: React.FC<{ t: number }> = ({ t }) => <AbsoluteFill><Img src={staticF
   })}</AbsoluteFill>;
 
 /** Quatre autres métiers : les sites montent comme des messages, chacun reçoit le sien. */
-const SITES = [['restaurant', 79, 'Une table pour quatre, ce soir ?', 8, 1170], ['altana', 89, 'Il vous reste une chambre face aux Drus ?', 0, 975], ['lagrive', 300, 'Vous pouvez reprendre ma portière lundi ?', 186, 1170], ['piscine', 89, 'On voudrait se baigner en mai. C’est jouable ?', 0, 1170]] as const;
+const SITES = [['restaurant', 79, 'Une table pour quatre, ce soir ?', 8, 1170], ['altana', 89, 'Il vous reste une chambre face aux Drus ?', 0, 975], ['lagrive', 419, 'Vous pouvez reprendre ma portière lundi ?', 228, 1170], ['piscine', 89, 'On voudrait se baigner en mai. C’est jouable ?', 0, 1170]] as const;
 export const PAS = (T.fin - T.montage) / 4;
 const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, max, msg, d, haut], i) => {
   const a = T.montage + i * PAS, e = i ? lerp(t, a - 0.16, a + 0.22, 1, 0, inOut) : 0, s = i < 3 ? lerp(t, a + PAS - 0.16, a + PAS + 0.22, 0, 1, inOut) : 0, m = lerp(t, a + 0.42, a + 0.74, 0, 1, out);
