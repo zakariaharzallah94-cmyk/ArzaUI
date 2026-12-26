@@ -14,7 +14,7 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 
 ## Offre et prospection (23/12, demande de l'utilisateur)
 - Offre : **1 000 € tout compris** (5 pages, 10 fiches, images, domaine et hébergement 1re année), acompte 300 €, solde 700 € avant la mise en ligne ; option 39 €/mois. Toute la France, CA de 0,7 à 2 M€, jamais coiffeurs ni beauté (Planity).
-- Niche retenue après contrôle : couvreurs, charpentiers, menuisiers (une trentaine d'adresses web mortes sur ~500) ; sites des piscinistes et paysagistes déjà corrects.
+- Niche retenue après contrôle : couvreurs, charpentiers, menuisiers (26/12 : 28 adresses mortes sur 397 sites déclarés, `tools/prospection/declares.py`) ; sites des piscinistes et paysagistes déjà corrects.
 - Livraison : compte OVH au nom du client (formule Starter, 22,90 € TTC la 1re année, domaine offert). Pas Vercel gratuit : usage commercial interdit.
 - Chaîne `tools/prospection/` : `liste.py <dossier>` (API recherche-entreprises, CA) → `sites.py <dossier>` (téléphones RGE ADEME, état du site) → `verif.py` (4 formes de l'adresse) → `cap.cjs` (capture téléphone) ; puis une recherche web par nom avant d'écrire « pas de site ».
 - Suivi des appels (25/12) : `python3 tools/prospection/suivi.py out/projet-sites/choix.json out/projet-sites/Suivi-des-appels.xlsx`, puis `recalc.py` de la skill xlsx. Relances 3, 7 et 14 jours après le premier appel, au jour ouvré, puis on arrête ; messages et réponses dans l’onglet « Messages ». **Relancer le script écrase ce que l’utilisateur a rempli** : partir de son fichier s’il en renvoie un.

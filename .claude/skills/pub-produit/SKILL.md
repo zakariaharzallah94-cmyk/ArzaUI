@@ -39,6 +39,7 @@ Exemple complet : `references/organiseur-auto.md`.
 
 ## Accroche (vidéo TikTok envoyée par l'utilisateur le 25/12, sur la taille du marché)
 - Ouvrir large (un problème que tout le monde reconnaît), puis resserrer sur le métier visé : la première phrase ne doit pas nommer la niche, sinon la vidéo n'est montrée qu'à elle.
+- **Recherche du 26/12 (61 vidéos françaises comparées) : `references/hooks-tiktok.md`**, à lire avant toute pub. L'essentiel : voix à l'image 0, première phrase sur eux, un jugement avant 5 s, le résultat à la fin, plusieurs débuts à tester.
 
 ## Faire rester jusqu'au bout (demande du 25/12 : « un bon hook… un moment où le personnage écrit… l'emmener jusqu'à la fin »)
 - **Durée libre** (25 à 35 s en général), rythme tranquille : une situation qu'on regarde se dérouler vaut mieux qu'une suite d'arguments. Pas de musique.

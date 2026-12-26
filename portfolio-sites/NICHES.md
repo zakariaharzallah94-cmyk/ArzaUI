@@ -13,6 +13,6 @@ Nombre d'entreprises : registre public (API recherche-entreprises, 24/12/2026), 
 
 Ajoutés le 25/12, sans comptage ni contrôle : piscinistes (Aiguevive ; sites déjà corrects dans l'échantillon regardé), lunetiers et opticiens indépendants (Cillard), maisons de couture (Roncière), chocolatiers (Vesprée), horlogers (Tierce). Ils servent surtout à montrer le niveau.
 
-L'ordre et les raisons sont un avis, pas une mesure. Contrôlé pour de vrai : environ 500 entreprises des niches 1 et 2, une trentaine d'adresses web mortes. Pas encore contrôlé : hôtels, garages, restaurants.
+L'ordre et les raisons sont un avis, pas une mesure. Contrôlé pour de vrai (26/12) : 736 entreprises des niches 1 et 2, 397 ont déclaré un site, 28 de ces adresses n'existent plus. Pas encore contrôlé : hôtels, garages, restaurants.
 
 Méthode : `tools/prospection/` (voir la skill `site-premium`). On n'appelle personne sans l'accord de l'utilisateur.
