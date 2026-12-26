@@ -18,10 +18,10 @@ pose(k('impact-heavy-firm'), T['choc1'], .75, 0, .25); pose(k('impact-heavy-hard
 # retour en arrière, le nouveau site, l'appui
 pose(k('data-decrease-short', 1.2), T['rembob'], .55); pose(k('impact-medium-firm', 1.1), T['rembob'], .6); pose(k('impact-medium-firm', 1.3), T['neuf'], .75); pose(note_ := k('digital-blip-clear'), T['neuf'] + .03, .3); pose(k('click-tap-firm'), T['tap'], .9, .1, .1)
 D0 = T['tap']; u = D0 + .3
-while u < T['envoi'] - .1: pose(k('data-tick', 1.0), u, .32, -.25, .05); u += .25
+while u < V['c4']['a'] + .1: pose(k('data-tick', 1.0), u, .32, -.25, .05); u += .25
 pose(k('click-latch-firm'), T['envoi'], .7); pose(k('foley-card-slide', 1.1), D0 + .1, .45); pose(coup(52), D0 + .6, .75, 0, .3)
 for i, q in enumerate(np.linspace(D0 + .75, T['envoi'] - .25, 13)): pose(ardoise(rng.uniform(.95, 1.1)), q + rng.uniform(-.03, .03), .24 + .16 * (i % 3 == 0), rng.uniform(-.5, .5), .12)
-pose(k('foley-card-touch', 1.1), V['c5']['a'] - .05, .7); pose(k('click-tap-firm', 1.1), T['envoi'], .8); pose(ken('confirmation_001'), T['envoi'] + .1, .16)
+pose(k('impact-light-firm'), V['c4']['a'] + .2, .45); pose(k('impact-heavy-firm', 1.2), T['envoi'] + .1, .75, 0, .25); pose(k('foley-card-touch', 1.1), V['c5']['a'] - .05, .7); pose(k('click-tap-firm', 1.1), T['envoi'], .8); pose(ken('confirmation_001'), T['envoi'] + .1, .16)
 # un métier par mot, chacun son bruit ; la carte claque
 for i, (a, m) in enumerate(zip(T['mots'], (b('1190', 15.66, .7, 1., .3), k('click-latch-firm', .9), k('foley-fabric-slide', .9), k('foley-card-slide', 1.2)))): pose(k('impact-medium-firm', .95 + .06 * i), a, .55, (-1) ** i * .15, .1); pose(m, a + .03, .55, (-1) ** i * .3, .15)
 # le prix tombe, les étiquettes se posent, on tape SITE

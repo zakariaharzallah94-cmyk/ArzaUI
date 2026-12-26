@@ -67,12 +67,12 @@ export const Conversation: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** Le vieux site : page d'ordinateur réduite, qui charge mal et n'est pas à jour. Entreprise inventée, aucun nom. */
-export const VieuxSite: React.FC<{ t: number; defile?: number }> = ({ t, defile }) => {
+export const VieuxSite: React.FC<{ t: number; defile?: number; titre?: string }> = ({ t, defile, titre = 'Bienvenue sur notre site !!!' }) => {
   const u = t - T.site1, y = defile ?? F.glisses.slice(0, 2).reduce((s, g) => s + lerp(t, g[0], g[0] + 1.0, 0, 390, out), 0), charge = lerp(u, 0.35, 1.5), W = 760, k = L / W, sf = 'Verdana, "DejaVu Sans", sans-serif';
   const vide = (w: number, h: number) => <div style={{ width: w, height: h, border: '2px solid #aaa', background: '#fff', font: `17px ${sf}`, color: '#333', padding: 8, boxSizing: 'border-box' }}><span style={{ display: 'inline-block', width: 26, height: 26, border: '2px solid #888', color: '#c00', font: `700 19px/24px ${sf}`, textAlign: 'center', marginRight: 8 }}>×</span>photo_chantier_0{w % 7}.jpg</div>;
   return <div style={{ position: 'absolute', inset: 0, background: '#e9e6d8', overflow: 'hidden' }}>
     <div style={{ position: 'absolute', left: 0, top: 176, width: W, transformOrigin: '0 0', transform: `scale(${k}) translateY(${-y}px)`, fontFamily: sf, color: '#222' }}>
-      <div style={{ height: 170, background: 'linear-gradient(#5d8fd6,#123b82 48%,#0a2a63 52%,#2f66b8)', borderBottom: '8px ridge #d7b93a', textAlign: 'center', paddingTop: 30, boxSizing: 'border-box' }}><div style={{ font: 'italic 700 58px "Times New Roman", Tinos, "Liberation Serif", serif', color: '#ffe94a', textShadow: '4px 4px 0 #7a1010' }}>Bienvenue sur notre site !!!</div></div>
+      <div style={{ height: 170, background: 'linear-gradient(#5d8fd6,#123b82 48%,#0a2a63 52%,#2f66b8)', borderBottom: '8px ridge #d7b93a', textAlign: 'center', paddingTop: 30, boxSizing: 'border-box' }}><div style={{ font: 'italic 700 58px "Times New Roman", Tinos, "Liberation Serif", serif', color: '#ffe94a', textShadow: '4px 4px 0 #7a1010' }}>{titre}</div></div>
       <div style={{ display: 'flex', background: '#c9c4ad', borderBottom: '2px solid #8d8870', font: `700 21px ${sf}` }}>{['Accueil', 'Photos', 'Tarifs 2014', 'Livre d’or', 'Liens'].map((m) => <span key={m} style={{ flex: 1, padding: '14px 0', textAlign: 'center', color: '#0000cc', textDecoration: 'underline', borderRight: '2px solid #8d8870' }}>{m}</span>)}</div>
       <div style={{ display: 'flex', gap: 22, padding: 24 }}>
         <div style={{ width: 440 }}><div style={{ width: 440, height: 330, background: '#d0ccbb', border: '3px outset #ddd', overflow: 'hidden', position: 'relative' }}><Img src={staticFile('vieux-toit.jpg')} style={{ position: 'absolute', left: 0, top: 0, width: 440, height: 330, objectFit: 'cover', imageRendering: 'pixelated', clipPath: `inset(0 0 ${100 - Math.floor(charge * 11) / 16 * 100}% 0)` }} /></div>
