@@ -30,10 +30,10 @@ const Bulle: React.FC<{ t: number; a: number; b: number; y: number; s?: number; 
 
 /** Le compteur : la question du début, « combien de temps elle reste ». */
 const Bandeau: React.FC<{ t: number }> = ({ t }) => {
-  const neuf = t >= X.neuf, sort = lerp(t, X.tap + 0.18, X.tap + 0.5, 0, 1, inOut), perdu = t >= X.part + 0.12 && t < X.rembob;
+  const neuf = t >= X.neuf, sort = lerp(t, X.tap + 0.18, X.tap + 0.5, 0, 1, inOut), perdu = t >= X.choc1 && t < X.rembob;
   if (sort >= 1) return null;
-  const n = t < X.part + 0.12 ? t : t < X.rembob ? X.part + 0.12 : lerp(t, X.rembob, X.rembob + 0.45, X.part + 0.12, 0);
-  return <div style={{ position: 'absolute', left: 56, width: 968, top: 236, height: 206, transform: `translateY(${-sort * 520}px) rotate(${perdu ? coup(t, X.part + 0.12, 1.6) : 0}deg)`, display: 'flex', borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,.45)' }}>
+  const n = t < X.choc1 ? t : t < X.rembob ? X.choc1 : lerp(t, X.rembob, X.rembob + 0.45, X.choc1, 0);
+  return <div style={{ position: 'absolute', left: 56, width: 968, top: 236, height: 206, transform: `translateY(${-sort * 520}px) rotate(${perdu ? coup(t, X.choc1, 1.6) : 0}deg)`, display: 'flex', borderRadius: 26, overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,.45)' }}>
     <div style={{ flex: 1, background: NOIR, color: '#fff', padding: '22px 0 0 36px', ...TXT(neuf ? 74 : 86, 850, neuf ? 70 : 84), whiteSpace: 'nowrap' }}>Ta cliente est<br />{neuf ? <>sur ton <span style={{ color: JAUNE }}>nouveau</span> site</> : 'sur ton site'}</div>
     <div style={{ width: 300, background: perdu ? ROUGE : JAUNE, color: perdu ? '#fff' : NOIR, display: 'flex', alignItems: 'center', justifyContent: 'center', ...TXT(136, 900, 80), fontVariantNumeric: 'tabular-nums' }}>{n.toFixed(1).replace('.', ',')}<span style={{ fontSize: 62, margin: '46px 0 0 8px' }}>s</span></div>
   </div>;
@@ -55,7 +55,7 @@ const Resultats: React.FC<{ t: number }> = ({ t }) => {
   </div>;
 };
 
-const Choc: React.FC<{ t: number; a: number; b: number; y: number; s: number; fond: string; c: string; r: number; children: React.ReactNode }> = ({ t, a, b, y, s, fond, c, r, children }) => t < a || t > b ? null : <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', transform: `rotate(${r}deg) scale(${choc(t, a)})` }}><span style={{ display: 'inline-block', background: fond, color: c, padding: '14px 40px 24px', ...TXT(s, 900, 84), boxShadow: '0 24px 60px rgba(0,0,0,.4)', whiteSpace: 'nowrap' }}>{children}</span></div>;
+const Choc: React.FC<{ t: number; a: number; b: number; y: number; s: number; fond: string; c: string; r: number; children: React.ReactNode }> = ({ t, a, b, y, s, fond, c, r, children }) => t < a || t > b ? null : <div style={{ position: 'absolute', left: 0, right: 110, top: y, textAlign: 'center', transform: `rotate(${r}deg) scale(${choc(t, a)})` }}><span style={{ display: 'inline-block', background: fond, color: c, padding: '14px 40px 24px', ...TXT(s, 900, 84), boxShadow: '0 24px 60px rgba(0,0,0,.4)', whiteSpace: 'nowrap' }}>{children}</span></div>;
 
 const TOIT = [[0.1, 0.55, 0, 22], [0.55, 1.25, 22, 118], [1.25, 1.75, 118, 132], [1.75, 2.45, 132, 204], [2.45, 3.2, 204, 230]];
 const METIERS: [string, string, number, [number, number], string][] = [['Resto', 'restaurant', 79, [8, 60], '#d4361f'], ['Hôtel', 'altana', 89, [30, 80], '#16305c'], ['Garage', 'lagrive', 419, [224, 330], '#101010'], ['Piscine', 'piscine', 89, [46, 60], '#0e7d86'], ['Boutique', 'dix/cape', 99, [22, 70], '#b10a63']];
@@ -76,12 +76,12 @@ const Offre: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: 'absolute', left: 0, right: 0, top: 360, transform: `translate(${bat}px, ${bat * 0.4}px) scale(${1 - 0.36 * m})`, transformOrigin: '50% 0', textAlign: 'center' }}>
       <div style={{ ...TXT(372, 900, 76), transform: `scale(${choc(t, X.prix)})`, whiteSpace: 'nowrap' }}>1 000 €</div>
       <div style={{ marginTop: 18, transform: `scale(${choc(t, X.compris)}) rotate(-2deg)` }}><span style={{ display: 'inline-block', background: NOIR, color: '#fff', padding: '10px 44px 26px', ...TXT(150, 900, 80), whiteSpace: 'nowrap' }}>tout compris</span></div></div>
-    <div style={{ position: 'absolute', left: 60, right: 60, top: 1010, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center', opacity: 1 - m, transform: `translateY(${m * 160}px)` }}>{['5 pages', '10 fiches produits', 'images', 'nom de domaine 1 an', 'hébergement 1 an'].map((x, i) => <span key={x} style={{ background: '#fff', padding: '16px 34px 22px', borderRadius: 22, ...TXT(56, 750, 84), whiteSpace: 'nowrap', transform: `scale(${choc(t, X.prix + 0.72 + i * 0.09)})` }}>{x}</span>)}</div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', transform: `scale(${choc(t, X.ecris)})` }}><span style={{ ...TXT(188, 900, 80), whiteSpace: 'nowrap' }}>Écris-moi</span></div>
-    <div style={{ position: 'absolute', left: 64, right: 64, top: 1070 + (1 - m) * 900, height: 208, borderRadius: 104, background: '#fff', boxShadow: '0 26px 60px rgba(120,80,0,.35)', display: 'flex', alignItems: 'center', padding: '0 22px 0 70px' }}><span style={{ flex: 1, ...TXT(136, 900, 92), letterSpacing: '.01em' }}>{'SITE'.slice(0, n)}<i style={{ display: 'inline-block', width: 8, height: 118, marginLeft: 10, verticalAlign: '-14px', background: '#1f7aed', opacity: t % 0.7 < 0.4 || n < 4 ? 1 : 0 }} /></span>
+    <div style={{ position: 'absolute', left: 40, right: 40, top: 1000, display: 'flex', flexWrap: 'wrap', gap: '18px 16px', justifyContent: 'center', transform: `translateY(${m * 272}px)` }}>{['5 pages', '10 fiches produits', 'images', 'domaine et hébergement 1 an'].map((x, i) => <span key={x} style={{ background: '#fff', padding: '12px 26px 18px', borderRadius: 20, ...TXT(52, 750, 84), whiteSpace: 'nowrap', transform: `scale(${choc(t, X.prix + 0.42 + i * 0.09)})` }}>{x}</span>)}</div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', marginTop: -20, transform: `scale(${choc(t, X.ecris)})` }}><span style={{ ...TXT(188, 900, 80), whiteSpace: 'nowrap' }}>Écris-moi</span></div>
+    <div style={{ position: 'absolute', left: 64, right: 64, top: 1036 + (1 - m) * 1000, height: 200, borderRadius: 104, background: '#fff', boxShadow: '0 26px 60px rgba(120,80,0,.35)', display: 'flex', alignItems: 'center', padding: '0 22px 0 70px' }}><span style={{ flex: 1, ...TXT(136, 900, 92), letterSpacing: '.01em' }}>{'SITE'.slice(0, n)}<i style={{ display: 'inline-block', width: 8, height: 118, marginLeft: 10, verticalAlign: '-14px', background: '#1f7aed', opacity: t % 0.7 < 0.4 || n < 4 ? 1 : 0 }} /></span>
       <div style={{ width: 164, height: 164, borderRadius: 90, background: n ? '#1f7aed' : '#c9ced8', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${env ? 0.86 + 0.14 * choc(t, tape + 0.6) : 1})` }}><svg width={86} height={86} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.9} strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg></div></div>
-    <div style={{ position: 'absolute', left: 0, top: 1392, display: 'flex', gap: 20, transform: `translateX(${lerp(t, X.prix, X.fin, 60, -900)}px)`, opacity: 1 }}>{[...VIG, ...VIG].map((s, i) => <Img key={i} src={staticFile(`v/${s}.jpg`)} style={{ width: 190, height: 272, objectFit: 'cover', borderRadius: 26 }} />)}</div>
-    <div style={{ position: 'absolute', left: 60, top: 1676, ...TXT(36, 650, 90) }}>exemples de sites de démonstration</div>
+    <div style={{ position: 'absolute', left: 0, top: 1550, display: 'flex', gap: 20, transform: `translateX(${lerp(t, X.prix, X.fin, 60, -900)}px)`, opacity: 1 }}>{[...VIG, ...VIG].map((s, i) => <Img key={i} src={staticFile(`v/${s}.jpg`)} style={{ width: 190, height: 272, objectFit: 'cover', borderRadius: 26 }} />)}</div>
+    <div style={{ position: 'absolute', left: 0, right: 0, textAlign: 'center', top: 1488, ...TXT(36, 650, 90) }}>exemples de sites de démonstration</div>
   </AbsoluteFill>;
 };
 
@@ -106,12 +106,13 @@ export const Suivant: React.FC = () => {
       </AbsoluteFill>
       <Bandeau t={u} />
       <Bulle t={u} a={-1} b={V.c2.a - 0.1} y={1000}>C’est quoi, ce site ?</Bulle>
+      {u > V.c2.a + 0.06 && u < X.part + 0.05 && <svg style={{ position: 'absolute', left: 0, top: 0, opacity: 1 - lerp(u, X.part - 0.05, X.part + 0.05) }} width={1080} height={1920}><path transform="translate(565 774) scale(1.15 .92) translate(-565 -812)" d="M250 800C330 716 860 700 902 796 936 880 640 902 420 892 230 882 150 830 262 768 330 732 470 722 600 722" fill="none" stroke={ROUGE} strokeWidth={15} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - lerp(u, V.c2.a + 0.08, V.c2.a + 0.42, 0, 1, inOut)} /></svg>}
       <Bulle t={u} a={V.c2.a} b={V.c3.a - 0.1} y={985} s={150} r={3} fond={JAUNE}>2014 ?!</Bulle>
       <Bulle t={u} a={V.c3.a} b={X.part + 0.3} y={1000} s={108}>Non. Suivant !</Bulle>
-      <Choc t={u} a={X.choc1} b={X.rembob} y={510} s={176} fond={NOIR} c="#fff" r={-2}>3 secondes.</Choc>
-      <Choc t={u} a={X.choc2} b={X.rembob} y={712} s={138} fond={ROUGE} c="#fff" r={2}>Cliente perdue.</Choc>
-      <Choc t={u} a={X.rembob} b={X.tap + 0.1} y={510} s={150} fond={NOIR} c="#fff" r={-2}>Même cliente.</Choc>
-      <Choc t={u} a={X.neuf} b={X.tap + 0.1} y={694} s={150} fond={JAUNE} c={NOIR} r={2}>Nouveau site.</Choc>
+      <Choc t={u} a={X.choc1} b={X.rembob} y={520} s={152} fond={NOIR} c="#fff" r={-2}>3 secondes.</Choc>
+      <Choc t={u} a={X.choc2} b={X.rembob} y={698} s={122} fond={ROUGE} c="#fff" r={2}>Cliente perdue.</Choc>
+      <Choc t={u} a={X.rembob} b={X.tap + 0.1} y={520} s={128} fond={NOIR} c="#fff" r={-2}>Même cliente.</Choc>
+      <Choc t={u} a={X.neuf} b={X.tap + 0.1} y={680} s={128} fond={JAUNE} c={NOIR} r={2}>Nouveau site.</Choc>
       <Bulle t={u} a={V.c4.a} b={V.c5.a - 0.15} y={1060} s={86} r={-3}>Ah ouais, c’est propre !</Bulle>
       {u > V.c5.a - 0.05 && !boucle && <div style={{ position: 'absolute', left: 130, right: 150, top: 940, transform: `scale(${choc(u, V.c5.a - 0.05)})`, transformOrigin: '100% 100%' }}><div style={{ marginLeft: 'auto', width: 'fit-content', background: '#1f7aed', color: '#fff', font: '600 72px/1.2 Inter, sans-serif', letterSpacing: '-.02em', padding: '40px 56px 46px', borderRadius: 72, borderBottomRightRadius: 18, boxShadow: '0 30px 70px rgba(0,0,0,.45)' }}>Bonjour, ça goutte<br />chez moi. Vous<br />pouvez passer ?</div><div style={{ textAlign: 'right', marginTop: 20, opacity: env }}><span style={{ display: 'inline-block', background: NOIR, color: JAUNE, padding: '8px 30px 16px', ...TXT(66, 850, 90), transform: `scale(${choc(u, X.envoi)})` }}>Envoyé ✓</span></div></div>}
     </>}

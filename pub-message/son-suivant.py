@@ -10,10 +10,10 @@ ardoise = lambda q=1.: b('1022', PIERRES[int(rng.integers(7))] - .01, .2, 1.25 *
 pose(k('foley-glass-touch'), .0, .95, .15, .05)
 for t in (T['sw1'], T['sw2']): pose(k('foley-glass-slide', 1.15), t - .03, .55, .2, .05); pose(k('foley-paper-slide', 1.3), t, .25, .1, .05)
 u = .0
-while u < T['part']: pose(k('data-tick', 1.0 + .12 * (u > T['part'] - 1)), u, .34 + .16 * u / T['part'], -.25, .05); u += .25 if u < T['part'] - 1 else .125
+while u < T['choc1'] - .05: pose(k('data-tick', 1.0 + .12 * (u > 2)), u, .34 + .16 * u / 3, -.25, .05); u += .25 if u < 2 else .125
 pose(k('digital-denied', 1.0), V['c2']['a'] - .04, .30); pose(k('impact-light-soft', .9), V['c2']['a'], .55)
 # « Suivant ! » : la page part, le compteur se fige
-pose(k('foley-card-slide', .9), T['part'] - .02, .85, -.2, .1); pose(k('click-latch-firm'), T['part'] + .12, .8); pose(k('click-tap-firm'), T['part'] + .42, .55, .1, .05)
+pose(k('foley-card-slide', .9), T['part'] - .02, .85, -.2, .1); pose(k('click-latch-firm'), T['choc1'], .8); pose(k('foley-paper-touch', .8), V['c2']['a'] + .1, .5, .2, .05); pose(k('foley-paper-slide', 1.6), V['c2']['a'] + .16, .5, .2, .05); pose(k('click-tap-firm'), T['part'] + .42, .55, .1, .05)
 pose(k('impact-heavy-firm'), T['choc1'], .75, 0, .25); pose(k('impact-heavy-hard', .9), T['choc2'], .95, 0, .35); pose(coup(46), T['choc2'], .7)
 # retour en arrière, le nouveau site, l'appui
 pose(k('data-decrease-short', 1.2), T['rembob'], .55); pose(k('impact-medium-firm', 1.1), T['rembob'], .6); pose(k('impact-medium-firm', 1.3), T['neuf'], .75); pose(note_ := k('digital-blip-clear'), T['neuf'] + .03, .3); pose(k('click-tap-firm'), T['tap'], .9, .1, .1)
@@ -24,7 +24,7 @@ pose(k('foley-card-touch', 1.1), V['c5']['a'] - .05, .7); pose(k('click-tap-firm
 for i, (a, m) in enumerate(zip(T['mots'], (b('1190', 15.66, .7, 1., .3), k('click-latch-firm', .9), b('1776', .04, .6, 1.1, .3), k('props-splash', 1.1), k('foley-fabric-slide', .9)))): pose(k('impact-medium-firm', .95 + .06 * i), a, .55, (-1) ** i * .15, .1); pose(m, a + .03, .55, (-1) ** i * .3, .15)
 # le prix tombe, les étiquettes se posent, on tape SITE
 pose(k('impact-heavy-hard'), T['prix'], 1.0, 0, .3); pose(coup(44), T['prix'], .8); pose(k('impact-heavy-firm', 1.15), T['compris'], .7, 0, .2)
-for i in range(5): pose(k('foley-card-touch', 1.05 + .06 * i), T['prix'] + .72 + .09 * i, .45, (-1) ** i * .3, .08)
+for i in range(4): pose(k('foley-card-touch', 1.05 + .06 * i), T['prix'] + .42 + .09 * i, .45, (-1) ** i * .3, .08)
 pose(k('impact-medium-firm', 1.1), T['ecris'], .6); tp = T['ecris'] + (V['n5']['b'] - V['n5']['a']) * .45
 for i in range(4): pose(k('keyboard-letter-medium', .95 + .05 * i), tp + .075 * i - .01, .75, .1, .05)
 pose(k('click-tap-firm'), tp + .56, .8, .3, .05); pose(ken('confirmation_001'), tp + .66, .18); pose(k('foley-card-slide', .9), T['fin'] - .26, .7, 0, .1)
