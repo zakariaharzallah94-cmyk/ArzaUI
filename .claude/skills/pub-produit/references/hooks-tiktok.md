@@ -49,3 +49,5 @@ Même vidéo, trois débuts, un par jour, sans payer. Garder celui que les gens 
 - 2–6 s : une goutte glisse sur une surface qu'on ne reconnaît pas ; la canette n'apparaît qu'à 6 s. Ensuite phrase de 3 mots, lettres et fruits qui explosent, ralenti, canette qui se tord et tourne.
 - Ce que ça attire : des gens qui veulent apprendre (un enregistrement pour 52 vues), pas des artisans. Bon pour des abonnés et la preuve du savoir-faire, pas pour vendre un site. Ne remplace pas la pub client.
 - À reprendre : montrer le brut (maquette grise, traits) une seconde ou deux, puis la même image finie, au même endroit.
+- Même recette chez sam.aion (vidéo envoyée le 26/12, publiée le 06/11) : 184 200 vues, 7 038 j'aime, 3 031 enregistrements. 14 s, un seul plan, **écran filmé au téléphone dans une pièce sombre**, un nuage de points qui bouge
+  (carnet de notes Obsidian), une phrase fixe de deux lignes qui pique le spectateur (« Pendant que vous scrollez, mon IA apprend toute seule »), aucune voix. Troisième vidéo de ce type envoyée par l'utilisateur : c'est le format qu'il aime regarder.
