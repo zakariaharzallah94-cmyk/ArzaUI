@@ -69,3 +69,7 @@ Exemple complet : `references/organiseur-auto.md`.
 - **Chiffres réels (26/12, pub « Le message effacé », 40 s, 2 h après publication)** : 167 vues, 2,7 s regardées en moyenne, 0 % jusqu'au bout. Donc : 15 s au plus pour TikTok, image claire et colorée dès l'image 0
   (pas de téléphone sombre où l'on attend qu'un message s'écrive), l'idée comprise avant 2,5 s, le prix avant 10 s. Une version longue peut exister à côté (site, Instagram).
   Modèle : `pub-flonflon/src/Court.tsx` (mêmes scènes que le film long, table `COURT`, `./rendre.sh <mp4> Court`, `son.py court`).
+
+## Couverture sur le profil TikTok (26/12, capture du profil ARZA)
+- La grille du profil recadre la couverture en 3:4 : sur 1080×1920, seul y 240 à 1680 se voit, et le bandeau « Épinglé » cache le coin en haut à gauche. « TON SITE » (y 278) y est coupé.
+  L'image de couverture doit avoir son titre entre y 330 et 1600, compris sans le reste de la vidéo.
