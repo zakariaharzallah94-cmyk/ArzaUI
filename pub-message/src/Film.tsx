@@ -14,11 +14,12 @@ const l = (i: number) => V.lignes[i].a / 60, z = (i: number) => V.lignes[i].b / 
 /** Phrases à l'écran : mêmes mots que la voix ; *mot* = surligné en jaune. */
 const PHRASES: { a: number; b: number; y: number; t: string; s?: number; boite?: boolean }[] = [
   { a: -1, b: l(1) - 0.35, y: 690, t: 'Ce client\nallait *t’écrire.*', s: 112 },
-  { a: l(1) - 0.05, b: T.site1 + 0.05, y: 690, t: 'Mais avant d’envoyer,\nil est allé voir\n*ton site.*', s: 71 },
+  { a: l(1) - 0.05, b: T.lien1 - 0.06, y: 690, t: 'Mais avant d’envoyer,\nil est allé voir\n*ton site.*', s: 71 },
   { a: l(2) - 0.05, b: T.retour1, y: 930, t: 'Ton site…\nde *2014.*', s: 92, boite: true },
   { a: l(3) - 0.05, b: l(4) - 0.35, y: 690, t: 'Il a tout *effacé.*', s: 92 },
   { a: l(4) - 0.05, b: T.rembob + 0.02, y: 690, t: 'Et toi, tu ne sauras\njamais qu’il a *existé.*', s: 76 },
-  { a: T.rembob + 0.12, b: T.site2 + 0.05, y: 690, t: 'Même client, même fuite.\n*Un autre site.*', s: 72 },
+  { a: T.rembob + 0.12, b: T.lien2 - 0.06, y: 690, t: 'Même client, même fuite.\n*Un autre site.*', s: 72 },
+  { a: F.plus - 0.05, b: F.plus + 1.85, y: 640, t: 'Cette fois, il voit\nton *travail.*', s: 84, boite: true },
 ];
 const Phrase: React.FC<{ t: number; p: (typeof PHRASES)[0] }> = ({ t, p }) => {
   if (t < p.a || t > p.b + 0.22) return null;
@@ -35,25 +36,25 @@ const Goutte: React.FC<{ t: number; t0: number; x: number; y: number; r: number;
   const u = t - t0, e = 1 + 0.30 * Math.exp(-u * 9) * Math.cos(u * 34), g = lerp(t, fin, fin + 0.25), perles = [[0, 0, 1], [-1.55, -0.5, 0.26], [1.35, 0.95, 0.20], [0.5, -1.6, 0.17], [-1.1, 1.35, 0.14], [1.9, -0.55, 0.12]];
   return <>{perles.map(([a, b, k], i) => {
     const R = r * k * (i ? lerp(u, 0, 0.09, 0.3, 1, out) : e) * (1 - g), q = i ? lerp(u, 0, 0.12, 0, 1, out) : 1, cx = x + a * r * q, cy = y + b * r * q, w = R * (i % 2 ? 1.06 : 1), h = R * (i % 2 ? 0.94 : 1.04);
-    return <div key={i} style={{ position: 'absolute', left: cx - w, top: cy - h, width: 2 * w, height: 2 * h, borderRadius: '52% 48% 50% 50% / 48% 52% 49% 51%', overflow: 'hidden', filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.55))' }}>
-      {k > 0.2 && <div style={{ position: 'absolute', left: w, top: h, transform: 'scale(-1.5)', transformOrigin: '0 0' }}><div style={{ position: 'absolute', left: -cx, top: -cy, width: L, height: H, filter: 'brightness(1.35)' }}>{rendu()}</div></div>}
-      <div style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', background: 'radial-gradient(circle at 50% 108%, rgba(190,215,255,.8), transparent 50%), radial-gradient(circle at 50% 50%, transparent 56%, rgba(0,0,0,.5) 100%)', boxShadow: 'inset 0 0 0 1.5px rgba(205,225,255,.32), inset 0 -10px 18px rgba(170,200,255,.25)' }} /><div style={{ position: 'absolute', left: '22%', top: '15%', width: '27%', height: '17%', borderRadius: '50%', background: 'rgba(255,255,255,.92)', transform: 'rotate(-28deg)', filter: 'blur(1px)' }} />
+    return <div key={i} style={{ position: 'absolute', left: cx - w, top: cy - h, width: 2 * w, height: 2 * h, borderRadius: '52% 48% 50% 50% / 48% 52% 49% 51%', overflow: 'hidden', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.4))' }}>
+      {k > 0.2 && <div style={{ position: 'absolute', left: w, top: h, transform: 'scale(1.22)', transformOrigin: '0 0' }}><div style={{ position: 'absolute', left: -cx, top: -cy, width: L, height: H, filter: 'brightness(1.35)' }}>{rendu()}</div></div>}
+      <div style={{ position: 'absolute', inset: 0, borderRadius: 'inherit', background: 'radial-gradient(circle at 50% 108%, rgba(190,215,255,.42), transparent 46%), radial-gradient(circle at 50% 50%, transparent 70%, rgba(0,0,0,.34) 100%)', boxShadow: 'inset 0 0 0 1.5px rgba(205,225,255,.32), inset 0 -10px 18px rgba(170,200,255,.25)' }} /><div style={{ position: 'absolute', left: '20%', top: '13%', width: '17%', height: '9%', borderRadius: '50%', background: 'rgba(255,255,255,.8)', transform: 'rotate(-28deg)', filter: 'blur(1px)' }} />
     </div>;
   })}</>;
 };
 
 export const GOUTTES = [1.35, 2.75, 4.35, 5.95, 7.5, 9.0, 10.6, 12.0]; // dans la casserole, avant le bon site
 const Fond: React.FC<{ t: number }> = ({ t }) => <AbsoluteFill><Img src={staticFile('fond.jpg')} style={{ width: 1080, height: 1920 }} />
-  {GOUTTES.map((g) => { const c = lerp(t, g - 0.3, g, 0, 1, (x) => x * x), o = lerp(t, g, g + 0.8); return <React.Fragment key={g}>{t > g - 0.3 && t < g && <div style={{ position: 'absolute', left: 640, top: -140 + 380 * c, width: 13, height: 60, borderRadius: 9, background: 'rgba(215,230,255,.75)', filter: 'blur(6px)' }} />}{o > 0 && o < 1 && [0, 0.2].map((d) => { const q = Math.max(0, (o - d) / (1 - d)); return <div key={d} style={{ position: 'absolute', left: 646 - 128 * q, top: 246 - 78 * q, width: 256 * q, height: 156 * q, borderRadius: '50%', border: `${9 - 5 * q}px solid rgba(190,215,255,${0.95 * (1 - q)})`, filter: 'blur(4px)' }} />; })}</React.Fragment>; })}</AbsoluteFill>;
+  {GOUTTES.map((g) => { const c = lerp(t, g - 0.3, g, 0, 1, (x) => x * x), o = lerp(t, g, g + 0.8); return <React.Fragment key={g}>{t > g - 0.3 && t < g && <div style={{ position: 'absolute', left: 640, top: -140 + 380 * c, width: 13, height: 60, borderRadius: 9, background: 'rgba(215,230,255,.75)', filter: 'blur(6px)' }} />}{o > 0 && o < 1 && [0, 0.2].map((d) => { const q = Math.max(0, (o - d) / (1 - d)); return <div key={d} style={{ position: 'absolute', left: 646 - 128 * q, top: 246 - 78 * q, width: 256 * q, height: 156 * q, borderRadius: '50%', border: `${9 - 5 * q}px solid rgba(240,248,255,${0.95 * (1 - q)})`, boxShadow: `inset 0 0 0 7px rgba(12,42,72,${0.5 * (1 - q)}), 0 0 0 5px rgba(12,42,72,${0.4 * (1 - q)})`, filter: 'blur(4px)' }} />; })}</React.Fragment>; })}</AbsoluteFill>;
 
 /** Quatre autres métiers : les sites montent comme des messages, chacun reçoit le sien. */
-const SITES = [['restaurant', 79, 'Une table pour quatre, ce soir ?', 8], ['altana', 89, 'Il vous reste une chambre face aux Drus ?', 0], ['lagrive', 149, 'Vous pouvez reprendre ma portière lundi ?', 24], ['piscine', 89, 'On voudrait se baigner en mai. C’est jouable ?', 0]] as const;
+const SITES = [['restaurant', 79, 'Une table pour quatre, ce soir ?', 8, 1170], ['altana', 89, 'Il vous reste une chambre face aux Drus ?', 0, 975], ['lagrive', 300, 'Vous pouvez reprendre ma portière lundi ?', 186, 1170], ['piscine', 89, 'On voudrait se baigner en mai. C’est jouable ?', 0, 1170]] as const;
 export const PAS = (T.fin - T.montage) / 4;
-const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, max, msg, d], i) => {
+const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, max, msg, d, haut], i) => {
   const a = T.montage + i * PAS, e = i ? lerp(t, a - 0.16, a + 0.22, 1, 0, inOut) : 0, s = i < 3 ? lerp(t, a + PAS - 0.16, a + PAS + 0.22, 0, 1, inOut) : 0, m = lerp(t, a + 0.42, a + 0.74, 0, 1, out);
   if (t < a - 0.17 || t > a + PAS + 0.23) return null;
   return <div key={nom} style={{ position: 'absolute', inset: 0, transform: `translateY(${(e - s) * 1960}px)` }}><div style={{ position: 'absolute', inset: 0, borderRadius: 90 * Math.max(Math.min(1, e * 8), Math.min(1, s * 8)), overflow: 'hidden' }}><Img src={seq(nom, d + (t - a + 0.1) * 60 * (i === 2 ? 1 : 0.98), max)} style={{ width: 1080, height: 1920 }} /></div>
-    <div style={{ position: 'absolute', right: 176, top: 1170, transform: `translateY(${(1 - m) * 260}px) scale(${0.9 + 0.1 * m})`, transformOrigin: '100% 100%', opacity: Math.min(1, m * 3), filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.4))' }}><Bulle style={{ fontSize: 56, lineHeight: 1.18, maxWidth: 730, padding: '30px 44px 34px', borderRadius: 58, borderBottomRightRadius: 16 }}>{msg}</Bulle></div></div>;
+    <div style={{ position: 'absolute', right: 176, top: haut, transform: `translateY(${(1 - m) * 260}px) scale(${0.9 + 0.1 * m})`, transformOrigin: '100% 100%', opacity: Math.min(1, m * 3), filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.4))' }}><Bulle style={{ fontSize: 56, lineHeight: 1.18, maxWidth: 730, padding: '30px 44px 34px', borderRadius: 58, borderBottomRightRadius: 16 }}>{msg}</Bulle></div></div>;
 })}</>;
 
 export const Film: React.FC = () => {

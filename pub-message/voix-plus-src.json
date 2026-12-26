@@ -1,0 +1,18 @@
+{
+ "nom": "arza-message",
+ "sortie": "voix-plus",
+ "vitesse": {
+  "A": 1.0,
+  "B": 1.04
+ },
+ "pause": 0.2,
+ "debut": 0.1,
+ "fin": 0.3,
+ "lignes": [
+  [
+   "B",
+   "Cette fois, il voit ton travail.",
+   0.2
+  ]
+ ]
+}

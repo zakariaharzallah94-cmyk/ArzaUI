@@ -36,6 +36,6 @@ P_ = (T['fin'] - T['montage']) / 4; met = [assiette(), k('foley-fabric-slide', .
 for i, m in enumerate(met): a = T['montage'] + i * P_; pose(souffle(.45, 300, 1700, .55), a - .2, .34, (-1) ** i * .2); pose(m, a + .12, .40, .1, .4); pose(k('foley-card-touch', 1.2), a + .42, .55); pose(note((74, 76, 79, 81)[i], .6), a + .44, .13, 0, .4)
 pose(souffle(.5, 1500, 300, .45), T['fin'] - .1, .34); pose(k('foley-card-touch', 1.0), T['fin'] + .16, .7); pose(coup(50, .6, .18), T['fin'] + .18, .5); pose(k('foley-paper-slide', .8), T['fin'] + .8, .22); pose(k('foley-card-touch', 1.25), F['bio'], .45); pose(note(83, .6), F['bio'] + .02, .10, 0, .4)
 # la voix devant, le reste s'efface un peu quand elle parle
-v = np.zeros(N); n = min(N, len(vx)); v[:n] = vx[:n]; e = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, 'same')); d = 1 - .42 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(7200) / 7200, 'same'); sec *= d[:, None]; mouille *= d[:, None]
+v = np.zeros(N); n = min(N, len(vx)); v[:n] = vx[:n]; vp, ps = sf.read('public/voix-plus.wav', always_2d=True); vp = resample_poly(vp.mean(1), SR, ps); ip = int((F['plus'] - json.load(open('src/voix-plus.json'))['lignes'][0]['a'] / 60) * SR); v[ip:ip + len(vp)] += vp; e = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, 'same')); d = 1 - .42 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(7200) / 7200, 'same'); sec *= d[:, None]; mouille *= d[:, None]
 v *= .16 / (np.sqrt((v[np.abs(v) > .01] ** 2).mean()) + 1e-9); sec += v[:, None]
 exec(fin)
