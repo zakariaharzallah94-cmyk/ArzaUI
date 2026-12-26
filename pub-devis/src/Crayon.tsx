@@ -23,8 +23,9 @@ const Etiquette: React.FC<{ f: number; a: number; b: number; t: string; y: numbe
 const Perte: React.FC<{ f: number; k: number }> = ({ f, k }) => {
   const at = Math.round(G.ecrit[k + 1][1] * 60) + 4; if (f < at || f >= P.app) return null;
   const n = Math.min(R.prix.length - 1, f / 2), i = Math.floor(n), u = n - i, p = (c: number) => { const q = R.prix[i][k * 2 + 1], w = R.prix[Math.min(i + 1, R.prix.length - 1)][k * 2 + 1]; return q[c] * (1 - u) + w[c] * u; }, e = lerp(f, at, at + 16, 0, 1);
+  const vit = Math.abs(R.prix[Math.min(i + 1, R.prix.length - 1)][3][1] - R.prix[i][3][1]), vis = 1 - Math.min(1, Math.max(0, (vit - 25) / 45));
   const g = R.prix[i][k * 2], d = R.prix[i][k * 2 + 1], ech = Math.hypot(d[0] - g[0], d[1] - g[1]) / 545, ang = (Math.atan2(d[1] - g[1], d[0] - g[0]) * 180) / Math.PI;
-  return <div style={{ position: 'absolute', right: 1080 - g[0] + 6 * ech, top: p(1) - 46 * ech - (d[1] - g[1]), font: `400 ${86 * ech}px/1 Crayon`, color: '#c8322a', whiteSpace: 'nowrap', transform: `rotate(${ang - 5}deg)`, transformOrigin: '100% 50%', clipPath: `inset(-20% ${100 - e * 100}% -20% 0)`, mixBlendMode: 'multiply' }}>−200 €</div>;
+  return <div style={{ position: 'absolute', right: 1080 - g[0] + 6 * ech, top: p(1) - 46 * ech - (d[1] - g[1]), font: `400 ${86 * ech}px/1 Crayon`, color: '#c8322a', whiteSpace: 'nowrap', transform: `rotate(${ang - 5}deg)`, transformOrigin: '100% 50%', clipPath: `inset(-20% ${100 - e * 100}% -20% 0)`, mixBlendMode: 'multiply', opacity: vis }}>−200 €</div>;
 };
 
 // ---------- L'appli sur le vrai téléphone ----------
