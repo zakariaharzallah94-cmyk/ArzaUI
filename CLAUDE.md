@@ -185,6 +185,10 @@
   `outils/voix.py` (DeepFilterNet, niveau par phrase, ×1,1) → `son.py` → `bash rendre.sh` (~4 min). Vidéo du client et clips jamais dans git. Reprendre pour un autre restaurant : tout est dans `src/contenu.ts`.
 - Ne rien inventer (prix, nom de plat, « halal », avis). Couleurs prises dans le lieu. Pas de musique : conseiller un son TikTok tendance à faible volume.
 
+## Pubs « quelqu'un écrit » (25-26/12, « un moment où le personnage écrit… l'emmener jusqu'à la fin ») — `pub-devis/` (PubCrayon), `pub-message/`
+- Aplomb « Le prix rayé » (45 s, envoyée le 26/12, 8/10) : un carreleur baisse son prix tout seul au crayon. ARZA « Le message effacé » : un client écrit, voit le vieux site, efface tout. Méthode : skill `pub-produit`.
+- **Aplomb ne connaît que le taux horaire et le déplacement** : les prix au m² sont des estimations du marché. Ne jamais dire « tes prix » dans une pub.
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre

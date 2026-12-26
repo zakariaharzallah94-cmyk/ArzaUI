@@ -48,3 +48,4 @@
   **Ne plus jamais dire « tes prix » ou « tes vrais prix » dans une pub Aplomb** tant que l'appli n'a pas de liste de prix de l'artisan. Relire `lib/types.ts` et la FAQ de `app/page.tsx` avant d'écrire une promesse.
 - Zone libre TikTok : textes entre x 100 et 920, y 170 et 1480. Dernière scène : quelque chose doit encore se passer (ici, il réécrit son prix en entier), et couper dans la seconde qui suit la dernière phrase.
 - Mouvement de caméra rapide : vraies images calculées (`rendu-crayon.py milieux`) puis flou en cloche et léger flou général, jamais RIFE seul (texte dédoublé).
+- Livrée le 26/12, 45,5 s. 3e avis : 8/10 ; corrigés ensuite sans nouvelle note : devis entier à l'écran, formulaire qui ne se remplit plus seul, dernière réplique plus posée. Reste : l'écouter sur un vrai téléphone.
