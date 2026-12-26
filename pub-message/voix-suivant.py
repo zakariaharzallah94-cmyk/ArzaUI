@@ -9,7 +9,8 @@ BLOCS = [
  ('B1', 'C', '(surprised, annoyed, talking to herself, fast)', "C'est quoi, ce site ? Deux mille quatorze ? Non, allez, suivant !"),
  ('B2', 'B', '(punchy, dry, fast)', 'Trois secondes. Cliente perdue. Même cliente, nouveau site.'),
  ('B3', 'C', '(impressed, delighted)', "Ah ouais, c'est propre ! OK, je lui écris."),
- ('B4', 'B', '(very energetic, fast, enthusiastic)', 'Resto, hôtel, garage, piscine, boutique : mille euros, tout compris. Écris-moi « site ».')]
+ ('B4', 'B', '(very energetic, fast, enthusiastic)', 'Resto, hôtel, garage, piscine, boutique : mille euros, tout compris. Écris-moi « site ».'),
+ ('B5', 'B', '(very energetic, punchy, smiling)', 'Resto, garage, boutique : pareil. Mille euros, tout compris. Écris-moi « site », avant la prochaine cliente !')]
 m = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False); sr = m.tts_model.sample_rate; o = WhisperModel('small', compute_type='int8')
 REF = {'B': '/home/user/voix/ref.wav', 'C': FEMME}; norme = lambda t: ' '.join(re.findall(r'[a-zà-ÿœ0-9]+', t.lower().replace('2014', 'deux mille quatorze').replace('1000', 'mille').replace('1 000', 'mille').replace('€', ' euros').replace('3 s', 'trois s').replace('okay', 'ok')))
 for nom, q, ton, texte in BLOCS:
