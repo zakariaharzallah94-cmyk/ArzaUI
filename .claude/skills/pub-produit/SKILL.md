@@ -59,3 +59,4 @@ Exemple complet : `references/organiseur-auto.md`.
 - Mains : maillage « generic-hand » des WebXR Input Profiles (MIT, à créditer), poses calculées par moindres carrés (`scene3d/pouces.py`, `main-crayon.py`). Rendre **les mains seules sur fond transparent** (WebP) et poser l'écran
   dessous dans Remotion : on peut changer tout le contenu de l'écran sans refaire la 3D.
 - Texte à l'écran = exactement ce que dit la voix ou ce que montre l'appli ; garder libres la droite et le bas (boutons et légende TikTok).
+- Après tout long rendu 3D : `python3 tools/images-noires.py <dossier>`. Le 26/12, 31 images de mains toutes noires (0,8 à 1,8 s, en pleine accroche) sur 471, sans aucune erreur affichée par Blender ; la luminance d'ensemble ne les montrait pas.
