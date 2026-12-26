@@ -58,3 +58,5 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Ce que la note ne voit pas et qui compte : `robots.txt` (« /app » bloque aussi « /apple-icon.png » : écrire `/app$` et `/app/`), plan du site, données structurées (métier, adresse, horaires ou offres, questions), titre qui dit le métier et la ville.
 - Une note de 100 en référencement veut dire « rien ne bloque Google », pas « premier sur Google » : ne jamais le promettre à un client. Argument de vente honnête : « votre site passe le contrôle de Google à 100/100 ».
 - Plugin de la vidéo : AgriciDaniel/claude-seo (MIT, 30 skills et 20 agents), pas installé : trop gourmand en tokens, et nos skills `seo` et l'agent `seo-specialist` couvrent le besoin.
+- **Être trouvé sans payer (vidéo TikTok envoyée le 26/12, avis de son auteur)** : d'abord la fiche Google Business complète et à jour, puis les vrais avis clients et des posts sur la fiche avec la ville ;
+  articles LinkedIn et réponses utiles sur Reddit en plus ; forums et Medium en dernier. À proposer avec chaque site d'artisan. Jamais d'avis achetés, jamais de promesse de première place.
