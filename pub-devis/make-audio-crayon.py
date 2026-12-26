@@ -37,9 +37,9 @@ pose(souffle(.55, 260, 2200, .5), app - .16, .34); pose(k('foley-wood-touch', .9
 pose(note(84, .25), fini, .09); pose(note(79, .35), fini + .1, .09)
 pose(k('foley-paper-slide', .9), doc, .55); pose(souffle(.5, 400, 2400, .5), doc, .22)
 for i in range(5): pose(k('keyboard-letter-medium', 1.1 + .05 * i), doc + (26 + i * 8) / 60, .32, .1 * i - .2)
-pose(k('foley-card-touch', 1.1), doc + 74 / 60, .5); pose(b('3233', 2.62, .5, 1.1, .06), tot + 24 / 60, .55); pose(note(81, .7), tot + 48 / 60, .12, 0, .4)
+pose(k('foley-card-touch', 1.1), doc + 74 / 60, .5); pose(b('3233', 2.62, .5, 1.1, .06), tot + 18 / 60, .55); pose(note(81, .7), tot + 40 / 60, .12, 0, .4)
 # la fin : le crayon se repose, la réponse, la marque
-pose(souffle(.5, 1600, 280, .45), prix - .2, .3); pose(k('foley-wood-touch', 1.), prix + .1, .4); pose(vibre(.26), z(11) + 8 / 60, .24, 0, .2); pose(note(88, .7), z(11) + 9 / 60, .13, 0, .4)
+pose(souffle(.5, 1600, 280, .45), prix - .2, .3); fe = G['ecrit'][0][1]; ecrit([x for x in G['gestes'] if x['fort'] == 0 and 0 <= x['t'] < fe], prix); pose(k('foley-fabric-slide', .9), prix + fe + .3, .28, .3); pose(vibre(.26), z(11) + 8 / 60, .24, 0, .2); pose(note(88, .7), z(11) + 9 / 60, .13, 0, .4)
 pose(k('foley-card-touch', 1.), carton - 6 / 60, .5); pose(coup(50, .6, .18), carton - 6 / 60, .35); pose(k('foley-card-touch', 1.2), carton + 8 / 60, .38)
 v = np.zeros(N); n = min(N, len(vx)); v[:n] = vx[:n]; e = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, 'same')); d = 1 - .40 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(7200) / 7200, 'same'); sec *= d[:, None]; mouille *= d[:, None]
 v *= .16 / (np.sqrt((v[np.abs(v) > .01] ** 2).mean()) + 1e-9); sec += v[:, None]

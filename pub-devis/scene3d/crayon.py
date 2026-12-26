@@ -128,9 +128,9 @@ def V1(t):
     dist = .215 + .070 * lis(1.5, G['ecrit'][3][0], t) + (.035 - .03 * lis(R0 + 1.2, duree + .4, t)) * ret - .012 * lis(0, 1.5, t); z = lis(v + .6, R0, t); camera(-.0125 * (1 - ret) - .006 * ret + (.026 - .004 * z) * q, (y - .003) * (1 - q) + (.222 - .003 * z) * q, dist * (1 - q) + (.258 - .045 * z) * q, gauche=33 - 29 * q - 20 * ret, bas=15 + 5 * q, rol=9 - 7 * q - 3 * ret, net=(0, y + .006, 0) if q < .02 else None)
 
 
-def V2(t):  # un seul prix ; la main se retire
-    pa.node_tree.nodes['rature'].outputs[0].default_value = 0; e = G['ecrit'][0][1]; T_ = e - .25 + t; temps(min(T_, e + .1)); k = min(int(T_ * 60), int(e * 60) - 1); q = lis(.45, 1.9, t); p = MINE[k] + np.array([.13, -.15, .035]) * q + np.array([0, 0, .006]) * lis(.28, .5, t); s = DOUX[k] + np.array([.13, -.15, .035]) * q; main_a(p, s); EM.default_value = 0
-    camera(-.0125, LIG[0] - .003, .225 - .022 * lis(0, duree, t), net=(0, LIG[0] + .006, 0))
+def V2(t):  # il réécrit le prix en entier, sans le rayer, puis la main se retire
+    pa.node_tree.nodes['rature'].outputs[0].default_value = 0; e = G['ecrit'][0][1]; temps(min(t, e + .1)); k = min(int(t * 60), int(e * 60) - 1); q = lis(e + .25, e + 1.7, t); p = MINE[k] + np.array([.13, -.15, .035]) * q + np.array([0, 0, .006]) * lis(e + .05, e + .27, t); s = DOUX[k] + np.array([.13, -.15, .035]) * q; main_a(p, s); EM.default_value = 0
+    camera(-.0125, LIG[0] - .003, .236 - .010 * lis(0, duree, t), net=(0, LIG[0] + .006, 0))
 
 
 def V3(t):  # le téléphone posé à côté du bloc, écran éteint : l'écran de l'app est posé au montage

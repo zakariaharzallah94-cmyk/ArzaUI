@@ -2,7 +2,7 @@
 # python3 scene3d/rendu-crayon.py plans | rendre [V1 …] | milieux | video [V1 …] ; milieux = vraies images intermédiaires quand la caméra va vite (RIFE y fait des fantômes)
 import json, math, os, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = '/home/user/pub3d/crayon/seq'; IPS = 15
-D = json.load(open(f'{R}/src/crayon.json')); L = D['lignes']; app, prix, carton = L[8]['a'] - 14, L[11]['a'] - 22, L[12]['a'] - 14
+D = json.load(open(f'{R}/src/crayon.json')); L = D['lignes']; app, prix, carton = L[8]['a'] - 14, L[11]['a'] - 66, L[12]['a'] - 14
 bornes = [('V1', 0, app), ('V2', prix, carton)]; json.dump(dict(app=app, prix=prix, carton=carton), open(f'{R}/src/plans-crayon.json', 'w'))
 mode, choix = sys.argv[1], sys.argv[2:]
 rep = json.load(open(f'{R}/src/crayon-reperes.json'))['prix']; der = len(rep) - 1  # position à l'écran d'un prix, 30 fois par seconde
@@ -26,7 +26,9 @@ for n, a, b in bornes:
         def o(i, num=[0]):
             dx, dy = vit(num[0]) if n == 'V1' else (0, 0); num[0] += 1; dx, dy = dx * w / 1080 * .55, dy * h / 1920 * .55; m_ = math.hypot(dx, dy)
             if m_ > 6:  # flou de mouvement de la caméra
-                c = int(m_ // 2 + 2); K = np.zeros((2 * c + 1,) * 2, np.float32); cv2.line(K, (round(c - dx / 2), round(c - dy / 2)), (round(c + dx / 2), round(c + dy / 2)), 1, 1, cv2.LINE_AA); i = cv2.filter2D(i, -1, K / K.sum(), borderType=cv2.BORDER_REPLICATE)
+                c = int(m_ * .85 + 3); K = np.zeros((2 * c + 1,) * 2, np.float32)  # flou en cloche : pas de texte dédoublé
+                for a_ in np.linspace(-1, 1, 401): X_, Y_ = c + a_ * dx * .8, c + a_ * dy * .8; xi, yi = int(X_), int(Y_); fx, fy = X_ - xi, Y_ - yi; p_ = (1 + math.cos(math.pi * a_)) / 2; K[yi, xi] += p_ * (1 - fx) * (1 - fy); K[yi, xi + 1] += p_ * fx * (1 - fy); K[yi + 1, xi] += p_ * (1 - fx) * fy; K[yi + 1, xi + 1] += p_ * fx * fy
+                i = cv2.filter2D(i, -1, K / K.sum(), borderType=cv2.BORDER_REPLICATE)
             p.stdin.write((np.clip(i, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
         for k in range(nb - 1): y = lis(k + 1); o(x); m = f'{S}/{n}_{k:04d}m.jpg'; os.path.exists(m) or cv2.imwrite(m, np.clip(rife.entre(x, y, .5), 0, 1) * 255, [cv2.IMWRITE_JPEG_QUALITY, 96]); o(cv2.imread(m).astype(np.float32) / 255); x = y
         o(x); p.stdin.close(); p.wait(); print(n, 'ok', flush=True)

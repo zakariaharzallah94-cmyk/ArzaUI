@@ -38,7 +38,7 @@ const RANGS = [[1058, 1122], [1163, 1227], [1268, 1332], [1375, 1437], [1478, 15
 const Appli: React.FC = () => {
   const f = useCurrentFrame() + P.app, dic = s(9), touche = dic - 12, fini = z(9) + 8, calc = fini + 10, doc = s(10) - 26, cinq = [0, 0.16, 0.34, 0.55, 0.76, 0.97].map((u) => dic + u * (z(9) - dic));
   const n = cinq.filter((c) => f >= c).length - 1, ecran = f < touche ? 'vide' : f < fini ? `ecoute${Math.max(0, n)}` : 'devis', appui = f >= touche && f < touche + 9, o = lerp(f, touche, touche + 30, 0, 1);
-  const zoom = 1.0 + 0.12 * lerp(f, P.app, dic, 0, 1, E.inOut) + 0.05 * lerp(f, dic, fini, 0, 1, E.lin), monte = lerp(f, doc, doc + 34, 0, 1), tot = s(10) + 40, vers = lerp(f, tot - 6, tot + 34, 0, 1, E.inOut), rond = lerp(f, tot + 24, tot + 52, 0, 1, E.inOut);
+  const zoom = 1.0 + 0.12 * lerp(f, P.app, dic, 0, 1, E.inOut) + 0.05 * lerp(f, dic, fini, 0, 1, E.lin), monte = lerp(f, doc, doc + 34, 0, 1), tot = s(10) + 40, vers = lerp(f, tot - 6, tot + 34, 0, 1, E.inOut), rond = lerp(f, tot + 18, tot + 42, 0, 1, E.inOut);
   return <AbsoluteFill style={{ background: '#8d857b', overflow: 'hidden' }}>
     <AbsoluteFill style={{ transform: `scale(${zoom}) translateY(${60 * lerp(f, P.app, dic, 0, 1, E.inOut)}px)`, transformOrigin: '540px 620px', filter: `blur(${monte * 7}px) brightness(${1 - monte * 0.28})` }}>
       <Img src={staticFile('crayon/telephone.jpg')} style={{ width: 1080, height: 1920 }} />
@@ -53,12 +53,12 @@ const Appli: React.FC = () => {
     {f >= doc && <div style={{ position: 'absolute', left: 90, top: 215 + (1 - monte) * 900 - vers * 250, width: DW, height: 1420, transformOrigin: `${DW * 0.74}px 830px`, transform: `perspective(1800px) rotateX(${(1 - monte) * 38}deg) rotateZ(${-1.2 + monte * 0.4}deg) scale(${0.42 + 0.58 * monte + 0.42 * vers})`, opacity: lerp(f, doc, doc + 6, 0, 1), borderRadius: 8, overflow: 'hidden', background: '#fff', boxShadow: '0 60px 110px rgba(20,14,8,.45), 0 8px 24px rgba(20,14,8,.25)' }}>
       <Img src={app('document')} style={{ width: DW, display: 'block' }} />
       {RANGS.map(([a, b], i) => { const at = doc + 26 + i * 8, p = lerp(f, at, at + 14, 0, 1); return <div key={i} style={{ position: 'absolute', left: 60 + p * (DW - 100), right: 0, top: a * DQ, height: (b - a) * DQ, background: '#fff' }} />; })}
-      <div style={{ position: 'absolute', left: 400, right: 0, top: 1600 * DQ, height: 440 * DQ, background: '#fff', opacity: f < doc + 74 ? 1 : 0 }} /><div style={{ position: 'absolute', left: 950 * DQ, width: 800 * DQ, top: 2262 * DQ, height: 580 * DQ, background: '#fff' }} />
+      <div style={{ position: 'absolute', left: 400, right: 0, top: 1600 * DQ, height: 440 * DQ, background: '#fff', opacity: f < doc + 74 ? 1 : 0 }} /><div style={{ position: 'absolute', left: 100 * DQ, width: 480 * DQ, top: 300 * DQ, height: 162 * DQ, background: '#fff' }} /><div style={{ position: 'absolute', left: 950 * DQ, width: 800 * DQ, top: 2262 * DQ, height: 580 * DQ, background: '#fff' }} />
       <svg width={DW} height={1420} style={{ position: 'absolute', left: 0, top: 0 }}><path d="M662 912c-10-24 52-36 108-34s98 16 92 34-70 27-128 24-94-20-78-40 82-26 150-18" fill="none" stroke="#e0a512" strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - rond} style={{ opacity: rond > 0 ? 1 : 0 }} /></svg>
     </div>}
-    <Etiquette f={f} a={s(8) - 4} b={s(9) - 26} t={'Dans Aplomb, tes prix\nsont *déjà réglés.*'} y={1420} taille={66} />
-    <Etiquette f={f} a={dic} b={fini + 4} t={'« Carrelage de la cuisine,\n18 m², 60 × 60, avec les plinthes. »'} y={1420} taille={54} />
-    <Etiquette f={f} a={s(10) - 4} b={P.prix - 6} t={'Le devis sort\navec *tes vrais prix.*'} y={1440} taille={66} />
+    <Etiquette f={f} a={s(8) - 4} b={s(9) - 26} t={'Dans Aplomb, tes prix\nsont *déjà réglés.*'} y={1290} taille={66} />
+    <Etiquette f={f} a={dic} b={fini + 4} t={'« Dépose de l’ancien carrelage,\nragréage, 18 m² en 60 × 60,\net les plinthes. »'} y={1240} taille={54} />
+    <Etiquette f={f} a={s(10) - 4} b={P.prix - 6} t={'Le devis sort\navec *tes vrais prix.*'} y={1290} taille={66} />
   </AbsoluteFill>;
 };
 
@@ -66,12 +66,12 @@ const Appli: React.FC = () => {
 const Fin: React.FC = () => {
   const f = useCurrentFrame() + P.prix, m = lerp(f, z(11) + 8, z(11) + 30, 0, 1) * (1 - lerp(f, P.carton + 200, P.carton + 214, 0, 1, E.in)), c = (d: number) => lerp(f, P.carton - 14 + d, P.carton + 10 + d, 0, 1);
   return <AbsoluteFill style={{ background: '#d8d2c8' }}>
-    <AbsoluteFill style={{ transform: `scale(${1 + 0.05 * lerp(f, P.carton, D.duree, 0, 1, E.lin)})`, transformOrigin: '430px 900px' }}><OffthreadVideo muted src={staticFile('crayon/V2.mp4')} style={{ width: 1080, height: 1920 }} /></AbsoluteFill>
+    <AbsoluteFill style={{ transform: `scale(${1 + 0.06 * lerp(f, P.carton - 20, D.duree, 0, 1, E.inOut)})`, transformOrigin: '430px 900px' }}><OffthreadVideo muted src={staticFile('crayon/V2.mp4')} style={{ width: 1080, height: 1920 }} /></AbsoluteFill>
     <Etiquette f={f} a={s(11) + 34} b={z(11) + 40} t={'« Là, je touche *plus à rien.* »'} y={1230} taille={62} />
     {m > 0 && <div style={{ position: 'absolute', left: 60, right: 60, top: 150, transform: `translateY(${(m - 1) * 340}px)`, background: 'rgba(250,250,248,.97)', borderRadius: 44, padding: '30px 38px 34px', display: 'flex', gap: 28, alignItems: 'center', boxShadow: '0 30px 70px rgba(30,20,10,.35)' }}><div style={{ width: 96, height: 96, borderRadius: 60, background: '#f0c48a', color: '#fff', font: '700 50px/96px Outfit', textAlign: 'center' }}>P</div><div style={{ fontFamily: 'Outfit', color: '#16211d' }}><div style={{ fontSize: 34, fontWeight: 700 }}>Mme Perrin</div><div style={{ fontSize: 46, fontWeight: 400, lineHeight: 1.18 }}>Devis reçu. Parfait, on y va !</div></div></div>}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1120, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'Outfit', color: V }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 26, opacity: c(0), transform: `translateY(${(1 - c(0)) * 40}px)` }}><Logo t={112} /><span style={{ fontSize: 132, fontWeight: 800, letterSpacing: -6, lineHeight: 1 }}>Aplomb</span></div>
-      <div style={{ opacity: c(12), transform: `translateY(${(1 - c(12)) * 40}px)`, marginTop: 26, background: V, color: '#fff', borderRadius: 14, padding: '10px 28px 18px', fontSize: 58, fontWeight: 800, letterSpacing: -1.4 }}><span style={{ color: J }}>14 jours gratuits,</span> sans carte bancaire</div>
+      <div style={{ opacity: c(12), transform: `translateY(${(1 - c(12)) * 40}px)`, marginTop: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#fff', fontSize: 62, fontWeight: 800, letterSpacing: -1.4, lineHeight: 1.12 }}>{['14 jours gratuits,', 'sans carte bancaire'].map((x, i) => <span key={x} style={{ background: V, color: i ? '#fff' : J, borderRadius: 12, padding: '6px 24px 13px', marginTop: i ? -3 : 0 }}>{x}</span>)}</div>
       <div style={{ opacity: c(24), marginTop: 18, fontSize: 44, fontWeight: 700 }}>aplombdevis.vercel.app</div>
     </div>
   </AbsoluteFill>;
@@ -84,10 +84,10 @@ export const PubCrayon: React.FC = () => {
     {f < P.app && <><OffthreadVideo muted src={staticFile('crayon/V1.mp4')} style={{ width: 1080, height: 1920 }} />{[0, 1, 2].map((k) => <Perte key={k} f={f} k={k} />)}</>}
     <Etiquette f={f} a={-20} b={186} t={'Regarde-le perdre *600 €*\navec un crayon.'} y={186} taille={78} hook />
     <Etiquette f={f} a={s(1)} b={z(1) + 22} t={'« Elle va trouver ça *cher.* »'} y={1395} />
-    <Etiquette f={f} a={s(3)} b={z(3) + 22} t={'« Et si elle a déjà\nun *autre devis* ? »'} y={1370} />
+    <Etiquette f={f} a={s(3)} b={z(3) + 22} t={'« Et si elle a déjà\nun *autre devis* ? »'} y={1310} />
     <Etiquette f={f} a={s(5) + 62} b={z(5) + 24} t={'« Comme ça, *c’est sûr.* »'} y={1395} />
-    <Etiquette f={f} a={s(6)} b={z(6) + 16} t={'« *2 000 €* ?\nMais quel idiot… »'} y={176} taille={68} />
-    <Etiquette f={f} a={s(7) - 2} b={P.app - 1} t={'Elle n’avait encore *rien dit.*\nT’as négocié tout seul.'} y={1450} taille={66} />
+    <Etiquette f={f} a={s(6)} b={z(6) + 16} t={'« *2 000 €* ? Mais quel idiot… »'} y={176} taille={56} />
+    <Etiquette f={f} a={s(7) - 2} b={P.app - 1} t={'Elle n’avait encore *rien dit.*\nT’as négocié tout seul.'} y={186} taille={66} />
     {n600 > 0 && <div style={{ position: 'absolute', left: 330, top: 1238, font: '400 184px/1 Crayon', color: '#c8322a', mixBlendMode: 'multiply', transform: 'rotate(-4deg)', clipPath: `inset(-20% ${100 - n600 * 100}% -20% 0)` }}>−600 €</div>}
     <Sequence from={P.app} durationInFrames={P.prix - P.app}><Appli /></Sequence>
     <Sequence from={P.prix}><Fin /></Sequence>
