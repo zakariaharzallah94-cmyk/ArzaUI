@@ -67,3 +67,10 @@ Enregistrement d'écran d'iPhone = HDR, donc sombre : `eq=gamma=1.9` avant de re
 - Ordre qui fait gagner du temps : brouillon complet en 270 px une image sur trois → montage → relecteur sur le brouillon → corrections → images finales (une sur deux, impaires seulement dans les gestes rapides, le reste par `intercale.py`).
 - Réglages Cycles sans carte graphique : 6 échantillons + débruitage, peu de rebonds, données persistantes, pas de diffusion sous la surface (invisible ici, 30 % plus rapide), un seul rendu à la fois.
 - Lettres élastiques (`Ligne`, police à largeur variable Anybody) : entrée en 0,2 s, jamais figées, arrêt net au même instant que la 3D pour le « temps qui s'arrête ».
+
+## Autre référence du même auteur : objet 3D qui tombe du ciel (26/12, 13 s, 29 900 vues et 1 998 j'aime le 26/12)
+- Bande horizontale blanche très fine au milieu d'un écran noir, avec un point au centre → la bande s'ouvre en plein cadre pendant que le point grossit et tourne (0 à 3,5 s) : c'est une voiture, avec un panneau tenu sur le toit.
+  Puis presque immobile 2,5 s, gros plan du personnage, gros plan du panneau (le message, 1,2 s), dessous de la voiture, phare, vue du dessus.
+- Ce qui accroche : on veut savoir ce qu'est le point. Ce qui vend : le message est **un objet de la scène** (le panneau), jamais un texte posé dessus.
+- Texte fixe pendant toute la vidéo (« Il y a plus de limite… » / « Le pire c'est que je vous apprends à faire pareil »), écran d'ordinateur filmé dans une pièce à lumière rouge.
+- À refaire sans marque ni héros connu (la sienne montre une BMW et Spider-Man) : un objet à nous, sous Blender, comme `pub-voiture/`.
