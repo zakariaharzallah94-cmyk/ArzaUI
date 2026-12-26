@@ -53,7 +53,7 @@ const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, max, msg
   const a = T.montage + i * PAS, e = i ? lerp(t, a - 0.16, a + 0.22, 1, 0, inOut) : 0, s = i < 3 ? lerp(t, a + PAS - 0.16, a + PAS + 0.22, 0, 1, inOut) : 0, m = lerp(t, a + 0.42, a + 0.74, 0, 1, out);
   if (t < a - 0.17 || t > a + PAS + 0.23) return null;
   return <div key={nom} style={{ position: 'absolute', inset: 0, transform: `translateY(${(e - s) * 1960}px)` }}><div style={{ position: 'absolute', inset: 0, borderRadius: 90 * Math.max(Math.min(1, e * 8), Math.min(1, s * 8)), overflow: 'hidden' }}><Img src={seq(nom, d + (t - a + 0.1) * 60 * (i === 2 ? 1 : 0.98), max)} style={{ width: 1080, height: 1920 }} /></div>
-    <div style={{ position: 'absolute', right: 60, top: 1190, transform: `translateY(${(1 - m) * 260}px) scale(${0.9 + 0.1 * m})`, transformOrigin: '100% 100%', opacity: Math.min(1, m * 3), filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.4))' }}><Bulle style={{ fontSize: 56, lineHeight: 1.18, maxWidth: 780, padding: '30px 44px 34px', borderRadius: 58, borderBottomRightRadius: 16 }}>{msg}</Bulle></div></div>;
+    <div style={{ position: 'absolute', right: 176, top: 1170, transform: `translateY(${(1 - m) * 260}px) scale(${0.9 + 0.1 * m})`, transformOrigin: '100% 100%', opacity: Math.min(1, m * 3), filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.4))' }}><Bulle style={{ fontSize: 56, lineHeight: 1.18, maxWidth: 730, padding: '30px 44px 34px', borderRadius: 58, borderBottomRightRadius: 16 }}>{msg}</Bulle></div></div>;
 })}</>;
 
 export const Film: React.FC = () => {
