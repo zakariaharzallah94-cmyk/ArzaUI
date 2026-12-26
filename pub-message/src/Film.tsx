@@ -37,31 +37,38 @@ const Fond: React.FC<{ t: number }> = ({ t }) => <AbsoluteFill><Img src={staticF
     if (t < g - 0.3 || t > g + 1.1) return null;
     const c = lerp(t, g - 0.3, g, 0, 1, (x) => x * x), u = t - g;
     return <React.Fragment key={g}>
-      {u < 0 && <div style={{ position: 'absolute', left: CX - 8, top: -120 + (CYE + 66) * c, width: 16, height: 54, borderRadius: '50% 50% 50% 50% / 72% 72% 28% 28%', background: 'linear-gradient(90deg, rgba(120,150,185,.75), rgba(245,250,255,.95) 45%, rgba(150,178,210,.8))', filter: 'blur(2.5px)' }} />}
-      {u >= 0 && [0, 0.17, 0.34].map((d) => { const q = lerp(u, d, d + 0.75, 0, 1, out), o = 1 - lerp(u, d + 0.15, d + 0.75); return u > d && <div key={d} style={{ position: 'absolute', left: CX - 104 * q, top: CYE - 74 * q, width: 208 * q, height: 148 * q, borderRadius: '50%', border: `${8 - 4 * q}px solid rgba(250,253,255,${0.9 * o})`, boxShadow: `inset 0 0 0 6px rgba(40,72,104,${0.42 * o}), 0 0 0 4px rgba(40,72,104,${0.3 * o})`, boxSizing: 'border-box', filter: 'blur(2.5px)' }} />; })}
-      {u >= 0 && u < 0.36 && [[-1, 0.7, 6], [-0.42, 1.25, 9], [0.12, 0.8, 5], [0.55, 1.1, 8], [1.15, 0.55, 5]].map(([a, h, r0]) => { const p = u / 0.36, r = r0 * (1 - 0.5 * p); return <div key={a} style={{ position: 'absolute', left: CX + a * 84 * p - r, top: CYE - h * 260 * p * (1 - p) - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: 'rgba(240,248,255,.92)', filter: 'blur(2px)' }} />; })}
+      {u < 0 && <div style={{ position: 'absolute', left: CX - 8, top: -120 + (CYE + 66) * c, width: 16, height: 54, borderRadius: '50% 50% 50% 50% / 72% 72% 28% 28%', background: 'linear-gradient(90deg, rgba(110,145,180,.5), rgba(222,238,248,.8) 45%, rgba(130,164,198,.55))', filter: 'blur(4px)' }} />}
+      {u >= 0 && [0, 0.17, 0.34].map((d) => { const q = lerp(u, d, d + 0.75, 0, 1, out), o = 1 - lerp(u, d + 0.15, d + 0.75); return u > d && <div key={d} style={{ position: 'absolute', left: CX - 104 * q, top: CYE - 74 * q, width: 208 * q, height: 148 * q, borderRadius: '50%', border: `${6 - 3 * q}px solid rgba(206,230,244,${0.62 * o})`, boxShadow: `inset 0 0 7px 5px rgba(22,58,92,${0.34 * o}), 0 0 7px 4px rgba(22,58,92,${0.28 * o})`, boxSizing: 'border-box', filter: 'blur(3px)' }} />; })}
+      {u >= 0 && u < 0.36 && [[-1, 0.7, 6], [-0.42, 1.25, 9], [0.12, 0.8, 5], [0.55, 1.1, 8], [1.15, 0.55, 5]].map(([a, h, r0]) => { const p = u / 0.36, r = r0 * (1 - 0.5 * p); return <div key={a} style={{ position: 'absolute', left: CX + a * 84 * p - r, top: CYE - h * 260 * p * (1 - p) - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: 'rgba(214,234,246,.75)', filter: 'blur(2.5px)' }} />; })}
     </React.Fragment>;
   })}</AbsoluteFill>;
 
 /** Quatre autres métiers : les sites montent comme des messages, chacun reçoit le sien. */
-const SITES = [['restaurant', 79, 'Une table pour quatre, ce soir ?', 8, 1170], ['altana', 89, 'Il vous reste une chambre face aux Drus ?', 0, 975], ['lagrive', 419, 'Vous pouvez reprendre ma portière lundi ?', 228, 1170], ['piscine', 89, 'On voudrait se baigner en mai. C’est jouable ?', 0, 1170]] as const;
+type Cles = [number, number][]; // [secondes après l'arrivée, image] : un seul titre net à la fois, on passe vite entre deux
+const SITES: [string, string, number, Cles][] = [
+  ['restaurant', 'Une table pour quatre, ce soir ?', 1170, [[-0.17, 4], [0.05, 17], [0.4, 40], [1.6, 79]]],
+  ['altana', 'Il vous reste une chambre face aux Drus ?', 975, [[-0.17, 28], [0.02, 34], [0.36, 74], [1.6, 89]]],
+  ['lagrive', 'Vous pouvez reprendre ma portière lundi ?', 1170, [[-0.17, 224], [1.6, 330]]],
+  ['piscine', 'On voudrait se baigner en mai. C’est jouable ?', 735, [[-0.17, 20], [0.55, 34], [1.0, 54], [1.6, 58]]],
+];
+const image = (c: Cles, u: number) => { const k = Math.max(1, c.findIndex(([x]) => x > u) < 0 ? c.length - 1 : c.findIndex(([x]) => x > u)), [a, p] = c[k - 1], [b, q] = c[k]; return lerp(u, a, b, p, q); };
 export const PAS = (T.fin - T.montage) / 4;
-const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, max, msg, d, haut], i) => {
+const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, msg, haut, c], i) => {
   const a = T.montage + i * PAS, e = i ? lerp(t, a - 0.16, a + 0.22, 1, 0, inOut) : 0, s = i < 3 ? lerp(t, a + PAS - 0.16, a + PAS + 0.22, 0, 1, inOut) : 0, m = lerp(t, a + 0.42, a + 0.74, 0, 1, out);
   if (t < a - 0.17 || t > a + PAS + 0.23) return null;
-  return <div key={nom} style={{ position: 'absolute', inset: 0, transform: `translateY(${(e - s) * 1960}px)` }}><div style={{ position: 'absolute', inset: 0, borderRadius: 90 * Math.max(Math.min(1, e * 8), Math.min(1, s * 8)), overflow: 'hidden' }}><Img src={seq(nom, d + (t - a + 0.1) * 60 * (i === 2 ? 1 : 0.98), max)} style={{ width: 1080, height: 1920 }} /></div>
+  return <div key={nom} style={{ position: 'absolute', inset: 0, transform: `translateY(${(e - s) * 1960}px)` }}><div style={{ position: 'absolute', inset: 0, borderRadius: 90 * Math.max(Math.min(1, e * 8), Math.min(1, s * 8)), overflow: 'hidden' }}><Img src={seq(nom, image(c, t - a), 999)} style={{ width: 1080, height: 1920 }} /></div>
     <div style={{ position: 'absolute', right: 176, top: haut, transform: `translateY(${(1 - m) * 260}px) scale(${0.9 + 0.1 * m})`, transformOrigin: '100% 100%', opacity: Math.min(1, m * 3), filter: 'drop-shadow(0 18px 40px rgba(0,0,0,.4))' }}><Bulle style={{ fontSize: 56, lineHeight: 1.18, maxWidth: 730, padding: '30px 44px 34px', borderRadius: 58, borderBottomRightRadius: 16 }}>{msg}</Bulle></div></div>;
 })}</>;
 
 /** Le site du couvreur : on tient chaque titre lisible, on passe vite entre deux. [début, fin, image, image] */
-const TOIT = [[T.site2 + 0.1, T.site2 + 0.75, 0, 22], [T.site2 + 0.78, T.site2 + 1.12, 22, 66], [T.site2 + 1.12, T.site2 + 2.55, 66, 120], [T.site2 + 2.55, T.site2 + 2.95, 120, 163], [T.site2 + 2.95, T.retour2, 163, 190]];
+const TOIT = [[T.site2 + 0.1, T.site2 + 0.75, 0, 22], [T.site2 + 0.78, T.site2 + 1.1, 22, 82], [T.site2 + 1.1, T.site2 + 2.55, 82, 120], [T.site2 + 2.55, T.site2 + 2.95, 120, 163], [T.site2 + 2.95, T.retour2, 163, 190]];
 export const Film: React.FC = () => {
   const fr = useCurrentFrame(), t = fr / 60, dodo = lerp(t, T.vide + 0.5, T.vide + 1.3, 0, 1, inOut) * (1 - lerp(t, T.rembob, T.rembob + 0.25)), DIVE = T.site2 + 0.78;
   const g1 = lerp(t, T.lien1 + 0.12, T.site1 + 0.2, 0, 1, out) * (1 - lerp(t, T.retour1, T.retour1 + 0.34, 0, 1, out)), g2 = lerp(t, T.lien2 + 0.12, T.site2 + 0.2, 0, 1, out) * (1 - lerp(t, T.retour2, T.retour2 + 0.3, 0, 1, out));
   const plonge = lerp(t, DIVE, DIVE + 0.75, 0, 1, inOut) * (1 - lerp(t, T.retour2 - 0.5, T.retour2 + 0.1, 0, 1, inOut)), zoomFin = lerp(t, T.envoi + 0.5, T.montage + 0.2, 0, 1, inOut) * (t < T.montage + 0.3 ? 1 : 0);
   // caméra : lente avancée vers le champ de texte, retour au départ à la fin (boucle)
   const av = lerp(t, 0, T.lien1, 0, 1) * (1 - lerp(t, T.site1, T.site1 + 0.8, 0, 1, inOut)) + lerp(t, T.eff - 0.2, T.vide, 0, 1, inOut) * (1 - lerp(t, T.rembob, T.rembob + 1, 0, 1, inOut)) * 1.3 + 0.7 * lerp(t, T.retour2, T.envoi + 1.2, 0, 1, inOut) * (t < T.fin - 0.3 ? 1 : 0);
-  const zoom = (1 + 0.055 * av) * (1 + (1080 / L - 1) * plonge), OY = 1180, cy = OY * (1 - plonge) + plonge * 1150, bouge = (a: number, p: number) => a * Math.sin(t * 0.9 + p) * (1 - plonge) * Math.min(1, t * 1.2, (F.duree / 60 - t) * 1.2);
+  const zoom = (1 + 0.055 * av + 0.045 * lerp(t, T.vide + 0.4, T.rembob) * (1 - lerp(t, T.rembob, T.rembob + 0.7, 0, 1, inOut))) * (1 + (1080 / L - 1) * plonge), OY = 1180, cy = OY * (1 - plonge) + plonge * 1150, bouge = (a: number, p: number) => a * Math.sin(t * 0.9 + p) * (1 - plonge) * Math.min(1, t * 1.2, (F.duree / 60 - t) * 1.2);
   const vib = t > T.eff && t < T.vide ? 0.9 * Math.sin(t * 150) : 0, tr = `translate(${bouge(3.2, 0) + vib}px,${bouge(4, 1.6) - plonge * (1150 - 960)}px) rotate(${bouge(0.16, 0.7)}deg) scale(${zoom})`;
   const img = F.table[Math.floor(fr / 2)] ?? -1, blanc = g1 > 0.5 ? 1.22 : 1, lum = (1 - 0.62 * dodo) * blanc, rendu = () => <Conversation t={t} />, dernier = F.table.slice(0, Math.floor(fr / 2) + 1).filter((x) => x >= 0).pop() ?? 0, main0 = img >= 0 ? img : dernier, main = DISPO ? DISPO.reduce((a, b) => (Math.abs(b - main0) < Math.abs(a - main0) ? b : a)) : main0;
   const lf = TOIT.reduce((v, [a, b, c, d]) => (t >= a ? lerp(t, a, b, c, d, inOut) : v), 0), site = <div style={{ position: 'absolute', inset: 0, background: '#1b2833' }}><div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 300, background: '#f4f8fb' }} /><Barre c="#1b2833" /><Img src={seq('lormeau', lf, 190)} style={{ position: 'absolute', left: 0, top: (H - (L * 16) / 9) / 2 * plonge + 84 * (1 - plonge), width: L, height: (L * 16) / 9 }} /></div>;

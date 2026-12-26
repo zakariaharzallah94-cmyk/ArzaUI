@@ -186,7 +186,7 @@
 - Ne rien inventer (prix, nom de plat, « halal », avis). Couleurs prises dans le lieu. Pas de musique : conseiller un son TikTok tendance à faible volume.
 
 ## Pubs « quelqu'un écrit » (25-26/12, « un moment où le personnage écrit… l'emmener jusqu'à la fin ») — `pub-devis/` (PubCrayon), `pub-message/`
-- Aplomb « Le prix rayé » (45 s, envoyée le 26/12, 8/10) : un carreleur baisse son prix tout seul au crayon. ARZA « Le message effacé » : un client écrit, voit le vieux site, efface tout. Méthode : skill `pub-produit`.
+- Aplomb « Le prix rayé » (45 s, envoyée le 26/12, 8/10) : un carreleur baisse son prix tout seul au crayon. ARZA « Le message effacé » (40 s, 26/12, 8/10) : un client écrit, voit le vieux site, efface tout. Méthode : skill `pub-produit`.
 - **Aplomb ne connaît que le taux horaire et le déplacement** : les prix au m² sont des estimations du marché. Ne jamais dire « tes prix » dans une pub.
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
