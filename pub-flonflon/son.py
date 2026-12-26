@@ -122,6 +122,7 @@ if COURT:  # le site dans le téléphone
     pose(b('0230', .3, 1.2, 1., .5, 900, 15000, .1), h(-.35), .6, 0, .1)
     pose(k('click-mouse-firm'), h(ENVOI), 1.1, 0, .1); pose(b('0211', .008, .4, 1., .2), h(ENVOI + .1), 1.7, 0, .35)
     pose(b('0487', .15 - .012, .8, 1., .5), h(RECU + .02), 1.1, 0, .35); pose(k('pop-medium-out'), h(RECU), .5); pose(k('phone-vibrate-hand', 1.1, 0, .2), h(RECU + .03), .5)
+    for i in range(16): pose(k(('foley-paper-touch', 'pop-medium-out')[i % 3 == 2], rng.uniform(1.5, 2.3)), h(RECU + .12 + .72 * (i / 16) ** .8), rng.uniform(.16, .3), rng.uniform(-.7, .7), .1)
 # 9. tout tient dans un téléphone, qui rembobine ; trois demandes trinquent
 O = T['ZOOM']; pose(k('foley-plastic-slide', .6), O + .1, .8); pose(k('foley-plastic-touch', .75), O + .7, 1.); pose(coup(62, .35, .08), O + .7, .7); lettres(18.25, 8, .024, .45); E_ = T['REMONTE']
 pose(b('0566', 3.0, .95, 1., .08, 300, 14000, .12), E_, .8, 0, .05); pose(k('mechanical-latch-light'), E_ + .92, .9); lettres(18.95, 13, .024, .45, .9)

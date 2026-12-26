@@ -50,7 +50,7 @@ const Tel: React.FC<{ u: number }> = ({ u }) => {
         <Plan s={{ borderRadius: 126 * o, overflow: 'hidden' }}><Page u={u} /></Plan>
       </Plan>
       <Message u={u} />
-      <Demande g="vert" txt="60 canettes pour un mariage" y={668 - 1500 * part} e={ressort(u, RECU, 0.52, 19)} z={1.12} />
+      <Demande g="vert" txt="60 canettes pour un mariage" y={668} x={540 + 1150 * part} e={ressort(u, RECU, 0.52, 19)} z={1.12} />
       <Pose x={540} y={158} o={k(u, 0.6, 0.8, 0, 0.92, E.lin) - k(u, fin - 0.2, fin - 0.05, 0, 0.92, E.lin)} s={{ font: '600 38px/44px Fam', color: CREME }}>Flonflon : marque inventée pour la démo</Pose>
     </>
   );

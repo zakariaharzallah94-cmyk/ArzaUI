@@ -21,6 +21,7 @@ import { Sound } from './audio.js';
 import { Hud } from './hud.js';
 import { Game, TOTAL_TIME } from './game.js';
 import { clamp, smoothstep, lerp } from './util.js';
+import { niveau, cadence, regulateur, suivi, essai } from '../../bois-labbe/src/telephone.js'; // réglage automatique commun à nos jeux
 
 /* global __MANIFEST__ */
 const MANIFEST = __MANIFEST__; // [{ path, size }]
@@ -30,6 +31,9 @@ const QUALITY = {
   medium: { pr: 1.15, msaa: 2, shadow: 1024, ocean: 300, rain: 5500, bloom: true, flashShadow: false },
   low: { pr: 0.85, msaa: 0, shadow: 512, ocean: 190, rain: 2800, bloom: true, flashShadow: false },
 };
+// sur téléphone : scène calculée entre `depart` et `haut`, puis remontée proprement à la définition `ecran` (le régulateur choisit)
+const MOBILE = { high: { depart: 1.6, haut: 2.2, ecran: 3, msaa: 4 }, medium: { depart: 1.35, haut: 1.8, ecran: 2.5, msaa: 4 }, low: { depart: 1.1, haut: 1.5, ecran: 2, msaa: 4 } };
+const NOM = { bas: 'low', moyen: 'medium', haut: 'high' };
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('phare.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -37,15 +41,32 @@ const store = {
 };
 
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uFlash: { value: 0 }, uGlare: { value: 0 }, uGrain: { value: 0.035 }, uAspect: { value: 1 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uFlash: { value: 0 }, uGlare: { value: 0 }, uGrain: { value: 0.035 }, uAspect: { value: 1 }, uTL: { value: new THREE.Vector4(1, 1, 1, 1) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `
 uniform sampler2D tDiffuse;
-uniform float uTime, uFlash, uGlare, uGrain, uAspect;
+uniform float uTime, uFlash, uGlare, uGrain, uAspect; uniform vec4 uTL;
 varying vec2 vUv;
+// remontée qui suit les contours (principe « EASU » de FidelityFX FSR 1, © AMD, licence MIT)
+vec3 pr(vec2 i) { return texture2D(tDiffuse, (i + .5) * uTL.xy).rgb; } float lu(vec3 c) { return c.g + .5 * (c.r + c.b); }
+void bord(inout vec2 d, inout float l, float w, float a, float b, float c, float e, float f) {
+  float x = e - b, y = f - a; d += vec2(x, y) * w; float lx = clamp(abs(x) / max(max(abs(e - c), abs(c - b)), 1e-4), 0., 1.), ly = clamp(abs(y) / max(max(abs(f - c), abs(c - a)), 1e-4), 0., 1.); l += (lx * lx + ly * ly) * w; }
+void prise(inout vec4 s, vec2 o, vec2 d, vec2 t, float lob, float lim, vec3 c) {
+  vec2 v = vec2(dot(o, d), dot(o, vec2(-d.y, d.x))) * t; float r = min(dot(v, v), lim), b = .4 * r - 1., a = lob * r - 1.; b = 1.5625 * b * b - .5625; s += vec4(c, 1.) * (b * a * a); }
+vec3 net(vec2 vUv) {
+  vec2 p = vUv * uTL.zw - .5, i = floor(p), f = p - i;
+  vec3 b = pr(i + vec2(0, -1)), c = pr(i + vec2(1, -1)), e = pr(i + vec2(-1, 0)), m = pr(i), g = pr(i + vec2(1, 0)), h = pr(i + vec2(2, 0)), k0 = pr(i + vec2(-1, 1)), j = pr(i + vec2(0, 1)), k = pr(i + vec2(1, 1)), l = pr(i + vec2(2, 1)), n = pr(i + vec2(0, 2)), o = pr(i + vec2(1, 2));
+  float bl = lu(b), cl = lu(c), el = lu(e), ml = lu(m), gl = lu(g), hl = lu(h), il = lu(k0), jl = lu(j), kl = lu(k), ll = lu(l), nl = lu(n), ol = lu(o); vec2 d = vec2(0.); float q = 0.;
+  bord(d, q, (1. - f.x) * (1. - f.y), bl, el, ml, gl, jl); bord(d, q, f.x * (1. - f.y), cl, ml, gl, hl, kl); bord(d, q, (1. - f.x) * f.y, ml, il, jl, kl, nl); bord(d, q, f.x * f.y, gl, jl, kl, ll, ol);
+  float r = dot(d, d); d = r < 3e-5 ? vec2(1., 0.) : d * inversesqrt(r); q *= .5; q *= q;
+  float et = 1. / max(abs(d.x), abs(d.y)), lob = .5 - .29 * q, lim = 1. / lob; vec2 t = vec2(1. + (et - 1.) * q, 1. - .5 * q); vec4 s = vec4(0.);
+  prise(s, vec2(0, -1) - f, d, t, lob, lim, b); prise(s, vec2(1, -1) - f, d, t, lob, lim, c); prise(s, vec2(-1, 1) - f, d, t, lob, lim, k0); prise(s, vec2(0, 1) - f, d, t, lob, lim, j); prise(s, -f, d, t, lob, lim, m); prise(s, vec2(-1, 0) - f, d, t, lob, lim, e);
+  prise(s, vec2(1, 1) - f, d, t, lob, lim, k); prise(s, vec2(2, 1) - f, d, t, lob, lim, l); prise(s, vec2(2, 0) - f, d, t, lob, lim, h); prise(s, vec2(1, 0) - f, d, t, lob, lim, g); prise(s, vec2(1, 2) - f, d, t, lob, lim, o); prise(s, vec2(0, 2) - f, d, t, lob, lim, n);
+  return clamp(s.rgb / s.w, min(min(m, g), min(j, k)), max(max(m, g), max(j, k)));
+}
 float gh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){
-  vec3 c = texture2D(tDiffuse, vUv).rgb;
+  vec3 c = uTL.x < 0.0 ? texture2D(tDiffuse, vUv).rgb : net(vUv);
   float l = dot(c, vec3(0.299, 0.587, 0.114));
   c = mix(c, c * vec3(0.9, 1.0, 1.1), (1.0 - smoothstep(0.0, 0.5, l)) * 0.6);
   c += vec3(0.006, 0.009, 0.013);
@@ -200,9 +221,11 @@ function boot(hotData) {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.setClearColor(0x05080b);
 
-  const defQ = input.touch ? (navigator.hardwareConcurrency >= 8 ? 'medium' : 'low') : 'high';
-  let qName = hotData.quality || store.get('quality', defQ);
-  if (!QUALITY[qName]) qName = defQ;
+  const mobile = input.touch, choix = store.get('quality', null), auto0 = mobile && !QUALITY[choix] ? NOM[niveau(renderer.getContext(), 'phare').nom] : null; // rien choisi : le téléphone décide
+  if (auto0) { renderer.resetState(); if (auto0 !== 'low') essai('phare', true); }
+  const rythme = mobile ? cadence() : null;
+  let auto = Boolean(auto0) && !hotData.quality, qName = hotData.quality || choix || auto0 || 'high', regle = null, net = 1;
+  if (!QUALITY[qName]) qName = auto0 || 'high';
   let Q = QUALITY[qName];
   let scale = 1;
 
@@ -211,7 +234,7 @@ function boot(hotData) {
   const camera = new THREE.PerspectiveCamera(70, 1, 0.05, 3200);
   camera.position.set(-30, 40, 60);
 
-  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: Q.msaa });
+  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: mobile ? MOBILE[qName].msaa : Q.msaa });
   const composer = new EffectComposer(renderer, rt);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.45, 1.0);
@@ -222,8 +245,8 @@ function boot(hotData) {
 
   function resize() {
     const w = innerWidth, h = innerHeight;
-    const prc = clamp(Math.min(devicePixelRatio || 1, Q.pr) * scale, 0.5, 2);
-    renderer.setPixelRatio(prc);
+    const m = mobile && MOBILE[qName], fin = m && Math.min(devicePixelRatio || 1, m.ecran), prc = m ? Math.min(net, fin) : clamp(Math.min(devicePixelRatio || 1, Q.pr) * scale, 0.5, 2);
+    renderer.setPixelRatio(m ? fin : prc);
     renderer.setSize(w, h, false);
     composer.setPixelRatio(prc);
     composer.setSize(w, h);
@@ -233,9 +256,17 @@ function boot(hotData) {
     if (camera.aspect >= 1.2) camera.fov = 68;
     camera.updateProjectionMatrix();
     grade.uniforms.uAspect.value = camera.aspect;
+    const L = composer.renderTarget1.width, H = composer.renderTarget1.height; if (m && prc < fin * .97) grade.uniforms.uTL.value.set(1 / L, 1 / H, L, H); else grade.uniforms.uTL.value.x = -1;
+  }
+  // téléphone : netteté réglée pendant la partie, qualité corrigée au lancement suivant (voir telephone.js)
+  async function regler() {
+    if (!mobile) return;
+    const m = MOBILE[qName], fin = Math.min(devicePixelRatio || 1, m.ecran), haut = Math.min(fin, m.haut), nom = Object.keys(NOM).find((k) => NOM[k] === qName); net = Math.min(haut, m.depart); regle = null;
+    const lent = await rythme > 28, suite = auto && suivi({ cle: 'phare', nom, haut, lent });
+    if (MOBILE[qName] === m) regle = regulateur({ depart: net, haut, lent, appliquer(v) { net = v; resize(); }, bilan(b) { suite && suite(b); } });
   }
   addEventListener('resize', resize);
-  resize();
+  regler(); resize();
 
   // ciel et éclairs dès l'écran titre
   const sky = createSky();
@@ -369,21 +400,19 @@ function boot(hotData) {
   const pauseEl = document.getElementById('pause');
   const endEl = document.getElementById('end');
   function setQualityButtons() {
-    document.querySelectorAll('.pill[data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === qName)));
+    document.querySelectorAll('.pill[data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === (auto ? 'auto' : qName))));
   }
   setQualityButtons();
   document.querySelectorAll('.pill[data-q]').forEach((b) => b.addEventListener('click', () => {
-    qName = b.dataset.q;
+    auto = b.dataset.q === 'auto';
+    if (auto) { store.set('quality', null); qName = NOM[niveau(renderer.getContext(), 'phare').nom]; renderer.resetState(); } else { qName = b.dataset.q; store.set('quality', qName); }
     Q = QUALITY[qName];
-    store.set('quality', qName);
     setQualityButtons();
     applyQuality();
   }));
   function applyQuality() {
-    scale = 1;
-    rt.samples = Q.msaa;
-    composer.renderTarget1.samples = Q.msaa;
-    composer.renderTarget2.samples = Q.msaa;
+    scale = 1; regler();
+    rt.samples = composer.renderTarget1.samples = composer.renderTarget2.samples = mobile ? MOBILE[qName].msaa : Q.msaa;
     composer.renderTarget1.dispose();
     composer.renderTarget2.dispose();
     bloom.enabled = Q.bloom;
@@ -526,7 +555,7 @@ function boot(hotData) {
   let coastT = 0, coast = 40;
   function frame(now) {
     requestAnimationFrame(frame);
-    let dt = (now - last) / 1000;
+    let dt = (now - last) / 1000; const reel = now - last;
     last = now;
     frameAvg = lerp(frameAvg, dt * 1000, 0.05);
     dt = Math.min(dt, 0.05);
@@ -535,6 +564,7 @@ function boot(hotData) {
     step(dt);
     composer.render(dt);
     // résolution dynamique : vise ~45 images/s au minimum
+    if (mobile) { if (state !== 'loading') regle?.(reel); return; }
     tuneT += dt;
     if (tuneT > 2.5 && state !== 'loading') {
       tuneT = 0;

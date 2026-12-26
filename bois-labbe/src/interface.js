@@ -4,7 +4,7 @@ import { ruesEtLieux, petiteCarte } from './interface-carte.js';
 
 const P = new URLSearchParams(location.search), VUE = P.has('test') && !P.has('ecran'); // images de contrôle des autres modules : aucune interface
 const $ = (s, r = document) => r.querySelector(s), el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
-const garde = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === String(v); } catch { return false; } }, lit = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const garde = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === String(v); } catch { return false; } }, efface = (k) => { try { localStorage.removeItem(k); } catch {} }, lit = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 let titre = null;
 
 // dès le lancement : l'écran titre reprend le bloc de chargement de la page
@@ -17,14 +17,14 @@ if (!VUE) {
 }
 
 const QUAL = [['bas', 'Fluide'], ['moyen', 'Équilibré'], ['haut', 'Beau']];
-const choixQualite = (q) => `<div class="choix" role="group" aria-label="Qualité de l'image">${QUAL.map(([k, n]) => `<button type="button" data-q="${k}" aria-pressed="${k === q}">${n}</button>`).join('')}</div>`;
+const choixQualite = ({ mobile, auto, q }) => `<div class="choix" role="group" aria-label="Qualité de l'image">${(mobile ? [['auto', 'Auto'], ...QUAL] : QUAL).map(([k, n]) => `<button type="button" data-q="${k}" aria-pressed="${auto ? k === 'auto' : k === q.nom}">${n}</button>`).join('')}</div>`;
 
 export async function creer(ctx) {
   if (VUE) return { maj() {} };
   const { monde, mods } = ctx, J = mods.joueur, E = J?.entrees, corps = document.body, V = new THREE.Vector3();
   const lieux = await ctx.charge.json('data/interface-lieux.json').catch(() => []), noms = ruesEtLieux(monde, lieux);
 
-  titre.append(el(`<div class="actions"><button type="button" class="pinceau" id="entrer">Entrer</button>${choixQualite(ctx.q.nom)}<button type="button" class="lien pousse" data-page="credits">Crédits</button></div>`));
+  titre.append(el(`<div class="actions"><button type="button" class="pinceau" id="entrer">Entrer</button>${choixQualite(ctx)}<button type="button" class="lien pousse" data-page="credits">Crédits</button></div>`));
   const hud = el(`<div id="hud"><div id="brume"></div><button type="button" id="carte" aria-label="Plier ou déplier la carte"><canvas></canvas></button><div id="rue"></div><div id="lieu" role="status"><b></b></div><div id="repere"><i></i><span></span></div>
     <button type="button" id="parler" class="pinceau"><span><kbd>E</kbd>Parler</span></button><div id="aide"><span class="pc">ZQSD pour marcher, la souris pour regarder, Maj pour courir</span><div class="doigt"><span>Marcher</span><span>Regarder</span></div></div>
     <button type="button" class="rond doigt" id="bCourir" aria-label="Courir" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="4" r="1.8"/><path d="M6 9.5l4-2.6 4 1.6-3 5 3.4 2.8L13 22M11 13.5L8.500 17.5H4M14 8.500l2 3h3.500"/></svg></button>
@@ -32,7 +32,8 @@ export async function creer(ctx) {
     <button type="button" class="rond" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><div id="joy"><i></i></div></div>`);
   const dial = el('<div id="dialogue" role="dialog" aria-label="Dialogue"><div><strong></strong><p aria-live="polite"></p></div></div>');
   const pause = el(`<div id="pause" class="page defile" hidden><div><h2>Pause</h2>
-    <div class="ligne"><span>Qualité</span>${choixQualite(ctx.q.nom)}</div><div class="ligne"><span>Son</span><button type="button" class="lien" id="bSon"></button></div>
+    <div class="ligne"><span>Qualité</span>${choixQualite(ctx)}</div><div class="ligne"><span>Son</span><button type="button" class="lien" id="bSon"></button></div>
+    <p id="mesure" class="petit"></p>
     <label class="ligne"><span>Sensibilité du regard</span><input type="range" min=".4" max="2.2" step=".1" id="sens"></label>
     <p id="touches" class="pc"><b>ZQSD</b> ou <b>flèches</b> marcher, <b>Maj</b> courir, <b>Espace</b> sauter, <b>E</b> parler, <b>C</b> carte, <b>Échap</b> pause</p>
     <div class="bas"><button type="button" class="pinceau" id="reprendre">Reprendre</button><button type="button" class="lien pousse" data-page="credits">Crédits</button></div></div></div>`);
@@ -60,12 +61,13 @@ export async function creer(ctx) {
     ctx.test ? suite() : setTimeout(suite, 750);
   };
   $('#entrer', titre).addEventListener('click', entrer); addEventListener('keydown', (e) => { if (e.code === 'Enter' && J.etat === 'titre' && titre.classList.contains('pret') && cred.hidden && !e.target.closest?.('button')) entrer(); });
-  const qualite = (q) => { if (q === ctx.q.nom) return; const ok = garde('bl.qualite', q), u = new URL(location.href); for (const b of document.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', b.dataset.q === q); if (!ok || u.searchParams.has('q')) { u.searchParams.set('q', q); location.replace(u); } else location.reload(); };
+  const qualite = (q) => { if (ctx.auto ? q === 'auto' : q === ctx.q.nom) return; if (q === 'auto') { for (const k of ['qualite', 'auto', 'retombe']) efface('bl.' + k); const u = new URL(location.href); u.searchParams.delete('q'); return u.href === location.href ? location.reload() : location.replace(u); } const ok = garde('bl.qualite', q), u = new URL(location.href); for (const b of document.querySelectorAll('[data-q]')) b.setAttribute('aria-pressed', b.dataset.q === q); if (!ok || u.searchParams.has('q')) { u.searchParams.set('q', q); location.replace(u); } else location.reload(); };
   document.addEventListener('click', (e) => { const q = e.target.closest?.('[data-q]'), p = e.target.closest?.('[data-page]'); if (q) qualite(q.dataset.q); if (p) credits(true); });
 
   // --- pause et crédits
   const son = $('#bSon', pause), ecritSon = () => { son.textContent = mods.son?.muet ? 'Coupé' : 'Activé'; };
-  const mettrePause = () => { if (J.etat !== 'jeu') return; J.changer('pause'); ecritSon(); pause.hidden = false; hud.classList.remove('vu'); };
+  const ecritMesure = () => { const m = ctx.mesure; $('#mesure', pause).textContent = ctx.mobile && m?.ms ? `Sur ce téléphone : ${QUAL.find(([k]) => k === ctx.q.nom)[1]}, ${Math.round(1000 / m.ms)} images par seconde, netteté ${ctx.net.toFixed(1).replace('.', ',')}` : ''; };
+  const mettrePause = () => { if (J.etat !== 'jeu') return; J.changer('pause'); ecritSon(); ecritMesure(); pause.hidden = false; hud.classList.remove('vu'); };
   const reprendre = () => { if (J.etat !== 'pause') return; pause.hidden = true; cred.hidden = true; hud.classList.add('vu'); J.changer('jeu'); };
   const credits = async (o) => {
     if (o) { const d = $('#listeCredits', cred); if (!d.childElementCount) { try { for (const [n, L] of await ctx.charge.json('data/interface-credits.json')) { d.append(Object.assign(document.createElement('h3'), { textContent: n })); for (const l of L) d.append(Object.assign(document.createElement('p'), { className: 'petit', textContent: l })); } } catch {} } }

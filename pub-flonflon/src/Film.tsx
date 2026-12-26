@@ -265,8 +265,8 @@ export const Site: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------- 5. tout tient dans un téléphone ---------- */
-export const Demande: React.FC<{ g: Gout; txt: string; y: number; e: number; z?: number }> = ({ g, txt, y, e, z = 1 }) => (
-  <Pose x={540} y={y} o={Math.min(1, e * 4)} t={`scale(${(0.55 + 0.45 * e) * z})`}>
+export const Demande: React.FC<{ g: Gout; txt: string; y: number; e: number; z?: number; x?: number }> = ({ g, txt, y, e, z = 1, x = 540 }) => (
+  <Pose x={x} y={y} o={Math.min(1, e * 4)} t={`scale(${(0.55 + 0.45 * e) * z})`}>
     <div style={{ width: 800, height: 140, borderRadius: 40, background: '#FFFDF6', display: 'flex', alignItems: 'center', padding: '0 34px 0 24px', boxSizing: 'border-box', gap: 24, boxShadow: '0 24px 60px rgba(0,0,0,.38)', color: '#1C0B38' }}>
       <svg width={96} height={96} viewBox="-50 -50 100 100"><rect x={-50} y={-50} width={100} height={100} rx={26} fill={G[g].f} /><Tranche g={g} R={36} /></svg>
       <div style={{ flex: 1 }}><div style={{ font: '700 41px/48px Fam' }}>Nouvelle demande</div><div style={{ font: '500 33px/42px Fam', opacity: 0.72 }}>{txt}</div></div><div style={{ alignSelf: 'flex-start', marginTop: 28, font: '500 27px/36px Fam', opacity: 0.5 }}>à l’instant</div>
@@ -342,7 +342,7 @@ export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }
 /* ---------- 7. la canette ARZA, puis retour à l'accueil ---------- */
 const LIGNES: [string, string][] = [['Pages', '5'], ['Fiches produits', '10'], ['Images', 'incluses'], ['Domaine', '1re année'], ['Hébergement', '1re année']];
 export const Offre: React.FC<{ t: number }> = ({ t }) => {
-  const e = ressort(t, T.PANNEAU, 0.62, 13), s = k(t, T.BIO - 0.12, T.BIO + 0.25, 0, 1, E.in), court = React.useContext(Version), dx = -272 * (k(t, T.PANNEAU - 0.12, T.PANNEAU + 0.42, 0, 1, E.inOut) - k(t, T.BIO, T.BIO + 0.5, 0, 1, E.inOut)), arza = t < 29.5;
+  const e = ressort(t, T.PANNEAU, 0.62, 13), s = k(t, T.BIO - 0.12, T.BIO + 0.25, 0, 1, E.in), court = React.useContext(Version), cote = k(t, T.PANNEAU - 0.12, T.PANNEAU + 0.42, 0, 1, E.inOut) - k(t, T.BIO, T.BIO + 0.5, 0, 1, E.inOut), arza = t < 29.5;
   return (
     <>
       <FondCitron t={t} />
@@ -356,9 +356,9 @@ export const Offre: React.FC<{ t: number }> = ({ t }) => {
       <Ligne t="DANS LA BIO." y={442} taille={180} w={75} c={G.citron.a} f={(i, n, u) => { const v = vie(t, T.BIO + 0.2, T.RETOUR + 0.16, i, u, 74, 0.022), b = i > 7 ? choc(t, 28.35, 0.16, 18, 5) : 0; return { ...v, sy: (v.sy ?? 1) * (1 + b) }; }} />
       </>}
       {t > 29.6 && <TitreHero t={t - DUREE} />}
-      <Seq nom="S5" f={Math.max(0, Math.floor((film(t) - film(T.S5)) * 60 + 0.001))} s={{ transform: `translateX(${dx}px)` }} />
+      <Seq nom="S5" f={Math.max(0, Math.floor((film(t) - film(T.S5)) * 60 + 0.001))} s={{ transformOrigin: '50% 58%', transform: `translateX(${-280 * cote}px) scale(${1 - 0.15 * cote})` }} />
       {e > 0 && s < 1 && (
-        <div style={{ position: 'absolute', left: 458, top: 668, width: 492, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
+        <div style={{ position: 'absolute', left: 476, top: 690, width: 484, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
           <div style={{ font: '900 63px/64px Any', fontVariationSettings: "'wght' 900,'wdth' 78" }}>INGRÉDIENTS</div>
           <div style={{ height: 15, background: '#1C0B38', margin: '10px 0 4px' }} />
           {LIGNES.map(([a, b], i) => { const q = k(t, T.PANNEAU + 0.28 + i * 0.13, T.PANNEAU + 0.6 + i * 0.13, 0, 1); return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '3px solid #1C0B38', font: '700 42px/68px Fam', opacity: Math.min(1, q * 3), transform: `translateX(${(1 - q) * 60}px)` }}><span>{a}</span><span style={{ fontWeight: 500, fontSize: 37, whiteSpace: 'nowrap' }}>{b[1] === 'r' ? <>1<sup style={{ fontSize: '0.62em', lineHeight: 0 }}>re</sup> année</> : b}</span></div>; })}
