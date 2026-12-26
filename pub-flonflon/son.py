@@ -66,7 +66,7 @@ for i in range(6): pose(metal(i, 1.5 + .06 * i, .08), vrai(.29 + .032 * i), .2 +
 pose(b('0116', .085, .16, 1., .05), P - .05, 3., 0, .25); pose(b('0116', .43, .37, 1., .16), P + .03, 3.6, 0, .3); pose(b('0230', .22, 1.9, 1., 1.4, 900, 15000), P + .3, .9, 0, .1)
 pose(b('1074', 14.3, 1.6, 1.3, .6), P + .5, .35, .2)
 for d, x, q in ((.42, -.3, 0), (.47, .3, 1), (.52, 0, 2)): pose(k('impact-light-soft'), P + d, .5, x); pose(GLACON(q, 1.1), P + d, .35, x)
-for j, n in enumerate((7, 7, 9)): lettres(T['L2'] + .13 + j * .09, n, .022, .34, .9 + .1 * j); pose(k('impact-light-firm', 1. + .08 * j), T['L2'] + .22 + j * .09, .6, (-.3, .3, 0)[j])
+for j, n in enumerate(() if COURT else (7, 7, 9)): lettres(T['L2'] + .13 + j * .09, n, .022, .34, .9 + .1 * j); pose(k('impact-light-firm', 1. + .08 * j), T['L2'] + .22 + j * .09, .6, (-.3, .3, 0)[j])
 # 2. la page défile : la toile de l'auvent claque, la canette tourne
 D = T['DEFILE']; cale(FLOP(.8), D + .3, .7, -.3); cale(FLOP(.9), D + .56, .95, .25); cale(FLOP(1.05), D + .78, 1.1, -.1); cale(FLOP(1.2), D + 1.02, .8, .3); pose(k('foley-fabric-slide', .7), D + .35, .7)
 for i in range(18): u = i / 17; pose(k('mechanical-ratchet-light', 1.2, 0, .05), D + .2 + 1.05 * (np.arcsin(2 * u - 1) / np.pi + .5), .22, .4, .05)
@@ -103,6 +103,8 @@ for i, c in enumerate(CH):
 Z = T['FERME']; pose(k('foley-card-slide', .7), Z + .02, .9, 0, .1); pose(k('props-book-close', 1.1), Z + .24, .9); pose(k('foley-card-slide', .8), Z + .14, .8); pose(k('props-book-close', .85), Z + .42, 1.2); pose(coup(58, .4, .1), Z + .45, .8); pose(k('pop-small-out'), Z + .2, .3, .4); pose(k('click-tap-medium', 1.4), 15.9, .4, .5)
 # 8. il écrit : clic, bouchon qui saute, tintement
 B = T['BOITE']; lettres(15.78, 10, .028, .4); pose(k('transform-shrink', 1.2), B + .04, .5); pose(k('pop-medium-in', .9), B + .16, .8); L = T['CLIC']
+for i in range(12): pose(k(('keyboard-letter-soft', 'keyboard-letter-medium')[i % 2], rng.uniform(.9, 1.15)), B + .36 + i * .042, .5, rng.uniform(-.3, .3), .06)
+pose(k('foley-paper-touch', 1.2), B + .28, .5)
 pose(k('click-mouse-firm'), L - .01, 1.1, 0, .1); pose(b('0211', .008, .4, 1., .2), L + .1, 1.7, 0, .35); pose(b('1631', .005, 1.2, 1.15, .7), L + .24, .6, 0, .4)
 for i in range(9): pose(GLACON(i, 1.1 + .05 * i) if i % 3 == 0 else ken(('card-slide-1', 'chip-lay-1')[i % 2], rng.uniform(1.2, 1.7)), L + .3 + i * .08, .2, rng.uniform(-.8, .8))
 if COURT:  # le site dans le téléphone
@@ -115,6 +117,9 @@ if COURT:  # le site dans le téléphone
         for i in range(n): pose(k('click-tap-medium', (.9 + .3 * i / n) * rng.uniform(.97, 1.03)), h(a + .05 + i * .02), .42 * (.8 + .4 * rng.random()), -.5 + i / n, .12)
     for i in range(4): pose(GLACON(i, .85 + .1 * i), h(G3[0] + .3 + .08 * i), .6 - .1 * i, (-1) ** i * .5, .2)
     pose(k('click-mouse-firm'), h(GOUT), 1., 0, .1); pose(JET(0, 1.), h(GOUT + .03), 1.1, -.1, .2); pose(k('props-splash', 1.3), h(GOUT + .1), .6); pose(metal(2, 1.1, .25), h(GOUT + .3), .6, 0, .3)
+    pose(k('foley-paper-touch', 1.2), h(ENVOI - .7), .6)
+    for i in range(12): pose(k(('keyboard-letter-soft', 'keyboard-letter-medium')[i % 2], rng.uniform(.9, 1.15)), h(ENVOI - .62 + i * .042), .7, rng.uniform(-.3, .3), .06)
+    pose(b('0230', .3, 1.2, 1., .5, 900, 15000, .1), h(-.35), .6, 0, .1)
     pose(k('click-mouse-firm'), h(ENVOI), 1.1, 0, .1); pose(b('0211', .008, .4, 1., .2), h(ENVOI + .1), 1.7, 0, .35)
     pose(b('0487', .15 - .012, .8, 1., .5), h(RECU + .02), 1.1, 0, .35); pose(k('pop-medium-out'), h(RECU), .5); pose(k('phone-vibrate-hand', 1.1, 0, .2), h(RECU + .03), .5)
 # 9. tout tient dans un téléphone, qui rembobine ; trois demandes trinquent

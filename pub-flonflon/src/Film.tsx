@@ -14,17 +14,20 @@ const passe = (v: number, de: number, vers: number) => { const i = Math.max(1, R
 const scene = (t: number) => passe(t, 0, 1);
 export const film = (t: number) => passe(t, 1, 0);
 const CHUTES = [0.24, 0.47, 0.67, 0.84, 0.98, 1.1].map((a) => T.S4 + a);
+/** vrai dans la version de 15 s : autre accroche, pages sans titre (il est au-dessus du téléphone), autre appel à l'action */
+export const Version = React.createContext(false);
 export const SOMBRE = '#1C0B38';
 const alea = (s: string, a: number, b: number) => a + (b - a) * random(s);
 /** le temps qui s'arrête entre FIGE et REPREND */
 const gele = (t: number) => (t < T.FIGE ? t : t < T.REPREND ? T.FIGE : t - (T.REPREND - T.FIGE));
-const angleHero = (t: number) => ((t / DUREE) * 360 * 3) / 28;
+const angleHero = (t: number) => ((t / DUREE) * 360 * 3) / 28 + (360 / 28) * 2 * k(t, 0.1, 2.2, 0, 1, E.inOut);
 
 /* ---------- 1. accueil jaune ---------- */
 const TitreHero: React.FC<{ t: number }> = ({ t }) => {
+  const court = React.useContext(Version);
   const f = (ligne: number, w: number) => (i: number, n: number, u: number): Lettre => {
     const entree = t < 0 ? vie(t, -0.85 + ligne * 0.08, 99, i, u, w) : {};
-    const s = k(t, T.L2 + i * 0.012, T.L2 + i * 0.012 + 0.16, 0, 1, E.in), p = k(t, 0, T.POP, 0, 1, E.in) * (t < T.POP ? 1 : 0);
+    const s = court ? 0 : k(t, T.L2 + i * 0.012, T.L2 + i * 0.012 + 0.16, 0, 1, E.in), p = k(t, 0, T.POP, 0, 1, E.in) * (t < T.POP ? 1 : 0);
     const d = t - T.POP - Math.abs(u - 0.5) * 0.14 - (1 - ligne) * 0.05, saut = d > 0 && d < 0.4 ? Math.sin((Math.PI * d) / 0.4) : 0;
     const ecr = d > 0.4 ? choc(d, 0.4, 0.22, 24, 9) : 0;
     return {
@@ -34,6 +37,7 @@ const TitreHero: React.FC<{ t: number }> = ({ t }) => {
     };
   };
   const c = G.citron.e;
+  if (court) return <><Ligne t="TON SITE" y={304} taille={230} w={78} c={c} f={f(0, 78)} /><Ligne t="FAIT ÇA ?" y={482} taille={230} w={74} c={G.citron.a} f={f(1, 74)} /></>;
   return (
     <>
       {t < T.L2 + 0.35 && <><Ligne t="NE SCROLLE" y={318} taille={250} w={62} c={c} f={f(0, 62)} /><Ligne t="PAS." y={508} taille={250} w={150} c={G.citron.a} f={f(1, 146)} /></>}
@@ -112,7 +116,7 @@ const appui = (t: number, a: number) => (t < a - 0.07 ? 0 : t < a ? (t - a + 0.0
 const PageGout: React.FC<{ t: number; g: Gout }> = ({ t, g }) => {
   const c = G[g], m = k(t, 11.1, 11.62, 0, 1, E.inOut), roule = k(t, 11.1, 11.68, 0, 1, E.inOut), choisi = t < T.C1 + 0.02 ? 'sanguine' : t < T.C2 + 0.02 ? 'vert' : 'citron';
   const s = 1.3157, r = 1.3654, lab = (u: number) => 540 + (u - 512) * s, vy = (v: number) => -1.2 + v * r, haut = k(t, T.PAGE, T.PAGE + 0.45, 0, -330, E.in), bas = k(t, T.PAGE, T.PAGE + 0.42, 0, 330, E.in);
-  const def = k(t, T.SAUT, T.SAUT + 0.5, 0, 1920, E.inOut), tm = 160, lIl = 0.797 * tm, lMot = 4.769 * tm, x0 = 540 - (lIl + lMot) / 2;
+  const court = React.useContext(Version), def = k(t, T.SAUT, T.SAUT + 0.5, 0, 1920, E.inOut), tm = 160, lIl = 0.797 * tm, lMot = 4.769 * tm, x0 = 540 - (lIl + lMot) / 2;
   return (
     <Plan s={{ background: c.f, overflow: 'hidden' }}>
       <Svg><Rayons c={t < 11.4 && g === 'sanguine' ? interpolateColors(t, [11, 11.4], ['#FF6B4A', c.r]) : c.r} x={540} y={k(m, 0, 1, 1378, 860, E.lin)} a={k(t, T.PAGE, 14.4, 0, 22, E.lin)} ky={k(m, 0, 1, r / s, 1, E.lin)} /></Svg>
@@ -131,7 +135,7 @@ const PageGout: React.FC<{ t: number; g: Gout }> = ({ t, g }) => {
             <g transform={`translate(0 ${bas})`}><rect width={1080} y={vy(1206)} height={600} fill={c.e} /><text x={540} y={0} transform={`translate(0 ${vy(1278)}) scale(1 ${r / s})`} textAnchor="middle" fill={c.p} fontSize={50 * s} letterSpacing={4 * s} style={{ fontFamily: 'Any', fontVariationSettings: "'wght' 850,'wdth' 115" }}>ORANGE SANGUINE</text></g>
           </Svg>
         )}
-        {(() => {
+        {!court && (() => {
           const z = k(m, 0, 1, 330 * s, tm, E.lin), xIl = k(m, 0, 1, 540, x0 + lIl / 2, E.lin), yB = k(m, 0, 1, vy(600), 318 + tm * 0.36, E.lin), ky = k(m, 0, 1, r / s, 1, E.lin), l2 = [...'regarde.'];
           let x = 540 - (5.427 * 132 * s) / 2;
           const av: Record<string, number> = { r: 0.52, e: 0.735, g: 0.831, a: 0.843, d: 0.872, '.': 0.371 };
@@ -144,7 +148,7 @@ const PageGout: React.FC<{ t: number; g: Gout }> = ({ t, g }) => {
             </Svg>
           );
         })()}
-        <TitreRam t={t} c={c.e} cible={x0 + lIl + lMot / 2} mot=" choisit." a={11.36} taille={tm} />
+        {!court && <TitreRam t={t} c={c.e} cible={x0 + lIl + lMot / 2} mot=" choisit." a={11.36} taille={tm} />}
       </Plan>
     </Plan>
   );
@@ -166,9 +170,19 @@ export const Choix: React.FC<{ t: number; seul?: boolean }> = ({ t, seul }) => {
 
 /* ---------- 4. la caisse, puis le bouton ---------- */
 const CREME = '#FFF6DE', ENCRE = '#3D0720';
+/** le client écrit pour de vrai, puis la bulle part dans le bouton */
+const MOTS = 'Bonjour ! 60 canettes pour mon mariage ?';
+const Message: React.FC<{ t: number }> = ({ t }) => {
+  const e = ressort(t, T.BOITE + 0.28, 0.6, 20), s = k(t, T.CLIC + 0.02, T.CLIC + 0.2, 0, 1, E.in), n = Math.round(k(t, T.BOITE + 0.36, T.CLIC - 0.12, 0, MOTS.length, E.lin));
+  return e > 0 && s < 1 ? (
+    <Pose x={540} y={620 + 330 * s} o={Math.min(1, e * 4)} t={`scale(${(0.6 + 0.4 * e) * (1 - 0.75 * s)},${(0.6 + 0.4 * e) * (1 - 0.95 * s)})`}>
+      <div style={{ width: 880, height: 270, borderRadius: 48, background: '#fff', boxSizing: 'border-box', padding: '46px 54px', whiteSpace: 'normal', font: '600 62px/88px Fam', color: ENCRE, boxShadow: '0 24px 60px rgba(92,44,8,.22)' }}>{MOTS.slice(0, n)}<span style={{ display: 'inline-block', width: 6, height: 62, marginLeft: 6, verticalAlign: '-10px', background: '#FF4427' }} /></div>
+    </Pose>
+  ) : null;
+};
 const mousse = (y: number, t: number) => Array.from({ length: 13 }, (_, i) => ({ x: i * 92 - 10, y: y + 14 * Math.sin(t * 5 + i * 1.9), r: alea(`m${i}`, 62, 104) }));
 export const Commande: React.FC<{ t: number; y?: number }> = ({ t, y = 0 }) => {
-  const tm = 160, q = ressort(t, T.BOITE + 0.06, 0.5, 15), h = 1030 + (236 - 1030) * q, w0 = 694 + (880 - 694) * q, cer = ressort(t, T.CLIC + 0.1, 0.55, 20), ap = appui(t, T.CLIC);
+  const court = React.useContext(Version), tm = 160, q = ressort(t, T.BOITE + 0.06, 0.5, 15), h = 1030 + (236 - 1030) * q, w0 = 694 + (880 - 694) * q, cer = ressort(t, T.CLIC + 0.1, 0.55, 20), ap = appui(t, T.CLIC);
   const w = w0 + (250 - w0) * cer, hh = h + (250 - h) * cer, cy = 960 + 20 * Math.min(1, q), vert = k(t, T.CLIC + 0.08, T.CLIC + 0.22, 0, 1, E.lin), coche = k(t, T.CLIC + 0.2, T.CLIC + 0.48, 0, 1, E.inOut);
   const n = CHUTES.filter((a) => t >= a).length, der = CHUTES.reduce((b, a) => (t >= a ? a : b), 0), pe = ressort(t, T.S4 + 0.06, 0.5, 18), po = k(t, 15.6, 15.9, 0, 1, E.in);
   const cur = [k(t, 16.45, 17, 1120, 740, E.inOut) + k(t, 17.3, 17.7, 0, 480, E.in), k(t, 16.45, 17, 1500, 1020, E.inOut) + k(t, 17.3, 17.7, 0, 420, E.in)];
@@ -198,12 +212,15 @@ export const Commande: React.FC<{ t: number; y?: number }> = ({ t, y = 0 }) => {
             })}</Svg>}
           </>
         )}
+        <Message t={t} />
+        {!court && <>
         <TitreRam t={t} c={ENCRE} cible={540 - 2.587 * tm + 0.399 * tm} mot="il" a={15.78} taille={tm} />
         <TitreRam t={t} c={ENCRE} cible={540 + 2.587 * tm - 2.063 * tm} mot="t’écrit." a={15.86} taille={tm} />
+        </>}
       </Plan>
       {t > T.S4 && po < 1 && (
         <Pose x={k(po, 0, 1, 540, 930, E.lin)} y={k(po, 0, 1, 300, 165, E.lin)} t={`scale(${pe * (1 + choc(t, der, 0.16, 22, 9)) * (1 - 0.68 * po)}) rotate(${choc(t, der, 5, 20, 8)}deg)`}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 34, height: 168, padding: '0 28px 0 60px', borderRadius: 84, background: ENCRE, color: CREME, font: '400 74px/160px Ram', boxShadow: '0 26px 60px rgba(61,7,32,.35)' }}>ma caisse<span style={{ width: 118, height: 118, borderRadius: 59, background: '#FFC61A', color: ENCRE, font: '400 78px/112px Ram', textAlign: 'center' }}>{n}</span></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 34, height: 168, padding: '0 28px 0 60px', borderRadius: 84, background: ENCRE, color: CREME, font: '400 74px/160px Ram', boxShadow: '0 26px 60px rgba(61,7,32,.35)' }}>ma demande<span style={{ width: 118, height: 118, borderRadius: 59, background: '#FFC61A', color: ENCRE, font: '400 78px/112px Ram', textAlign: 'center' }}>{n}</span></div>
         </Pose>
       )}
       {t > 16.45 && t < 17.75 && <Curseur x={cur[0]} y={cur[1]} clic={ap} />}
@@ -217,7 +234,7 @@ export const Barre: React.FC<{ t: number; c: string; arza?: boolean; n: number; 
     <div style={{ position: 'absolute', left: 60, right: 60, top: 130, height: 60, transform: `translateY(${dy}px)`, display: 'flex', alignItems: 'center', color: c, font: '700 33px/60px Fam' }}>
       <span style={{ font: arza ? '900 36px/60px Any' : '400 41px/52px Ram', flex: 1 }}>{arza ? 'ARZA STUDIO' : 'flonflon'}</span>
       {arza && <span>Sites pour artisans et commerces</span>}
-      {!arza && <><span style={{ marginRight: 38 }}>Parfums</span><span>Ma caisse</span><span style={{ marginLeft: 12, minWidth: 46, height: 46, borderRadius: 23, border: `4px solid ${c}`, boxSizing: 'border-box', font: '700 27px/38px Fam', textAlign: 'center', transform: `scale(${1 + choc(t, 15.9, 0.4, 20, 7)})` }}>{n}</span></>}
+      {!arza && <><span style={{ marginRight: 38 }}>Parfums</span><span>Ma demande</span><span style={{ display: n < 0 ? 'none' : undefined, marginLeft: 12, minWidth: 46, height: 46, borderRadius: 23, border: `4px solid ${c}`, boxSizing: 'border-box', font: '700 27px/38px Fam', textAlign: 'center', transform: `scale(${1 + choc(t, 15.9, 0.4, 20, 7)})` }}>{n}</span></>}
     </div>
     <div style={{ position: 'absolute', right: 9, top: 14, width: 11, height: 1892, borderRadius: 6, background: c, opacity: 0.14 }} />
     <div style={{ position: 'absolute', right: 9, top: 14 + pos * (1892 - 360), width: 11, height: 360, borderRadius: 6, background: c, opacity: 0.75 }} />
@@ -289,9 +306,9 @@ const Telephone: React.FC<{ t: number }> = ({ t }) => {
 
 /* ---------- 6. les dix vrais sites tournent et deviennent la canette ---------- */
 const SITES = ['flonflon', 'restaurant', 'altana', 'cape', 'chocolatier', 'lunettes', 'lagrive', 'piscine', 'horloger', 'lormeau', 'vauquelot'];
-export const Anneau: React.FC<{ t: number; premier?: string }> = ({ t, premier = 'flonflon' }) => {
+export const Anneau: React.FC<{ t: number; premier?: string; depart?: number[] }> = ({ t, premier = 'flonflon', depart = [1.296, 984] }) => {
   const ev = k(t, T.ANNEAU, T.ANNEAU + 0.75, 0, 1, E.inOut), se = k(t, T.SERRE, T.S5 + 0.02, 0, 1, E.inOut), n = SITES.length, R = 760 + (243 - 760) * se, sx = 1 + (0.345 - 1) * se, sy = 1 + (1.3 - 1) * se;
-  const phi = k(t, T.ANNEAU + 0.25, T.SERRE, 0, 372, (x) => x * x * (1.6 - 0.6 * x)) + (t > T.SERRE ? 175 * (t - T.SERRE) + 2700 * (t - T.SERRE) ** 2.4 : 0), z = 1.296 - 0.13 * ev - 0.166 * se, cy = 984 - 14 * ev + 185 * se, inc = -7 * ev * (1 - se);
+  const phi = k(t, T.ANNEAU + 0.25, T.SERRE, 0, 372, (x) => x * x * (1.6 - 0.6 * x)) + (t > T.SERRE ? 175 * (t - T.SERRE) + 2700 * (t - T.SERRE) ** 2.4 : 0), z = depart[0] + (1.166 - depart[0]) * ev - 0.166 * se, cy = depart[1] + (970 - depart[1]) * ev + 185 * se, inc = -7 * ev * (1 - se);
   return (
     <>
       <Plan s={{ background: SOMBRE }} /><Svg><Rayons c="#25104A" x={540} y={1030} a={t * 5} /></Svg>
@@ -310,7 +327,7 @@ export const Anneau: React.FC<{ t: number; premier?: string }> = ({ t, premier =
           })}
         </div>
       </div>
-      <Pose x={540} y={1510} o={k(t, 21.6, 21.8, 0, 0.92, E.lin) - k(t, 23.35, 23.5, 0, 0.92, E.lin)} s={{ font: '600 38px/44px Fam', color: CREME }}>Dix sites de démonstration signés ARZA Studio</Pose>
+      <Pose x={540} y={premier === 'flonflon' ? 1510 : 158} o={k(t, 21.6, 21.8, 0, 0.92, E.lin) - k(t, 23.35, 23.5, 0, 0.92, E.lin)} s={{ font: '600 38px/44px Fam', color: CREME }}>Dix sites de démonstration signés ARZA Studio</Pose>
     </>
   );
 };
@@ -318,22 +335,27 @@ export const Anneau: React.FC<{ t: number; premier?: string }> = ({ t, premier =
 /* ---------- 7. la canette ARZA, puis retour à l'accueil ---------- */
 const LIGNES: [string, string][] = [['Pages', '5'], ['Fiches produits', '10'], ['Images', 'incluses'], ['Nom de domaine', '1 an'], ['Hébergement', '1 an']];
 export const Offre: React.FC<{ t: number }> = ({ t }) => {
-  const e = ressort(t, T.PANNEAU, 0.62, 13), s = k(t, T.BIO - 0.12, T.BIO + 0.25, 0, 1, E.in), dx = -236 * (k(t, T.PANNEAU - 0.12, T.PANNEAU + 0.42, 0, 1, E.inOut) - k(t, T.BIO, T.BIO + 0.5, 0, 1, E.inOut)), arza = t < 29.5;
+  const e = ressort(t, T.PANNEAU, 0.62, 13), s = k(t, T.BIO - 0.12, T.BIO + 0.25, 0, 1, E.in), court = React.useContext(Version), dx = -272 * (k(t, T.PANNEAU - 0.12, T.PANNEAU + 0.42, 0, 1, E.inOut) - k(t, T.BIO, T.BIO + 0.5, 0, 1, E.inOut)), arza = t < 29.5;
   return (
     <>
       <FondCitron t={t} />
       <Ligne t="TOUT EST" y={286} taille={200} w={93} c={G.citron.e} f={(i, n, u) => vie(t, T.ARZA - 0.15, T.BIO - 0.1, i, u, 92, 0.026)} />
       <Ligne t="DEDANS." y={452} taille={200} w={101} c={G.citron.a} f={(i, n, u) => vie(t, T.ARZA, T.BIO - 0.06, i, u, 100, 0.026)} />
+      {court ? <>
+        <Ligne t="ÉCRIS « SITE »" y={290} taille={180} w={66} c={G.citron.e} f={(i, n, u) => vie(t, T.BIO + 0.05, T.RETOUR + 0.12, i, u, 65, 0.018)} />
+        <Ligne t="EN COMMENTAIRE." y={430} taille={150} w={66} c={G.citron.a} f={(i, n, u) => vie(t, T.BIO + 0.15, T.RETOUR + 0.16, i, u, 65, 0.016)} />
+      </> : <>
       <Ligne t="LE LIEN EST" y={290} taille={180} w={88} c={G.citron.e} f={(i, n, u) => vie(t, T.BIO + 0.08, T.RETOUR + 0.12, i, u, 87, 0.022)} />
       <Ligne t="DANS LA BIO." y={442} taille={180} w={75} c={G.citron.a} f={(i, n, u) => { const v = vie(t, T.BIO + 0.2, T.RETOUR + 0.16, i, u, 74, 0.022), b = i > 7 ? choc(t, 28.35, 0.16, 18, 5) : 0; return { ...v, sy: (v.sy ?? 1) * (1 + b) }; }} />
+      </>}
       {t > 29.6 && <TitreHero t={t - DUREE} />}
       <Seq nom="S5" f={Math.max(0, Math.floor((film(t) - film(T.S5)) * 60 + 0.001))} s={{ transform: `translateX(${dx}px)` }} />
       {e > 0 && s < 1 && (
-        <div style={{ position: 'absolute', left: 520, top: 690, width: 420, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
-          <div style={{ font: '900 55px/56px Any', fontVariationSettings: "'wght' 900,'wdth' 78" }}>INGRÉDIENTS</div>
+        <div style={{ position: 'absolute', left: 476, top: 668, width: 474, transformOrigin: '0% 30%', transform: `translate(${(1 - e) * 620 + s * 700}px,${s * 60}px) rotate(${2.2 + (1 - e) * 20 + s * 14}deg)`, background: CREME, color: '#1C0B38', border: '7px solid #1C0B38', boxSizing: 'border-box', padding: '20px 24px 18px', boxShadow: '0 30px 60px rgba(90,50,0,.3)' }}>
+          <div style={{ font: '900 63px/64px Any', fontVariationSettings: "'wght' 900,'wdth' 78" }}>INGRÉDIENTS</div>
           <div style={{ height: 15, background: '#1C0B38', margin: '10px 0 4px' }} />
-          {LIGNES.map(([a, b], i) => { const q = k(t, T.PANNEAU + 0.28 + i * 0.13, T.PANNEAU + 0.6 + i * 0.13, 0, 1); return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '3px solid #1C0B38', font: '700 35px/58px Fam', opacity: Math.min(1, q * 3), transform: `translateX(${(1 - q) * 60}px)` }}><span>{a}</span><span style={{ fontWeight: 500 }}>{b}</span></div>; })}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 12, font: '700 35px/64px Fam', opacity: k(t, T.PANNEAU + 1, T.PANNEAU + 1.1, 0, 1), transform: `scale(${1 + 0.35 * (1 - k(t, T.PANNEAU + 1, T.PANNEAU + 1.2, 0, 1))})` }}>Total<span style={{ font: '900 62px/64px Any', fontVariationSettings: "'wght' 900,'wdth' 84", color: '#E2331A' }}>1 000 €</span></div>
+          {LIGNES.map(([a, b], i) => { const q = k(t, T.PANNEAU + 0.28 + i * 0.13, T.PANNEAU + 0.6 + i * 0.13, 0, 1); return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '3px solid #1C0B38', font: '700 42px/68px Fam', opacity: Math.min(1, q * 3), transform: `translateX(${(1 - q) * 60}px)` }}><span>{a}</span><span style={{ fontWeight: 500 }}>{b}</span></div>; })}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 12, font: '700 42px/72px Fam', opacity: k(t, T.PANNEAU + 1, T.PANNEAU + 1.1, 0, 1), transform: `scale(${1 + 0.35 * (1 - k(t, T.PANNEAU + 1, T.PANNEAU + 1.2, 0, 1))})` }}>Total<span style={{ font: '900 72px/72px Any', fontVariationSettings: "'wght' 900,'wdth' 84", color: '#E2331A' }}>1 000 €</span></div>
         </div>
       )}
       <Barre t={t} c={G.citron.e} arza={arza} n={0} pos={k(t, T.S5, T.S5 + 0.5, 1, 0.94) - k(t, T.RETOUR, T.RETOUR + 0.9, 0, 0.94, E.inOut)} />
@@ -342,7 +364,7 @@ export const Offre: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** on toque à l'écran : deux petits chocs, calés sur les sons */
-export const secousse = (v: number) => { const toc = v < 0.5 ? choc(v, 0.02, 0.05, 30, 16) + choc(v, 0.25, 0.075, 30, 14) : 0; return `scale(${1 + 1.6 * Math.abs(toc)}) rotate(${toc * 10}deg)`; };
+export const secousse = (v: number) => { const toc = v < 0.5 ? choc(v, 0.02, 0.05, 30, 16) + choc(v, 0.25, 0.075, 30, 14) : 0; const pousse = 0.09 * k(v, 0, 0.5, 0, 1, E.in) * (v < 0.5 ? 1 : Math.exp(-9 * (v - 0.5)) * Math.cos(16 * (v - 0.5)) ** 2); return `scale(${1 + 1.6 * Math.abs(toc) + pousse}) rotate(${toc * 10}deg)`; };
 
 export const Film: React.FC<{ sous: number }> = ({ sous }) => {
   const { fps } = useVideoConfig(), t = scene(useCurrentFrame() / fps), o5 = k(t, T.S5 - 0.05, T.S5 + 0.04, 0, 1, E.lin);
