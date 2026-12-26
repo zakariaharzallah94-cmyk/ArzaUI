@@ -61,7 +61,7 @@ const Montage: React.FC<{ t: number }> = ({ t }) => <>{SITES.map(([nom, msg, hau
 })}</>;
 
 /** Le site du couvreur : on tient chaque titre lisible, on passe vite entre deux. [début, fin, image, image] */
-const TOIT = [[T.site2 + 0.1, T.site2 + 0.75, 0, 22], [T.site2 + 0.78, T.site2 + 1.1, 22, 82], [T.site2 + 1.1, T.site2 + 2.55, 82, 120], [T.site2 + 2.55, T.site2 + 2.95, 120, 163], [T.site2 + 2.95, T.retour2, 163, 190]];
+const TOIT = [[T.site2 + 0.1, T.site2 + 0.75, 0, 22], [T.site2 + 0.78, T.site2 + 1.1, 22, 82], [T.site2 + 1.1, T.site2 + 2.0, 82, 132], [T.site2 + 2.0, T.site2 + 3.2, 132, 204], [T.site2 + 3.2, T.retour2, 204, 230]];
 export const Film: React.FC = () => {
   const fr = useCurrentFrame(), t = fr / 60, dodo = lerp(t, T.vide + 0.5, T.vide + 1.3, 0, 1, inOut) * (1 - lerp(t, T.rembob, T.rembob + 0.25)), DIVE = T.site2 + 0.78;
   const g1 = lerp(t, T.lien1 + 0.12, T.site1 + 0.2, 0, 1, out) * (1 - lerp(t, T.retour1, T.retour1 + 0.34, 0, 1, out)), g2 = lerp(t, T.lien2 + 0.12, T.site2 + 0.2, 0, 1, out) * (1 - lerp(t, T.retour2, T.retour2 + 0.3, 0, 1, out));
@@ -71,7 +71,7 @@ export const Film: React.FC = () => {
   const zoom = (1 + 0.055 * av + 0.045 * lerp(t, T.vide + 0.4, T.rembob) * (1 - lerp(t, T.rembob, T.rembob + 0.7, 0, 1, inOut))) * (1 + (1080 / L - 1) * plonge), OY = 1180, cy = OY * (1 - plonge) + plonge * 1150, bouge = (a: number, p: number) => a * Math.sin(t * 0.9 + p) * (1 - plonge) * Math.min(1, t * 1.2, (F.duree / 60 - t) * 1.2);
   const vib = t > T.eff && t < T.vide ? 0.9 * Math.sin(t * 150) : 0, tr = `translate(${bouge(3.2, 0) + vib}px,${bouge(4, 1.6) - plonge * (1150 - 960)}px) rotate(${bouge(0.16, 0.7)}deg) scale(${zoom})`;
   const img = F.table[Math.floor(fr / 2)] ?? -1, blanc = g1 > 0.5 ? 1.22 : 1, lum = (1 - 0.62 * dodo) * blanc, rendu = () => <Conversation t={t} />, dernier = F.table.slice(0, Math.floor(fr / 2) + 1).filter((x) => x >= 0).pop() ?? 0, main0 = img >= 0 ? img : dernier, main = DISPO ? DISPO.reduce((a, b) => (Math.abs(b - main0) < Math.abs(a - main0) ? b : a)) : main0;
-  const lf = TOIT.reduce((v, [a, b, c, d]) => (t >= a ? lerp(t, a, b, c, d, inOut) : v), 0), site = <div style={{ position: 'absolute', inset: 0, background: '#1b2833' }}><div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 300, background: '#f4f8fb' }} /><Barre c="#1b2833" /><Img src={seq('lormeau', lf, 190)} style={{ position: 'absolute', left: 0, top: (H - (L * 16) / 9) / 2 * plonge + 84 * (1 - plonge), width: L, height: (L * 16) / 9 }} /></div>;
+  const lf = TOIT.reduce((v, [a, b, c, d]) => (t >= a ? lerp(t, a, b, c, d) : v), 0), site = <div style={{ position: 'absolute', inset: 0, background: '#1b2833' }}><div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 300, background: '#f4f8fb' }} /><Barre c="#1b2833" /><Img src={seq('lormeau', lf, 230)} style={{ position: 'absolute', left: 0, top: (H - (L * 16) / 9) / 2 * plonge + 84 * (1 - plonge), width: L, height: (L * 16) / 9 }} /></div>;
   const plein = plonge > 0.995, montage = t >= T.montage + 0.23 && t < T.fin - 0.01, finU = lerp(t, T.fin - 0.02, T.fin + 0.42, 0, 1, inOut);
   return <AbsoluteFill style={{ background: '#0d0f14', overflow: 'hidden' }}>
     {!plein && !montage && <><AbsoluteFill style={{ transform: `translate(${bouge(-5, 0.4)}px,${bouge(-5, 2)}px) scale(${1.04 + 0.03 * av + 0.25 * plonge})`, filter: `brightness(${1 - 0.3 * dodo})` }}><Fond t={t} /></AbsoluteFill></>}

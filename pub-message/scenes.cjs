@@ -6,7 +6,7 @@ const defile = (v, max) => p => p.evaluate(([v, max]) => { const f = document.qu
 const pret = (vus = []) => async (p, t) => { await p.evaluate(() => document.documentElement.style.scrollBehavior = 'auto'); await p.waitForTimeout(3500); await pause(t, 30); for (const v of vus) { await v(p); await pause(t, 25); await p.waitForTimeout(500); } await pause(t, 60); };
 const fixe = v => p => p.evaluate(v => window.Film.fixe(v), v);
 module.exports = {
-  lormeau: { url: 'lormeau/index.html', prep: pret([40, 82, 122, 160, 0].map(v => defile(v, 160))), chaque: (p, f) => defile(cles(f, [[0, 0], [12, 0], [58, 64], [112, 78], [150, 160], [190, 160]]), 160)(p) },
+  lormeau: { url: 'lormeau/index.html', prep: pret([40, 82, 122, 160, 0].map(v => defile(v, 160))), chaque: (p, f) => defile(cles(f, [[0, 0], [12, 0], [58, 64], [112, 78], [122, 96], [172, 132], [192, 160], [230, 160]]), 160)(p) },
   altana: { url: 'altana/index.html', prep: pret([40, 100, 160, 14].map(fixe)), chaque: (p, f) => fixe(cles(f, [[0, 14], [8, 14], [70, 150]]))(p) },
   piscine: { url: 'piscine/index.html', prep: pret([40, 100, 150, 4].map(fixe)), chaque: (p, f) => fixe(cles(f, [[0, 4], [6, 4], [78, 150]]))(p) },
   lagrive: { url: 'lagrive/index.html', prep: pret(), actes: { 8: clic('#ouvre') } },
