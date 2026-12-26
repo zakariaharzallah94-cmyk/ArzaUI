@@ -123,6 +123,9 @@
   relancé et branché sur FreeLLMAPI par `bash tools/9router.sh` (modèle `free/nvidia/nemotron-3.5-lightning:free`). Ses modèles
   gratuits intégrés (OpenCode Free) répondaient « Model is unavailable » le 20/12. Il ne peut pas faire basculer cette session cloud.
 
+## Jeux sur téléphone (26/12, « trouve une solution pour améliorer nos jeux sur mobile »)
+- `bois-labbe/src/telephone.js`, commun à tous nos jeux : épreuve de la puce au premier lancement, netteté réglée pendant la partie, qualité corrigée au lancement suivant, retour en « Fluide » après un plantage. Détails : skill `jeu-web-3d`.
+
 ## Outils 3D gratuits (23/12, demande : « Installe », captures TikTok « 5 outils gratuits pour que Claude construise en 3D ») — `outils-gratos/OUTILS-3D.md`
 - Dans `/home/user/outils3d` (réinstaller : `bash tools/3d/install.sh`) : `carte3d.py` (MapAnything : photos d'un lieu → 3D), `photo3d.py` (TripoSR : photo d'objet → GLB),
   `squelette.sh` (UniRig : modèle → os et poids). Tout tourne sur processeur. Hunyuan3D **non installé : licence interdite dans l'Union européenne**.
@@ -195,6 +198,7 @@
 ## Pub « Flonflon » (26/12, « pub premium hyper parfaite… montre tes qualités de motion design en montrant des sites ») — `pub-flonflon/`
 - 30,6 s, vertical, une seule prise : la vidéo est elle-même un site qui défile (limonade inventée en 3D Blender), puis les dix sites deviennent une canette ARZA à 1 000 €. Bruitages seuls. Méthode : skill `motion-lancement`, « Deuxième modèle ».
 - Leçon : ne jamais montrer de commande ou de paiement en ligne dans une pub ARZA, l'offre à 1 000 € n'en comprend pas (« il t'écrit », « Nouvelle demande »).
+- **Version de 15 s** (`Court`, `./rendre.sh <mp4> Court`), à publier en premier : 8,8/10 au dernier avis, puis ses remarques corrigées. « J'aime bcp les sfx » (26/12) : reprendre cette bande-son comme base (un vrai bruit par geste, jamais de souffle générique).
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli

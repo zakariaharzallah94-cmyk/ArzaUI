@@ -42,3 +42,11 @@ description: Jeu 3D jouable dans le navigateur (three.js, PC + mobile) publié e
 - Déjà dans Godot, rien à installer : Jolt (physique, par défaut depuis la 4.6), meshoptimizer (modèles allégés, déjà utilisé dans nos jeux), Recast (les ennemis trouvent leur chemin).
 - À ajouter selon le jeu, un seul à la fois : Terrain3D (montagnes), LimboAI (ennemis qui patrouillent, encerclent, attaquent), Effekseer (explosions, magie), Material Maker (textures), Voxel Tools (monde à creuser).
 - godot-mcp laisse Claude piloter l'éditeur : à relire et à faire valider par l'utilisateur avant toute installation.
+
+## Téléphone : réglage automatique commun (26/12) — `bois-labbe/src/telephone.js`
+- Pourquoi : Bois-l'Abbé donnait la qualité la plus basse à tous les téléphones, et PHARE calculait l'image à 0,85 × sans lissage (flou sur un écran 3 ×).
+- `niveau(gl, clé)` : choix du joueur, sinon réglage retenu, sinon épreuve de la puce (~0,2 s, seuil 90, **à recaler sur de vrais appareils**). `cadence()` : écran bloqué à 30 en économie d'énergie.
+  `regulateur()` : vise 60 images/s ; si c'est impossible, 30 images/s nettes plutôt que du flou. `suivi()` : monte ou baisse la qualité au lancement suivant. `essai()` : page fermée en plein chargement = « Fluide » la fois d'après.
+- Image toujours remontée à la définition de l'écran par la passe « EASU » (dans `ambiance-rendu.js`, reprise dans `GradeShader` de PHARE) ; lissage ×4 partout, presque gratuit sur les puces de téléphone.
+- Menu Pause du Bois-l'Abbé : « Sur ce téléphone : …, 58 images par seconde, netteté 1,5 ». Demander une capture à l'utilisateur, c'est la seule vraie mesure (pas de carte graphique ici).
+- Tests : `node tools/jeu-telephone.mjs dist-essai` (Bois-l'Abbé), `node tools/telephone.mjs <dossier>` (PHARE) ; environ 1 min et 15 s.
