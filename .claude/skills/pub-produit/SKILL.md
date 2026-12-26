@@ -109,4 +109,6 @@ Exemple complet : `references/organiseur-auto.md`.
 - Ce que le relecteur a trouvé (8/10) : entre deux coups éloignés, l'outil doit **sortir du champ** au lieu de flotter devant les mots ; aucun objet n'attend sa réplique dans le cadre ; un copeau est un ruban dont les tours s'écartent, pas un rouleau ;
   montrer le suspense à l'image aussi (« ? ? ? ? € »), pas seulement à la voix.
 - Maquette à arêtes (`scene3d/maquette.py`) : même scène, une seule matière grise et le nœud Wireframe ; aucune carte graphique nécessaire.
+- **Qualité d'image sur TikTok (26/12, « je veux la même qualité d'image »)** : TikTok écrase les textures fines. Fond presque noir et lisse, sujet dans un halo, une bande bleue d'un côté et orange de l'autre (`scene3d/nuit.py`), 1080×1920 calculé en natif, 60 i/s, obturateur .8.
+  Lumière de face **sans reflet** (`visible_glossy = False`), sinon les rouges et le prix pâlissent ; le métal reçoit deux lumières réservées aux reflets. Contrôle : recompresser un extrait en HEVC 900 kbit/s et regarder un détail à 100 %. À la publication, activer l'envoi en haute qualité.
 

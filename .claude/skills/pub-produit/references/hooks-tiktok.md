@@ -51,3 +51,10 @@ Même vidéo, trois débuts, un par jour, sans payer. Garder celui que les gens 
 - À reprendre : montrer le brut (maquette grise, traits) une seconde ou deux, puis la même image finie, au même endroit.
 - Même recette chez sam.aion (vidéo envoyée le 26/12, publiée le 06/11) : 184 200 vues, 7 038 j'aime, 3 031 enregistrements. 14 s, un seul plan, **écran filmé au téléphone dans une pièce sombre**, un nuage de points qui bouge
   (carnet de notes Obsidian), une phrase fixe de deux lignes qui pique le spectateur (« Pendant que vous scrollez, mon IA apprend toute seule »), aucune voix. Troisième vidéo de ce type envoyée par l'utilisateur : c'est le format qu'il aime regarder.
+
+## Trouver les pépites soi-même (26/12, idée « /outliers » de melvynx.dev, refaite gratuitement)
+- `python3 tools/pepites.py <compte…> [n=60] [min=3] [depuis=AAAAMM]` : vidéos qui font au moins 3 fois la médiane de leur compte, sans clé ni compte à connecter. À lancer avant d'écrire une accroche, puis regarder les 2 ou 3 meilleures avec `regarder-video`.
+- Reprendre la **structure** (la situation, l'ordre, le rythme), jamais les phrases ni la marque.
+- melvynx.dev `7716899409442737430` (×17, 140 800 vues) : « Dimanche, 22 heures, un client écrit à ton resto… » : une heure précise, un vrai commerce, le client agit pendant que le patron dort. À décliner pour ARZA : « Dimanche, 22 heures. Quelqu'un cherche un couvreur. Il tombe sur qui ? »
+- tonytuyisenge : ses 8 meilleures vidéos (×6 à ×32) sont toutes un motion design joué sur son ordinateur, filmé dans le noir, avec une phrase fixe en haut. La meilleure (155 900 vues) montre un **vrai geste** : un cutter rouge découpe des papiers, qui deviennent le logo.
+  Public de curieux, pas de clients : bon pour faire connaître le compte, pas pour vendre.

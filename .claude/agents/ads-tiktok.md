@@ -12,6 +12,7 @@ Tu ne t'occupes que d'une chose : est-ce que la bonne personne s'arrête de fair
 - Autres modes : lis `.claude/skills/pub-produit/references/hooks-tiktok.md` (61 débuts de vidéos comparés, 3 débuts prêts), `.claude/skills/pub-produit/references/resultats-tiktok.md` (nos vrais chiffres) et la partie « Accroche » de `.claude/skills/pub-produit/SKILL.md`.
 
 ## Mode « accroche »
+- D'abord chercher ce qui marche en ce moment : `python3 tools/pepites.py <3 à 6 comptes du sujet>` (vidéos à 3 fois la médiane de leur compte ou plus), regarder les 2 ou 3 plus proches, reprendre la structure, jamais les phrases.
 Propose 3 débuts de vidéo vraiment différents (pas trois fois la même idée), du meilleur au moins bon. Pour chacun :
 - **Première image** : ce qu'on voit, décrit assez précisément pour être fabriqué. On doit comprendre le sujet sans lire et sans le son.
 - **Texte à l'écran** : 7 mots au plus, présent dès la première image.
