@@ -12,6 +12,6 @@ V['B92'] = max(fin('B91') + .06, T['neuf'] - .06); V['B93'] = fin('B92') + .10; 
 V['B40'] = fin('B93') + .30
 for k in range(1, 5): V[f'B4{k}'] = fin(f'B4{k - 1}') + (.14 if k < 3 else .12)
 T['et'] = [V['B40'] + .06, V['B41'] + .06, mot('B42', 'nom')]; T['prix'] = V['B43'] + .04; T['compris'] = V['B44'] + .06
-T['retour'] = fin('B44') + .12; V['B50'] = T['retour'] + .30; T['offre'] = T['retour'] + .56; V['B51'] = fin('B50') + .12
-T['f0'] = V['B51'] - .06; T['g'] = [mot('B51', 'ton'), mot('B51', 'métier') + .02, mot('B51', 'métier') + .24]
-T['boum'] = fin('B51') + .62; T['fin'] = round((T['boum'] + .46) * 30) / 30
+T['retour'] = fin('B44') + .12; V['B50'] = T['retour'] + .30; V['B51'] = fin('B50') + .12
+T['f0'] = V['B50'] + .03; T['offre'] = mot('B51', 'ton') - .16; T['g'] = [mot('B51', 'ton'), mot('B51', 'métier') + .02, mot('B51', 'métier') + .24]
+T['boum'] = fin('B51') + .95; T['fin'] = round((T['boum'] + .46) * 30) / 30

@@ -18,6 +18,6 @@ for B, (g, v, tete) in PRISES.items():
 V, mot = {}, lambda n, q: V[n] + next(t for m, t in M[n]['mots'] if m.startswith(q)); fin = lambda n: V[n] + M[n]['L']
 exec(open(ICI + 'pose.py').read())
 piste = np.zeros(int((T['fin'] + .5) * SR))
-for n, a in V.items(): y = M[n]['y']; niv = np.sqrt((y[np.abs(y) > .02] ** 2).mean()); i = int(a * SR); piste[i:i + len(y)] += y * .16 / niv * {'B80': 1.26, 'B81': 1.26, 'B90': 1.2, 'B91': 1.1}.get(n, 1)
+for n, a in V.items(): y = M[n]['y']; niv = np.sqrt((y[np.abs(y) > .02] ** 2).mean()); i = int(a * SR); piste[i:i + len(y)] += y * .16 / niv * {'B80': 1.4, 'B81': 1.4, 'B90': 1.2, 'B91': 1.1}.get(n, 1)
 piste = piste[:int(T['fin'] * SR)]; sf.write(ICI + 'public/voix.wav', piste, SR); json.dump(dict({k: ([round(float(x), 3) for x in v] if isinstance(v, list) else round(float(v), 3)) for k, v in T.items()}), open(ICI + 'src/temps.json', 'w'), indent=1)
 json.dump({n: [round(V[n], 3), round(fin(n), 3), ' '.join(m for m, _ in M[n]['mots'])] for n in V}, open(ICI + 'src/voix.json', 'w'), indent=1, ensure_ascii=False); print(open(ICI + 'src/temps.json').read()); print({n: (round(V[n], 2), round(fin(n), 2)) for n in V})

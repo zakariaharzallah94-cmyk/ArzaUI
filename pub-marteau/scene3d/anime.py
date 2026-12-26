@@ -16,11 +16,11 @@ def cle(sock, v, k):
 
 # ---------- caméra : hauteur visée, largeur du cadre, azimut (deg), plongée (deg)
 ZPL = ETAG + HP / 2; NEUFZ = ZPL
-KZ = [(0, -.118), (H[-1], -.122), (T['p1'] - .1, -.158), (T['p2'], -.215), (T['p2'] + .30, -.240), (T['toi'] + .02, -.505), (T['aie'] + .02, -.540), (T['pose'] + .05, ZPL - .02), (T['r'][2], ZPL - .012), (T['neuf'] + .06, ZPL + .032), (T['et'][0] - .45, ZPL + .036), (T['et'][0], -2.235), (T['et'][1], -2.365), (T['et'][2], -2.52), (T['prix'], ZP - .045), (T['retour'], ZP - .055), (T['retour'] + .42, -.052), (T['boum'], -.056), (T['fin'], -.118)]
-KW = [(0, .428), (.10, .425), (H[-1], .436), (T['p1'], .458), (T['p2'], .462), (T['toi'] + .3, .455), (T['aie'], .435), (T['pose'], .43), (T['r'][0], .385), (T['r'][2], .368), (T['neuf'] + .1, .392), (T['et'][0] - .5, .385), (T['et'][0], .476), (T['et'][2], .476), (T['prix'], .47), (T['compris'], .455), (T['retour'], .445), (T['retour'] + .42, .44), (T['offre'], .435), (T['fin'], .428)]
-KA = [(0, -9), (H[-1], -12), (T['p1'], 6), (T['p2'], 12), (T['toi'] + .2, 7), (T['pose'], -4), (T['r'][0], -17), (T['r'][2], -9), (T['neuf'] + .4, 0), (T['et'][0], 11), (T['et'][1], -9), (T['et'][2], 9), (T['prix'], 0), (T['compris'], -7), (T['retour'], -9), (T['retour'] + .42, -12), (T['fin'], -9)]
+KZ = [(0, -.118), (H[-1], -.122), (T['p1'] - .1, -.158), (T['p2'], -.215), (T['p2'] + .30, -.240), (T['toi'] + .02, -.505), (T['aie'] + .02, -.540), (T['pose'] + .05, ZPL - .02), (T['r'][2], ZPL - .012), (T['neuf'] + .06, ZPL + .032), (T['et'][0] - .45, ZPL + .036), (T['et'][0], -2.300), (T['et'][1], -2.370), (T['et'][2], -2.440), (T['prix'], -2.520), (T['retour'], -2.530), (T['retour'] + .42, -.052), (T['boum'], -.056), (T['fin'], -.118)]
+KW = [(0, .428), (.10, .425), (H[-1], .436), (T['p1'], .458), (T['p2'], .462), (T['toi'] + .3, .455), (T['aie'], .435), (T['pose'], .43), (T['r'][0], .385), (T['r'][2], .368), (T['neuf'] + .1, .392), (T['et'][0] - .5, .385), (T['et'][0], .445), (T['et'][2], .445), (T['prix'], .442), (T['compris'], .436), (T['retour'], .428), (T['retour'] + .42, .44), (T['offre'], .435), (T['fin'], .428)]
+KA = [(0, -9), (H[-1], -12), (T['p1'], 6), (T['p2'], 12), (T['toi'] + .2, 7), (T['pose'], -4), (T['r'][0], -17), (T['r'][2], -9), (T['neuf'] + .4, 0), (T['et'][0], 10), (T['et'][1], 5), (T['et'][2], -3), (T['prix'], -6), (T['compris'], -2), (T['retour'], 3), (T['retour'] + .42, -12), (T['fin'], -9)]
 KX = [(0, 0), (T['et'][0] - .6, 0), (T['et'][0] - .1, .013), (T['compris'], .013), (T['retour'], .010), (T['retour'] + .42, 0), (T['fin'], 0)]
-KP = [(0, 7), (H[-1], 3), (T['p1'], 5), (T['toi'] + .3, -2), (T['pose'], 8), (T['neuf'], 3), (T['et'][0], 5), (T['prix'], 9), (T['retour'], 7), (T['retour'] + .42, 4), (T['fin'], 7)]
+KP = [(0, 7), (H[-1], 3), (T['p1'], 5), (T['toi'] + .3, -2), (T['pose'], 8), (T['neuf'], 3), (T['et'][0], 4), (T['prix'], 4), (T['retour'], 3), (T['retour'] + .42, 4), (T['fin'], 7)]
 AT_ = T['fin'] - .12
 CHOCS = [(T['prix'] + .055 * i, .45) for i in range(1, 4)] + [(h, .55) for h in H[:-1]] + [(H[-1], 1.0), (T['p1'], .9), (T['p2'], .9), (T['pose'], 1.3), (T['prix'], 1.5), (T['compris'], .9), (T['f0'], .8)] + [(g, .5) for g in T['g']] + [(T['offre'], .7), (T['boum'], 1.5), (AT_, .8), (T['titre'], .7)]
 def camera(t):
@@ -129,18 +129,18 @@ def rabot(t):
     e = ligne(t, [(0, 0), (R0[0] - .02, 0), (R0[0] + .1, .85), (T['neuf'] - .05, .9), (T['neuf'] + .10, 1.9), (T['neuf'] + .45, 1.15), (T['boum'], 1.15), (T['boum'] + .03, 0), (T['fin'], 0)]); cle(LUEUR, e, 'lueur'); cle(DEFILE, ligne(t, [(0, .5), (T['neuf'] + .35, .5), (T['neuf'] + 1.35, .06), (T['fin'], .06)]), 'defile')
 
 # ---------- le mètre file jusqu'au prix, puis tout remonte
-ZB0, ZB1 = ZM - .055, ZP + .070
+ZB0, ZB1 = ZM - .055, ZP + .064
 def metre(t):
     p = T['et'][0] - .62; d = t - p
     if d < 0 or t > T['retour'] + .6: pose(METRE, CACHE); pose(BOUT, CACHE)
     else:
-        u = born(d / .20); y = -.075 - .35 * (1 - u ** 1.6); pose(METRE, (.012, y, ZM - .066 + .20 * (1 - u) ** 2 + .004 * amorti(d - .2, 9, 9)), (0, rad(90), rad(90)))
+        u = born(d / .20); y = -.075 - .35 * (1 - u ** 1.6); pose(METRE, (XT + .012, y, ZM - .066 + .20 * (1 - u) ** 2 + .004 * amorti(d - .2, 9, 9)), (0, rad(90), rad(90)))
         zb = ligne(t, [(p + .24, ZB0), (T['et'][0] + .02, ETIQ[0][2] - .01), (T['et'][0] + .22, ETIQ[0][2] - .035), (T['et'][1] + .02, ETIQ[1][2] - .01), (T['et'][1] + .22, ETIQ[1][2] - .035), (T['et'][2] + .02, ETIQ[2][2] - .01), (T['et'][2] + .30, ETIQ[2][2] - .04), (T['prix'], ZB1)], lambda u: born(u) ** 1.5 if u < 1 else 1)
         if t > T['prix']: zb += .010 * abs(amorti(t - T['prix'], 9, 11))
         if t > T['retour']: zb = lerp(ZB1, ZB0, entre((t - T['retour']) / .24))
-        pose(BOUT, (.0, -.012, zb), (0, rad(.7) * math.sin(t * 13) * (1 if t < T['prix'] else math.exp(-6 * (t - T['prix']))), 0))
+        pose(BOUT, (XT, -.012, zb), (0, rad(.7) * math.sin(t * 13) * (1 if t < T['prix'] else math.exp(-6 * (t - T['prix']))), 0))
     for (e, s, z), a in zip(ETIQ, T['et']):
-        d = t - a; an = rad(94) if d < 0 else rad(94) * math.exp(-11 * d) * math.cos(24 * d); pose(e, (s * .033, -.006, z), (0, 0, -s * abs(an)))
+        d = t - a; an = rad(94) if d < 0 else rad(94) * math.exp(-11 * d) * math.cos(24 * d); pose(e, (XT + .033, -.006, z), (0, 0, -s * abs(an)))
     for i, (e, x) in enumerate(CH):
         claque(e, t, T['prix'] + .055 * i, (x, -.002, 0), i, None, .13, (.03 * (i - 2), -.50, .30)) if i < 4 else pose(e, (x, -.002, 0), (0, .10 * amorti(t - T['prix'] - .19, 5, 8), 0))
     claque(TC, t, T['compris'], (0, Z0 + .008, ZT), 0)

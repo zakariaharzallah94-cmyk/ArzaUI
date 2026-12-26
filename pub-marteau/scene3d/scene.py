@@ -183,15 +183,15 @@ for j in range(40):
     for s in range(6): k = j * 7 + s; F.append((k, k + 1, k + 8, k + 7))
 me = bpy.data.meshes.new('ruban'); me.from_pydata(V, [], F); u = me.uv_layers.new(); [setattr(u.data[li], 'uv', U[me.loops[li].vertex_index]) for li in range(len(me.loops))]; me.polygons.foreach_set('use_smooth', [True] * len(F)); lier(bpy.data.objects.new('ruban', me), RUB, BOUT)
 boite('crochet', LR * 1.02, .016, .0022, ACIER, (0, -.004, .0), .0006, parent=BOUT); boite('crochet2', LR * .8, .0016, .016, ACIER, (0, -.0108, .008), .0005, parent=BOUT)
-ETIQ = []
-for k, (f, z, s) in enumerate((('et5', -2.215, 1), ('et10', -2.385, -1), ('etn', -2.555, 1))):
-    e = vide(f, (s * .033, -.006, z)); w, h = .165, .077; plaque(f + '-f', w, h, pose_img(f, TEX + f + '.png', .32, .5, use=.5), .006, .003, .0012, e).location = (s * w / 2, 0, 0); boite(f + '-d', w - .008, .0016, h - .008, DOS, (s * w / 2, .0044, 0), .0006, 1).parent = e; [vis((s * .006, -.004, q * h * .36), e, .0032, LAITON) for q in (-1, 1)]; ETIQ.append((e, s, z))
-ZP = -2.86; PRIX = vide('prix', (0, 0, ZP)); xs = 0; CH = []
-TP = .150; larg = sum(avance(c) if c != ' ' else .13 for c in '1 000 €') * TP; xs = -larg / 2
+ETIQ = []; XT = -.150   # le ruban descend à gauche, les plaques de l'offre s'ouvrent à droite et restent toutes à l'écran
+for k, (f, z, s) in enumerate((('et5', -2.250, 1), ('et10', -2.345, 1), ('etn', -2.440, 1))):
+    e = vide(f, (XT + .033, -.006, z)); w, h = .288, .0847; plaque(f + '-f', w, h, pose_img(f, TEX + f + '.png', .32, .5, use=.5), .006, .003, .0012, e).location = (s * w / 2, 0, 0); boite(f + '-d', w - .008, .0016, h - .008, DOS, (s * w / 2, .0044, 0), .0006, 1).parent = e; [vis((s * .006, -.004, q * h * .36), e, .0032, LAITON) for q in (-1, 1)]; ETIQ.append((e, s, z))
+ZP = -2.585; PRIX = vide('prix', (0, 0, ZP)); xs = 0; CH = []
+TP = .142; larg = sum(avance(c) if c != ' ' else .13 for c in '1 000 €') * TP; xs = -larg / 2
 for c in '1 000 €':
     if c == ' ': xs += .13 * TP; continue
     e = vide('p-' + c, parent=PRIX); o = texte(c, TP, .011, ORANGE, bis=.0016, parent=e, aligne='CENTER'); o.rotation_euler = (rad(90), 0, 0); o.location = (0, -.012, -TP * .35); CH.append((e, xs + avance(c) * TP / 2)); xs += avance(c) * TP
-TC = enseigne('compris', .30, .073, TEX + 'compris.png', .007); ZT = ZP - .118
+TC = enseigne('compris', .30, .073, TEX + 'compris.png', .007); ZT = ZP - .110
 
 # ---------- décor accroché, qu'on croise en descendant
 def accroche(n, x, z, ech=1., rot=(0, 0, 0), y=-.03): e = modele(n, ech); e.location = (x, y, z); e.rotation_euler = [rad(a) for a in rot]; cyl('clou', .004, .05, ROUILLE, (x, -.02, z + .02)); return e
