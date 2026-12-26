@@ -1,0 +1,2 @@
+const { chromium } = require('playwright');
+(async()=>{const [,,f,o,w,h,s]=process.argv;const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:+(s||1)});await p.goto('file://'+require('path').resolve(f.split('#')[0])+(f.includes('#')?'#'+f.split('#')[1]:''));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:o,omitBackground:true,fullPage:!s});await b.close()})()

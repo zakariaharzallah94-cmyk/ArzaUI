@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Ram;src:url(polices/RammettoOne-Regular.ttf)}@font-face{font-family:Any;src:url(polices/Anybody.ttf);font-weight:100 900;font-stretch:50% 150%}
+body{margin:0;width:2048px;height:1408px;overflow:hidden;background:#17131F}.c{position:absolute;width:409.6px;box-sizing:border-box;padding:0 9px}.c img{width:100%;display:block;margin-bottom:18px;border-radius:22px}
+.b{position:relative;width:1240px;height:1840px;background:#FF4427;overflow:hidden}.b svg{position:absolute;inset:0}.b b{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font:400 158px/1 Ram;color:#FFF6DE;letter-spacing:-2px}
+</style><body><script>
+if(location.hash=='#boite'){document.body.style.cssText='width:1240px;height:1840px';let s='';for(let i=0;i<30;i++){const a=i/30*6.2832,b=(i+.5)/30*6.2832;s+=`<path fill="#FF6B4A" d="M620 920L${620+1400*Math.cos(a)} ${920+1400*Math.sin(a)}L${620+1400*Math.cos(b)} ${920+1400*Math.sin(b)}Z"/>`}
+document.body.innerHTML=`<div class=b><svg width=1240 height=1840>${s}</svg><b>envoyer</b></div>`}
+else{const S=['restaurant','altana','cape','chocolatier','lunettes','lagrive','piscine','horloger','lormeau','vauquelot'];let h='';for(let c=0;c<5;c++){h+=`<div class=c style="left:${c*409.6}px;top:${[-60,-420,-200,-560,-320][c]}px">`;for(let r=0;r<5;r++)h+=`<img src="sites/${S[(c+r*5)%10]}.png">`;h+='</div>'}document.body.innerHTML=h}
+</script>

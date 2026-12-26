@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:Ram;src:url(polices/RammettoOne-Regular.ttf)}
+@font-face{font-family:Any;src:url(polices/Anybody.ttf);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Fam;src:url(polices/FamiljenGrotesk.ttf);font-weight:400 700}
+body{margin:0}svg{display:block}
+</style><body><script>
+const G={
+ citron:{f:'#FFC61A',r:'#FFD95A',e:'#25104A',p:'#FFF6DE',a:'#FF4A2E',ec:'#FFB400',ch:'#FFE45C',nom:'citron',ing:'Eau, citron, sucre de canne, bulles.'},
+ sanguine:{f:'#FF4427',r:'#FF6B4A',e:'#3D0720',p:'#FFE9DC',a:'#FFC61A',ec:'#FF7A1A',ch:'#D81E3A',nom:'orange sanguine',ing:'Eau, orange sanguine, sucre de canne, bulles.'},
+ vert:{f:'#12A150',r:'#2FBF6A',e:'#04291A',p:'#EDFBD9',a:'#FFC61A',ec:'#3FAE2A',ch:'#C6EE5A',nom:'citron vert',ing:'Eau, citron vert, sucre de canne, bulles.'},
+ arza:{f:'#17131F',r:'#221C2E',e:'#FFC61A',p:'#FFF6DE',a:'#FF4A2E',ec:'#FFB400',ch:'#FFE45C',nom:'',ing:''}
+};
+const [k0,mot]=(location.hash.slice(1)||'citron').split('-'),k=k0,c=G[k],W=2048,H=1408,F=W/2;
+const P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+function tranche(R){let s=`<circle r="${R}" fill="${c.ec}"/><circle r="${R*.93}" fill="${c.p}"/>`;const n=10;for(let i=0;i<n;i++){const a0=i/n*6.2832+.045,a1=(i+1)/n*6.2832-.045,m=(a0+a1)/2,r1=R*.86,r0=R*.12;
+ const A=P(r0,m),B=P(r1*.93,a0),C=P(r1*.93,a1),D=P(r1*1.03,m);s+=`<path d="M${A} L${B} Q${P(r1*1.02,a0+.03)} ${P(r1,a0+.12)} Q${D} ${P(r1,a1-.12)} Q${P(r1*1.02,a1-.03)} ${C}Z" fill="${c.ch}"/>`;
+ s+=`<path d="M${P(R*.4,m)} L${P(R*.7,m)}" stroke="${c.p}" stroke-width="${R*.022}" stroke-linecap="round" opacity=".75"/>`}
+ return s}
+function rayons(cx,cy,n){let s='';for(let i=0;i<n;i++){const a=(i/n)*6.2832,b=((i+.5)/n)*6.2832;s+=`<path d="M${cx} ${cy}L${cx+2600*Math.cos(a)} ${cy+2600*Math.sin(a)}L${cx+2600*Math.cos(b)} ${cy+2600*Math.sin(b)}Z" fill="${c.r}"/>`}return s}
+function store(y,h,n){let s='';const w=F/n;for(let i=0;i<n;i++)s+=`<path d="M${i*w} ${y}h${w}v${h}a${w/2} ${w/2} 0 0 1 ${-w} 0Z" fill="${i%2?c.p:c.a}"/>`;return `<rect y="0" width="${F}" height="${y+2}" fill="${c.e}"/>`+s}
+const T=(x,y,t,s,f,o='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" ${o}>${t}</text>`;
+const ANY=(w,st)=>`style="font-family:Any;font-weight:${w};font-stretch:${st}%"`;
+function face(i){
+ if(k==='arza')return `<g transform="translate(${i*F} 0)"><svg width="${F}" height="${H}" viewBox="0 0 ${F} ${H}">
+ <rect width="${F}" height="${H}" fill="${c.f}"/>${rayons(F/2,880,26)}${store(150,40,16)}
+ <g transform="translate(${F/2} 560)">${T(0,0,'ton',250,c.p,'style="font-family:Ram"')}${T(0,215,'site',250,c.p,'style="font-family:Ram"')}</g>
+ <rect x="212" y="850" width="${F-424}" height="236" rx="34" fill="${c.e}"/>
+ ${T(F/2,1024,'1 000 €',158,c.f,ANY(900,92))}
+ ${T(F/2,1150,'TOUT COMPRIS',58,c.e,ANY(850,112)+' letter-spacing="3"')}
+ ${T(F/2,300,'ARZA STUDIO',58,c.e,ANY(850,125)+' letter-spacing="6"')}
+ <rect y="1270" width="${F}" height="138" fill="${c.e}"/></svg></g>`;
+ return `<g transform="translate(${i*F} 0)"><svg width="${F}" height="${H}" viewBox="0 0 ${F} ${H}">
+ <rect width="${F}" height="${H}" fill="${c.f}"/>${rayons(F/2,1010,28)}
+ <g transform="translate(${F/2} 1075)"><g>${tranche(330)}</g></g>
+ ${store(150,40,16)}
+ <g style="font-family:Ram;paint-order:stroke" stroke="${c.f}" stroke-width="34" stroke-linejoin="round">${mot&&!i?T(F/2,600,'il',330,c.e)+T(F/2,758,'regarde.',132,c.e):T(F/2,560,'flon',264,c.e)+T(F/2,774,'flon',264,c.e)}</g>
+ ${mot&&!i?'':T(F/2+118,326,'LIMONADE',45,c.e,ANY(880,112)+' letter-spacing="3"')+T(F/2+118,374,'DE BAL',45,c.e,ANY(880,112)+' letter-spacing="3"')}
+ <rect y="1206" width="${F}" height="202" fill="${c.e}"/>
+ ${T(F/2,1278,c.nom.toUpperCase(),50,c.p,ANY(850,115)+' letter-spacing="4"')}
+ </svg></g>`}
+function dos(){if(k==='arza')return '';
+ const b=[];let x=0;for(let i=0;i<46;i++){const w=[2,3,5,2,4,6,3][(i*5+i*i)%7];if(i%2==0)b.push(`<rect x="${x}" width="${w}" height="120"/>`);x+=w}
+ return [0,1].map(i=>`<g transform="translate(${i*F} 0)"><g transform="translate(0 760) rotate(-90)" fill="${c.e}">${T(0,18,i?'33 cl  ·  à boire en dansant':c.ing,30,c.e,'style="font-family:Fam;font-weight:700"')}</g></g>`).join('')}
+document.body.innerHTML+=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${face(0)}${face(1)}${dos()}</svg>`;
+</script>
