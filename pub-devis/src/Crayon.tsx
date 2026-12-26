@@ -36,7 +36,7 @@ const homographie = (c: number[][]) => { // carré W × H → 4 coins (px) : mat
 };
 const RANGS = [[1058, 1122], [1163, 1227], [1268, 1332], [1375, 1437], [1478, 1542]], DW = 900, DQ = DW / 1839;
 const Appli: React.FC = () => {
-  const f = useCurrentFrame() + P.app, dic = s(9), touche = dic - 12, fini = z(9) + 8, calc = fini + 10, doc = s(10) - 26, cinq = [0, 0.16, 0.34, 0.55, 0.76, 0.97].map((u) => dic + u * (z(9) - dic));
+  const f = useCurrentFrame() + P.app, dic = s(9), touche = dic - 12, fini = z(9) + 8, calc = fini + 10, doc = s(10) - 26, cinq = [0, 0.29, 0.42, 0.62, 0.82, 0.98].map((u) => dic + u * (z(9) - dic));
   const n = cinq.filter((c) => f >= c).length - 1, ecran = f < touche ? 'vide' : f < fini ? `ecoute${Math.max(0, n)}` : 'devis', appui = f >= touche && f < touche + 9, o = lerp(f, touche, touche + 30, 0, 1);
   const zoom = 1.0 + 0.12 * lerp(f, P.app, dic, 0, 1, E.inOut) + 0.05 * lerp(f, dic, fini, 0, 1, E.lin), monte = lerp(f, doc, doc + 34, 0, 1), tot = s(10) + 40, vers = lerp(f, tot - 6, tot + 34, 0, 1, E.inOut), rond = lerp(f, tot + 18, tot + 42, 0, 1, E.inOut);
   return <AbsoluteFill style={{ background: '#8d857b', overflow: 'hidden' }}>
