@@ -30,7 +30,7 @@ pose(k('foley-fabric-slide', .9), G['sort'] - .15, .28, .3)
 def vibre(d=.34):
     n = int(d * SR); t = np.arange(n) / SR; x = np.sign(np.sin(2 * np.pi * 158 * t)) * .5 + np.sin(2 * np.pi * 316 * t) * .4 + .25 * rng.normal(0, 1, n); return filtre(x, 110, 1500) * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .04)
 pose(vibre(), G['vibre'], .30, .2, .2); pose(vibre(), G['vibre'] + .46, .26, .2, .2); pose(note(83, .5), G['vibre'], .13, .2, .4); pose(note(88, .7), G['vibre'] + .1, .11, .2, .4)
-pose(coup(44, .9, .26), a(6), .42, 0, .4); pose(trait(.4), a(7) - .66, .5); pose(k('foley-card-touch', .8), a(7) - .4, .4)
+pose(coup(44, .9, .26), a(6), .42, 0, .4); pose(trait(.4), a(7) + .8, .5); pose(k('foley-card-touch', .8), a(7) + 1.05, .3)
 # l'appli : l'appui, la dictée, les lignes du devis
 dic = a(9); touche = dic - .2; fini = z(9) + 8 / 60; doc = a(10) - 26 / 60; tot = a(10) + 40 / 60
 pose(souffle(.55, 260, 2200, .5), app - .16, .34); pose(k('foley-wood-touch', .9), app + .02, .4); pose(k('click-tap-medium'), touche, .6); pose(note(79, .3), touche + .04, .11); pose(note(84, .4), touche + .13, .11)

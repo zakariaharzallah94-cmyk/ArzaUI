@@ -36,3 +36,11 @@
 - Pubs quotidiennes arrêtées par l'utilisateur le 24/12 ; celle-ci a été reprise à sa demande pour ce jour seulement. Pour la suivante, s'il en redemande : un sujet de jour, et une version plus courte (30 s).
 - Contrôle : −14,1 LUFS, pic −1,1 dB, aucun flash. Corrigé après le rendu : une image presque noire avant le carton vert (`coupeCarton: true`) et l'heure du message (20:47 comme la signature).
   Pour corriger un passage sans tout refaire : `remotion render --frames=a-b --muted`, puis assembler avec `trim` + `concat` (ffmpeg).
+
+## 26/12 : « Le prix rayé » (PubCrayon, ~43 s)
+- Histoire : Karim, carreleur, écrit 1 800 € au crayon, se raconte que c'est trop cher et descend tout seul à 1 200 €. La cliente écrit : elle avait prévu 2 000 €. « Elle n'avait encore rien dit. T'as négocié tout seul. »
+- Mieux : le personnage écrit dès l'image 0 et on lit son prix baisser (on reste pour voir où il s'arrête), accroche écrite qui promet la perte, vrai son de crayon sur papier, dernier plan = premier plan (boucle).
+- Technique : `scene3d/crayon.py` (main WebXR posée par moindres carrés, tracé des chiffres synchronisé avec les gestes, `--reperes` = positions à l'écran pour accrocher du texte au papier) ; 405 images à 15 i/s,
+  échelle .667, 9 échantillons, ~25 s par image ; `rendu-crayon.py rendre` puis `video` (RIFE, ~15 min). L'appli est posée sur le vrai téléphone 3D éteint (plan V3, une seule image) par homographie, avec 3 px de marge transparente sinon les bords crénellent.
+- Son : `make-audio-crayon.py` (traits de crayon BigSoundBank 3233 à 3235 et 0221, CC0, un extrait par geste choisi selon sa durée).
+- Erreurs évitées : étiquettes à droite coupées et cachées par les boutons TikTok → à gauche ; sous-titre sur le message de la cliente → en haut ; voix qui ne disait pas « 60 × 60 » alors que l'écran l'écrit.

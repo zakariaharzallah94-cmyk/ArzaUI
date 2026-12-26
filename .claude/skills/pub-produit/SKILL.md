@@ -51,3 +51,11 @@ Exemple complet : `references/organiseur-auto.md`.
 - **5. Le produit répare la scène exacte** : même objet, même nombre, même personne ; une démonstration de 8 à 10 s, une seule promesse.
 - **6. La fin répond à l'accroche** et reboucle sur la première image (même cadre, même geste).
 - Contrôle : couper le son et lire seulement les images ; puis se demander à 1 s, 3 s, 10 s et à la moitié « qu'est-ce que j'attends encore ? ». Sans réponse, la scène est à refaire.
+
+## Pub « quelqu'un écrit » (25-26/12, demande : « un moment où le personnage écrit… rester, puis l'emmener jusqu'à la fin »)
+- Deux modèles : `pub-devis/` « Le prix rayé » (main et crayon en 3D sur un bloc) et `pub-message/` « Le message effacé » (deux mains qui tapent sur un téléphone, vu par la personne).
+- Pourquoi on reste : on lit ce qui s'écrit et on veut connaître la suite (le prix va-t-il encore baisser ? va-t-il envoyer le message ?). Écrire dès l'image 0, ne jamais montrer la fin d'une phrase avant qu'elle soit tapée.
+- Pourquoi on va au bout : un retournement au milieu (la cliente avait prévu plus ; le client a tout effacé), puis la même scène rejouée avec le produit, et une dernière image identique à la première.
+- Mains : maillage « generic-hand » des WebXR Input Profiles (MIT, à créditer), poses calculées par moindres carrés (`scene3d/pouces.py`, `main-crayon.py`). Rendre **les mains seules sur fond transparent** (WebP) et poser l'écran
+  dessous dans Remotion : on peut changer tout le contenu de l'écran sans refaire la 3D.
+- Texte à l'écran = exactement ce que dit la voix ou ce que montre l'appli ; garder libres la droite et le bas (boutons et légende TikTok).

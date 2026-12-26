@@ -24,7 +24,7 @@ const Perte: React.FC<{ f: number; k: number }> = ({ f, k }) => {
   const at = Math.round(G.ecrit[k + 1][1] * 60) + 4; if (f < at || f >= P.app) return null;
   const n = Math.min(R.prix.length - 1, f / 2), i = Math.floor(n), u = n - i, p = (c: number) => { const q = R.prix[i][k * 2 + 1], w = R.prix[Math.min(i + 1, R.prix.length - 1)][k * 2 + 1]; return q[c] * (1 - u) + w[c] * u; }, e = lerp(f, at, at + 16, 0, 1);
   const g = R.prix[i][k * 2], d = R.prix[i][k * 2 + 1], ech = Math.hypot(d[0] - g[0], d[1] - g[1]) / 545, ang = (Math.atan2(d[1] - g[1], d[0] - g[0]) * 180) / Math.PI;
-  return <div style={{ position: 'absolute', left: p(0) + 18, top: p(1) - 62 * ech, font: `400 ${108 * ech}px/1 Crayon`, color: '#c8322a', whiteSpace: 'nowrap', transform: `rotate(${ang - 5}deg)`, transformOrigin: '0 50%', clipPath: `inset(-20% ${100 - e * 100}% -20% 0)`, mixBlendMode: 'multiply' }}>−200 €</div>;
+  return <div style={{ position: 'absolute', right: 1080 - g[0] + 6 * ech, top: p(1) - 46 * ech - (d[1] - g[1]), font: `400 ${86 * ech}px/1 Crayon`, color: '#c8322a', whiteSpace: 'nowrap', transform: `rotate(${ang - 5}deg)`, transformOrigin: '100% 50%', clipPath: `inset(-20% ${100 - e * 100}% -20% 0)`, mixBlendMode: 'multiply' }}>−200 €</div>;
 };
 
 // ---------- L'appli sur le vrai téléphone ----------
@@ -41,13 +41,12 @@ const Appli: React.FC = () => {
   return <AbsoluteFill style={{ background: '#8d857b', overflow: 'hidden' }}>
     <AbsoluteFill style={{ transform: `scale(${zoom}) translateY(${60 * lerp(f, P.app, dic, 0, 1, E.inOut)}px)`, transformOrigin: '540px 620px', filter: `blur(${monte * 7}px) brightness(${1 - monte * 0.28})` }}>
       <Img src={staticFile('crayon/telephone.jpg')} style={{ width: 1080, height: 1920 }} />
-      <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: homographie(R.coins), borderRadius: 47, overflow: 'hidden', background: '#fff' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, padding: 3, transformOrigin: '0 0', transform: `${homographie(R.coins)} translate(-3px, -3px)` }}><div style={{ position: 'relative', width: W, height: H, borderRadius: 47, overflow: 'hidden', background: '#fff' }}>
         <Img src={app(ecran)} style={{ width: W }} />
         {appui && <div style={{ position: 'absolute', left: 273, top: 149, width: 101, height: 44, borderRadius: 22, background: 'rgba(15,76,58,.28)' }} />}
         {o > 0 && o < 1 && <div style={{ position: 'absolute', left: 324 - 80 * o, top: 171 - 80 * o, width: 160 * o, height: 160 * o, borderRadius: 90, border: '4px solid #0f4c3a', opacity: 1 - o }} />}
-        {f >= touche + 6 && f < fini && <div style={{ position: 'absolute', left: 236, top: 201, display: 'flex', gap: 4, alignItems: 'center', height: 24 }}>{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ width: 4, borderRadius: 3, height: 6 + 17 * Math.abs(Math.sin(f * 0.21 + i * 1.3) * Math.sin(f * 0.083 + i)), background: '#d6372b' }} />)}</div>}
         {f >= calc - 10 && f < doc + 40 && <div style={{ position: 'absolute', inset: 0, background: 'rgba(255,255,255,.72)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ width: 62, height: 62, borderRadius: 40, border: '7px solid #d9e8e1', borderTopColor: '#0f4c3a', transform: `rotate(${f * 9}deg)` }} /></div>}
-      </div>
+      </div></div>
       <Img src={staticFile('crayon/telephone.jpg')} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920, mixBlendMode: 'screen', opacity: 0.55, clipPath: `polygon(${R.coins.map((c) => c.map((v) => `${v}px`).join(' ')).join(',')})` }} />
     </AbsoluteFill>
     {f >= doc && <div style={{ position: 'absolute', left: 90, top: 215 + (1 - monte) * 900 - vers * 250, width: DW, height: 1420, transformOrigin: `${DW * 0.74}px 830px`, transform: `perspective(1800px) rotateX(${(1 - monte) * 38}deg) rotateZ(${-1.2 + monte * 0.4}deg) scale(${0.42 + 0.58 * monte + 0.42 * vers})`, opacity: lerp(f, doc, doc + 6, 0, 1), borderRadius: 8, overflow: 'hidden', background: '#fff', boxShadow: '0 60px 110px rgba(20,14,8,.45), 0 8px 24px rgba(20,14,8,.25)' }}>
@@ -57,7 +56,7 @@ const Appli: React.FC = () => {
       <svg width={DW} height={1420} style={{ position: 'absolute', left: 0, top: 0 }}><path d="M662 912c-10-24 52-36 108-34s98 16 92 34-70 27-128 24-94-20-78-40 82-26 150-18" fill="none" stroke="#e0a512" strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - rond} style={{ opacity: rond > 0 ? 1 : 0 }} /></svg>
     </div>}
     <Etiquette f={f} a={s(8) - 4} b={s(9) - 26} t={'Dans Aplomb, tes prix\nsont *déjà réglés.*'} y={1420} taille={66} />
-    <Etiquette f={f} a={dic} b={fini + 4} t={'« Carrelage de la cuisine,\n18 m², avec les plinthes. »'} y={1420} taille={58} />
+    <Etiquette f={f} a={dic} b={fini + 4} t={'« Carrelage de la cuisine,\n18 m², 60 × 60, avec les plinthes. »'} y={1420} taille={54} />
     <Etiquette f={f} a={s(10) - 4} b={P.prix - 6} t={'Le devis sort\navec *tes vrais prix.*'} y={1440} taille={66} />
   </AbsoluteFill>;
 };
@@ -78,7 +77,7 @@ const Fin: React.FC = () => {
 };
 
 export const PubCrayon: React.FC = () => {
-  const f = useCurrentFrame(), n600 = lerp(f, s(7) - 40, s(7) - 26, 0, 1) * (f < P.app ? 1 : 0);
+  const f = useCurrentFrame(), n600 = lerp(f, s(7) + 48, s(7) + 66, 0, 1) * (f < P.app ? 1 : 0);
   return <AbsoluteFill style={{ background: '#d8d2c8' }}>
     <style>{`@font-face{font-family:Crayon;src:url(${staticFile('fonts/Crayon.ttf')})}${[400, 700, 800, 900].map((w) => `@font-face{font-family:Outfit;font-weight:${w};src:url(${staticFile(`fonts/Outfit-${w}.ttf`)})}`).join('')}`}</style>
     {f < P.app && <><OffthreadVideo muted src={staticFile('crayon/V1.mp4')} style={{ width: 1080, height: 1920 }} />{[0, 1, 2].map((k) => <Perte key={k} f={f} k={k} />)}</>}
@@ -86,9 +85,9 @@ export const PubCrayon: React.FC = () => {
     <Etiquette f={f} a={s(1)} b={z(1) + 22} t={'« Elle va trouver ça *cher.* »'} y={1395} />
     <Etiquette f={f} a={s(3)} b={z(3) + 22} t={'« Et si elle a déjà\nun *autre devis* ? »'} y={1370} />
     <Etiquette f={f} a={s(5) + 62} b={z(5) + 24} t={'« Comme ça, *c’est sûr.* »'} y={1395} />
-    <Etiquette f={f} a={s(6)} b={z(6) + 16} t={'« *2 000 €* ?\nMais quel idiot… »'} y={1330} taille={68} />
-    <Etiquette f={f} a={s(7) - 2} b={P.app - 1} t={'Elle n’avait encore *rien dit.*\nT’as négocié tout seul.'} y={1390} taille={66} />
-    {n600 > 0 && <div style={{ position: 'absolute', left: 640, top: 1118, font: '400 190px/1 Crayon', color: '#c8322a', mixBlendMode: 'multiply', transform: 'rotate(-7deg)', clipPath: `inset(-20% ${100 - n600 * 100}% -20% 0)` }}>−600 €</div>}
+    <Etiquette f={f} a={s(6)} b={z(6) + 16} t={'« *2 000 €* ?\nMais quel idiot… »'} y={176} taille={68} />
+    <Etiquette f={f} a={s(7) - 2} b={P.app - 1} t={'Elle n’avait encore *rien dit.*\nT’as négocié tout seul.'} y={1450} taille={66} />
+    {n600 > 0 && <div style={{ position: 'absolute', left: 330, top: 1238, font: '400 184px/1 Crayon', color: '#c8322a', mixBlendMode: 'multiply', transform: 'rotate(-4deg)', clipPath: `inset(-20% ${100 - n600 * 100}% -20% 0)` }}>−600 €</div>}
     <Sequence from={P.app} durationInFrames={P.prix - P.app}><Appli /></Sequence>
     <Sequence from={P.prix}><Fin /></Sequence>
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 48%, transparent 62%, rgba(40,24,8,.22))' }} />
