@@ -8,8 +8,8 @@ export const T = {
   POP: 0.8, L2: 1.5, DEFILE: 2.75, ROUGE: 4.15, FIGE: 4.95, REPREND: 6.75, MACRO: 7.05, S2: 9.6, PAGE: 11.05, S3: 11.3, C1: 12.25, C2: 13.1, SAUT: 13.92,
   S4: 14.22, FERME: 15.44, BOITE: 16.07, CLIC: 17.05, ZOOM: 17.95, REMONTE: 18.6, ANNEAU: 20.9, SERRE: 23.4, S5: 24, ARZA: 25.25, PANNEAU: 25.5, BIO: 27.65, RETOUR: 29.25,
 };
-/** rythme du montage : temps du film -> temps de la scène (arrêt sur image et plongée resserrés, liste de l'offre tenue plus longtemps) ; mêmes nombres dans film3d.py, son.py lit ceux-ci */
-export const RYTHME = [[0, 0], [4.95, 4.95], [6.15, 6.75], [7.3, 7.9], [8.4, 9.6], [25.4, 26.6], [27.5, 27.5], [40, 40]];
+/** rythme du montage : temps du film -> temps de la scène (ouverture, arrêt sur image et plongée resserrés, liste de l'offre tenue plus longtemps) ; mêmes nombres dans film3d.py, son.py lit ceux-ci */
+export const RYTHME = [[0, 0], [0.5, 0.8], [4.65, 4.95], [5.85, 6.75], [7, 7.9], [8.1, 9.6], [25.1, 26.6], [27.5, 27.5], [40, 40]];
 const passe = (v: number, de: number, vers: number) => { const i = Math.max(1, RYTHME.findIndex((p) => v < p[de])), [a, b] = [RYTHME[i - 1], RYTHME[i]]; return a[vers] + ((v - a[de]) * (b[vers] - a[vers])) / (b[de] - a[de]); };
 const scene = (t: number) => passe(t, 0, 1), film = (t: number) => passe(t, 1, 0);
 const CHUTES = [0.24, 0.47, 0.67, 0.84, 0.98, 1.1].map((a) => T.S4 + a);
@@ -235,7 +235,7 @@ const Site: React.FC<{ t: number }> = ({ t }) => {
       {t < 4.2 && <Hero t={t} def={s * 1700} />}
       {t >= T.DEFILE && t < 11.12 && <Rouge t={t} y={t < 4.2 ? y : -400} ry={ry} />}
       {t >= T.DEFILE && t < 4.2 && <Auvent y={y} ry={ry} />}
-      {t < 4.2 && <Plan s={t < T.DEFILE ? {} : { clipPath: `path('${bord(y, ry, false)}')` }}><Seq nom="S1c" f={Math.min(252, f1)} /><Plan s={{ transform: `translateY(${-s * 1700}px)` }}><Bulles t={t} devant /></Plan></Plan>}
+      {t < 4.2 && <Plan s={t < T.DEFILE ? {} : { clipPath: `path('${bord(y, ry, false)}')` }}><Seq nom="S1c" f={Math.min(234, f1)} /><Plan s={{ transform: `translateY(${-s * 1700}px)` }}><Bulles t={t} devant /></Plan></Plan>}
       {t >= T.DEFILE && t < T.S2 && <Plan s={{ clipPath: t < 4.2 ? `path('${bord(y, ry, true)}')` : undefined }}><Seq nom="S1s" f={f1} s={{ transform: `translateY(${dec}px)` }} /></Plan>}
       {t > T.ROUGE - 0.2 && t < T.MACRO + 0.62 && <TitreFige t={t} />}
       {t >= 10.98 && t < T.SAUT + 0.55 && <Choix t={t} />}
@@ -260,8 +260,8 @@ const Telephone: React.FC<{ t: number }> = ({ t }) => {
         <Plan s={{ borderRadius: 126 * u, overflow: 'hidden' }}>
           {t < T.REMONTE + 0.02 ? <Site t={t} /> : (
             <Plan s={{ transform: `translateY(${-def}px)` }}>
-              <Hero t={th} /><Seq nom="S1c" f={Math.floor(th * 60 + 0.001)} /><Bulles t={th} devant />
-              {def > 0 && def < 3800 && <Plan s={{ top: 1920 }}><Rouge t={5.6} /><Seq nom="S1s" f={322} s={{ transform: 'translateY(66px)' }} /><TitreFige t={5.6} /></Plan>}
+              <Hero t={th} /><Seq nom="S1c" f={Math.floor(film(th) * 60 + 0.001)} /><Bulles t={th} devant />
+              {def > 0 && def < 3800 && <Plan s={{ top: 1920 }}><Rouge t={5.6} /><Seq nom="S1s" f={305} s={{ transform: 'translateY(66px)' }} /><TitreFige t={5.6} /></Plan>}
               {def > 1900 && <Plan s={{ top: 3840 }}><Choix t={12.9} seul /></Plan>}
               {def > 3800 && <Plan s={{ top: 5760 }}><Commande t={18.7} /></Plan>}
             </Plan>
@@ -340,8 +340,10 @@ const Offre: React.FC<{ t: number }> = ({ t }) => {
 export const Film: React.FC<{ sous: number }> = ({ sous }) => {
   const { fps } = useVideoConfig(), t = scene(useCurrentFrame() / fps), o5 = k(t, T.S5 - 0.05, T.S5 + 0.04, 0, 1, E.lin);
   void sous;
+  /* on toque à l'écran : deux petits chocs, calés sur les sons */
+  const v = useCurrentFrame() / fps, toc = v < 0.5 ? choc(v, 0.02, 0.05, 30, 16) + choc(v, 0.25, 0.075, 30, 14) : 0;
   return (
-    <AbsoluteFill style={{ background: SOMBRE, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: SOMBRE, overflow: 'hidden', transform: `scale(${1 + 1.6 * Math.abs(toc)}) rotate(${toc * 10}deg)` }}>
       {t < T.ZOOM && <Site t={t} />}
       {t >= T.ZOOM && t < T.ANNEAU + 0.08 && <Telephone t={t} />}
       {t >= T.ANNEAU && t < T.S5 + 0.05 && <Plan s={{ opacity: k(t, T.ANNEAU, T.ANNEAU + 0.07, 0, 1, E.lin) }}><Anneau t={t} /></Plan>}

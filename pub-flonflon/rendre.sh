@@ -12,7 +12,7 @@ partie() { # nom début fin (images) sous-images
   ffmpeg -v error -y -i "$T/$1-brut.mp4" -vf "$([ $4 -gt 1 ] && echo "tmix=frames=$n,select='eq(mod(n,$4),$((n - 1)))',")setpts=N/60/TB" -r 60 -c:v libx264 -crf 8 -preset ultrafast -an "$T/$1-tmp.mp4"
   mv "$T/$1-tmp.mp4" "$T/$1.mp4"; mv "$T/$1-brut.mp4" "$T/brut.mp4"; echo "$1 $(date +%T)"
 }
-B=(0:2 46:4 162:8 252:6 299:1 367:4 426:1 568:4 663:6 723:4 760:8 800:4 888:6 928:4 1002:4 1042:8 1104:4 1164:6 1228:4 1332:12 1374:4 1448:2 1640:4 1700:2 1752:4 1836:0); : > "$T/liste.txt"
+B=(0:4 144:8 234:6 281:1 349:4 408:1 550:4 645:6 705:4 742:8 782:4 870:6 910:4 984:4 1024:8 1086:4 1146:6 1210:4 1314:12 1356:4 1430:2 1640:4 1700:2 1752:4 1836:0); : > "$T/liste.txt"
 for ((i = 0; i < ${#B[@]} - 1; i++)); do a=${B[i]%:*}; z=${B[i + 1]%:*}; n=$(printf p%02d $i); partie $n $a $z ${B[i]#*:}; echo "file '$n.mp4'" >> "$T/liste.txt"; done
 [ -n "$P" ] && exit 0
 ffmpeg -v error -y -f concat -i "$T/liste.txt" -i public/son.wav -vf "noise=alls=${GRAIN:-2}:allf=t,format=yuv420p" -c:v libx264 -crf ${CRF:-19} -preset medium -af aresample=192000,alimiter=limit=0.63:level=false:attack=2:release=60,aresample=48000 -c:a aac -b:a 320k -movflags +faststart -shortest "$1"

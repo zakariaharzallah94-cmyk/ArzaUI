@@ -27,11 +27,11 @@ def liste(s):
     if ':' in s or '-' in s: a,_,p=s.partition(':'); a,b=a.split('-'); return list(range(int(a),int(b)+1,int(p or 1)))
     return [int(x) for x in s.split(',')]
 # rythme du montage : temps du film -> temps de la scène (arrêt sur image et plongée resserrés, liste de l'offre tenue plus longtemps) ; les mêmes nombres sont dans Film.tsx et son.py
-RYTHME=[(0,0),(4.95,4.95),(6.15,6.75),(7.3,7.9),(8.4,9.6),(25.4,26.6),(27.5,27.5),(40,40)]
+RYTHME=[(0,0),(.5,.8),(4.65,4.95),(5.85,6.75),(7,7.9),(8.1,9.6),(25.1,26.6),(27.5,27.5),(40,40)]
 def scene(t):
     for (a,x),(b,y) in zip(RYTHME,RYTHME[1:]):
         if t<b: return x+(t-a)*(y-x)/(b-a)
-def rythme(t): return scene(t) if seq=='S1' else scene(t+22.8)-24 if seq=='S5' else t
+def rythme(t): return scene(t) if seq=='S1' else scene(t+22.5)-24 if seq=='S5' else t
 def rend(pose,objs,images,flou=.5):
     import os,time
     s=bpy.context.scene; os.makedirs(dos,exist_ok=True); sortie(s,int(larg),int(int(larg)*16/9),int(ech),'WEBP')

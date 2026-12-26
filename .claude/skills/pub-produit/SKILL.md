@@ -62,3 +62,7 @@ Exemple complet : `references/organiseur-auto.md`.
 - Après tout long rendu 3D : `python3 tools/images-noires.py <dossier>`. Le 26/12, 31 images de mains toutes noires (0,8 à 1,8 s, en pleine accroche) sur 471, sans aucune erreur affichée par Blender ; la luminance d'ensemble ne les montrait pas.
 - Objet flou en arrière-plan : le regarder en vignette de 200 px. Rond + long manche = loupe ; faitout à deux anses, corps visible sous le bord = de l'eau dans une casserole au premier coup d'œil.
 - Site filmé dans une pub : associer le temps aux images par clés (`Cles` dans `pub-message/src/Film.tsx`), tenir un titre net, passer vite les fondus ; bulle dans une zone vide, réglée site par site.
+- **Son dès la première image (26/12, « un bon hook… de bons sound effects dès le début, pas forcément les whoosh »)** : à 0 s, un vrai son d'objet que tout le monde reconnaît et qui agit sur l'image
+  (toquer à l'écran et l'image tremble, canette qu'on ouvre, stylo qui raye), puis l'événement principal avant 0,6 s. Titre lisible dès l'image 0.
+  Presque aucun « whoosh » : chaque geste a le son de l'objet (pièce qui tourne, toile qui claque, glaçons, bouchon, clic, papier). Sources CC0 : `https://bigsoundbank.com/search?q=<mot anglais>`, puis
+  `/UPLOAD/mp3/<numéro>.mp3` ; `pub-flonflon/scene3d/oreille.py` donne l'instant et la force de chaque attaque. Vérifier que les 0,5 premières secondes sont parmi les plus fortes du film. Exemple : `pub-flonflon/son.py`.
