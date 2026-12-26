@@ -1,5 +1,5 @@
 {
- "duree": 2628,
+ "duree": 2729,
  "lignes": [
   {
    "qui": "A",
@@ -69,15 +69,15 @@
   },
   {
    "qui": "A",
-   "texte": "Mille huit cents. Voilà. Et là, je touche plus à rien.",
+   "texte": "Mille huit cents… Voilà. Et là… je touche plus à rien.",
    "a": 2176,
-   "b": 2287
+   "b": 2388
   },
   {
    "qui": "B",
    "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
-   "a": 2389,
-   "b": 2571
+   "a": 2490,
+   "b": 2672
   }
  ]
 }
