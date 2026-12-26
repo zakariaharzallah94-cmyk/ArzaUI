@@ -74,8 +74,6 @@ Exemple complet : `references/organiseur-auto.md`.
 - La grille du profil recadre la couverture en 3:4 : sur 1080×1920, seul y 240 à 1680 se voit, et le bandeau « Épinglé » cache le coin en haut à gauche. « TON SITE » (y 278) y est coupé.
   L'image de couverture doit avoir son titre entre y 330 et 1600, compris sans le reste de la vidéo.
 
-## Résultats réels à battre (captures de l'utilisateur)
-- « Ton site fait ça ? » (Flonflon 15 s, promotion payante, 26/12, 2 153 vues, 0,32 €) : 3,5 % restent 2 s, 0,5 % restent 6 s, 0 % jusqu'au bout, 0 j'aime, 3 clics sur « Envoyer un message ».
-  Tout est « inférieur à la moyenne » selon TikTok, malgré 8,8/10 du relecteur : sa note juge la fabrication, pas l'accroche.
-- Cause probable : pendant 1,7 s on voit une canette, donc une pub de soda ; le téléphone et le site n'arrivent qu'à 2 s. **Le sujet (un site, pour toi) doit se voir dès la première image, sans lire.**
-- « Le message effacé » (40 s, sans promotion, 167 vues) : 2,7 s de moyenne. Ne pas comparer directement avec des vues payées.
+## Agent « ads-tiktok » et vrais résultats (26/12)
+- Lancer `ads-tiktok` avant de produire (« accroche »), avant d'envoyer (« note », une note par partie) et à chaque capture de statistiques (« bilan »). Chiffres dans `references/resultats-tiktok.md`, à compléter à chaque relevé.
+- **Le sujet doit se voir dès la première image, sans lire.** Le relecteur juge la fabrication, pas l'accroche.
