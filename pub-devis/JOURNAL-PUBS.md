@@ -44,3 +44,7 @@
   échelle .667, 9 échantillons, ~25 s par image ; `rendu-crayon.py rendre` puis `video` (RIFE, ~15 min). L'appli est posée sur le vrai téléphone 3D éteint (plan V3, une seule image) par homographie, avec 3 px de marge transparente sinon les bords crénellent.
 - Son : `make-audio-crayon.py` (traits de crayon BigSoundBank 3233 à 3235 et 0221, CC0, un extrait par geste choisi selon sa durée).
 - Erreurs évitées : étiquettes à droite coupées et cachées par les boutons TikTok → à gauche ; sous-titre sur le message de la cliente → en haut ; voix qui ne disait pas « 60 × 60 » alors que l'écran l'écrit.
+- Relecteur : 7,5 puis 5/10. Erreur bloquante trouvée au 2e passage : la voix disait « tes vrais prix », alors qu'Aplomb ne connaît que le taux horaire et le déplacement ; les prix au m² sont des **estimations du marché, à vérifier**.
+  **Ne plus jamais dire « tes prix » ou « tes vrais prix » dans une pub Aplomb** tant que l'appli n'a pas de liste de prix de l'artisan. Relire `lib/types.ts` et la FAQ de `app/page.tsx` avant d'écrire une promesse.
+- Zone libre TikTok : textes entre x 100 et 920, y 170 et 1480. Dernière scène : quelque chose doit encore se passer (ici, il réécrit son prix en entier), et couper dans la seconde qui suit la dernière phrase.
+- Mouvement de caméra rapide : vraies images calculées (`rendu-crayon.py milieux`) puis flou en cloche et léger flou général, jamais RIFE seul (texte dédoublé).

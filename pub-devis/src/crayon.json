@@ -1,5 +1,5 @@
 {
- "duree": 2626,
+ "duree": 2628,
  "lignes": [
   {
    "qui": "A",
@@ -51,33 +51,33 @@
   },
   {
    "qui": "B",
-   "texte": "Dans Aplomb, tes prix sont déjà réglés. Tu dis juste le chantier.",
+   "texte": "Avec Aplomb, tu dis juste le chantier.",
    "a": 1393,
-   "b": 1550
+   "b": 1492
   },
   {
    "qui": "A",
    "texte": "Dépose de l'ancien carrelage, ragréage, dix-huit mètres carrés en soixante par soixante, et les plinthes.",
-   "a": 1577,
-   "b": 1870
+   "a": 1519,
+   "b": 1811
   },
   {
    "qui": "B",
-   "texte": "Et le devis sort avec tes vrais prix.",
-   "a": 1960,
-   "b": 2055
+   "texte": "Il estime chaque ligne au prix du marché. Tu vérifies, tu envoies.",
+   "a": 1901,
+   "b": 2092
   },
   {
    "qui": "A",
    "texte": "Mille huit cents. Voilà. Et là, je touche plus à rien.",
-   "a": 2174,
-   "b": 2284
+   "a": 2176,
+   "b": 2287
   },
   {
    "qui": "B",
    "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
-   "a": 2386,
-   "b": 2569
+   "a": 2389,
+   "b": 2571
   }
  ]
 }
