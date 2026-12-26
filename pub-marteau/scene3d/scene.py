@@ -215,7 +215,7 @@ cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width 
 exec(open(ICI + '/anime.py').read())
 
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.max_bounces = 5; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 3; S.cycles.transparent_max_bounces = 6; S.cycles.transmission_bounces = 3; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03
-S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = IPS; S.frame_start, S.frame_end = 0, N - 1; S.render.use_motion_blur = True; S.render.motion_blur_shutter = .55; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = float(arg('--expo', '-.1')); S.render.image_settings.file_format = 'WEBP'; S.render.image_settings.quality = 96
+S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = IPS; S.frame_start, S.frame_end = 0, N - 1; S.render.use_motion_blur = True; S.render.motion_blur_shutter = .55; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = float(arg('--expo', '-.1')); S.render.image_settings.file_format = 'WEBP'; S.render.image_settings.quality = 91
 if '--nuit' in sys.argv: exec(open(ICI + '/nuit.py').read())
 if '--lampe' in sys.argv: exec(open(ICI + '/lampe.py').read())
 bpy.ops.wm.save_as_mainfile(filepath=arg('--blend', '/home/user/pub3d/marteau/atelier.blend'), compress=False); print('BLEND', N, 'images', len(bpy.data.objects), 'objets')
