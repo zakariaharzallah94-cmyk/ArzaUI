@@ -32,7 +32,7 @@ def vibre(d=.34):
 pose(vibre(), G['vibre'], .30, .2, .2); pose(vibre(), G['vibre'] + .46, .26, .2, .2); pose(note(83, .5), G['vibre'], .13, .2, .4); pose(note(88, .7), G['vibre'] + .1, .11, .2, .4)
 pose(coup(44, .9, .26), a(6), .42, 0, .4); pose(trait(.4), a(7) + .8, .5); pose(k('foley-card-touch', .8), a(7) + 1.05, .3)
 # l'appli : l'appui, la dictée, les lignes du devis
-dic = a(9); touche = dic - .2; fini = z(9) + 8 / 60; doc = a(10) - 26 / 60; tot = a(10) + 40 / 60
+dic = a(9); touche = dic - .2; fini = z(9) + 8 / 60; doc = a(10) - 26 / 60; tot = a(10) + 70 / 60
 pose(souffle(.55, 260, 2200, .5), app - .16, .34); pose(k('foley-wood-touch', .9), app + .02, .4); pose(k('click-tap-medium'), touche, .6); pose(note(79, .3), touche + .04, .11); pose(note(84, .4), touche + .13, .11)
 pose(note(84, .25), fini, .09); pose(note(79, .35), fini + .1, .09)
 pose(k('foley-paper-slide', .9), doc, .55); pose(souffle(.5, 400, 2400, .5), doc, .22)

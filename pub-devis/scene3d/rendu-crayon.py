@@ -28,7 +28,7 @@ for n, a, b in bornes:
             if m_ > 6:  # flou de mouvement de la caméra
                 c = int(m_ * .85 + 3); K = np.zeros((2 * c + 1,) * 2, np.float32)  # flou en cloche : pas de texte dédoublé
                 for a_ in np.linspace(-1, 1, 401): X_, Y_ = c + a_ * dx * .8, c + a_ * dy * .8; xi, yi = int(X_), int(Y_); fx, fy = X_ - xi, Y_ - yi; p_ = (1 + math.cos(math.pi * a_)) / 2; K[yi, xi] += p_ * (1 - fx) * (1 - fy); K[yi, xi + 1] += p_ * fx * (1 - fy); K[yi + 1, xi] += p_ * (1 - fx) * fy; K[yi + 1, xi + 1] += p_ * fx * fy
-                i = cv2.filter2D(i, -1, K / K.sum(), borderType=cv2.BORDER_REPLICATE)
+                i = cv2.filter2D(i, -1, K / K.sum(), borderType=cv2.BORDER_REPLICATE); i = cv2.GaussianBlur(i, (0, 0), .5 + .06 * m_)
             p.stdin.write((np.clip(i, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
         for k in range(nb - 1): y = lis(k + 1); o(x); m = f'{S}/{n}_{k:04d}m.jpg'; os.path.exists(m) or cv2.imwrite(m, np.clip(rife.entre(x, y, .5), 0, 1) * 255, [cv2.IMWRITE_JPEG_QUALITY, 96]); o(cv2.imread(m).astype(np.float32) / 255); x = y
         o(x); p.stdin.close(); p.wait(); print(n, 'ok', flush=True)

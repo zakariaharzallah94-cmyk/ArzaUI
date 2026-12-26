@@ -14,9 +14,9 @@
   ["A", "Bon, mille deux cents. Comme ça, c'est sûr.", 3.0],
   ["A", "Deux mille ? Mais quel idiot…", 0.6],
   ["B", "Elle n'avait encore rien dit. T'as négocié tout seul.", 0.5],
-  ["B", "Dans Aplomb, tes prix sont déjà réglés. Tu dis juste le chantier.", 0.25],
+  ["B", "Avec Aplomb, tu dis juste le chantier.", 0.25],
   ["A", "Dépose de l'ancien carrelage, ragréage, dix-huit mètres carrés en soixante par soixante, et les plinthes.", 1.3],
-  ["B", "Et le devis sort avec tes vrais prix.", 1.78],
+  ["B", "Il estime chaque ligne au prix du marché. Tu vérifies, tu envoies.", 1.2],
   ["A", "Mille huit cents. Voilà. Et là, je touche plus à rien.", 1.5],
   ["B", "Aplomb. Quatorze jours gratuits, sans carte bancaire."]
  ]
