@@ -166,6 +166,6 @@ for F_ in range(0, N + 1):
     marteau(t, COUPS1) if t < H[-1] + .5 else marteau(t, COUPS2, T['f0'] - .30)
     lettres(t, MOT1, GR1, H[:-1], None) if t < T['retour'] + .2 else [pose(e, CACHE) for e, *_ in MOT1]; lettres(t, MOT2, GR2, T['g'], boum)
     b = sum(q * amorti(t - c, 13, 12) for c, q in [(h, .5) for h in H] + [(g, .5) for g in T['g']] + [(boum, 1.2)] if 0 < t - c < .5); pose(BARRE, (0, .0015 * b - .002, -.0025 * b), (.010 * b, .010 * b, 0))
-    if t < T['retour'] + .2: claque(P1, t, T['p1'], (0, Z0 + .008, -.146)); claque(P2, t, T['p2'], (0, Z0 + .008, -.266), 1); claque(PT, t, T['titre'], (0, Z0 + .008, ZPL + HP / 2 + .068), 1); pose(PF, CACHE); pose(PA, CACHE); pose(PO, CACHE)
-    else: pose(P1, CACHE); pose(P2, CACHE); pose(PT, CACHE); claque(PF, t, T['f0'], (0, Z0 + .006, .120), 0, boum); claque(PA, t, T['offre'] - 9, (0, Z0 + .008, -.082), 1, boum); claque(PO, t, T['offre'], (0, Z0 + .008, -.176), 0, boum)
+    if t < T['retour'] + .2: claque(P1, t, T['p1'], (0, Z0 - .002, -.146)); claque(P2, t, T['p2'], (0, Z0 - .002, -.266), 1); claque(PT, t, T['titre'], (0, Z0 - .002, ZPL + HP / 2 + .068), 1); pose(PF, CACHE); pose(PA, CACHE); pose(PO, CACHE)
+    else: pose(P1, CACHE); pose(P2, CACHE); pose(PT, CACHE); claque(PF, t, T['f0'], (0, Z0 - .008, .120), 0, boum); claque(PA, t, T['offre'] - 9, (0, Z0 + .008, -.082), 1, boum); claque(PO, t, T['offre'], (0, Z0 - .002, -.176), 0, boum)
     loupe(t); planche(t); rabot(t); metre(t); eclats(t)
