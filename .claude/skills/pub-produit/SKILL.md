@@ -78,8 +78,11 @@ Exemple complet : `references/organiseur-auto.md`.
 - Lancer `ads-tiktok` avant de produire (« accroche »), avant d'envoyer (« note », une note par partie) et à chaque capture de statistiques (« bilan »). Chiffres dans `references/resultats-tiktok.md`, à compléter à chaque relevé.
 - **Le sujet doit se voir dès la première image, sans lire.** Le relecteur juge la fabrication, pas l'accroche.
 
-## Pub courte à voix « Suivant » (26/12, 13,7 s) — `pub-message/src/Suivant.tsx`
+## Pub courte à voix « Suivant » (26/12, version finale 15,2 s) — `pub-message/src/Suivant.tsx`
 - Modèle pour la règle « dynamique, très bon hook, des voix » : la même personne juge le vieux site (chrono réel à l'écran, 3,0 s pile sur « Trois secondes »), puis le nouveau, puis un métier par mot, le prix, « Écris-moi SITE », boucle.
 - Chaîne : `voix-suivant.py` (VoxCPM2 : dire des **blocs entiers**, les phrases de deux mots sortent fausses ; vérifiées par transcription, 2 bonnes prises puis arrêt) → `suivant.py` (coupe les blocs mot par mot,
-  écrit le minutage `src/suivant.json`) → `son-suivant.py` → `rendre-suivant.sh <mp4>` (~2 min). Un seul modèle de voix à la fois : deux en parallèle = plus de mémoire.
-- Agent `ads-tiktok` : 7,0 puis 7,9/10. Ce qui a fait monter : page qui défile dès la première image, cercle rouge pendant « 2014 ?! », aucun moment immobile de plus de 0,2 s, titres décalés des boutons de droite, fin tenue 1,5 s.
+  écrit le minutage `src/suivant.json`) → `son-suivant.py` → `rendre-suivant.sh <mp4>` (~4 min, avec vrai flou de mouvement). Un seul modèle de voix à la fois : deux en parallèle = plus de mémoire.
+- **Version finale** : décompte « Ta cliente quitte ton site dans 3,0 s » visible dès l'image 0, puis deux moitiés en miroir (« Cliente perdue » : le message part chez le concurrent ; nouveau site : « Elle t'écrit »), « Et ça coûte combien ? » affiché jusqu'au prix. Toute l'histoire se comprend sans le son.
+- Flou de mouvement : seuls les passages rapides sont rendus à 480 i/s puis moyennés, et recollés image brute par image brute (`assemble-flou.py`). Le filtre `overlay` de ffmpeg ne posait que la première image de chaque passage (flashs gris).
+- Ne pas écrire « Cliente gagnée » (promesse de ventes) ; mention « site de démonstration » dès le premier site montré ; textes à gauche de x = 940.
+- Agent `ads-tiktok` : 7,0 → 7,9 → 7,95 → 8,3 → 8,4 → 8,1/10. **Le 9 demandé n'a pas été atteint**, et la note varie d'environ 0,3 d'un passage à l'autre : au-delà de 8, seuls les vrais chiffres départagent. Ce qui a fait monter : page qui défile dès la première image, cercle rouge pendant « 2014 ?! », aucun moment immobile de plus de 0,2 s, titres décalés des boutons de droite, fin tenue 1,5 s.
