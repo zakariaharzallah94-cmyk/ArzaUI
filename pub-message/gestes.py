@@ -54,5 +54,7 @@ for i in range(0, N, 60 // IPS):
     if any(a < i / 60 < b for a, b in cache): table.append(-1); continue
     c = tuple(np.round(np.concatenate([out['d'][i], out['g'][i]]) * 4).astype(int)); vu.setdefault(c, i * IPS // 60); table.append(vu[c])
 rendre = sorted(set(t for t in table if t >= 0)); json.dump(dict(duree=N / 60, ppm=PPM, cy=CY, ecran=[EL, EH], d=np.round(out['d'], 2).tolist(), g=np.round(out['g'], 2).tolist(), rendre=rendre), open('src/pouces.json', 'w'))
+CP, CN = 2302, 48  # fin resserrée : images immobiles retirées entre la voix et « Bonjour, »
+assert len(set(table[CP // 2:(CP + CN) // 2])) == 1; del table[CP // 2:(CP + CN) // 2]; f2 = [[round(a - CN / 60, 3), *r] if a > CP / 60 else [a, *r] for a, *r in f2]; DUR -= CN
 json.dump(dict(T={k: round(v, 3) for k, v in T.items()}, avant=AV, frappe1=f1, frappe2=f2, glisses=GL, effacer=SUPPR, table=table, ppm=PPM, cy=CY, ecran=[EL, EH], duree=DUR, plus=round(T['site2'] + 2.05, 3), bio=round(l0(8) + 2.35, 3)), open('src/film.json', 'w'), ensure_ascii=False)
 print({k: round(v, 2) for k, v in T.items()}, 'durée', DUR / 60, 'images', len(rendre), '/', len(table), 'fin frappe', f1[-1][0])

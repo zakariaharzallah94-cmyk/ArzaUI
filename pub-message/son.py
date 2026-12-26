@@ -12,9 +12,8 @@ def env(*c): return np.interp(u, [a for a, _ in c], [b for _, b in c])
 p = bsb('1289', 8, DU + 1, 120, 6500)[:N]; p = np.pad(p, (0, N - len(p))); R = env((0, 1), (T['vide'], 1), (T['vide'] + .8, 1.5), (T['rembob'] - .02, 1.5), (T['rembob'] + .2, .75), (T['site2'] + .6, .75), (T['site2'] + 1.6, .22), (T['montage'], .12), (T['montage'] + .5, 0), (T['fin'], 0), (T['fin'] + 1, .25), (DU, 1))
 sec += np.stack([p, np.roll(p, 900)], 1) * R[:, None] * .15
 ploc = lambda v=1.0: b('1384', GOUTTES[int(rng.integers(11))] - .01, .32, v, .2)
-for i, g in enumerate((1.35, 2.75, 4.35, 5.95, 7.5, 9.0, 10.6, 12.0)): pose(ploc(.86 + .05 * (i % 3)), g, .62, .3, .9); pose(verre(.62, .5), g, .06, .3, .9)
-pose(ploc(1.25), 2.3, .5, .1, .2); pose(k('impact-light-soft', 1.3), 2.3, .25)
-pose(ploc(1.0), T['goutte2'], .95, 0, 1.2); pose(k('impact-light-soft', 1.1), T['goutte2'], .45, 0, .6)
+for i, g in enumerate((.45, 1.35, 2.75, 4.35, 5.95, 7.5, 9.0, 10.6, 12.0)): pose(ploc(.86 + .05 * (i % 3)), g, .62, .3, .9); pose(verre(.62, .5), g, .06, .3, .9)
+pose(ploc(1.0), T['goutte2'], .95, .3, 1.2); pose(k('impact-light-soft', 1.1), T['goutte2'], .45, 0, .6)
 def frappe(L, g):
     for t, c in L: pose(k('keyboard-letter-medium', rng.uniform(.92, 1.12) * (.8 if c == ' ' else 1)), t - .012, g * rng.uniform(.75, 1), .12 if rng.random() < .5 else -.12, .06)
 frappe(F['frappe1'], .55); frappe(F['frappe2'], .55)
