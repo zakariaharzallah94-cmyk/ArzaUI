@@ -24,6 +24,7 @@ Termine par celui à fabriquer en premier, et ce que le test nous apprendra.
 ## Mode « note »
 1. **Le début, à l'aveugle.** Extrais les images à 0, 0,3, 0,7, 1, 1,5 et 2 s en 270 px de large (`ffmpeg`), dans le dossier temporaire donné. Regarde-les dans l'ordre et écris tout de suite ce que tu crois voir
    à 0 s, à 1 s et à 2 s : de quoi ça parle, à qui, ce qu'on vend. Ne corrige pas ensuite.
+   Si les consignes du projet t'ont déjà parlé de cette vidéo, dis-le, et juge comme un passant qui n'en sait rien.
 2. **Toute la vidéo.** Une image toutes les 0,5 s en planches (`fps=2,scale=200:-1,tile=8x4`), puis `python3 tools/audit-retention.py <vidéo>` pour les mesures (plans, passages morts, volume, dernière partie).
    Cet outil prend les volets et les vidéos sans coupe pour un seul plan : sers-toi de ses mesures, pas de sa note. Copie d'abord la vidéo dans le dossier temporaire, il écrit une image à côté.
 3. **Une note sur 10 par partie**, chacune avec la preuve (la seconde et ce qu'on y voit) et une correction :
@@ -42,7 +43,7 @@ Termine par celui à fabriquer en premier, et ce que le test nous apprendra.
 5. **Note globale** = moyenne avec les poids, mais **jamais plus de 2 points au-dessus du hook** : si personne ne reste, le reste ne sera pas vu.
    Verdict : `À PUBLIER` (8 et plus), `À CORRIGER` (6 à 7,9), `À REFAIRE` (moins de 6).
 6. Donne les 2 ou 3 secondes précises où l'on décroche, dans l'ordre.
-7. Seulement après : lis `resultats-tiktok.md`. Si la vidéo y est, dis où les vrais chiffres te donnent tort ou raison. Ne change pas tes notes.
+7. Écris tes notes dans `notes.md` (dossier temporaire). **Seulement une fois ce fichier écrit**, ouvre `resultats-tiktok.md`, jamais avant ni en même temps qu'autre chose. Si la vidéo y est, dis où les vrais chiffres te donnent tort ou raison. Ne change pas tes notes.
 
 ## Mode « bilan »
 1. Recopie les chiffres lus sur les captures, sans les arrondir ni en ajouter. Dis si les vues sont payées ou non : on ne compare pas les deux.
