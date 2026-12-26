@@ -86,3 +86,10 @@ Exemple complet : `references/organiseur-auto.md`.
 - Flou de mouvement : seuls les passages rapides sont rendus à 480 i/s puis moyennés, et recollés image brute par image brute (`assemble-flou.py`). Le filtre `overlay` de ffmpeg ne posait que la première image de chaque passage (flashs gris).
 - Ne pas écrire « Cliente gagnée » (promesse de ventes) ; mention « site de démonstration » dès le premier site montré ; textes à gauche de x = 940.
 - Agent `ads-tiktok` : 7,0 → 7,9 → 7,95 → 8,3 → 8,4 → 8,1/10. **Le 9 demandé n'a pas été atteint**, et la note varie d'environ 0,3 d'un passage à l'autre : au-delà de 8, seuls les vrais chiffres départagent. Ce qui a fait monter : page qui défile dès la première image, cercle rouge pendant « 2014 ?! », aucun moment immobile de plus de 0,2 s, titres décalés des boutons de droite, fin tenue 1,5 s.
+
+## Traduire les adjectifs en mesures (26/12, d'après une vidéo envoyée, « ugoki.ai ») — à écrire avant de coder une pub
+- **Premium** : deux couleurs exactes + un accent, une seule police, matières et lumières réelles.
+- **Dynamique** : un événement par seconde environ, entrées en 0,25 à 0,4 s qui freinent à l'arrivée, coupes calées sur la voix, rien d'immobile plus de 0,2 s.
+- **Épuré** : **une seule chose à regarder par plan**. C'est le défaut du « Suivant » de 6 à 8 s (étiquettes + bulle + titre + voix en même temps, montage 7,5/10) : quand un élément arrive, l'ancien part.
+- **Très bon hook** : sujet compris sur l'image 0, sans le son.
+- **Interdits** : mouvement à vitesse constante, dégradé décoratif, logo géant au milieu, musique, souffle générique, texte à droite de x = 940, promesse de ventes, vraie marque.
