@@ -1,17 +1,29 @@
 """Bruitages de la pub Flonflon, calés sur les temps T de src/Film.tsx. Pas de musique. Sortie public/son.wav, -14 LUFS.
+python3 son.py : film entier ; python3 son.py court : version de 15 s (temps COURT de src/Court.tsx) -> public/son-court.wav.
 Presque aucun « whoosh » : chaque geste a le son de l'objet. BigSoundBank (doigt sur un miroir 0402, bouchon 0211, pièces qui tournent 2698 à 2702, drapeau 1788, glaçons 2123, pistolet à eau 0473, vitre 0689, canette 0116, soda 0117 et 0230, choc de métal 0796, bouteilles 0487, bulles 1074, gouttes 1382, passage 0128, cassette 0566...), wyzowl/sfx-kit et Kenney, tous CC0."""
 import glob, os, re, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, resample_poly
 from pedalboard import Pedalboard, Reverb
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 C = open('src/Film.tsx').read(); T = {a: float(b) for a, b in re.findall(r"(\w+): (\d+\.?\d*)", re.search(r"const T = \{(.*?)\n\};", C, re.S).group(1))}
-SR, DUR = 48000, float(re.search(r"DUREE = ([\d.]+)", C).group(1)); N = int(SR * DUR); rng = np.random.default_rng(3)
+SR, DUR = 48000, float(re.search(r"DUREE = ([\d.]+)", C).group(1)); COURT = sys.argv[1:] == ['court']; CC = open('src/Court.tsx').read(); FILM = DUR; DUR = float(re.search(r"DUREE_C = ([\d.]+)", CC).group(1)) if COURT else DUR
+N = int(SR * DUR); rng = np.random.default_rng(3)
 sec, mouille, geles, gelem = (np.zeros((N, 2)) for _ in range(4)); PISTE = [sec, mouille]
 def filtre(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'bandpass', fs=SR, output='sos'), x)
-RY = [(float(a), float(b)) for a, b in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(r"RYTHME = \[(.*?)\];", C).group(1))]
+paires = lambda nom, s: [(float(a), float(b)) for a, b in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(nom + r" = \[(.*?)\];", s).group(1))]
+RY, RC = paires('RYTHME', C), paires('COURT', CC); TEL = float(re.search(r"TEL = ([\d.]+)", CC).group(1)); SAUTE = next(i for i, a in enumerate(RC) if a[0] > TEL)
 film = lambda t: float(np.interp(t, [b for _, b in RY], [a for a, _ in RY]))  # temps de la scène -> temps du film
+def court(s):  # temps de la scène -> temps de la version courte, None si ce passage n'y est pas
+    for L in (RC[:SAUTE], RC[SAUTE:]):
+        if L[0][1] - .1 <= s <= L[-1][1] - (.12 if L[0][1] == 0 else 0): return float(np.interp(s, [b for _, b in L], [a for a, _ in L])) + min(0, s - L[0][1])
 def pose(s, t, g=1., pan=0., rev=.2):
-    t = t + 1000 if t < -500 else film(t) if t >= 0 else t
+    """t : temps de la scène ; vrai(t) : temps du film entier ; tel(t) : temps de la version courte"""
+    if t < -1500: t = t + 2000
+    elif COURT:
+        if t < -500: t = t + 1000; t = t if t < 2 else court(float(np.interp(t, [a for a, _ in RY], [b for _, b in RY])))
+        else: t = court(t)
+        if t is None: return
+    else: t = t + 1000 if t < -500 else film(t) if t >= 0 else t
     s = np.stack([s * np.sqrt((1 - pan) / 2), s * np.sqrt((1 + pan) / 2)], 1) * 1.414 * g; i = int(t * SR) % N
     for bus, q in ((PISTE[0], 1.), (PISTE[1], rev)):
         n = min(len(s), N - i); bus[i:i + n] += s[:n] * q
@@ -40,7 +52,8 @@ def cale(x, t, *a, u=None):
     """pose un son pour que sa crête tombe à t"""
     e = np.convolve(np.abs(x), np.ones(960) / 960, 'same'); pose(x, t - (np.argmax(e) / SR if u is None else u), *a)
 
-vrai = lambda s: s - 1000  # temps du film donné tel quel (et pas en temps de scène)
+vrai = lambda s: s - 1000
+tel = lambda s: s - 2000
 def piece(num, fin, t, d, g, v=1., pan=0.): """la fin d'une pièce qui tourne sur une table : le dernier claquement tombe à t"""; pose(b(num, fin - d * v, d + .12, v, .1, deb=min(.25, d / 3)), t - d, g, pan, .15)
 FLOP = lambda v=1.: b('1788', .2, .42, v, .12)
 GLACON = lambda i, v=1.: b(('2123', '2127', '2205')[i % 3], (.02, .03, .66)[i % 3], .3, v, .12)
@@ -64,7 +77,8 @@ lettres(R - .05, 9, .022, .35); pose(k('props-splash', .9), R + .1, 1.3, 0, .35)
 for i in range(7): pose(GLACON(i, .8 + .07 * i), R + .2 + i * .07, .6 - .04 * i, (-1) ** i * .5, .2)
 for i in range(8): pose(k('foley-wood-touch', .9 + .07 * i), R + .42 + i * .042, .45, -.5 + i / 7, .1)
 F = int(film(T['FIGE']) * SR); r = int(.018 * SR)
-for x in (geles, gelem): x[F - r:F] *= np.linspace(1, 0, r)[:, None]; x[F:F + 6 * SR] = 0
+if not COURT:
+  for x in (geles, gelem): x[F - r:F] *= np.linspace(1, 0, r)[:, None]; x[F:F + 6 * SR] = 0
 PISTE[:] = [sec, mouille]; sec += geles; mouille += gelem
 pose(k('mechanical-shutter-heavy', .85), T['FIGE'] - .02, 1.1, 0, .5); pose(coup(46, .5, .13), T['FIGE'] - .01, .9, 0, .4)
 for i, d in enumerate((.42, .92, 1.42)): pose(b('1567', (3.19, 5.35, 9.70)[i] - .01, .22, 1., .1), T['FIGE'] + d, .5 + .08 * i, 0, .5)
@@ -91,6 +105,18 @@ Z = T['FERME']; pose(k('foley-card-slide', .7), Z + .02, .9, 0, .1); pose(k('pro
 B = T['BOITE']; lettres(15.78, 10, .028, .4); pose(k('transform-shrink', 1.2), B + .04, .5); pose(k('pop-medium-in', .9), B + .16, .8); L = T['CLIC']
 pose(k('click-mouse-firm'), L - .01, 1.1, 0, .1); pose(b('0211', .008, .4, 1., .2), L + .1, 1.7, 0, .35); pose(b('1631', .005, 1.2, 1.15, .7), L + .24, .6, 0, .4)
 for i in range(9): pose(GLACON(i, 1.1 + .05 * i) if i % 3 == 0 else ken(('card-slide-1', 'chip-lay-1')[i % 2], rng.uniform(1.2, 1.7)), L + .3 + i * .08, .2, rng.uniform(-.8, .8))
+if COURT:  # le site dans le téléphone
+    G3 = [float(v) for v in re.search(r"G3 = \[(.*?)\]", CC).group(1).split(',')]; GOUT, ENVOI, RECU = (float(re.search(n + r" = ([\d.]+)", CC).group(1)) for n in ('GOUT', 'ENVOI', 'RECU')); h = lambda u: tel(TEL + u)
+    pose(k('foley-plastic-slide', .6), h(.05), .8); pose(k('foley-plastic-touch', .75), h(.56), .9); pose(coup(62, .35, .08), h(.56), .6)
+    for j, a in enumerate(G3):  # chaque glissade : toile qui claque, crans, puis la page se cale
+        cale(FLOP(.85 + .12 * j), h(a + .2), 1., (-.2, .2, 0)[j]); pose(k('impact-light-firm', .9 + .08 * j), h(a + .4), .8); pose(coup(66 + 6 * j, .3, .08), h(a + .4), .6)
+        for i in range(7): pose(k('mechanical-ratchet-light', 1.2 + .1 * j, 0, .05), h(a + .06 + .05 * i), .3, .3, .05)
+    for a, n in ((.3, 10), (.55, 8), (G3[1] + .22, 8), (G3[2] + .22, 8)):
+        for i in range(n): pose(k('click-tap-medium', (.9 + .3 * i / n) * rng.uniform(.97, 1.03)), h(a + .05 + i * .02), .42 * (.8 + .4 * rng.random()), -.5 + i / n, .12)
+    for i in range(4): pose(GLACON(i, .85 + .1 * i), h(G3[0] + .3 + .08 * i), .6 - .1 * i, (-1) ** i * .5, .2)
+    pose(k('click-mouse-firm'), h(GOUT), 1., 0, .1); pose(JET(0, 1.), h(GOUT + .03), 1.1, -.1, .2); pose(k('props-splash', 1.3), h(GOUT + .1), .6); pose(metal(2, 1.1, .25), h(GOUT + .3), .6, 0, .3)
+    pose(k('click-mouse-firm'), h(ENVOI), 1.1, 0, .1); pose(b('0211', .008, .4, 1., .2), h(ENVOI + .1), 1.7, 0, .35)
+    pose(b('0487', .15 - .012, .8, 1., .5), h(RECU + .02), 1.1, 0, .35); pose(k('pop-medium-out'), h(RECU), .5); pose(k('phone-vibrate-hand', 1.1, 0, .2), h(RECU + .03), .5)
 # 9. tout tient dans un téléphone, qui rembobine ; trois demandes trinquent
 O = T['ZOOM']; pose(k('foley-plastic-slide', .6), O + .1, .8); pose(k('foley-plastic-touch', .75), O + .7, 1.); pose(coup(62, .35, .08), O + .7, .7); lettres(18.25, 8, .024, .45); E_ = T['REMONTE']
 pose(b('0566', 3.0, .95, 1., .08, 300, 14000, .12), E_, .8, 0, .05); pose(k('mechanical-latch-light'), E_ + .92, .9); lettres(18.95, 13, .024, .45, .9)
@@ -112,16 +138,17 @@ pose(b('0230', .9, 2.4, 1., .8, 1500, 15000, .5), vrai(film(Q + 1.1) + .15), .4,
 Y = T['BIO']; pose(k('foley-paper-slide', 1.2), Y - .05, .6, .4); lettres(Y + .08, 10, .022, .42); lettres(Y + .2, 11, .022, .47, .9); pose(k('click-button-firm'), 28.35, .9); pose(k('impact-light-firm', .8), 28.35, .6)
 pose(b('0230', 1.2, 1.3, 1., .5, 1500, 15000, .3), 28.5, .35, 0, .1); pose(goutte(.8), 28.8, .4, -.3, .4)
 # 12. dernier tour : elle redevient la canette du début et se pose juste avant qu'on toque
-V = T['RETOUR']; piece('2698', 16.14, DUR - .16, 1.0, .7)
+V = T['RETOUR']; piece('2698', 16.14, FILM - .16, 1.0, .7)
 for i in range(4): pose(GLACON(i, 1.), V + .42 + i * .09, .5, (-.6, .6, .5, -.5)[i])
-lettres(DUR - .85, 9, .03, .4); lettres(DUR - .77, 4, .05, .45, .8); pose(metal(0, .9, .4), DUR - .16, .9, 0, .3); pose(coup(60, .4, .1), DUR - .15, .6)
+lettres(FILM - .85, 9, .03, .4); lettres(FILM - .77, 4, .05, .45, .8); pose(metal(0, .9, .4), FILM - .16, .9, 0, .3); pose(coup(60, .4, .1), FILM - .15, .6)
 
 rv = Pedalboard([Reverb(room_size=.42, damping=.55, wet_level=1., dry_level=0.)]); m2 = np.concatenate([mouille, mouille]); x = sec + rv(m2.T.astype(np.float32), SR).T[N:] * .5
-u = np.arange(N) / SR; x *= (1 - .55 * np.clip((u - T['FIGE'] - .4) / .3, 0, 1) * (u < film(RE) - .4) * (u > T['FIGE'] + .5))[:, None]
+u = np.arange(N) / SR
+if not COURT: x *= (1 - .55 * np.clip((u - T['FIGE'] - .4) / .3, 0, 1) * (u < film(RE) - .4) * (u > T['FIGE'] + .5))[:, None]
 def limite(x, p=10 ** (-3.4 / 20), rel=.06):
     e = np.maximum(1, np.abs(x).max(1) / p); L = int(.004 * SR); g = np.empty(N); c = 1.; a = np.exp(-1 / (rel * SR)); av = np.lib.stride_tricks.sliding_window_view(np.pad(e, (0, L - 1), mode='edge'), L).max(1)
     for i in range(N): c = max(av[i], 1 + (c - 1) * a); g[i] = c
     return x / np.convolve(np.pad(g, (L // 2, L - 1 - L // 2), mode='edge'), np.ones(L) / L, 'valid')[:, None]
 mt = pyln.Meter(SR)
 for _ in range(4): x = limite(x * 10 ** ((-14 - mt.integrated_loudness(x)) / 20))
-sf.write('public/son.wav', x, SR, subtype='PCM_24'); print('LUFS', round(mt.integrated_loudness(x), 1), 'crête', round(20 * np.log10(np.abs(x).max()), 1))
+sf.write('public/son-court.wav' if COURT else 'public/son.wav', x, SR, subtype='PCM_24'); print('LUFS', round(mt.integrated_loudness(x), 1), 'crête', round(20 * np.log10(np.abs(x).max()), 1))

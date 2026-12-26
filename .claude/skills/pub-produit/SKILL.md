@@ -66,3 +66,6 @@ Exemple complet : `references/organiseur-auto.md`.
   (toquer à l'écran et l'image tremble, canette qu'on ouvre, stylo qui raye), puis l'événement principal avant 0,6 s. Titre lisible dès l'image 0.
   Presque aucun « whoosh » : chaque geste a le son de l'objet (pièce qui tourne, toile qui claque, glaçons, bouchon, clic, papier). Sources CC0 : `https://bigsoundbank.com/search?q=<mot anglais>`, puis
   `/UPLOAD/mp3/<numéro>.mp3` ; `pub-flonflon/scene3d/oreille.py` donne l'instant et la force de chaque attaque. Vérifier que les 0,5 premières secondes sont parmi les plus fortes du film. Exemple : `pub-flonflon/son.py`.
+- **Chiffres réels (26/12, pub « Le message effacé », 40 s, 2 h après publication)** : 167 vues, 2,7 s regardées en moyenne, 0 % jusqu'au bout. Donc : 15 s au plus pour TikTok, image claire et colorée dès l'image 0
+  (pas de téléphone sombre où l'on attend qu'un message s'écrive), l'idée comprise avant 2,5 s, le prix avant 10 s. Une version longue peut exister à côté (site, Instagram).
+  Modèle : `pub-flonflon/src/Court.tsx` (mêmes scènes que le film long, table `COURT`, `./rendre.sh <mp4> Court`, `son.py court`).
