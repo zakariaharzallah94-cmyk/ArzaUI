@@ -20,7 +20,7 @@ T = dict(sw1=.06, sw2=round(v['c2']['a'] - .24, 3), part=round(v['c3']['a'] + .4
 b = pose('n1', max(b + .04, 3.0)); T['choc1'] = v['n1']['a']; T['choc2'] = round(v['n1']['a'] + (mots['n1'][-2] if mots else .52 * EST['n1']), 3)
 b = pose('n2', b + .10); T['rembob'] = v['n2']['a']; T['neuf'] = round(v['n2']['a'] + (mots['n2'][-2] if mots else .5 * EST['n2']), 3); T['tap'] = round(b - .12, 3)
 b = pose('c4', T['tap'] + .62); b = pose('c5', b + .30); T['envoi'] = round(b - .12, 3)
-b = pose('n3', b + .66); a, L = v['n3']['a'], EST['n3']; quand = lambda n, m, d: round(float(v[n]['a'] + next((q for q, x in zip(mots.get(n, []), dits.get(n, [])) if x.startswith(m)), d * EST[n])), 3); T['mots'] = [quand('n3', m, d) for m, d in (('resto', 0), ('gar', .27), ('bout', .5), ('par', .74))]
+b = pose('n3', b + .4); a, L = v['n3']['a'], EST['n3']; quand = lambda n, m, d: round(float(v[n]['a'] + next((q for q, x in zip(mots.get(n, []), dits.get(n, [])) if x.startswith(m)), d * EST[n])), 3); T['mots'] = [quand('n3', m, d) for m, d in (('resto', 0), ('gar', .27), ('bout', .5), ('par', .74))]
 b = pose('n4', b + .22); T['prix'] = v['n4']['a']; T['compris'] = round(v['n4']['a'] + (mots['n4'][-2] if len(mots.get('n4', [])) > 2 else .62), 3); b = pose('n5', b + .62); T['ecris'] = v['n5']['a']; T['site'] = quand('n5', 'site', .3); T['avant'] = quand('n5', 'avant', .48); T['fin'] = round(b + .6, 3)
 json.dump(dict(v=v, T=T), open('src/suivant.json', 'w'), indent=1); print({k: x for k, x in T.items()}); print({k: (x['a'], x['b']) for k, x in v.items()})
 if not brouillon:
