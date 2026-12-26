@@ -104,4 +104,9 @@ Exemple complet : `references/organiseur-auto.md`.
 - Ce que la note a appris (6,7/10 au premier brouillon) : le **problème doit être visible dès l'image 0** au-dessus de y = 1500 (la pancarte « site en construction »), pas en bas du cadre ; un choc ne tombe jamais sur un mot (0,1 s avant) ;
   étiqueter un site montré en exemple (« Ton nouveau site, exemple : un couvreur ») ; ouvrir une question avant le prix (« devine combien ça coûte ») et faire tomber les chiffres un par un ; dire « un vrai site » et non « refait ».
 - Contrôle de la voix sous les bruits : transcrire le mélange final et le comparer à la voix seule ; si un mot change, baisser le bruit à cet endroit.
+- **Recalculer seulement ce qui a changé** : garder l'ancien `.blend`, lancer `scene3d/differences.py` sur les deux (position de chaque objet, image par image) et ne rendre que les images qui diffèrent. Un objet ajouté qui tire au sort (`random`)
+  décale tout le décor qui suit : sauver puis rendre l'état du tirage. Relier les images inchangées par liens durs (`os.link`), pas de copie.
+- Ce que le relecteur a trouvé (8/10) : entre deux coups éloignés, l'outil doit **sortir du champ** au lieu de flotter devant les mots ; aucun objet n'attend sa réplique dans le cadre ; un copeau est un ruban dont les tours s'écartent, pas un rouleau ;
+  montrer le suspense à l'image aussi (« ? ? ? ? € »), pas seulement à la voix.
+- Maquette à arêtes (`scene3d/maquette.py`) : même scène, une seule matière grise et le nœud Wireframe ; aucune carte graphique nécessaire.
 
