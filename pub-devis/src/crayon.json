@@ -1,5 +1,5 @@
 {
- "duree": 2581,
+ "duree": 2626,
  "lignes": [
   {
    "qui": "A",
@@ -57,27 +57,27 @@
   },
   {
    "qui": "A",
-   "texte": "Carrelage de la cuisine, dix-huit mètres carrés, soixante par soixante, avec les plinthes.",
+   "texte": "Dépose de l'ancien carrelage, ragréage, dix-huit mètres carrés en soixante par soixante, et les plinthes.",
    "a": 1577,
-   "b": 1827
+   "b": 1870
   },
   {
    "qui": "B",
    "texte": "Et le devis sort avec tes vrais prix.",
-   "a": 1917,
-   "b": 2012
+   "a": 1960,
+   "b": 2055
   },
   {
    "qui": "A",
    "texte": "Mille huit cents. Voilà. Et là, je touche plus à rien.",
-   "a": 2042,
-   "b": 2153
+   "a": 2174,
+   "b": 2284
   },
   {
    "qui": "B",
    "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
-   "a": 2255,
-   "b": 2437
+   "a": 2386,
+   "b": 2569
   }
  ]
 }
