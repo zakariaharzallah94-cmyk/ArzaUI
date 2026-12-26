@@ -81,6 +81,9 @@
   par l'utilisateur) ; colonnes `relance_nb/derniere/stop` (migration `robot_relance`). En production depuis le 21/12 ; test d'envoi réel à faire
   quand les clés Brevo seront posées, et ne pas le montrer dans les pubs avant.
 
+- **« Mes prix » et référencement (26/12)** : en ligne (b4e3188 sur `main`, accord de l'utilisateur). Les vrais devis échouent encore (502) : l'AI Gateway de Vercel exige une carte bancaire
+  (`customer_verification_required`), à ajouter par l'utilisateur ; ensuite refaire un vrai devis de contrôle. Pas de pub Aplomb avant.
+
 ## Showreel « CV » en motion design (17/12, demande : « 15 s de motion design comme pour ton CV ») — `cv-motion/`
 - Remotion 2D pur (DOM + SVG, pas de 3D WebGL) : 1080×1920, 60 i/s, 900 images, 120 BPM (un temps = 30 images). Rendu ~3 min
   (`npx remotion render src/index.ts CvMotion out/cv-motion.mp4 --concurrency=4 --crf=16 --x264-preset=slow --browser-executable=/opt/pw-browsers/chromium_headless_shell`).
@@ -188,6 +191,10 @@
 ## Pubs « quelqu'un écrit » (25-26/12, « un moment où le personnage écrit… l'emmener jusqu'à la fin ») — `pub-devis/` (PubCrayon), `pub-message/`
 - Aplomb « Le prix rayé » (45 s, envoyée le 26/12, 8/10) : un carreleur baisse son prix tout seul au crayon. ARZA « Le message effacé » (40 s, 26/12, 8/10) : un client écrit, voit le vieux site, efface tout. Méthode : skill `pub-produit`.
 - **Aplomb ne connaît que le taux horaire et le déplacement** : les prix au m² sont des estimations du marché. Ne jamais dire « tes prix » dans une pub.
+
+## Pub « Flonflon » (26/12, « pub premium hyper parfaite… montre tes qualités de motion design en montrant des sites ») — `pub-flonflon/`
+- 30,6 s, vertical, une seule prise : la vidéo est elle-même un site qui défile (limonade inventée en 3D Blender), puis les dix sites deviennent une canette ARZA à 1 000 €. Bruitages seuls. Méthode : skill `motion-lancement`, « Deuxième modèle ».
+- Leçon : ne jamais montrer de commande ou de paiement en ligne dans une pub ARZA, l'offre à 1 000 € n'en comprend pas (« il t'écrit », « Nouvelle demande »).
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli

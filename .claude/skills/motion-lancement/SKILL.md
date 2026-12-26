@@ -59,3 +59,11 @@ Titre fixe en haut, deux lignes, toute la vidéo : ce qui a été utilisé + une
 
 ## Analyser une autre vidéo de référence
 Enregistrement d'écran d'iPhone = HDR, donc sombre : `eq=gamma=1.9` avant de regarder. Recadrer sur l'écran, planche à 8 images/s avec l'heure incrustée (`drawtext %{pts}`), puis 16 images/s sur chaque transition.
+
+## Deuxième modèle : `pub-flonflon/` (26/12, pub ARZA « la vidéo est un site qui défile »)
+- Idée : l'accroche dit « Ne scrolle pas. Ce site le fait pour toi. » et tout le film est une page : la barre de défilement avance pour de vrai, chaque section est un métier du site (regarder, choisir, écrire), puis tout tient dans un téléphone.
+- Mélange 3D et 2D : images Blender transparentes numérotées (`Seq`, servies par un petit serveur local) posées dans la page Remotion ; les objets passent de l'une à l'autre au même endroit (étiquette déroulée → page, dessus de caisse → bouton, anneau de sites → canette).
+- Rythme : `RYTHME` (temps du film → temps de la scène) change la durée d'un passage sans toucher aux animations ; `film3d.py` et `son.py` suivent la même table. À régler **avant** les images 3D finales.
+- Ordre qui fait gagner du temps : brouillon complet en 270 px une image sur trois → montage → relecteur sur le brouillon → corrections → images finales (une sur deux, impaires seulement dans les gestes rapides, le reste par `intercale.py`).
+- Réglages Cycles sans carte graphique : 6 échantillons + débruitage, peu de rebonds, données persistantes, pas de diffusion sous la surface (invisible ici, 30 % plus rapide), un seul rendu à la fois.
+- Lettres élastiques (`Ligne`, police à largeur variable Anybody) : entrée en 0,2 s, jamais figées, arrêt net au même instant que la 3D pour le « temps qui s'arrête ».
