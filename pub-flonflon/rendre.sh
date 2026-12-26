@@ -6,11 +6,12 @@ cd "$(dirname "$0")"; F=${2:-Vertical}; T=${R:-out/r-$F}; mkdir -p "$T"
 [ -d "$T/bundle" ] || npx remotion bundle src/index.ts --out-dir "$PWD/$T/bundle" --log=error > /dev/null
 partie() { # nom début fin (images) sous-images
   [ -s "$T/$1.mp4" ] && return 0; [[ -n "$P" && " $P " != *" $1 "* ]] && return 0
-  npx remotion render "$T/bundle" $F "$T/$1-brut.mp4" --props="{\"sous\":$4}" --frames=$(($2 * $4))-$(($3 * $4 - 1)) --muted --concurrency=${C:-4} --jpeg-quality=95 --crf=8 --x264-preset=ultrafast --log=error \
+  npx remotion render "$T/bundle" $F "$T/$1-brut.mp4" --props="{\"sous\":$4}" --frames=$(($2 * $4))-$(($3 * $4 - 1)) --muted --concurrency=${C:-4} --jpeg-quality=95 --crf=11 --x264-preset=veryfast --log=error \
     --browser-executable=/opt/pw-browsers/chromium_headless_shell 2>&1 | grep -v 'emor\|docker\|Detected' || true
+  [ -s "$T/$1-brut.mp4" ] || { echo "ÉCHEC $1 (disque : $(df -h --output=avail "$T" | tail -1))"; exit 1; }
   local n=$(($4 > 1 ? $4 * 3 / 4 : 1))
-  ffmpeg -v error -y -i "$T/$1-brut.mp4" -vf "$([ $4 -gt 1 ] && echo "tmix=frames=$n,select='eq(mod(n,$4),$((n - 1)))',")setpts=N/60/TB" -r 60 -c:v libx264 -crf 8 -preset ultrafast -an "$T/$1-tmp.mp4"
-  mv "$T/$1-tmp.mp4" "$T/$1.mp4"; mv "$T/$1-brut.mp4" "$T/brut.mp4"; echo "$1 $(date +%T)"
+  ffmpeg -v error -y -i "$T/$1-brut.mp4" -vf "$([ $4 -gt 1 ] && echo "tmix=frames=$n,select='eq(mod(n,$4),$((n - 1)))',")setpts=N/60/TB" -r 60 -c:v libx264 -crf 11 -preset veryfast -an "$T/$1-tmp.mp4"
+  mv "$T/$1-tmp.mp4" "$T/$1.mp4"; rm "$T/$1-brut.mp4"; echo "$1 $(date +%T)"
 }
 B=(0:4 144:8 234:6 281:1 349:4 408:1 550:4 645:6 705:4 742:8 782:4 870:6 910:4 984:4 1024:8 1086:4 1146:6 1210:4 1314:12 1356:4 1430:2 1640:4 1700:2 1752:4 1836:0); S=son
 [ $F = Court ] && { B=(0:4 102:6 288:4 318:6 366:4 442:12 472:4 618:2 702:4 918:0); S=son-court; }
