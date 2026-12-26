@@ -4,7 +4,7 @@ import bpy, json, math, os, random, sys
 from mathutils import Matrix, Vector, Euler
 A = sys.argv[sys.argv.index('--') + 1:]; arg = lambda k, d=None: A[A.index(k) + 1] if k in A else d
 R = '/home/user/pub3d/marteau/'; MOD, TEX = R + 'modeles/', R + 'tex/'; ICI = os.path.dirname(os.path.abspath(__file__))
-T = json.load(open(arg('--temps', ICI + '/../src/temps.json'))); IPS = 30; N = round(T['fin'] * IPS); random.seed(4)
+T = json.load(open(arg('--temps', ICI + '/../src/temps.json'))); IPS = int(arg('--ips', '30')); N = round(T['fin'] * IPS); random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; COL = S.collection
 bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
 rad = math.radians; born = lambda x, a=0., b=1.: max(a, min(b, x)); lerp = lambda a, b, u: a + (b - a) * u
@@ -216,4 +216,5 @@ exec(open(ICI + '/anime.py').read())
 
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.max_bounces = 5; S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 3; S.cycles.transparent_max_bounces = 6; S.cycles.transmission_bounces = 3; S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.sample_clamp_indirect = 4; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .03
 S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = IPS; S.frame_start, S.frame_end = 0, N - 1; S.render.use_motion_blur = True; S.render.motion_blur_shutter = .55; S.render.use_persistent_data = True; S.view_settings.view_transform = 'Khronos PBR Neutral'; S.view_settings.exposure = float(arg('--expo', '-.1')); S.render.image_settings.file_format = 'WEBP'; S.render.image_settings.quality = 96
+if '--nuit' in sys.argv: exec(open(ICI + '/nuit.py').read())
 bpy.ops.wm.save_as_mainfile(filepath=arg('--blend', '/home/user/pub3d/marteau/atelier.blend'), compress=False); print('BLEND', N, 'images', len(bpy.data.objects), 'objets')
