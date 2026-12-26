@@ -42,3 +42,10 @@ Comptes qui vendent des sites, des logiciels ou des clients aux artisans et comm
 
 ## Pour tester
 Même vidéo, trois débuts, un par jour, sans payer. Garder celui que les gens regardent plus de 2 s, et seulement ensuite mettre de l'argent dessus.
+
+## Le hook « coulisses » (vidéo envoyée le 26/12, canette « Éclat », compte tonytuyisenge, publiée le 27/11)
+- 53 400 vues, 2 799 j'aime, 1 020 enregistrements, 334 partages (relevés le 26/12). Même sujet que notre Flonflon (167 vues) : une canette en 3D. Différence la plus visible, le début (notre lecture, pas une preuve).
+- 0–2 s : son ordinateur portable filmé au téléphone dans un café, la scène ouverte dans le logiciel 3D (traits rouges, barre du temps), texte fixe « Blender + Claude code ». Puis coupe franche sur le film fini, en bande au milieu du noir.
+- 2–6 s : une goutte glisse sur une surface qu'on ne reconnaît pas ; la canette n'apparaît qu'à 6 s. Ensuite phrase de 3 mots, lettres et fruits qui explosent, ralenti, canette qui se tord et tourne.
+- Ce que ça attire : des gens qui veulent apprendre (un enregistrement pour 52 vues), pas des artisans. Bon pour des abonnés et la preuve du savoir-faire, pas pour vendre un site. Ne remplace pas la pub client.
+- À reprendre : montrer le brut (maquette grise, traits) une seconde ou deux, puis la même image finie, au même endroit.
