@@ -4,6 +4,7 @@
 - `videos-arza` : toute vidéo TikTok ARZA ou vidéo 3D à personnages (règles, rendu, leçons) ; `motion-design-2d` : showreel 2D ;
   `motion-lancement` : « lancement d'appli » sans coupe avec mur d'images 3D (modèle testé `motion-lancement/`, d'après la vidéo envoyée le 24/12).
 - `pub-produit` : pub vidéo d'un produit e-commerce ; `clip-live` : clips de live de l'utilisateur.
+- `ads-manager-tiktok` : algorithme TikTok, réglages de publication, Promouvoir et Ads Manager, budgets, plan pub ARZA (27/12, documentation officielle lue + étude de 1 596 vidéos françaises).
 - `film-narratif` : film 2D rétro ou 3D Blender ; `jeu-web-3d` : jeu three.js en Artifact ; `jeu-roblox` : code Roblox.
 - `site-film-3d` : images 3D de produit photoréalistes sous Blender et site « film au défilement » (niveau « 2 500 $ » demandé le 24/12) ; modèle « Vesprée ».
 - `site-premium` : site vitrine premium et vente de sites ; `remotion-*` : documentation Remotion officielle.
