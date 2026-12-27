@@ -76,6 +76,9 @@ cy.max_bounces = 7; cy.diffuse_bounces = 4; cy.glossy_bounces = 3; cy.sample_cla
 GL = [(b.inputs['Emission Strength'], b.inputs['Emission Strength'].default_value) for m in bpy.data.materials if m.use_nodes for b in m.node_tree.nodes if b.type == 'BSDF_PRINCIPLED' and b.inputs['Emission Strength'].default_value and (b.inputs['Emission Color'].is_linked or max(b.inputs['Emission Color'].default_value[:3]) > .01)]; print('lampes allumées dans les modèles', len(GL), [v for _, v in GL], flush=True)
 r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '16'; sc.view_settings.look = 'None'
 if K.get('blend'): bpy.ops.wm.save_as_mainfile(filepath=K['blend'])
+if K.get('prof'):
+    m = bpy.data.materials.new('prof'); m.use_nodes = True; N = m.node_tree.nodes; Lk = m.node_tree.links; N.clear(); e = N.new('ShaderNodeEmission'); c = N.new('ShaderNodeCameraData'); d = N.new('ShaderNodeMath'); d.operation = 'DIVIDE'; d.inputs[0].default_value = 1.; Lk.new(c.outputs['View Z Depth'], d.inputs[1]); Lk.new(d.outputs[0], e.inputs[1]); Lk.new(e.outputs[0], N.new('ShaderNodeOutputMaterial').inputs[0])
+    sc.view_layers[0].material_override = m; cy.max_bounces = 0; cy.samples = 12; cy.use_denoising = False; BG.inputs[1].default_value = 0; r.filepath = f'{OUT}/prof.exr'; bpy.ops.render.render(write_still=True); print('PROFONDEUR', flush=True); sys.exit()
 for g in K.get('circuits', 'lune,entree,spots,lecture,niche,table,terrasse').split(','):
     t = time.time()
     for c, l in CIRC.items():

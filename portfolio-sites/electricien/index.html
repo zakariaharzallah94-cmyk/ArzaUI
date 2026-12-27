@@ -81,6 +81,7 @@ footer{padding:30px var(--m) 34px;font-size:16px;color:#a5abb5;display:flex;flex
 
 @media(max-width:899px){
  #piece{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ #piece::before{content:"";position:absolute;inset:0 0 auto;height:30svh;z-index:1;pointer-events:none;background:linear-gradient(#0a0d13d0,#0a0d138c 55%,#0a0d1300)}
  #piece canvas,#piece>.fixe{position:relative;inset:auto;height:auto;flex:1 1 auto;min-height:300px}#piece>.fixe{position:absolute;height:56svh}#piece::after{display:none}
  #piece h1{top:78px;font-size:min(16.6vw,11.4svh);white-space:normal;max-width:5.4em;line-height:.88}
  .bas{position:relative;left:auto;right:auto;bottom:auto;margin:-26px 12px 0;padding-bottom:16px;flex-direction:column;align-items:stretch;gap:12px}
@@ -189,7 +190,7 @@ if(gl){const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compi
  vec3 l(sampler2D t,vec2 u){vec3 x=texture2D(t,u).rgb;return pow(x,vec3(2.4))*4.;}
  float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  void main(){vec2 u=c.xy+v*c.zw;u.y=1.-u.y;float z=texture2D(pr,u).r;u+=d*(z-.45);u=clamp(u,.001,.999);
- vec3 a=l(t0,u)*n[0];vec3 b=l(t1,u)*n[1]+l(t2,u)*n[2]+l(t3,u)*n[3]+l(t4,u)*n[4]+l(t5,u)*n[5]+l(t6,u)*n[6];
+ vec3 a=l(t0,u)*n[0]*.05;vec3 b=l(t1,u)*n[1]+l(t2,u)*n[2]+l(t3,u)*n[3]+l(t4,u)*n[4]+l(t5,u)*n[5]+l(t6,u)*n[6];
  vec3 x=(a+b*k)*e;x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(.4545));
  gl_FragColor=vec4(x+(h(gl_FragCoord.xy+g)-.5)/128.,1.);}`));
  gl.linkProgram(P);gl.useProgram(P);const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
