@@ -1,1 +1,1 @@
-scale=1080:1920:flags=lanczos,format=gbrp,split[a][b];[b]curves=all='0/0 .60/.02 1/1',scale=270:480,gblur=sigma=11,scale=1080:1920:flags=bicubic[c];[a][c]blend=all_mode=screen:all_opacity=.20,curves=all='0/0 .16/.145 .5/.56 .88/1 1/1',vignette=angle=PI/9:eval=init,unsharp=5:5:.35
+scale=1080:1920:flags=lanczos,format=gbrp,split[a][b];[b]curves=all='0/0 .60/.02 1/1',scale=270:480,gblur=sigma=11,scale=1080:1920:flags=bicubic[c];[a][c]blend=all_mode=screen:all_opacity=.12,curves=all='0/0 .16/.145 .5/.56 .88/.93 1/.985',vignette=angle=PI/9:eval=init,unsharp=5:5:.35

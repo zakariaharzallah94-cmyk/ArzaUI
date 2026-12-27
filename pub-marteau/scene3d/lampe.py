@@ -13,6 +13,9 @@ CREME = simple('creme', (.80, .70, .54), .42, 0, .15); [bpy.data.objects.remove(
 def bloc(txt, larg, ep, z, inter=.80, bis=.0011, esp=1.03):
     o = texte(txt, .1, ep / 2, CREME, bis=bis, aligne='CENTER'); o.data.space_line = inter; o.data.space_character = esp; o.data.align_y = 'CENTER'; bpy.context.view_layer.update(); k = larg / o.dimensions.x; o.data.size *= k; o.rotation_euler = (rad(90), 0, 0); o.location = (0, -ep / 2 - .001, z); return o
 bloc('TAPE LE NOM\nDE TA BOÎTE', .318, rg_('ep', .013), .116); bloc('CE QUE TES CLIENTS VOIENT', .312, .0016, -.0665, bis=.0002, esp=1.07)
+# ---------- barre de recherche : cadre de laiton épais qui porte une vraie ombre sur l'émail, émail moins blanc et un peu ondulé
+bpy.data.objects.remove(OB['jonc']); cadre('jonc', .352, .078, .039, .0046, LAITON, BARRE, -.0085)
+fb.data.materials[0] = simple('email-barre', (.66, .61, .52), .20, 0, 1., bump=.12, ech=16)
 # ---------- lampes
 S.world.node_tree.nodes['Background'].inputs[1].default_value = rg_('monde', .07)
 def regle(o, p, vers, e, c, w, h, ouv=180, diff=True, refl=True):

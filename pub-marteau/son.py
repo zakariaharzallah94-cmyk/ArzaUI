@@ -22,13 +22,13 @@ for i, p in enumerate((T['p1'], T['p2'])): pose(b('1588', .02, .24, .72 - .06 * 
 # la planche balance, le clou lâche, elle tombe, rebondit
 gr = b('3053', .30, .75, .80, .2, 200, 9000); pose(b('3053', .30, .5, .95, .2, 200, 9000), T['toi'] + .10, .55, .1, .12); pose(b('3053', .62, .30, 1.05, .1), T['aie'] - .20, .5, .1, .1)
 pose(b('1299', 3.72, .3, .9, .12), T['aie'] - .03, .95, .1, .1); pose(b('0005', 7.80 - .01, .3, 1.3, .1), T['aie'] - .01, .4); pose(b('0461', 19.16, 1.3, 1., .5), T['aie'] + .62, .26, .5, .2)
-pose(k('foley-fabric-slide', .8), T['aie'] + .1, .30); P = T['pose']; pose(b('1500', .92, .36, .82, .12), P - .01, 1.05, 0, .2); pose(k('impact-heavy-hard'), P, .85, 0, .25); pose(coup(46), P, .7); pose(b('1588', .02, .2, .9, .1), P + .20, .16, .1, .1); pose(b('1588', .02, .2, 1.05, .1), P + .36, .10, -.1, .1)
+pose(k('foley-fabric-slide', .8), T['aie'] + .1, .30); P = T['pose']; pose(b('1500', .92, .36, .82, .12), P - .01, .85, 0, .2); pose(k('impact-heavy-hard'), P, .62, 0, .15); pose(coup(46), P, .55); pose(b('1588', .02, .2, .9, .1), P + .20, .16, .1, .1); pose(b('1588', .02, .2, 1.05, .1), P + .36, .10, -.1, .1)
 for i, r in enumerate(T['r']): rabot(r, T['rd'], i); bois(r + T['rd'] + .10, 1.2 + .15 * i, .3, .4 - .3 * i)
 pose(k('impact-medium-firm', 1.1), T['neuf'], .55, 0, .15); pose(k('foley-glass-touch', .8), T['neuf'] + .02, .55, 0, .2); pose(ken('confirmation_001'), T['neuf'] + .06, .13, 0, .2)
 email(T['titre'], .55, 0, 1.06)
 for i in range(5): pose(k('data-tick', .9 + .05 * i), T['neuf'] + .42 + .13 * i, .24, .2, .04)
 # le mètre : le boîtier claque, le ruban file, chaque étiquette pivote, le ruban se bloque
-m0 = T['et'][0] - .62; pose(k('mechanical-latch-heavy', 1.1), m0 + .18, .75, 0, .1); pose(k('impact-medium-firm'), m0 + .18, .5)
+m0 = T['desc'] - .30; pose(k('mechanical-latch-heavy', 1.1), m0 + .18, .75, 0, .1); pose(k('impact-medium-firm'), m0 + .18, .5)
 def ruban(a, d, g=.55): pose(fondu(b('0792', 8.12, d, 1.9, .05, 900, 12000), .01, .05), a, g, 0, .05); pose(fondu(k('mechanical-ratchet-light', 1.5)[:int(d * SR)], .01, .04), a, g * .7, .1, .04)
 ruban(m0 + .26, .34, .7); ruban(T['et'][0] + .26, max(.2, T['et'][1] - T['et'][0] - .26)); ruban(T['et'][1] + .26, max(.2, T['et'][2] - T['et'][1] - .26)); ruban(T['et'][2] + .32, max(.15, T['prix'] - T['et'][2] - .32), .75)
 for i, e in enumerate(T['et']): pose(k('click-latch-firm', 1. + .08 * i), e, .75, .2, .08); email(e, .42, .2, 1.25 - .05 * i); pose(b('1772', .47, .25, 1.7 + .1 * i, .12), e + .03, .26, (.35, -.35, .35)[i], .1); bois(e + .12, 1.7, .22, (.35, -.35, .35)[i])

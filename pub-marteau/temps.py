@@ -8,7 +8,7 @@ for B, (g, v, tete) in PRISES.items():
     x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f'{D}{B}-{g}.wav', '-af', 'highpass=f=75', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), np.float32).copy()
     w = json.load(open(f'{D}{B}-{g}.json'))['mots']; e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')); idx = []
     for q in tete: idx.append(next(i for i, m in enumerate(w) if i > (idx[-1] if idx else -1) and m[0].lower().startswith(q)))
-    cr = [0]
+    cr = [0 if not idx[0] else int((w[idx[0]][1] - .05) * SR)]
     for i in idx[1:]: a, b = int((w[i - 1][2] + .02) * SR), int((w[i][1] + .10) * SR); b = max(b, a + 4000); cr.append(a + int(np.argmin(np.convolve(e, np.ones(2880) / 2880, 'same')[a:b])))
     cr.append(len(x))
     for k, (i, a, b) in enumerate(zip(idx, cr, cr[1:])):
