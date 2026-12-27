@@ -140,16 +140,16 @@ def doigt(t):
         if Z[0][0] <= t <= Z[-1][0]: i = int(np.clip(np.searchsorted([z[0] for z in Z], t) - 1, 0, len(Z) - 2)); u = dou((t - Z[i][0]) / (Z[i + 1][0] - Z[i][0])); return Z[i][1] + (Z[i + 1][1] - Z[i][1]) * u, Z[i][2] + (Z[i + 1][2] - Z[i][2]) * u
     return None
 SF = json.load(open('sac.json'))
-def comble(d, f, M, n=7):
+def comble(d, f, M, n=12):
     """entre deux sous-images du sac, n positions de plus : la couture ne fait plus d'escalier"""
     z = SF.get(str(f)) or []
     if len(z) < 3: return d
-    a, b = z[len(z) // 2 - 1], z[len(z) // 2]; pr = lambda q: (2051.3 / (5 - q['z']), 540 + 2051.3 * q['x'] / (5 - q['z']), 960 - 2051.3 * q['y'] / (5 - q['z']))
+    a, b = z[len(z) // 2 - 1], z[len(z) // 2]; pr = lambda q: (lambda k: (k, 540 + k * q['x'], 960 - k * q['y']))(2051.3 / max(.2, 4.66 - q['z']))   # la face visible du sac est 34 cm devant son axe
     (k0, x0, y0), (k1, x1, y1) = pr(a), pr(b); o = np.zeros_like(d); Mi = np.linalg.inv(M)
     if max(abs(x1 - x0), abs(y1 - y0), abs(k1 - k0) * .45) < 1.2: return d
     for i in range(n):
-        u = (i + .5) / n - .5; e = 1 + (k1 / k0 - 1) * u; A = np.float64([[e, 0, x0 + (x1 - x0) * u - e * x0], [0, e, y0 + (y1 - y0) * u - e * y0], [0, 0, 1]]); o += cv2.warpPerspective(d, M @ A @ Mi, (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / n
-    return o
+        u = ((i + .5) / n - .5) * 1.25; e = 1 + (k1 / k0 - 1) * u; A = np.float64([[e, 0, x0 + (x1 - x0) * u - e * x0], [0, e, y0 + (y1 - y0) * u - e * y0], [0, 0, 1]]); o += cv2.warpPerspective(d, M @ A @ Mi, (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / n
+    rs = min(9., abs(b['a'] - a['a']) * k0 * .30); return cv2.GaussianBlur(o, (0, 0), sigmaX=.4, sigmaY=rs) if rs > .8 else o   # ce que la rotation laisse en escalier
 def sac(f):
     p = f'{Q}sac/{f:04d}'
     return (png(p + '-t.png'), png(p + '-d.png')) if os.path.exists(p + '-d.png') else None
@@ -179,7 +179,7 @@ def image(t):
     # le sac : découpé par l'écran tant qu'il est dedans, puis devant tout
     q = sac(f)
     if q is not None:
-        x = (t - T['defile'][2]) / .30; G = np.float64([[1, 0, PW * (1 - sort(x)) * .6025 if 0 <= x < 1 else 0], [0, 1, 0], [0, 0, 1]]); a, d = [cv2.warpPerspective(z, M @ G, (L, H), flags=cv2.INTER_LINEAR) for z in q]; d = comble(d, f, M @ G) * (x >= 1 or x < 0); I = I * (1 - a[..., 3:] * zone) + a[..., :3] * zone; o = cv2.resize(cv2.GaussianBlur(cv2.resize(d[..., 3], (L // 8, H // 8)), (0, 0), 5), (L, H)); o = cv2.warpAffine(o, np.float32([[1, 0, 34], [0, 1, 40]]), (L, H))[..., None]; I = I * (1 - .42 * o) * (1 - d[..., 3:]) + d[..., :3]
+        x = (t - T['defile'][2]) / .30; G = np.float64([[1, 0, PW * (1 - sort(x)) * .6025 if 0 <= x < 1 else 0], [0, 1, 0], [0, 0, 1]]); a, d = [cv2.warpPerspective(z, M @ G, (L, H), flags=cv2.INTER_LINEAR) for z in q]; d = comble(d, f, M @ G) * (x >= 1 or x < 0); a = comble(a, f, M @ G); I = I * (1 - a[..., 3:] * zone) + a[..., :3] * zone; o = cv2.resize(cv2.GaussianBlur(cv2.resize(d[..., 3], (L // 8, H // 8)), (0, 0), 5), (L, H)); o = cv2.warpAffine(o, np.float32([[1, 0, 34], [0, 1, 40]]), (L, H))[..., None]; I = I * (1 - .42 * o) * (1 - d[..., 3:]) + d[..., :3]
     g = gant(t)
     if g and (abs(t - T['cogne']) < .32 or not (T['charge'] < t < T['plein2'])): I = pose_sprite(I, GA, JG, *g[:2], .62, g[2], M, 1.12, flou=[gant(t + k / 14 * .6 / 60) or g for k in range(14)])
     h = doigt(t)
