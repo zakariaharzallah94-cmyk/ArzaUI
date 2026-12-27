@@ -43,10 +43,10 @@ def rect(a, m=0): return max(0, a['x0'] + OX - m), a['y0'] + OY - m, min(CW, a['
 def morceau(a):
     S = E_[f"r{a['r']}"]; x0, x1 = max(0, int(a['x0'] + OX)), min(CW, int(a['x1'] + OX)); y1 = min(CH, a['y1'] + OY + 14); y0 = max(0, int(a['y1'] + OY - 1.74 * (a['y1'] - a['y0'])) - 8); q = [s[y0:y1, x0:x1].copy() for s in S]
     return q, q[0][..., 3], x0, y0
-def pose(B, ns):   # l'ardoise se pose : son ombre portée sur la rangée d'en dessous et sur les liteaux, puis elle
+def pose(B, ns, E=None):   # l'ardoise se pose : son ombre portée sur la rangée d'en dessous et sur les liteaux, puis elle
     m = np.zeros((CH, CW), np.float32)
     for n in ns: _, al, x, y = PIE[n]; m[y:y + al.shape[0], x:x + al.shape[1]] = np.maximum(m[y:y + al.shape[0], x:x + al.shape[1]], np.clip(al, 0, 1))
-    S = E_[f'r{ns[0][0]}']; al = np.clip(S[0][..., 3], 0, 1); o = np.zeros_like(m)
+    S = (E or E_)[f'r{ns[0][0]}']; al = np.clip(S[0][..., 3], 0, 1); o = np.zeros_like(m)
     for e in (4., 9., 15.): o = np.maximum(o, cv2.warpAffine(m, np.float32([[1, 0, 1.55 * e], [0, 1, 1.30 * e]]), (CW, CH)))
     o = (cv2.GaussianBlur(o, (0, 0), 1.) * (1 - al))[..., None]; c = (cv2.GaussianBlur(m, (0, 0), 9) * (1 - al))[..., None]; m = m[..., None]
     return [(b * (1 - f * o) * (1 - g * c)) * (1 - m) + s[..., :3] * m for b, s, f, g in zip(B, S, (.95, .25), (0., .55))]
@@ -57,14 +57,16 @@ def sous(S):   # le zinc recouvre le haut des ardoises, et y laisse son ombre
 PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}; LISSE = E_['nu']
 for k in (4, 3, 2, 1, 0): LISSE = pose(LISSE, [n for n in PIE if n[0] == str(k)])
 LISSE = sous(LISSE)   # le toit fini, sans craie : c'est lui qui porte la page
-SEULE = morceau(CE['31'])[:2]   # une ardoise sans craie
+E_B = {k: [s.copy() for s in E_[k]] for k in ('r4', 'r3')}; PIEB = {n: morceau(a) for n, a in CE.items() if a['r'] in (3, 4)}; ZT = []   # les mêmes, sans craie
 for i, n in enumerate(CASES):
-    a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * (.74 if n[0] == '2' else .52)
+    a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * (.90 if n[0] == '2' else .52)
     M_ = cv2.warpAffine(m, cv2.getRotationMatrix2D((m.shape[1] / 2, m.shape[0] / 2), [1.2, -1.0, .8, 1.4, -1.2, .7][i], 1), m.shape[::-1])
-    craie(E_[f'r{n[0]}'], M_, x, y)
+    craie(E_[f'r{n[0]}'], M_, x, y); ZT.append((int(x) - 30, int(y) - 20, int(x) + m.shape[1] + 30, int(y) + m.shape[0] + 20))
 PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}
 ORD = [['40'], ['41', '42'], ['30'], ['31', '32'], ['20'], ['21', '22']]; FIX = [E_['nu']]
 for g in ORD: FIX.append(pose(FIX[-1], g))
+FIXB = [E_['nu']]
+for g in ORD: FIXB.append(pose(FIXB[-1], g, E_B if g[0][0] in '43' else None))
 RESTE = sorted([n for n in CE if n[0] in '10'], key=lambda n: (-int(n[0]), int(n[1]))); TR = {n: T['reste'] + .036 * i for i, n in enumerate(RESTE)}
 for n in RESTE: FIX.append(pose(FIX[-1], [n]))
 [sous(FIX[-1 - i]) for i in range(len([n for n in RESTE if n[0] == '0']))]
@@ -79,7 +81,7 @@ for s, w_ in zip(EC, (1., .7)):   # l'ardoise d'écolier : grain mat et vieilles
 def milieu(m, y, s=1., rot=0.):
     m = red(m, s) if s != 1 else m; o = np.zeros((bh, bw), np.float32); xx = int((bw - m.shape[1]) / 2); o[y:y + m.shape[0], xx:xx + m.shape[1]] = m; return cv2.warpAffine(o, cv2.getRotationMatrix2D((bw / 2, bh / 2), rot, 1), (bw, bh)) if rot else o
 M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('h', 'e2a', 68, .84, .8), ('c', 'e1b', 132, .84, 1.2), ('d', 'e2b', 294, .74, .8), ('e', 'e3a', 66, .90, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
-an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 318 * ry * np.cos(an), 292 + 88 * ry * np.sin(an)], -1).astype(np.float32)
+an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 330 * ry * np.cos(an), 291 + 113 * ry * np.sin(an)], -1).astype(np.float32)
 def rond(u): o = np.zeros((bh, bw), np.uint8); cv2.polylines(o, [np.round(ROND[:max(2, int(260 * u))] * 16).astype(np.int32)], False, 255, 11, cv2.LINE_AA, 4); return o.astype(np.float32) / 255
 XX = np.arange(bw, dtype=np.float32)[None, :]
 def ecrit(k, u): m = M1[k]; c = np.nonzero(m.max(0) > .1)[0]; a, b = c[0], c[-1]; return m if u >= 1 else m * np.clip((a + (b - a + 40) * u - XX) / 22, 0, 1)
@@ -107,9 +109,11 @@ def colle(B, S, al, p, q, ks=1., kc=1.):
     A = cv2.getPerspectiveTransform(p, q - np.float32([x, y])); w = lambda s: cv2.warpPerspective(s, A, (X - x, Y - y), flags=cv2.INTER_LINEAR); a = np.clip(w(al), 0, 1)[..., None]
     for b, s, k in zip(B, S, (ks, kc)): b[y:Y, x:X] = b[y:Y, x:X] * (1 - a) + w(s[..., :3] * np.clip(al, 0, 1)[..., None]) * k
 OMB = np.zeros((CH // 2, CW // 2), np.float32)
-def ombre(O, al, p, q, z, ep=10.):   # le soleil vient d'en haut à gauche : plus l'objet est haut, plus son ombre est loin, et floue
+def ombre(O, al, p, q, z, ep=10.):
+    fo = born(1.12 - z / 520)
+    if fo <= 0: return   # le soleil vient d'en haut à gauche : plus l'objet est haut, plus son ombre est loin, et floue
     for e in (4., ep * .5, ep) if ep > 12 else (ep * .6,):
-        d = np.float32([1.55 * (z + e), 1.30 * (z + e)]); A = cv2.getPerspectiveTransform(p, (q + d) / 2); m = cv2.warpPerspective(np.clip(al, 0, 1), A, (CW // 2, CH // 2)); s = (z + e) * .012 + .5; np.maximum(O, cv2.GaussianBlur(m, (0, 0), s) if s > .6 else m, out=O)
+        d = np.float32([1.55 * (z + e), 1.30 * (z + e)]); A = cv2.getPerspectiveTransform(p, (q + d) / 2); m = cv2.warpPerspective(np.clip(al, 0, 1), A, (CW // 2, CH // 2)); s = (z + e) * .012 + .5; np.maximum(O, (cv2.GaussianBlur(m, (0, 0), s) if s > .6 else m) * fo, out=O)
 # ---------- la page ----------
 PG = {}; NS = len([f for f in os.listdir(R + 'site') if f.endswith('.jpg')]) if os.path.isdir(R + 'site') else 0; YP = OY + 300
 def page(t):
@@ -125,10 +129,12 @@ DV = {a['n']: .30 * dist(a) / 1200 for a in TUI}; DG = {a['n']: .19 * (1 - a['y1
 # ---------- l'adresse, lettre à lettre dans la barre ----------
 def lettres(n):
     m = png(n); c = m.max(0) > .08; b = np.nonzero(np.diff(np.r_[0, c.astype(int), 0]))[0].reshape(-1, 2); return m, b
-ZI = {n: lettres(n) for n in ('zinc', 'arza')}
+ZI = {n: lettres(n) for n in ('zinc', 'z1', 'z2', 'z3', 'arza')}; NT = 8   # « ton-nom- » reste, le métier change
 def zinc(B, t):
-    if t < T['tourne'] + .5: n, u, v = 'zinc', 99, (T['tourne'] + .5 - t) / .012
-    elif t < T['barre'][0]: n, u, v = 'arza', (t - T['tourne'] - .5) / .045, (T['barre'][0] - .02 - t) / .012
+    K_ = T['metiers']; i_ = sum(t >= x for x in K_)
+    if i_ == 0: n, u, v = 'zinc', 99, max(NT - 1, (K_[0] - t) / .010 + NT - 1)
+    elif i_ < 4: n, u, v = f'z{i_}', NT - 1 + (t - K_[i_ - 1]) / .022, (K_[i_] - t) / .010 + (NT - 1 if i_ < 3 else 0)
+    elif t < T['barre'][0]: n, u, v = 'arza', (t - K_[3]) / .040, (T['barre'][0] - .02 - t) / .012
     else: n, u, v = 'zinc', (t - T['barre'][0]) / T['barre'][1], 99
     m, b = ZI[n]; o = np.zeros_like(m)
     for i in range(max(0, min(len(b), int(u) + 1, int(v) + 1))): o[:, b[i][0]:b[i][1]] = m[:, b[i][0]:b[i][1]]
@@ -146,7 +152,12 @@ def poudre(B, t, t0, x, y, w, h, n, coul, g=1., gr=0):
 CH_ = [(T['choc'], 13.)] + [(t, 5.5) for t in T['pose']] + [(TR[n], 2.6) for n in RESTE] + [(T['choc2'], 12.), (T['tourne'] + .34, 6.), (T['toque'] + .13, 4.), (T['toque'] + .30, 3.)]
 def scene(t):
     w = t - T['fin'] if t >= T['glisse'] else t; k = sum(t >= x for x in ETAPES); O = np.zeros((CH // 2, CW // 2), np.float32); V = []; tuiles = []
-    if t < T['vague']: B = [b.copy() for b in FIX[k]]
+    if t < T['vague'] and k < 7 and t < T['ecrit'][3] + .40:
+        B = [b.copy() for b in FIXB[k]]
+        for (x, y, X, Y), t0 in zip(ZT, T['ecrit']):   # la craie passe de gauche à droite
+            u = (t - t0) / .34
+            if u > 0: x = max(0, x); w_ = np.clip((x + (X - x + 40) * u - np.arange(x, X)) / 22, 0, 1)[None, :, None]; [b.__setitem__((slice(y, Y), slice(x, X)), b[y:Y, x:X] * (1 - w_) + c[y:Y, x:X] * w_) for b, c in zip(B, FIX[k])]
+    elif t < T['vague']: B = [b.copy() for b in FIX[k]]
     elif t < T['net']:
         B = [b.copy() for b in E_['plein']]; p = page(t); sl = [c * REL for c in cou(p)]; u_ = dou((t - T['net'] + .24) / .24); sl = [a * (1 - u_) + b * u_ for a, b in zip(sl, cou(p))]
         for a in TUI:
@@ -167,14 +178,9 @@ def scene(t):
     if t >= T['vague']:
         for b, n in zip(B, E_['nu']): b[:ZB] = n[:ZB]
     zinc(B, t); ZC = [b[:ZB].copy() for b in B]
-    for t0, x_, s_, v_ in T['seule']:   # l'ardoise d'écolier claque : une ardoise glisse sur les liteaux, bute sur le rang du bas et tombe ; « T'as quoi ? » : deux autres
-        u = (t - t0) * (1.12 if s_ < 0 else 1.)
-        if 0 < u < 1.05:
-            q, al = SEULE; y = OY + 640 + 260 * u + 1500 * u * u; r = max(0., (y - OY - 1040) / 900); hop = 90 * np.exp(-((y - OY - 1190) / 110) ** 2)
-            if y < CH + 500: V.append((q, al, OX + x_ + s_ * (26 * np.sin(u * 5) + 120 * r), y, 16 + hop + 120 * r, -.10 - .5 * r, s_ * (.10 * np.sin(u * 7) + .55 * r), 10.))
     for tl, n in TOMBE:   # les ardoises qui tombent
         df = .20 if tl < T['reste'] else .16; u = (t - tl + df) / df
-        if 0 < u < 1: q, al, x, y = PIE[n]; g = 1 - u ** 1.7; s = 1 if int(n[1]) else -1; V.append((q, al, x + al.shape[1] / 2 + s * 170 * g, y + al.shape[0] / 2 + 330 * g, 1000 * g, -.55 * g, .20 * s * g, 10.))
+        if 0 < u < 1: q, al, x, y = PIEB[n] if n[0] in '43' else PIE[n]; g = 1 - u ** 1.7; s = 1 if int(n[1]) else -1; V.append((q, al, x + al.shape[1] / 2 + s * 170 * g, y + al.shape[0] / 2 + 330 * g, 1000 * g, -.55 * g, .20 * s * g, 10.))
     for q, cx, cy, z, th, rz, _ in tuiles: V.append((q, np.ones(q[0].shape[:2], np.float32), cx, cy, z, th, rz, 8.))
     # l'ardoise d'écolier
     z = th = rz = dx = dy = 0.; face = 1; la = True
@@ -198,7 +204,7 @@ def scene(t):
     if la: V.append((ecole(face, t), EC[0][..., 3], ECX + dx, ECY + dy, z, th, rz, 41.))
     G = [(v, homo(v[0][0].shape[1], v[0][0].shape[0], v[2], v[3], v[4], v[5], v[6])) for v in sorted(V, key=lambda v: v[4] + (9e3 if v[7] > 20 else 0))]
     for v, (p_, q_) in G: ombre(O, v[1], p_, q_, v[4], v[7])
-    if G: o = cv2.resize(O, (CW, CH))[..., None]; B[0] *= 1 - (.94 if t < T['vague'] or t > T['glisse'] else .80) * o; B[1] *= 1 - .30 * o
+    if G: o = cv2.resize(O, (CW, CH))[..., None]; B[0] *= 1 - (.94 if t < T['vague'] or t > T['glisse'] else .58) * o; B[1] *= 1 - .30 * o
     def zinc_dessus():   # l'ardoise d'écolier passe devant le zinc, les autres dessous
         for b, z_, f_ in zip(B, ZC, (.94, .30)): b[:ZB] = z_ * (1 - f_ * (o[:ZB] if G else 0))
     for v, (p_, q_) in G:
@@ -209,7 +215,7 @@ def scene(t):
     for i, t0 in enumerate(T['pose']): q, al, x, y = PIE[CASES[i]]; poudre(B, t, t0, x + al.shape[1] / 2, y + al.shape[0] * .72, 380, 210, 22, (.42, .44, .47), .8, i)
     return B[0] * KS + B[1] * KC
 def vite(t):
-    e = [(T['choc'] - .7, T['choc']), (T['leve'], T['leve'] + .38), (T['choc2'] - .26, T['choc2']), (T['tourne'], T['tourne'] + .34), (T['vague'], T['net'] - .02), (T['glisse'] + .05, T['fin']), (T['toque'], T['toque'] + .3)] + [(x[0], x[0] + 1.) for x in T['seule']] + [(a - .21, a) for a, _ in TOMBE]; return any(a - .02 < t < b for a, b in e)
+    e = [(T['choc'] - .7, T['choc']), (T['leve'], T['leve'] + .38), (T['choc2'] - .26, T['choc2']), (T['tourne'], T['tourne'] + .34), (T['vague'], T['net'] - .02), (T['glisse'] + .05, T['fin']), (T['toque'], T['toque'] + .3)] + [(x, x + .3) for x in T['metiers']] + [(a - .21, a) for a, _ in TOMBE]; return any(a - .02 < t < b for a, b in e)
 DEM = cv2.imread(ICI + '/public/t-demo.png', -1).astype(np.float32) / 255
 def image(f):
     t = f / IPS; n = 6 if vite(t) else 1; S = sum(scene(min(t + k / n * .55 / IPS, T['fin'] - 1e-4)) for k in range(n)) / n

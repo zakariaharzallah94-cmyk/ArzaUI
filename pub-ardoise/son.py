@@ -16,11 +16,7 @@ ecolier(T['choc'], 1.05)
 for i in range(19): t = T['barre'][0] + i * T['barre'][1]; pose(k('click-latch-soft', 1.5 + .1 * (i % 3)), t, .20, -.45 + .05 * i, .03)
 craie(T['rond'][0], T['rond'][1] - T['rond'][0], .95, .86)
 for d, g in ((.13, .8), (.30, .6)): t = T['toque'] + d; pose(court(k('foley-wood-touch', .7), .16), t, g, 0, .08); pose(court(k('impact-medium-firm', 1.05), .14), t, .55 * g, 0, .06)
-def tombe(t, g, p):   # une ardoise glisse sur les liteaux, bute, tombe
-    pose(fondu(k('foley-wood-slide', 1.15)[:int(.42 * SR)], .04, .10), t + .04, .42 * g, p, .05)
-    for i in range(4): pose(court(k('foley-wood-touch', 1.1 + .08 * i), .08), t + .10 + .085 * i, (.22 + .05 * i) * g, p, .05)
-    pose(ardoise(1.12), t + .43, .80 * g, p, .10); pose(court(k('impact-medium-hard', 1.2), .14), t + .43, .45 * g, p, .08)
-for t, x, s_, g in T['seule']: tombe(t, g * (.7 if s_ < 0 else 1.), (x - 540) / 700)
+for i, t in enumerate(T['ecrit']): craie(t, .34, 1.0, (1., 1.08, .95, 1.04)[i])
 for i, t in enumerate(T['pose']): tuile(t, 1.05, (-.35, .3)[i % 2], (.96, 1.04, .92, 1.0, .98, 1.08)[i]); air(t - .16, .16, .7, 1.2)
 for i in (1, 3, 5): tuile(T['pose'][i] + .05, .42, .7, 1.2)
 pose(b('1776', .04, .7, 1.25, .5), T['point'], .30, .1, .14)   # le reflet sur le zinc
@@ -34,7 +30,9 @@ pose(k('impact-deep-firm', .9), T['net'] - .06, .60, 0, .10)
 for x in (T['anime'] + .30, T['anime'] + .85): pose(fondu(k('foley-glass-slide', .9)[:int(.30 * SR)], .03, .12), x, .20, .1, .05)
 air(T['choc2'] - .22, .22, 1.2, .9); ecolier(T['choc2'], 1.0); craie(T['choc2'] + .05, .34, .75, 1.1); craie(T['prix'], .34, 1.05); craie(T['compris'], .40, .9, 1.08); pose(k('writing-chalk-tick', 1.), T['compris'] + .42, .55, .1, .05)
 air(T['tourne'], .3, 1.2, 1.); ecolier(T['tourne'] + .34, .72); craie(T['tourne'] + .40, .22, .6, 1.1); craie(T['metier'], .36, 1.05, .95); craie(T['metier'] + .34, .40, .62, 1.15)
-for i in range(10): t = T['tourne'] + .5 + i * .045; pose(k('click-latch-soft', 1.5), t, .17, -.5 + .04 * i, .03); pose(court(b('1772', .46, .14, 2.3, .1), .08), t, .17, -.5 + .04 * i, .05)
+for z in T['metiers'][:3]:
+    for i in range(8): pose(k('click-latch-soft', 1.5 + .1 * (i % 3)), z + i * .022, .19, -.2 + .05 * i, .03)
+for i in range(10): t = T['metiers'][3] + i * .040; pose(k('click-latch-soft', 1.5), t, .17, -.5 + .04 * i, .03); pose(court(b('1772', .46, .14, 2.3, .1), .08), t, .17, -.5 + .04 * i, .05)
 for i in range(26): t = T['glisse'] + .06 + .25 * rng.random(); pose(ardoise(.9 + .5 * rng.random()), t, .34, float(rng.uniform(-.8, .8)), .12)   # tout le toit glisse
 pose(fondu(k('foley-wood-slide', .8)[:int(.5 * SR)], .05, .2), T['glisse'] + .05, .34, 0, .08); pose(k('impact-deep-soft', .7), T['glisse'] + .10, .6); air(T['saute'], .3, 1.2, .9)
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .46 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same'); d[:int(.18 * SR)] = 1.; sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4
