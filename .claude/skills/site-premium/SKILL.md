@@ -60,3 +60,14 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Plugin de la vidéo : AgriciDaniel/claude-seo (MIT, 30 skills et 20 agents), pas installé : trop gourmand en tokens, et nos skills `seo` et l'agent `seo-specialist` couvrent le besoin.
 - **Être trouvé sans payer (vidéo TikTok envoyée le 26/12, avis de son auteur)** : d'abord la fiche Google Business complète et à jour, puis les vrais avis clients et des posts sur la fiche avec la ville ;
   articles LinkedIn et réponses utiles sur Reddit en plus ; forums et Medium en dernier. À proposer avec chaque site d'artisan. Jamais d'avis achetés, jamais de promesse de première place.
+
+## Petits gestes qui changent tout (vidéo TikTok « 10 conseils UX » envoyée par l'utilisateur le 27/12)
+À vérifier sur chaque site, avant le relecteur :
+1. Réussite confirmée par une petite pulsation du bouton, pas seulement le mot « Envoyé ».
+2. L'élément touché grandit et devient l'écran suivant, il n'est pas remplacé par un autre.
+3. Une icône change avec un léger flou, jamais d'un coup.
+4. Fin de liste ou de carrousel : résistance élastique, pas d'arrêt sec.
+5. Entrée d'une image par un masque qui balaie, plutôt qu'un fondu.
+6. Un seul point fort animé à la fois, le reste ne bouge pas.
+7. Plus un geste est fréquent, moins il est animé (menu, onglets : presque rien).
+8. Bouton principal gros et près du pouce ; 9. peu de choix à la fois ; 10. réponse visible en moins de 400 ms.
