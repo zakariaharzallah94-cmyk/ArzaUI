@@ -19,21 +19,22 @@ rnd = np.random.default_rng(5); BR = rnd.random((CH, CW)).astype(np.float32); BR
 # ---------- la craie : elle accroche le grain de l'ardoise, dans la même lumière ----------
 def craie(S, m, x, y, blanc=(.92, .94, .90), gros=1.):
     h, w = m.shape; x, y = int(x), int(y); q = [s[y:y + h, x:x + w] for s in S]; lu = q[0][..., :3].mean(-1); r = np.clip(lu / (cv2.GaussianBlur(lu, (0, 0), 9) + 1e-4), .45, 1.7)
-    c = np.clip(m * 1.5 - .34 - .17 * gros * BR[y:y + h, x:x + w] + .42 * (r - 1), 0, 1)[..., None] * np.minimum(1, m * 3)[..., None]; b = np.float32(blanc)
-    q[0][..., :3] = q[0][..., :3] * (1 - .93 * c) + c * b * .62 * np.clip(r, .7, 1.25)[..., None]; q[1][..., :3] = q[1][..., :3] * (1 - .93 * c) + c * b * np.float32([.55, .60, .70]) * .9
+    d = cv2.GaussianBlur(m, (0, 0), 1.5); f = cv2.GaussianBlur(m, (0, 0), 11); c = np.clip(d * 1.55 - .40 - .21 * gros * BR[y:y + h, x:x + w] + .85 * (r - 1), 0, .90) * np.minimum(1, d * 2.2) + .075 * f * (1 - d); c = c[..., None]; b = np.float32(blanc)
+    q[0][..., :3] = q[0][..., :3] * (1 - .93 * c) + c * b * .60 * np.clip(r, .7, 1.25)[..., None]; q[1][..., :3] = q[1][..., :3] * (1 - .93 * c) + c * b * np.float32([.55, .60, .70]) * .9
 def red(m, s): return cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
 CE = {a['n']: a for a in P['ardoises']}; CASES = ['40', '41', '30', '31', '20', '21']; COTE = {'41': '42', '31': '32', '21': '22'}   # les six promesses ; l'ardoise du bord tombe avec sa voisine
-E_ = {k: deux(k) for k in ('nu', 'r4', 'r3', 'r2', 'r1', 'r0')}; E_['nu'] = [a[..., :3] for a in E_['nu']]
-for i, n in enumerate(CASES):
-    a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * .52
-    M_ = cv2.warpAffine(m, cv2.getRotationMatrix2D((m.shape[1] / 2, m.shape[0] / 2), [1.2, -1.0, .8, 1.4, -1.2, .7][i], 1), m.shape[::-1])
-    craie(E_[f'r{n[0]}'], M_, x, y)
+E_ = {k: deux(k) for k in ('nu', 'r4', 'r3', 'r2', 'r1', 'r0')}; E_['nu'] = [a[..., :3].copy() for a in E_['nu']]
+_b = E_['nu'][0]; _k = np.clip((_b[..., 0] / (_b[..., 2] + 1e-4) - 1.25) / .5, 0, 1)[..., None]; _k[:OY + 290] = 0; E_['nu'] = [a * (1 - _k + _k * np.float32([.98, .89, .92])) for a in E_['nu']]   # bois : du sapin, pas du jaune
+ZH, ZB = 245, 425   # le faîtage en zinc, de haut en bas : il passe toujours par-dessus la première rangée
+_r = np.random.default_rng(11); JA = np.full((ZH + 40, CW, 3), (.034, .048, .020), np.float32)
+for i in range(420): c_ = [(.050, .068, .026), (.028, .046, .018), (.105, .115, .050), (.016, .026, .012), (.150, .135, .085)][int(_r.choice(5, p=[.34, .28, .16, .17, .05]))]; cv2.circle(JA, (int(_r.uniform(0, CW)), int(_r.uniform(0, ZH + 40))), int(_r.uniform(16, 74)), [float(z * _r.uniform(.7, 1.3)) for z in c_], -1, cv2.LINE_AA)
+JA = cv2.GaussianBlur(JA, (0, 0), 20)[:ZH]; _a = np.clip((ZH - 1 - np.arange(ZH, dtype=np.float32)) / 2.5, 0, 1)[:, None, None]
+for b, k in zip(E_['nu'], (1., .8)): b[:ZH] = b[:ZH] * (1 - _a) + JA * k * _a
 # ---------- ardoises seules, découpées ----------
 def rect(a, m=0): return max(0, a['x0'] + OX - m), a['y0'] + OY - m, min(CW, a['x1'] + OX + m), min(CH, a['y1'] + OY + m)
 def morceau(a):
     S = E_[f"r{a['r']}"]; x0, x1 = max(0, int(a['x0'] + OX)), min(CW, int(a['x1'] + OX)); y1 = min(CH, a['y1'] + OY + 14); y0 = max(0, int(a['y1'] + OY - 1.74 * (a['y1'] - a['y0'])) - 8); q = [s[y0:y1, x0:x1].copy() for s in S]
     return q, q[0][..., 3], x0, y0
-PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}
 def pose(B, ns):   # l'ardoise se pose : son ombre portée sur la rangée d'en dessous et sur les liteaux, puis elle
     m = np.zeros((CH, CW), np.float32)
     for n in ns: _, al, x, y = PIE[n]; m[y:y + al.shape[0], x:x + al.shape[1]] = np.maximum(m[y:y + al.shape[0], x:x + al.shape[1]], np.clip(al, 0, 1))
@@ -41,18 +42,31 @@ def pose(B, ns):   # l'ardoise se pose : son ombre portée sur la rangée d'en d
     for e in (4., 9., 15.): o = np.maximum(o, cv2.warpAffine(m, np.float32([[1, 0, 1.55 * e], [0, 1, 1.30 * e]]), (CW, CH)))
     o = (cv2.GaussianBlur(o, (0, 0), 1.) * (1 - al))[..., None]; c = (cv2.GaussianBlur(m, (0, 0), 9) * (1 - al))[..., None]; m = m[..., None]
     return [(b * (1 - f * o) * (1 - g * c)) * (1 - m) + s[..., :3] * m for b, s, f, g in zip(B, S, (.95, .25), (0., .55))]
+def sous(S):   # le zinc recouvre le haut des ardoises, et y laisse son ombre
+    y = np.arange(60, dtype=np.float32)[:, None, None]
+    for b, n, f in zip(S, E_['nu'], (.92, .5)): b[:ZB] = n[:ZB]; b[ZB:ZB + 60] *= 1 - f * np.clip(1.25 - y / 20, 0, 1)
+    return S
+PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}; LISSE = E_['nu']
+for k in (4, 3, 2, 1, 0): LISSE = pose(LISSE, [n for n in PIE if n[0] == str(k)])
+LISSE = sous(LISSE)   # le toit fini, sans craie : c'est lui qui porte la page
+for i, n in enumerate(CASES):
+    a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * (.74 if n[0] == '2' else .52)
+    M_ = cv2.warpAffine(m, cv2.getRotationMatrix2D((m.shape[1] / 2, m.shape[0] / 2), [1.2, -1.0, .8, 1.4, -1.2, .7][i], 1), m.shape[::-1])
+    craie(E_[f'r{n[0]}'], M_, x, y)
+PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}
 ORD = [['40'], ['41', '42'], ['30'], ['31', '32'], ['20'], ['21', '22']]; FIX = [E_['nu']]
 for g in ORD: FIX.append(pose(FIX[-1], g))
 RESTE = sorted([n for n in CE if n[0] in '10'], key=lambda n: (-int(n[0]), int(n[1]))); TR = {n: T['reste'] + .036 * i for i, n in enumerate(RESTE)}
 for n in RESTE: FIX.append(pose(FIX[-1], [n]))
+[sous(FIX[-1 - i]) for i in range(len([n for n in RESTE if n[0] == '0']))]
 E_['plein'] = FIX[-1]
 TOMBE = [(T['pose'][i] + (.05 if n in COTE.values() else 0), n) for i, g in enumerate(ORD) for n in g] + [(TR[n], n) for n in RESTE]; ETAPES = [t for t in T['pose']] + [TR[n] for n in RESTE]
 # ---------- l'ardoise d'écolier ----------
-x0, y0, x1, y1 = P['cadre']; MG = 34; bx, by, bw, bh = OX + x0 - MG, OY + y0 - MG, x1 - x0 + 2 * MG, y1 - y0 + 2 * MG; EC = [s[by:by + bh, bx:bx + bw].copy() for s in deux('cadre')]; ECX, ECY = bx + bw / 2, by + bh / 2
+x0, y0, x1, y1 = P['cadre']; MG = 34; bx, by, bw, bh = OX + x0 - MG, OY + y0 - MG, x1 - x0 + 2 * MG, y1 - y0 + 2 * MG; EC = [s[by:by + bh, bx:bx + bw].copy() for s in deux('cadre')]; ECX, ECY = bx + bw / 2, by + bh / 2 + 74
 def milieu(m, y, s=1., rot=0.):
     m = red(m, s) if s != 1 else m; o = np.zeros((bh, bw), np.float32); xx = int((bw - m.shape[1]) / 2); o[y:y + m.shape[0], xx:xx + m.shape[1]] = m; return cv2.warpAffine(o, cv2.getRotationMatrix2D((bw / 2, bh / 2), rot, 1), (bw, bh)) if rot else o
 M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('c', 'e1b', 76, .98, 1.2), ('d', 'e2b', 276, .95, .8), ('e', 'e3a', 74, .93, .8), ('f', 'e3b', 158, .90, 1.), ('g', 'e3c', 326, .95, .6))}
-an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 318 * ry * np.cos(an), 304 + 98 * ry * np.sin(an)], -1).astype(np.float32)
+an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 318 * ry * np.cos(an), 292 + 88 * ry * np.sin(an)], -1).astype(np.float32)
 def rond(u): o = np.zeros((bh, bw), np.uint8); cv2.polylines(o, [np.round(ROND[:max(2, int(260 * u))] * 16).astype(np.int32)], False, 255, 11, cv2.LINE_AA, 4); return o.astype(np.float32) / 255
 XX = np.arange(bw, dtype=np.float32)[None, :]
 def ecrit(k, u): m = M1[k]; c = np.nonzero(m.max(0) > .1)[0]; a, b = c[0], c[-1]; return m if u >= 1 else m * np.clip((a + (b - a + 40) * u - XX) / 22, 0, 1)
@@ -89,9 +103,9 @@ def page(t):
     f = int(born(round((t - T['anime']) * IPS), 0, NS - 1)); 
     if f not in PG:
         if len(PG) > 4: PG.pop(next(iter(PG)))
-        a = cv2.cvtColor(cv2.imread(f'{R}site/{f:04d}.jpg'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; a = cv2.copyMakeBorder(envers(a), 0, CH - YP - a.shape[0], OX, CW - OX - a.shape[1], cv2.BORDER_REPLICATE); y = np.arange(a.shape[0], dtype=np.float32)[:, None, None]; PG[f] = a * (1 - .55 * np.exp(-y / 9))
+        a = cv2.cvtColor(cv2.imread(f'{R}site/{f:04d}.jpg'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; a = cv2.copyMakeBorder(envers(a), 0, CH - YP - a.shape[0], OX, CW - OX - a.shape[1], cv2.BORDER_REPLICATE); y = np.arange(a.shape[0], dtype=np.float32)[:, None, None]; PG[f] = a * (1 - .55 * np.clip(1.5 - (y - ZB + YP) / 16, 0, 1))
     return PG[f]
-_l = E_['plein'][0][YP:].mean(-1); REL = np.clip(_l / (cv2.GaussianBlur(_l, (0, 0), 26) + 1e-4), .12, 1.5)[..., None]
+_l = LISSE[0][YP:].mean(-1); REL = np.clip(_l / (cv2.GaussianBlur(_l, (0, 0), 26) + 1e-4), .12, 1.5)[..., None]
 def cou(p): return [p * .80 / KS, p * .20 / KC]
 TUI = list(CE.values()); C5 = CE['21']; dist = lambda a, b=C5: np.hypot((a['x0'] + a['x1'] - b['x0'] - b['x1']) / 2, (a['y0'] + a['y1'] - b['y0'] - b['y1']) / 2)
 DV = {a['n']: .30 * dist(a) / 1200 for a in TUI}; DG = {a['n']: .19 * (1 - a['y1'] / 1980) + .06 * rnd.random() for a in TUI}; AG = {a['n']: rnd.uniform(-.5, .5) for a in TUI}
@@ -137,7 +151,9 @@ def scene(t):
             else:
                 dy = 5200 * u * u + 300 * u
                 if y + dy < CH + 80: tuiles.append((s, (x + X) / 2 + 60 * AG[a['n']] * u * 8, (y + Y) / 2 + dy, 60 + 260 * u, -.5 * born(u * 4), AG[a['n']] * u * 3.4, 1.))
-    zinc(B, t)
+    if t >= T['vague']:
+        for b, n in zip(B, E_['nu']): b[:ZB] = n[:ZB]
+    zinc(B, t); ZC = [b[:ZB].copy() for b in B]
     for tl, n in TOMBE:   # les ardoises qui tombent
         df = .20 if tl < T['reste'] else .16; u = (t - tl + df) / df
         if 0 < u < 1: q, al, x, y = PIE[n]; g = 1 - u ** 1.7; s = 1 if int(n[1]) else -1; V.append((q, al, x + al.shape[1] / 2 + s * 170 * g, y + al.shape[0] / 2 + 330 * g, 1000 * g, -.55 * g, .20 * s * g, 10.))
@@ -162,10 +178,15 @@ def scene(t):
         r = t - T['choc2']; rz += .012 * np.exp(-r * 16) * np.sin(r * 60); u = (t - T['tourne']) / .34
         if 0 < u < 1: z = 430 * 4 * u * (1 - u); th = np.pi * dou(u); th = th - np.pi if u >= .5 else th; face = 3 if u >= .5 else 2
     if la: V.append((ecole(face, t), EC[0][..., 3], ECX + dx, ECY + dy, z, th, rz, 41.))
-    G = [(v, homo(v[0][0].shape[1], v[0][0].shape[0], v[2], v[3], v[4], v[5], v[6])) for v in sorted(V, key=lambda v: v[4] + (1 if v[7] > 20 else 0))]
+    G = [(v, homo(v[0][0].shape[1], v[0][0].shape[0], v[2], v[3], v[4], v[5], v[6])) for v in sorted(V, key=lambda v: v[4] + (9e3 if v[7] > 20 else 0))]
     for v, (p_, q_) in G: ombre(O, v[1], p_, q_, v[4], v[7])
     if G: o = cv2.resize(O, (CW, CH))[..., None]; B[0] *= 1 - (.94 if t < T['vague'] or t > T['glisse'] else .80) * o; B[1] *= 1 - .30 * o
-    for v, (p_, q_) in G: k_ = born(np.cos(v[5]) - 1.3 * np.sin(v[5]), .05, 2.); colle(B, v[0], v[1], p_, q_, k_, .8 + .2 * np.cos(v[5]))
+    def zinc_dessus():   # l'ardoise d'écolier passe devant le zinc, les autres dessous
+        for b, z_, f_ in zip(B, ZC, (.94, .30)): b[:ZB] = z_ * (1 - f_ * (o[:ZB] if G else 0))
+    for v, (p_, q_) in G:
+        if v[7] > 20: zinc_dessus()
+        k_ = born(np.cos(v[5]) - 1.3 * np.sin(v[5]), .05, 2.); colle(B, v[0], v[1], p_, q_, k_, .8 + .2 * np.cos(v[5]))
+    if not la: zinc_dessus()
     poudre(B, t, T['choc'], ECX, ECY, 800, 380, 46, (.85, .86, .82), 1.); poudre(B, t, T['choc2'], ECX, ECY, 800, 380, 46, (.85, .86, .82), 1.)
     for i, t0 in enumerate(T['pose']): q, al, x, y = PIE[CASES[i]]; poudre(B, t, t0, x + al.shape[1] / 2, y + al.shape[0] * .72, 380, 210, 22, (.42, .44, .47), .8, i)
     return B[0] * KS + B[1] * KC
