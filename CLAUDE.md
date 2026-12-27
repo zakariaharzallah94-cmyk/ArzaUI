@@ -207,7 +207,7 @@
 
 ## Pub « Tape le nom de ta boîte » (26/12, « fais du motion design bien réaliste avec des trucs de la vraie vie… pas juste un montage ») — `pub-marteau/`
 - 14,4 s, vertical, un seul plan : le mur d'un atelier 3D (Blender) descend comme une page web, chaque phrase déclenche un vrai geste d'outil (marteau, rabot, mètre, plaques émaillées). Voix dès la première image, un vrai bruit par geste.
-- Version définitive envoyée le 27/12, à poster le soir même vers 20 h : 8,1/10 (TikTok), 9/10 (fabrication, validée). **Version définitive = `--lampe`** (lampe rasante, vraies ombres, 1080p à 60 i/s, après son retour « c'est les ombres et lumière »). Méthode : skill `pub-produit`. Version « coulisses » (maquette grise puis réel) : `coulisses.py`, pour attirer des curieux, pas des clients.
+- Version définitive envoyée le 27/12, à poster le soir même vers 20 h : 8,1/10 (TikTok), 9/10 (fabrication, validée). **Version définitive = `--lampe`** (lampe rasante, vraies ombres, 1080p à 60 i/s, après son retour « c'est les ombres et lumière »). Méthode : skill `pub-produit`. Version « coulisses » (définitive envoyée le 27/12, 9/10 et 7,7, à poster le 07/01 : écran coupé réel / maquette, marteau figé) : `coulisses.py`, pour attirer des curieux, pas des clients.
 
 ## Nuit du 27/12 (« fais beaucoup de travail… quand je me lève je dois me dire waouh »)
 - **Quatre sites de plus** : `portfolio-sites/electricien/` (Delombre, la page s'allume au disjoncteur), `bains/` (Cressane, carreaux posés en direct), `parfum/` (Sillane, fumée au doigt), `boxe/` (Salle Bastide, vrai sac à frapper).
