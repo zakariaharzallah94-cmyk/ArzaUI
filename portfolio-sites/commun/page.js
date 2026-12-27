@@ -1,0 +1,12 @@
+/* Petit socle des sites sans film : menu, en-tête qui se cache, dates ouvrées, formulaire de démonstration, bruitages. */
+window.Page=(()=>{const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],born=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,doigt=matchMedia('(pointer:coarse)').matches;
+const h=$('header'),b=$('.bm');
+if(b){const o=v=>{document.body.classList.toggle('menu',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Fermer':'Menu'};b.onclick=()=>o(!document.body.classList.contains('menu'));$$('header nav a').forEach(a=>a.addEventListener('click',()=>o(false)));addEventListener('keydown',e=>e.key==='Escape'&&o(false))}
+let y0=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-y0)>6){h&&h.classList.toggle('cache',y>y0&&y>innerHeight*.6&&!document.body.classList.contains('menu'));y0=y}document.body.classList.toggle('haut',y<innerHeight*.5)},{passive:true});document.body.classList.toggle('haut',scrollY<innerHeight*.5);
+/* les prochains jours ouvrés, sans les jours fériés fixes */
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],F=['1/1','1/5','8/5','14/7','15/8','1/11','11/11','25/12'],jours=(n,fermes=[0])=>{const o=new Date,l=[];for(let i=1;l.length<n;i++){const d=new Date(o.getFullYear(),o.getMonth(),o.getDate()+i);if(!fermes.includes(d.getDay())&&!F.includes(d.getDate()+'/'+(d.getMonth()+1)))l.push(J[d.getDay()]+' '+d.getDate())}return l};
+/* bruitages : rien avant un vrai geste, à couper avec le bouton .muet */
+let ac,coupe=false;const B={},ctx=()=>ac=ac||new(window.AudioContext||window.webkitAudioContext)(),sons={ctx,charge(l){Object.entries(l).forEach(([k,u])=>B[k]={u})},async joue(k,g=1,v=1){if(coupe||!B[k])return;try{const c=ctx();if(c.state==='suspended')await c.resume();const q=B[k];q.p=q.p||fetch(q.u).then(r=>r.arrayBuffer()).then(d=>c.decodeAudioData(d));const s=c.createBufferSource(),a=c.createGain();s.buffer=await q.p;s.playbackRate.value=v;a.gain.value=g;s.connect(a);a.connect(c.destination);s.start()}catch(e){}},get muet(){return coupe}};
+$$('.muet').forEach(m=>m.onclick=()=>{coupe=!coupe;m.setAttribute('aria-pressed',coupe);m.textContent=coupe?'Remettre le son':'Couper le son'});
+$$('form[data-demo]').forEach(f=>f.onsubmit=e=>{e.preventDefault();let k=$('.ok',f);if(!k){k=document.createElement('p');k.className='ok';k.setAttribute('role','status');f.append(k)}k.textContent=f.message?f.message():f.dataset.demo});
+return{$,$$,born,calme,doigt,jours,sons}})();
