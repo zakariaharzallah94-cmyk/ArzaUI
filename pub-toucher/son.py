@@ -29,6 +29,6 @@ t = T['prix']; t -= .03; pose(fondu(k('impact-heavy-firm', .92)[:int(.22 * SR)],
 # 5. les quatre sites défilent sous le doigt ; le sac revient
 for i, d in enumerate(T['defile']): glisse(d, 1., 1. + .06 * i)
 pose(k('impact-medium-soft', 1.1), T['metier'], .5, -.1, .1); pose(k('foley-wood-touch', 1.1), T['cta'], .40, -.2, .08)
-t = T['plein2']; pose(site('boxe/son/chaine', .82), t - .42, .7, 0, .12); pose(k('foley-fabric-slide', .7), t - .22, .6, 0, .06); pose(k('impact-deep-firm', .85), t - .04, .9, 0, .1); pose(k('foley-fabric-touch', .8), T['fin'] - .10, .4, .2, .05)
+coup(T['cogne'], 1.1); t = T['plein2']; pose(site('boxe/son/chaine', .82), t - .42, .7, 0, .12); pose(k('foley-fabric-slide', .7), t - .22, .6, 0, .06); pose(k('impact-deep-firm', .85), t - .04, .9, 0, .1); pose(k('foley-fabric-touch', .8), T['fin'] - .10, .4, .2, .05)
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .50 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same'); d[:int(.16 * SR)] = 1.; sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4
 exec(fin)
