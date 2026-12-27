@@ -207,6 +207,13 @@
 - 14,4 s, vertical, un seul plan : le mur d'un atelier 3D (Blender) descend comme une page web, chaque phrase déclenche un vrai geste d'outil (marteau, rabot, mètre, plaques émaillées). Voix dès la première image, un vrai bruit par geste.
 - Envoyée le 26/12, à poster le 27/12 vers 20 h : 8,1/10 (TikTok) et 8/10 (fabrication), leurs remarques corrigées ensuite. **Version définitive = `--lampe`** (lampe rasante, vraies ombres, 1080p à 60 i/s, après son retour « c'est les ombres et lumière »). Méthode : skill `pub-produit`. Version « coulisses » (maquette grise puis réel) : `coulisses.py`, pour attirer des curieux, pas des clients.
 
+## Nuit du 27/12 (« fais beaucoup de travail… quand je me lève je dois me dire waouh »)
+- **Quatre sites de plus** : `portfolio-sites/electricien/` (Delombre, la page s'allume au disjoncteur), `bains/` (Cressane, carreaux posés en direct), `parfum/` (Sillane, fumée au doigt), `boxe/` (Salle Bastide, vrai sac à frapper).
+  Page privée : https://claude.ai/artifact/5jYHj5WNeHDj5ZdhXbN2h5. Méthode : skill `site-film-3d`, « Cinquième modèle ». Le portfolio à 14 sites est prêt dans le dépôt, mais **le portfolio en ligne est public : demander avant de le modifier**.
+- **« L'essayage »** (`portfolio-sites/essayage/`) : la pub « Tape le nom de ta boîte » jouable. On tape son nom, un marteau cloue les lettres 3D, la vieille planche tombe, son site apparaît (13 métiers, 3 styles). Pièces 3D : `pub-marteau/scene3d/web.py` puis `pieces.py`.
+- **Pub « La seule vitrine éteinte de la rue »** (`pub-vitrine/`) : une image 3D par circuit de lumière, additionnées par `film.py`, donc l'éclairage se règle après coup ; `rendre.sh <dossier> <mp4>`. **Carnet des pubs** : `carnet-pubs/` (`remplir.py`).
+- **Aplomb** : page `/devis-en-regle` (13 mentions à cocher) et taux horaire TTC sur le devis, sur `claude/premium-tous-metiers`, pas en ligne (accord à demander).
+
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli
   Claude iOS/Android), avec « Share » en haut de la page → « Who has access » → « Anyone with the link ». Le lien s'ouvre
