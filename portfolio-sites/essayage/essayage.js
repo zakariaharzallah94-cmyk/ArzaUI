@@ -25,9 +25,9 @@ const av = c => c === ' ' ? .2 : AV[CAR.indexOf(c)] ?? .45;
 function range(texte) {   // une ligne, ou deux si le nom est long
   const L = .305, H = .070, larg = t => [...t].reduce((s, c) => s + av(c), 0);
   let lignes = [texte], T = Math.min(REF, L / Math.max(larg(texte), .1));
-  if (T < .043 && texte.trim().includes(' ')) {
-    let mieux = 9; const mots = texte.split(' ');
-    for (let i = 1; i < mots.length; i++) { const a = mots.slice(0, i).join(' ') + ' ', b = mots.slice(i).join(' '), m = Math.max(larg(a), larg(b)); if (m < mieux) { mieux = m; lignes = [a, b]; } }
+  if (T < .043 && /[ -]/.test(texte.trim())) {
+    let mieux = Infinity;
+    for (let i = 1; i < texte.length; i++) { if (!/[ -]/.test(texte[i - 1])) continue; const a = texte.slice(0, i), b = texte.slice(i), m = Math.max(larg(a), larg(b)); if (m < mieux) { mieux = m; lignes = [a, b]; } }
     T = Math.min(.0365, L / mieux);
   }
   const P = [], pas = T * .88; lignes.forEach((l, k) => { let x = -larg(l.trimEnd()) * T / 2; const y = (k - (lignes.length - 1) / 2) * pas; for (const c of l) { P.push([x + av(c) * T / 2, y]); x += av(c) * T; } });
@@ -80,11 +80,11 @@ const MX = .12, MY = .09, MR = 799 / 583, MW = 70;   // la frappe du marteau dan
 const qui = () => maj(nom.value.trim().replace(/\s+/g, ' ')) || 'Ta boîte', ou = () => maj(ville.value.trim()), metier = () => etat.metier === 'autre' ? maj(libre.value.trim()) : METIERS[etat.metier].n;
 function site(large, haut) {
   const m = METIERS[etat.metier], n = net(qui()), v = net(ou()), a = v ? ` à ${v}` : '', M = net(metier()), sp = etat.metier === 'autre', [c1, c2, c3, c4] = m.c, h = sp ? 'Poussez la porte.' : m.t, ph = i => `photos/${etat.metier}-${i}.webp`, k = etat.style;
-  const nav = `<div class="nav"><b>${k === 3 ? M || n : n}</b><nav><span>Ce qu’on fait</span><span>En photos</span><span>Contact</span></nav><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 9h22M3 19h22"/></svg></div>`;
-  const dit = `<div class="dit"><h2>${h}</h2><p>${(M || n) + (a || ' près de chez vous')}</p><div class="bts"><span class="bt">${m.b}</span><span class="bt b2">Appeler</span></div></div>`, img = sp ? `<svg class="devanture" aria-hidden="true"><defs><linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".55" stop-color="#f0dcae"/><stop offset="1" stop-color="#b8976a"/></linearGradient></defs><image href="${ph(1)}" width="1000" height="1778"/><text x="516" y="727" text-anchor="middle">${n}</text></svg>` : `<img src="${ph(1)}" alt="">`;
+  const nav = `<div class="nav"><b>${k === 3 ? M || n : n}</b><nav><button type="button" data-va=".serv">Ce qu’on fait</button><button type="button" data-va=".phs">En photos</button><button type="button" data-va=".fin">Contact</button></nav><button type="button" class="men" aria-label="Menu" aria-expanded="false"><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 9h22M3 19h22"/></svg></button></div>`;
+  const dit = `<div class="dit"><h2>${h}</h2><p>${(M || n) + (a || ' près de chez vous')}</p><div class="bts"><button type="button" class="bt" data-va=".fin" data-dit="Sur ton vrai site, la demande arrive chez toi par e-mail.">${m.b}</button><button type="button" class="bt b2" data-va=".fin" data-dit="Sur ton vrai site, ce bouton fait sonner ton téléphone.">Appeler</button></div></div>`, img = sp ? `<svg class="devanture" aria-hidden="true"><defs><linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".55" stop-color="#f0dcae"/><stop offset="1" stop-color="#b8976a"/></linearGradient></defs><image href="${ph(1)}" width="1000" height="1778"/><text x="516" y="727" text-anchor="middle">${n}</text></svg>` : `<img src="${ph(1)}" alt="">`;
   return `<article class="site s${k}" lang="fr" style="--a:${c1};--o:${c2};--p:${c3};--e:${k === 3 ? c2 : c4};--x:${m.x};--h1:${haut}px;--h2:${haut}px"><div class="hero">${k === 1 ? img + nav + dit : k === 2 ? nav + dit + img : nav + `<div class="nom" data-large="${large}">${n}</div>` + img + dit}</div>` +
     `<ul class="serv">${m.s.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul><div class="phs"><img src="${ph(2)}" alt="" loading="lazy"><img src="${ph(3)}" alt="" loading="lazy"></div>` +
-    `<div class="fin"><span class="geant">${n}</span><div class="infos"><span>${M ? M + a : v || n}</span><span>Ici : ton numéro, ton adresse, tes horaires.</span></div><small>Un essai fabriqué sur la page d’ARZA Studio. Photos d’exemple.</small></div></article>`;
+    `<div class="fin"><span class="geant">${n}</span><div class="infos"><span>${M ? M + a : v || n}</span><span>Ici : ton numéro, ton adresse, tes horaires.</span></div><p class="dit-le" role="status"></p><small>Un essai fabriqué sur la page d’ARZA Studio. Photos d’exemple.</small></div></article>`;
 }
 const etire = (el, L, max) => { el.style.fontSize = '100px'; el.style.fontSize = Math.min(max, 100 * L / Math.max(1, el.offsetWidth)) + 'px'; };
 function enseigne(g) {   // cadre la devanture sur son enseigne et y met le nom à la bonne taille
@@ -94,7 +94,7 @@ function enseigne(g) {   // cadre la devanture sur son enseigne et y met le nom 
 function remplit(vue, large) {
   if (!vue.clientWidth) return; const plein = !!vue.closest('#entier'), L = plein ? vue.clientWidth : large, e = vue.clientWidth / L, H = Math.round(vue.clientHeight / e);
   let b = vue.querySelector(':scope>.boite'); if (!b) { b = document.createElement('div'); b.className = 'boite'; vue.append(b); }
-  b.style.cssText = `width:${L}px;transform:scale(${e})`; b.innerHTML = site(L, H);
+  b.style.cssText = `width:${L}px;transform:scale(${e})`; b.innerHTML = site(L, H); b.inert = !plein;
   const bord = L >= 900 ? 48 : 20; b.querySelectorAll('.devanture').forEach(enseigne); b.querySelectorAll('.nom').forEach(x => etire(x, L - bord * 2 + 4, H * .42)); b.querySelectorAll('.geant').forEach(x => etire(x, L - bord * 2, L * .24));
 }
 const cotes = () => innerWidth >= 900 && innerHeight >= 560 ? [['#ecran', 1280], ['#tel', 390]] : [['#ecran', 390]];
@@ -104,13 +104,13 @@ function montre() {
   const y = !!nom.value.trim(), p = $('#planche');
   if (y && !monte) {
     monte = true; ['#ecran', '#tel'].forEach(q => $(q).hidden = false); peint(); bruit(4, 1.1, .8); setTimeout(() => bruit(6, .8, .75), calme ? 0 : 520);
-    if (calme) p.style.visibility = 'hidden';
+    if (calme) p.style.display = 'none';
     else {
-      p.animate([{ transform: 'rotate(1.6deg)' }, { transform: 'rotate(13deg)', offset: .24, easing: 'ease-in' }, { transform: 'translate(30px,115vh) rotate(38deg)' }], { duration: 900, fill: 'forwards' }).onfinish = () => { if (monte) p.style.visibility = 'hidden'; };
+      p.animate([{ transform: 'rotate(1.6deg)' }, { transform: 'rotate(13deg)', offset: .24, easing: 'ease-in' }, { transform: 'translate(30px,115vh) rotate(38deg)' }], { duration: 900, fill: 'forwards' }).onfinish = e => { e.target.cancel(); if (monte) p.style.display = 'none'; };
       ['#ecran', '#tel'].forEach((q, i) => $(q).animate([{ opacity: 0, transform: 'translateY(-46px) rotate(-1.4deg)' }, { opacity: 1, transform: 'translateY(0) rotate(.4deg)', offset: .55, easing: 'ease-out' }, { transform: 'translateY(-5px)', offset: .75, easing: 'ease-in' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 330 + 130 * i, fill: 'backwards', easing: 'ease-in' }));
     }
   } else if (!y && monte) {
-    monte = false; ['#ecran', '#tel'].forEach(q => $(q).hidden = true); p.style.visibility = ''; p.getAnimations().forEach(a => a.cancel());
+    monte = false; ['#ecran', '#tel'].forEach(q => $(q).hidden = true); p.style.display = ''; p.getAnimations().forEach(a => a.cancel());
     if (!calme) p.animate([{ transform: 'translateY(-40px) rotate(-3deg)', opacity: 0 }, { transform: 'rotate(1.6deg)', opacity: 1 }], { duration: 260, easing: 'ease-in' });
   } else if (y) peint();
 }
@@ -134,6 +134,11 @@ const autreStyle = () => { if (!monte) return nom.focus(); etat.style = etat.sty
 $('#style').onclick = () => { if (!monte) return nom.focus(); if (occupe) return; autreStyle(); rabote(peint); };
 $('#style2').onclick = () => { autreStyle(); bruit(7, .6, .5); peint(); $('#entier .vue').scrollTop = 0; };
 const ouvre = () => { if (!monte) return nom.focus(); $('#entier').showModal(); $('#entier .vue').replaceChildren(); peint(); $('#entier .vue').scrollTop = 0; $('#entier .vue').focus({ preventScroll: true }); };
+$('#entier .vue').addEventListener('click', e => {   // dans la page en grand, les boutons du site fabriqué marchent
+  const q = e.target.closest('button'), v = e.currentTarget, nv = v.querySelector('.nav'); if (!q) return nv?.classList.remove('ouvre'); const m = v.querySelector('.men');
+  if (q === m) { m.setAttribute('aria-expanded', nv.classList.toggle('ouvre')); return bruit(7, .4, .5); }
+  nv.classList.remove('ouvre'); m.setAttribute('aria-expanded', false); const c = v.querySelector(q.dataset.va); if (!c) return; bruit(7, .4, .5); v.querySelector('.dit-le').textContent = q.dataset.dit || ''; v.scrollTo({ top: v.scrollTop + c.getBoundingClientRect().top - v.getBoundingClientRect().top, behavior: calme ? 'auto' : 'smooth' });
+});
 $('#grand').onclick = $('#ecran').onclick = $('#tel').onclick = ouvre;
 $('#veux').onclick = () => {
   const s = ['pleine image', 'papier', 'enseigne'][etat.style - 1]; $('#message').textContent = monte ? `Bonjour, j’ai essayé mon site sur votre page.\n${qui()}${metier() ? ', ' + metier().toLowerCase() : ''}${ou() ? ' à ' + ou() : ''}.\nLe style qui me plaît : «\u00a0${s}\u00a0».\nOn en parle\u00a0?` : 'Bonjour, je voudrais un site pour ma boîte. On en parle\u00a0?';
