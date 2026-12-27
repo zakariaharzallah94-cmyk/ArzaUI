@@ -25,19 +25,19 @@ def _trait(pts, ep): o = np.zeros((_h * 4, _w * 4), np.uint8); cv2.polylines(o, 
 _u = np.linspace(0, 1, 240); FILA = _trait(np.stack([BX - 40 + 80 * _u, BY + 6 - 30 * np.sin(_u * np.pi) ** .5 * 0 - 26 * np.cos(_u * 2 * np.pi * 3.5)], -1), 1.7); TIGE = np.maximum(_trait([(BX - 12, BY - 150), (BX - 14, BY - 88), (BX - 40, BY - 20)], 2.), _trait([(BX + 12, BY - 150), (BX + 14, BY - 88), (BX + 40, BY + 32)], 2.))
 def ampoule_propre(S, allume):
     z = S[_y0:_y0 + _h, _x0:_x0 + _w]; g = z.mean(-1); d = np.hypot(X[_y0:_y0 + _h, _x0:_x0 + _w] - BX, Y[_y0:_y0 + _h, _x0:_x0 + _w] - BY)
-    m = ((g > np.percentile(g[d < 130], 60) * 2.2) if allume else (cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))) - g > .22 * cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))))) & (d < 88); m = cv2.dilate(m.astype(np.uint8), np.ones((9, 9)))
+    m = ((g > np.percentile(g[d < 130], 60) * 2.2) if allume else (cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))) - g > .22 * cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))))) & (d < (110 if allume else 88)); m = cv2.dilate(m.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27) if allume else (9, 9)))
     c = np.clip(z, 0, None); f = (1 - m).astype(np.float32)[..., None]; n = p = 0.   # trou rebouché par la moyenne des bords, du plus proche au plus loin, puis fondu
     for s_, w_ in ((5, 1.), (10, .1), (20, .01), (42, .001)): n = n + w_ * cv2.GaussianBlur(c * f, (0, 0), s_); p = p + w_ * cv2.GaussianBlur(f, (0, 0), s_)[..., None]
-    a = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((13, 13))).astype(np.float32), (0, 0), 11 if allume else 5), 0, 1)[..., None]; z[:] = cv2.GaussianBlur(n / np.maximum(p, 1e-6), (0, 0), 7 if allume else 3) * a + c * (1 - a); return m
+    a = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((13, 13))).astype(np.float32), (0, 0), 11 if allume else 5), 0, 1)[..., None]; r = cv2.GaussianBlur(n / np.maximum(p, 1e-6), (0, 0), 7 if allume else 3); z[:] = r * a + (c * f + r * (1 - f)) * (1 - a); return m
 for _S in (P['fenetre'], C['fenetre']): ampoule_propre(_S, 0); z = _S[_y0:_y0 + _h, _x0:_x0 + _w]; b_ = z.mean() ; z *= 1 - .74 * np.maximum(FILA, TIGE * .8)[..., None]; z += FILA[..., None] * np.float32([.10, .085, .065]) * b_ * 1.6
-for _S in (P['ampoule'], C['ampoule']): ampoule_propre(_S, 1); z = _S[_y0:_y0 + _h, _x0:_x0 + _w]; z *= 1 - .6 * TIGE[..., None]; z += (FILA * 5 + cv2.GaussianBlur(FILA, (0, 0), 4) * 1.1 + cv2.GaussianBlur(FILA, (0, 0), 18) * 1.1)[..., None] * np.float32([1., .72, .36])
+for _S in (P['ampoule'], C['ampoule']): ampoule_propre(_S, 1); z = _S[_y0:_y0 + _h, _x0:_x0 + _w]; z *= 1 - .6 * TIGE[..., None]; z += (FILA * 5 + cv2.GaussianBlur(FILA, (0, 0), 4) * 1.8 + cv2.GaussianBlur(FILA, (0, 0), 16) * 2.6 + cv2.GaussianBlur(FILA, (0, 0), 38) * 2.6)[..., None] * np.float32([1., .72, .36])
 # ---------- le mur : chaque pixel connaît son carreau ----------
 MU = cv2.getPerspectiveTransform(np.float32([[-.10, .30], [.10, .30], [.10, 0], [-.10, 0]]), np.float32(np.float32(RP['mur']) * [SW, SH])).astype(np.float64); INV = np.linalg.inv(MU)
 w_ = INV[2, 0] * X + INV[2, 1] * Y + INV[2, 2]; wx = (INV[0, 0] * X + INV[0, 1] * Y + INV[0, 2]) / w_; wz = (INV[1, 0] * X + INV[1, 1] * Y + INV[1, 2]) / w_; PA = .0205; ci = np.floor(wx / PA + .5); cj = np.floor((wz - .006) / PA)
 al = rnd.random((90, 90)).astype(np.float32)[(cj.astype(int) + 20) % 90, (ci.astype(int) + 45) % 90]; ARR = np.hypot(ci * PA - 0, cj * PA - .085) / .52 + al * .26; ARR = ARR.astype(np.float32); MURM = np.clip((wz + .001) / .002, 0, 1).astype(np.float32)[..., None]
 # ---------- textes : peints sur le mur, chacun avec les lettres de son site ----------
-BL, PR, CR, JA, CH = (.06, .10, .52), (.20, .035, .15), (.93, .89, .80), (1., .60, .06), (1., .74, .40)
-TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CR, 66, 142, .74), compris=(JA, 66, 372, .82), toi=(CR, 66, 206, .80), metier=(JA, 66, 304, .78), arza=(CR, 68, 146, .90), cta=(CR, 68, 430, .92), cible=(BL, 68, 142, .92)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
+BL, PR, CR, JA, CH = (.06, .10, .52), (.20, .035, .15), (.93, .89, .80), (1., .60, .06), (1., .74, .40); CL, JL = (1.62, 1.55, 1.40), (1.70, 1.08, .10)
+TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CL, 66, 142, .74), compris=(JL, 66, 372, .82), toi=(CL, 66, 182, .80), metier=(JL, 66, 276, .78), arza=(CL, 68, 122, .90), cta=(CL, 68, 396, .92), cible=(BL, 68, 142, .92)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
 HT = 1200
 def textes(S, lum, t, carr):
     for n, a, b in T['textes']:

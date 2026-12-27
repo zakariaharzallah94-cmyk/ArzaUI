@@ -128,5 +128,17 @@ Exemple complet : `references/organiseur-auto.md`.
 - Mémoire : VoxCPM2 prend ~10,5 Go au chargement puis 6,6 Go ; aucun gros Blender ne doit tourner pendant le chargement.
 - Personnage Rocketbox à l'arrêt : son animation d'attente écrase la rotation de l'objet ; tourner un parent vide.
 
+## « L'ardoise » (27/12, idée tirée de « Voici un SaaS à 4 000 € ») — `pub-ardoise/`
+- 16,3 s. La liste de l'offre devient un geste : une ardoise posée = une chose comprise dans les 1 000 €, puis le toit se retourne et devient la page. `plan.py` donne la position de chaque pièce, à la 3D comme au montage.
+- Les pièces qui volent sont découpées dans le rendu du toit fini (couleur, ombre portée et relief), donc aucune image 3D par image animée : 14 rendus fixes pour 976 images.
+- Matière qui reçoit du texte : garder un rendu **sans** la craie (`LISSE`) pour le relief de la page, sinon les anciens mots se voient en fantôme dessous.
+- Voix : chaque réplique courte se contrôle **dans le mixage final** par transcription. Couper un silence peut manger la dernière consonne (« site » devient « six ») : garder 55 ms avant et 100 ms après.
+- Fin : « ton métier ? », la consigne « écris-le en commentaire » et « ARZA Studio » en grand, lisibles au moins 2 s. Trop petite ou trop courte, c'est la première remarque des deux relecteurs.
+
+## Ce que les relecteurs ont trouvé sur « Cogne » (6,3 et 7,5 au premier passage)
+- Moins d'une seconde sans événement, même dans le noir (l'ampoule grésille avant de s'allumer) ; la main touche vraiment ce qui réagit ; flou de mouvement : 12 à 18 sous-images sur les gestes rapides, à 5 on voit des copies.
+- Ampoule : filament fin de 1,7 px dessiné au montage, tiges fines, halo doux ; celui de la 3D donnait un gros zigzag noir, puis une tache blanche.
+- Dire à qui on parle dès la première image (« Artisan ? Commerçant ? ») quand le hook lui-même ne le dit pas.
+
 ## Référence à garder : « Voici un SaaS à 4 000 € » (andromis.com, 51 s, 20 000 vues, 985 enregistrements, envoyée le 27/12)
 - Prix dit dès la première seconde, compteur qui monte (3 000 → 4 000), étapes numérotées 1/7, écran de l'appli en haut, code tapé en bas. Attire surtout des curieux et des développeurs. Idée à faire : « Voici un site à 1 000 € » avec nos vrais sites.

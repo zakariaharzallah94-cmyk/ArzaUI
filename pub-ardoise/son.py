@@ -16,6 +16,7 @@ ecolier(T['choc'], 1.05)
 for i in range(16): t = T['zinc'][0] + i * T['zinc'][1]; pose(court(b('1772', .46, .16, 2.1 + .12 * (i % 3), .1), .10), t, .26 + .04 * (i % 2), -.45 + .05 * i, .06); pose(k('click-latch-soft', 1.5), t, .20, -.45 + .05 * i, .03)
 craie(T['rond'][0], T['rond'][1] - T['rond'][0], .95, .86)
 for d, g in ((.13, .8), (.30, .6)): t = T['toque'] + d; pose(court(k('foley-wood-touch', .7), .16), t, g, 0, .08); pose(court(k('impact-medium-firm', 1.05), .14), t, .55 * g, 0, .06)
+t = T['seule']; pose(fondu(k('foley-wood-slide', 1.15)[:int(.42 * SR)], .04, .10), t + .04, .42, .15, .05); [pose(court(k('foley-wood-touch', 1.1 + .08 * i), .08), t + .10 + .085 * i, .22 + .05 * i, .15, .05) for i in range(4)]; pose(ardoise(1.12), t + .43, .80, .15, .10); pose(court(k('impact-medium-hard', 1.2), .14), t + .43, .45, .15, .08); pose(court(ardoise(.86), .22), t + .80, .16, .3, .2)
 for i, t in enumerate(T['pose']): tuile(t, 1.05, (-.35, .3)[i % 2], (.96, 1.04, .92, 1.0, .98, 1.08)[i]); air(t - .16, .16, .7, 1.2)
 for i in (1, 3, 5): tuile(T['pose'][i] + .05, .42, .7, 1.2)
 pose(b('1776', .04, .7, 1.25, .5), T['point'], .30, .1, .14)   # le reflet sur le zinc

@@ -49,6 +49,7 @@ def sous(S):   # le zinc recouvre le haut des ardoises, et y laisse son ombre
 PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}; LISSE = E_['nu']
 for k in (4, 3, 2, 1, 0): LISSE = pose(LISSE, [n for n in PIE if n[0] == str(k)])
 LISSE = sous(LISSE)   # le toit fini, sans craie : c'est lui qui porte la page
+SEULE = morceau(CE['31'])[:2]   # une ardoise sans craie
 for i, n in enumerate(CASES):
     a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * (.74 if n[0] == '2' else .52)
     M_ = cv2.warpAffine(m, cv2.getRotationMatrix2D((m.shape[1] / 2, m.shape[0] / 2), [1.2, -1.0, .8, 1.4, -1.2, .7][i], 1), m.shape[::-1])
@@ -154,6 +155,10 @@ def scene(t):
     if t >= T['vague']:
         for b, n in zip(B, E_['nu']): b[:ZB] = n[:ZB]
     zinc(B, t); ZC = [b[:ZB].copy() for b in B]
+    u = t - T['seule']   # « T'as quoi ? » : une ardoise toute seule glisse sur les liteaux, bute sur le rang du bas et tombe
+    if 0 < u < 1.05:
+        q, al = SEULE; y = OY + 640 + 260 * u + 1500 * u * u; r = max(0., (y - OY - 1040) / 900); hop = 90 * np.exp(-((y - OY - 1190) / 110) ** 2)
+        if y < CH + 500: V.append((q, al, OX + 640 + 26 * np.sin(u * 5) + 120 * r, y, 16 + hop + 120 * r, -.10 - .5 * r, .10 * np.sin(u * 7) + .55 * r, 10.))
     for tl, n in TOMBE:   # les ardoises qui tombent
         df = .20 if tl < T['reste'] else .16; u = (t - tl + df) / df
         if 0 < u < 1: q, al, x, y = PIE[n]; g = 1 - u ** 1.7; s = 1 if int(n[1]) else -1; V.append((q, al, x + al.shape[1] / 2 + s * 170 * g, y + al.shape[0] / 2 + 330 * g, 1000 * g, -.55 * g, .20 * s * g, 10.))
