@@ -124,6 +124,9 @@ Exemple complet : `references/organiseur-auto.md`.
 - Passants : une silhouette plate fait autocollant (7,5/10). `scene3d/passants.py` rend de vrais personnages Rocketbox (MIT) avec deux lumières ; `film.py` dose chaque lumière selon la rue filmée derrière eux, ajoute ombre de contact, reflet mouillé et flou de marche. 48 poses par cycle.
 - Une enseigne qui change se coupe net (clignotement), jamais en fondu : deux mots mélangés font une bouillie de lettres.
 - « Cogne » : ce qu'on touche dans le téléphone déborde dans la pièce (sac de boxe three.js découpé au plan de l'écran, fumée multipliée sur toute l'image, carreaux posés sur le vrai mur, ampoule qui s'allume). Pages filmées par **état** (avant / après le geste), donc le minutage peut changer sans refilmer. Main trop courte : `manche.py` allonge la manche.
+- Voix découpée en morceaux : garder 55 ms avant chaque morceau (le « t » initial est presque muet et disparaît sinon), sans déplacer les mots. Un gros choc sur un mot l'efface : raccourcir le choc ou l'avancer de 30 ms. Contrôle : transcrire le **mixage final**, pas la voix seule.
+- Mémoire : VoxCPM2 prend ~10,5 Go au chargement puis 6,6 Go ; aucun gros Blender ne doit tourner pendant le chargement.
+- Personnage Rocketbox à l'arrêt : son animation d'attente écrase la rotation de l'objet ; tourner un parent vide.
 
 ## Référence à garder : « Voici un SaaS à 4 000 € » (andromis.com, 51 s, 20 000 vues, 985 enregistrements, envoyée le 27/12)
 - Prix dit dès la première seconde, compteur qui monte (3 000 → 4 000), étapes numérotées 1/7, écran de l'appli en haut, code tapé en bas. Attire surtout des curieux et des développeurs. Idée à faire : « Voici un site à 1 000 € » avec nos vrais sites.

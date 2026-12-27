@@ -35,7 +35,7 @@ cr = png('craie')[..., 3]; h, w = cr.shape; K = SW / 540; coins = np.float32(T.g
 CRAIE = cv2.warpPerspective(cr, cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), coins), (SW, SH), flags=cv2.INTER_AREA); CRAIE = CRAIE * (.72 + .28 * cv2.resize(rnd.random((SH // 2, SW // 2)).astype(np.float32), (SW, SH)))
 # ---------- textes éclairés sur le mur ----------
 MUR = P['rue'].mean(2); GR = np.clip(MUR / (cv2.GaussianBlur(MUR, (0, 0), 26) + 1e-4), .45, 1.5) ** .8
-TX = {f't{i}': png(f't{i}') for i in (0, 2, 3, 4, 5, 6, 7, 71, 8, 81, 82, 83)}; HAUT = {n: int(np.flatnonzero(q[..., 3].max(1) > .3)[0]) for n, q in TX.items()}; HAUT['t71'] = HAUT['t7']; HAUT['t8'] = HAUT['t81'] = HAUT['t82'] = HAUT['t83'] = min(HAUT[k] for k in ('t8', 't81', 't82', 't83'))
+TX = {f't{i}': png(f't{i}') for i in (0, 1, 2, 3, 4, 5, 6, 7, 71, 72, 73, 74, 75, 8)}; HAUT = {n: int(np.flatnonzero(q[..., 3].max(1) > .3)[0]) for n, q in TX.items()}; TX['t1'] = np.pad(TX['t1'], ((0, max(0, TX['t0'].shape[0] - TX['t1'].shape[0])), (0, 0), (0, 0))); HAUT.update({f't7{i}': HAUT['t7'] for i in range(1, 6)})
 def place(n, a, b):   # le haut du texte ne monte jamais au-dessus de y = 322, juste sous la barre d'adresse
     r = []
     for q in (max(a, 0), min(b, T['noir'])) if a < T['noir'] else (0, .5): tz, sh = lisse(cam, q); r.append(((322 - H / 2) - sh) * SW / L * (9.6 - tz) / 9.6 + SH / 2)
@@ -43,7 +43,9 @@ def place(n, a, b):   # le haut du texte ne monte jamais au-dessus de y = 322, j
 def mur(t, S):
     for n, a, b in T['textes']:
         if not a <= t < b: continue
-        q = TX[n]; h, w = q.shape[:2]; z = 9.6 / (9.6 - (max(lisse(cam, q_)[0] for q_ in (max(a, 0) + .15, min(b, T['noir']))) if a < T['noir'] else lisse(cam, 0)[0])); XM = max(0, int(SW / 2 - 474 * SW / L / z)); w = min(w, SW - XM); q = q[:, :w]; y = place(n, a, b); x = t - a; g = born(x / .05) * (1 + .5 * np.exp(-x * 14)) * (.45 if .07 < x < .10 else 1) * born((b - t) / .05)
+        x = t - a; q = TX[n]; h, w = q.shape[:2]
+        if n == 't0' and not T['coupure'] <= t < T['c1']: q = TX['t1'][:h]   # la deuxième ligne arrive avec la coupure
+        a = T['prix'] + .14 if n[:2] == 't7' else a; z = 9.6 / (9.6 - (max(lisse(cam, q_)[0] for q_ in (max(a, 0) + .15, min(b, T['noir']))) if a < T['noir'] else lisse(cam, 0)[0])); XM = max(0, int(SW / 2 - 474 * SW / L / z)); w = min(w, SW - XM); q = q[:, :w]; y = place(n, a, b); g = born(x / .05) * (1 + .5 * np.exp(-x * 14)) * (.45 if .07 < x < .10 else 1) * born((b - t) / .05)
         z = S[y:y + h, XM:XM + w]; k = (q[..., 3:] * g) * GR[y:y + h, XM:XM + w, None]; z *= 1 - .8 * q[..., 3:] * g; z += k * lin(q[..., :3]) * np.float32([.86, .80, .70])
         yo, xo = max(0, y - 60), max(0, XM - 60); halo = cv2.GaussianBlur(cv2.resize(cv2.copyMakeBorder(q[..., 3], 60, 60, 60, 60, cv2.BORDER_CONSTANT), None, fx=.25, fy=.25), (0, 0), 10); halo = cv2.resize(halo, (w + 120, h + 120)); zz = S[yo:yo + h + 120, xo:xo + w + 120]; zz *= 1 + .9 * g * halo[:zz.shape[0], :zz.shape[1], None]
 def scene(t):
@@ -125,7 +127,7 @@ def rue(t):
         I = passant(I, l, t - a, x0, v, arr, prof, tz, sh, sens)
     I = pluie(I, t, 1); return tableau(halo(I), t)
 # ---------- le téléphone ----------
-BON, BOF = png('barre-on'), png('barre-off'); TET, BOU, BO2, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('bouton2'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1092, 250, 394
+BON, BOF = png('barre-on'), png('barre-off'); BME = [png('barre-' + c) for c in 'abc']; TET, BOU, BO2, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('bouton2'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1092, 250, 394
 def coller(I, q, x, y, a=1., s=1.):
     M = np.float32([[s, 0, x], [0, s, y]]); r = cv2.warpAffine(q, M, (I.shape[1], I.shape[0]), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); k = np.clip(r[..., 3:], 0, 1) * a; c = np.clip(r[..., :3], 0, 1) if s == 1 and x == int(x) and y == int(y) else np.clip(r[..., :3] / np.maximum(r[..., 3:], 1e-3), 0, 1); return I * (1 - k) + c * k
 def masque(x, y, w, h, r): dx = np.abs(XX - (x + w / 2)) - w / 2 + r; dy = np.abs(YY - (y + h / 2)) - h / 2 + r; return np.clip(.5 - (np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0) - r), 0, 1)[..., None]
@@ -145,7 +147,10 @@ def telephone(A, t):
 def image(t):
     t = t % T['fin']; A = courbe(rue(t)); A = A * VI; A = telephone(A, t)
     e = 1. if t < T['coupure'] or t >= T['c4'] + .08 else 0.; u = dou((t - T['tel']) / .25) if t < T['telfin'] else 1 - dou((t - T['telfin'] - .2) / .25); s = 1 + .05 * np.exp(-max(0, t - T['c4'] - .08) / .09) * (t >= T['c4'] + .08)
-    if u < 1: q = BON if e else BOF; A = coller(A, q, 64 - 440 * (s - 1), 206 - 44 * (s - 1), 1 - u, s)
+    for i, a in enumerate(T['metiers']):   # l'adresse change de métier
+        if a <= t < T['noir']: BA = BME[i]; s = 1 + .035 * np.exp(-(t - a) / .07)
+    if t < T['metiers'][0] or t >= T['noir']: BA = BON
+    if u < 1: q = BA if e else BOF; A = coller(A, q, 64 - 440 * (s - 1), 206 - 44 * (s - 1), 1 - u, s)
     if T['signe'] <= t < T['noir']: A = coller(A, ARZ, 690 + (1 - sort((t - T['signe']) / .3)) * -40, 392, dou((t - T['signe']) / .2))
     g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0085, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 def sous(f):

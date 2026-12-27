@@ -60,9 +60,10 @@ def glisse(a, b, u):   # on balaie : la page suivante pousse l'autre, avec un fi
     if x < PW: o[:, :PW - x] = a[:, x:]
     if x > 14: o[:, PW - x + 14:] = b[:, :x - 14]
     return o
+_k = 1296 / 892; _s = cv2.cvtColor(cv2.imread(f'{Q}fumee/0055.jpg'), cv2.COLOR_BGR2RGB).astype(np.float32)[round(422.3 * _k):round(1296.8 * _k), round(243.4 * _k):round(648.6 * _k)] / 255; NOM = page('parfum', 0) * cv2.resize(_s, (PW, PH), interpolation=cv2.INTER_CUBIC)   # à la fin, la page défile avec son nom en fumée
 def etat(n, t):
     if n == 'boxe': return page('boxe', 0 if t > T['fin'] / 2 else 1 if t < T['h2'] else 2)
-    if n == 'parfum': return page('parfum', 0)
+    if n == 'parfum': return page('parfum', 0) if t < T['nuit'] else NOM
     if n == 'bains': return page('bains', int(born((t - T['pose']) * 60 + 1, 0, 63)) if t < T['defile'][0] - .3 else 63)
     return page('elec', int(born((t - T['clac']) * 60 + 1, 0, 45)))
 def ecran(t):

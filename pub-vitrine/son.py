@@ -19,10 +19,10 @@ for l, a, z, x0, v, prof, sens, arr in T['passants']:
 pose(k('props-splash', .95), .02, .30, .4, .15); pose(b('0514', 1.12, .26, .85, .1), .02, .45, .35, .15)   # première image : le pied dans la flaque
 # le tableau monte, se cale
 t = T['tab']; pose(k('mechanical-slider-heavy', 1.15), t, .42, 0, .06); pose(k('mechanical-latch-heavy', .95), t + .22, .62, 0, .1); pose(k('impact-medium-soft'), t + .22, .4)
-for i in range(4): clac(T[f'c{i + 1}'], i, 1.05, -.24 + .16 * i)
+for i in range(4): clac(T[f'c{i + 1}'] - (.03 if i == 0 else 0), i, .80 if i == 0 else 1.05, -.24 + .16 * i)
 for i in range(4): pose(k('foley-plastic-touch', 1.2), T[f'c{i + 1}'] - .05, .34, -.24 + .16 * i, .05)
 c = T['c1']
-for i in range(3): pose(b('2145', .24, .28, 1.0 + .08 * i, .12), c + .03 + .03 * i, .26, -.3 + .3 * i, .15); pose(k('foley-glass-touch', 1.5 + .1 * i), c + .05 + .03 * i, .15, -.3 + .3 * i, .15)
+for i in range(3): pose(b('2145', .24, .28, 1.0 + .08 * i, .12), c + .52 + .04 * i, .22, -.3 + .3 * i, .15); pose(k('foley-glass-touch', 1.5 + .1 * i), c + .54 + .04 * i, .13, -.3 + .3 * i, .15)
 pose(b('3062', .05, .35, 1.0, .2), T['c2'] + .16, .42, -.1, .2); pose(k('foley-glass-touch', .85), T['c2'] + .05, .26, -.1, .2)
 pose(b('0036', .32, .3, .8, .1), T['c3'] + .04, .38, -.5, .1); pose(k('foley-wood-touch', .9), T['c3'] + .03, .36, -.5, .1)
 n = T['c4']
@@ -40,7 +40,7 @@ t = T['telfin']; pose(k('foley-glass-slide', .75), t - .02, .40, 0, .08); pose(k
 # l'enseigne change : 1 000 €
 clac(T['prix'], 3, 1.1); pose(k('impact-heavy-firm', .95), T['prix'] + .03, .62, 0, .22); pose(k('impact-deep-soft', .9), T['prix'] + .03, .6)
 for i in range(3): pose(k('foley-glass-touch', 1.4 + .1 * i), T['prix'] + .08 + .035 * i, .18, -.3 + .3 * i, .15)
-[pose(b('3061', .06, .25, 1.1 + .06 * i, .1), a, .44, -.2 + .1 * i, .15) for i, (n, a, _) in enumerate([q for q in T['textes'] if q[0][:2] == 't7'])]; [pose(k('mechanical-switch-light', 1. + .07 * i) if 'mechanical-switch-light' in KIT else k('click-tap-soft', 1.1 + .1 * i), a, .6, .1, .05) for i, (n, a, _) in enumerate([q for q in T['textes'] if q[0][:2] == 't8' and len(q[0]) > 2])]; pose(k('props-shop-bell'), V['V7'] - .06, .50, .35, .18); pose(b('3061', .06, .25, 1.25, .1), T['signe'], .32, .2, .12)
+[(pose(k('mechanical-switch-light', .95 + .07 * i), a, .62, -.3 + .12 * i, .1), pose(k('foley-wood-touch', 1.0 + .06 * i), a, .34, -.3 + .12 * i, .06)) for i, (n, a, _) in enumerate([q for q in T['textes'] if q[0][:2] == 't7'])]; [(pose(k('data-tick', .8 + .08 * i), a, .42, .1, .05), pose(k('click-toggle-on-soft', 1. + .06 * i), a, .50, .1, .05)) for i, a in enumerate(T['metiers'])]; pose(k('props-shop-bell'), V['V7'] - .06, .50, .35, .18); pose(b('3061', .06, .25, 1.25, .1), T['signe'], .32, .2, .12)
 z = T['noir']; clac(z, 3, .8); [pose(k('foley-glass-touch', 1.4 + .1 * i), z + .05 + .035 * i, .15, -.3 + .3 * i, .15) for i in range(3)]
 z = T['coupure']; clac(z, 4, 1.7); pose(k('impact-deep-soft', .8), z, 1.1); pose(k('digital-power-down', 1.5)[:int(.35 * SR)] * np.linspace(1, 0, int(.35 * SR)), z + .01, .22)
 pl = np.tile(b('1289', 2., 9., 1., .4, 200, 9000), 3)[:N]; pl *= .0085 / np.sqrt((pl ** 2).mean()); sec += pl[:, None]   # la pluie, jamais de silence total

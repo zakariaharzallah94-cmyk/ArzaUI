@@ -23,26 +23,29 @@ def craie(S, m, x, y, blanc=(.92, .94, .90), gros=1.):
     q[0][..., :3] = q[0][..., :3] * (1 - .93 * c) + c * b * .62 * np.clip(r, .7, 1.25)[..., None]; q[1][..., :3] = q[1][..., :3] * (1 - .93 * c) + c * b * np.float32([.55, .60, .70]) * .9
 def red(m, s): return cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
 CE = {a['n']: a for a in P['ardoises']}; CASES = ['40', '41', '30', '31', '20', '21']; COTE = {'41': '42', '31': '32', '21': '22'}   # les six promesses ; l'ardoise du bord tombe avec sa voisine
-E_ = {k: deux(k) for k in ('nu', '4', '3', '2', 'plein', 'r4', 'r3', 'r2', 'r1', 'r0')}; E_ = {k: [a[..., :3] for a in v] if k[0] != 'r' else v for k, v in E_.items()}
+E_ = {k: deux(k) for k in ('nu', 'r4', 'r3', 'r2', 'r1', 'r0')}; E_['nu'] = [a[..., :3] for a in E_['nu']]
 for i, n in enumerate(CASES):
     a = CE[n]; g, d = max(a['x0'], 0) + 36, min(a['x1'], 930); m = png(f'l{i}'); m = red(m, min(1., (d - g - 14) / m.shape[1])); x = OX + g + (d - g - 14 - m.shape[1]) * .38; y = OY + a['y0'] + (a['y1'] - a['y0'] - m.shape[0]) * .52
     M_ = cv2.warpAffine(m, cv2.getRotationMatrix2D((m.shape[1] / 2, m.shape[0] / 2), [1.2, -1.0, .8, 1.4, -1.2, .7][i], 1), m.shape[::-1])
-    for k in (n[0] and [f'r{n[0]}'] + [e for e in ('4', '3', '2', 'plein') if (0 if e == 'plein' else int(e)) <= int(n[0])]): craie(E_[k], M_, x, y)
+    craie(E_[f'r{n[0]}'], M_, x, y)
 # ---------- ardoises seules, découpées ----------
 def rect(a, m=0): return max(0, a['x0'] + OX - m), a['y0'] + OY - m, min(CW, a['x1'] + OX + m), min(CH, a['y1'] + OY + m)
 def morceau(a):
     S = E_[f"r{a['r']}"]; x0, x1 = max(0, int(a['x0'] + OX)), min(CW, int(a['x1'] + OX)); y1 = min(CH, a['y1'] + OY + 14); y0 = max(0, int(a['y1'] + OY - 1.74 * (a['y1'] - a['y0'])) - 8); q = [s[y0:y1, x0:x1].copy() for s in S]
     return q, q[0][..., 3], x0, y0
 PIE = {n: morceau(a) for n, a in CE.items() if a['r'] < 5}
-def pose(B, S, ns):   # l'ardoise est au repos : l'image « avec elle » remplace l'image « sans elle », ombre comprise, sans montrer ses voisines pas encore posées
+def pose(B, ns):   # l'ardoise se pose : son ombre portée sur la rangée d'en dessous et sur les liteaux, puis elle
     m = np.zeros((CH, CW), np.float32)
     for n in ns: _, al, x, y = PIE[n]; m[y:y + al.shape[0], x:x + al.shape[1]] = np.maximum(m[y:y + al.shape[0], x:x + al.shape[1]], np.clip(al, 0, 1))
-    al = np.clip(E_[f'r{ns[0][0]}'][0][..., 3], 0, 1); o = cv2.dilate(cv2.warpAffine(m, np.float32([[1, 0, 12], [0, 1, 12]]), (CW, CH)), np.ones((25, 25))); o = np.maximum(m, np.minimum(o, 1 - al)); o = cv2.GaussianBlur(o, (0, 0), .8)[..., None]
-    return [b * (1 - o) + s * o for b, s in zip(B, S)]
-ORD = [['40'], ['41', '42'], ['30'], ['31', '32'], ['20'], ['21', '22']]; ETA = ['4', '4', '3', '3', '2', '2']; FIX = [E_['nu']]
-for g, e in zip(ORD, ETA): FIX.append(pose(FIX[-1], E_[e], g))
+    S = E_[f'r{ns[0][0]}']; al = np.clip(S[0][..., 3], 0, 1); o = np.zeros_like(m)
+    for e in (4., 9., 15.): o = np.maximum(o, cv2.warpAffine(m, np.float32([[1, 0, 1.55 * e], [0, 1, 1.30 * e]]), (CW, CH)))
+    o = (cv2.GaussianBlur(o, (0, 0), 1.) * (1 - al))[..., None]; c = (cv2.GaussianBlur(m, (0, 0), 9) * (1 - al))[..., None]; m = m[..., None]
+    return [(b * (1 - f * o) * (1 - g * c)) * (1 - m) + s[..., :3] * m for b, s, f, g in zip(B, S, (.95, .25), (0., .55))]
+ORD = [['40'], ['41', '42'], ['30'], ['31', '32'], ['20'], ['21', '22']]; FIX = [E_['nu']]
+for g in ORD: FIX.append(pose(FIX[-1], g))
 RESTE = sorted([n for n in CE if n[0] in '10'], key=lambda n: (-int(n[0]), int(n[1]))); TR = {n: T['reste'] + .036 * i for i, n in enumerate(RESTE)}
-for n in RESTE: FIX.append(pose(FIX[-1], E_['plein'], [n]))
+for n in RESTE: FIX.append(pose(FIX[-1], [n]))
+E_['plein'] = FIX[-1]
 TOMBE = [(T['pose'][i] + (.05 if n in COTE.values() else 0), n) for i, g in enumerate(ORD) for n in g] + [(TR[n], n) for n in RESTE]; ETAPES = [t for t in T['pose']] + [TR[n] for n in RESTE]
 # ---------- l'ardoise d'écolier ----------
 x0, y0, x1, y1 = P['cadre']; MG = 34; bx, by, bw, bh = OX + x0 - MG, OY + y0 - MG, x1 - x0 + 2 * MG, y1 - y0 + 2 * MG; EC = [s[by:by + bh, bx:bx + bw].copy() for s in deux('cadre')]; ECX, ECY = bx + bw / 2, by + bh / 2

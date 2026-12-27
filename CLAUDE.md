@@ -213,6 +213,7 @@
 - **« L'essayage »** (`portfolio-sites/essayage/`) : la pub « Tape le nom de ta boîte » jouable. On tape son nom, un marteau cloue les lettres 3D, la vieille planche tombe, son site apparaît (13 métiers, 3 styles). Pièces 3D : `pub-marteau/scene3d/web.py` puis `pieces.py`.
 - **Pub « La seule vitrine éteinte de la rue »** (`pub-vitrine/`) : une image 3D par circuit de lumière, additionnées par `film.py`, donc l'éclairage se règle après coup ; `rendre.sh <dossier> <mp4>`. **Carnet des pubs** : `carnet-pubs/` (`remplir.py`).
 - **Pub « C'est un site. Cogne. »** (`pub-toucher/`) : un téléphone posé devant un vrai mur ; le sac de boxe, la fumée, les carreaux et la lumière des quatre sites en sortent. Même méthode que `pub-vitrine/` : skill `pub-produit`.
+- **Pub « L'ardoise »** (`pub-ardoise/`, idée tirée de « Voici un SaaS à 4 000 € ») : le site d'un couvreur posé ardoise par ardoise sur un vrai toit 3D, puis tout le toit se retourne et devient la page. Même méthode ; `plan.py` = plan commun à la 3D et au montage.
 - **Carnet du premier client** (`carnet-client/`) : treize réponses à copier, la fiche, le devis, les étapes. https://claude.ai/artifact/DuYY3GEsvrXEpQVwm1tjyW (privé). L'essayage : https://claude.ai/artifact/H3gu2KuKAkN6u2ngw8SYAf (privé).
 - **Aplomb** : page `/devis-en-regle` (13 mentions à cocher) et taux horaire TTC sur le devis, sur `claude/premium-tous-metiers`, pas en ligne (accord à demander).
 
