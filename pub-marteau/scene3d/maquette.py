@@ -2,7 +2,7 @@
 Images négatives : la caméra tourne autour du décor figé et arrive en face à l'image 0 (INTRO images)."""
 import bpy, math, os, sys
 from mathutils import Matrix, Vector
-D, pct, L = sys.argv[sys.argv.index('--') + 1:][:3]; os.makedirs(D, exist_ok=True); S = bpy.context.scene; I = []; INTRO = 96
+D, pct, L = sys.argv[sys.argv.index('--') + 1:][:3]; os.makedirs(D, exist_ok=True); S = bpy.context.scene; I = []; INTRO, ARRET = 96, 84
 for q in L.split(','):
     a, _, r = q.partition('..'); b, _, pas = r.partition(':'); I += range(int(a), int(b or a) + 1, int(pas or 1))
 m = bpy.data.materials.new('maquette'); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; b = next(x for x in n if x.type == 'BSDF_PRINCIPLED'); o = next(x for x in n if x.type == 'OUTPUT_MATERIAL')
@@ -15,7 +15,8 @@ if S.world and S.world.use_nodes:
     wn, wl = S.world.node_tree.nodes, S.world.node_tree.links; wo = next(x for x in wn if x.type == 'OUTPUT_WORLD'); src = wo.inputs[0].links[0].from_socket
     lp = wn.new('ShaderNodeLightPath'); bg = wn.new('ShaderNodeBackground'); bg.inputs[0].default_value = (.010, .013, .020, 1); mx = wn.new('ShaderNodeMixShader'); wl.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); wl.new(src, mx.inputs[1]); wl.new(bg.outputs[0], mx.inputs[2]); wl.new(mx.outputs[0], wo.inputs[0])
 def tour(f):
-    u = max(0, min(1, (f + INTRO) / INTRO)); g = (1 - u) ** 3
+    if f < -200: g = math.sin(math.pi * max(0, min(1, (f + 300) / ARRET)) ** .7) ** 2   # -300… : temps figé, la caméra part de côté et revient
+    else: g = (1 - max(0, min(1, (f + INTRO) / INTRO))) ** 3
     return Matrix.Translation(PIV) @ Matrix.Rotation(math.radians(-44 * g), 4, 'Z') @ Matrix.Rotation(math.radians(-12 * g), 4, 'X') @ Matrix.Scale(1 + .55 * g, 4) @ Matrix.Translation(-PIV) @ M0
 S.render.resolution_percentage = int(pct); S.cycles.samples = 6; C = S.camera; S.frame_set(0); M0 = C.matrix_world.copy(); PIV = Vector((0, 0, M0.translation.z - .06))
 for f in I:
