@@ -56,6 +56,19 @@ def prof():
     if 'D' not in CACHE:
         P = exr('salon-prof'); S = exr('salon-lampe'); D = np.full(S.shape[:2], 3., np.float32) if P is None else np.clip(cv2.resize(P[..., 0], S.shape[1::-1], interpolation=cv2.INTER_NEAREST), .5, 14); CACHE['D'] = 1 / cv2.GaussianBlur(cv2.erode(cv2.dilate(1 / D, np.ones((41, 41))), np.ones((15, 15))), (0, 0), 26)
     return CACHE['D']
+def cam(t):   # large → la fenêtre (ton camion) → la casserole (la goutte) : zoom et centre visé, dans l'image large
+    a = sort((t - T['zoom']) / .17); b = dou((t - T['plonge']) / .19); z = 1 + a * (.86 + .10 * dou((t - T['zoom']) / 1.1)); z = z * (1 - b) + (1.72 + .10 * max(0, t - T['plonge'])) * b
+    return (z, 540 + (505 - 540) * a * (1 - b) + (492 - 540) * b, 960 + (690 - 960) * a * (1 - b) + (1330 - 960) * b) if 0 < t < T['camion'] + .1 else (1., 540., 960.)
+def gros(x):   # le même décor, deux fois plus détaillé, pour les plans serrés
+    if 'gsal' not in CACHE: a, b = [np.nan_to_num(lis(f'{R}gros/salon-{n}.exr')).astype(np.float32) for n in ('lampe', 'rue')]; CACHE['gsal'] = a + b
+    S = CACHE['gsal']; i = x * IPS
+    if 0 <= i < 27:
+        k = f'gg{int(i)}'
+        if k not in CACHE: CACHE[k] = np.nan_to_num(lis(f'{R}goutte2/{int(i):04d}.exr')).astype(np.float32)
+        p = CACHE[k]; h, w = S.shape[:2]; X, Y = min(int(round(GC[0] * w)), w - p.shape[1]), min(int(round(GC[2] * h)), h - p.shape[0])
+        u, v = REP['salon']['eau'][0]; yy, xx = np.mgrid[Y:Y + p.shape[0], X:X + p.shape[1]].astype(np.float32); m = np.clip((1 - np.hypot((xx - u * w) / (.188 * w), (yy - (v - .006) * h) / (.058 * h))) / .14, 0, 1)[..., None]
+        S = S.copy(); z = S[Y:Y + p.shape[0], X:X + p.shape[1]]; z[:] = np.maximum(z + (p - z) * m * 1.5, 0)
+    return S
 def base_salon(x):   # x : temps depuis le dernier impact dans la casserole
     if 'sal' not in CACHE: CACHE['sal'] = exr('salon-lampe') * 1.0 + exr('salon-rue') * 1.0
     S = CACHE['sal']; i = x * IPS
@@ -75,19 +88,24 @@ def goutte(I, x, y, r, vy):   # vraie petite lentille : fond renversé, bord som
     c = c + np.exp(-((u - .34) ** 2 + (vv + .30) ** 2) / .035)[..., None] * np.float32([5.2, 3.9, 2.5]) + np.exp(-((u + .40) ** 2 / .012 + (vv - .02) ** 2 / .16))[..., None] * np.float32([.55, .72, 1.1]) + np.exp(-((u - .1) ** 2 / .12 + (vv - .62) ** 2 / .02))[..., None] * np.float32([1.3, .95, .6])
     I = I.copy(); I[ya:ya + 2 * n, xa:xa + 2 * n] = f * (1 - a[..., None]) + c * a[..., None]; return I
 def salon(t, plein=True):
+    ZO, cx, cy = cam(t); XX, YY = (globals()['XX'] - L / 2) / ZO + cx, (globals()['YY'] - H / 2) / ZO + cy; fx, fy = (lambda x: (x - cx) * ZO + L / 2), (lambda y: (y - cy) * ZO + H / 2)
     P = [p for p in T['ploc'] if p <= t]; S = base_salon(t - P[-1] if P else 9 + t); tz = float(np.interp(t, [-1, 0, T['eclair'], T['eclair'] + .3], [0, 0, .052, .06])); h, w = S.shape[:2]; D = prof(); k0 = L / w * (1 + 2.3 * tz); X0 = (XX - L / 2) / k0; Y0 = (YY - H * .46) / k0; d = np.full((H, L), .75, np.float32)
     for _ in range(9): k = (d - tz) / d; d = cv2.remap(D, X0 * k + w / 2, Y0 * k + h * .46, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     k = (d - tz) / d; mx, my = X0 * k + w / 2, Y0 * k + h * .46; e = t - T['eclair'] + .03; f = (1. if .0 <= e < .05 else .25 if .05 <= e < .08 else .9 * np.exp(-(e - .08) * 9) if e >= .08 else 0.)
     if f > 0 and exr('salon-eclair') is not None: S = S * (1 + .2 * f) + exr('salon-eclair') * f * .55
-    I = cv2.remap(S, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); zf = 3.2 / (3.2 - tz); C = lambda x, y: ((x * w - w / 2) * zf * k0 + L / 2, (y * h - h * .46) * zf * k0 + H * .46)
-    r = REP['salon']; z9 = 8.6 / (8.6 - tz); Q = np.float32([[(x * w - w / 2) * z9 * k0 + L / 2, (y * h - h * .46) * z9 * k0 + H * .46] for x, y in r['flanc']]); a, b = C(*r['fenetre'][0]), C(*r['fenetre'][2]); J = poser(I, TXF['f0'], Q, .78, True); m = ((XX > a[0]) & (XX < b[0]) & (YY > a[1]) & (YY < b[1]))[..., None]; I = np.where(m, J, I); I = pluie(I, t, (*a, *b), 1.15, 2.6)
-    ze = .98 / (.98 - tz); xe = (r['eau'][0][0] * w - w / 2) * ze * k0 + L / 2; ye = (r['eau'][0][1] * h - h * .46) * ze * k0 + H * .46
+    if ZO > 1.04:
+        S = gros(t - P[-1] if P else 9 + t); rz = S.shape[1] / w
+        if f > 0: S = S * (1 + .2 * f) + cv2.resize(exr('salon-eclair'), S.shape[1::-1]) * f * .55
+        mx, my = (mx + .5) * rz - .5, (my + .5) * rz - .5
+    I = cv2.remap(S, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); zf = 3.2 / (3.2 - tz); C = lambda x, y: (fx((x * w - w / 2) * zf * k0 + L / 2), fy((y * h - h * .46) * zf * k0 + H * .46))
+    r = REP['salon']; z9 = 8.6 / (8.6 - tz); Q = np.float32([[fx((x * w - w / 2) * z9 * k0 + L / 2), fy((y * h - h * .46) * z9 * k0 + H * .46)] for x, y in r['flanc']]); a, b = C(*r['fenetre'][0]), C(*r['fenetre'][2]); J = poser(I, TXF['f0'], Q, .78, True); GX, GY = globals()['XX'], globals()['YY']; m = ((GX > a[0]) & (GX < b[0]) & (GY > a[1]) & (GY < b[1]))[..., None]; I = np.where(m, J, I); I = pluie(I, t, (*a, *b), 1.15 * ZO ** .7, 2.6)
+    ze = .98 / (.98 - tz); xe = fx((r['eau'][0][0] * w - w / 2) * ze * k0 + L / 2); ye = fy((r['eau'][0][1] * h - h * .46) * ze * k0 + H * .46)
     for p in T['ploc'] + [T['ploc'][0] + T['fin']]:   # la première goutte est au ralenti, déjà sous les yeux à l'image 0
         lent = p != T['ploc'][1]; x = (p - (t if p < T['fin'] else t + T['fin'])) if p < T['fin'] else 9
         if -.34 < x <= 0:   # éclaboussure : huit gouttelettes en cloche
             y = -x
-            for j in range(8): vx, vh, rr = (-250, 190, -110, 330, 60, -330, 120, -40)[j], (560, 640, 820, 470, 930, 430, 700, 760)[j], (5.5, 6.5, 5, 4.5, 6, 4, 4.5, 7)[j]; dy = vh * y - 2600 * y * y; I = goutte(I, xe + vx * y, ye - 14 - dy, rr, 500) if dy > -10 else I
-        if 0 < x < .9: vy = 1150 if lent else 4200; I = goutte(I, xe, ye - vy * x - 10, 21, vy)
+            for j in range(8): vx, vh, rr = (-250, 190, -110, 330, 60, -330, 120, -40)[j], (560, 640, 820, 470, 930, 430, 700, 760)[j], (5.5, 6.5, 5, 4.5, 6, 4, 4.5, 7)[j]; dy = vh * y - 2600 * y * y; I = goutte(I, xe + vx * y * ZO, ye - (14 + dy) * ZO, rr * ZO * 1.1, 500) if dy > -10 else I
+        if 0 < x < .9: vy = 1150 if lent else 4200; I = goutte(I, xe, ye - (vy * x + 10) * ZO, (27 if lent else 24) * ZO, vy * ZO)
     return I
 # ---------- 2. le camion d'en face, vu à travers la vitre ----------
 NIV = {'nuit': {'camion-rue': 1.15}, 'jour': {'camion-jour': .92}, 'soir': {'camion-soir': 1.35}}
@@ -126,12 +144,21 @@ def enface(t):
     A, B = exr('enface-jour'), exr('enface-jour-tasse'); u = t - T['enface']; i = int(u * 30); S = A; p = f'{GRI}{min(107, i):04d}.exr'
     if os.path.exists(p):
         P = np.nan_to_num(lis(p)).astype(np.float32); h, w = A.shape[:2]; X0, X1, Y0, Y1 = [int(round(z * d)) for z, d in zip(GCA, (w, w, h, h))]; P = cv2.resize(P, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC); m = np.zeros(P.shape[:2], np.float32); m[12:-12, 12:-12] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; S = A.copy(); z = S[Y0:Y1, X0:X1]; z[:] = z * (1 - m) + P * m
-        k = dou((t - T['tasse']) / .30)
+        k = dou((t - T['tasse']) / .30) * (1 - dou((t - T['retour']) / .24))
         if k > 0: fl = cv2.GaussianBlur(P, (0, 0), 1 + 9 * k); B = B.copy(); z = B[Y0:Y1, X0:X1]; z[:] = z * (1 - m) + fl * m
-    k = dou((t - T['tasse']) / .30); s = 1.02 + .02 * u + .20 * dou((t - T['tasse'] + .05) / .5); c = dou((t - T['tasse'] + .05) / .5); M = mat(A, s, .34 + .36 * c, .45 + .13 * c, .34 + .30 * c, .45 + .07 * c); I = (vue(S, M) * (1 - k) + vue(B, M) * k if k < 1 else vue(B, M)) * .95; h, w = A.shape[:2]; return vapeur(I, .700 * w * M[0, 0] + M[0, 2], .545 * h * M[1, 1] + M[1, 2], t, s, .45 + .55 * k)
+    ret = dou((t - T['retour']) / .24); po = t - T['poing']; k = dou((t - T['tasse']) / .30) * (1 - ret); s = 1.02 + .02 * u + .20 * dou((t - T['tasse'] + .05) / .5); c = dou((t - T['tasse'] + .05) / .5) * (1 - ret); s += (.13 * sort(po / .09) if po > 0 else 0) * (1 - ret) - .20 * ret + .10 * ret * dou((t - T['retour']) / 1.2); M = mat(A, s, .34 + .36 * c, .45 + .13 * c, .34 + .30 * c, .45 + .07 * c); I = (vue(S, M) * (1 - k) + vue(B, M) * k if k < 1 else vue(B, M)) * .95; h, w = A.shape[:2]; I = vapeur(I, .700 * w * M[0, 0] + M[0, 2], .545 * h * M[1, 1] + M[1, 2], t, s, .45 + .55 * k)
+    if 0 < po < .75:   # le poing sur la table : tout saute, le café aussi
+        x0, y0 = .665 * w * M[0, 0] + M[0, 2], .533 * h * M[1, 1] + M[1, 2]
+        for j in range(11):
+            vx, vh, rr = (-330, 210, -150, 390, 70, -420, 160, -60, 290, -230, 20)[j], (980, 1120, 1380, 760, 1540, 690, 1260, 1450, 900, 1180, 1000)[j], (13, 9, 11, 8, 14, 7, 10, 8, 12, 9, 7)[j]; dy = vh * po - 3300 * po * po; x, y = x0 + vx * po + (j - 5) * 9, y0 - dy
+            if dy > -30: n = 30; xa, ya = int(x) - n, int(y) - n
+            else: continue
+            if 0 < xa < L - 2 * n and 0 < ya < H - 2 * n: Y, X = np.mgrid[0:2 * n, 0:2 * n].astype(np.float32); q = np.hypot((X - n) / rr, (Y - n) / (rr * (1 + abs(vh - 6600 * po) / 3800))); a = np.clip((1 - q) * rr * .5 + .5, 0, 1)[..., None]; co = np.float32([.060, .026, .012]) * (1 + 1.2 * np.clip(1 - q, 0, 1))[..., None] + np.exp(-(((X - n) / rr + .32) ** 2 + ((Y - n) / rr + .4) ** 2) / .05)[..., None] * np.float32([1.1, 1.05, .95]); I[ya:ya + 2 * n, xa:xa + 2 * n] = I[ya:ya + 2 * n, xa:xa + 2 * n] * (1 - a) + co * a
+        e = np.exp(-po * 11); I = cv2.warpAffine(I, np.float32([[1, 0, 7 * e * np.sin(po * 70)], [0, 1, 26 * e * np.cos(po * 58)]]), (L, H), borderMode=cv2.BORDER_REFLECT)
+    return I
 # ---------- 4. ton camion de près : aimant, métiers ----------
 def flanc(t):
-    S = exr('flanc-jour') * .80 + exr('flanc-soir') * .30; u = t - T['fin3d']; M = mat(S, 1.0 + .012 * u, .5, .45); I = vue(S, M); Q = quad(REP['flanc'], 'flanc', S, M); K = T['metiers']; n = 'f0'; d = 1.
+    S = exr('flanc-jour') * .80 + exr('flanc-soir') * .30; u = t - T['fin3d']; q = dou((t - T['arza'] + .10) / .42); M = mat(S, 1.0 + .012 * u + .05 * q, .5, .45, .5, .45 - .066 * q); I = vue(S, M); Q = quad(REP['flanc'], 'flanc', S, M); K = T['metiers']; n = 'f0'; d = 1.
     for i, (a, q) in enumerate(zip(K, ('f0', 'f1', 'f2', 'f3'))):
         if t >= a and (i or 1): n = q; d = sort((t - a) / .13) if i else 1.
     q = TXF[n]
@@ -159,17 +186,17 @@ def telephone(A, t, a0, a1):
     lu = E[60:1000:40, ::40].mean() / 255; B = B + cv2.resize(cv2.GaussianBlur(cv2.resize(K[..., 3], (L // 12, H // 12)), (0, 0), 16), (L, H))[..., None] * np.float32([.045, .055, .075]) * lu; return B * (1 - K[..., 3:]) + K[..., :3]
 MEMO = {}
 # ---------- titres ----------
-TI = {f't{i}': png(f'c-t{i}') for i in range(1, 16)}; TI['z'] = png('c-z'); Yt = 262
+TI = {f't{i}': png(f'c-t{i}') for i in range(1, 16)}; TI['z'] = png('c-z'); TI['m'] = png('c-m'); Yt = 262
 F2, F4, F7 = V['F2'], V['F4'], V['F7']
 TITRES = [('t1', -1, T['eclair'] - .02, 300), ('t2', T['camion'] + .22, T['tel1'], 190), ('t3', T['tel1'] + .12, T['rien'], 200), ('t4', T['rien'] + .16, T['vides'][0] - .06, 206), ('t5', T['efface'] + .04, T['choix'], 200), ('t6', T['choix'] + .06, T['envoyer'] - .06, 134), ('t7', T['envoyer'] - .02, T['matin'], 134),
-          ('t8', T['matin'] + .06, T['arrive'] + .30, 230), ('t9', T['gare'] - .02, T['enface'], 170), ('t10', T['enface'], V['A1'] - .06, 150), ('t11', V['A1'] - .04, F7 - .05, 190), ('t12', F7 - .02, T['adresse'], 190), ('t13', T['adresse'], T['tel2'] + .05, 210), ('t14', T['tel2'] + .10, T['site1'], 134), ('t15', T['prix'], T['noir'], 104), ('t1', T['noir'], 999, 300)]
+          ('t8', T['matin'] + .06, T['arrive'] + .30, 230), ('t9', T['gare'] - .02, T['enface'], 170), ('t10', T['enface'], V['A1'] - .06, 150), ('t11', V['A1'] - .04, F7 - .05, 190), ('t12', F7 - .02, T['adresse'], 190), ('t13', T['adresse'], T['tel2'] + .05, 210), ('t14', T['tel2'] + .10, T['site1'], 134), ('t15', T['prix'], T['noir'], 226), ('m', T['prix'] + .12, T['arza'], 158), ('t1', T['noir'], 999, 300)]
 def coller(I, q, x, y, a=1., s=1., cx=None):
     h, w = q.shape[:2]; cx = w / 2 if cx is None else cx; M = np.float32([[s, 0, x - cx * s + 0], [0, s, y - h / 2 * (s - 1)]]); r = cv2.warpAffine(q * [1, 1, 1, 1] if 0 else np.dstack([q[..., :3] * q[..., 3:], q[..., 3]]), M, (L, H), flags=cv2.INTER_LINEAR); k = r[..., 3:] * a; return I * (1 - k) + np.clip(r[..., :3], 0, 1) * a
 def titres(I, t):
     for n, a, b, y in TITRES:
-        if n == 't15': y += 66 * dou((t - T['fin3d'] - .04) / .30)
+        if n == 't15': y += 40 * dou((t - T['fin3d'] - .04) / .30) - 84 * dou((t - T['arza'] + .10) / .42)
         if a <= t < b: x = t - a; k = 1. if a < 0 or n == 't1' else sort(x / .10); s = 1. if n == 't1' else 1 + .10 * np.exp(-x * 26) * (1 if n in ('t15', 't13', 't8') else .5); I = coller(I, TI[n], L / 2, y + (1 - k) * 22, k, s)
-    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = I * (1 - .55 * sort(x / .25) * np.clip((YY - 1235) / 130, 0, 1) * np.clip((1760 - YY) / 220, 0, 1))[..., None]; I = coller(I, TI['z'], L / 2, 1300 + (1 - sort(x / .16)) * 60, sort(x / .10))
+    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = I * (1 - .55 * sort(x / .25) * np.clip((YY - 1120) / 130, 0, 1) * np.clip((1700 - YY) / 260, 0, 1))[..., None]; I = coller(I, TI['z'], L / 2, 1186 + (1 - sort(x / .16)) * 60, sort(x / .10))
     return I
 # ---------- enchaînement ----------
 def brut(t):
@@ -194,7 +221,7 @@ def image(t):
     if T['tel2'] <= t <= T['fin3d'] + .24: A = telephone(A, t, T['tel2'], T['fin3d'])
     A = titres(A, t); g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0075, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 FOND = {}
-VITES = [(T['camion'] - .001, .20, 14), (T['tel1'], .26, 8), (T['matin'], .26, 8), (T['tel2'], .26, 8), (T['fin3d'], .26, 8), (T['aimant'] - .12, .12, 8), (T['adresse'], .16, 10)]
+VITES = [(T['zoom'], .17, 12), (T['plonge'], .20, 14), (T['poing'], .12, 6), (T['retour'], .20, 5), (T['camion'] - .001, .20, 14), (T['tel1'], .26, 8), (T['matin'], .26, 8), (T['tel2'], .26, 8), (T['fin3d'], .26, 8), (T['aimant'] - .12, .12, 8), (T['adresse'], .16, 10)]
 def sous(f):
     t = f / IPS
     n = max([k for a, d, k in VITES if a <= t < a + d], default=1)

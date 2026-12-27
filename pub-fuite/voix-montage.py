@@ -25,7 +25,7 @@ for n, (b, g, v, k, *ec) in PR.items():   # k : nombre de morceaux (coupe automa
     else: q = coupe(x, k); ec = ec[0]
     c = [0] + [z for p in q for z in p[1:]] + [len(x)]; t = 0; Y[n] = []; m = []
     for i in range(k):
-        a, z = c[2 * i], c[2 * i + 1]; av = AV if i else 0; ap = AP if i < k - 1 else 0; Y[n].append((t - av / SR, bords(x[max(0, a - av):z + ap]))); m.append(round(t, 3)); t += (z - a) / SR + (ec[i] if i < k - 1 else 0)
+        a, z = c[2 * i], c[2 * i + 1]; av = (AV if n != 'F10' else int(.12 * SR)) if i else 0; ap = AP if i < k - 1 else 0; Y[n].append((t - av / SR, bords(x[max(0, a - av):z + ap]))); m.append(round(t, 3)); t += (z - a) / SR + (ec[i] if i < k - 1 else 0)
     M[n] = dict(d=round(t, 3), m=m, vrais=[round(p[0] / SR, 2) for p in q])
 json.dump(M, open(ICI + 'voix.json', 'w'), indent=0); print(M)
 if 'pose' in sys.argv:

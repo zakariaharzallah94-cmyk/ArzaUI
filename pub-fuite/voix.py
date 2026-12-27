@@ -20,6 +20,8 @@ S = re.sub(r"BLOCS = \[.*?\]\n", '''BLOCS = [
  ('F7', 'B', '(sincere, warm, direct)', "Il est pas meilleur que toi. Il a juste un site."),
  ('F8', 'B', '(direct, curious, real question)', "Et toi, si on tape ton nom, on trouve quoi ?"),
  ('F9', 'B', '(confident, warm)', "Un vrai site, c'est mille euros, tout compris."),
- ('F10', 'B', '(very energetic, smiling, rhythmic)', "Couvreur, plombier, menuisier : écris-moi ton métier !")]
+ ('F10', 'B', '(very energetic, smiling, rhythmic)', "Couvreur, plombier, menuisier : écris-moi ton métier !"),
+ ('F10b', 'B', '(very energetic, smiling, rhythmic, clear articulation)', "Couvreur, plombier, menuisier : écris ton métier en commentaire !"),
+ ('F10c', 'B', '(friendly, direct, smiling, slow and clear)', "Couvreur ? Plombier ? Menuisier ? Écris ton métier en commentaire.")]
 ''', S, flags=re.S)
 exec(S)
