@@ -73,8 +73,8 @@ def tableau(I, t):
     q = TAB[0].copy()
     for j in range(4):
         x = (t - T[f'c{j + 1}'] + .035) * 60; k = int(born(x, 0, 6)); a, b = BORDS[j], BORDS[j + 1]; q[:, a:b] = TAB[k][:, a:b]
-    sec = sum(np.exp(-(t - T[f'c{j + 1}']) * 22) * np.sin((t - T[f'c{j + 1}']) * 120) for j in range(4) if t > T[f'c{j + 1}']); w = 770; s = w / TW; h = TH * s; y = H + 40 - (H + 40 - 1212) * v + 4 * sec; M = np.float32([[s, 0, (L - w) / 2 - 20], [0, s, y]])
-    r = cv2.warpAffine(q, M, (L, H), flags=cv2.INTER_AREA); o = cv2.warpAffine(q[..., 3], np.float32([[s * 1.05, 0, (L - w * 1.05) / 2 - 20], [0, s * 1.05, y - 6]]), (L // 1, H)); o = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (L // 8, H // 8)), (0, 0), 5), (L, H))[..., None]
+    sec = sum(np.exp(-(t - T[f'c{j + 1}']) * 22) * np.sin((t - T[f'c{j + 1}']) * 120) for j in range(4) if t > T[f'c{j + 1}']); w = 650; X = L - w - 140; s = w / TW; h = TH * s; y = H + 40 - (H + 40 - 1212) * v + 4 * sec; M = np.float32([[s, 0, X], [0, s, y]])
+    r = cv2.warpAffine(q, M, (L, H), flags=cv2.INTER_AREA); o = cv2.warpAffine(q[..., 3], np.float32([[s * 1.05, 0, X - w * .025], [0, s * 1.05, y - 6]]), (L // 1, H)); o = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (L // 8, H // 8)), (0, 0), 5), (L, H))[..., None]
     lum = .52 + .16 * sum(t > T[f'c{j + 1}'] for j in range(4)); return I * (1 - .72 * o) * (1 - r[..., 3:]) + lin(r[..., :3] / np.maximum(r[..., 3:], 1e-3)) * r[..., 3:] * lum * .8
 # ---------- pluie fine, halo, courbe ----------
 G = rnd.random((260, 5))
