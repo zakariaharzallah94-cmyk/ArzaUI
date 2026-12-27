@@ -114,3 +114,16 @@ Exemple complet : `references/organiseur-auto.md`.
   1080×1920 natif, 60 i/s : ~5 h pour 14 s (`rendre-nuit.sh`, images paires d'abord, à relancer toutes les 2 h). Montrer un avant / après **avant** de lancer le long calcul.
   Lumière de face **sans reflet** (`visible_glossy = False`), sinon les rouges et le prix pâlissent ; le métal reçoit deux lumières réservées aux reflets. Contrôle : recompresser un extrait en HEVC 900 kbit/s et regarder un détail à 100 %. À la publication, activer l'envoi en haute qualité.
 
+
+## Décor 3D fixe, montage calculé : « La vitrine éteinte » et « Cogne » (27/12) — `pub-vitrine/`, `pub-toucher/`
+- **Une image 3D par lumière**, additionnées par `film.py` (numpy + OpenCV) : on change l'éclairage, le minutage et les textes sans recalculer la 3D. Tout le film (13 s à 60 i/s) sort en ~4 min au lieu de 5 h. À préférer dès que le décor ne bouge pas.
+- Voix d'abord (`voix.py` → `prises.json` → `voix-montage.py` → `temps.py`), puis images : une nouvelle prise recale tout.
+- **Le geste arrive avant 0,6 s** : rue sombre sans rien qui se passe entre 0,7 et 1,4 s = décrochage (6,7/10). L'état « problème » doit être là dès les premières images (barre rouge « hors ligne »).
+- Le prix est toujours affiché **à côté du mot « site »**, la liste des choses comprises reste au moins 1,5 s, et la dernière phrase dit où écrire (« en commentaire »).
+- Mention « site de démonstration » : en haut du téléphone, dans une étiquette lisible, jamais sous y = 1450.
+- Passants : une silhouette plate fait autocollant (7,5/10). `scene3d/passants.py` rend de vrais personnages Rocketbox (MIT) avec deux lumières ; `film.py` dose chaque lumière selon la rue filmée derrière eux, ajoute ombre de contact, reflet mouillé et flou de marche. 48 poses par cycle.
+- Une enseigne qui change se coupe net (clignotement), jamais en fondu : deux mots mélangés font une bouillie de lettres.
+- « Cogne » : ce qu'on touche dans le téléphone déborde dans la pièce (sac de boxe three.js découpé au plan de l'écran, fumée multipliée sur toute l'image, carreaux posés sur le vrai mur, ampoule qui s'allume). Pages filmées par **état** (avant / après le geste), donc le minutage peut changer sans refilmer. Main trop courte : `manche.py` allonge la manche.
+
+## Référence à garder : « Voici un SaaS à 4 000 € » (andromis.com, 51 s, 20 000 vues, 985 enregistrements, envoyée le 27/12)
+- Prix dit dès la première seconde, compteur qui monte (3 000 → 4 000), étapes numérotées 1/7, écran de l'appli en haut, code tapé en bas. Attire surtout des curieux et des développeurs. Idée à faire : « Voici un site à 1 000 € » avec nos vrais sites.
