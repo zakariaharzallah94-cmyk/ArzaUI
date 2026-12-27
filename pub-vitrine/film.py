@@ -32,12 +32,11 @@ cr = png('craie')[..., 3]; h, w = cr.shape; K = SW / 540; coins = np.float32(T.g
 CRAIE = cv2.warpPerspective(cr, cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), coins), (SW, SH), flags=cv2.INTER_AREA); CRAIE = CRAIE * (.72 + .28 * cv2.resize(rnd.random((SH // 2, SW // 2)).astype(np.float32), (SW, SH)))
 # ---------- textes éclairés sur le mur ----------
 MUR = P['rue'].mean(2); GR = np.clip(MUR / (cv2.GaussianBlur(MUR, (0, 0), 26) + 1e-4), .45, 1.5) ** .8
-TX = {f't{i}': png(f't{i}') for i in range(9)}; YM = 262
-_v = np.flatnonzero(TX['t0'][..., 3].max(1) < .02); _h = TX['t0'].shape[0]; _c = int(np.median(_v[(_v > _h * .25) & (_v < _h * .6)])); _x = np.flatnonzero(TX['t0'][:int(_c * .72), :, 3].max(0) > .3).max() + 5; _m = np.zeros(TX['t0'].shape[:2] + (1,), np.float32); _m[:_c, :_x] = 1; TX['t0b'] = TX['t0'] * (1 - _m); TX['t0'] = TX['t0'] * _m   # « la boutique éteinte » arrive avec la coupure
+TX = {f't{i}': png(f't{i}') for i in (0, 2, 3, 4, 5, 6, 7, 8)}; YM = 290
 def mur(t, S):
     for n, a, b in T['textes']:
         if not a <= t < b: continue
-        q = TX[n]; h, w = q.shape[:2]; z = 9.6 / (9.6 - lisse(cam, min(b, T['noir']) if a < T['noir'] else 0)[0]); XM = max(0, int(SW / 2 - 474 * SW / L / z)); w = min(w, SW - XM); q = q[:, :w]; y = int(YM + (430 - h) / 2); x = t - a; g = born(x / .05) * (1 + .5 * np.exp(-x * 14)) * (.45 if .07 < x < .10 else 1) * born((b - t) / .05)
+        q = TX[n]; h, w = q.shape[:2]; z = 9.6 / (9.6 - (max(lisse(cam, q_)[0] for q_ in (max(a, 0) + .15, min(b, T['noir']))) if a < T['noir'] else lisse(cam, 0)[0])); XM = max(0, int(SW / 2 - 474 * SW / L / z)); w = min(w, SW - XM); q = q[:, :w]; y = int(YM + (430 - h) / 2); x = t - a; g = born(x / .05) * (1 + .5 * np.exp(-x * 14)) * (.45 if .07 < x < .10 else 1) * born((b - t) / .05)
         z = S[y:y + h, XM:XM + w]; k = (q[..., 3:] * g) * GR[y:y + h, XM:XM + w, None]; z *= 1 - .8 * q[..., 3:] * g; z += k * lin(q[..., :3]) * np.float32([.86, .80, .70])
         yo, xo = max(0, y - 60), max(0, XM - 60); halo = cv2.GaussianBlur(cv2.resize(cv2.copyMakeBorder(q[..., 3], 60, 60, 60, 60, cv2.BORDER_CONSTANT), None, fx=.25, fy=.25), (0, 0), 10); halo = cv2.resize(halo, (w + 120, h + 120)); zz = S[yo:yo + h + 120, xo:xo + w + 120]; zz *= 1 + .9 * g * halo[:zz.shape[0], :zz.shape[1], None]
 def scene(t):
@@ -67,6 +66,11 @@ def passant(I, l, phase, xm, prof, tz, sh, sens, force=1.):
     M2 = np.float32([[u, 0, cx - 60 * 4 * u], [0, -u * .92, pied + 194 * 4 * u * .92]]); g = cv2.warpAffine(s, M2, (L, H), flags=cv2.INTER_LINEAR, borderValue=-99) * u; g = np.clip(g / 26 + .5, 0, 1)[..., None] * np.clip(1 - (YY - pied) / 420, 0, 1)[..., None] * (YY > pied - 4)[..., None]; return I * (1 - .62 * g * force)
 # ---------- tableau électrique ----------
 TAB = [cv2.cvtColor(cv2.imread(f'{R}tab-{k}.png', -1), cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255 for k in range(7)]; TH, TW = TAB[0].shape[:2]; BORDS = [0, int(TW * .3167), TW // 2, int(TW * .6833), TW]
+DO = cv2.imread(R + 'doigt.png', -1)[..., [2, 1, 0, 3]].astype(np.float32) / 255; DO = np.dstack([lin(DO[..., :3]) * DO[..., 3:], DO[..., 3]]); DJ = json.load(open(R + 'doigt.json')); _y = int(np.flatnonzero(DO[..., 3].max(1) > .5)[0]); BOUT = (float(np.flatnonzero(DO[_y + 4, :, 3] > .5).mean()), float(_y))
+def main(t, X, y, h, ppm):   # le bout du doigt : sous chaque manette, puis il la pousse
+    lx = lambda j: X + (.18 - .0990 + j * .066) * ppm; bas = lambda a: y + h / 2 - (.004 + .0125 * (2 * a - 1) - .0125 - .008) * ppm * 1.03; C = [T[f'c{j + 1}'] for j in range(4)]; P = [(T['tab'] + .05, lx(0) + 190, H + 120)]
+    for j, c in enumerate(C): P += [(c - .20, lx(j) + 10, bas(0) + 46), (c - .045, lx(j) + 4, bas(0)), (c + .055, lx(j) + 4, bas(1)), (c + .15, lx(j) + 8, bas(1) + 20)]
+    P += [(T['tabfin'] + .05, lx(3) + 60, bas(0) + 110), (T['tabfin'] + .42, lx(3) + 220, H + 200)]; q = [p[0] for p in P]; i = int(np.clip(np.searchsorted(q, t) - 1, 0, len(P) - 2)); u = dou((t - q[i]) / (q[i + 1] - q[i])); return tuple(P[i][k] + (P[i + 1][k] - P[i][k]) * u for k in (1, 2))
 def tableau(I, t):
     v = ress((t - T['tab']) * 1.0, 1.0, 6) if t < T['tabfin'] else 1 - ent((t - T['tabfin']) / .32)
     if v <= 0.01: return I
@@ -75,7 +79,8 @@ def tableau(I, t):
         x = (t - T[f'c{j + 1}'] + .035) * 60; k = int(born(x, 0, 6)); a, b = BORDS[j], BORDS[j + 1]; q[:, a:b] = TAB[k][:, a:b]
     sec = sum(np.exp(-(t - T[f'c{j + 1}']) * 22) * np.sin((t - T[f'c{j + 1}']) * 120) for j in range(4) if t > T[f'c{j + 1}']); w = 650; X = L - w - 140; s = w / TW; h = TH * s; y = H + 40 - (H + 40 - 1212) * v + 4 * sec; M = np.float32([[s, 0, X], [0, s, y]])
     r = cv2.warpAffine(q, M, (L, H), flags=cv2.INTER_AREA); o = cv2.warpAffine(q[..., 3], np.float32([[s * 1.05, 0, X - w * .025], [0, s * 1.05, y - 6]]), (L // 1, H)); o = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (L // 8, H // 8)), (0, 0), 5), (L, H))[..., None]
-    lum = .52 + .16 * sum(t > T[f'c{j + 1}'] for j in range(4)); return I * (1 - .72 * o) * (1 - r[..., 3:]) + lin(r[..., :3] / np.maximum(r[..., 3:], 1e-3)) * r[..., 3:] * lum * .8
+    lum = .52 + .16 * sum(t > T[f'c{j + 1}'] for j in range(4)); I = I * (1 - .72 * o) * (1 - r[..., 3:]) + lin(r[..., :3] / np.maximum(r[..., 3:], 1e-3)) * r[..., 3:] * lum * .8
+    ppm = w / .36; k = ppm / DJ['ppm']; mx, my = main(t, X, y, h, ppm); g = cv2.warpAffine(DO, np.float32([[k, 0, mx - BOUT[0] * k], [0, k, my - BOUT[1] * k]]), (L, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR); om = cv2.warpAffine(cv2.GaussianBlur(g[..., 3], (0, 0), 9), np.float32([[1, 0, 16], [0, 1, 22]]), (L, H))[..., None]; return I * (1 - .55 * om * r[..., 3:]) * (1 - g[..., 3:]) + g[..., :3] * lum * .95
 # ---------- pluie fine, halo, courbe ----------
 G = rnd.random((260, 5))
 def pluie(I, t, allume):
@@ -95,7 +100,7 @@ def rue(t):
         I = passant(I, l, ph, x0 + sens * dx, prof, tz, sh, sens, f)
     I = pluie(I, t, 1); return tableau(halo(I), t)
 # ---------- le téléphone ----------
-TET, BOU, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1150, 250, 384
+BON, BOF = png('barre-on'), png('barre-off'); TET, BOU, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1150, 250, 384
 def coller(I, q, x, y, a=1., s=1.):
     M = np.float32([[s, 0, x], [0, s, y]]); r = cv2.warpAffine(q, M, (I.shape[1], I.shape[0]), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); k = np.clip(r[..., 3:], 0, 1) * a; c = np.clip(r[..., :3], 0, 1) if s == 1 and x == int(x) and y == int(y) else np.clip(r[..., :3] / np.maximum(r[..., 3:], 1e-3), 0, 1); return I * (1 - k) + c * k
 def masque(x, y, w, h, r): dx = np.abs(XX - (x + w / 2)) - w / 2 + r; dy = np.abs(YY - (y + h / 2)) - h / 2 + r; return np.clip(.5 - (np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0) - r), 0, 1)[..., None]
@@ -112,7 +117,9 @@ def telephone(A, t):
     q = masque(x, y, w, h, r); O = f * (1 - q) + E * q; k = dou((u - .7) / .3); O = coller(O, DEM, RX + (RW - DEM.shape[1]) / 2, RY + RH + 34, k); return coller(O, T9, 60, 92 - (1 - k) * 30, k)
 def image(t):
     t = t % T['fin']; A = courbe(rue(t)); A = A * VI; A = telephone(A, t)
-    if T['signe'] <= t < T['noir']: A = coller(A, ARZ, 772 + (1 - sort((t - T['signe']) / .3)) * -40, 372, dou((t - T['signe']) / .2))
+    e = 1. if t < T['coupure'] or t >= T['c4'] + .08 else 0.; u = dou((t - T['tel']) / .25) if t < T['telfin'] else 1 - dou((t - T['telfin'] - .2) / .25); s = 1 + .05 * np.exp(-max(0, t - T['c4'] - .08) / .09) * (t >= T['c4'] + .08)
+    if u < 1: q = BON if e else BOF; A = coller(A, q, 60 - 450 * (s - 1), 146 - 40 * (s - 1), 1 - u, s)
+    if T['signe'] <= t < T['noir']: A = coller(A, ARZ, 690 + (1 - sort((t - T['signe']) / .3)) * -40, 372, dou((t - T['signe']) / .2))
     g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0085, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 def sous(f):
     t = f / IPS; vit = any(a - .02 < t < a + d for a, d in ((T['tel'], .5), (T['telfin'], .46)))

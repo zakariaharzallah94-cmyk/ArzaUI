@@ -10,6 +10,8 @@ S = re.sub(r"BLOCS = \[.*?\]\n", '''BLOCS = [
  ('V45', 'B', '(satisfied, smiling, warm, natural)', "Là, on te voit. Ton site, c'est ta vitrine allumée !"),
  ('V3b', 'B', '(punchy, confident, counting on fingers, short pause after each)', "Ton nom ! Tes photos ! Tes prix ! Ton numéro !"),
  ('V1b', 'B', '(natural, direct, a little provocative, talking to a friend)', "Sur internet, t'es la seule vitrine éteinte de la rue."),
+ ('V1c', 'B', '(natural, direct, provocative, talking to a friend, short pause after internet)', "Sur internet... t'es la vitrine éteinte."),
+ ('V7b', 'B', '(very energetic, smiling, clear articulation)', "Allez ! Écris-moi ton métier !"),
  ('V5', 'B', '(warm, confident, natural)', "Ton site, c'est ta vitrine allumée."),
  ('V6', 'B', '(proud, energetic, fast)', "Mille euros, tout compris."),
  ('V7', 'B', '(very energetic, smiling)', "Allez, écris-moi ton métier !")]
