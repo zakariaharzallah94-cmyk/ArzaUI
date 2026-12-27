@@ -28,9 +28,9 @@ function range(texte) {   // une ligne, ou deux si le nom est long
   if (T < .043 && texte.trim().includes(' ')) {
     let mieux = 9; const mots = texte.split(' ');
     for (let i = 1; i < mots.length; i++) { const a = mots.slice(0, i).join(' ') + ' ', b = mots.slice(i).join(' '), m = Math.max(larg(a), larg(b)); if (m < mieux) { mieux = m; lignes = [a, b]; } }
-    T = Math.min(.042, L / mieux);
+    T = Math.min(.0365, L / mieux);
   }
-  const P = [], pas = T * .86; lignes.forEach((l, k) => { let x = -larg(l.trimEnd()) * T / 2; const y = (k - (lignes.length - 1) / 2) * pas; for (const c of l) { P.push([x + av(c) * T / 2, y]); x += av(c) * T; } });
+  const P = [], pas = T * .88; lignes.forEach((l, k) => { let x = -larg(l.trimEnd()) * T / 2; const y = (k - (lignes.length - 1) / 2) * pas; for (const c of l) { P.push([x + av(c) * T / 2, y]); x += av(c) * T; } });
   return { P, T };
 }
 const pct = (x, y) => [50 + x / .352 * 100, 50 + y / .078 * 100];
@@ -80,15 +80,15 @@ const qui = () => maj(nom.value.trim().replace(/\s+/g, ' ')) || 'Ta boîte', ou 
 function site(large, haut) {
   const m = METIERS[etat.metier], n = net(qui()), v = net(ou()), a = v ? ` à ${v}` : '', M = net(metier()), sp = etat.metier === 'autre', [c1, c2, c3, c4] = m.c, h = sp ? `${M}${a || ' près de chez vous'}.` : m.t, ph = i => `photos/${etat.metier}-${i}.webp`, k = etat.style;
   const nav = `<div class="nav"><b>${k === 3 ? M : n}</b><nav><span>Ce qu’on fait</span><span>En photos</span><span>Contact</span></nav><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 9h22M3 19h22"/></svg></div>`;
-  const dit = `<div class="dit"><h2>${h}</h2><p>${sp ? n : M + (a || ' près de chez vous')}</p><div class="bts"><span class="bt">${m.b}</span><span class="bt b2">Appeler</span></div></div>`, img = sp ? '' : `<img src="${ph(1)}" alt="">`;
-  return `<article class="site s${k}${sp ? ' sansphoto' : ''}" lang="fr" style="--a:${c1};--o:${c2};--p:${c3};--e:${k === 3 ? c2 : c4};--x:${m.x};--h1:${haut}px;--h2:${haut}px"><div class="hero">${k === 1 ? img + nav + dit : k === 2 ? nav + dit + img : nav + `<div class="nom" data-large="${large}">${n}</div>` + img + dit}</div>` +
+  const dit = `<div class="dit"><h2>${h}</h2><p>${sp ? n : M + (a || ' près de chez vous')}</p><div class="bts"><span class="bt">${m.b}</span><span class="bt b2">Appeler</span></div></div>`, img = sp ? '<i class="trou"></i>' : `<img src="${ph(1)}" alt="">`;
+  return `<article class="site s${k}${sp ? ' sansphoto' : ''}" lang="fr" style="--mot:${Math.min(18.5, 158 / Math.max(...h.split(/\s/).map(x => x.length)))}cqw;--a:${c1};--o:${c2};--p:${c3};--e:${k === 3 ? c2 : c4};--x:${m.x};--h1:${haut}px;--h2:${haut}px"><div class="hero">${k === 1 ? img + nav + dit : k === 2 ? nav + dit + img : nav + `<div class="nom" data-large="${large}">${n}</div>` + img + dit}</div>` +
     `<ul class="serv">${m.s.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul>${sp ? '' : `<div class="phs"><img src="${ph(2)}" alt="" loading="lazy"><img src="${ph(3)}" alt="" loading="lazy"></div>`}` +
     `<div class="fin"><span class="geant">${n}</span><div class="infos"><span>${M}${a}</span><span>Ici : ton numéro, ton adresse, tes horaires.</span></div><small>Un essai fabriqué sur la page d’ARZA Studio. Photos d’exemple.</small></div></article>`;
 }
 const etire = (el, L, max) => { el.style.fontSize = '100px'; el.style.fontSize = Math.min(max, 100 * L / Math.max(1, el.offsetWidth)) + 'px'; };
 function remplit(vue, large) {
   if (!vue.clientWidth) return; const plein = !!vue.closest('#entier'), L = plein ? vue.clientWidth : large, e = vue.clientWidth / L, H = Math.round(vue.clientHeight / e);
-  let b = vue.querySelector('.boite:last-child'); if (!b) { b = document.createElement('div'); b.className = 'boite'; vue.append(b); }
+  let b = vue.querySelector(':scope>.boite'); if (!b) { b = document.createElement('div'); b.className = 'boite'; vue.append(b); }
   b.style.cssText = `width:${L}px;transform:scale(${e})`; b.innerHTML = site(L, H);
   const bord = L >= 900 ? 48 : 20; b.querySelectorAll('.nom').forEach(x => etire(x, L - bord * 2 + 4, H * .42)); b.querySelectorAll('.geant').forEach(x => etire(x, L - bord * 2, L * .24));
 }
@@ -118,10 +118,10 @@ let occupe = false;
 function rabote(fait) {
   const V = cotes().map(([q]) => $(q + ' .vue')), r = $('#rabot'), s = $('#scene'); if (calme || occupe) return fait();
   occupe = true; const vieux = V.map(v => { const c = v.firstElementChild.cloneNode(true); return c; }); V.forEach(v => { v.replaceChildren(); }); fait(); V.forEach((v, i) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0;z-index:3;overflow:hidden'; d.append(vieux[i]); v.append(d); vieux[i] = d; });
-  const D = 620, e = $('#ecran').getBoundingClientRect(), S = s.getBoundingClientRect(); r.hidden = false; const w = r.offsetWidth, h = r.offsetHeight || w * .55;
+  const D = 620, e = $('#ecran').getBoundingClientRect(), S = s.getBoundingClientRect(); r.hidden = false; $('#pose').style.visibility = 'hidden'; const w = r.offsetWidth, h = r.offsetHeight || w * .55;
   bruit(8, .62, .9); r.style.top = e.top - S.top + e.height * .5 - h * .75 + 'px';
   const a = e.left - S.left - w * .9, b = e.right - S.left + w * .1;
-  r.animate([{ left: a + 'px', transform: 'rotate(-2deg)' }, { left: b + 'px', transform: 'rotate(1deg)' }], { duration: D, easing: 'cubic-bezier(.45,.05,.5,1)' }).onfinish = () => { r.hidden = true; };
+  r.animate([{ left: a + 'px', transform: 'rotate(-2deg)' }, { left: b + 'px', transform: 'rotate(1deg)' }], { duration: D, easing: 'cubic-bezier(.45,.05,.5,1)' }).onfinish = () => { r.hidden = true; $('#pose').style.visibility = ''; };
   vieux.forEach(d => { d.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: D, easing: 'cubic-bezier(.45,.05,.5,1)', fill: 'forwards' }).onfinish = () => { d.remove(); occupe = false; }; });
 }
 const autreStyle = () => { if (!monte) return nom.focus(); etat.style = etat.style % 3 + 1; };
@@ -130,7 +130,7 @@ $('#style2').onclick = () => { autreStyle(); bruit(7, .6, .5); peint(); $('#enti
 const ouvre = () => { if (!monte) return nom.focus(); $('#entier').showModal(); $('#entier .vue').replaceChildren(); peint(); $('#entier .vue').scrollTop = 0; $('#entier .vue').focus({ preventScroll: true }); };
 $('#grand').onclick = $('#ecran').onclick = $('#tel').onclick = ouvre;
 $('#veux').onclick = () => {
-  const s = ['pleine image', 'papier', 'enseigne'][etat.style - 1]; $('#message').textContent = monte ? `Bonjour, j’ai essayé mon site sur votre page.\n${qui()}, ${metier().toLowerCase()}${ou() ? ' à ' + ou() : ''}.\nLe style qui me plaît : « ${s} ».\nOn en parle ?` : 'Bonjour, je voudrais un site pour ma boîte. On en parle ?';
+  const s = ['pleine image', 'papier', 'enseigne'][etat.style - 1]; $('#message').textContent = monte ? `Bonjour, j’ai essayé mon site sur votre page.\n${qui()}, ${metier().toLowerCase()}${ou() ? ' à ' + ou() : ''}.\nLe style qui me plaît : «\u00a0${s}\u00a0».\nOn en parle\u00a0?` : 'Bonjour, je voudrais un site pour ma boîte. On en parle\u00a0?';
   if (CONTACT.mail) { $('#mail').hidden = false; $('#mail').href = `mailto:${CONTACT.mail}?subject=${encodeURIComponent('Mon site : ' + qui())}&body=${encodeURIComponent($('#message').textContent)}`; $('#mail').target = '_blank'; }
   bruit(6, .8, .6); $('#demande').showModal();
 };

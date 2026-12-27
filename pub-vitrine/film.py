@@ -17,9 +17,11 @@ lin = lambda x: np.power(np.maximum(x, 0), 2.2)
 NOMS = ['rue', 'enseigne', 'vitrine', 'boutique', 'ardoise', 'neon']; P = {n: exr(n) for n in NOMS}; PX = {n: exr(n + '-prix') for n in ('rue', 'enseigne')}
 PR = np.load(R + 'prof.npy')[..., 0] if os.path.exists(R + 'prof.npy') else lis(R + 'prof.exr')[..., 0]; D = 1 / np.maximum(cv2.resize(PR, (SW, SH), interpolation=cv2.INTER_NEAREST), 1e-3); D = np.clip(D, 2.2, 14); D = cv2.GaussianBlur(cv2.erode(D, np.ones((9, 9))), (0, 0), 3)
 def niv(n, t):
-    if n == 'rue': return 1. - .10 * np.exp(-((t - T['noir']) / .10) ** 2)
+    q = T['coupure']; u = t - q
+    if n == 'rue': return 1. - .12 * np.exp(-(u / .08) ** 2)
+    if u < 0 or t >= T['noir']: return .06 if n == 'enseigne' and 0 <= t - T['noir'] < .075 else .30 if .19 < t < .25 else 1.   # avant la coupure et au retour : tout est allumé
     a = {'enseigne': 'c1', 'vitrine': 'c2', 'boutique': 'c2', 'ardoise': 'c3', 'neon': 'c4'}[n]; x = t - T[a]
-    if x < 0 or t > T['noir']: return 0. if x < 0 else float(np.exp(-(t - T['noir']) * 26))
+    if x < 0: return float(np.exp(-u * 24) + .22 * (.13 < u < .17) * (n in ('enseigne', 'vitrine')))
     if n == 'enseigne' and abs(t - T['prix']) < .075: return .06
     if n == 'neon': return [1., .1, .85, .05, .3, 1.][min(5, int(x / .055))] * (1 - .05 * (np.sin(t * 71) > .86))
     if n == 'boutique': x -= .16
@@ -31,6 +33,7 @@ CRAIE = cv2.warpPerspective(cr, cv2.getPerspectiveTransform(np.float32([[0, 0], 
 # ---------- textes éclairés sur le mur ----------
 MUR = P['rue'].mean(2); GR = np.clip(MUR / (cv2.GaussianBlur(MUR, (0, 0), 26) + 1e-4), .45, 1.5) ** .8
 TX = {f't{i}': png(f't{i}') for i in range(9)}; YM = 262
+_v = np.flatnonzero(TX['t0'][..., 3].max(1) < .02); _h = TX['t0'].shape[0]; _c = int(np.median(_v[(_v > _h * .25) & (_v < _h * .6)])); _x = np.flatnonzero(TX['t0'][:int(_c * .72), :, 3].max(0) > .3).max() + 5; _m = np.zeros(TX['t0'].shape[:2] + (1,), np.float32); _m[:_c, :_x] = 1; TX['t0b'] = TX['t0'] * (1 - _m); TX['t0'] = TX['t0'] * _m   # « la boutique éteinte » arrive avec la coupure
 def mur(t, S):
     for n, a, b in T['textes']:
         if not a <= t < b: continue
@@ -41,7 +44,7 @@ def scene(t):
     S = np.zeros((SH, SW, 3), np.float32)
     for n in NOMS:
         v = niv(n, t) * FORCE[n]
-        if v > .002: S += (PX[n] if n in PX and T['prix'] < t < T['noir'] + .12 else P[n]) * np.float32(v)
+        if v > .002: S += (PX[n] if n in PX and T['prix'] < t < T['noir'] + .04 else P[n]) * np.float32(v)
     S += S * CRAIE[..., None] * 16; mur(t, S); return S
 # ---------- caméra : avance (mètres), décalage vertical (px) ----------
 def cam(t): return float(np.interp(t, T['cam'][0], T['cam'][1])), float(np.interp(t, T['cam'][0], T['cam'][2]))
