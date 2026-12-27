@@ -30,6 +30,14 @@ _r = np.random.default_rng(11); JA = np.full((ZH + 40, CW, 3), (.034, .048, .020
 for i in range(420): c_ = [(.050, .068, .026), (.028, .046, .018), (.105, .115, .050), (.016, .026, .012), (.150, .135, .085)][int(_r.choice(5, p=[.34, .28, .16, .17, .05]))]; cv2.circle(JA, (int(_r.uniform(0, CW)), int(_r.uniform(0, ZH + 40))), int(_r.uniform(16, 74)), [float(z * _r.uniform(.7, 1.3)) for z in c_], -1, cv2.LINE_AA)
 JA = cv2.GaussianBlur(JA, (0, 0), 20)[:ZH]; _a = np.clip((ZH - 1 - np.arange(ZH, dtype=np.float32)) / 2.5, 0, 1)[:, None, None]
 for b, k in zip(E_['nu'], (1., .8)): b[:ZH] = b[:ZH] * (1 - _a) + JA * k * _a
+for b in E_['nu']:   # zinc brossé dans la longueur, sans marbrures
+    z = b[ZH:ZB]; g_ = cv2.GaussianBlur(np.random.default_rng(3).standard_normal((ZB - ZH, CW)).astype(np.float32), (0, 0), sigmaX=70, sigmaY=.7); z[:] = cv2.blur(z, (401, 1), borderType=cv2.BORDER_REFLECT) * (1 + .045 * g_ / g_.std())[..., None]
+BX0, BX1, BY0, BY1 = OX + 44, OX + 1036, OY + 176, OY + 292   # la barre d'adresse : une plaque émaillée blanche posée sur le zinc
+def _pilule(m): o = np.zeros((CH, CW), np.uint8); r = (BY1 - BY0) // 2 - m; [cv2.circle(o, (x, (BY0 + BY1) // 2), r, 255, -1, cv2.LINE_AA) for x in (BX0 + m + r, BX1 - m - r)]; o[BY0 + m:BY1 - m, BX0 + m + r:BX1 - m - r] = 255; return cv2.GaussianBlur(o.astype(np.float32) / 255, (0, 0), .8)
+_p, _q = _pilule(0), _pilule(5); _o = cv2.GaussianBlur(cv2.warpAffine(_p, np.float32([[1, 0, 8], [0, 1, 9]]), (CW, CH)), (0, 0), 4); _y = np.clip((np.arange(CH, dtype=np.float32) - BY0) / (BY1 - BY0), 0, 1)[:, None]; _e = _p - _q
+for b, c, f in zip(E_['nu'], (np.float32([.92, .93, .90]) * .66, np.float32([.55, .60, .70]) * .95), (.9, .35)):
+    b *= (1 - f * _o * (1 - _p))[..., None]; b[:] = b * (1 - _p[..., None]) + c * (_p * (1.05 - .13 * _y) + _e * (.45 - 1.25 * _y))[..., None]
+    for n, x in (('cadenas', BX0 + 40), ('recharge', BX1 - 96)): i_ = png(n); h_, w_ = i_.shape; y = (BY0 + BY1) // 2 - h_ // 2; b[y:y + h_, x:x + w_] *= 1 - .80 * i_[..., None]
 # ---------- ardoises seules, découpées ----------
 def rect(a, m=0): return max(0, a['x0'] + OX - m), a['y0'] + OY - m, min(CW, a['x1'] + OX + m), min(CH, a['y1'] + OY + m)
 def morceau(a):
@@ -64,9 +72,13 @@ E_['plein'] = FIX[-1]
 TOMBE = [(T['pose'][i] + (.05 if n in COTE.values() else 0), n) for i, g in enumerate(ORD) for n in g] + [(TR[n], n) for n in RESTE]; ETAPES = [t for t in T['pose']] + [TR[n] for n in RESTE]
 # ---------- l'ardoise d'écolier ----------
 x0, y0, x1, y1 = P['cadre']; MG = 34; bx, by, bw, bh = OX + x0 - MG, OY + y0 - MG, x1 - x0 + 2 * MG, y1 - y0 + 2 * MG; EC = [s[by:by + bh, bx:bx + bw].copy() for s in deux('cadre')]; ECX, ECY = bx + bw / 2, by + bh / 2 + 74
+_n = np.random.default_rng(8).standard_normal((bh, bw)).astype(np.float32); _t = cv2.warpAffine(cv2.GaussianBlur(_n, (0, 0), sigmaX=60, sigmaY=5), cv2.getRotationMatrix2D((bw / 2, bh / 2), 11, 1.25), (bw, bh)); _t = np.clip(_t / _t.std(), -1.5, 2.2); _n = cv2.GaussianBlur(_n, (0, 0), .8); _n /= _n.std()
+for s, w_ in zip(EC, (1., .7)):   # l'ardoise d'écolier : grain mat et vieilles traces de craie effacée, à la place des marbrures
+    z = s[MG + 48:bh - MG - 48, MG + 48:bw - MG - 48, :3]; l = z.mean(-1); e_ = np.median(l, 1, keepdims=True) * np.median(l, 0, keepdims=True) / np.median(l); r = np.clip(l / (e_ + 1e-5), .4, 2.5); c_ = np.median(z.reshape(-1, 3), 0); c_ = c_ / c_.mean()
+    z[:] = (e_ * r ** .10 * (1 + .05 * _n[MG + 48:bh - MG - 48, MG + 48:bw - MG - 48] + .085 * w_ * _t[MG + 48:bh - MG - 48, MG + 48:bw - MG - 48]) * .86)[..., None] * (c_ * .5 + np.float32([.97, 1., 1.05]) * .5)
 def milieu(m, y, s=1., rot=0.):
     m = red(m, s) if s != 1 else m; o = np.zeros((bh, bw), np.float32); xx = int((bw - m.shape[1]) / 2); o[y:y + m.shape[0], xx:xx + m.shape[1]] = m; return cv2.warpAffine(o, cv2.getRotationMatrix2D((bw / 2, bh / 2), rot, 1), (bw, bh)) if rot else o
-M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('c', 'e1b', 76, .98, 1.2), ('d', 'e2b', 276, .95, .8), ('e', 'e3a', 66, .90, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
+M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('h', 'e2a', 68, .84, .8), ('c', 'e1b', 132, .84, 1.2), ('d', 'e2b', 294, .74, .8), ('e', 'e3a', 66, .90, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
 an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 318 * ry * np.cos(an), 292 + 88 * ry * np.sin(an)], -1).astype(np.float32)
 def rond(u): o = np.zeros((bh, bw), np.uint8); cv2.polylines(o, [np.round(ROND[:max(2, int(260 * u))] * 16).astype(np.int32)], False, 255, 11, cv2.LINE_AA, 4); return o.astype(np.float32) / 255
 XX = np.arange(bw, dtype=np.float32)[None, :]
@@ -74,11 +86,11 @@ def ecrit(k, u): m = M1[k]; c = np.nonzero(m.max(0) > .1)[0]; a, b = c[0], c[-1]
 VE = {}
 def ecole(face, t):
     if face == 1: k = (1, 1., 1., round(born((t - T['rond'][0]) / (T['rond'][1] - T['rond'][0])) * 40) if T['choc'] < t < T['choc2'] else 0)
-    elif face == 2: k = (2, round(born((t - T['prix']) / .34) * 24) / 24, round(born((t - T['compris']) / .40) * 24) / 24, 0)
+    elif face == 2: k = (2, round(born((t - T['choc2'] - .05) / .34) * 24) / 24, round(born((t - T['prix']) / .34) * 24) / 24, round(born((t - T['compris']) / .40) * 24) / 24, 0)
     else: k = (3, round(born((t - T['tourne'] - .22) / .40) * 24) / 24, round(born((t - T['metier']) / .36) * 24) / 24, round(born((t - T['metier'] - .34) / .40) * 24) / 24)
     if k not in VE:
         if len(VE) > 6: VE.pop(next(iter(VE)))
-        S = [s.copy() for s in EC]; q = [('a', 1.), ('b', 1.)] if face == 1 else [('c', k[1]), ('d', k[2])] if face == 2 else [('e', k[1]), ('f', k[2]), ('g', k[3])]; m = np.zeros((bh, bw), np.float32)
+        S = [s.copy() for s in EC]; q = [('a', 1.), ('b', 1.)] if face == 1 else [('h', k[1]), ('c', k[2]), ('d', k[3])] if face == 2 else [('e', k[1]), ('f', k[2]), ('g', k[3])]; m = np.zeros((bh, bw), np.float32)
         for n, u in q:
             if u > 0: m = np.maximum(m, ecrit(n, u))
         if face == 1 and k[3]: craie(S, rond(k[3] / 40), 0, 0, (.98, .80, .28), 1.2)
@@ -110,20 +122,20 @@ _l = LISSE[0][YP:].mean(-1); REL = np.clip(_l / (cv2.GaussianBlur(_l, (0, 0), 26
 def cou(p): return [p * .80 / KS, p * .20 / KC]
 TUI = list(CE.values()); C5 = CE['21']; dist = lambda a, b=C5: np.hypot((a['x0'] + a['x1'] - b['x0'] - b['x1']) / 2, (a['y0'] + a['y1'] - b['y0'] - b['y1']) / 2)
 DV = {a['n']: .30 * dist(a) / 1200 for a in TUI}; DG = {a['n']: .19 * (1 - a['y1'] / 1980) + .06 * rnd.random() for a in TUI}; AG = {a['n']: rnd.uniform(-.5, .5) for a in TUI}
-# ---------- l'adresse frappée dans le zinc ----------
+# ---------- l'adresse, lettre à lettre dans la barre ----------
 def lettres(n):
     m = png(n); c = m.max(0) > .08; b = np.nonzero(np.diff(np.r_[0, c.astype(int), 0]))[0].reshape(-1, 2); return m, b
 ZI = {n: lettres(n) for n in ('zinc', 'arza')}
 def zinc(B, t):
-    if T['zinc'][0] <= t < T['tourne'] + .5: n, u, v = 'zinc', (t - T['zinc'][0]) / T['zinc'][1], (T['tourne'] + .5 - t) / .012
-    elif T['tourne'] + .5 <= t < T['glisse'] + .2: n, u, v = 'arza', (t - T['tourne'] - .5) / .045, (T['glisse'] + .2 - t) / .012
-    else: return
-    m, b = ZI[n]; o = np.zeros_like(m); j = min(len(b), int(u) + 1); i0 = max(0, len(b) - int(v) - 1) if n == 'zinc' or v < len(b) else 0
-    for i in range(j if v > len(b) else min(j, int(v) + 1)): o[:, b[i][0]:b[i][1]] = m[:, b[i][0]:b[i][1]]
-    x, y = OX + 64, OY + 212; h, w = o.shape; bas = np.maximum(0, cv2.warpAffine(o, np.float32([[1, 0, 1.6], [0, 1, 2.2]]), (w, h)) - o)[..., None]; hau = np.maximum(0, o - cv2.warpAffine(o, np.float32([[1, 0, 1.6], [0, 1, 2.4]]), (w, h)))[..., None]; q = o[..., None]
-    for b_ in B: z = b_[y:y + h, x:x + w]; z *= 1 - .80 * q - .12 * hau * q; z += bas * .30
+    if t < T['tourne'] + .5: n, u, v = 'zinc', 99, (T['tourne'] + .5 - t) / .012
+    elif t < T['barre'][0]: n, u, v = 'arza', (t - T['tourne'] - .5) / .045, (T['barre'][0] - .02 - t) / .012
+    else: n, u, v = 'zinc', (t - T['barre'][0]) / T['barre'][1], 99
+    m, b = ZI[n]; o = np.zeros_like(m)
+    for i in range(max(0, min(len(b), int(u) + 1, int(v) + 1))): o[:, b[i][0]:b[i][1]] = m[:, b[i][0]:b[i][1]]
+    x, y = OX + 136, int((BY0 + BY1) / 2 - o.shape[0] / 2 + 5); h, w = o.shape; q = o[..., None]
+    for b_ in B: b_[y:y + h, x:x + w] = b_[y:y + h, x:x + w] * (1 - .94 * q) + q * np.float32([.004, .007, .012])
     r = (t - T['point']) / .42
-    if n == 'zinc' and 0 < r < 1: g = np.exp(-((np.arange(CW) - (60 + 900 * r)) / 46) ** 2)[None, :, None].astype(np.float32); B[0][OY + 200:OY + 292] += g * .9 * B[1][OY + 200:OY + 292]
+    if n == 'zinc' and 0 < r < 1: g = np.exp(-((np.arange(CW) - (60 + 900 * r)) / 46) ** 2)[None, :, None].astype(np.float32); B[0][BY0:BY1] += g * .5 * B[1][BY0:BY1]
 # ---------- poussière ----------
 def poudre(B, t, t0, x, y, w, h, n, coul, g=1., gr=0):
     u = (t - t0) / .55
@@ -155,10 +167,11 @@ def scene(t):
     if t >= T['vague']:
         for b, n in zip(B, E_['nu']): b[:ZB] = n[:ZB]
     zinc(B, t); ZC = [b[:ZB].copy() for b in B]
-    u = t - T['seule']   # « T'as quoi ? » : une ardoise toute seule glisse sur les liteaux, bute sur le rang du bas et tombe
-    if 0 < u < 1.05:
-        q, al = SEULE; y = OY + 640 + 260 * u + 1500 * u * u; r = max(0., (y - OY - 1040) / 900); hop = 90 * np.exp(-((y - OY - 1190) / 110) ** 2)
-        if y < CH + 500: V.append((q, al, OX + 640 + 26 * np.sin(u * 5) + 120 * r, y, 16 + hop + 120 * r, -.10 - .5 * r, .10 * np.sin(u * 7) + .55 * r, 10.))
+    for t0, x_, s_, v_ in T['seule']:   # l'ardoise d'écolier claque : une ardoise glisse sur les liteaux, bute sur le rang du bas et tombe ; « T'as quoi ? » : deux autres
+        u = (t - t0) * (1.12 if s_ < 0 else 1.)
+        if 0 < u < 1.05:
+            q, al = SEULE; y = OY + 640 + 260 * u + 1500 * u * u; r = max(0., (y - OY - 1040) / 900); hop = 90 * np.exp(-((y - OY - 1190) / 110) ** 2)
+            if y < CH + 500: V.append((q, al, OX + x_ + s_ * (26 * np.sin(u * 5) + 120 * r), y, 16 + hop + 120 * r, -.10 - .5 * r, s_ * (.10 * np.sin(u * 7) + .55 * r), 10.))
     for tl, n in TOMBE:   # les ardoises qui tombent
         df = .20 if tl < T['reste'] else .16; u = (t - tl + df) / df
         if 0 < u < 1: q, al, x, y = PIE[n]; g = 1 - u ** 1.7; s = 1 if int(n[1]) else -1; V.append((q, al, x + al.shape[1] / 2 + s * 170 * g, y + al.shape[0] / 2 + 330 * g, 1000 * g, -.55 * g, .20 * s * g, 10.))
@@ -196,7 +209,7 @@ def scene(t):
     for i, t0 in enumerate(T['pose']): q, al, x, y = PIE[CASES[i]]; poudre(B, t, t0, x + al.shape[1] / 2, y + al.shape[0] * .72, 380, 210, 22, (.42, .44, .47), .8, i)
     return B[0] * KS + B[1] * KC
 def vite(t):
-    e = [(T['choc'] - .7, T['choc']), (T['leve'], T['leve'] + .38), (T['choc2'] - .26, T['choc2']), (T['tourne'], T['tourne'] + .34), (T['vague'], T['net'] - .02), (T['glisse'] + .05, T['fin']), (T['toque'], T['toque'] + .3)] + [(a - .21, a) for a, _ in TOMBE]; return any(a - .02 < t < b for a, b in e)
+    e = [(T['choc'] - .7, T['choc']), (T['leve'], T['leve'] + .38), (T['choc2'] - .26, T['choc2']), (T['tourne'], T['tourne'] + .34), (T['vague'], T['net'] - .02), (T['glisse'] + .05, T['fin']), (T['toque'], T['toque'] + .3)] + [(x[0], x[0] + 1.) for x in T['seule']] + [(a - .21, a) for a, _ in TOMBE]; return any(a - .02 < t < b for a, b in e)
 DEM = cv2.imread(ICI + '/public/t-demo.png', -1).astype(np.float32) / 255
 def image(f):
     t = f / IPS; n = 6 if vite(t) else 1; S = sum(scene(min(t + k / n * .55 / IPS, T['fin'] - 1e-4)) for k in range(n)) / n
