@@ -7,7 +7,7 @@ def allume(c, o): CIRC.setdefault(c, []).append(o); return o
 def luit(c, f, coul): m = lueur('em-' + c + str(len(EM)), coul, f); EM[m.name] = (c, f); return m
 MUR = K.get('mur', 'platre'); YM = .15
 # ---------- établi et mur ----------
-bois = matiere('bois', 'wood_table_001', 2.6, .35, .0012, ru=(.30, .62), teinte=(1., .90, .78), val=1.05); boite('etabli', (1.6, 1.0, .04), bois, .003, 3, (0, -.30, -.02))
+bois = matiere('bois', 'oak_veneer_01', 2.2, .30, .0008, ru=(.34, .60), teinte=(.92, .74, .55), val=.72); boite('etabli', (1.6, 1.0, .04), bois, .003, 3, (0, -.30, -.02))
 if MUR == 'platre': m = matiere('mur', 'painted_plaster_wall', 1.7, .55, .0022, ru=(.55, .85), teinte=(1., .95, .88), val=1.15); boite('mur', (2.4, .04, 1.6), m, 0, pos=(0, YM + .02, .7))
 else:   # carreaux émaillés posés à la main : légers défauts d'aplomb, joints clairs
     boite('mur', (2.4, .04, 1.6), mat('joint', (.62, .60, .55), .85), 0, pos=(0, YM + .02, .7)); P = .0205; em = mat('email', (.014, .085, .058), .10, Coat_Weight=.6, Coat_Roughness=.03); N, Lk, b = nl(em); h = N.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value = (.014, .085, .058, 1); Lk.new(plage(N, Lk, alea(N), 0, 1, .62, 1.75, False), h.inputs['Value']); Lk.new(plage(N, Lk, alea(N), 0, 1, .47, .53, False), h.inputs['Hue']); Lk.new(h.outputs[0], b.inputs['Base Color']); q = bruit(N, Lk, coord(N), 130, 3, .5); relief(N, Lk, b, q, .30, .0010)
@@ -23,11 +23,11 @@ TEL = vide('tel'); o1 = plaque('coque', LT, HT, ET, .0108, coque, 0); o2 = plaqu
 LE, HE = LT - .0052, HT - .0052; ecran = plaque('ecran', LE, HE, .0004, .0086, luit('ecran', 3.2, (1, 1, 1)), -ET / 2 - .00066, .0001)
 boite('support', (.052, .036, .0165), noyer, .0022, 4, (0, .006, .00825)); boite('levre', (.052, .0045, .0055), noyer, .0014, 3, (0, -.0095, .0158))
 # ---------- ce qui traîne sur l'établi ----------
-charge('potted_plant_04', (-.088, .078, 0), .5, .62); charge('pliers', (.066, -.035, .006), .5, .62); charge('measuring_tape_01', (-.066, -.045, 0), .4, .55)
+charge('potted_plant_04', (-.088, .078, 0), .5, .62); charge('pliers', (.070, -.055, .0065), -.55, .62, rx=-PI / 2); charge('measuring_tape_01', (-.066, -.045, 0), .4, .55)
 # ampoule à filament pendue à son fil
 XA, ZA = .064, .205; laiton = mat('laiton', (.80, .56, .26), .28, Metallic=1.); V, F = ruban(np.array([[XA, .035, z] for z in np.linspace(ZA + .03, .9, 20)]), rond(.0016, 12)); objet('fil', V, F, matiere('fil', 'rough_linen', 60., .4, .0004, teinte=(.35, .06, .05), val=.7)); cyl('douille', .0088, .021, laiton, 48, .002, (XA, .035, ZA + .026))
-vit = mat('vit', (1, .97, .92), .0, Transmission_Weight=1., IOR=1.12); V, F = tour([(1e-4, -.0235), (.0085, -.0222), (.0160, -.0168), (.0196, -.0085), (.0204, -.0010), (.0186, .0070), (.0135, .0135), (.0092, .0185), (.0084, .0225)], 72); g = objet('bulbe', V, F, vit); g.location = (XA, .035, ZA - .004); g.visible_shadow = False
-FI = luit('ampoule', 460, (1, .56, .20)); t = np.linspace(0, 1, 160); V, F = ruban(np.stack([XA + .0082 * np.cos(t * 2 * PI * 1.0 + .4), .035 + .0082 * np.sin(t * 2 * PI * 1.0 + .4), ZA - .004 + .0085 * np.cos(t * 2 * PI * 6)], -1), rond(.00045, 8)); objet('filament', V, F, FI)
+vit = mat('vit', (1, .97, .92), .0, Transmission_Weight=1., IOR=1.12); pr = np.array([(1e-4, -.0235), (.0085, -.0222), (.0160, -.0168), (.0196, -.0085), (.0204, -.0010), (.0186, .0070), (.0135, .0135), (.0092, .0185), (.0084, .0225)]); cq = courbe(range(9), pr); V, F = tour([tuple(cq(x)) for x in np.linspace(0, 8, 70)], 96); g = objet('bulbe', V, F, vit); g.location = (XA, .035, ZA - .004); g.visible_shadow = False
+FI = luit('ampoule', 460, (1, .56, .20)); t = np.linspace(0, 1, 400); V, F = ruban(np.stack([XA + .0078 * np.cos(t * 2 * PI * .9 + .4), .035 + .0078 * np.sin(t * 2 * PI * .9 + .4), ZA - .004 + .0088 * (2 / PI) * np.arcsin(.985 * np.cos(t * 2 * PI * 5))], -1), rond(.00030, 8)); objet('filament', V, F, FI)
 li = bpy.data.lights.new('amp', 'POINT'); li.energy = .85; li.shadow_soft_size = .010; li.color = (1, .66, .34); o = bpy.data.objects.new('amp', li); sc.collection.objects.link(o); o.location = (XA, .035, ZA - .004); allume('ampoule', o)
 # fenêtre à gauche : soleil bas à travers des croisillons et un feuillage, plus le ciel
 s = allume('fenetre', soleil((-.72, -.52, .50), 5.2, (1, .86, .68), .012)); noirP = mat('gobo', (0, 0, 0), 1.)
@@ -43,7 +43,12 @@ CO.location = (0, -.86, .150); cible = (0, 0, .0985); CO.rotation_quaternion = v
 from bpy_extras.object_utils import world_to_camera_view as wv
 bpy.context.view_layer.update(); y = -ET / 2 - .0008; zc = Z0 + HT / 2; px = lambda p: (lambda v: [round(v.x, 5), round(1 - v.y, 5)])(wv(sc, CO, Vector(p)))
 json.dump(dict(ecran=[px((sx * LE / 2, y, zc + sz * HE / 2)) for sx, sz in ((-1, 1), (1, 1), (1, -1), (-1, -1))], ampoule=px((XA, .035, ZA)), mur=[px((x, YM - .005, z)) for x, z in ((-.10, .30), (.10, .30), (.10, .0), (-.10, .0))], table=px((0, -.05, 0))), open(f'{OUT}/reperes.json', 'w'))
-r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.image_settings.color_depth = '16'; sc.view_settings.look = 'None'; monde((0, 0, 0), 0)
+SEUL = K.get('seul')   # « fond » : tout sauf le téléphone (son ombre reste) ; « tel » : le téléphone seul, fond transparent
+if SEUL:
+    for o in list(bpy.data.objects):
+        if o.type in ('MESH', 'CURVE') and o.visible_camera: o.visible_camera = (o.name in ('coque', 'verre')) == (SEUL == 'tel')
+    if SEUL == 'tel': r.film_transparent = True
+r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGBA' if SEUL == 'tel' else 'RGB'; r.image_settings.color_depth = '16'; sc.view_settings.look = 'None'; monde((0, 0, 0), 0)
 for g in K.get('circuits', 'fenetre,ampoule,ecran').split(','):
     t = time.time()
     for c, l in CIRC.items():
