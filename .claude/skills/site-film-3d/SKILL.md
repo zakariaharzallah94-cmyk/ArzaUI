@@ -113,6 +113,15 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Avant d'ajouter une classe CSS sur une page existante, chercher si son nom y sert déjà (`.place` a cassé toute la section des métiers) ; puis revoir **toute** la page, pas seulement la partie modifiée.
 - Contrôle sans carte graphique : poser `T.L` à la main et photographier, puis un déroulé réel (clic, défilement en plein milieu, arrivée sur une ancre, animations réduites).
 
+## Vraie mer dans la page, sans vidéo (27/12, « presque vraiment de l'eau… on plonge, un peu d'écume, ça bascule dedans ») — `agence/tourbillon.js`
+- Matière : `python3 tools/eau.py img` (3 s) calcule `eau.webp` (pentes et hauteur), `ecume.webp` (dentelle égalisée : un seuil = une surface couverte ; bulles ; grandes taches) et `frange.webp` (bord d'écume de la page), toutes raccordables.
+- Mer : courant plus rapide au centre (deux temps fondus), deux bras en spirale logarithmique (montée douce, chute raide), écume échantillonnée dans le repère du tourbillon (angle + k·ln r), sinon elle fait des plaques.
+  Reflet du ciel selon l'angle, traînée de lumière tenue près des textes, reflet de la personne coupé par les vagues. Le doigt fait des ronds dans l'eau.
+- Bascule : une ligne d'eau (somme de sinus) monte à l'écran au début du défilement ; au-dessus la mer, dessous les bulles, les rayons et les voiles. L'écume épaisse suit la ligne.
+- Points réguliers sous l'eau = perles : décaler au hasard et varier les tailles. Boutons : l'eau monte dedans (`.btn .eau`), gouttes au toucher.
+- Élément ajouté en premier dans un bouton : pas un `<span>` si le code cherche `span` pour changer le texte. Lune dans une image de fond : vérifier à 1920 qu'elle ne passe pas sous le titre.
+- Paysages avec personnes et vraies ombres : `tools/nuit.py`.
+
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
 - Formulaire ou schéma : tout cocher, puis vérifier de 320 à 1440 px, surtout entre 1021 et 1279 (`minmax(0,1fr)`, jamais `1fr` seul).
