@@ -58,7 +58,7 @@ def prof():
     return CACHE['D']
 def cam(t):   # large → la fenêtre (ton camion) → la casserole (la goutte) : zoom et centre visé, dans l'image large
     a = sort((t - T['zoom']) / .17); b = dou((t - T['plonge']) / .19); z = 1 + a * (.86 + .10 * dou((t - T['zoom']) / 1.1)); z = z * (1 - b) + (1.72 + .10 * max(0, t - T['plonge'])) * b
-    return (z, 540 + (505 - 540) * a * (1 - b) + (492 - 540) * b, 960 + (690 - 960) * a * (1 - b) + (1330 - 960) * b) if 0 < t < T['camion'] + .1 else (1., 540., 960.)
+    return (z, 540 + (446 - 540) * a * (1 - b) + (492 - 540) * b, 960 + (690 - 960) * a * (1 - b) + (1392 - 960) * b) if 0 < t < T['camion'] + .1 else (1., 540., 960.)
 def gros(x):   # le même décor, deux fois plus détaillé, pour les plans serrés
     if 'gsal' not in CACHE: a, b = [np.nan_to_num(lis(f'{R}gros/salon-{n}.exr')).astype(np.float32) for n in ('lampe', 'rue')]; CACHE['gsal'] = a + b
     S = CACHE['gsal']; i = x * IPS
