@@ -29,10 +29,10 @@ for a in P['ardoises']:   # la vague : chaque ardoise se retourne, du centre ver
 pose(k('impact-deep-firm', .9), T['net'] - .06, .60, 0, .10)
 for x in (T['anime'] + .30, T['anime'] + .85): pose(fondu(k('foley-glass-slide', .9)[:int(.30 * SR)], .03, .12), x, .20, .1, .05)
 air(T['choc2'] - .22, .22, 1.2, .9); ecolier(T['choc2'], 1.0); craie(T['choc2'] + .05, .34, .75, 1.1); craie(T['prix'], .34, 1.05); craie(T['compris'], .40, .9, 1.08); pose(k('writing-chalk-tick', 1.), T['compris'] + .42, .55, .1, .05)
-air(T['tourne'], .3, 1.2, 1.); ecolier(T['tourne'] + .34, .72); craie(T['tourne'] + .40, .22, .6, 1.1); craie(T['metier'], .36, 1.05, .95); craie(T['metier'] + .34, .40, .62, 1.15)
-for z in T['metiers'][:3]:
+air(T['tourne'], .3, 1.2, 1.); ecolier(T['tourne'] + .34, .72); [craie(q, .26, .7, 1.05 + .05 * i) for i, q in enumerate((T['tourne'] + .20, *T['metiers'][:2]))]; craie(T['metier'], .36, 1.05, .95); craie(T['metier'] + .34, .40, .62, 1.15)
+for z in T['metiers'][:2]:
     for i in range(8): pose(k('click-latch-soft', 1.5 + .1 * (i % 3)), z + i * .022, .19, -.2 + .05 * i, .03)
-for i in range(10): t = T['metiers'][3] + i * .040; pose(k('click-latch-soft', 1.5), t, .17, -.5 + .04 * i, .03); pose(court(b('1772', .46, .14, 2.3, .1), .08), t, .17, -.5 + .04 * i, .05)
+for i in range(10): t = T['metiers'][2] + i * .040; pose(k('click-latch-soft', 1.5), t, .17, -.5 + .04 * i, .03); pose(court(b('1772', .46, .14, 2.3, .1), .08), t, .17, -.5 + .04 * i, .05)
 for i in range(26): t = T['glisse'] + .06 + .25 * rng.random(); pose(ardoise(.9 + .5 * rng.random()), t, .34, float(rng.uniform(-.8, .8)), .12)   # tout le toit glisse
 pose(fondu(k('foley-wood-slide', .8)[:int(.5 * SR)], .05, .2), T['glisse'] + .05, .34, 0, .08); pose(k('impact-deep-soft', .7), T['glisse'] + .10, .6); air(T['saute'], .3, 1.2, .9)
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .46 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same'); d[:int(.18 * SR)] = 1.; sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4

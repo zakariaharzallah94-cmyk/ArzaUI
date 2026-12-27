@@ -80,7 +80,7 @@ for s, w_ in zip(EC, (1., .7)):   # l'ardoise d'écolier : grain mat et vieilles
     z[:] = (e_ * r ** .10 * (1 + .05 * _n[MG + 48:bh - MG - 48, MG + 48:bw - MG - 48] + .085 * w_ * _t[MG + 48:bh - MG - 48, MG + 48:bw - MG - 48]) * .86)[..., None] * (c_ * .5 + np.float32([.97, 1., 1.05]) * .5)
 def milieu(m, y, s=1., rot=0.):
     m = red(m, s) if s != 1 else m; o = np.zeros((bh, bw), np.float32); xx = int((bw - m.shape[1]) / 2); o[y:y + m.shape[0], xx:xx + m.shape[1]] = m; return cv2.warpAffine(o, cv2.getRotationMatrix2D((bw / 2, bh / 2), rot, 1), (bw, bh)) if rot else o
-M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('h', 'e2a', 68, .84, .8), ('c', 'e1b', 132, .84, 1.2), ('d', 'e2b', 294, .74, .8), ('e', 'e3a', 66, .90, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
+M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('h', 'e2a', 68, .84, .8), ('c', 'e1b', 132, .84, 1.2), ('d', 'e2b', 294, .74, .8), ('e', 'e3a', 72, .80, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
 an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 330 * ry * np.cos(an), 291 + 113 * ry * np.sin(an)], -1).astype(np.float32)
 def rond(u): o = np.zeros((bh, bw), np.uint8); cv2.polylines(o, [np.round(ROND[:max(2, int(260 * u))] * 16).astype(np.int32)], False, 255, 11, cv2.LINE_AA, 4); return o.astype(np.float32) / 255
 XX = np.arange(bw, dtype=np.float32)[None, :]
@@ -89,7 +89,7 @@ VE = {}
 def ecole(face, t):
     if face == 1: k = (1, 1., 1., round(born((t - T['rond'][0]) / (T['rond'][1] - T['rond'][0])) * 40) if T['choc'] < t < T['choc2'] else 0)
     elif face == 2: k = (2, round(born((t - T['choc2'] - .05) / .34) * 24) / 24, round(born((t - T['prix']) / .34) * 24) / 24, round(born((t - T['compris']) / .40) * 24) / 24, 0)
-    else: k = (3, round(born((t - T['tourne'] - .22) / .40) * 24) / 24, round(born((t - T['metier']) / .36) * 24) / 24, round(born((t - T['metier'] - .34) / .40) * 24) / 24)
+    else: k = (3, round(born((t - T['tourne'] - .14) / max(.5, T['metier'] - T['tourne'] - .34)) * 40) / 40, round(born((t - T['metier']) / .36) * 24) / 24, round(born((t - T['metier'] - .34) / .40) * 24) / 24)
     if k not in VE:
         if len(VE) > 6: VE.pop(next(iter(VE)))
         S = [s.copy() for s in EC]; q = [('a', 1.), ('b', 1.)] if face == 1 else [('h', k[1]), ('c', k[2]), ('d', k[3])] if face == 2 else [('e', k[1]), ('f', k[2]), ('g', k[3])]; m = np.zeros((bh, bw), np.float32)
@@ -117,7 +117,8 @@ def ombre(O, al, p, q, z, ep=10.):
 # ---------- la page ----------
 PG = {}; NS = len([f for f in os.listdir(R + 'site') if f.endswith('.jpg')]) if os.path.isdir(R + 'site') else 0; YP = OY + 300
 def page(t):
-    f = int(born(round((t - T['anime']) * IPS), 0, NS - 1)); 
+    x = max(0., (t - T['anime']) * IPS); x = x * 18 / 42 if x < 42 else x - 24; f = int(born(round(x), 0, NS - 1))   # l'accueil du site reste lisible 0,7 s (la pluie tombe au ralenti), puis la page défile
+    
     if f not in PG:
         if len(PG) > 4: PG.pop(next(iter(PG)))
         a = cv2.cvtColor(cv2.imread(f'{R}site/{f:04d}.jpg'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; a = cv2.copyMakeBorder(envers(a), 0, CH - YP - a.shape[0], OX, CW - OX - a.shape[1], cv2.BORDER_REPLICATE); y = np.arange(a.shape[0], dtype=np.float32)[:, None, None]; PG[f] = a * (1 - .55 * np.clip(1.5 - (y - ZB + YP) / 16, 0, 1))
@@ -129,12 +130,12 @@ DV = {a['n']: .30 * dist(a) / 1200 for a in TUI}; DG = {a['n']: .19 * (1 - a['y1
 # ---------- l'adresse, lettre à lettre dans la barre ----------
 def lettres(n):
     m = png(n); c = m.max(0) > .08; b = np.nonzero(np.diff(np.r_[0, c.astype(int), 0]))[0].reshape(-1, 2); return m, b
-ZI = {n: lettres(n) for n in ('zinc', 'z1', 'z2', 'z3', 'arza')}; NT = 8   # « ton-nom- » reste, le métier change
+ZI = {n: lettres(n) for n in ('zinc', 'z1', 'z3', 'arza')}; NM = ('z1', 'z3'); NT = 8   # « ton-nom- » reste, le métier change
 def zinc(B, t):
     K_ = T['metiers']; i_ = sum(t >= x for x in K_)
     if i_ == 0: n, u, v = 'zinc', 99, max(NT - 1, (K_[0] - t) / .010 + NT - 1)
-    elif i_ < 4: n, u, v = f'z{i_}', NT - 1 + (t - K_[i_ - 1]) / .022, (K_[i_] - t) / .010 + (NT - 1 if i_ < 3 else 0)
-    elif t < T['barre'][0]: n, u, v = 'arza', (t - K_[3]) / .040, (T['barre'][0] - .02 - t) / .012
+    elif i_ < 3: n, u, v = NM[i_ - 1], NT - 1 + (t - K_[i_ - 1]) / .022, (K_[i_] - t) / .010 + (NT - 1 if i_ < 2 else 0)
+    elif t < T['barre'][0]: n, u, v = 'arza', (t - K_[2]) / .040, (T['barre'][0] - .02 - t) / .012
     else: n, u, v = 'zinc', (t - T['barre'][0]) / T['barre'][1], 99
     m, b = ZI[n]; o = np.zeros_like(m)
     for i in range(max(0, min(len(b), int(u) + 1, int(v) + 1))): o[:, b[i][0]:b[i][1]] = m[:, b[i][0]:b[i][1]]
@@ -214,6 +215,9 @@ def scene(t):
     poudre(B, t, T['choc'], ECX, ECY, 800, 380, 46, (.85, .86, .82), 1.); poudre(B, t, T['choc2'], ECX, ECY, 800, 380, 46, (.85, .86, .82), 1.)
     for i, t0 in enumerate(T['pose']): q, al, x, y = PIE[CASES[i]]; poudre(B, t, t0, x + al.shape[1] / 2, y + al.shape[0] * .72, 380, 210, 22, (.42, .44, .47), .8, i)
     return B[0] * KS + B[1] * KC
+from scipy.interpolate import PchipInterpolator
+ZO = PchipInterpolator(*zip((0, 1.004), (T['toque'], 1.012), (T['ecrit'][0] - .15, 1.012), (T['reste'], 1.050), (T['vague'] + .10, 1.006), (T['net'], 1.0), (T['choc2'] - .1, 1.022), (T['choc2'] + .05, 1.0), (T['compris'] + .3, 1.028), (T['tourne'] + .3, 1.006), (T['glisse'], 1.046), (T['glisse'] + .45, 1.010), (T['fin'], 1.004)))
+MOTS = T['ecrit'] + [T['prix'], T['compris'], *T['metiers']]
 def vite(t):
     e = [(T['choc'] - .7, T['choc']), (T['leve'], T['leve'] + .38), (T['choc2'] - .26, T['choc2']), (T['tourne'], T['tourne'] + .34), (T['vague'], T['net'] - .02), (T['glisse'] + .05, T['fin']), (T['toque'], T['toque'] + .3)] + [(x, x + .3) for x in T['metiers']] + [(a - .21, a) for a, _ in TOMBE]; return any(a - .02 < t < b for a, b in e)
 DEM = cv2.imread(ICI + '/public/t-demo.png', -1).astype(np.float32) / 255
@@ -223,7 +227,7 @@ def image(f):
     for t0, A in CH_:
         r = t - t0
         if 0 <= r < .5: e = A * np.exp(-r * 13); x += e * np.sin(r * 88 + t0 * 7) * .6; y += e * np.cos(r * 74); a += e * .012 * np.sin(r * 61)
-    z = 1.012 + .010 * np.sin(2 * np.pi * t / T['fin'] - 1.2); M = cv2.getRotationMatrix2D((CX, CY), a, z); M[0, 2] += x - OX; M[1, 2] += y - OY; I = courbe(cv2.warpAffine(S, M, (L, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT))
+    z = float(ZO(t)) + sum(.010 * np.exp(-(t - q_) * 8) * min(1, (t - q_) / .04) for q_ in MOTS if 0 <= t - q_ < .7); M = cv2.getRotationMatrix2D((CX - 330, CY - 160), a, z); M[0, 2] += x - OX; M[1, 2] += y - OY; I = courbe(cv2.warpAffine(S, M, (L, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT))
     b = cv2.GaussianBlur(cv2.resize(np.maximum(I - .82, 0), None, fx=.25, fy=.25), (0, 0), 9); I = I + .22 * cv2.resize(b, (L, H)); I = I + .22 * (I - cv2.GaussianBlur(I, (0, 0), 1.1))
     if T['net'] < t < T['glisse']: k = dou((t - T['net']) / .2) * dou((T['glisse'] - t) / .1); h, w = DEM.shape[:2]; q = DEM[..., 3:] * k; I[1396:1396 + h, 62:62 + w] = I[1396:1396 + h, 62:62 + w] * (1 - q) + DEM[..., [2, 1, 0]] * q
     g = np.random.default_rng(f % 997).normal(0, .0085, (H // 2, L // 2)).astype(np.float32); return I + cv2.resize(g, (L, H))[..., None]

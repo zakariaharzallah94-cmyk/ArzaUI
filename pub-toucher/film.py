@@ -34,10 +34,10 @@ for _S in (P['ampoule'], C['ampoule']): ampoule_propre(_S, 1); z = _S[_y0:_y0 + 
 # ---------- le mur : chaque pixel connaît son carreau ----------
 MU = cv2.getPerspectiveTransform(np.float32([[-.10, .30], [.10, .30], [.10, 0], [-.10, 0]]), np.float32(np.float32(RP['mur']) * [SW, SH])).astype(np.float64); INV = np.linalg.inv(MU)
 w_ = INV[2, 0] * X + INV[2, 1] * Y + INV[2, 2]; wx = (INV[0, 0] * X + INV[0, 1] * Y + INV[0, 2]) / w_; wz = (INV[1, 0] * X + INV[1, 1] * Y + INV[1, 2]) / w_; PA = .0205; ci = np.floor(wx / PA + .5); cj = np.floor((wz - .006) / PA)
-al = rnd.random((90, 90)).astype(np.float32)[(cj.astype(int) + 20) % 90, (ci.astype(int) + 45) % 90]; ARR = np.hypot(ci * PA - 0, cj * PA - .085) / .52 + al * .26; ARR = ARR.astype(np.float32); MURM = np.clip((wz + .001) / .002, 0, 1).astype(np.float32)[..., None]
+al = rnd.random((90, 90)).astype(np.float32)[(cj.astype(int) + 20) % 90, (ci.astype(int) + 45) % 90]; ARR = np.hypot(ci * PA - 0, cj * PA - .085) / .52 + al * .26; _zt = np.clip((1020 - X) / 90, 0, 1) * np.clip((590 - Y) / 60, 0, 1) * np.clip((Y - 170) / 50, 0, 1); _zc = _zt > .02; ARR = ARR.astype(np.float32); _med = float(np.median(ARR[_zc])); ARR = (ARR * (1 - _zt) + (.03 + (ARR - ARR[_zc].min()) * .16) * _zt).astype(np.float32); MURM = np.clip((wz + .001) / .002, 0, 1).astype(np.float32)[..., None]
 # ---------- textes : peints sur le mur, chacun avec les lettres de son site ----------
 BL, PR, CR, JA, CH = (.06, .10, .52), (.20, .035, .15), (.93, .89, .80), (1., .60, .06), (1., .74, .40); CL, JL = (1.62, 1.55, 1.40), (1.70, 1.08, .10)
-TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CL, 66, 142, .74), compris=(JL, 66, 372, .82), toi=(CL, 66, 182, .80), metier=(JL, 66, 276, .78), arza=(CL, 68, 122, .90), cta=(CL, 68, 396, .92), cible=(BL, 68, 142, .92)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
+TX = dict(boxe=(BL, 66, 236, .86), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 186, .92), site=(CL, 66, 172, .74), prix=(CL, 66, 226, .68), compris=(JL, 66, 386, .78), toi=(CL, 66, 202, .80), metier=(JL, 66, 288, .78), arza=(CL, 68, 148, .90), cta=(CL, 68, 402, .92), cible=(BL, 68, 180, .92)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
 HT = 1200
 def textes(S, lum, t, carr):
     for n, a, b in T['textes']:
@@ -46,7 +46,7 @@ def textes(S, lum, t, carr):
         g = np.clip(lum[:HT] / (cv2.GaussianBlur(lum[:HT], (0, 0), 14) + 1e-4), .55, 1.5)[..., None]; c = np.float32(c)
         if n in ('elec',): S[:HT] = S[:HT] * (1 - .8 * m) + m * c * .80 * g; h = cv2.GaussianBlur(cv2.resize(m[..., 0], None, fx=.25, fy=.25), (0, 0), 14); S[:HT] += cv2.resize(h, (SW, HT))[..., None] * c * .10
         elif n == 'bains':   # encre sombre sur le plâtre, qui devient claire carreau par carreau
-            e = 0. if carr is None else dou((t - T['pose'] - .12) / .05); o = cv2.warpAffine(cv2.GaussianBlur(m[..., 0], (0, 0), 7), np.float32([[1, 0, 4], [0, 1, 7]]), (SW, HT))[..., None]; S[:HT] *= 1 - .5 * e * o; S[:HT] = S[:HT] * (1 - m) + m * (np.minimum(S[:HT], 1.4) * np.float32([.05, .17, .11]) * 1.2 * (1 - e) + e * c * (.62 * np.clip(g, .85, 1.12) + .9 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None]))
+            e = 0. if carr is None else dou((t - T['pose'] - .10) / .05); o = cv2.warpAffine(cv2.GaussianBlur(m[..., 0], (0, 0), 7), np.float32([[1, 0, 4], [0, 1, 7]]), (SW, HT))[..., None]; S[:HT] *= 1 - .5 * e * o; S[:HT] = S[:HT] * (1 - m) + m * (np.minimum(S[:HT], 1.4) * np.float32([.05, .17, .11]) * 1.2 * (1 - e) + e * c * (.62 * np.clip(g, .85, 1.12) + .9 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None]))
         elif c[0] > .5: o = cv2.warpAffine(cv2.GaussianBlur(m[..., 0], (0, 0), 7), np.float32([[1, 0, 5], [0, 1, 8]]), (SW, HT))[..., None]; S[:HT] *= 1 - .55 * o; S[:HT] = S[:HT] * (1 - m) + m * c * (.80 * np.clip(g, .88, 1.10) + .8 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None])
         else: S[:HT] = S[:HT] * (1 - m) + m * np.minimum(S[:HT], 1.4) * c * 1.25
 # ---------- lumières ----------
@@ -59,7 +59,7 @@ def lum_a(t):
     y = t - T['faux']   # elle grésille, sans prendre
     if x < 0 and (0 <= y < .05 or .13 <= y < .16): return .20 if y < .05 else .11
     if x < 0 or t >= T['plein2'] - .02: return 0.
-    return float([1.25, .15, 1.1][min(2, int(x / .05))] if x < .15 else 1. + .35 * np.exp(-(x - .15) * 7))
+    return float([1.25, .15, 1.1][min(2, int(x / .05))] if x < .15 else 1. + .35 * np.exp(-(x - .15) * 7) + sum(g * np.exp(-(t - a) * 9) for a, g in ((T['prix'], .30), (T['compris'], .20)) if t >= a))
 # ---------- pages du téléphone ----------
 PG = {}
 def page(n, f):
@@ -95,7 +95,7 @@ def ecran(t):
 yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32); rr = 96; dx = np.maximum(np.abs(xx - PW / 2) - PW / 2 + rr, 0); dy = np.maximum(np.abs(yy - PH / 2) - PH / 2 + rr, 0); ARC = np.clip(rr - np.hypot(dx, dy) + .5, 0, 1); COINS = np.float32(RP['ecran']) * [SW, SH]; REFL = np.clip(1 - np.abs((xx * .8 + yy * .35) - 760) / 260, 0, 1)[..., None] ** 2 * .020
 # ---------- caméra : avance douce, coups dans l'image ; repère = image 1080 × 1920 ----------
 KZ = [(0, 1.055), (T['h2'], 1.02), (T['charge'], 1.0), (T['plein1'], 1.05), (T['fum'], 1.02), (T['glisse1'], 1.035), (T['pose'], 1.0), (T['nuit'], 1.03), (T['clac'], 1.0), (T['prix'], 1.045), (T['toi'], 1.0), (T['plein2'], 1.04), (T['fin'], 1.055)]; from scipy.interpolate import PchipInterpolator; ZO = PchipInterpolator(*zip(*KZ))
-CH_ = [(0, 13, (-.7, -.7)), (T['h2'], 15, (-.6, -.8)), (T['fin'], 13, (-.7, -.7)), (T['cogne'], 15, (-.6, -.8)), (T['clac'], 5, (0, 1)), (T['prix'], 9, (0, 1)), (T['compris'], 6, (0, 1))] + [(T['pose'] + .05 * i, 3, (rnd.uniform(-1, 1), rnd.uniform(-1, 1))) for i in range(7)]
+CH_ = [(0, 13, (-.7, -.7)), (T['h2'], 15, (-.6, -.8)), (T['fin'], 13, (-.7, -.7)), (T['cogne'], 15, (-.6, -.8)), (T['clac'], 5, (0, 1)), (T['site'], 4, (0, 1)), (T['prix'], 9, (0, 1)), (T['compris'], 6, (0, 1))] + [(T['pose'] + .05 * i, 3, (rnd.uniform(-1, 1), rnd.uniform(-1, 1))) for i in range(7)]
 def cam(t):
     z = float(ZO(born(t, 0, T['fin']))); ex = ey = 0.
     for d, a, v in CH_:

@@ -10,10 +10,10 @@ v['W3'] = T['plein1'] + .22; T['fum'] = q(v['W3'] + .24); T['glisse1'] = q(v['W3
 # 3. la salle de bains : on choisit, le vrai mur se carrèle
 v['W2'] = T['glisse1'] + .10; T['pose'] = q(v['W2'] + V['W2']['geste'] - .22); T['nuit'] = q(v['W2'] + d('W2') + .36)
 # 4. l'électricien : tout s'éteint, on enclenche, la vraie ampoule s'allume
-v['W4'] = T['nuit'] - .14; T['faux'] = q(v['W4'] + .50); T['clac'] = q(v['W4'] + V['W4']['geste']); v['W5'] = max(T['clac'] + .40, v['W4'] + d('W4') + .16); T['prix'] = q(v['W5'] - .05); T['compris'] = q(v['W5'] + V['W5']['second'])
-v['W6'] = v['W5'] + d('W5') + .18; T['toi'] = q(v['W6'] - .03); T['metier'] = q(T['toi'] + .32); T['arza'] = T['toi']; T['cta'] = q(v['W6'] + V['W6']['second'] + .14); g0 = v['W6'] + .10; T['defile'] = [q(g0 + .46 * i) for i in range(3)]
+v['W4'] = T['nuit'] - .14; T['faux'] = q(v['W4'] + .50); T['clac'] = q(v['W4'] + V['W4']['geste']); v['W5'] = max(T['clac'] + .40, v['W4'] + d('W4') + .16); T['site'] = q(v['W5'] - .04); T['prix'] = q(v['W5'] + V['W5']['prix'] - .03); T['compris'] = q(v['W5'] + V['W5']['compris'] - .02)
+v['W6'] = 9.107 + math.ceil((v['W5'] + d('W5') + .16 - 9.107) * 60) / 60; T['toi'] = q(v['W6'] - .03); T['metier'] = q(T['toi'] + .32); T['arza'] = T['toi']; T['cta'] = q(T['metier'] + .30); g0 = v['W6'] + .10; T['defile'] = [q(g0 + .46 * i) for i in range(3)]
 T['cogne'] = q(v['W6'] + d('W6') + .02); T['fin'] = q(T['cogne'] + 1.33); T['plein2'] = q(T['fin'] - .34)
-T['textes'] = [['boxe', T['plein2'], 99], ['boxe', -1, T['plein1']], ['cible', T['plein2'], 99], ['cible', -1, T['plein1']], ['parfum', T['plein1'], T['glisse1'] + .06], ['bains', T['glisse1'] + .10, T['nuit']], ['elec', T['nuit'] + .06, T['prix']], ['prix', T['prix'], T['toi']], ['compris', T['compris'], T['toi']], ['toi', T['toi'], T['plein2']], ['metier', T['metier'], T['plein2']], ['arza', T['arza'], T['plein2']], ['cta', T['cta'], T['plein2']]]
+T['textes'] = [['boxe', T['plein2'], 99], ['boxe', -1, T['plein1']], ['cible', T['plein2'], 99], ['cible', -1, T['plein1']], ['parfum', T['plein1'], T['glisse1'] + .06], ['bains', T['glisse1'] + .10, T['nuit']], ['elec', T['nuit'] + .06, T['site']], ['site', T['site'], T['toi']], ['prix', T['prix'], T['toi']], ['compris', T['compris'], T['toi']], ['toi', T['toi'], T['plein2']], ['metier', T['metier'], T['plein2']], ['arza', T['arza'], T['plein2']], ['cta', T['cta'], T['plein2']]]
 T['voix'] = {k: r(x) for k, x in v.items()}
 # le chemin du doigt sur la fumée (points de l'image, 0 à 1), partagé avec fumee.html
 P = np.array([[.60, .70], [.43, .62], [.37, .49], [.50, .39], [.64, .45], [.65, .60], [.48, .69], [.37, .58], [.50, .47], [.685, .41]]); n = int((T['glisse1'] - .30 - T['fum']) * 60); u = np.linspace(0, 1, n) ** .9 * (len(P) - 1)

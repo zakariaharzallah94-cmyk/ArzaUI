@@ -25,7 +25,7 @@ t = T['faux']; [pose(b('2145', .24, .16, 1.1 + .1 * i, .06), t + .13 * i, .42 - 
 t = T['clac']; pose(site('electricien/son/clac'), t - .01, 1.2, 0, .14); pose(b('1092', .28, .30, .95, .15), t - .02, .8, 0, .14); pose(k('impact-medium-firm', .9), t, .4)
 for i in range(2): pose(b('2145', .24, .28, 1. + .08 * i, .12), t + .03 + .05 * i, .34, .6, .15)
 pose(k('foley-glass-touch', 1.5), t + .06, .22, .6, .15); d = T['plein2'] - t - .2; pose(fondu(np.tile(b('2118', .3, 4., 1., .1, 90, 5200), 3)[:int(d * SR)], .1, .1), t + .15, .065, .5, .04)
-t = T['prix']; t -= .03; pose(fondu(k('impact-heavy-firm', .92)[:int(.22 * SR)], .001, .15), t, .95, 0, .10); pose(site('boxe/son/cloche'), T['compris'] + .32, .34, .1, .16); pose(k('impact-medium-firm', 1.05), T['compris'], .62, -.1, .12)
+pose(k('impact-medium-soft', 1.2), T['site'], .45, -.2, .1); t = T['prix']; t -= .03; pose(fondu(k('impact-heavy-firm', .92)[:int(.22 * SR)], .001, .15), t, .95, 0, .10); pose(site('boxe/son/cloche'), T['compris'] + .32, .34, .1, .16); pose(k('impact-medium-firm', 1.05), T['compris'], .62, -.1, .12)
 # 5. les quatre sites défilent sous le doigt ; le sac revient
 for i, d in enumerate(T['defile']): glisse(d, 1., 1. + .06 * i)
 pose(k('impact-medium-soft', 1.1), T['metier'], .5, -.1, .1); pose(k('foley-wood-touch', 1.1), T['cta'], .40, -.2, .08)
