@@ -209,7 +209,7 @@
 
 ## Nuit du 27/12 (« fais beaucoup de travail… quand je me lève je dois me dire waouh »)
 - **Quatre sites de plus** : `portfolio-sites/electricien/` (Delombre, la page s'allume au disjoncteur), `bains/` (Cressane, carreaux posés en direct), `parfum/` (Sillane, fumée au doigt), `boxe/` (Salle Bastide, vrai sac à frapper).
-  Page privée : https://claude.ai/artifact/5jYHj5WNeHDj5ZdhXbN2h5. Méthode : skill `site-film-3d`, « Cinquième modèle ». Le portfolio à 14 sites est prêt dans le dépôt, mais **le portfolio en ligne est public : demander avant de le modifier**.
+  Page privée : https://claude.ai/artifact/5jYHj5WNeHDj5ZdhXbN2h5. Méthode : skill `site-film-3d`, « Cinquième modèle ». **Portfolio en ligne à 14 sites depuis le 27/12** (accord de l'utilisateur) ; il est public : demander avant chaque nouvelle modification.
 - **« L'essayage »** (`portfolio-sites/essayage/`) : la pub « Tape le nom de ta boîte » jouable. On tape son nom, un marteau cloue les lettres 3D, la vieille planche tombe, son site apparaît (13 métiers, 3 styles). Pièces 3D : `pub-marteau/scene3d/web.py` puis `pieces.py`.
 - **Pub « La seule vitrine éteinte de la rue »** (`pub-vitrine/`) : une image 3D par circuit de lumière, additionnées par `film.py`, donc l'éclairage se règle après coup ; `rendre.sh <dossier> <mp4>`. **Carnet des pubs** : `carnet-pubs/` (`remplir.py`, aperçus dans `v/`), https://claude.ai/artifact/Fzqz9jYFKn8oSTkKQryKwP (privé).
 - **Pub « C'est un site. Cogne. »** (`pub-toucher/`, définitive envoyée le 27/12, à poster le 02/01) : un téléphone posé devant un vrai mur ; le sac de boxe, la fumée, les carreaux et la lumière des quatre sites en sortent. Même méthode que `pub-vitrine/` : skill `pub-produit`.
