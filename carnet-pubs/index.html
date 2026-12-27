@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnet des pubs ARZA</title>
+<meta name="claude:search" content="Calendrier de publication des vidéos TikTok ARZA Studio, présenté comme une éphéméride à feuilles. Pour chaque pub : la date, l'heure, un aperçu, la légende et le commentaire à copier d'un bouton, et une case « postée » avec tampon. Planning éditorial, calendrier de contenu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--fond:light-dark(#ffd61f,#1c1a15);--encre:light-dark(#101010,#f7f1df);--papier:light-dark(#fff,#f7f1df);--noir:#101010;--rouge:#cf2318;--pli:light-dark(#0002,#fff3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main,header{width:min(1180px,100% - 36px);margin:auto}
+header{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:end;justify-content:space-between;padding:34px 0 26px}
+h1{font:400 clamp(38px,6.4vw,52px)/1.02 'Abril Fatface',Georgia,serif;margin:0;letter-spacing:-.01em}
+header p{margin:0;font-weight:600;max-width:34em;text-wrap:pretty}
+h2{font:400 30px/1.08 'Abril Fatface',Georgia,serif;margin:0;text-wrap:balance}
+.jour{display:grid;grid-template-columns:236px 236px minmax(0,1fr);gap:0 34px;padding:34px 0 44px;border-top:2px solid var(--encre);align-items:start}
+.feuille{position:relative;color:var(--noir);background:var(--papier);text-align:center;padding:34px 12px 18px;border-radius:3px 3px 10px 10px;box-shadow:0 1px 0 #0002,0 6px 0 -3px var(--papier),0 7px 0 -3px #0003,0 12px 0 -6px var(--papier),0 13px 0 -6px #0003,0 26px 30px -16px #0007}
+.feuille::before{content:"";position:absolute;inset:0 0 auto;height:18px;background:var(--rouge);border-radius:3px 3px 0 0;box-shadow:inset 0 -3px 0 #0003}
+.feuille::after{content:"";position:absolute;left:10px;right:10px;top:23px;border-top:2px dotted #0004}
+.feuille b{display:block;font:400 156px/.86 'Abril Fatface',Georgia,serif;margin:14px 0 12px;font-variant-numeric:lining-nums}
+.dim b,.dim i{color:var(--rouge)}
+.feuille i{font-style:normal;font-weight:800;font-size:19px;display:block}.feuille span{display:block;font-weight:600}
+.feuille em{font-style:normal;font-weight:800;display:inline-block;margin-top:10px;padding:5px 14px;background:var(--noir);color:#fff;border-radius:99px;font-size:17px}
+.tampon{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-13deg) scale(1.7);opacity:0;border:5px solid var(--rouge);color:var(--rouge);border-radius:10px;padding:2px 16px;font-weight:800;font-size:34px;background:#fffc;transition:transform .22s cubic-bezier(.3,1.5,.5,1),opacity .1s;pointer-events:none}
+.ok .tampon{opacity:1;transform:translate(-50%,-50%) rotate(-13deg)}.ok .feuille b{opacity:.35}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:cover;box-shadow:0 22px 34px -20px #000a}
+.txt>p{margin:8px 0 18px;max-width:46em;text-wrap:pretty}
+.bloc{background:var(--papier);color:var(--noir);border-radius:12px;padding:14px 16px 16px;margin:0 0 12px}
+.bloc h3{margin:0 0 4px;font-size:15px;font-weight:800}.bloc p{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+button{font:700 16px/1 Figtree,system-ui,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--noir);color:#fff;cursor:pointer;transition:transform .12s,background-color .12s}
+button:active{transform:scale(.96)}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.bloc button{margin-top:12px}.bloc button.fait{background:#0a7a3d}
+.poste{background:none;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+.regles{background:var(--noir);color:#fff}.large{width:min(1180px,100% - 36px);margin:auto;padding:46px 0 52px}
+.regles ol{list-style:none;counter-reset:n;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.regles li{counter-increment:n;border-top:2px solid #fff;padding-top:12px}.regles li::before{content:counter(n);font:400 40px/1 'Abril Fatface',serif;color:#ffd61f;display:block;margin-bottom:8px}
+.regles li b{display:block;margin-bottom:2px}
+.chiffres{background:var(--rouge);color:#fff}.chiffres p{max-width:44em;margin:10px 0 24px}
+.barre{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 20px;align-items:center;margin-top:14px}
+.barre div{height:34px;background:#0003;border-radius:6px;display:flex;align-items:center}.barre div i{display:block;height:100%;background:#ffd61f;border-radius:6px 0 0 6px;flex:none}
+.barre div span{padding-left:12px;font-weight:700;white-space:nowrap}
+.reserve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:22px}.reserve article{border-top:2px solid var(--encre);padding:14px 0 20px;display:flex;flex-direction:column;align-items:start}
+.reserve h3{margin:0 0 4px;font-size:19px;font-weight:800}.reserve p{margin:0 0 14px}.reserve button{margin-top:auto}
+@media(max-width:900px){.jour{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px;padding:26px 0 36px}.txt{grid-column:1/-1}.feuille b{font-size:clamp(92px,30vw,150px)}.regles ol{grid-template-columns:1fr 1fr}.reserve{grid-template-columns:1fr}.tampon{font-size:26px}}
+@media(max-width:560px){.regles ol{grid-template-columns:1fr;gap:16px}.regles li{display:grid;grid-template-columns:44px 1fr;column-gap:8px}.regles li::before{grid-row:1/3}.barre{grid-template-columns:1fr}.feuille i{font-size:17px}.feuille em{padding:5px 11px}video{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><h1>Carnet des pubs</h1><p id="suite"></p></header>
+<main id="jours"></main>
+<section class="regles"><div class="large"><h2>Avant d'appuyer sur Publier</h2><ol>
+<li><b>Pas de musique</b>La voix et les vrais bruits font le travail.</li>
+<li><b>La bonne couverture</b>L'image envoyée avec la vidéo, pas une image au hasard.</li>
+<li><b>Haute qualité</b>Dans « Plus d'options », active l'envoi en haute qualité.</li>
+<li><b>Contenu généré par IA</b>Active-le : la voix est artificielle.</li>
+<li><b>Réponds vite</b>Surtout aux premiers commentaires qui donnent leur métier.</li></ol></div></section>
+<section class="chiffres"><div class="large"><h2>Les gens partent avant la 3ᵉ seconde</h2><p>C'est ce que disent tes trois premières vidéos. Les nouvelles commencent donc par une voix et un geste dès la première image, et durent moins de 15 secondes.</p><div id="barres"></div></div></section>
+<section class="large"><h2>En réserve</h2><div class="reserve" id="reserve"></div></section>
+<script>{
+const J=/*JOURS*/[]/*FIN*/;
+const B=[['Ton site fait ça ? (Flonflon)',2,15,'≈ 2 s sur 15'],['Le message effacé',2.7,40,'2,7 s sur 40'],['Ta cliente quitte ton site',2.5,15,'2,5 s sur 15']];
+const R=/*RESERVE*/[]/*FIN*/;
+const $=q=>document.querySelector(q),lu=k=>{try{return localStorage.getItem(k)}catch{return null}},ecrit=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}};
+const nom=new Intl.DateTimeFormat('fr-FR',{weekday:'long'}),mois=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'});
+const bloc=(t,x,b)=>`<div class="bloc"><h3>${t}</h3><p>${x}</p><button type="button" data-c>${b}</button></div>`;
+$('#jours').innerHTML=J.map(j=>{const d=new Date(j.d+'T12:00');return `<article class="jour${d.getDay()?'':' dim'}" id="${j.id}"><div class="feuille"><i>${nom.format(d)}</i><b>${d.getDate()}</b><span>${mois.format(d)}</span><em>${j.h}</em><div class="tampon" aria-hidden="true">Postée</div></div><video controls playsinline preload="none" poster="v/${j.id}.jpg" src="v/${j.id}.mp4"></video><div class="txt"><h2>${j.t}</h2><p>${j.p}</p>${bloc('Légende et hashtags',j.l+'\n\n'+j.k,'Copier la légende')}${bloc('Commentaire à épingler',j.c,'Copier le commentaire')}<button type="button" class="poste" id="b-${j.id}"></button></div></article>`}).join('');
+$('#barres').innerHTML=B.map(b=>`<div class="barre"><b>${b[0]}</b><div><i style="width:${b[1]/b[2]*100}%"></i><span>${b[3]}</span></div></div>`).join('');
+$('#reserve').innerHTML=R.map(r=>`<article><h3>${r.t}</h3><p>${r.p}</p>${r.l?`<p hidden>${r.l}</p><button type="button" data-c>Copier la légende</button>`:''}</article>`).join('');
+const maj=()=>{let s=null;J.forEach(j=>{const o=lu('pub-'+j.id);$('#'+j.id).classList.toggle('ok',!!o);$('#b-'+j.id).textContent=o?'Pas encore postée, finalement':'Je l\u2019ai postée';if(!o&&!s)s=j});
+$('#suite').textContent=s?`Prochaine : « ${s.t} », ${new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(s.d+'T12:00'))} à ${s.h}. Les vidéos sont dans notre conversation.`:'Tout est posté. Envoie-moi les statistiques, on prépare la suite.'};maj();
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined){const p=b.previousElementSibling,a=b.textContent;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copié';b.classList.add('fait');setTimeout(()=>{b.textContent=a;b.classList.remove('fait')},1600)}catch{const g=getSelection(),r=document.createRange();p.hidden=false;r.selectNodeContents(p);g.removeAllRanges();g.addRange(r);b.textContent='Texte sélectionné, copie-le'}}
+else if(b.classList.contains('poste')){const k='pub-'+b.id.slice(2);ecrit(k,lu(k)?'':'1');maj()}});
+}</script></body></html>

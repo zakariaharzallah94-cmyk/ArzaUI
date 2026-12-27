@@ -127,3 +127,16 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - **Téléphone tenu en largeur (25/12, 3e passage du relecteur)** : 844×390, 667×375, 932×430. Bloc `<style id="paysage">` par site (`max-height:500px` et `min-aspect-ratio:5/4`) : barre du bas masquée, chapitres collés en bas, texte à gauche en 45 % de large, aucun `min-height` en pixels.
 - **Vignettes du portfolio** : jamais de texte filmé dedans (nom en double, bouts de phrase) ; `tools/cartes-direct.cjs`, `tools/carte-lagrive.cjs`.
 - **Premier écran d'un film** : `data-debl="12"` fait commencer le film plus loin sur ordinateur quand sa première image est floue (remplacer aussi `l-0.webp`).
+
+## Cinquième modèle : quatre sites où l'image se calcule en direct (nuit du 27/12) — `portfolio-sites/{electricien,bains,parfum,boxe}/`
+Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transforme lui-même. Plus léger qu'un film (0,5 à 2 Mo), fluide au doigt, et chaque site a sa propre première action.
+- **Lumières additionnées (électricien « Delombre »)** : un rendu Blender par circuit de lampes (`circuits.py` : EXR → webp 8 bits, racine 2,4), la page les additionne avec niveau, teinte et raté d'allumage. Passe sombre
+  (lune) : plafond `M` 0,2 + tramage, sinon des carrés apparaissent. `profondeur.webp` (passe `--prof 1`) = parallaxe au doigt. Le titre change avec la lumière (« Il fait noir chez vous ? » → « Là, on y voit clair. »).
+- **Carrelage posé en direct (salles de bains « Cressane »)** : par lumière, trois passes (carreaux noirs mats, blancs mats, noirs brillants) → image = b + couleur·e + brillance ; la position au mur se retrouve par le rayon de caméra (`camera.json`).
+  Formats, couleurs, joints et poses sont du GLSL (`carreaux.js`) ; un mot tapé s'écrit en carreaux, sur deux rangs s'il est long. Combler la passe brillante derrière les objets (`comble`), sinon reflets fantômes.
+- **Fumée (parfumeur « Sillane »)** : simulation de fluide WebGL2 en encre soustractive, le nom du parfum naît dans la fumée ; garder un cœur de lettres net par-dessus, sinon le nom ne se lit pas. Tourbillons trop forts = mousse verte.
+- **Objet qu'on frappe (boxe « Salle Bastide »)** : three.js, physique à pas fixe (1/120 s), peau du sac déformée par le coup, lettres du titre poussées par le sac. Sur téléphone, réserver une colonne au sac et limiter son balancement.
+- Commun : `commun/page.js` (menu, dates ouvrées, bruitages, formulaire de démonstration), contrôle `tools/nuit.cjs <site> <dossier> <LxH> '[["nom","script",ms]]'`.
+- **Défauts trouvés par le relecteur, à vérifier d'office** : en-tête transparent illisible quand on remonte (lui donner un fond dès qu'on quitte le haut) ; total qui ne tombe pas juste avec les lignes affichées ; mot rogné sur 390 px ;
+  réglage oui/non = deux boutons, jamais un curseur ; libellé différent pour la même chose à deux endroits ; bande noire = élément opaque pleine largeur sur un canevas collé (fond `…fe`).
+- Vu dans les vidéos et études de cas regardées cette nuit : une idée visuelle par site et tout le reste au service de cette idée ; mouvement dans le canevas, texte en HTML ; une seule valeur 0→1 pour tout le jour/nuit ; qualité réglée par paliers et densité de pixels plafonnée.

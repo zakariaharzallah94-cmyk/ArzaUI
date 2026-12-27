@@ -37,10 +37,13 @@ boite('soub', (W1 - W0, .12, .46), peint, .008, 2, ((W0 + W1) / 2, .0, .23)); bo
 boite('poteau', (.09, .14, 2.48), peint, .010, 3, (.56, -.02, 1.24)); cadre(D0, D1, .02, 2.05, .10, .03, .05); cadre(D0, D1, 2.07, 2.47, .05, .03); boite('soubP', (D1 - D0 - .18, .04, .62), peint, .008, 2, ((D0 + D1) / 2, .03, .42)); boite('soubP2', (D1 - D0 - .30, .02, .44), peint, .008, 2, ((D0 + D1) / 2, .005, .42))
 for z0, z1 in ((.74, 1.95), (2.12, 2.42)): boite('gl2', (D1 - D0 - .18, .008, z1 - z0), vitre, 0, pos=((D0 + D1) / 2, .03, (z0 + z1) / 2)).visible_shadow = False
 tuyau([(D0 + .05, -.03, .98), (D0 + .05, -.075, 1.0), (D0 + .05, -.08, 1.12), (D0 + .05, -.075, 1.24), (D0 + .05, -.03, 1.26)], .011, laiton); boite('seuil', (.9, .34, .05), pierre, .01, 2, ((D0 + D1) / 2, -.12, .015)); cyl('cloche', .035, .05, laiton, 40, .012, (D0 + .16, .16, 1.93))
-# étage : fenêtre et volets
+# étage : fenêtre et volets, montés de 1,35 m pour laisser un mur nu au texte du film
+AV = set(bpy.data.objects)
 for x in (-.98, .98): boite('vol', (.46, .05, 1.62), volet, .006, 2, (x, -.035, 4.62)); [boite('lame', (.36, .012, .034), volet, .003, 1, (x, -.062, 3.92 + .062 * i)) for i in range(24)]
 boite('encadre', (1.52, .10, .10), pierre, .010, 2, (0, -.02, 3.80)); boite('linteau', (1.52, .06, .16), pierre, .010, 2, (0, -.01, 5.50)); boite('trou', (1.30, .02, 1.60), mat('noirF', (.004, .005, .008), .05), 0, pos=(0, -.004, 4.63)); cadre(-.66, .66, 3.84, 5.43, .05, -.012, .03, pierre); boite('croisee', (.05, .035, 1.6), pierre, .004, 2, (0, -.016, 4.63)); boite('croisee', (1.3, .03, .035), pierre, .004, 2, (0, -.016, 4.98))
-o = tuyau([(1.77, -.06, 7.2), (1.77, -.06, 3.0), (1.77, -.06, .1)], .045, mat('zinc2', (.2, .21, .22), .4, Metallic=1.)); charge('planter_box_01', (0, -.10, 3.86), 0, .62)
+for o in set(bpy.data.objects) - AV:
+    if not o.parent: o.location.z += 1.35
+o = tuyau([(1.77, -.06, 7.2), (1.77, -.06, 3.0), (1.77, -.06, .1)], .045, mat('zinc2', (.2, .21, .22), .4, Metallic=1.)); charge('planter_box_01', (0, -.10, 5.21), 0, .62)
 # ---------- enseigne : lettres en relief, trois lampes col de cygne ----------
 MOT = K.get('mot', 'TA BOÎTE'); po = bpy.data.fonts.load(ICI + '/Rammetto.ttf'); cu = bpy.data.curves.new('mot', 'FONT'); cu.font = po; cu.body = MOT; cu.align_x = 'CENTER'; cu.align_y = 'BOTTOM_BASELINE'; cu.extrude = .016; cu.bevel_depth = .004; cu.bevel_resolution = 2; cu.size = float(K.get('taille', .60)); lo = bpy.data.objects.new('mot', cu); sc.collection.objects.link(lo); lo.data.materials.append(creme); lo.rotation_euler = (PI / 2, 0, 0); lo.location = (0, -.160, 2.555); bpy.context.view_layer.update(); lw = lo.dimensions.x; print('MOT', MOT, round(lw, 2), flush=True)
 if lw > 2.72: lo.scale = (2.72 / lw,) * 3
@@ -64,13 +67,13 @@ for i, (f, x, w, h) in enumerate(PH3):
     lampe('vitrine', (x, .16, 2.36), 40, .02, (x, y, z), 54, .5, (1, .84, .64)); cyl('spotv', .034, .07, noir, 32, .004, (x, .16, 2.42)); sphere('spv', .02, luit('vitrine', 60, (1, .86, .68)), 16, (x, .155, 2.375))
 charge('ceramic_vase_04', (-.70, .20, .54), .3, .52); charge('brass_vase_03', (-.08, .20, .54), .8, .5)
 # ---------- ardoise sur le trottoir, banc et plante ----------
-charge('standing_chalkboard_01', (-1.62, -1.55, -.12), float(K.get('tourne', .20)), float(K.get('ard', .84)))
-charge('potted_plant_02', (1.52, -.36, -.01), 1.2, .72); lampe('ardoise', (-1.9, -3.0, 3.1), 260, .05, (-1.62, -1.55, .5), 26, .55, (1, .85, .66))
+charge('standing_chalkboard_01', (-1.27, -1.55, -.12), float(K.get('tourne', .20)), float(K.get('ard', .84)))
+charge('potted_plant_02', (1.52, -.36, -.01), 1.2, .72); lampe('ardoise', (-1.55, -3.0, 3.1), 260, .05, (-1.27, -1.55, .5), 26, .55, (1, .85, .66))
 # ---------- néon sur la porte : combiné de téléphone ----------
-NE = luit('neon', 16, (1, .16, .10)); xn, zn = 1.0, 1.42; TT = np.linspace(0, 1, 40)
+NE = luit('neon', 5.5, (1, .055, .035)); xn, zn = 1.0, 1.42; TT = np.linspace(0, 1, 40)
 def arcn(P, m=NE, r_=.0085): return tuyau([(xn + x, -.012, zn + z) for x, z in P], r_, m, 12, 90)
 arcn([(-.19, .16), (-.235, .10), (-.215, .0), (-.13, -.13), (.0, -.22), (.10, -.235), (.165, -.19), (.17, -.165), (.10, -.105), (.065, -.105), (.03, -.13), (-.06, -.065), (-.125, .025), (-.10, .06), (-.105, .10), (-.165, .165), (-.19, .16)]); arcn([(-.02, .06), (.03, .045), (.06, .0)]); arcn([(.0, .14), (.09, .11), (.14, .02)]); arcn([(.02, .22), (.16, .17), (.22, .04)])
-allume('neon', aire((xn, -.10, zn), (xn, -2, zn - .3), .4, .4, 9, (1, .20, .12), brille=False)); allume('neon', aire((xn, .10, zn), (xn, 2, zn), .4, .4, 5, (1, .20, .12), brille=False))
+allume('neon', aire((xn, -.10, zn), (xn, -2, zn - .3), .4, .4, 9, (1, .10, .06), brille=False)); allume('neon', aire((xn, .10, zn), (xn, 2, zn), .4, .4, 5, (1, .10, .06), brille=False))
 # ---------- les voisins, toujours allumés ----------
 for s_, teint, fond_, coul in ((-1, (.42, .055, .035), (.95, .62, .34), (1, .72, .42)), (1, (.52, .30, .06), (.92, .74, .52), (1, .80, .56))):
     pv = mat('voisin' + str(s_), teint, .34, Coat_Weight=.3); xa, xb = 1.90, 5.0; X = lambda a: s_ * a
