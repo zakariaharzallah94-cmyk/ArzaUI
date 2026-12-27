@@ -7,7 +7,7 @@ m, _ = sf.read('public/son.wav'); j = round(I0 * SR); m = m[:N - j]
 # l'ouverture : la caméra coulisse et se verrouille en face
 pose(fondu(k('mechanical-slider-heavy', .8)[:int(1.4 * SR)], .03, .3), .02, .42, .2, .08); pose(k('mechanical-latch-heavy', .9), I0 - .06, .55, .1, .1)
 z = I0 + P['h'][-1]; pose(k('mechanical-switch-heavy', .85), z + .03, .8, .3, .1); pose(k('impact-deep-firm', .9), z, .7, 0, .1)   # la maquette devient réelle
-for a, b_ in ((309, 364), (621, 674)):   # la bande « rayon X » : un vrai volet mécanique
+for a, b_ in ((309, 364), (621, 661)):   # la bande « rayon X » : un vrai volet mécanique
     t = I0 + a / 60; d = (b_ - a) / 60; pose(k('mechanical-switch-light', 1.1), t, .5, -.3, .06); pose(fondu(k('digital-scan-subtle', .8)[:int(d * SR)], .06, .15), t + .02, .26, 0, .05)
 z = I0 + P['fin']; pose(fondu(k('mechanical-slider-heavy', 1.1)[:int(RET * SR)], .02, .05), z - .02, .40, -.2, .06); pose(fondu(k('keyboard-typing-quick-short', 1.1)[:int(RET * SR)], .005, .04), z, .5, -.1, .05)
 v, vsr = sf.read('/home/user/voix/cache/arza-marteau/B0-7.wav'); v = np.pad(v, (int(.14 * SR), 0)); v = np.pad(v, (0, max(0, N - len(v))))[:N]; mt0 = pyln.Meter(SR); v *= 10 ** ((-14.5 - mt0.integrated_loudness(v[:int(1.6 * SR)])) / 20)

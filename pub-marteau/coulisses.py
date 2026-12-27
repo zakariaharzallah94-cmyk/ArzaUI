@@ -1,13 +1,13 @@
 """Version « coulisses » (60 i/s) : la caméra tourne autour du décor en maquette, le dernier coup de marteau le rend réel, deux bandes « rayon X » montrent la maquette sous l'image,
 puis tout redevient maquette et la caméra repart de côté (boucle).
-python3 coulisses.py <images réelles> <images maquette> <dossier> [images a:b]   puis FIN=<durée> SON=public/son-coulisses.wav ./montage.sh <dossier> <mp4>"""
+python3 coulisses.py <images réelles> <images maquette> <dossier> [images a:b]   puis IMAGES=<nombre> SON=public/son-coulisses.wav ./montage.sh <dossier> <mp4>"""
 import json, os, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R, M, O = sys.argv[1:4]; os.makedirs(O, exist_ok=True); T = json.load(open('src/temps.json')); IPS = 60; N0 = round(T['fin'] * IPS); INTRO, RETOUR = 96, 26; N = INTRO + N0 + RETOUR; W, H = 1080, 1920
 if len(sys.argv) < 5: print(N, N / IPS); sys.exit()
 A, B = [int(x) for x in sys.argv[4].split(':')]
-POL = '/home/user/pub3d/marteau/polices/ba800.ttf'; T1, T2, DUR = T['h'][-1], T['boum'], .30; SCANS = ((309, 364), (621, 674)); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); ORG = np.float32([36, 120, 255])
+POL = '/home/user/pub3d/marteau/polices/ba800.ttf'; T1, T2, DUR = T['h'][-1], T['boum'], .30; SCANS = ((309, 364), (621, 661)); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); ORG = np.float32([36, 120, 255])
 def lis(d, i):
     a = cv2.imread(f'{d}/{i:04d}.webp'); return (cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4) if a.shape[0] != H else a).astype(np.float32)
 maq = lambda i: lis(M, i + 1000 if i < 0 else i)
