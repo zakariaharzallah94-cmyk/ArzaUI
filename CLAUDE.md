@@ -185,6 +185,8 @@
 - https://claude.ai/artifact/AazSebqz4gfKqAJDG4jZjo (privé). Une silhouette au centre d'un tourbillon bleu et blanc, on plonge dedans pour entrer dans le site. Méthode : skill `site-film-3d`, troisième modèle.
 - Version 2 (24/12, retour « 8/10 ») : écriture plus directe (Schibsted Grotesk), les 6 métiers ne bloquent plus le défilement, petites touches façon Dribbble.
 - Relecteur (24/12) : 5/10, 7/10 puis 8/10 ; ses dernières remarques corrigées après la 3e note, sans nouvelle note.
+- Version 3 (27/12, « avec la même animation », « accentue la philosophie ») : la page s'ouvre en plan d'architecte, la place est vide en pointillés, la ligne de lumière monte et la personne est là ; on choisit le métier qui manque.
+  Le lien d'origine est **public** depuis le 27/12 : la nouvelle version est sur un lien à part, ne remplacer la page publique qu'avec son accord.
 - **Provisoire** : le nom « Renfort » et l'e-mail (vide) sont en haut de `page.js` ; pôles marketing, finance et opérations proposés par Claude (son texte ne cite que sales, juridique, stratégie). Ni faux avis, ni faux logos clients, ni chiffres.
 
 ## Pub « 786 », fast-food façon « bonne adresse » TikTok (24/12) — `pub-786/`

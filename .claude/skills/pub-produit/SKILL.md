@@ -155,3 +155,7 @@ Exemple complet : `references/organiseur-auto.md`.
 - Caméra lente (`ZO` dans `pub-ardoise/film.py`) : une petite avance entre les gestes et 1 % de zoom sec sur chaque mot écrit ; sans ça, les moments posés paraissent figés.
 - Changer une phrase au milieu : décaler tout le reste d'un **nombre entier d'images**, puis renuméroter les images déjà captées au lieu de les refaire.
 - Avant de monter : lire **chaque** image (`lum3.py` dans le même esprit) ; un rendu coupé laisse des fichiers vides de 0 octet que la reprise saute.
+
+## Version « coulisses » (27/12) — `pub-marteau/coulisses.py`
+- Première image : le réel **et** la maquette ensemble, coupés par une ligne. La maquette seule d'abord = 5/10 en hook ; plaques sombres derrière le titre et effet posé sur le prix ou l'appel final = refusés.
+- Temps figé (la caméra tourne autour du marteau arrêté) en plein milieu, puis un seul passage de la ligne qui rend tout réel. Rien par-dessus la fin.

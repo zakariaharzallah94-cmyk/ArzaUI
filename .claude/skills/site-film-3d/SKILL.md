@@ -103,6 +103,15 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - **Paysage qui ne fait pas jouet (3e avis, 8/10)** : `tools/films/paysage.py` (arbres en milliers de vraies feuilles, haie, lavande, herbe en brins, le tout instancié). Boules de feuillage bien imbriquées, sinon une cime flotte.
   En-tête de couleur pleine plutôt que voile ou brume sur l'image ; `scroll-padding-top:0` si l'en-tête se cache, pour que le menu tombe pile sur la section. Image refaite : remettre aussi les vraies images intermédiaires, sinon les ardoises ondulent.
 
+## « Du plan au réel » (27/12, Renfort version 3) — la même scène dessinée, puis vraie
+- L'animation doit raconter le métier : place vide en pointillés → la ligne passe → quelqu'un est là. La deuxième phrase du titre n'apparaît que lorsque la ligne la touche.
+- WebGL : deux dessins de la même caméra séparés par `gl.scissor` (réel sous la ligne, plan au-dessus), aucun calcul en double hors de la ligne ; `Tourbillon.L` de -0,04 à 1,1, `Tourbillon.vers(valeur, ms, courbe, fin)`.
+  Contour vide : silhouette d'abord dans le stencil (hachures), puis la même gonflée de 2 px le long des normales, en tirets. Lignes nettes au sol : `fwidth` (OES_standard_derivatives), effacées quand elles se serrent.
+- Remettre l'alpha de la toile à 1 dans la zone du plan (`clearColor` avec alpha), sinon le fond CSS s'ajoute et le bleu devient électrique.
+- Même effet en HTML : un clone « plan » posé dessus, découpé par une variable `@property --y` partagée avec la ligne ; deux transitions séparées se décalent de 10 px.
+- La ligne ralentit sur la personne (`u + .115·sin(2πu)`), se termine en 0,3 s dès qu'on défile, et ne se rejoue seule que deux fois.
+- Contrôle sans carte graphique : poser `T.L` à la main et photographier, puis un déroulé réel (clic, défilement en plein milieu, arrivée sur une ancre, animations réduites).
+
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
 - Tailles : 320×568, 360×640, 375×553, 390×844, 667×375, 768×1024, 1024×768, 1280×561, 1280×640, 1440×900. Mesurer les chevauchements (titre, boutons, étiquettes, en-tête), ne pas se fier à l'œil.
 - Formulaire ou schéma : tout cocher, puis vérifier de 320 à 1440 px, surtout entre 1021 et 1279 (`minmax(0,1fr)`, jamais `1fr` seul).
