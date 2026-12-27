@@ -149,4 +149,9 @@ Exemple complet : `references/organiseur-auto.md`.
 - Après la dernière phrase : 1,3 s au plus. Un geste revient (le gant), jamais une image qui attend. Noir complet : 1 s au plus.
 - Fumée ou poudre sur un mur : volume coloré qui prend la lumière de la pièce, pas une multiplication (tache sombre). Ombre d'un objet haut : la diluer avec la hauteur, sinon on voit une tache sans objet.
 - Flou par sous-images captées : combler entre deux sous-images par petites translations / échelles (`comble`, `lisse` dans `pub-toucher/film.py`) au lieu d'en capter trois fois plus.
+- **Derniers passages (« Cogne » 8 / 7,1, « L'ardoise » 8,6 / 7,2) : ce que l'agent TikTok demande à chaque fois.** Le prix écrit dès la première seconde ; dire l'objet avec le prix (« Ton site ? Mille euros »), jamais le chiffre seul ;
+  la question de fin nomme d'abord le métier visé (« Couvreur ? Maçon ? Peintre ? »), jamais « t'es pas couvreur ? » ; « ARZA Studio » visible avant la fin ; titres dans le carré 3:4 du profil (y 240 à 1680).
+- Un nettoyage d'image (gouttes, bruit) ne doit jamais passer sur du texte : masquer la zone des titres d'abord, puis regarder la page à taille réelle.
+- Caméra lente (`ZO` dans `pub-ardoise/film.py`) : une petite avance entre les gestes et 1 % de zoom sec sur chaque mot écrit ; sans ça, les moments posés paraissent figés.
+- Changer une phrase au milieu : décaler tout le reste d'un **nombre entier d'images**, puis renuméroter les images déjà captées au lieu de les refaire.
 - Avant de monter : lire **chaque** image (`lum3.py` dans le même esprit) ; un rendu coupé laisse des fichiers vides de 0 octet que la reprise saute.
