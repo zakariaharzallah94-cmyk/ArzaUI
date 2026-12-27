@@ -8,10 +8,10 @@ DISJ = (.30, 2.43, 4.05, 9.39, 13.81)
 def clac(t, i=0, g=1., pan=0.): pose(b('1092', DISJ[i % 5] - .02, .30, .92 + .04 * (i % 3), .15), t - .02, .95 * g, pan, .14); pose(k('mechanical-switch-heavy', .95 + .05 * i), t, .55 * g, pan, .08); pose(k('impact-medium-firm', .9), t, .34 * g, pan, .1)
 def pas(t, i, g, pan, femme=False):
     if 0 <= t < T['fin'] - .1: pose(b('0166', (.43, 1.02, 1.59, 2.21, 2.85)[i % 5] - .01, .22, 1. + .03 * (i % 3), .1) if femme else b('0514', (.43, 1.13, 2.53, 3.24, 4.66)[i % 5] - .01, .26, .92 + .04 * (i % 3), .1), t, g, pan, .14)
-# les passants : un pas à chaque pose du talon (images 5 et 17 du cycle de 24)
+# les passants : un pas à chaque pose du talon (images 5 et 17 du cycle de 24 pour lui, 6,5 et 18,5 pour elle)
 for l, a, z, x0, v, prof, sens, arr in T['passants']:
     for n in range(14):
-        t = a + (5 + 12 * n) / 24 * T['pas'][l] / v
+        t = a + ((6.5 if l else 5) + 12 * n) / 24 * T['pas'][l] / v
         if t > z or (arr and t > a + arr + .15): break
         x = x0 - v * (t - a)
         if abs(x) < 2.3: pas(t, n, (.60 if l == 0 else .55) * (1 - .22 * abs(x)), float(np.clip(x / 2, -.7, .7)), l == 1)

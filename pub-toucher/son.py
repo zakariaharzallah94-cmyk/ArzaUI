@@ -7,9 +7,9 @@ tete = re.sub(r"C = open.*?\nT = .*?\n", '', tete, flags=re.S).replace("float(re
 def site(p, v=1.): x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f'../portfolio-sites/{p}.mp3', '-af', f'asetrate=48000*{v},aresample=48000' if v != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', '48000', '-']), np.float32).copy(); return egal(x)
 rn = np.random.default_rng(4); coupe_ = lambda x, d: fondu(x[:int(d * SR)], .001, min(.08, d / 3)); W = lambda t: t if t >= 0 else t + T['fin']
 # 1. le sac : gant sur le cuir, chaîne qui tinte, sac qui revient
-def coup(t, g=1.):
-    pose(site('boxe/son/coup', .94), t, 1.5 * g, .05, .10); pose(k('impact-heavy-firm', .9), t, .95 * g, .05, .08); pose(k('impact-deep-soft', .8), t, .8 * g); pose(k('foley-fabric-touch', .8), t - .01, .4 * g, .1, .05); pose(site('boxe/son/chaine', 1.), t + .05, .50 * g, 0, .12)
-coup(0.); coup(T['h2'], 1.12); pose(site('boxe/son/chaine', .86), T['h2'] + .55, .34, .1, .14); pose(site('boxe/son/chaine', .8), T['charge'] - .02, .6, .1, .12)
+def coup(t, g=1., n=1.):   # n : longueur gardée, pour laisser la place à la voix
+    c = (lambda x: x) if n == 1 else (lambda x: fondu(x[:int(n * SR)], .001, n * .6)); pose(c(site('boxe/son/coup', .94)), t, 1.5 * g, .05, .10 * n); pose(c(k('impact-heavy-firm', .9)), t, .95 * g, .05, .08 * n); pose(c(k('impact-deep-soft', .8)), t, .8 * g * n); pose(k('foley-fabric-touch', .8), t - .01, .4 * g, .1, .05); pose(site('boxe/son/chaine', 1.), t + (.05 if n == 1 else .62), .50 * g * n, 0, .12)
+coup(0., 1., .20); coup(T['h2'], 1.12); pose(site('boxe/son/chaine', .86), T['h2'] + .55, .34, .1, .14); pose(site('boxe/son/chaine', .8), T['charge'] - .02, .6, .1, .12)
 t = T['plein1']; pose(k('impact-deep-firm', .85), t - .06, 1.1, 0, .10); pose(k('foley-fabric-slide', .7), t - .16, .7, 0, .06); pose(site('boxe/son/coup', .72), t - .05, .9, 0, .12)
 # 2. la fumée : le doigt sur le verre, un frottement très doux tant qu'il tourne
 t = T['fum']; pose(k('click-tap-soft', .85), t - .01, .75, .1, .04); pose(k('foley-glass-touch', 1.3), t, .26, .1, .12); n = max(1, round((len(T['chemin']) / 60) / .36))
@@ -24,7 +24,7 @@ t = T['nuit']; pose(b('3061', .06, .30, .8, .15), t, .85, 0, .2); pose(k('digita
 t = T['clac']; pose(site('electricien/son/clac'), t - .01, 1.2, 0, .14); pose(b('1092', .28, .30, .95, .15), t - .02, .8, 0, .14); pose(k('impact-medium-firm', .9), t, .4)
 for i in range(2): pose(b('2145', .24, .28, 1. + .08 * i, .12), t + .03 + .05 * i, .34, .6, .15)
 pose(k('foley-glass-touch', 1.5), t + .06, .22, .6, .15); d = T['plein2'] - t - .2; pose(fondu(np.tile(b('2118', .3, 4., 1., .1, 90, 5200), 3)[:int(d * SR)], .1, .1), t + .15, .065, .5, .04)
-t = T['prix']; pose(k('impact-heavy-firm', .92), t, 1.0, 0, .22); pose(k('impact-deep-soft', .85), t, .9); pose(site('boxe/son/cloche'), t + .01, .50, .1, .16); pose(k('impact-medium-firm', 1.05), T['compris'], .62, -.1, .12)
+t = T['prix']; t -= .03; pose(fondu(k('impact-heavy-firm', .92)[:int(.22 * SR)], .001, .15), t, .95, 0, .10); pose(site('boxe/son/cloche'), T['compris'] + .32, .34, .1, .16); pose(k('impact-medium-firm', 1.05), T['compris'], .62, -.1, .12)
 # 5. les quatre sites défilent sous le doigt ; le sac revient
 for i, d in enumerate(T['defile']): glisse(d, 1., 1. + .06 * i)
 pose(k('impact-medium-soft', 1.1), T['metier'], .5, -.1, .1); pose(k('foley-wood-touch', 1.1), T['arza'], .34, .4, .08)

@@ -7,7 +7,7 @@ Y, M = {}, {}
 for n, (b, g, v, ec) in PR.items():   # phrase : [bloc, graine, vitesse, silence gardé entre les deux moitiés (null = phrase d'un seul élan, .62 de sa durée)]
     x = lit(b, g, v)
     if ec is None: Y[n] = bords(x); d = len(x) / SR; M[n] = dict(d=round(d, 3), second=round(d * .60, 3)); continue
-    _, i, j = coupe(x, 2)[0]; a, c = bords(x[:i]), bords(x[j:]); Y[n] = np.concatenate([a, np.zeros(int(ec * SR), np.float32), c]); q = len(a) / SR + ec; M[n] = dict(d=round(len(Y[n]) / SR, 3), second=round(q, 3), geste=round(q + .12, 3))
+    _, i, j = coupe(x, 2)[0]; AV = int(.055 * SR); a, c = bords(x[:i]), bords(x[j - AV:]); Y[n] = np.concatenate([a, np.zeros(int(ec * SR) - AV, np.float32), c]); q = len(a) / SR + ec; M[n] = dict(d=round(len(Y[n]) / SR, 3), second=round(q, 3), geste=round(q + .12, 3))
 json.dump(M, open(ICI + 'voix.json', 'w'), indent=0); print(M)
 if 'pose' in sys.argv:
     T = json.load(open(ICI + 'temps.json')); p = np.zeros(int(T['fin'] * SR) + SR)

@@ -3,7 +3,7 @@ blender -b -t 3 --factory-startup -P passants.py -- <sortie> [images | arret] ; 
  Lumières : g = vitrine derrière à gauche, d = derrière à droite, a = ciel de nuit"""
 import bpy, sys, os, math, json
 from mathutils import Matrix, Vector
-A = sys.argv[sys.argv.index('--') + 1:]; S = A[0]; ARR = 'arret' in A; SEL = [int(x) for x in A[1].split(',')] if len(A) > 1 and not ARR else None; os.makedirs(S, exist_ok=True); N = 48; T = '/home/user/pub3d/vitrine/rb/'; RB = '/home/user/pub3d/agence/rb/'
+A = sys.argv[sys.argv.index('--') + 1:]; S = A[0]; ARR = 'arret' in A; SEL = [int(x) for x in A[1].split(',')] if len(A) > 1 and A[1][0].isdigit() else None; os.makedirs(S, exist_ok=True); N = 48; T = '/home/user/pub3d/vitrine/rb/'; RB = '/home/user/pub3d/agence/rb/'
 def texture(m, pre):
     k = 'opacity' if 'opacity' in m.name.lower() else 'head' if 'head' in m.name.lower() else 'body'; m.use_nodes = True; n = m.node_tree; n.nodes.clear(); o = n.nodes.new('ShaderNodeOutputMaterial'); b = n.nodes.new('ShaderNodeBsdfPrincipled'); n.links.new(b.outputs[0], o.inputs[0]); i = n.nodes.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(f'{T}{pre}_{k}_color.tga'); n.links.new(i.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .62 if k == 'body' else .5
     if k == 'opacity': n.links.new(i.outputs[1], b.inputs['Alpha'])
@@ -25,7 +25,7 @@ for k, (av, pre, an) in enumerate([(T + 'Male_Adult_07', 'm013', 'm_walk_neutral
     c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = 2.0; co = bpy.data.objects.new('c', c); sc.collection.objects.link(co); sc.camera = co; co.parent = ref; co.location = (6, 0, .97); co.rotation_euler = (math.pi / 2, 0, math.pi / 2)
     R = sc.render; R.resolution_x = 408; R.resolution_y = 680; R.film_transparent = True; f = R.image_settings; f.file_format = 'OPEN_EXR'; f.color_mode = 'RGBA'; f.color_depth = '16'
     if ARR:
-        T_ = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../temps.json')); _, a0, b0, x0, v, prof, sens, arr = next(p for p in T_['passants'] if p[7]); pas = T_['pas'][1]; av_ = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=RB + 'f_idle_neutral_01.fbx'); idl = next(o for o in set(bpy.data.objects) - av_ if o.type == 'ARMATURE'); M0 = idl.matrix_world.copy(); r2 = idl.animation_data.action.frame_range
+        T_ = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../temps.json')); _, a0, b0, x0, v, prof, sens, arr = next(p for p in T_['passants'] if p[7]); pas = T_['pas'][1]; av_ = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=RB + 'f_idle_neutral_01.fbx'); idl = next(o for o in set(bpy.data.objects) - av_ if o.type == 'ARMATURE'); sc.frame_set(1); M0 = idl.matrix_world.copy(); pv = bpy.data.objects.new('pivot', None); sc.collection.objects.link(pv); idl.parent = pv   # l'animation bouge aussi l'objet : c'est son parent qu'on tourne
         for o in set(bpy.data.objects) - av_:
             if o.type == 'MESH': o.hide_render = True
         C2 = []; n2 = {b.name for b in idl.pose.bones}
@@ -34,9 +34,10 @@ for k, (av, pre, an) in enumerate([(T + 'Male_Adult_07', 'm013', 'm_walk_neutral
         dep = lambda x: v * x if x < arr else v * arr + v * .28 * (1 - math.exp(-(x - arr) / .28)); fin = v * (arr + .28); X = [arr - .1 + i / 30 for i in range(25)] + [arr + .7 + .22 * (i + 1) for i in range(6)]; json.dump([round(x, 4) for x in X], open(f'{S}/arret.json', 'w'))
         for j in range(24): sc.frame_set(int(r[0] + (r[1] - r[0]) * j / 24)); print('pied', j, *(round((src.matrix_world @ src.pose.bones[f'Bip01 {z} Foot'].head).z, 3) for z in 'LR'))
         for j, x in enumerate(X):
+            if SEL and j not in SEL: continue
             ph = dep(x) / pas; fr = r[0] + (r[1] - r[0]) * (ph % 1); u = min(1, max(0, (x - arr + .05) / .65)); u = u * u * (3 - 2 * u)
-            idl.matrix_world = M0; sc.frame_set(int(fr), subframe=fr % 1); p = src.matrix_world @ src.pose.bones['Bip01 Pelvis'].head; q0 = idl.matrix_world @ idl.pose.bones['Bip01 Pelvis'].head; ref.location = (p.x, p.y, 0)
-            idl.matrix_world = Matrix.Translation(Vector((p.x, p.y - (fin - dep(x)), 0))) @ Matrix.Rotation(math.radians(-64), 4, 'Z') @ Matrix.Translation(Vector((-q0.x, -q0.y, 0))) @ M0
+            pv.matrix_world = Matrix(); sc.frame_set(int(fr), subframe=fr % 1); bpy.context.view_layer.update(); p = src.matrix_world @ src.pose.bones['Bip01 Pelvis'].head; q0 = idl.matrix_world @ idl.pose.bones['Bip01 Pelvis'].head; ref.location = (p.x, p.y, 0)
+            pv.matrix_world = Matrix.Translation(Vector((p.x, p.y - (fin - dep(x)), 0))) @ Matrix.Rotation(math.radians(-64), 4, 'Z') @ Matrix.Translation(Vector((-q0.x, -q0.y, 0)))
             for c in C2: c.influence = u
             bpy.context.view_layer.update()
             for q in 'gda':

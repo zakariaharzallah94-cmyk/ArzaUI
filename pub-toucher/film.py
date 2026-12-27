@@ -25,7 +25,7 @@ w_ = INV[2, 0] * X + INV[2, 1] * Y + INV[2, 2]; wx = (INV[0, 0] * X + INV[0, 1] 
 al = rnd.random((90, 90)).astype(np.float32)[(cj.astype(int) + 20) % 90, (ci.astype(int) + 45) % 90]; ARR = np.hypot(ci * PA - 0, cj * PA - .085) / .52 + al * .26; ARR = ARR.astype(np.float32); MURM = np.clip((wz + .001) / .002, 0, 1).astype(np.float32)[..., None]
 # ---------- textes : peints sur le mur, chacun avec les lettres de son site ----------
 BL, PR, CR, JA, CH = (.06, .10, .52), (.20, .035, .15), (.93, .89, .80), (1., .60, .06), (1., .74, .40)
-TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CR, 66, 160, .74), compris=(JA, 66, 362, .82), toi=(CR, 66, 178, .86), metier=(JA, 66, 304, .80), arza=(CR, 850, 690, 1.)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
+TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CR, 66, 160, .74), compris=(JA, 66, 362, .82), toi=(CR, 66, 178, .86), metier=(JA, 66, 304, .80), arza=(CR, 852, 690, .90)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
 HT = 1200
 def textes(S, lum, t, carr):
     for n, a, b in T['textes']:
@@ -149,7 +149,7 @@ def image(t):
     # le sac : découpé par l'écran tant qu'il est dedans, puis devant tout
     q = sac(f)
     if q is not None:
-        a, d = [cv2.warpPerspective(z, M, (L, H), flags=cv2.INTER_LINEAR) for z in q]; I = I * (1 - a[..., 3:] * zone) + a[..., :3] * zone; o = cv2.resize(cv2.GaussianBlur(cv2.resize(d[..., 3], (L // 8, H // 8)), (0, 0), 5), (L, H)); o = cv2.warpAffine(o, np.float32([[1, 0, 34], [0, 1, 40]]), (L, H))[..., None]; I = I * (1 - .42 * o) * (1 - d[..., 3:]) + d[..., :3]
+        x = (t - T['defile'][2]) / .30; G = np.float64([[1, 0, PW * (1 - sort(x)) * .6025 if 0 <= x < 1 else 0], [0, 1, 0], [0, 0, 1]]); a, d = [cv2.warpPerspective(z, M @ G, (L, H), flags=cv2.INTER_LINEAR) for z in q]; d = d * (x >= 1 or x < 0); I = I * (1 - a[..., 3:] * zone) + a[..., :3] * zone; o = cv2.resize(cv2.GaussianBlur(cv2.resize(d[..., 3], (L // 8, H // 8)), (0, 0), 5), (L, H)); o = cv2.warpAffine(o, np.float32([[1, 0, 34], [0, 1, 40]]), (L, H))[..., None]; I = I * (1 - .42 * o) * (1 - d[..., 3:]) + d[..., :3]
     g = gant(t)
     if g and not (T['charge'] < t < T['plein2']): I = pose_sprite(I, GA, JG, *g[:2], .62, g[2], M, 1.12, flou=[gant(t + k / 6 * .6 / 60) or g for k in range(6)])
     h = doigt(t)

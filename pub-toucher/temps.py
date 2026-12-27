@@ -6,7 +6,7 @@ d = lambda k: V[k]['d']; r = lambda x: round(float(x), 3); I = 1 / 60; q = lambd
 # 1. la boxe : gant au contact dès l'image 0, deuxième coup, puis le sac nous arrive dessus
 v['W1'] = .14; h2 = q(1.02); ch = q(max(v['W1'] + d('W1') + .10, h2 + .95)); T.update(h1=0., h2=h2, charge=ch, plein1=q(ch + .30), parti1=q(ch + .62))
 # 2. le parfumeur : le doigt touche, la fumée sort de l'écran
-v['W3'] = T['plein1'] + .22; T['fum'] = q(v['W3'] + V['W3']['geste']); T['glisse1'] = q(v['W3'] + d('W3') + .55)
+v['W3'] = T['plein1'] + .22; T['fum'] = q(v['W3'] + V['W3']['geste']); T['glisse1'] = q(v['W3'] + d('W3') + .78)
 # 3. la salle de bains : on choisit, le vrai mur se carrèle
 v['W2'] = T['glisse1'] + .18; T['pose'] = q(v['W2'] + V['W2']['geste']); T['nuit'] = q(v['W2'] + d('W2') + .62)
 # 4. l'électricien : tout s'éteint, on enclenche, la vraie ampoule s'allume
@@ -25,9 +25,10 @@ L = 1.33; X0, Y0, Z0 = .16, 1.16, -.58
 def pch(xs, ys, x):
     from scipy.interpolate import PchipInterpolator; return float(PchipInterpolator(xs, ys)(min(max(x, xs[0]), xs[-1])))
 AN = [(-.60, -.10), (-.34, -.30), (0, -.66), (.17, .20), (.27, .10), (.72, -.86), (h2, -.72), (h2 + .15, .26), (h2 + .25, .12), (max(h2 + .72, ch - .06), -1.02), (ch + .10, -1.12)]; TO = [(-.4, .5), (0, .25), (.2, -.35), (.6, .12), (h2, -.1), (h2 + .2, .5), (h2 + .6, -.1), (ch + .1, -.25), (ch + .7, -.6)]
+A2 = [(T['defile'][2] - T['fin'], .55), (T['defile'][2] + .34 - T['fin'], -.24), (T['defile'][2] + .60 - T['fin'], .10), (-.92, .20), (-.60, -1.0), (-.33, -1.12)]   # à la fin, le sac arrive avec la page, se balance, puis nous revient dessus
 def pose(t):
     f = T['fin']; w = t if t < f / 2 else t - f   # la fin prépare la première image
-    a = pch(*zip(*AN), w); to = pch(*zip(*TO), w); cy = Y0 - L * math.cos(a); cz = Z0 - L * math.sin(a); cx = X0; an = a
+    a = pch(*zip(*(A2 if w < -.34 else AN)), w); to = pch(*zip(*TO), w); cy = Y0 - L * math.cos(a); cz = Z0 - L * math.sin(a); cx = X0; an = a
     def mel(k, cib): nonlocal cx, cy, cz, an; z0, z1 = 1 / (5 - cz), 1 / (5 - cib[2]); cx, cy, an = cx + (cib[0] - cx) * k, cy + (cib[1] - cy) * k, an + (cib[3] - an) * k; cz = 5 - 1 / (z0 + (z1 - z0) * k)
     PL, HA = (0, .02, 4.28, -.10), (0, 1.55, 4.22, .10); s = lambda x: x * x * (3 - 2 * x)
     if w > ch: mel(min(1, (w - ch) / .30) ** 2.2, PL)
@@ -35,7 +36,7 @@ def pose(t):
     if w < 0:
         x = (w + .34) / .34   # 0 = plein cadre, 1 = image 0
         if x >= 0: mel((1 - x) ** 2.4, PL)
-        else: mel(1, PL); mel(min(1, (-.34 - w) / .26) ** 1.4, HA)
+        elif w > -.62: mel(((w + .62) / .28) ** 2.2, PL)
     h = []
     for t0, y, f_ in ((0, -.10, .17), (h2, -.02, .20)):
         z = w - t0
@@ -45,6 +46,6 @@ def pose(t):
         h.append([.06, y, .37, am])
     return dict(e=.5, x=cx, y=cy + L * math.cos(an), z=cz + L * math.sin(an), a=an, t=to, r=.05 * math.sin(w * 3.1), h=h)
 F = {}; N = round(T['fin'] * 60)
-for f in list(range(0, round(T['parti1'] * 60) + 1)) + list(range(round((T['fin'] - .62) * 60), N)):
+for f in list(range(0, round(T['parti1'] * 60) + 1)) + list(range(round(T['defile'][2] * 60), N)):
     t = f / 60; rap = abs(pose(t + .01)['a'] - pose(t)['a']) > .02 or t > ch or t > T['fin'] / 2; n = 9 if (t > ch and t < T['fin'] / 2) or t > T['fin'] - .36 else 5; F[f] = [pose(t + k / n * .6 / 60) for k in range(n)] if rap else [pose(t)]
 json.dump(F, open(D + 'sac.json', 'w'), separators=(',', ':')); print(T['fin'], len(F), 'images de sac', {k: T[k] for k in T if k not in ('chemin', 'textes', 'voix')}, T['voix'])
