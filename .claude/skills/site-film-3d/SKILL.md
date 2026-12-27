@@ -110,6 +110,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Remettre l'alpha de la toile à 1 dans la zone du plan (`clearColor` avec alpha), sinon le fond CSS s'ajoute et le bleu devient électrique.
 - Même effet en HTML : un clone « plan » posé dessus, découpé par une variable `@property --y` partagée avec la ligne ; deux transitions séparées se décalent de 10 px.
 - La ligne ralentit sur la personne (`u + .115·sin(2πu)`), se termine en 0,3 s dès qu'on défile, et ne se rejoue seule que deux fois.
+- Avant d'ajouter une classe CSS sur une page existante, chercher si son nom y sert déjà (`.place` a cassé toute la section des métiers) ; puis revoir **toute** la page, pas seulement la partie modifiée.
 - Contrôle sans carte graphique : poser `T.L` à la main et photographier, puis un déroulé réel (clic, défilement en plein milieu, arrivée sur une ancre, animations réduites).
 
 ## Contrôles à faire sur un site à grande image d'ouverture (24/12, trouvés par le relecteur sur « Renfort »)
