@@ -113,6 +113,10 @@ def arrivee(t):   # le camion rouge entre, freine, se balance, puis l'image fixe
 def adresse(t):
     C2 = rouge(); u = t - T['adresse']; q = REP['camion-c2']['flanc2']; cx = (q[0][0] + q[1][0]) / 2; cy = q[0][1] + (q[3][1] - q[0][1]) * .80; s = 1.0 + .42 * sort(u / .22) + .05 * u; M = mat(C2, s, cx, cy, .5, .47); return poser(vue(C2, M) * .92, TXF['f4'], quad(REP['camion-c2'], 'flanc2', C2, M), .42, False)
 # ---------- 3. ma fenêtre : lui sur l'échelle, ma tasse ----------
+def vapeur(I, x, y, t, s, k=1.):   # la vapeur du café : trois rubans mous qui montent
+    h = int(440 * s); y0 = int(y) - h; v = 1 - (np.arange(h, dtype=np.float32) + .5) / h; X = np.arange(L, dtype=np.float32)[None]; a = np.zeros((h, L), np.float32)
+    for j, (o, w, p) in enumerate(((-46, 1., 0.), (8, 1.25, 2.1), (54, .8, 4.4))): c = x + s * (o * (1 - .3 * v) + (10 + 46 * v) * np.sin(v * (4.2 + j) - t * (1.5 + .3 * j) + p) + 14 * v * np.sin(v * 11 - t * 2.3 + p)); g = s * (13 + 40 * v) * w; a += np.exp(-((X - c[:, None]) / g[:, None]) ** 2) * (np.minimum(v / .10, 1) * (1 - v) ** 1.15 * (.62 + .38 * np.sin(v * 7 - t * 2.6 + p)) * .27 * w)[:, None]
+    I = I.copy(); b = max(0, y0); z = I[b:y0 + h]; q = np.clip(a[b - y0:], 0, .5)[..., None] * k; z[:] = z * (1 - q) + q * np.float32([1.02, 1.0, .96]) * .62; return I
 GRI = R + 'grimpe/'; GCA = (.13, .40, 1 - .80, 1 - .24)
 def enface(t):
     A, B = exr('enface-jour'), exr('enface-jour-tasse'); u = t - T['enface']; i = int(u * 30); S = A; p = f'{GRI}{min(107, i):04d}.exr'
@@ -120,7 +124,7 @@ def enface(t):
         P = np.nan_to_num(lis(p)).astype(np.float32); h, w = A.shape[:2]; X0, X1, Y0, Y1 = [int(round(z * d)) for z, d in zip(GCA, (w, w, h, h))]; P = cv2.resize(P, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC); m = np.zeros(P.shape[:2], np.float32); m[12:-12, 12:-12] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; S = A.copy(); z = S[Y0:Y1, X0:X1]; z[:] = z * (1 - m) + P * m
         k = dou((t - T['tasse']) / .30)
         if k > 0: fl = cv2.GaussianBlur(P, (0, 0), 1 + 9 * k); B = B.copy(); z = B[Y0:Y1, X0:X1]; z[:] = z * (1 - m) + fl * m
-    k = dou((t - T['tasse']) / .30); s = 1.02 + .02 * u + .20 * dou((t - T['tasse'] + .05) / .5); c = dou((t - T['tasse'] + .05) / .5); M = mat(A, s, .34 + .36 * c, .45 + .13 * c, .36 + .22 * c, .46 + .06 * c); return (vue(S, M) * (1 - k) + vue(B, M) * k if k < 1 else vue(B, M)) * .95
+    k = dou((t - T['tasse']) / .30); s = 1.02 + .02 * u + .20 * dou((t - T['tasse'] + .05) / .5); c = dou((t - T['tasse'] + .05) / .5); M = mat(A, s, .34 + .36 * c, .45 + .13 * c, .34 + .30 * c, .45 + .07 * c); I = (vue(S, M) * (1 - k) + vue(B, M) * k if k < 1 else vue(B, M)) * .95; h, w = A.shape[:2]; return vapeur(I, .700 * w * M[0, 0] + M[0, 2], .545 * h * M[1, 1] + M[1, 2], t, s, .45 + .55 * k)
 # ---------- 4. ton camion de près : aimant, métiers ----------
 def flanc(t):
     S = exr('flanc-jour') * .80 + exr('flanc-soir') * .30; u = t - T['fin3d']; M = mat(S, 1.0 + .012 * u, .5, .45); I = vue(S, M); Q = quad(REP['flanc'], 'flanc', S, M); K = T['metiers']; n = 'f0'; d = 1.
@@ -183,11 +187,11 @@ def image(t):
     if T['tel2'] <= t <= T['fin3d'] + .24: A = telephone(A, t, T['tel2'], T['fin3d'])
     A = titres(A, t); g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0075, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 FOND = {}
-VITES = [(T['camion'] - .0, .16), (T['tel1'], .26), (T['matin'], .26), (T['tel2'], .26), (T['fin3d'], .26), (T['aimant'] - .12, .12), (T['adresse'], .14)]
+VITES = [(T['camion'] - .001, .20, 14), (T['tel1'], .26, 8), (T['matin'], .26, 8), (T['tel2'], .26, 8), (T['fin3d'], .26, 8), (T['aimant'] - .12, .12, 8), (T['adresse'], .16, 10)]
 def sous(f):
     t = f / IPS
-    if not any(a <= t < a + d for a, d in VITES): return image(t)
-    q = [t + k / 5 * .5 / IPS for k in range(5)]; return (sum(lin(np.clip(image(z), 0, 1)) for z in q) / 5) ** (1 / 2.2)
+    n = max([k for a, d, k in VITES if a <= t < a + d], default=1)
+    return image(t) if n == 1 else (sum(lin(np.clip(image(t + k / n * .55 / IPS), 0, 1)) for k in range(n)) / n) ** (1 / 2.2)
 if __name__ == '__main__':
     d, q = sys.argv[1], sys.argv[2]; N = round(T['fin'] * IPS); F = range(*[int(x) for x in q.split(':')]) if ':' in q else [round(float(x) * IPS) for x in q.split(',')]; os.makedirs(d, exist_ok=True) if not d.endswith('.mp4') else os.makedirs(os.path.dirname(d), exist_ok=True); tube = None
     if d.endswith('.mp4'): pas = F.step if isinstance(F, range) else 1; tube = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{L}x{H}', '-r', str(IPS / pas), '-i', '-', *(['-vf', f'scale={os.environ["LARG"]}:-2'] if os.environ.get('LARG') else []), '-c:v', 'libx264', '-preset', os.environ.get('PRES', 'veryfast'), '-crf', os.environ.get('CRF', '10'), '-pix_fmt', 'yuv420p', d], stdin=subprocess.PIPE)

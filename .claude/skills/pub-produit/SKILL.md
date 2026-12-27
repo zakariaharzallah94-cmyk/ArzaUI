@@ -158,6 +158,14 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - Changer une phrase au milieu : décaler tout le reste d'un **nombre entier d'images**, puis renuméroter les images déjà captées au lieu de les refaire.
 - Avant de monter : lire **chaque** image (`lum3.py` dans le même esprit) ; un rendu coupé laisse des fichiers vides de 0 octet que la reprise saute.
 
+## « Ta voisine a une fuite » (27/12, « fais une vidéo mais avec un très bon hook ») — `pub-fuite/`
+- 28,6 s. Histoire vue des deux côtés de la rue : goutte dans la casserole → ton camion qu'elle voit tous les jours → elle tape ton nom, rien → un autre se gare devant le tien → tu le regardes monter avec ta tasse « Meilleur couvreur du quartier » → il a juste un site.
+- Ordre : `voix.py` → `hook-voix.py` → `temps.py` → `voix-montage.py pose` → `gestes.py` → `ecran.cjs` → `calques.cjs` → `son.py` ; 3D : `scene3d/passes.sh` puis `passes2.sh` (~1 h) ; `bash rendre.sh <mp4>` (aucune image sur le disque).
+- Images 3D en EXR « DWAA » (dix fois plus légères) : ffmpeg les lit **toutes noires**, passer par le module Python `OpenEXR`.
+- Lettrages de camion, aimant : posés au montage dans la perspective de la tôle (`poser`), donc modifiables sans recalculer la 3D.
+- **Écouter le mot clé du hook à part** : « pas » durait 0,08 s, et une syllabe parasite mangeait le début. Transcrire chaque morceau seul, puis assembler deux prises avec un vrai temps avant le mot qui claque.
+- Avancée de caméra par la profondeur : profondeur très floutée et petite avance, sinon l'objet proche se dédouble. Gouttes sur une vitre : elles prennent la couleur de ce qui est derrière (rouge = sang), corriger au montage.
+
 ## Version « coulisses » (27/12) — `pub-marteau/coulisses.py`
 - Première image : le réel **et** la maquette ensemble, coupés par une ligne. La maquette seule d'abord = 5/10 en hook ; plaques sombres derrière le titre et effet posé sur le prix ou l'appel final = refusés.
 - Temps figé (la caméra tourne autour du marteau arrêté) en plein milieu, puis un seul passage de la ligne qui rend tout réel. Rien par-dessus la fin.
