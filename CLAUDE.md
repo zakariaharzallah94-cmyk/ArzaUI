@@ -205,7 +205,7 @@
 
 ## Pub « Tape le nom de ta boîte » (26/12, « fais du motion design bien réaliste avec des trucs de la vraie vie… pas juste un montage ») — `pub-marteau/`
 - 14,4 s, vertical, un seul plan : le mur d'un atelier 3D (Blender) descend comme une page web, chaque phrase déclenche un vrai geste d'outil (marteau, rabot, mètre, plaques émaillées). Voix dès la première image, un vrai bruit par geste.
-- Envoyée le 26/12, à poster le 27/12 vers 20 h : 8,1/10 (TikTok) et 8/10 (fabrication), leurs remarques corrigées ensuite. Méthode : skill `pub-produit`. Version « coulisses » (maquette grise puis réel) : `coulisses.py`, pour attirer des curieux, pas des clients.
+- Envoyée le 26/12, à poster le 27/12 vers 20 h : 8,1/10 (TikTok) et 8/10 (fabrication), leurs remarques corrigées ensuite. **Version définitive = `--lampe`** (lampe rasante, vraies ombres, 1080p à 60 i/s, après son retour « c'est les ombres et lumière »). Méthode : skill `pub-produit`. Version « coulisses » (maquette grise puis réel) : `coulisses.py`, pour attirer des curieux, pas des clients.
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
 - Claude ne peut pas changer le partage d'un Artifact : seul le propriétaire le fait, dans un navigateur (pas depuis l'appli

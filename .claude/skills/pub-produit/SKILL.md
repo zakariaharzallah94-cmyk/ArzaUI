@@ -109,6 +109,8 @@ Exemple complet : `references/organiseur-auto.md`.
 - Ce que le relecteur a trouvé (8/10) : entre deux coups éloignés, l'outil doit **sortir du champ** au lieu de flotter devant les mots ; aucun objet n'attend sa réplique dans le cadre ; un copeau est un ruban dont les tours s'écartent, pas un rouleau ;
   montrer le suspense à l'image aussi (« ? ? ? ? € »), pas seulement à la voix.
 - Maquette à arêtes (`scene3d/maquette.py`) : même scène, une seule matière grise et le nœud Wireframe ; aucune carte graphique nécessaire.
-- **Qualité d'image sur TikTok (26/12, « je veux la même qualité d'image »)** : TikTok écrase les textures fines. Fond presque noir et lisse, sujet dans un halo, une bande bleue d'un côté et orange de l'autre (`scene3d/nuit.py`), 1080×1920 calculé en natif, 60 i/s, obturateur .8.
+- **Qualité d'image (26/12, « je veux la même qualité d'image », puis « c'est les ombres et lumière »)** : c'est la lumière qui fait la qualité, pas la définition. Une lampe rasante d'un seul côté (`scene3d/lampe.py`), un mur assez clair pour que les ombres se voient (sur du noir, les objets ressemblent à des autocollants), des titres en lettres épaisses plutôt que peintes, la lampe qui se balance et tremble aux coups.
+  Rendre un peu sombre puis remonter au montage (`etalonnage.txt`) : les rouges et l'orange restent francs. Acier : lumières visibles seulement dans les reflets. Contrôler tout le film à 22 % et 4 échantillons (72 images en ~50 s) avant le long rendu.
+  1080×1920 natif, 60 i/s : ~5 h pour 14 s (`rendre-nuit.sh`, images paires d'abord, à relancer toutes les 2 h). Montrer un avant / après **avant** de lancer le long calcul.
   Lumière de face **sans reflet** (`visible_glossy = False`), sinon les rouges et le prix pâlissent ; le métal reçoit deux lumières réservées aux reflets. Contrôle : recompresser un extrait en HEVC 900 kbit/s et regarder un détail à 100 %. À la publication, activer l'envoi en haute qualité.
 
