@@ -65,7 +65,7 @@ TOMBE = [(T['pose'][i] + (.05 if n in COTE.values() else 0), n) for i, g in enum
 x0, y0, x1, y1 = P['cadre']; MG = 34; bx, by, bw, bh = OX + x0 - MG, OY + y0 - MG, x1 - x0 + 2 * MG, y1 - y0 + 2 * MG; EC = [s[by:by + bh, bx:bx + bw].copy() for s in deux('cadre')]; ECX, ECY = bx + bw / 2, by + bh / 2 + 74
 def milieu(m, y, s=1., rot=0.):
     m = red(m, s) if s != 1 else m; o = np.zeros((bh, bw), np.float32); xx = int((bw - m.shape[1]) / 2); o[y:y + m.shape[0], xx:xx + m.shape[1]] = m; return cv2.warpAffine(o, cv2.getRotationMatrix2D((bw / 2, bh / 2), rot, 1), (bw, bh)) if rot else o
-M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('c', 'e1b', 76, .98, 1.2), ('d', 'e2b', 276, .95, .8), ('e', 'e3a', 74, .93, .8), ('f', 'e3b', 158, .90, 1.), ('g', 'e3c', 326, .95, .6))}
+M1 = {k: milieu(png(n), y, s, r) for k, n, y, s, r in (('a', 'e1a', 78, .93, 1.), ('b', 'e1b', 190, .98, 1.), ('c', 'e1b', 76, .98, 1.2), ('d', 'e2b', 276, .95, .8), ('e', 'e3a', 66, .90, .8), ('f', 'e3b', 138, .84, 1.), ('g', 'e3c', 290, 1.08, .6))}
 an = np.linspace(-2.2, -2.2 + 2 * np.pi * 1.09, 260); ry = 1 + .030 * np.sin(an * 1.7 + 1) + np.linspace(-.05, .05, 260); ROND = np.stack([bw / 2 + 318 * ry * np.cos(an), 292 + 88 * ry * np.sin(an)], -1).astype(np.float32)
 def rond(u): o = np.zeros((bh, bw), np.uint8); cv2.polylines(o, [np.round(ROND[:max(2, int(260 * u))] * 16).astype(np.int32)], False, 255, 11, cv2.LINE_AA, 4); return o.astype(np.float32) / 255
 XX = np.arange(bw, dtype=np.float32)[None, :]
@@ -74,7 +74,7 @@ VE = {}
 def ecole(face, t):
     if face == 1: k = (1, 1., 1., round(born((t - T['rond'][0]) / (T['rond'][1] - T['rond'][0])) * 40) if T['choc'] < t < T['choc2'] else 0)
     elif face == 2: k = (2, round(born((t - T['prix']) / .34) * 24) / 24, round(born((t - T['compris']) / .40) * 24) / 24, 0)
-    else: k = (3, round(born((t - T['tourne'] - .22) / .40) * 24) / 24, round(born((t - T['metier']) / .36) * 24) / 24, round(born((t - T['metier'] - .52) / .50) * 24) / 24)
+    else: k = (3, round(born((t - T['tourne'] - .22) / .40) * 24) / 24, round(born((t - T['metier']) / .36) * 24) / 24, round(born((t - T['metier'] - .34) / .40) * 24) / 24)
     if k not in VE:
         if len(VE) > 6: VE.pop(next(iter(VE)))
         S = [s.copy() for s in EC]; q = [('a', 1.), ('b', 1.)] if face == 1 else [('c', k[1]), ('d', k[2])] if face == 2 else [('e', k[1]), ('f', k[2]), ('g', k[3])]; m = np.zeros((bh, bw), np.float32)

@@ -19,13 +19,25 @@ def png(p):
     a = cv2.imread(p, -1).astype(np.float32) / 255; a = a if a.shape[2] == 4 else np.dstack([a, np.ones(a.shape[:2], np.float32)]); a = a[..., [2, 1, 0, 3]]; a[..., :3] *= a[..., 3:]; return a   # prémultiplié
 P = {k: exr(k) for k in ('fenetre', 'ampoule', 'ecran')}; C = {k: exr(k + '-c') for k in ('fenetre', 'ampoule')}; TEL = {k: exr4(k + '-tel') for k in ('fenetre', 'ampoule')}
 RP = json.load(open(R + 'reperes.json')); Y, X = np.mgrid[0:SH, 0:SW].astype(np.float32)
+# ---------- l'ampoule : filament fin, tenu par deux tiges, à la place de celui de la 3D ----------
+BX, BY = RP['ampoule'][0] * SW, RP['ampoule'][1] * SH + 32; _z = 170; _x0, _y0 = int(BX) - _z, max(0, int(BY) - _z); _w, _h = min(SW, _x0 + 2 * _z) - _x0, 2 * _z
+def _trait(pts, ep): o = np.zeros((_h * 4, _w * 4), np.uint8); cv2.polylines(o, [np.round((np.float32(pts) - [_x0, _y0]) * 4 * 16).astype(np.int32)], False, 255, max(1, round(ep * 4)), cv2.LINE_AA, 4); return cv2.GaussianBlur(cv2.resize(o, (_w, _h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, (0, 0), .9)
+_u = np.linspace(0, 1, 240); FILA = _trait(np.stack([BX - 40 + 80 * _u, BY + 6 - 30 * np.sin(_u * np.pi) ** .5 * 0 - 26 * np.cos(_u * 2 * np.pi * 3.5)], -1), 1.7); TIGE = np.maximum(_trait([(BX - 12, BY - 150), (BX - 14, BY - 88), (BX - 40, BY - 20)], 2.), _trait([(BX + 12, BY - 150), (BX + 14, BY - 88), (BX + 40, BY + 32)], 2.))
+def ampoule_propre(S, allume):
+    z = S[_y0:_y0 + _h, _x0:_x0 + _w]; g = z.mean(-1); d = np.hypot(X[_y0:_y0 + _h, _x0:_x0 + _w] - BX, Y[_y0:_y0 + _h, _x0:_x0 + _w] - BY)
+    m = ((g > np.percentile(g[d < 130], 60) * 2.2) if allume else (cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))) - g > .22 * cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((19, 19))))) & (d < 88); m = cv2.dilate(m.astype(np.uint8), np.ones((9, 9)))
+    c = np.clip(z, 0, None); f = (1 - m).astype(np.float32)[..., None]; n = p = 0.   # trou rebouché par la moyenne des bords, du plus proche au plus loin, puis fondu
+    for s_, w_ in ((5, 1.), (10, .1), (20, .01), (42, .001)): n = n + w_ * cv2.GaussianBlur(c * f, (0, 0), s_); p = p + w_ * cv2.GaussianBlur(f, (0, 0), s_)[..., None]
+    a = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((13, 13))).astype(np.float32), (0, 0), 11 if allume else 5), 0, 1)[..., None]; z[:] = cv2.GaussianBlur(n / np.maximum(p, 1e-6), (0, 0), 7 if allume else 3) * a + c * (1 - a); return m
+for _S in (P['fenetre'], C['fenetre']): ampoule_propre(_S, 0); z = _S[_y0:_y0 + _h, _x0:_x0 + _w]; b_ = z.mean() ; z *= 1 - .74 * np.maximum(FILA, TIGE * .8)[..., None]; z += FILA[..., None] * np.float32([.10, .085, .065]) * b_ * 1.6
+for _S in (P['ampoule'], C['ampoule']): ampoule_propre(_S, 1); z = _S[_y0:_y0 + _h, _x0:_x0 + _w]; z *= 1 - .6 * TIGE[..., None]; z += (FILA * 5 + cv2.GaussianBlur(FILA, (0, 0), 4) * 1.1 + cv2.GaussianBlur(FILA, (0, 0), 18) * 1.1)[..., None] * np.float32([1., .72, .36])
 # ---------- le mur : chaque pixel connaît son carreau ----------
 MU = cv2.getPerspectiveTransform(np.float32([[-.10, .30], [.10, .30], [.10, 0], [-.10, 0]]), np.float32(np.float32(RP['mur']) * [SW, SH])).astype(np.float64); INV = np.linalg.inv(MU)
 w_ = INV[2, 0] * X + INV[2, 1] * Y + INV[2, 2]; wx = (INV[0, 0] * X + INV[0, 1] * Y + INV[0, 2]) / w_; wz = (INV[1, 0] * X + INV[1, 1] * Y + INV[1, 2]) / w_; PA = .0205; ci = np.floor(wx / PA + .5); cj = np.floor((wz - .006) / PA)
 al = rnd.random((90, 90)).astype(np.float32)[(cj.astype(int) + 20) % 90, (ci.astype(int) + 45) % 90]; ARR = np.hypot(ci * PA - 0, cj * PA - .085) / .52 + al * .26; ARR = ARR.astype(np.float32); MURM = np.clip((wz + .001) / .002, 0, 1).astype(np.float32)[..., None]
 # ---------- textes : peints sur le mur, chacun avec les lettres de son site ----------
 BL, PR, CR, JA, CH = (.06, .10, .52), (.20, .035, .15), (.93, .89, .80), (1., .60, .06), (1., .74, .40)
-TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CR, 66, 160, .74), compris=(JA, 66, 362, .82), toi=(CR, 66, 178, .86), metier=(JA, 66, 304, .80), arza=(CR, 852, 690, .90)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
+TX = dict(boxe=(BL, 66, 196, 1.), parfum=(PR, 66, 190, .92), bains=(CR, 66, 186, .92), elec=(CH, 66, 158, .92), prix=(CR, 66, 142, .74), compris=(JA, 66, 372, .82), toi=(CR, 66, 206, .80), metier=(JA, 66, 304, .78), arza=(CR, 68, 146, .90), cta=(CR, 68, 430, .92), cible=(BL, 68, 142, .92)); IT = {k: png(f'{ICI}/public/t-{k}.png') for k in TX}; DEM = png(f'{ICI}/public/t-demo.png')
 HT = 1200
 def textes(S, lum, t, carr):
     for n, a, b in T['textes']:
@@ -34,16 +46,18 @@ def textes(S, lum, t, carr):
         g = np.clip(lum[:HT] / (cv2.GaussianBlur(lum[:HT], (0, 0), 14) + 1e-4), .55, 1.5)[..., None]; c = np.float32(c)
         if n in ('elec',): S[:HT] = S[:HT] * (1 - .8 * m) + m * c * .80 * g; h = cv2.GaussianBlur(cv2.resize(m[..., 0], None, fx=.25, fy=.25), (0, 0), 14); S[:HT] += cv2.resize(h, (SW, HT))[..., None] * c * .10
         elif n == 'bains':   # encre sombre sur le plâtre, qui devient claire carreau par carreau
-            e = np.zeros((HT, SW, 1), np.float32) if carr is None else carr[:HT]; S[:HT] = S[:HT] * (1 - m) + m * (np.minimum(S[:HT], 1.4) * np.float32([.05, .17, .11]) * 1.2 * (1 - e) + e * c * (.62 * np.clip(g, .85, 1.12) + .9 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None]))
+            e = 0. if carr is None else dou((t - T['pose'] - .20) / .09); o = cv2.warpAffine(cv2.GaussianBlur(m[..., 0], (0, 0), 7), np.float32([[1, 0, 4], [0, 1, 7]]), (SW, HT))[..., None]; S[:HT] *= 1 - .5 * e * o; S[:HT] = S[:HT] * (1 - m) + m * (np.minimum(S[:HT], 1.4) * np.float32([.05, .17, .11]) * 1.2 * (1 - e) + e * c * (.62 * np.clip(g, .85, 1.12) + .9 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None]))
         elif c[0] > .5: o = cv2.warpAffine(cv2.GaussianBlur(m[..., 0], (0, 0), 7), np.float32([[1, 0, 5], [0, 1, 8]]), (SW, HT))[..., None]; S[:HT] *= 1 - .55 * o; S[:HT] = S[:HT] * (1 - m) + m * c * (.80 * np.clip(g, .88, 1.10) + .8 * cv2.GaussianBlur(lum[:HT], (0, 0), 40)[..., None])
         else: S[:HT] = S[:HT] * (1 - m) + m * np.minimum(S[:HT], 1.4) * c * 1.25
 # ---------- lumières ----------
 def lum_f(t):   # la fenêtre : le jour, un petit nuage, puis la nuit d'un coup
     if t < T['nuit']: return 1.
     if t >= T['plein2'] - .02: return 1.
-    return .028 + .972 * np.exp(-(t - T['nuit']) / .055)
+    return .062 + .938 * np.exp(-(t - T['nuit']) / .055)
 def lum_a(t):
     x = t - T['clac']
+    y = t - T['faux']   # elle grésille, sans prendre
+    if x < 0 and (0 <= y < .05 or .13 <= y < .16): return .20 if y < .05 else .11
     if x < 0 or t >= T['plein2'] - .02: return 0.
     return float([1.25, .15, 1.1][min(2, int(x / .05))] if x < .15 else 1. + .35 * np.exp(-(x - .15) * 7))
 # ---------- pages du téléphone ----------
@@ -116,7 +130,7 @@ def doigt(t):
     if a - .34 <= t < a: u = sort((t - a + .34) / .34); return K[0][1] + (K[1][1] - K[0][1]) * u, K[0][2] + (K[1][2] - K[0][2]) * u
     if a <= t <= b: i = (t - a) * 60; k = int(born(i, 0, n - 2)); u = i - k; p = np.array(T['chemin'][k]) * (1 - u) + np.array(T['chemin'][k + 1]) * u; return tuple(p * [L, H])
     P_ = [(b, *(np.array(T['chemin'][-1]) * [L, H])), (T['glisse1'] - .03, 700, 1010), (T['glisse1'] + .16, 380, 990), (T['glisse1'] + .42, 760, 1560), (T['pose'] - .22, 420, 1560), (T['pose'] - .02, 357, 1412), (T['pose'] + .09, 357, 1412), (T['pose'] + .50, 900, 2060)]
-    P2 = [(T['clac'] - .75, 900, 2060), (T['clac'] - .20, 455, 1290), (T['clac'] - .02, 437, 1212), (T['clac'] + .05, 437, 1190), (T['clac'] + .14, 440, 1200), (T['clac'] + .50, 900, 2060)]
+    P2 = [(T['nuit'] + .22, 900, 2060), (T['nuit'] + .56, 640, 1360), (T['clac'] - .30, 520, 1330), (T['clac'] - .16, 455, 1290), (T['clac'] - .02, 437, 1212), (T['clac'] + .05, 437, 1190), (T['clac'] + .14, 440, 1200), (T['clac'] + .50, 900, 2060)]
     D3 = T['defile']; P3 = [(D3[0] - .30, 1000, 2060)] + [z for d in D3 for z in ((d - .02, 690, 1120), (d + .16, 400, 1100), (d + .28, 430, 1190))] + [(D3[2] + .62, 900, 2060)]
     for Z in (P_, P2, P3):
         if Z[0][0] <= t <= Z[-1][0]: i = int(np.clip(np.searchsorted([z[0] for z in Z], t) - 1, 0, len(Z) - 2)); u = dou((t - Z[i][0]) / (Z[i + 1][0] - Z[i][0])); return Z[i][1] + (Z[i + 1][1] - Z[i][1]) * u, Z[i][2] + (Z[i + 1][2] - Z[i][2]) * u
@@ -127,7 +141,7 @@ def sac(f):
 GR = [cv2.resize(np.random.default_rng(i).normal(0, .010, (H // 2, L // 2)).astype(np.float32), (L, H))[..., None] for i in range(7)]
 VI = (1 - .22 * np.clip(np.hypot((np.arange(L)[None] - L / 2) / 900, (np.arange(H)[:, None] - H / 2) / 1350), 0, 1.4) ** 2.6)[..., None].astype(np.float32)
 def image(t):
-    f = int(t * IPS + 1e-6) % N; lf, la = lum_f(t), lum_a(t); pg = ecran(t); teinte = lin(pg[::25, ::25]).mean((0, 1)); vert = T['pose'] <= t < T['plein2']; M = cam(t); MT = tel_m(t)
+    f = int(t * IPS + 1e-6) % N; lf, la = lum_f(t), lum_a(t); pg = ecran(t) if not any(d - .01 < t < d + .33 for d in (T['glisse1'], T['nuit'], *T['defile'])) else sum(ecran(t + k / 18 * .55 / IPS) for k in range(18)) / 18; teinte = lin(pg[::25, ::25]).mean((0, 1)); vert = T['pose'] <= t < T['plein2']; M = cam(t); MT = tel_m(t)
     F, A = P['fenetre'], P['ampoule']
     carr = None
     if vert:   # les carreaux se posent en vague depuis le téléphone, chacun avec un petit éclat
@@ -140,29 +154,26 @@ def image(t):
     # le téléphone : cadre et verre éclairés comme la pièce, page par-dessus
     te = TEL['fenetre'][..., :3] * (1.05 * lf) + TEL['ampoule'][..., :3] * (.95 * la) + .004 * TEL['fenetre'][..., 3:]; te = np.dstack([te, TEL['fenetre'][..., 3]]); te = cv2.warpPerspective(te, MT, (SW, SH), flags=cv2.INTER_LINEAR); S = S * (1 - te[..., 3:]) + te[..., :3]
     I = courbe(S)
-    if la > 0: bx, by = RP['ampoule'][0] * SW, RP['ampoule'][1] * SH; d = np.hypot(X - bx, Y - by); I = I + (np.exp(-(d / 120) ** 1.3) * .34 + np.exp(-(d / 420)) * .16)[..., None] * np.float32([1., .80, .48]) * min(la, 1.3)
+    if la > 0: d = np.hypot(X - BX, Y - BY); I = I + (np.exp(-(d / 120) ** 1.3) * .34 + np.exp(-(d / 420)) * .16)[..., None] * np.float32([1., .80, .48]) * min(la, 1.3)
     I = cv2.warpPerspective(I, M @ AG, (L, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
     PM = M @ AG @ MT @ cv2.getPerspectiveTransform(np.float32([[0, 0], [PW, 0], [PW, PH], [0, PH]]), COINS.astype(np.float32)); e = np.dstack([(pg + REFL * lf) * ARC[..., None], ARC]); e = cv2.warpPerspective(e, PM, (L, H), flags=cv2.INTER_AREA); I = I * (1 - e[..., 3:]) + e[..., :3]; zone = e[..., 3:]
     # la fumée : elle multiplie toute l'image, sort de l'écran avec le doigt, puis s'en va d'un souffle
     if T['plein1'] <= t < T['glisse1'] + .45:
         i = int(round((t - T['plein1']) * 60)); p = f'{Q}fumee/{i:04d}.jpg'
-        if os.path.exists(p): u = born((t - T['glisse1']) / .42); s = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; z = 1080 / s.shape[1] * (1 + .25 * u); s = cv2.warpAffine(s, (M @ np.float64([[z, 0, 540 * (1 - (1 + .25 * u)) - 520 * u * u], [0, z, 960 * (1 - (1 + .25 * u)) - 90 * u], [0, 0, 1]]))[:2], (L, H), flags=cv2.INTER_LINEAR, borderValue=(1, 1, 1)); I = I * (1 - (1 - s) * (1 - u) ** 1.2)
+        if os.path.exists(p): u = born((t - T['glisse1']) / .42); s = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; z = 1080 / s.shape[1] * (1 + .25 * u); s = cv2.warpAffine(s, (M @ np.float64([[z, 0, 540 * (1 - (1 + .25 * u)) - 520 * u * u], [0, z, 960 * (1 - (1 + .25 * u)) - 90 * u], [0, 0, 1]]))[:2], (L, H), flags=cv2.INTER_LINEAR, borderValue=(1, 1, 1)); s = np.power(np.clip(s, .002, 1), 1 + 1.1 * (1 - zone)); I = I * (1 - (1 - s) * (1 - u) ** 1.2)
     # le sac : découpé par l'écran tant qu'il est dedans, puis devant tout
     q = sac(f)
     if q is not None:
         x = (t - T['defile'][2]) / .30; G = np.float64([[1, 0, PW * (1 - sort(x)) * .6025 if 0 <= x < 1 else 0], [0, 1, 0], [0, 0, 1]]); a, d = [cv2.warpPerspective(z, M @ G, (L, H), flags=cv2.INTER_LINEAR) for z in q]; d = d * (x >= 1 or x < 0); I = I * (1 - a[..., 3:] * zone) + a[..., :3] * zone; o = cv2.resize(cv2.GaussianBlur(cv2.resize(d[..., 3], (L // 8, H // 8)), (0, 0), 5), (L, H)); o = cv2.warpAffine(o, np.float32([[1, 0, 34], [0, 1, 40]]), (L, H))[..., None]; I = I * (1 - .42 * o) * (1 - d[..., 3:]) + d[..., :3]
     g = gant(t)
-    if g and not (T['charge'] < t < T['plein2']): I = pose_sprite(I, GA, JG, *g[:2], .62, g[2], M, 1.12, flou=[gant(t + k / 6 * .6 / 60) or g for k in range(6)])
+    if g and not (T['charge'] < t < T['plein2']): I = pose_sprite(I, GA, JG, *g[:2], .62, g[2], M, 1.12, flou=[gant(t + k / 14 * .6 / 60) or g for k in range(14)])
     h = doigt(t)
     if h:
-        z = [doigt(t + k / 5 * .5 / 60) or h for k in range(5)]; e_ = .30 + .75 * lf if la == 0 else .92; w = np.float32([1, 1, 1]) if lf > .5 else np.float32([1., .84, .62]) if la > 0 else np.float32([.62, .78, 1.1]) * .9
+        z = [doigt(t + k / 12 * .5 / 60) or h for k in range(12)]; e_ = .30 + .75 * lf if la == 0 else .92; w = np.float32([1, 1, 1]) if lf > .5 else np.float32([1., .84, .62]) if la > 0 else np.float32([.62, .78, 1.1]) * .9
         I = pose_sprite(I, IN, JI, *h, .60, 0, M, w * e_, ombre=(12, 18, .30, 11), flou=[(*k, .0) for k in z])
-    if not (T['charge'] < t < T['plein1'] or t > T['plein2'] + .1): a = cv2.warpAffine(DEM, np.float32([[1, 0, L - 18 - DEM.shape[1]], [0, 1, 566]]), (L, H), flags=cv2.INTER_AREA); I = I * (1 - a[..., 3:] * .0 - .92 * a[..., 3:]) + a[..., :3] * .92
+    if not (T['charge'] < t < T['plein1'] or t > T['plein2'] + .1): a = cv2.warpAffine(DEM, np.float32([[1, 0, 46], [0, 1, 560]]), (L, H), flags=cv2.INTER_AREA); I = I * (1 - a[..., 3:] * .0 - .92 * a[..., 3:]) + a[..., :3] * .92
     return I * VI
-def sous(f):
-    t = f / IPS; vit = any(d - .01 < t < d + .24 for d in (T['glisse1'], T['nuit'], *T['defile']))
-    if not vit: return image(t)
-    return aff(sum(lin(np.clip(image(t + k / 5 * .5 / IPS), 0, 1)) for k in range(5)) / 5)
+def sous(f): return image(f / IPS)
 if __name__ == '__main__':
     d, q = sys.argv[1], sys.argv[2]; os.makedirs(d, exist_ok=True); F = range(*[int(x) for x in q.split(':')]) if ':' in q else [round(float(x) * IPS) for x in q.split(',')]
     for f in F:

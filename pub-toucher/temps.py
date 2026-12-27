@@ -6,17 +6,17 @@ d = lambda k: V[k]['d']; r = lambda x: round(float(x), 3); I = 1 / 60; q = lambd
 # 1. la boxe : gant au contact dès l'image 0, deuxième coup, puis le sac nous arrive dessus
 v['W1'] = .14; h2 = q(1.02); ch = q(max(v['W1'] + d('W1') + .10, h2 + .95)); T.update(h1=0., h2=h2, charge=ch, plein1=q(ch + .30), parti1=q(ch + .62))
 # 2. le parfumeur : le doigt touche, la fumée sort de l'écran
-v['W3'] = T['plein1'] + .22; T['fum'] = q(v['W3'] + V['W3']['geste']); T['glisse1'] = q(v['W3'] + d('W3') + .78)
+v['W3'] = T['plein1'] + .22; T['fum'] = q(v['W3'] + .38); T['glisse1'] = q(v['W3'] + d('W3') + .62)
 # 3. la salle de bains : on choisit, le vrai mur se carrèle
-v['W2'] = T['glisse1'] + .18; T['pose'] = q(v['W2'] + V['W2']['geste']); T['nuit'] = q(v['W2'] + d('W2') + .62)
+v['W2'] = T['glisse1'] + .18; T['pose'] = q(v['W2'] + V['W2']['geste']); T['nuit'] = q(v['W2'] + d('W2') + .52)
 # 4. l'électricien : tout s'éteint, on enclenche, la vraie ampoule s'allume
-v['W4'] = T['nuit'] + .30; T['clac'] = q(v['W4'] + V['W4']['geste']); v['W5'] = max(T['clac'] + .40, v['W4'] + d('W4') + .16); T['prix'] = q(v['W5'] - .05); T['compris'] = q(v['W5'] + V['W5']['second'])
-v['W6'] = v['W5'] + d('W5') + .30; T['toi'] = q(v['W6'] - .03); T['metier'] = q(v['W6'] + V['W6']['second']); T['arza'] = q(v['W6'] + d('W6') - .35); g0 = v['W6'] + .10; T['defile'] = [q(g0 + .46 * i) for i in range(3)]
-T['fin'] = q(v['W6'] + d('W6') + 1.05); T['plein2'] = q(T['fin'] - .34)
-T['textes'] = [['boxe', T['plein2'], 99], ['boxe', -1, T['plein1']], ['parfum', T['plein1'], T['glisse1'] + .06], ['bains', T['glisse1'] + .10, T['nuit']], ['elec', T['nuit'] + .16, T['prix']], ['prix', T['prix'], T['toi']], ['compris', T['compris'], T['toi']], ['toi', T['toi'], T['plein2']], ['metier', T['metier'], T['plein2']], ['arza', T['arza'], T['plein2']]]
+v['W4'] = T['nuit'] + .12; T['faux'] = q(v['W4'] + .34); T['clac'] = q(v['W4'] + V['W4']['geste']); v['W5'] = max(T['clac'] + .40, v['W4'] + d('W4') + .16); T['prix'] = q(v['W5'] - .05); T['compris'] = q(v['W5'] + V['W5']['second'])
+v['W6'] = v['W5'] + d('W5') + .18; T['toi'] = q(v['W6'] - .03); T['metier'] = q(v['W6'] + V['W6']['second']); T['arza'] = T['toi']; T['cta'] = q(T['metier'] + .14); g0 = v['W6'] + .10; T['defile'] = [q(g0 + .46 * i) for i in range(3)]
+T['fin'] = q(v['W6'] + d('W6') + 1.75); T['plein2'] = q(T['fin'] - .34)
+T['textes'] = [['boxe', T['plein2'], 99], ['boxe', -1, T['plein1']], ['cible', T['plein2'], 99], ['cible', -1, T['plein1']], ['parfum', T['plein1'], T['glisse1'] + .06], ['bains', T['glisse1'] + .10, T['nuit']], ['elec', T['nuit'] + .16, T['prix']], ['prix', T['prix'], T['toi']], ['compris', T['compris'], T['toi']], ['toi', T['toi'], T['plein2']], ['metier', T['metier'], T['plein2']], ['arza', T['arza'], T['plein2']], ['cta', T['cta'], T['plein2']]]
 T['voix'] = {k: r(x) for k, x in v.items()}
 # le chemin du doigt sur la fumée (points de l'image, 0 à 1), partagé avec fumee.html
-P = np.array([[.60, .70], [.40, .60], [.36, .45], [.60, .38], [.80, .52], [.86, .72], [.60, .80], [.20, .74], [.10, .52], [.22, .30]]); n = int((T['glisse1'] - .30 - T['fum']) * 60); u = np.linspace(0, 1, n) ** .9 * (len(P) - 1)
+P = np.array([[.60, .70], [.43, .62], [.37, .49], [.50, .39], [.64, .45], [.65, .60], [.48, .69], [.37, .58], [.52, .47], [.83, .43]]); n = int((T['glisse1'] - .30 - T['fum']) * 60); u = np.linspace(0, 1, n) ** .9 * (len(P) - 1)
 def cat(a, x): i = np.clip(np.floor(x).astype(int), 0, len(a) - 2); f = (x - i)[:, None]; p = lambda k: a[np.clip(i + k, 0, len(a) - 1)]; return .5 * (2 * p(0) + (p(1) - p(-1)) * f + (2 * p(-1) - 5 * p(0) + 4 * p(1) - p(2)) * f ** 2 + (3 * p(0) - p(-1) - 3 * p(1) + p(2)) * f ** 3)
 T['chemin'] = [[r(a), r(b)] for a, b in cat(P, u)]
 json.dump(T, open(D + 'temps.json', 'w'), indent=0)
@@ -47,5 +47,5 @@ def pose(t):
     return dict(e=.5, x=cx, y=cy + L * math.cos(an), z=cz + L * math.sin(an), a=an, t=to, r=.05 * math.sin(w * 3.1), h=h)
 F = {}; N = round(T['fin'] * 60)
 for f in list(range(0, round(T['parti1'] * 60) + 1)) + list(range(round(T['defile'][2] * 60), N)):
-    t = f / 60; rap = abs(pose(t + .01)['a'] - pose(t)['a']) > .02 or t > ch or t > T['fin'] / 2; n = 9 if (t > ch and t < T['fin'] / 2) or t > T['fin'] - .36 else 5; F[f] = [pose(t + k / n * .6 / 60) for k in range(n)] if rap else [pose(t)]
+    t = f / 60; rap = abs(pose(t + .01)['a'] - pose(t)['a']) > .02 or t > ch or t > T['fin'] / 2; n = 17 if (t > ch and t < T['fin'] / 2) or t > T['fin'] - .60 else 5; F[f] = [pose(t + k / n * .6 / 60) for k in range(n)] if rap else [pose(t)]
 json.dump(F, open(D + 'sac.json', 'w'), separators=(',', ':')); print(T['fin'], len(F), 'images de sac', {k: T[k] for k in T if k not in ('chemin', 'textes', 'voix')}, T['voix'])

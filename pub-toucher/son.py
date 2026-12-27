@@ -21,13 +21,14 @@ t = T['pose']; pose(k('click-tap-soft', .85), t - .02, .9, -.1, .04)
 for i in range(34): u = rn.random() ** .62; a = .04 + u * .80; pose(site('bains/son/carreau', .82 + .5 * rn.random()), t + a, .52 * (1 - .45 * u), float(rn.uniform(-1, 1)) * (.2 + .7 * u), .14)
 # 4. la nuit d'un coup, puis le disjoncteur et l'ampoule
 t = T['nuit']; pose(b('3061', .06, .30, .8, .15), t, .85, 0, .2); pose(k('digital-power-down', 1.2)[:int(.45 * SR)] * np.linspace(1, 0, int(.45 * SR)), t, .24); pose(k('impact-deep-soft', .8), t, .6); glisse(t, .7, .9)
+t = T['faux']; [pose(b('2145', .24, .16, 1.1 + .1 * i, .06), t + .13 * i, .42 - .12 * i, .6, .12) for i in range(2)]; pose(fondu(b('2118', .6, .20, 1.3, .1, 90, 5200), .01, .08), t, .16, .5, .06)
 t = T['clac']; pose(site('electricien/son/clac'), t - .01, 1.2, 0, .14); pose(b('1092', .28, .30, .95, .15), t - .02, .8, 0, .14); pose(k('impact-medium-firm', .9), t, .4)
 for i in range(2): pose(b('2145', .24, .28, 1. + .08 * i, .12), t + .03 + .05 * i, .34, .6, .15)
 pose(k('foley-glass-touch', 1.5), t + .06, .22, .6, .15); d = T['plein2'] - t - .2; pose(fondu(np.tile(b('2118', .3, 4., 1., .1, 90, 5200), 3)[:int(d * SR)], .1, .1), t + .15, .065, .5, .04)
 t = T['prix']; t -= .03; pose(fondu(k('impact-heavy-firm', .92)[:int(.22 * SR)], .001, .15), t, .95, 0, .10); pose(site('boxe/son/cloche'), T['compris'] + .32, .34, .1, .16); pose(k('impact-medium-firm', 1.05), T['compris'], .62, -.1, .12)
 # 5. les quatre sites défilent sous le doigt ; le sac revient
 for i, d in enumerate(T['defile']): glisse(d, 1., 1. + .06 * i)
-pose(k('impact-medium-soft', 1.1), T['metier'], .5, -.1, .1); pose(k('foley-wood-touch', 1.1), T['arza'], .34, .4, .08)
+pose(k('impact-medium-soft', 1.1), T['metier'], .5, -.1, .1); pose(k('foley-wood-touch', 1.1), T['cta'], .40, -.2, .08)
 t = T['plein2']; pose(site('boxe/son/chaine', .82), t - .42, .7, 0, .12); pose(k('foley-fabric-slide', .7), t - .22, .6, 0, .06); pose(k('impact-deep-firm', .85), t - .04, .9, 0, .1); pose(k('foley-fabric-touch', .8), T['fin'] - .10, .4, .2, .05)
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .50 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same'); d[:int(.16 * SR)] = 1.; sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4
 exec(fin)

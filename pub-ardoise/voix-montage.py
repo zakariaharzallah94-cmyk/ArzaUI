@@ -7,7 +7,7 @@ AV = int(.055 * SR); Y, M = {}, {}
 for n, (b, g, v, k, ec) in PR.items():   # phrase : [bloc, graine, vitesse, nombre de morceaux, silence entre deux morceaux]
     x = lit(b, g, v); c = [0] + [z for q in (coupe(x, k) if k > 1 else []) for z in q[1:]] + [len(x)]; y = np.zeros(0, np.float32); m = []
     for i in range(k):
-        p = bords(x[c[2 * i]:c[2 * i + 1]]) if i == 0 else bords(x[max(0, c[2 * i] - AV):c[2 * i + 1]])
+        p = bords(x[max(0, c[2 * i] - (AV if i else 0)):c[2 * i + 1] + (min(int(.09 * SR), max(0, c[2 * i + 2] - c[2 * i + 1] - AV)) if i < k - 1 else 0)])
         if i: y = np.concatenate([y, np.zeros(max(0, int(ec * SR) - AV), np.float32)]); m.append(round((len(y) + AV) / SR, 3))
         else: m.append(0.)
         y = np.concatenate([y, p])
