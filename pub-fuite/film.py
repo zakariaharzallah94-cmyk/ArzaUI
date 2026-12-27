@@ -63,8 +63,9 @@ def base_salon(x):   # x : temps depuis le dernier impact dans la casserole
         a = int(i); k = f'g{a}'
         if k not in CACHE: CACHE[k] = np.nan_to_num(lis(GOU[a])).astype(np.float32)
         p = CACHE[k]; h, w = S.shape[:2]; X, Y = int(round(GC[0] * w)), int(round(GC[2] * h)); X = min(X, w - p.shape[1]); Y = min(Y, h - p.shape[0])
-        if 'gm' not in CACHE: m = np.zeros(p.shape[:2], np.float32); m[14:-14, 14:-14] = 1; CACHE['gm'] = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
-        m = CACHE['gm'] * born((41 - i) / 12); S = S.copy(); z = S[Y:Y + p.shape[0], X:X + p.shape[1]]; z[:] = z * (1 - m) + p * m
+        if 'gm' not in CACHE:   # seulement l'eau : un rectangle entier se voyait sur le mur
+            u, v = REP['salon']['eau'][0]; yy, xx = np.mgrid[Y:Y + p.shape[0], X:X + p.shape[1]].astype(np.float32); q = np.hypot((xx - u * w) / (.188 * w), (yy - (v - .006) * h) / (.058 * h)); CACHE['gm'] = np.clip((1 - q) / .14, 0, 1)[..., None]
+        m = CACHE['gm'] * born((41 - i) / 12); S = S.copy(); z = S[Y:Y + p.shape[0], X:X + p.shape[1]]; z[:] = np.maximum(z + (p - z) * m * 1.75, 0)   # l'onde un peu renforcée : elle doit se lire sur un petit écran
     return S
 def goutte(I, x, y, r, vy):   # vraie petite lentille : fond renversé, bord sombre, deux reflets
     n = int(r * 2.2 + abs(vy) / 120 + 6); xa, ya = int(x) - n, int(y) - n
@@ -83,6 +84,9 @@ def salon(t, plein=True):
     ze = .98 / (.98 - tz); xe = (r['eau'][0][0] * w - w / 2) * ze * k0 + L / 2; ye = (r['eau'][0][1] * h - h * .46) * ze * k0 + H * .46
     for p in T['ploc'] + [T['ploc'][0] + T['fin']]:   # la première goutte est au ralenti, déjà sous les yeux à l'image 0
         lent = p != T['ploc'][1]; x = (p - (t if p < T['fin'] else t + T['fin'])) if p < T['fin'] else 9
+        if -.34 < x <= 0:   # éclaboussure : huit gouttelettes en cloche
+            y = -x
+            for j in range(8): vx, vh, rr = (-250, 190, -110, 330, 60, -330, 120, -40)[j], (560, 640, 820, 470, 930, 430, 700, 760)[j], (5.5, 6.5, 5, 4.5, 6, 4, 4.5, 7)[j]; dy = vh * y - 2600 * y * y; I = goutte(I, xe + vx * y, ye - 14 - dy, rr, 500) if dy > -10 else I
         if 0 < x < .9: vy = 1150 if lent else 4200; I = goutte(I, xe, ye - vy * x - 10, 21, vy)
     return I
 # ---------- 2. le camion d'en face, vu à travers la vitre ----------
