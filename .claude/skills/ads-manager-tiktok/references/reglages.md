@@ -50,7 +50,7 @@ Chaque page : `https://ads.tiktok.com/help/article/<nom>?lang=fr`. Le nom de la 
 ## Promouvoir (dans l'appli)
 - La vidéo → ⋯ → Promouvoir, ou `https://www.tiktok.com/promote/web/main`. Objectifs : Obtenir des prospects (messages, appels, formulaire, autre messagerie), ventes, compte, LIVE (`how-to-set-up-promote-for-lead-generation`, 07/2026).
 - Vidéo publique, avec un son original ou de la bibliothèque commerciale, publiée dans le pays du compte. TikTok annonce « jusqu'à environ 1 000 vues pour 10 $ » (blog TikTok for Business, « 3 common questions about Promote ») ; Flonflon a fait 2 153 vues pour 10 €.
-- **Frais** (`supported-methods-of-payment-for-promote`, 09/2025, et support.tiktok.com) : dans l'appli, Apple Pay, Google Pay et pièces = frais en plus, « en général environ 30 % ». Sur le web : carte, sans ces frais. Un solde rendu après une commande arrêtée est remboursable, sauf paiement Apple Pay.
+- **Frais** (`supported-methods-of-payment-for-promote`, 09/2025, et support.tiktok.com) : dans l'appli, Apple Pay, Google Pay et pièces = frais en plus, « en général environ 30 % ». Sur le web : carte, sans ces frais. Un solde rendu après une commande arrêtée est remboursable, sauf paiement Apple Pay ou si Promouvoir est déjà relié à Ads Manager.
 - Vérification d'entreprise : extrait Kbis, extrait SIRENE de l'INSEE ou document de TVA (`business-verification-faqs`). Le cas précis du micro-entrepreneur n'est pas écrit : à confirmer au moment de l'envoi. Messages : `how-to-update-your-tiktok-direct-message-permission-for-tiktok-messaging-ads` (07/2025).
 - Relier Promouvoir à Ads Manager : solde à zéro et aucune commande en cours ; ensuite les commandes y sont visibles (`how-to-integrate-promote-with-tiktok-ads-manager`, 07/2026).
 

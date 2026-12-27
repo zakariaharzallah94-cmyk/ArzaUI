@@ -12,11 +12,11 @@ Détails, sources et dates : `references/algorithme.md` (gratuit) et `references
 
 ## Aujourd'hui, avec 10 € (état au 27/12 : on ne paie pas encore)
 Dans nos relevés, aucune vidéo publiée gratuitement n'a 300 vues ni de chiffre à 2 s. Donc, dans l'ordre :
-1. **Compte Entreprise** (il donne « Plus de messages »). Regarder d'abord si l'option est déjà là : la promotion de Flonflon a compté des clics « message ». Sinon : Profil → ☰ → Paramètres et confidentialité → Compte → Vérification de l'entreprise. Document accepté en France : avis de situation SIRENE de l'INSEE. Réponse en 1 à 5 jours ouvrés.
+1. **Compte Entreprise** (il donne « Plus de messages »). Regarder d'abord si l'option est déjà là (une vidéo → ⋯ → Promouvoir → Obtenir des prospects) : la promotion de Flonflon a compté des clics « message ». Si « Plus de messages TikTok » apparaît, passer à 2. Sinon : Profil → ☰ → Paramètres et confidentialité → Compte → Vérification de l'entreprise. Document accepté en France : avis de situation SIRENE de l'INSEE. Réponse en 1 à 5 jours ouvrés.
    Avant de le faire, dire à l'utilisateur : plus de musique du catalogue grand public, et TikTok conseille **deux comptes séparés** si on poste aussi du contenu personnel (ses vidéos de métacognition).
 2. **Messages ouverts** : Profil → ☰ → Paramètres et confidentialité → Confidentialité → Messages directs → « Tout le monde ».
-3. **Publier** « Cogne », « La vitrine éteinte », « L'ardoise » sans payer, avec les deux déclarations ci-dessous.
-4. **Lire** à 48 h et 300 vues : statistiques de la vidéo, courbe de rétention (doigt sur 0:02 et 0:06), durée moyenne, messages reçus. Demander la capture, la noter dans `resultats-tiktok.md`.
+3. **Publier** sans payer, avec les deux déclarations ci-dessous : « Cogne » (28/12 au plus tard, choix de l'utilisateur), « La vitrine éteinte » mardi 29/12, « L'ardoise » mardi 05/01, toujours 18 h 30.
+4. **Lire** à 48 h et 300 vues : statistiques de la vidéo, part encore là à 2 s et à 6 s si la courbe de rétention la donne, durée moyenne, messages reçus. **Sous 300 vues : ne pas juger, ne pas payer, publier la suivante.** Demander la capture, la noter dans `resultats-tiktok.md`.
 5. **Payer 10 €** sur la meilleure (pas « Cogne », risque de refus expliqué plus bas) seulement si quelqu'un a écrit ou commenté pour de vrai. Sinon, garder les 10 € et refaire un début. Ces seuils sont les nôtres, pas ceux de TikTok.
 
 ## L'algorithme en 6 lignes
@@ -55,8 +55,9 @@ Entre crochets : d'où ça vient. Personne n'a de classement officiel entre ces 
 - Combien accepter par message : `pub acceptée par vente × part des messages qui achètent`. Exemple à remplacer par nos vrais chiffres : 100 € de pub par site vendu et 1 message sur 20 qui achète = 5 € par message au plus.
 
 ### Étape 1 : Promouvoir, 10 € (ARZA)
-**Payer par carte sur l'ordinateur** (tiktok.com/promote/web/main) : dans l'appli, Apple Pay, Google Pay et les pièces ajoutent des frais, environ 30 % selon TikTok.
-La vidéo → Promouvoir → **Obtenir des prospects → Plus de messages TikTok** → Créez votre propre audience : France (ou la région visée), 25 ans et plus, sans centre d'intérêt → 2 jours → relire → l'utilisateur paie lui-même.
+**Par le site, pas par l'appli iPhone** : Apple Pay, Google Pay et les pièces ajoutent des frais, environ 30 % selon TikTok ; une carte sur le site, non.
+Ouvrir `tiktok.com/promote/web/main` dans un navigateur, se connecter, choisir la vidéo → **Obtenir des prospects → Plus de messages TikTok** → Créez votre propre audience : France (ou la région visée), 25 ans et plus, sans centre d'intérêt → 2 jours → relire → l'utilisateur paie lui-même.
+Plan de repli : l'aide décrit « Plus de messages » pour l'appli seulement, et nous n'avons pas vu les écrans du site. Si l'option n'y est pas, faire pareil dans l'appli (la vidéo → ⋯ → Promouvoir) en regardant le total avec les frais avant de valider.
 Une seule vidéo à la fois. Ne pas choisir « plus de vues » ni « plus d'abonnés » : ça achète des curieux.
 
 ### Étape 2 : Ads Manager, 7 jours (ARZA)
