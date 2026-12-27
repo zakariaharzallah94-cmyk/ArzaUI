@@ -19,7 +19,7 @@ PR = np.load(R + 'prof.npy')[..., 0] if os.path.exists(R + 'prof.npy') else lis(
 def niv(n, t):
     q = T['coupure']; u = t - q
     if n == 'rue': return 1. - .12 * np.exp(-(u / .08) ** 2)
-    if u < 0 or t >= T['noir']: return .06 if n == 'enseigne' and 0 <= t - T['noir'] < .075 else .30 if .19 < t < .25 else 1.   # avant la coupure et au retour : tout est allumé
+    if u < 0 or t >= T['noir']: return .06 if n == 'enseigne' and 0 <= t - T['noir'] < .075 else 1.   # avant la coupure et au retour : tout est allumé
     a = {'enseigne': 'c1', 'vitrine': 'c2', 'boutique': 'c2', 'ardoise': 'c3', 'neon': 'c4'}[n]; x = t - T[a]
     if x < 0: return float(np.exp(-u * 24) + .22 * (.13 < u < .17) * (n in ('enseigne', 'vitrine')))
     if n == 'enseigne' and abs(t - T['prix']) < .075: return .06
@@ -32,7 +32,7 @@ cr = png('craie')[..., 3]; h, w = cr.shape; K = SW / 540; coins = np.float32(T.g
 CRAIE = cv2.warpPerspective(cr, cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), coins), (SW, SH), flags=cv2.INTER_AREA); CRAIE = CRAIE * (.72 + .28 * cv2.resize(rnd.random((SH // 2, SW // 2)).astype(np.float32), (SW, SH)))
 # ---------- textes éclairés sur le mur ----------
 MUR = P['rue'].mean(2); GR = np.clip(MUR / (cv2.GaussianBlur(MUR, (0, 0), 26) + 1e-4), .45, 1.5) ** .8
-TX = {f't{i}': png(f't{i}') for i in (0, 2, 3, 4, 5, 6, 7, 8)}; YM = 290
+TX = {f't{i}': png(f't{i}') for i in (0, 2, 3, 4, 5, 6, 7, 71, 72, 73, 8, 81, 82, 83)}; YM = 352
 def mur(t, S):
     for n, a, b in T['textes']:
         if not a <= t < b: continue
@@ -57,13 +57,21 @@ def vue(t):
 im = cv2.imread('/home/user/ArzaUI/portfolio-sites/agence/img/marche.webp', -1)[..., 3]
 def sdf(a): a = cv2.resize(a, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC); a = cv2.GaussianBlur(a, (0, 0), 2.4); b = (a > 127).astype(np.uint8); return cv2.distanceTransform(b, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - b, cv2.DIST_L2, 5)
 MA = {l: [sdf(im[l * 200:(l + 1) * 200, i * 120:(i + 1) * 120]) for i in range(24)] for l in (0, 3)}
-def passant(I, l, phase, xm, prof, tz, sh, sens, force=1.):
+BRUIT = cv2.GaussianBlur(rnd.random((H, L)).astype(np.float32), (0, 0), 5); BRUIT = np.clip((BRUIT - .5) / BRUIT.std() * .2 + .5, 0, 1); PLI = cv2.GaussianBlur(cv2.resize(np.random.default_rng(9).random((44, 34)).astype(np.float32), (600, 720), interpolation=cv2.INTER_CUBIC), (0, 0), 4) - .5
+def passant(I, l, phase, xm, prof, tz, sh, sens, force=1., tel_=0.):
     """xm : position en mètres ; prof : distance à la caméra d'origine ; sens -1 = marche vers la gauche"""
     phase, xm = float(phase), float(xm); i = phase % 24; a, b = int(i) % 24, (int(i) + 1) % 24; s = MA[l][a] * (1 - i % 1) + MA[l][b] * (i % 1); s = s if sens < 0 else s[:, ::-1]
     e = 1994 / (prof - tz); u = 1.74 * e / (177 * 4); cx = L / 2 + xm * e; pied = H / 2 + sh + (1.62 * e) * .985 + e * .02 * 0 - 0.021 * 1994 * 0; M = np.float32([[u, 0, cx - 60 * 4 * u], [0, u, pied - 194 * 4 * u]])
     f = cv2.warpAffine(s, M, (L, H), flags=cv2.INTER_LINEAR, borderValue=-99) * u; m = np.clip(f / 3.4 + .5, 0, 1)[..., None]
-    bord = np.exp(-np.maximum(f, 0) / 2.6)[..., None] * m; gx = cv2.Sobel(cv2.GaussianBlur(f, (0, 0), 2), cv2.CV_32F, 1, 0) / 8; dr = np.clip(-gx, 0, 1)[..., None]; ga = np.clip(gx, 0, 1)[..., None]; pr = born((cx - 250) / 830); fond = cv2.blur(I, (90, 90)); I = I * (1 - m * force) + m * force * (fond * .015 + np.float32([.0010, .0014, .0024])) + bord * (fond * .07 + np.float32([.62, .33, .12]) * force * (dr ** 1.5 * (.03 + .8 * pr ** 2) + ga ** 1.5 * (.03 + .8 * (1 - pr) ** 2)))
-    M2 = np.float32([[u, 0, cx - 60 * 4 * u], [0, -u * .92, pied + 194 * 4 * u * .92]]); g = cv2.warpAffine(s, M2, (L, H), flags=cv2.INTER_LINEAR, borderValue=-99) * u; g = np.clip(g / 26 + .5, 0, 1)[..., None] * np.clip(1 - (YY - pied) / 420, 0, 1)[..., None] * (YY > pied - 4)[..., None]; return I * (1 - .62 * g * force)
+    ep = 30 * e / 316; hh_ = cv2.GaussianBlur(np.sqrt(np.maximum(1 - (1 - np.clip(f / ep, 0, 1)) ** 2, 0)) * ep * .9, (0, 0), 1.6); pli = cv2.warpAffine(PLI, np.float32([[e / 316, 0, cx - 300], [0, e / 316, pied - 700]]), (L, H)); hh_ = hh_ + pli * 5.5 * (m[..., 0] > .5)
+    nx = -cv2.Sobel(hh_, cv2.CV_32F, 1, 0) / 8; ny = -cv2.Sobel(hh_, cv2.CV_32F, 0, 1) / 8; nn = np.sqrt(nx * nx + ny * ny + 1); nx, ny = nx / nn, ny / nn; dq = born((cx - 160) / 760); chaud = np.float32([.62, .33, .12]); hau = np.clip((pied - YY) / (1.74 * e), 0, 1)[..., None]; teint = np.where(hau > .88, np.float32([.030, .020, .014]), np.where(hau > .47, np.float32([.036, .046, .066]), np.float32([.020, .021, .026])))
+    vol = teint * (np.float32([.34, .42, .62]) * (.55 + .45 * np.clip(-ny, 0, 1))[..., None] + chaud * 9 * (np.clip(nx - .15, 0, 1) ** 1.3 * (.10 + dq ** 1.5) + np.clip(-nx - .15, 0, 1) ** 1.3 * (.10 + (1 - dq) ** 1.5))[..., None])
+    bord = np.exp(-np.maximum(f, 0) / 2.6)[..., None] * m; gx = cv2.Sobel(cv2.GaussianBlur(f, (0, 0), 2), cv2.CV_32F, 1, 0) / 8; dr = np.clip(-gx, 0, 1)[..., None]; ga = np.clip(gx, 0, 1)[..., None]; pr = born((cx - 250) / 830); fond = cv2.blur(I, (90, 90)); I = I * (1 - m * force) + m * force * (fond * .012 + vol * .13) + bord * (fond * .07 + np.float32([.62, .33, .12]) * force * (dr ** 1.5 * (.03 + .8 * pr ** 2) + ga ** 1.5 * (.03 + .8 * (1 - pr) ** 2)))
+    M2 = np.float32([[u, 0, cx - 60 * 4 * u], [0, -u * .92, pied + 194 * 4 * u * .92]]); g = cv2.warpAffine(s, M2, (L, H), flags=cv2.INTER_LINEAR, borderValue=-99) * u; y0 = int(born(pied - 30, 0, H - 2)); y1 = min(H, y0 + 620); yy = YY[y0:y1]; ec = np.maximum(yy - pied, 0); on = np.sin(yy * .21) * 3.2 + np.sin(yy * .083 + 1.3) * 4.5 + (BRUIT[y0:y1] - .5) * 26
+    g = cv2.remap(g, XX[y0:y1] + on * np.minimum(ec / 160, 1.4), yy + (BRUIT[y0:y1] - .5) * 18, cv2.INTER_LINEAR, borderValue=-99); g = np.clip(g / (5 + ec * .10) + .5, 0, 1) * np.clip(1 - ec / 560, 0, 1) ** .8 * (yy > pied - 5); co = np.exp(-((XX[y0:y1] - cx) / (.24 * e)) ** 2 - ((yy - pied - .02 * e) / (.045 * e)) ** 2); I = I.copy(); I[y0:y1] *= (1 - force * np.maximum(.86 * g, .72 * co))[..., None]
+    if tel_ > 0:   # elle s'arrête et sort son téléphone : un petit écran, sa lueur sur les mains et le visage
+        px, py = cx + sens * .19 * e, pied - 1.16 * e; r_ = np.hypot((XX - px) / 1.0, (YY - py + .10 * e) / 1.5) / e; I = I + tel_ * (np.exp(-(r_ / .17) ** 2)[..., None] * m * np.float32([.10, .14, .20]) * 1.1 + np.exp(-(r_ / .16) ** 2)[..., None] * np.float32([.10, .14, .20]) * .10); q_ = np.clip(.5 + .5 * (3.0 - np.abs((XX - px) * .92 - (YY - py) * .38)), 0, 1) * np.clip(.5 + (.055 * e - np.abs((YY - py) * .92 + (XX - px) * .38)), 0, 1); I = I * (1 - tel_ * q_[..., None]) + tel_ * q_[..., None] * np.float32([.75, .9, 1.15])
+    return I
 # ---------- tableau électrique ----------
 TAB = [cv2.cvtColor(cv2.imread(f'{R}tab-{k}.png', -1), cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255 for k in range(7)]; TH, TW = TAB[0].shape[:2]; BORDS = [0, int(TW * .3167), TW // 2, int(TW * .6833), TW]
 DO = cv2.imread(R + 'doigt.png', -1)[..., [2, 1, 0, 3]].astype(np.float32) / 255; DO = np.dstack([lin(DO[..., :3]) * DO[..., 3:], DO[..., 3]]); DJ = json.load(open(R + 'doigt.json')); _y = int(np.flatnonzero(DO[..., 3].max(1) > .5)[0]); BOUT = (float(np.flatnonzero(DO[_y + 4, :, 3] > .5).mean()), float(_y))
@@ -77,10 +85,12 @@ def tableau(I, t):
     q = TAB[0].copy()
     for j in range(4):
         x = (t - T[f'c{j + 1}'] + .035) * 60; k = int(born(x, 0, 6)); a, b = BORDS[j], BORDS[j + 1]; q[:, a:b] = TAB[k][:, a:b]
-    sec = sum(np.exp(-(t - T[f'c{j + 1}']) * 22) * np.sin((t - T[f'c{j + 1}']) * 120) for j in range(4) if t > T[f'c{j + 1}']); w = 650; X = L - w - 140; s = w / TW; h = TH * s; y = H + 40 - (H + 40 - 1212) * v + 4 * sec; M = np.float32([[s, 0, X], [0, s, y]])
-    r = cv2.warpAffine(q, M, (L, H), flags=cv2.INTER_AREA); o = cv2.warpAffine(q[..., 3], np.float32([[s * 1.05, 0, X - w * .025], [0, s * 1.05, y - 6]]), (L // 1, H)); o = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (L // 8, H // 8)), (0, 0), 5), (L, H))[..., None]
+    sec = sum(np.exp(-(t - T[f'c{j + 1}']) * 22) * np.sin((t - T[f'c{j + 1}']) * 120) for j in range(4) if t > T[f'c{j + 1}']); w = 700; X = L - w - 80; s = w / TW; h = TH * s; y = H + 40 - (H + 40 - 1088) * v + 4 * sec; M = np.float32([[s, 0, X], [0, s, y]])
+    pw = 58; px = X + w / 2; ya = int(born(y + h * .90, 0, H)); xa = int(px - pw / 2)   # le poteau d'acier qui porte le tableau
+    if ya < H - 2: c = np.linspace(-1, 1, pw); pr_ = .020 + .16 * np.exp(-((c + .55) / .22) ** 2) + .05 * np.exp(-((c - .72) / .16) ** 2); pr_ = pr_[None, :, None] * np.float32([1.0, .72, .46]) * (.75 + .5 * BRUIT[ya:H, xa:xa + pw, None]) * np.clip(.12 + (YY[ya:H, xa:xa + pw, None] - y - h * .93) / 150, .12, 1); I = I.copy(); I[ya:H, xa - 34:xa + pw + 34] *= .55; I[ya:H, xa:xa + pw] = pr_
+    r = cv2.warpAffine(q, M, (L, H), flags=cv2.INTER_AREA); r = cv2.GaussianBlur(r, (0, 0), .7); o = cv2.warpAffine(q[..., 3], np.float32([[s * 1.05, 0, X - w * .025], [0, s * 1.05, y - 6]]), (L // 1, H)); o = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (L // 8, H // 8)), (0, 0), 5), (L, H))[..., None]
     lum = .52 + .16 * sum(t > T[f'c{j + 1}'] for j in range(4)); I = I * (1 - .72 * o) * (1 - r[..., 3:]) + lin(r[..., :3] / np.maximum(r[..., 3:], 1e-3)) * r[..., 3:] * lum * .8
-    ppm = w / .36; k = ppm / DJ['ppm']; mx, my = main(t, X, y, h, ppm); g = cv2.warpAffine(DO, np.float32([[k, 0, mx - BOUT[0] * k], [0, k, my - BOUT[1] * k]]), (L, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR); om = cv2.warpAffine(cv2.GaussianBlur(g[..., 3], (0, 0), 9), np.float32([[1, 0, 16], [0, 1, 22]]), (L, H))[..., None]; return I * (1 - .55 * om * r[..., 3:]) * (1 - g[..., 3:]) + g[..., :3] * lum * .95
+    ppm = w / .36; k = ppm / DJ['ppm']; mx, my = main(t, X, y, h, ppm); g = cv2.warpAffine(DO, np.float32([[k, 0, mx - BOUT[0] * k], [0, k, my - BOUT[1] * k]]), (L, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR); om = cv2.warpAffine(cv2.GaussianBlur(g[..., 3], (0, 0), 6), np.float32([[1, 0, 24], [0, 1, 20]]), (L, H))[..., None]; return I * (1 - .74 * om * r[..., 3:]) * (1 - g[..., 3:]) + g[..., :3] * lum * .95
 # ---------- pluie fine, halo, courbe ----------
 G = rnd.random((260, 5))
 def pluie(I, t, allume):
@@ -95,12 +105,12 @@ def rue(t):
     I, tz, sh = vue(t)
     for l, a, b, x0, v, prof, sens, arr in T['passants']:
         if not a <= t <= b: continue
-        x = t - a; dx = v * x if arr is None or x < arr else v * arr + v * .28 * (1 - np.exp(-(x - arr) / .28)); ph = dx / T['pas'] * 24; f = born((b - t) / .2)
+        x = t - a; dx = v * x if arr is None or x < arr else v * arr + v * .28 * (1 - np.exp(-(x - arr) / .28)); ph = dx / T['pas'] * 24
         if arr is not None and x > arr - .1: but = round((v * (arr + .28) / T['pas'] * 24 - 11) / 12) * 12 + 11; q = dou((x - arr + .1) / .7); ph = ph * (1 - q) + but * q
-        I = passant(I, l, ph, x0 + sens * dx, prof, tz, sh, sens, f)
+        I = passant(I, l, ph, x0 + sens * dx, prof, tz, sh, sens, 1., 0.)
     I = pluie(I, t, 1); return tableau(halo(I), t)
 # ---------- le téléphone ----------
-BON, BOF = png('barre-on'), png('barre-off'); TET, BOU, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1150, 250, 384
+BON, BOF = png('barre-on'), png('barre-off'); TET, BOU, BO2, SUI, DEM, ARZ, T9 = png('tete'), png('bouton'), png('bouton2'), png('suite'), png('demo'), png('arza'), png('t9'); RW, RH, RX, RY = 560, 1150, 250, 384
 def coller(I, q, x, y, a=1., s=1.):
     M = np.float32([[s, 0, x], [0, s, y]]); r = cv2.warpAffine(q, M, (I.shape[1], I.shape[0]), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); k = np.clip(r[..., 3:], 0, 1) * a; c = np.clip(r[..., :3], 0, 1) if s == 1 and x == int(x) and y == int(y) else np.clip(r[..., :3] / np.maximum(r[..., 3:], 1e-3), 0, 1); return I * (1 - k) + c * k
 def masque(x, y, w, h, r): dx = np.abs(XX - (x + w / 2)) - w / 2 + r; dy = np.abs(YY - (y + h / 2)) - h / 2 + r; return np.clip(.5 - (np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0) - r), 0, 1)[..., None]
@@ -108,23 +118,25 @@ def telephone(A, t):
     u = dou((t - T['tel']) / .46) if t < T['telfin'] else 1 - dou((t - T['telfin']) / .42)
     if u <= 0: return A
     w = L + (RW - L) * u; s = w / L; x = RX * u; y = RY * u; h = H + (RH - H) * u; r = 62 * u; e = w / RW; dep = float(np.interp(t, T['def'][0], T['def'][1])); dep = lisse(lambda q: (float(np.interp(q, T['def'][0], T['def'][1])),), t, .12)[0]
-    E = np.ones((H, L, 3), np.float32) * np.float32([.957, .937, .894]); hh = H * s - 60 * u * s; M = np.float32([[s, 0, x], [0, s, y - dep * e - 30 * u * s]]); a = cv2.warpAffine(A, M, (L, H), flags=cv2.INTER_AREA, borderValue=(0, 0, 0)); m = ((YY >= y - dep * e - 30 * u * s) & (YY < y - dep * e + 936 * e))[..., None]; E = np.where(m & (YY < y - dep * e + 936 * e)[..., None], a, E)
-    E = coller(E, SUI, x, y - dep * e + 936 * e, 1, e); voile = np.clip(1 - (YY - y) / (150 * e), 0, 1)[..., None] * (YY >= y)[..., None]; E = E * (1 - .55 * voile * u); E = coller(E, TET, x, y + 6 * e, dou((u - .55) / .4), e); yb = y + h - 97 * e + (1 - dou((u - .6) / .4)) * 110 * e
-    if t > T['doigt']: pr = np.exp(-((t - T['doigt'] - .08) / .06) ** 2); E = coller(E, BOU, x, yb, 1, e) * 1.
-    else: E = coller(E, BOU, x, yb, 1, e)
+    E = np.ones((H, L, 3), np.float32) * np.float32([.957, .937, .894]); bas = min(936 * e + 170 * (1 - u) * e, H * s - 30 * u * s - 1 + 12 * (u < .02)); secou = 5 * np.sin((t - T['doigt']) * 95) * np.exp(-max(0, t - T['doigt'] - .30) * 9) * (t > T['doigt'] + .08) * u; x += secou; M = np.float32([[s, 0, x], [0, s, y - dep * e - 30 * u * s]]); a = cv2.warpAffine(A, M, (L, H), flags=cv2.INTER_AREA, borderValue=(0, 0, 0)); m = ((YY >= y - dep * e - 30 * u * s) & (YY < y - dep * e + bas))[..., None]; E = np.where(m, a, E)
+    E = coller(E, SUI, x, y - dep * e + bas, 1, e); voile = np.clip(1 - (YY - y) / (150 * e), 0, 1)[..., None] * (YY >= y)[..., None]; E = E * (1 - .55 * voile * u); E = coller(E, TET, x, y + 6 * e, dou((u - .55) / .4), e); yb = y + h - 97 * e + (1 - dou((u - .6) / .4)) * 110 * e
+    E = coller(E, BO2 if t > T['doigt'] + .03 else BOU, x, yb, 1, e)
     f = cv2.resize(cv2.GaussianBlur(cv2.resize(A, (L // 6, H // 6)), (0, 0), 7), (L, H)) * (1 - .62 * u); om = masque(x - 30, y + 30, w + 60, h + 50, 90); om = cv2.resize(cv2.GaussianBlur(cv2.resize(om, (L // 8, H // 8)), (0, 0), 6), (L, H))[..., None]; f = f * (1 - .6 * om * u)
     b = 15 * u; co = masque(x - b, y - b, w + 2 * b, h + 2 * b, r + b); c0 = masque(x - b + 2.5, y - b + 2.5, w + 2 * b - 5, h + 2 * b - 5, r + b - 2.5); met = np.float32([.36, .38, .42]) * (1 + .9 * np.exp(-((XX - x - w * .2 - (YY - y) * .25) / 160) ** 2))[..., None]; f = f * (1 - co) + co * (met * (1 - c0) + .012 * c0)
-    q = masque(x, y, w, h, r); O = f * (1 - q) + E * q; k = dou((u - .7) / .3); O = coller(O, DEM, RX + (RW - DEM.shape[1]) / 2, RY + RH + 34, k); return coller(O, T9, 60, 92 - (1 - k) * 30, k)
+    q = masque(x, y, w, h, r); O = f * (1 - q) + E * q; k = dou((u - .7) / .3); O = coller(O, DEM, RX + (RW - DEM.shape[1]) / 2, RY + RH + 34, k); O = coller(O, T9, 60, 92 - (1 - k) * 30, k); z = t - T['doigt']   # le doigt vient appuyer sur « Appeler »
+    if -.42 < z < .50:
+        bx, by = RX + RW * .56, RY + RH - 50; v = dou((z + .42) / .40) if z < .12 else 1 - ent((z - .12) / .36); ap = 26 * np.exp(-(z / .06) ** 2); K_ = 1.32; mx, my = bx + 260 * (1 - v), by + 620 * (1 - v) + 34 - ap; g = cv2.warpAffine(DO, np.float32([[K_, 0, mx - BOUT[0] * K_], [0, K_, my - BOUT[1] * K_]]), (L, H), flags=cv2.INTER_LINEAR); om = cv2.warpAffine(cv2.GaussianBlur(g[..., 3], (0, 0), 14), np.float32([[1, 0, 22], [0, 1, 26]]), (L, H))[..., None]; O = O * (1 - .45 * om) * (1 - g[..., 3:]) + np.power(np.clip(g[..., :3] / np.maximum(g[..., 3:], 1e-3) * .95, 0, 1), 1 / 2.2) * g[..., 3:]
+    return O
 def image(t):
     t = t % T['fin']; A = courbe(rue(t)); A = A * VI; A = telephone(A, t)
     e = 1. if t < T['coupure'] or t >= T['c4'] + .08 else 0.; u = dou((t - T['tel']) / .25) if t < T['telfin'] else 1 - dou((t - T['telfin'] - .2) / .25); s = 1 + .05 * np.exp(-max(0, t - T['c4'] - .08) / .09) * (t >= T['c4'] + .08)
-    if u < 1: q = BON if e else BOF; A = coller(A, q, 60 - 450 * (s - 1), 146 - 40 * (s - 1), 1 - u, s)
-    if T['signe'] <= t < T['noir']: A = coller(A, ARZ, 690 + (1 - sort((t - T['signe']) / .3)) * -40, 372, dou((t - T['signe']) / .2))
+    if u < 1: q = BON if e else BOF; A = coller(A, q, 60 - 450 * (s - 1), 176 - 40 * (s - 1), 1 - u, s)
+    if T['signe'] <= t < T['noir']: A = coller(A, ARZ, 690 + (1 - sort((t - T['signe']) / .3)) * -40, 392, dou((t - T['signe']) / .2))
     g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0085, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 def sous(f):
     t = f / IPS; vit = any(a - .02 < t < a + d for a, d in ((T['tel'], .5), (T['telfin'], .46)))
     if not vit: return image(t)
-    return sum(lin(np.clip(image(t + k / 4 * .7 / IPS), 0, 1)) for k in range(4)) ** (1 / 2.2) / 4 ** (1 / 2.2)
+    return sum(lin(np.clip(image(t + k / 8 * .7 / IPS), 0, 1)) for k in range(8)) ** (1 / 2.2) / 8 ** (1 / 2.2)
 if __name__ == '__main__':
     d, q = sys.argv[1], sys.argv[2]; os.makedirs(d, exist_ok=True); N = round(T['fin'] * IPS); F = range(*[int(x) for x in q.split(':')]) if ':' in q else [round(float(x) * IPS) for x in q.split(',')]
     for f in F:

@@ -32,14 +32,17 @@ ronron(n + .7, T['tel'] + .1, .10, .35); ronron(T['prix'] + .1, T['fin'], .09, .
 t = T['tabfin']; pose(k('mechanical-slider-light', 1.1), t, .30, 0, .06); pose(k('mechanical-latch-light', .9), t + .28, .30)
 # le téléphone : verre, coque, le pouce qui fait défiler
 t = T['tel']; pose(k('foley-glass-slide', .8), t, .40, 0, .08); pose(k('foley-plastic-touch', .8), t + .40, .66, 0, .06); pose(k('mechanical-latch-light', 1.1), t + .41, .38)
-for x, v, g in ((T['def'][0][0], 1.2, .42), (T['def'][0][2], 1.35, .40), (T['def'][0][4], .95, .46)): pose(k('click-tap-soft', .9), x - .02, .42, .1, .03); pose(fondu(k('foley-glass-slide', v)[:int(.34 * SR)], .02, .1), x, g, .1, .04); pose(k('data-tick', .8), x + .30, .16, .1, .04)
+for x, v, g in ((T['def'][0][0], 1.2, .42),): pose(k('click-tap-soft', .9), x - .02, .42, .1, .03); pose(fondu(k('foley-glass-slide', v)[:int(.34 * SR)], .02, .1), x, g, .1, .04); pose(k('data-tick', .8), x + .30, .16, .1, .04)
+t = T['doigt']; pose(k('click-tap-soft', .85), t - .02, .9, .1, .04); pose(k('foley-glass-touch', .8), t - .01, .4, .1, .04)
+for i in range(2): pose(fondu(b('2118', 1.2, .16, 2.3, .02, 160, 5200), .006, .03), t + .10 + .22 * i, .42, .1, .05)   # il vibre
+for i in range(8): x = np.arange(int(.045 * SR)) / SR; pose(np.sin(6.2832 * (1480 if i % 2 else 1180) * x) * np.exp(-x * 34) * .5, t + .10 + .052 * i, .34, .05, .12)   # il sonne
 t = T['telfin']; pose(k('foley-glass-slide', .75), t - .02, .40, 0, .08); pose(k('mechanical-latch-heavy', 1.1), t + .36, .42)
 # l'enseigne change : 1 000 €
 clac(T['prix'], 3, 1.1); pose(k('impact-heavy-firm', .95), T['prix'] + .03, .62, 0, .22); pose(k('impact-deep-soft', .9), T['prix'] + .03, .6)
 for i in range(3): pose(k('foley-glass-touch', 1.4 + .1 * i), T['prix'] + .08 + .035 * i, .18, -.3 + .3 * i, .15)
-pose(b('3061', .06, .25, 1.1, .1), next(a for n, a, b in T['textes'] if n == 't7'), .40, -.2, .15); pose(k('props-shop-bell'), V['V7'] - .06, .50, .35, .18); pose(b('3061', .06, .25, 1.25, .1), T['signe'], .32, .2, .12)
+[pose(b('3061', .06, .25, 1.1 + .06 * i, .1), a, .44, -.2 + .1 * i, .15) for i, (n, a, _) in enumerate([q for q in T['textes'] if q[0][:2] == 't7'])]; [pose(k('mechanical-switch-light', 1. + .07 * i) if 'mechanical-switch-light' in KIT else k('click-tap-soft', 1.1 + .1 * i), a, .6, .1, .05) for i, (n, a, _) in enumerate([q for q in T['textes'] if q[0][:2] == 't8' and len(q[0]) > 2])]; pose(k('props-shop-bell'), V['V7'] - .06, .50, .35, .18); pose(b('3061', .06, .25, 1.25, .1), T['signe'], .32, .2, .12)
 z = T['noir']; clac(z, 3, .8); [pose(k('foley-glass-touch', 1.4 + .1 * i), z + .05 + .035 * i, .15, -.3 + .3 * i, .15) for i in range(3)]
-z = T['coupure']; pose(b('2145', .24, .16, 1.1, .05), .19, .5, 0, .08); clac(z, 4, 1.7); pose(k('impact-deep-soft', .8), z, 1.1); pose(k('digital-power-down', 1.5)[:int(.35 * SR)] * np.linspace(1, 0, int(.35 * SR)), z + .01, .22)
+z = T['coupure']; clac(z, 4, 1.7); pose(k('impact-deep-soft', .8), z, 1.1); pose(k('digital-power-down', 1.5)[:int(.35 * SR)] * np.linspace(1, 0, int(.35 * SR)), z + .01, .22)
 pl = np.tile(b('1289', 2., 9., 1., .4, 200, 9000), 3)[:N]; pl *= .0085 / np.sqrt((pl ** 2).mean()); sec += pl[:, None]   # la pluie, jamais de silence total
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .55 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same'); _a = int((T['coupure'] - .03) * SR); d[_a:_a + int(.30 * SR)] = 1.; sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4
 exec(fin)

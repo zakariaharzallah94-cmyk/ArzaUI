@@ -6,3 +6,4 @@ $B decor.py -- --fmt haut --l 1296 --ech 20 --sortie $O --seul fond --circuits f
 $B decor.py -- --fmt haut --l 1296 --ech 20 --sortie $O --seul fond --mur carreaux --suf -c --circuits fenetre,ampoule
 $B main.py -- --pose poing --inc 32 --glb $G --l 900 --ech 40 --sortie $O
 $B main.py -- --pose index --glb $G --l 900 --ech 40 --sortie $O
+$B main.py -- --pose gant --inc 32 --glb $G --l 900 --ech 40 --sortie $O
