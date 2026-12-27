@@ -11,10 +11,10 @@ def pas(t, i, g, pan, femme=False):
 # les passants : un pas à chaque pose du talon (images 5 et 17 du cycle de 24)
 for l, a, z, x0, v, prof, sens, arr in T['passants']:
     for n in range(14):
-        t = a + (5 + 12 * n) / 24 * T['pas'] / v
+        t = a + (5 + 12 * n) / 24 * T['pas'][l] / v
         if t > z or (arr and t > a + arr + .15): break
         x = x0 - v * (t - a)
-        if abs(x) < 2.3: pas(t, n, (.60 if l == 0 else .55) * (1 - .22 * abs(x)), float(np.clip(x / 2, -.7, .7)), l == 3)
+        if abs(x) < 2.3: pas(t, n, (.60 if l == 0 else .55) * (1 - .22 * abs(x)), float(np.clip(x / 2, -.7, .7)), l == 1)
         if l == 0 and n % 2 == 0 and abs(x) < 2: pose(k('props-splash', 1.25 + .1 * n), t + .01, .13, float(np.clip(x / 2, -.7, .7)), .1)
 pose(k('props-splash', .95), .02, .30, .4, .15); pose(b('0514', 1.12, .26, .85, .1), .02, .45, .35, .15)   # première image : le pied dans la flaque
 # le tableau monte, se cale

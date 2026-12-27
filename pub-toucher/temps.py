@@ -46,5 +46,5 @@ def pose(t):
     return dict(e=.5, x=cx, y=cy + L * math.cos(an), z=cz + L * math.sin(an), a=an, t=to, r=.05 * math.sin(w * 3.1), h=h)
 F = {}; N = round(T['fin'] * 60)
 for f in list(range(0, round(T['parti1'] * 60) + 1)) + list(range(round((T['fin'] - .62) * 60), N)):
-    t = f / 60; rap = abs(pose(t + .01)['a'] - pose(t)['a']) > .02 or t > ch or t > T['fin'] / 2; F[f] = [pose(t + k / 5 * .6 / 60) for k in range(5)] if rap else [pose(t)]
-json.dump(F, open(D + 'sac.json', 'w')); print(T['fin'], len(F), 'images de sac', {k: T[k] for k in T if k not in ('chemin', 'textes', 'voix')}, T['voix'])
+    t = f / 60; rap = abs(pose(t + .01)['a'] - pose(t)['a']) > .02 or t > ch or t > T['fin'] / 2; n = 9 if (t > ch and t < T['fin'] / 2) or t > T['fin'] - .36 else 5; F[f] = [pose(t + k / n * .6 / 60) for k in range(n)] if rap else [pose(t)]
+json.dump(F, open(D + 'sac.json', 'w'), separators=(',', ':')); print(T['fin'], len(F), 'images de sac', {k: T[k] for k in T if k not in ('chemin', 'textes', 'voix')}, T['voix'])
