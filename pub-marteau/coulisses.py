@@ -16,18 +16,23 @@ def titre():
     for t, cy, px in (("RIEN N’EST", 1130, 196), ("FILMÉ, ICI.", 1310, 196)):
         d.text((60, cy), t, font=ImageFont.truetype(POL, px), fill=255, anchor='lm')
     return np.asarray(C.rotate(1.2, center=(60, 1220), resample=Image.BICUBIC), np.float32) / 255
-TIT = titre(); OMB = cv2.GaussianBlur(np.roll(TIT, 14, 0), (0, 0), 16)
-def texte(I, u=1.):   # u : le titre s'efface vers le bas quand le coup part
-    q = (TIT * u)[..., None]; return I * (1 - .72 * (OMB * u)[..., None]) * (1 - q) + q * np.float32([226, 244, 255])
+def plaques():   # sur le vrai mur, le titre est posé sur deux bandes sombres : il se lit par-dessus les pancartes
+    P = np.zeros((H, W), np.uint8); D = cv2.warpAffine(TIT, cv2.getRotationMatrix2D((60, 1220), -1.2, 1), (W, H))
+    for a, b in ((1000, 1218), (1218, 1440)):
+        y, x = np.nonzero(D[a:b] > .5); P[max(0, a + y.min() - 26):a + y.max() + 26, max(0, x.min() - 34):x.max() + 34] = 255
+    return cv2.warpAffine(P, cv2.getRotationMatrix2D((60, 1220), 1.2, 1), (W, H), flags=cv2.INTER_CUBIC).astype(np.float32) / 255
+TIT = titre(); PLQ = plaques(); OMB = cv2.GaussianBlur(np.roll(TIT, 14, 0), (0, 0), 16)
+def texte(I, u=1., k=0.):   # u : part visible du titre (nombre ou masque), k : part des bandes
+    q = (TIT * u)[..., None]; b = (PLQ * k)[..., None]; I = I * (1 - .72 * (OMB * u)[..., None]) * (1 - b) + b * np.float32([26, 24, 16]); return I * (1 - q) + q * np.float32([226, 244, 255])
 def onde(c, u):
     r = np.hypot(xx - c[0] * W, yy - c[1] * H); R_ = (1 - (1 - u) ** 2.2) * 1.12 * H; m = np.clip((R_ - r) / 4, 0, 1); a = np.exp(-((r - R_) / 8) ** 2) + .35 * np.exp(-np.clip(R_ - r, 0, None) / 100) * (r < R_); return m[..., None], (a * (1 - .7 * u))[..., None]
 def cadre(j):
-    if j < CHUTE: return texte(lis(R, N0 - CHUTE + j))   # tout tombe, la vieille pancarte se repose, le marteau arrive
-    if j < CHUTE + ONDE: m, a = onde((.62, .33), (j - CHUTE + .5) / ONDE); return texte(lis(R, 0) * (1 - m) + maq(0) * m + a * ORG)
+    if j < CHUTE: return texte(lis(R, N0 - CHUTE + j), 1, 1)   # tout tombe, la vieille pancarte se repose, le marteau arrive
+    if j < CHUTE + ONDE: m, a = onde((.62, .33), (j - CHUTE + .5) / ONDE); return texte(lis(R, 0) * (1 - m) + maq(0) * m, 1, (1 - m)[..., 0]) + a * ORG
     if j < INTRO: return texte(maq(700 + j - CHUTE - ONDE))
     i = j - INTRO; t = (i + .5) / IPS
     if t < T1: return texte(maq(i))
-    if t < T1 + DUR: m, a = onde((.35, .33), (t - T1) / DUR); return texte(maq(i) * (1 - m) + lis(R, i) * m + a * ORG, 1 - (t - T1) / DUR)
+    if t < T1 + DUR: m, a = onde((.35, .33), (t - T1) / DUR); return texte(maq(i), 1) * (1 - m) + lis(R, i) * m + a * ORG   # l'onde efface le titre
     for a_, b_ in SCANS:   # bande inclinée qui descend
         if a_ <= i < b_:
             u = (i - a_ + .5) / (b_ - a_); y = yy + .10 * (xx - W / 2); c = -.30 * H + u * 1.60 * H; h = .21 * H; m = np.clip((h - np.abs(y - c)) / 2, 0, 1)[..., None]; g = np.exp(-((np.abs(y - c) - h) / 4) ** 2) + .30 * np.exp(-np.abs(np.abs(y - c) - h) / 46); return lis(R, i) * (1 - m) + maq(i) * m + g[..., None] * ORG
