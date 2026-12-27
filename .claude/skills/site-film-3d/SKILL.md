@@ -118,7 +118,7 @@ Modèle : `portfolio-sites/tools/chocolat.py` (tout est modelé en code, aucun m
 - Mer : courant plus rapide au centre (deux temps fondus), deux bras en spirale logarithmique (montée douce, chute raide), écume échantillonnée dans le repère du tourbillon (angle + k·ln r), sinon elle fait des plaques.
   Reflet du ciel selon l'angle, traînée de lumière tenue près des textes, reflet de la personne coupé par les vagues. Le doigt fait des ronds dans l'eau.
 - Bascule : une ligne d'eau (somme de sinus) monte à l'écran au début du défilement ; au-dessus la mer, dessous les bulles, les rayons et les voiles. L'écume épaisse suit la ligne.
-- Points réguliers sous l'eau = perles : décaler au hasard et varier les tailles. Boutons : l'eau monte dedans (`.btn .eau`), gouttes au toucher.
+- Sous l'eau, des milliers de points font de la neige (relecteur, 8/10) : en garder 6 %, en bulles creuses qui montent, et donner la matière à la paroi (`voile()` : dentelle étirée par le courant). Garder ces filets jusque dans le blanc final. 9,1/10 ensuite. Boutons : l'eau monte dedans (`.btn .eau`), gouttes au toucher.
 - Élément ajouté en premier dans un bouton : pas un `<span>` si le code cherche `span` pour changer le texte. Lune dans une image de fond : vérifier à 1920 qu'elle ne passe pas sous le titre.
 - Paysages avec personnes et vraies ombres : `tools/nuit.py`.
 
