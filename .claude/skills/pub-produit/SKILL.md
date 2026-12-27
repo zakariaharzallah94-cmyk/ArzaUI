@@ -142,3 +142,11 @@ Exemple complet : `references/organiseur-auto.md`.
 
 ## Référence à garder : « Voici un SaaS à 4 000 € » (andromis.com, 51 s, 20 000 vues, 985 enregistrements, envoyée le 27/12)
 - Prix dit dès la première seconde, compteur qui monte (3 000 → 4 000), étapes numérotées 1/7, écran de l'appli en haut, code tapé en bas. Attire surtout des curieux et des développeurs. Idée à faire : « Voici un site à 1 000 € » avec nos vrais sites.
+
+## Leçons des seconds passages (27/12, « Cogne » 7,3 / 7,8, « L'ardoise » 7,3 / 8, « Tape le nom » 8,1 / 9)
+- Tout ce qui arrive à l'écran dans l'accroche doit **se poser et rester** : des ardoises qui traversent et ressortent font « défaut ». Pièces posées nues d'abord, puis écrites à la craie avec la voix.
+- Une barre d'adresse visible dès la première image fait comprendre « site » sans lire ; à la fin elle tape d'autres métiers (`ton-nom-macon.fr`…) : chacun se reconnaît et la fin bouge.
+- Après la dernière phrase : 1,3 s au plus. Un geste revient (le gant), jamais une image qui attend. Noir complet : 1 s au plus.
+- Fumée ou poudre sur un mur : volume coloré qui prend la lumière de la pièce, pas une multiplication (tache sombre). Ombre d'un objet haut : la diluer avec la hauteur, sinon on voit une tache sans objet.
+- Flou par sous-images captées : combler entre deux sous-images par petites translations / échelles (`comble`, `lisse` dans `pub-toucher/film.py`) au lieu d'en capter trois fois plus.
+- Avant de monter : lire **chaque** image (`lum3.py` dans le même esprit) ; un rendu coupé laisse des fichiers vides de 0 octet que la reprise saute.
