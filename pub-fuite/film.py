@@ -29,7 +29,7 @@ def mat(S, s, cx=.5, cy=.5, ax=None, ay=None):   # S rempli à l'échelle s, le 
     h, w = S.shape[:2]; k = L / w * s; ax = cx if ax is None else ax; ay = cy if ay is None else ay; return np.float32([[k, 0, ax * L - cx * w * k], [0, k, ay * H - cy * h * k]])
 def vue(S, M): return cv2.warpAffine(S, M, (L, H), flags=cv2.INTER_CUBIC if M[0, 0] > .98 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
 # ---------- lettrages : encre posée sur la tôle, dans sa perspective, éclairée comme elle ----------
-TXF = {k: png('c-' + k) for k in ('f0', 'f1', 'f2', 'f3', 'f4', 'a')}
+TXF = {k: png('c-' + k) for k in ('f0', 'f1', 'f2', 'f3', 'f4', 'a', 'a1', 'a2', 'a3')}
 def quad(rep, cle, S, M, dx=0.): h, w = S.shape[:2]; return np.float32([[(x + dx) * w * M[0, 0] + M[0, 2], y * h * M[1, 1] + M[1, 2]] for x, y in rep[cle]])
 def poser(I, q, Q, alb, sombre, ombre=0.):
     h, w = q.shape[:2]; W = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), Q); p = np.dstack([lin(q[..., :3]) * q[..., 3:], q[..., 3]]); ec = abs(Q[1][0] - Q[0][0]) / w
@@ -138,17 +138,19 @@ def flanc(t):
     if d < 1:   # la ligne du métier bascule comme un volet
         o = TXF[{'f1': 'f0', 'f2': 'f1', 'f3': 'f2'}[n]]; q = q.copy(); a = 0 if n == 'f3' else 262; h = 504 - a; z = (o if d < .5 else q)[a:]; e = max(.02, abs(1 - 2 * d)); r = cv2.resize(z, (z.shape[1], max(2, int(h * e))), interpolation=cv2.INTER_AREA); q[a:] = 0; y = a + (h - r.shape[0]) // 2; q[y:y + r.shape[0]] = r
     I = poser(I, q, Q, .78, True); z = t - T['aimant']
-    if z > -.12: k = 1 + 1.6 * ent(-z / .12) if z < 0 else 1 + .03 * np.exp(-z * 18) * np.cos(z * 60); c = sous_quad(Q, .155, 1.06, .845, 1.06 + .69 * .189 * 2.52 / .84); m = c.mean(0); c = (c - m) * k + m; I = poser(I, TXF['a'], np.float32(c), .78, True, ent(-z / .12) if z < 0 else .02)
+    A = TXF[{'f0': 'a', 'f1': 'a1', 'f2': 'a2', 'f3': 'a3'}[n if d >= .5 else {'f1': 'f0', 'f2': 'f1', 'f3': 'f2'}[n]]]
+    if d < 1: e = max(.02, abs(1 - 2 * d)); r = cv2.resize(A, (A.shape[1], max(2, int(A.shape[0] * e))), interpolation=cv2.INTER_AREA); A = np.zeros_like(A); y = (A.shape[0] - r.shape[0]) // 2; A[y:y + r.shape[0]] = r   # l'aimant se retourne avec le métier
+    if z > -.12: k = 1 + 1.6 * ent(-z / .12) if z < 0 else 1 + .03 * np.exp(-z * 18) * np.cos(z * 60); c = sous_quad(Q, .155, 1.06, .845, 1.06 + .69 * .189 * 2.52 / .84); m = c.mean(0); c = (c - m) * k + m; I = poser(I, A, np.float32(c), .78, True, ent(-z / .12) if z < 0 else .02)
     return I
 # ---------- 5. le téléphone ----------
 PO = json.load(open(ICI + '/pouces.json')); TAB = {int(k): v for k, v in PO['table'].items()}; EC = R + 'ecran/'; MA = os.environ.get('MAINS', R + 'mains/'); RX, RY, RW, RH = 184.5, 372.5, 711, 1555
 def telephone(A, t, a0, a1):
     u = ress((t - a0) / 1.0, .9, 9) if t < a1 else 1 - ent((t - a1) / .24)
     if t < a0 or t > a1 + .24: return A
-    n = int(round(t * IPS)); p = f'{EC}{n:04d}.jpg'; E = cv2.imread(p) if os.path.exists(p) else None; E = np.full((RH, RW, 3), 255, np.uint8) if E is None else E; q = MEMO.get(('m', TAB.get(n // 2)))
-    if q is None and n // 2 in TAB:
-        f = f'{MA}{TAB[n // 2]:04d}.webp'; q = cv2.imread(f, -1) if os.path.exists(f) else None
-        if q is not None: q = cv2.resize(q, (L, H), interpolation=cv2.INTER_CUBIC); MEMO.clear(); MEMO[('m', TAB[n // 2])] = q
+    n = int(round(t * IPS)); E = next((cv2.imread(f'{EC}{i:04d}.jpg') for i in range(n, n - 20, -1) if os.path.exists(f'{EC}{i:04d}.jpg')), None); nd = next((i for i in range(n // 2, n // 2 - 10, -1) if i in TAB), -1); E = np.full((RH, RW, 3), 255, np.uint8) if E is None else E; q = MEMO.get(('m', TAB.get(nd)))
+    if q is None and nd in TAB:
+        f = f'{MA}{TAB[nd]:04d}.webp'; q = cv2.imread(f, -1) if os.path.exists(f) else None
+        if q is not None: q = cv2.resize(q, (L, H), interpolation=cv2.INTER_CUBIC); MEMO.clear(); MEMO[('m', TAB[nd])] = q
     K = np.zeros((H, L, 4), np.float32); ms = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - RX - RW / 2) - RW / 2 + 100, 0), np.maximum(np.abs(YY - RY - RH / 2) - RH / 2 + 100, 0)) - 100), 0, 1); e = cv2.warpAffine(E, np.float32([[1, 0, RX], [0, 1, RY]]), (L, H)).astype(np.float32)[..., ::-1] / 255; K[..., :3] = e * ms[..., None]; K[..., 3] = ms
     if q is not None: a = q[..., 3:].astype(np.float32) / 255; c = q[..., 2::-1].astype(np.float32) / 255; K = K * (1 - a) + np.dstack([c, np.ones((H, L), np.float32)]) * a
     else: m2 = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - 540) - 384 + 120, 0), np.maximum(np.abs(YY - 1150) - 806 + 120, 0)) - 120), 0, 1); K = np.dstack([K[..., :3], np.maximum(K[..., 3], m2)])
@@ -165,8 +167,9 @@ def coller(I, q, x, y, a=1., s=1., cx=None):
     h, w = q.shape[:2]; cx = w / 2 if cx is None else cx; M = np.float32([[s, 0, x - cx * s + 0], [0, s, y - h / 2 * (s - 1)]]); r = cv2.warpAffine(q * [1, 1, 1, 1] if 0 else np.dstack([q[..., :3] * q[..., 3:], q[..., 3]]), M, (L, H), flags=cv2.INTER_LINEAR); k = r[..., 3:] * a; return I * (1 - k) + np.clip(r[..., :3], 0, 1) * a
 def titres(I, t):
     for n, a, b, y in TITRES:
+        if n == 't15': y += 66 * dou((t - T['fin3d'] - .04) / .30)
         if a <= t < b: x = t - a; k = 1. if a < 0 or n == 't1' else sort(x / .10); s = 1. if n == 't1' else 1 + .10 * np.exp(-x * 26) * (1 if n in ('t15', 't13', 't8') else .5); I = coller(I, TI[n], L / 2, y + (1 - k) * 22, k, s)
-    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = coller(I, TI['z'], L / 2, 1236 + (1 - sort(x / .16)) * 60, sort(x / .10))
+    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = I * (1 - .55 * sort(x / .25) * np.clip((YY - 1235) / 130, 0, 1) * np.clip((1760 - YY) / 220, 0, 1))[..., None]; I = coller(I, TI['z'], L / 2, 1300 + (1 - sort(x / .16)) * 60, sort(x / .10))
     return I
 # ---------- enchaînement ----------
 def brut(t):
