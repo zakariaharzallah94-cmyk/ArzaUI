@@ -24,10 +24,11 @@ addEventListener('scroll', defile, {passive: true}); defile();
 
 /* ---------- la place vide : un plan, puis la ligne passe et quelqu'un est là ---------- */
 let placer = () => {};
-{ const et = $('.place'), nom = $('b', et), mot = $('small', et), l2 = $('h1 span+span'), bts = $$('.choix button'), HTML = document.documentElement, FF = ['homme', 'femme', 'homme', 'femme', 'homme', 'femme'];
+{ const et = $('.etiq'), nom = $('b', et), mot = $('small', et), l2 = $('h1 span+span'), bts = $$('.choix button'), HTML = document.documentElement, FF = ['homme', 'femme', 'homme', 'femme', 'homme', 'femme'];
   let n = 0, tours = 0, main = false, min = 0, y0 = 0, y1 = 0, yt = 0, hs = 1, aPoser = true, vite = false, onde = false, monte = false;
   const montrer = i => { n = i; bts.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }, etat = v => { et.classList.toggle('vide', v); if (v) nom.textContent = POLES[n][1]; mot.textContent = v ? 'Place libre' : 'Dans l’équipe'; };
-  montrer(0); if (fixe) etat(false);
+  montrer(0);
+  if (fixe) { etat(false); const im = $('.scene img.aff'), caler = () => { const S = $('.scene'), W = S.offsetWidth, H = S.offsetHeight, w = im.naturalWidth, h = im.naturalHeight; if (!w) return; const k = Math.max(W / w, H / h), a = h > w ? .520 : .595; et.style.transform = `translate(${W / 2}px,${(H - h * k) / 2 + h * k * a}px)`; et.classList.add('la'); }; im.addEventListener('load', caler); addEventListener('resize', caler); caler(); }
   const poser = () => { const a = T.ecran(0, T.haut, 0), b = T.ecran(0, 0, 0); y0 = a[1]; y1 = b[1]; hs = $('.scene').offsetHeight; yt = l2.getBoundingClientRect().top - acc.getBoundingClientRect().top; et.style.transform = `translate(${a[0]}px,${y0 + (y1 - y0) * .32}px)`; et.classList.add('la'); aPoser = false; };
   const dit = () => { if (HTML.classList.contains('attente')) { HTML.classList.remove('attente'); l2.style.clipPath = ''; } };
   T.surL = L => { const y = (1 - L) * hs, vide = y > y0 + (y1 - y0) * .35; if (vide !== et.classList.contains('vide')) etat(vide); if (monte && !onde && y < y1) { onde = true; T.onde(); } if (HTML.classList.contains('attente')) { const c = y - yt; c <= 0 ? dit() : l2.style.clipPath = `inset(${c}px -12px -12px -12px)`; } };
