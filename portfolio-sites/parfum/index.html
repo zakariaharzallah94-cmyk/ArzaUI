@@ -14,7 +14,7 @@
 body{background:var(--f);transition:background-color .9s}
 #fumee{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1}
 .sans #fumee{display:none}
-header{color:var(--e)}header nav a{font-weight:600}
+header{color:var(--e)}header.plein{background:color-mix(in srgb,var(--f) 95%,transparent)}header nav a{font-weight:600}
 .logo{font:400 31px/1 var(--ti);padding:8px 0;letter-spacing:.005em}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;font-weight:650;text-decoration:none;background:var(--e);color:#fbf9f0;border-radius:27px 27px 27px 4px;transition:background-color .2s,transform .15s}.bt:active{transform:scale(.97)}@media(hover:hover){.bt:hover{background:#454b42}}
 header .bt{min-height:46px;padding:0 20px;font-size:18px}
@@ -23,7 +23,7 @@ h2{font-weight:400;font-size:clamp(44px,6.4vw,112px);line-height:1;letter-spacin
 
 #nom{position:relative;height:100svh;min-height:600px;touch-action:pan-y}
 #nom h1{position:absolute;left:var(--m);right:var(--m);top:50%;transform:translateY(-62%);font-weight:400;font-size:min(16.4vw,36vh);line-height:.92;letter-spacing:-.02em;text-align:center;white-space:pre-line;text-wrap:nowrap}
-.lieu{position:absolute;left:var(--m);top:clamp(88px,12vh,128px);max-width:19em;font-weight:600}
+.lieu{position:absolute;left:var(--m);top:clamp(88px,12vh,128px);max-width:min(19em,100% - var(--m)*2 - 8px);font-weight:600}
 .pied{position:absolute;left:var(--m);right:var(--m);bottom:clamp(22px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:36px}
 .pied p{font:400 clamp(23px,2vw,33px)/1.22 var(--ti);max-width:17em;min-height:2.44em;display:flex;align-items:flex-end}
 .choix{display:flex;gap:6px}.choix button{display:flex;flex-direction:column;gap:9px;min-height:64px;width:clamp(96px,9.4vw,158px);font-weight:600;font-size:17px;line-height:1.15;justify-content:flex-end;padding-top:12px}
@@ -62,6 +62,7 @@ footer{padding:26px var(--m) 40px;font-size:16px;display:flex;flex-wrap:wrap;gap
  .fioles{grid-template-columns:repeat(2,minmax(0,1fr))}.fioles label{height:136px}.fioles label:last-child{grid-column:1/-1;height:96px}.fioles b{font-size:25px}.envoi .bt{width:100%;padding:12px 20px;text-align:center}
  #venir .deux{grid-template-columns:minmax(0,1fr)}
 }
+body:not(.sans) #nom h1,body:not(.sans) .temps{color:transparent;background:linear-gradient(105deg,var(--c1) 22%,var(--c2) 80%);-webkit-background-clip:text;background-clip:text;opacity:.6;padding:.06em 0 .12em}
 @media(max-height:500px) and (min-aspect-ratio:5/4){.barre{display:none!important}body{padding-bottom:0!important}#nom{min-height:0}#nom h1{font-size:min(15vw,38vh);top:42%}.lieu{display:none}.pied{flex-direction:row;bottom:10px;align-items:flex-end}.pied p{font-size:19px;max-width:13em}.choix button{min-height:52px;font-size:15px}.choix i,.choix button[aria-pressed=true] i{height:16px}.temps{font-size:40vh}#heures{padding-block:64px 24px;gap:8px}.etagere>div{width:100%;height:auto;aspect-ratio:2400/1150}}
 </style>
 </head>
@@ -83,7 +84,7 @@ de sel</h1>
 </section>
 
 <section class="sec" id="heures">
- <h2>Et à six heures du&nbsp;soir&nbsp;?</h2>
+ <h2>Et dix heures plus&nbsp;tard&nbsp;?</h2>
  <div class="temps vapeur" aria-hidden="true">15 min</div>
  <div class="regle"><div><p class="bout"><span>On le pose</span><span>Dix heures après</span></p><input id="hr" type="range" min="0" max="100" value="28" aria-label="Temps passé depuis qu’on l’a posé"><div class="notes"><div><b>D’abord</b><span></span></div><div><b>Puis</b><span></span></div><div><b>À la fin</b><span></span></div></div></div>
   <p class="dist" aria-live="polite"></p></div>
@@ -125,9 +126,9 @@ const encre=()=>{if(F&&F.ok)F.encre(teinte(Math.max(.2,h-.5)),teinte(Math.min(10
 const heure=()=>{const u=hr.value/100;h=10*u*u;const t=h<.04?'0 min':h<.96?Math.max(5,Math.round(h*12)*5)+' min':(Math.round(h*2)/2+' h').replace('.5 h',' h 30');if(tp.textContent!==t){tp.textContent=t;if(M2){M2.txt=t;M2.dessine()}}
  const w=mix(h),m=w.indexOf(Math.max(...w));nt.forEach((e,i)=>e.classList.toggle('la',i===m));$('.dist').innerHTML=h<.6?'On vous sent à deux mètres. Dans l’ascenseur, tout le monde est au&nbsp;courant.':h<2.6?'On vous sent à un mètre. C’est là qu’on vous demande ce que vous&nbsp;portez.':h<6?'Cinquante centimètres. Il faut être assis à table avec&nbsp;vous.':'Quinze centimètres. Pour le sentir, il faut vous faire la&nbsp;bise.';encre()};
 $('.choix').innerHTML=P.map((p,i)=>`<button type="button" aria-pressed="${!i}" style="--x:${p[2][0]};--y:${p[2][1]};--z:${p[2][2]}"><i></i>${plat(p[0])}</button>`).join('');const B=$$('.choix button');
-const choisir=(i,x,y)=>{k=i;const p=P[i];B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('.mot').textContent=p[4];nt.forEach((e,j)=>e.children[1].textContent=p[3][j]);p[2].forEach((c,j)=>R.style.setProperty('--c'+(j+1),c));R.style.setProperty('--f',p[1]);R.style.setProperty('--fb',p[1]);$('meta[name=theme-color]').content=p[1];h1.textContent=p[0];
+const choisir=(i,x,y)=>{k=i;const p=P[i];B.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('.mot').textContent=p[4];nt.forEach((e,j)=>e.children[1].textContent=p[3][j]);p[2].forEach((c,j)=>R.style.setProperty('--c'+(j+1),c));R.style.setProperty('--f',p[1]);R.style.setProperty('--fb',p[1]);$('meta[name=theme-color]').content=p[1];h1.textContent=p[0];if(!calme&&F&&F.ok)h1.animate([{opacity:0},{opacity:0,offset:.3},{opacity:.6}],{duration:2200,easing:'ease-out'});
  if(F&&F.ok){F.papier(rgb(p[1]));M1.txt=p[0];M1.dessine();encre();if(x!=null){const A=p[2].map(abs);for(let j=0;j<9;j++){const a=-2.6+j*.26;F.souffle(x+Math.cos(a)*innerWidth*.05,y-innerHeight*.05,Math.cos(a)*420,Math.sin(a)*620,A[j%3].map(q=>q*.2),.0018)}}}};
-B.forEach((b,i)=>b.onclick=()=>{const r=b.getBoundingClientRect();choisir(i,r.left+r.width/2,r.top)});hr.oninput=heure;
+B.forEach((b,i)=>b.onclick=()=>{const r=b.getBoundingClientRect();choisir(i,r.left+r.width/2,r.top)});hr.oninput=heure;const plein=()=>$('header').classList.toggle('plein',scrollY>90);addEventListener('scroll',plein,{passive:true});plein();
 /* fumée : le doigt, un souffle lent quand personne ne touche, et le curseur des heures */
 let dx0=0,dy0=0,ux=null,uy=null,repos=0;const A0=()=>P[k][2].map(abs);let tour=0;
 const passe=(x,y,appui)=>{if(ux!=null&&F&&F.ok){const dx=x-ux,dy=y-uy,v=Math.hypot(dx,dy);if(v>1.5){const a=teinte(h),q=born(v/60,.08,.5)*(appui?1.2:.62);F.souffle(x,y,dx*9,dy*9,a.map(z=>z*q),appui?.0022:.0014)}repos=0}ux=x;uy=y};

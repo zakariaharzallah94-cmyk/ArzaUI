@@ -13,7 +13,7 @@
 :root{--bleu:#1733b8;--rouge:#bf1d17;--craie:#f3eee2;--noir:#101114;--coin:var(--bleu);--autre:var(--rouge);--f:var(--bleu);--fb:var(--noir);--e:var(--craie);--a:var(--craie);--m:clamp(18px,4.2vw,72px);--ti:'Passion One',Impact,sans-serif;--t:500 19px/1.45 'Sofia Sans',Arial,sans-serif}
 body{background:var(--craie);color:var(--noir)}body[data-coin=rouge]{--coin:var(--rouge);--autre:var(--bleu);--f:var(--rouge)}
 h1,h2,h3{font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.005em}h2{font-size:clamp(58px,9.2vw,164px)}
-header{color:var(--craie)}header.pose{color:var(--noir)}header nav a{font-weight:700}
+header{color:var(--craie)}body:not(.haut) header{background:var(--noir)}body:not(.haut) header.pose{background:var(--craie);color:var(--noir)}header nav a{font-weight:700}
 .logo{font:900 30px/1 var(--ti);text-transform:uppercase;padding:8px 0}
 .bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px 26px 0;font:700 25px/1 var(--ti);text-transform:uppercase;text-decoration:none;background:var(--craie);color:var(--noir);transition:background-color .15s,transform .12s}.bt:active{transform:scale(.96)}@media(hover:hover){.bt:hover{background:#fff}}
 @media(min-width:900px){.logo{margin-right:0}header nav{margin-right:auto}}header .bt{min-height:46px;padding:3px 18px 0;font-size:21px}
@@ -75,7 +75,7 @@ footer{background:var(--noir);color:#b9bdc7;padding:28px var(--m) 34px;font-size
 </header>
 <main>
 <section id="sac">
- <h1 aria-label="Tapez juste ici"><span aria-hidden="true">Tapez</span><span aria-hidden="true">juste</span><span aria-hidden="true">ic</span><div class="trou"></div></h1>
+ <h1 aria-label="Tapez juste ici"><span aria-hidden="true">Tapez</span><span aria-hidden="true">juste</span><span aria-hidden="true">ici</span><div class="trou"></div></h1>
  <canvas role="img" aria-label="Un sac de frappe en cuir, suspendu à une chaîne. Touchez-le pour le frapper."></canvas>
  <div class="compte" aria-live="polite"><b>0</b><div class="ch"><i></i></div><p>Dix secondes, autant de coups que vous pouvez. Le chrono part au premier.</p></div>
  <div class="cote"><p class="intro">Boxe anglaise à Saint-Étienne. Vous êtes dans quel coin&nbsp;?</p><div class="coins" role="group" aria-label="Votre niveau"><button type="button" aria-pressed="true" data-c="bleu">Coin bleu<small>Je débute</small></button><button type="button" aria-pressed="false" data-c="rouge">Coin rouge<small>Je boxe déjà</small></button></div></div>
@@ -95,7 +95,7 @@ footer{background:var(--noir);color:#b9bdc7;padding:28px var(--m) 34px;font-size
 
 <section id="prix">
  <h2>Pas de piège.</h2>
- <div class="gros"><div><b>0&nbsp;€</b><p>La première séance. On prête les gants, on vous montre la garde.</p></div><div><b>36&nbsp;€</b><p>Par mois, tous les cours. Vous arrêtez quand vous voulez, il suffit de le dire.</p></div><div><b>5&nbsp;€</b><p>Par mois pour les 8 à 13&nbsp;ans, le mercredi. Les parents attendent dehors, c’est mieux pour tout le monde.</p></div></div>
+ <div class="gros"><div><b>0&nbsp;€</b><p>La première séance. On prête les gants, on vous montre la garde.</p></div><div><b>36&nbsp;€</b><p>Par mois, tous les cours. Vous arrêtez quand vous voulez, il suffit de le dire.</p></div><div><b>15&nbsp;€</b><p>Par mois pour les 8 à 13&nbsp;ans, le mercredi. Les parents attendent dehors, c’est mieux pour tout le monde.</p></div></div>
 </section>
 
 <section id="venir">
@@ -124,7 +124,7 @@ const tape=(x,y,f=1)=>{if(!S)return;const r=S.frappe(x,y,f);if(!r)return;sons.jo
  for(const l of L){const q=s.getBoundingClientRect(),dx=l.cx+q.left-x,dy=l.cy+q.top-y,d=Math.hypot(dx,dy),g=Math.exp(-d/(innerWidth*.22));l.vy+=(dy>0?1:-1)*g*190*(.5+Math.random());l.vr+=(Math.random()-.5)*g*95;l.vx-=g*120}relance()};
 cv.addEventListener('pointerdown',e=>{tape(e.clientX,e.clientY,e.pointerType==='mouse'?1:.92)});cv.addEventListener('touchstart',e=>{const r=S&&S.ecran(0);if(r&&Math.abs(e.touches[0].clientX-r[0])<S.rayon*1.3)e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&document.activeElement===cv){e.preventDefault();const p=S.ecran(-.1+Math.random()*.4);tape(p[0]+(Math.random()-.5)*S.rayon,p[1])}});cv.tabIndex=0;
-const pret=()=>{S=window.Sac&&Sac(cv,{trou:$('.trou')});mesure();if(!S){B.classList.add('sans');$$('span',h1)[2].innerHTML+='<i>i</i>';return}S.suivi=relance;coin(B.dataset.coin,1);if(!calme)setTimeout(()=>S.pousse(-.26),500);window.S=S};addEventListener('resize',()=>{mesure()});
+const pret=()=>{S=window.Sac&&Sac(cv,{trou:$('.trou')});mesure();if(!S){B.classList.add('sans');return}S.suivi=relance;coin(B.dataset.coin,1);if(!calme)setTimeout(()=>S.pousse(innerWidth<900?.16:-.26),500);window.S=S};addEventListener('resize',()=>{mesure()});
 document.fonts.load('900 80px "Passion One"').then(()=>document.fonts.ready).then(pret,pret);
 /* ---------- le coin ---------- */
 const P=[[1,18,30,'Débutants','b'],[1,20,0,'Confirmés','r'],[2,19,15,'Débutants','b'],[2,20,30,'Mise de gants','r'],[3,14,0,'8 à 13 ans','e'],[3,19,15,'Débutants','b'],[4,18,30,'Cardio boxe','b'],[4,20,0,'Confirmés','r'],[5,18,30,'Débutants','b'],[5,19,45,'Mise de gants','r'],[6,10,0,'Débutants','b'],[6,11,30,'Confirmés','r']],J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],hh=p=>`${p[1]}&nbsp;h${p[2]?'&nbsp;'+p[2]:''}`,sem=$('.sem'),bv=$('#venir .bt');let choix=0;
