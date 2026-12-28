@@ -191,5 +191,7 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - Première version (19,4 s) notée 7 et 7,6, corrigée ainsi : **un gros prix ne se pose jamais devant ce qu'on vend** (le mettre plus près de la caméra et dessous) ; rien d'important à droite de x = 940 (boutons TikTok) ;
   **le chiffre affiché tombe sur le mot prononcé** (heures des mots par `faster-whisper`, `word_timestamps`), donc les écrans commencent à s'éteindre avant la phrase ; un passage sombre de plus d'une seconde reçoit un événement
   (l'écran essaie deux fois de repartir et crache des étincelles, elle appuie sur « Réessayer ») ; à la fin, le prix replonge et la page demande « Ton métier ? » ; dire **où** écrire (« en message ou en commentaire »).
+- **Pas plus de trois éclairs par seconde** (gêne et risque pour les personnes photosensibles) : un raté d'écran = un seul éclair qui retombe doucement. Contrôle : `signalstats` image par image, chercher les allers-retours de luminance.
+- Objet en feu posé devant une page = page teintée de rose : baisser sa `vie` (`PRIX`, .19) pour que ses flammes ne dépassent pas sa hauteur.
 - Compter les secondes mortes entre deux phrases : réduire les silences dans `prises.json` a fait gagner plus de deux secondes sans toucher aux voix.
 - **Post à faire défiler** : `node fiches.cjs [n°]` → `out/post/01…12.jpg`. Une question par image, le défaut montré en grand, un geste à faire ce soir, et un score à donner en commentaire.
