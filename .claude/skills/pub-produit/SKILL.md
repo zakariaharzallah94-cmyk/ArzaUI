@@ -168,6 +168,10 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - **Un événement toutes les secondes dès le début** : plan large → on fonce sur le camion (« Elle ») → on plonge sur la casserole, grosse goutte juste avant « pas ». Un seul rendu refait en double définition (`gros/`) suffit pour ces deux gros plans.
 - Changer un temps sans refaire les mains : décaler par trentièmes de seconde entiers, puis recopier les images sous leurs nouveaux numéros.
 - Avancée de caméra par la profondeur : profondeur très floutée et petite avance, sinon l'objet proche se dédouble. Gouttes sur une vitre : elles prennent la couleur de ce qui est derrière (rouge = sang), corriger au montage.
+- **Flou de mouvement : jamais de copies décalées** (dédoublent les lettres). Noyau continu et doux (cloche) sur l'objet qui bouge, ou 30 sous-images et plus, pondérées en cloche.
+- Un objet qui passe devant un lettrage posé au montage : masque tiré du rapport entre les deux rendus (avec et sans l'objet), jamais une limite droite.
+- Vue de téléphone en plusieurs écrans : une seule barre d'heure au-dessus de tout, et chaque réponse arrive **après** le message auquel elle répond.
+- Jours qui passent : trois bascules par seconde au plus, sinon ça pique les yeux.
 
 ## Version « coulisses » (27/12) — `pub-marteau/coulisses.py`
 - Première image : le réel **et** la maquette ensemble, coupés par une ligne. La maquette seule d'abord = 5/10 en hook ; plaques sombres derrière le titre et effet posé sur le prix ou l'appel final = refusés.

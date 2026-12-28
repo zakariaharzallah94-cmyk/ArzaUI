@@ -174,11 +174,7 @@ if VUE == 'enface':
     for x, y in TROUS:
         surtoit('trou', (.30, .30, .012), volige, x, y)
         for d in (-.085, .055): surtoit('liteau', (.31, .034, .020), liteau, x, y, dy=d, dz=.014)
-    for x, y in TROUS:   # les ardoises restées autour : une épaisseur et une ombre au bord du trou
-        for dx, dy in ((0, -.262), (-.262, -.02), (.262, .02), (-.13, .275), (.17, .27)):
-            if any(abs(x + dx - a) < .20 and abs(y + dy * math.cos(PEN) - b) < .15 for a, b in TROUS): continue
-            surtoit('ardl', (.235, .27, .010), ARD[int(rn.integers(3))], x, y, dx, dy, .020, float(rn.normal(0, .035)), -.03)
-    for x, y, a in ((.42, 2.86, .42), (-.52, 3.05, -.30), (.10, 3.02, .16)): surtoit('ardl', (.235, .30, .010), ARD[int(rn.integers(3))], x, y, dz=.022, tour_=a, lev=-.03)   # trois ardoises qui ont glissé
+    for x, y, a in ((.30, 2.92, .24), (-.30, 2.98, -.10)): surtoit('ardl', (.235, .30, .010), ARD[int(rn.integers(3))], x, y, dz=.022, tour_=a, lev=-.03)   # deux ardoises qui ont glissé
     # l'échelle et l'homme qui monte (Rocketbox, MIT) : pose calculée à la main, peau déplacée en numpy
     XL_ = 1.42; BAS = np.array([XL_, 5.05, -.12]); D_e = np.array([0, -1.18, 5.55]); LG = np.linalg.norm(D_e); D_e = D_e / LG; EC = .28; alu = mat('alu', (.70, .71, .72), .32, Metallic=1.)
     for q in (-1, 1): V, F = ruban(np.array([BAS + D_e * k + (q * .21, 0, 0) for k in np.linspace(0, LG, 8)]), rond(1, 12) * (.014, .034)); lisser(objet('montant', V, F, alu), 50)
