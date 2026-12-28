@@ -181,11 +181,15 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - Temps figé (la caméra tourne autour du marteau arrêté) en plein milieu, puis un seul passage de la ligne qui rend tout réel. Rien par-dessus la fin.
 
 ## « Ton site, il s'ouvre encore ? » (28/12, noir et rouge, un vrai relevé) — `pub-397/`
-- 19,4 s, une seule prise : un téléphone en main, la page meurt, on recule entre des écrans géants en feu posés sur l'eau, « 397 ouverts », « 28 n'existent plus » (les écrans s'éteignent et tombent à l'eau), une cliente passe au suivant, on rallume, 1 000 €.
+- 17 s, une seule prise : un téléphone en main, la page meurt, on recule entre des écrans géants en feu posés sur l'eau, « 397 ouverts », « 28 n'existent plus » (les écrans s'éteignent et tombent à l'eau), une cliente passe au suivant, on rallume, 1 000 €.
 - **Décor calculé par une formule** (`salle.js`, WebGL 2 dans le navigateur de test, sans Blender) : écrans, reflets, flammes au bord des objets, flou de mouvement par sous-images, 1 s environ par image 1080×1920. On change tout en quelques secondes. Le même moteur sert à la page « La salle ARZA » (`portfolio-sites/salle/`) et aux fiches à faire défiler.
 - Seules les mains viennent de Blender (`scene3d/mains.py`, lumière rouge, poses uniques seulement : `gestes.py`).
 - Ordre : `voix.py` → `prises.json` → `voix-montage.py mesure` → `temps.py` → `voix-montage.py pose` → `gestes.py` → mains → `son.py` → `rendre.sh <mp4>` ; essai : `node film.cjs essai <dossier> 0,1.5,3 .5`.
 - **Un chiffre à nous** (relevé fait par nos outils) avec sa source à l'écran vaut mieux qu'une statistique trouvée ; ne jamais lui faire dire plus (« n'existent plus » = l'adresse ne répond plus, pas « ont fermé »).
 - Texte rouge sur flammes rouges = illisible : voile sombre dégradé derrière les titres, bandeau sombre derrière les petites lignes.
 - `whisper` se trompe sur les groupes de deux mots (« Ton nom. ») : faire une phrase complète (« Avec ton nom, tes chantiers… ») puis la découper.
+- Première version (19,4 s) notée 7 et 7,6, corrigée ainsi : **un gros prix ne se pose jamais devant ce qu'on vend** (le mettre plus près de la caméra et dessous) ; rien d'important à droite de x = 940 (boutons TikTok) ;
+  **le chiffre affiché tombe sur le mot prononcé** (heures des mots par `faster-whisper`, `word_timestamps`), donc les écrans commencent à s'éteindre avant la phrase ; un passage sombre de plus d'une seconde reçoit un événement
+  (l'écran essaie deux fois de repartir et crache des étincelles, elle appuie sur « Réessayer ») ; à la fin, le prix replonge et la page demande « Ton métier ? » ; dire **où** écrire (« en message ou en commentaire »).
+- Compter les secondes mortes entre deux phrases : réduire les silences dans `prises.json` a fait gagner plus de deux secondes sans toucher aux voix.
 - **Post à faire défiler** : `node fiches.cjs [n°]` → `out/post/01…12.jpg`. Une question par image, le défaut montré en grand, un geste à faire ce soir, et un score à donner en commentaire.

@@ -33,7 +33,7 @@ vec3 voir(vec3 o,vec3 d,vec3 c,float fin){
     if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)continue;
     vec2 b=min(u,1.-u)*s;float bo=sm(0.,.006+t*.0012,min(b.x,b.y));
     if(g<1.5){float lod=log2(max(t*uL.x*2./uR.x/s.x*716.,1.))+(fin>.5?-.35:1.2);vec3 m;if(S.w<-.5)m=textureLod(tH,u,lod+.48).rgb;else{vec3 vif=textureLod(tP,vec3(u,S.w),lod).rgb,mo=textureLod(tP,vec3(u,16.),lod).rgb;m=mix(mo,vif,L.z);}
-      m*=m;m*=(1.55+max(0.,L.z-1.)*2.)*(.25+.75*loin);m+=vec3(.5,.02,.02)*exp(-min(b.x,b.y)*26.)*(.25+L.y)*.5;c=mix(c,m,bo);}
+      m*=m;m*=(1.55+max(0.,L.z-1.)*2.)*(.25+.75*loin);m+=vec3(.5,.02,.02)*exp(-min(b.x,b.y)*26.)*(.42+L.y)*.5;c=mix(c,m,bo);}
     else if(g<2.5){float al=tu(u,vec2(0.,2.));if(al<.004)continue;float f=tu(u,vec2(0.)),a=tu(u,vec2(1.,0.)),b2=tu(u,vec2(0.,1.)),h=tu(u,vec2(1.,1.));f*=f;a*=a;b2*=b2;h*=h;
       c=mix(c,(vec3(1.,.04,.028)*f*2.6+vec3(1.,.55,.42)*f*f*.6+vec3(.95,.018,.024)*(a*1.3+b2*1.1)+vec3(.60,.50,.52)*h*.34+vec3(.55,.02,.03)*h*.3)*loin,al*sqrt(proche));}
     else{float al=texture(uP,u).r;c=mix(c,vec3(.93,.90,.88)*(1.15+.6*u.y)*L.z,al*proche*proche);}

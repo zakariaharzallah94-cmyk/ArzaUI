@@ -30,13 +30,17 @@ pose(k('impact-medium-firm', .95), T['arret'], .72, 0, .14); boum(T['arret'], .7
 # 3. vingt-huit : le disjoncteur, puis la dalle qui tombe à l'eau ; ça s'enchaîne de plus en plus vite
 for i, c in enumerate(T['clacs']):
     p = -.55 if i % 2 else .55; g = (1.15, 1.05, .95, .8, .75, .7, .7, .7, .95)[i]; coupe(c, g, p, 1. - .02 * i); plouf(c + .20 + .62, (1., .95, .85, .6, .5, .45, .4, .4, .45)[i] * .9, p * .8, 1. + .03 * i)
-# 4. la cliente : le téléphone remonte, le pouce passe à l'autre site
+# 4. la cliente : le téléphone remonte, elle réessaie (raté), le pouce passe à l'autre site
+e = T['tape']; tap(e, .95, .95); pose(k('data-tick', 1.0), e + .10, .3, .1, .05); pose(k('data-tick', 1.12), e + .17, .3, .1, .05); pose(b('2118', .3, .16, .8, .08, 80, 2600), e + .24, .5, 0, .1); pose(k('impact-medium-soft', .85), e + .24, .7, 0, .1)
 r = T['monte']; pose(k('foley-fabric-slide', 1.05), r, .5, -.1, .06); pose(k('foley-plastic-touch', .9), r + .22, .55, -.1, .06)
 g = T['glisse']; tap(g - .10, .7, 1.1); pose(court(k('foley-glass-slide', 1.15), .30), g - .04, .62, 0, .05); pose(k('foley-card-slide', .9), g + .02, .55, .2, .08); neon(g + .16, .7, .25); pose(k('impact-medium-soft', 1.0), g + .24, .5, .2, .1)
 q = T['pose2']; pose(k('foley-fabric-slide', .85), q - .02, .42, 0, .06); pose(k('foley-plastic-touch', .7), q + .16, .42, 0, .06)
 # 5. seul devant l'écran noir : deux gouttes
 v0, v1 = T['vol']; pose(fondu(b('0265', 39.2, 1.0, .55, .4, 40, 600), .25, .4), v0 + .05, .55, 0, .2)
-for i, (t, n) in enumerate(((T['goutte'], 0), (T['goutte'] + .62, 4))): pose(b('1384', GOUTTES[n] - .01, .5, .72 + .1 * i, .25), t, 1.05, .12, .42)
+for i, t in enumerate(T['rates']):   # il essaie de repartir : le tube claque, crache des étincelles, retombe
+    pose(b('1092', .28, .22, 1.05 + .1 * i, .12), t - .005, .85, (.3, -.3)[i], .14); neon(t, 1.05 + .15 * i, (.3, -.3)[i]); pose(k('impact-medium-firm', .8 + .08 * i), t, .6, 0, .14); boum(t + .01, .7, .8)
+    for j in range(9): pose(k('click-snap-firm', 1.5 + .12 * (j % 5)), t + .04 + .035 * j + float(rn.uniform(0, .02)), .16 * (1 - j / 11), (.3, -.3)[i] + float(rn.uniform(-.25, .25)), .1)
+    pose(b('1384', GOUTTES[(0, 4)[i]] - .01, .4, .9 + .1 * i, .2), t + .62, .5, .2, .35)
 # 6. on le rallume : le bouton, les tubes, les flammes qui prennent (gaz qui s'enflamme = toile lourde ralentie + grave)
 a = T['allume']; coupe(a - .02, .75, 0, 1.12); neon(a, 1.25); boum(a + .05, 1., .62); pose(k('impact-heavy-firm', .75), a + .03, .8, 0, .2)
 for i in range(4): pose(fondu(k('foley-fabric-slide', .38 + .03 * i)[:int(.62 * SR)], .06, .3), a + .04 + .13 * i, .52 - .07 * i, .5 * np.sin(i * 1.9), .2)
@@ -54,7 +58,7 @@ for i in range(5): pose(b('0230', .3 + .37 * i, .16, .9 + .13 * (i % 4), .06, 20
 t = T['compris']; pose(k('impact-medium-firm', 1.0), t, .7, 0, .12); pose(k('click-latch-firm', 1.), t + .01, .6, 0, .08)
 # 9. trois métiers, trois déclics ; la dernière page attend ; le téléphone revient et on recharge
 for i, t in enumerate(T['metiers']): pose(k('mechanical-latch-heavy', 1. + .07 * i), t - .02, .9, (-.3, 0, .3)[i], .1); pose(site('electricien/son/clac', 1. + .05 * i), t, .7, (-.3, 0, .3)[i], .12); pose(k('impact-medium-firm', .95 + .06 * i), t, .55, 0, .1)
-t = T['ecris']
+t = T['ecris']; pose(b('1533', .02, .7, .8, .35), t - .06, .55, 0, .14); pose(b('1521', .5, .7, .65, .4, 50, 4000), t - .02, .5, 0, .16); boum(t + .12, .7, .7)   # le prix replonge
 for i in range(11): pose(k(('keyboard-letter-firm', 'keyboard-letter-medium')[i % 2], (1., 1.07, .95, 1.1, 1.02)[i % 5]), t + .10 + .035 * i, .40, -.25 + .05 * i, .05)
 pose(k('impact-medium-soft', 1.0), t + .27, .5, 0, .1)
 r = T['remonte']; pose(fondu(b('1521', .5, .7, .75, .4, 50, 3000), .05, .3), r - .02, .55, 0, .16); pose(k('foley-fabric-slide', 1.), r, .5, .1, .06); pose(k('foley-plastic-touch', .85), r + .26, .55, .1, .06); neon(r + .12, .5)
