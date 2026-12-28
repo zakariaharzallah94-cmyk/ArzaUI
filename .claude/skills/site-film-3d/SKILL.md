@@ -169,3 +169,6 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
 - Catalogue calculé par le même moteur (`tools/catalogue.cjs`), donc mêmes verres que ceux du visiteur, 35 à 60 Ko l'image.
 - **Tester avec de vrais gestes** (`tools/geste.cjs`) : il a trouvé un bouton qui n'apparaissait jamais ; et une liste choisie par son texte échoue à cause des espaces insécables, la choisir par son rang. Texte pendant un passage nuit → jour : le masquer au milieu, sinon gris sur gris.
 - Sons : souffle = ballon qu'on gonfle (BigSoundBank CC0) mis en boucle, verre posé, interrupteur ; un seul bruit par geste.
+- Verre fin : la couleur pâlit trop ; densité × (5,4 / épaisseur en mm), entre 1 et 2,5. Refroidissement : lever le jour **avant** d'éteindre le four, sinon l'écran est noir au milieu.
+- Par-dessus une toile fixe, pas de bloc `sticky` plein écran : grand carré noir à l'entrée et à la sortie (navigateur de test) → section d'un écran, enfants en `absolute`. Un objet à tirer et sa consigne doivent tenir sur le même écran de téléphone.
+- Chiffre affiché deux fois (carte et mur) : le défilement marque des paliers, sinon les deux se contredisent. Mesures recalculées aussi pendant que la forme change.

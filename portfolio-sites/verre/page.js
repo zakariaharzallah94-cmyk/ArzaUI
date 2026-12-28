@@ -51,7 +51,7 @@
     if (!g.tire && Math.abs(e.clientX - g.x0) > 7) { g.tire = true; clearTimeout(g.minut); appuyer(false); try { pr.setPointerCapture(g.id); } catch (_) {} }
     if (!g.tire) return; g.x = e.clientX;
     if (P.etape === 'froid') { P.az = borne(P.az + dx / innerWidth * 2.6, -1.25, 1.25); } else if (P.etape === 'chaud') { const w = monde(e.clientX, e.clientY), w0 = monde(e.clientX - dx, e.clientY), q = piece(), y = (w[1] - V.E.y) / q.h, s = Math.sign(w[0] || 1) * (w[0] - w0[0]) / Math.max(.3, q.rx) * .9;
-      for (let k = 0; k <= N; k++) { const d = (U[k] - y) / .13; P.touches[k] = borne(P.touches[k] + s * Math.exp(-d * d) * (U[k] > .985 ? .6 : 1), -.42, .38); } P.onde = Math.min(1.8, P.onde + .02); cherche(); mesures(); }
+      for (let k = 0; k <= N; k++) { const d = (U[k] - y) / .13; P.touches[k] = borne(P.touches[k] + s * Math.exp(-d * d) * (U[k] > .985 ? .6 : 1), -.42, .38); } P.onde = Math.min(1.8, P.onde + .02); cherche(); V.change(); mesures(); }
     reveille(); });
   for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (g && e.pointerId === g.id) { clearTimeout(g.minut); g = null; appuyer(false); } });
   pr.addEventListener('contextmenu', e => e.preventDefault());
@@ -135,7 +135,7 @@
     const nom = v.dataset.vue, r = v.getBoundingClientRect(), p = borne(-r.top / Math.max(1, r.height - innerHeight)); if (nom !== actif) { actif = nom; net = false; V.change(); avant = ''; }
     if (nom === 'atelier') atelier(dt, t); else if (nom === 'four') four(p); else soir(dt);
     cadre(nom, p); html.classList.toggle('nuit', E.nuit > .5); html.style.setProperty('--vis', dou((Math.abs(E.nuit - .5) - .14) / .26).toFixed(3));
-    const Tm = E.T[0]; if (nom === 'soir') V.placeMot(0, -60); else chiffre(Tm, tel ? 0 : nom === 'four' ? 0 : .34, nom === 'four' ? 1.75 : tel ? 2.02 : 1.98, tel ? 3.05 : nom === 'four' ? 5.4 : 4.9); if (nom === 'soir') ecrit = '';
+    const Tm = E.T[0]; if (nom === 'soir') V.placeMot(0, -60); else chiffre(Tm, tel ? 0 : nom === 'four' ? 0 : .34, nom === 'four' ? (tel ? 1.75 : 1.42) : tel ? 2.02 : 1.98, tel ? 3.05 : nom === 'four' ? 4.7 : 4.9); if (nom === 'soir') ecrit = '';
     const cle = [nom, W, H, E.air, E.m, E.T[0].toFixed(1), E.nuit.toFixed(3), E.y.toFixed(3), E.tour.toFixed(3), E.soleil[0].toFixed(3), E.ampoule.toFixed(3), E.fond.toFixed(3), E.teinte, E.canne.toFixed(2), E.cam.el.toFixed(3), E.cam.d.toFixed(2), P.onde.toFixed(3), P.vr.toFixed(3)].join();
     if (cle !== avant) { avant = cle; net = false; if (V.toileQ !== q_) { appliqueTaille(q_); V.toileQ = q_; } V.dessine(); mesure(brut); }
     else if (!net && t - eveil > 260) { net = true; const n = Q.has('q') ? q_ : Math.min(1, q_ * 1.7); appliqueTaille(n); V.toileQ = n; V.dessine(); }   // plus rien ne bouge : une image nette, puis repos
@@ -170,7 +170,7 @@
     const f = borne((T - 640) / 430); Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 430), four: 0, collee: false, canne: 30, y: 0, onde: .45 + f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 30 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } E.teinte = vif(); }
 
   function soir(dt) { L.on += (L.but - L.on) * Math.min(1, dt * 11); if (Math.abs(L.but - L.on) < .004) L.on = L.but; if (!gl_) { const x = L.tire; L.vt = (L.vt || 0) + (-x * 260 - (L.vt || 0) * 13) * dt; L.tire += L.vt * dt; if (Math.abs(L.tire) < .2 && Math.abs(L.vt) < 2) L.tire = L.vt = 0; } L.v = L.tire; cordon();
-    Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, masse: 760, fond: 0, nuit: 1, four: .16 * (1 - L.on), collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; E.teinte = vif(); }
+    Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, masse: 760, fond: 0, nuit: 1, four: .34 * (1 - L.on), collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; E.teinte = vif(); }
   const vide = new Float32Array(N + 1);
 
 

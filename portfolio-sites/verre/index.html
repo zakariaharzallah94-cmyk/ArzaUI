@@ -80,7 +80,7 @@ h2{font-size:clamp(38px,6vw,104px);line-height:.95;letter-spacing:-.018em;font-s
 .stages h3{font-size:clamp(26px,2.7vw,44px);line-height:1;font-stretch:88%}.stages .prix{font:560 clamp(26px,2.2vw,36px)/1 var(--ti);font-variant-numeric:tabular-nums}
 
 /* le soir */
-#soir{height:135vh;height:135svh;color:#fff0df}#soir .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+#soir{height:100vh;height:100svh;min-height:560px;color:#fff0df}#soir .scene{position:relative;height:100%}#plan2{white-space:nowrap}
 #soir .texte::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);bottom:calc(clamp(30px,9vh,96px)*-1);width:min(760px,100vw);height:calc(100% + 260px);background:radial-gradient(100% 100% at 0 100%,rgba(15,9,5,.9) 30%,rgba(15,9,5,.5) 60%,rgba(15,9,5,0));opacity:0;transition:opacity .4s}#soir.on .texte::before{opacity:1}
 #soir .texte{position:absolute;left:var(--m);bottom:clamp(30px,9vh,96px);max-width:min(25em,100% - var(--m)*2)}#soir h2{font-size:clamp(40px,5.4vw,92px)}#soir .texte p{margin-top:16px}
 #cordon{position:absolute;right:clamp(26px,13vw,230px);top:0;width:72px;height:64vh;height:64svh;touch-action:none;cursor:grab}
