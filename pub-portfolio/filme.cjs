@@ -2,7 +2,7 @@
 const{chromium}=require('playwright'),fs=require('fs'),S=require(require('path').resolve(process.env.SCENES||__dirname+'/scenes.cjs'));
 const[,,nom,d0,f0,pas='1']=process.argv,s=S[nom],D=(process.env.SEQ||'/home/user/pub3d/portfolio/seq/')+nom;fs.mkdirSync(D,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1'}});
-const c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:1080/405,isMobile:true,hasTouch:true}),p=await c.newPage();await p.addInitScript(()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647});p.on('pageerror',e=>console.log('ERR',e.message));
+const c=await b.newContext({viewport:{width:405,height:+(process.env.HAUT||720)},deviceScaleFactor:1080/405,isMobile:true,hasTouch:true}),p=await c.newPage();await p.addInitScript(()=>{let s=7;Math.random=()=>(s=(s*16807)%2147483647)/2147483647});p.on('pageerror',e=>console.log('ERR',e.message));
 await p.clock.install({time:new Date('2026-06-12T10:00:00')});
 for(const[re,fn]of s.change||[])await p.route(re,async r=>{const q=await r.fetch();await r.fulfill({response:q,body:fn(await q.text())})});
 await p.goto('http://127.0.0.1:8123/'+s.url);await p.waitForLoadState('networkidle').catch(()=>{});await p.evaluate(()=>document.fonts.ready);
