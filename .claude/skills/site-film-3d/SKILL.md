@@ -191,3 +191,9 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
   → phrase géante en cascade de lumière → autre vue : les écrans en cercle, on fait tourner.
 - Ce qui fait l'effet : **un seul lieu** pour tout le site, très peu de texte, la lumière vient seulement du contenu, l'emblème sert de porte.
 - Chez nous : les vraies pages filmées de nos sites sur les écrans (gratuit), jamais de marque réelle ni de faux client. Téléphone : une seule vidéo jouée à la fois (l'écran le plus proche), les autres en image fixe.
+
+## Contrôle des animations avant de livrer (28/12, d'après une vidéo « 7 skills de motion design » ; rien d'installé)
+- Réponse à un clic : 300 ms environ. Plus long seulement pour une image qui se révèle ou une entrée de site voulue.
+- Rebond réservé aux objets qui rebondissent vraiment (sac, balle) ; menu, bouton, panneau : ressort amorti.
+- Le fond arrive avant le texte ; plusieurs éléments partent en cascade, jamais tous ensemble ; une seule courbe par site ; « réduire les animations » respecté (`commun/base.css`).
+- Relevé du 28/12 sur nos sites : tout est bon sauf le vestiaire de `cape/` (0,95 s à chaque clic, viser 0,45 s), à corriger à la prochaine mise à jour du portfolio (public, accord à demander).
