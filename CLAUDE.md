@@ -176,6 +176,11 @@
 - Vesprée : https://claude.ai/artifact/Mq2CA9P5XzQHpLFGcVv8MK ; Tierce : https://claude.ai/artifact/K72tVzDso6g1hE2UD3EaXg (privés ; films téléphone définitifs le 24/12, films ordinateur ensuite).
 - Rendus hors dépôt : `/home/user/pub3d/choco/`, `/home/user/pub3d/tierce/` (`file.sh` = file de calcul des deux films, reprend seule). Dribbble bloque les visites automatiques.
 
+## Site d'ARZA Studio, « l'aura » (28/12, « il faut un site du coup Arza, pour prendre rendez-vous ») — `portfolio-sites/arza/`
+- **Thème ARZA = noir et rouge avec une aura** (« pro », pas de rideau, de hangar ni de personnage), pour le site, le portfolio, les pubs et le logo (`logo-profil/arza-aura.png`). Le jaune est abandonné.
+- https://claude.ai/artifact/JRsGHiogoZrNSjFUmN5UcB (privé) : le « A » de laque sur l'eau rouge, quinze sites à essayer, le prix, les paiements, le rendez-vous. Méthode et étude des agences : skill `site-premium`.
+- Carnet des 67 TikTok envoyés : `.claude/skills/regarder-video/references/carnet-tiktok.md`, à lire avant d'en regarder un nouveau.
+
 ## Pub des deux sites de luxe (24/12, « fais une pub à la fin ») — `pub-luxe/`
 - Livrée le 24/12 : 27 s, vertical, bruitages seuls. « Devine le prix de ce site » → la page dans un téléphone → le tourbillon de chocolat devient le cadran guilloché → rouages, vue éclatée →
   gravure des initiales → une aiguille balaie l'écran → 1 000 € tout compris → la coulure de chocolat reboucle.

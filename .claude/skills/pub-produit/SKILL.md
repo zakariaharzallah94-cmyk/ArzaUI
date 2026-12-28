@@ -5,6 +5,8 @@ description: Pub vidéo verticale d'un produit e-commerce de l'utilisateur à pa
 
 # Pub produit
 
+**Pubs ARZA : noir et rouge depuis le 28/12** (`#0b0808`, `#d9101c`, `#f5f1ee`), avec l'aura et le « A » du site `portfolio-sites/arza/` ; plus de jaune.
+
 1. Angles qui montrent un vrai besoin : vue du conducteur (POV) qui galère, ce qui s'accumule (sous le siège), version luxe sans visage (détails, matières). 12–20 s, un plan toutes les ~1 s.
 2. Images : le produit doit rester identique à la photo → génération **avec la photo en référence** (Kie.ai `nano-banana-2`, 8 crédits ; ou Canva `generate-image` avec `imageReferences`). Les scènes sans produit : Canva, Kie.ai `nano-banana` (4 crédits) ou Gemini via Composio (carré seulement, 2K à 0,05 $, recadré en 9:16).
 3. Vidéo IA : Canva `create-video` exige un forfait payant pour le moteur avancé ; Gemini Omni via Composio ≈ 0,10 $/s en 1080p (texte seul). Annoncer le coût avant.

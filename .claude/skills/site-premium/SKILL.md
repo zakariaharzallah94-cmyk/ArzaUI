@@ -71,3 +71,19 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 6. Un seul point fort animé à la fois, le reste ne bouge pas.
 7. Plus un geste est fréquent, moins il est animé (menu, onglets : presque rien).
 8. Bouton principal gros et près du pouce ; 9. peu de choix à la fois ; 10. réponse visible en moins de 400 ms.
+
+## Le site d'ARZA Studio (28/12) — `portfolio-sites/arza/`
+- **Thème ARZA = noir et rouge, avec une aura** (demande du 28/12 ; le jaune est abandonné). Couleurs : `#0b0808`, `#d9101c`, `#f5f1ee`. Logo : `logo-profil/arza-aura.png` (`node arza-aura.cjs 4`).
+- Refusé : rideau de fer, hangar, personnage. Voulu : « un truc pro… comme s'il y avait de l'aura », et un contact « sans galère ».
+- `aura.js` : une seule toile fixe pour toute la page. Le « A » 3D (Blender, `tools/bloc.py`) est rendu en une image grise par lumière puis recolorié en direct ; la fumée vient de la distance au bord de la forme.
+  Elle passe du « A » au film du site choisi, puis au prix. Toujours donner une `marge` à `forme()` : sans elle, le bord du cadre se voit en fines lignes dans la fumée.
+- Contact : le même menu partout (Les sites, Le prix, Rendez-vous), un panneau jour + heure + numéro qui s'ouvre de n'importe où, même depuis un site de démonstration ; le bouton retour du téléphone ferme ce qui est ouvert (`ouvre` / `recule`).
+- La demande part par l'e-mail du visiteur tant que `ARZA.serveur` est vide ; avec un vrai hébergement PHP, mettre `rdv.php` (testé) et elle arrive toute seule. E-mail réel seulement dans la version en ligne (`reglages.js`), jamais dans le dépôt.
+
+## Ce que font les agences et les studios qui marchent (étude du 28/12)
+- **Qui vend aux artisans** (Simplébo, Linkeo, Kreative Web) : qui et quoi dès la première phrase, prix visible, questions sur la propriété et l'engagement. À ne pas copier : photos de banque d'images, bandeau et bulle de chat qui couvrent la page.
+- **Une offre, un prix, un bouton** (Designjoy) : la prise de rendez-vous est à côté du prix. Un bouton d'appel après chaque bloc (Superside).
+- **Studios primés** (14islands, Monopo, Obys, Locomotive, basement) : vrais travaux en grand tout de suite, 3 à 5 mots de menu, contact toujours à un clic, une seule idée d'image tenue sur toute la page.
+- **Galeries qui s'ouvrent aux outils automatiques**, comme Dribbble : recent.design, minimal.gallery, onepagelove.com, curated.design, cssdesignawards.com, thefwa.com. Fermées : Dribbble, Awwwards, Land-book, Siteinspire, Lapa Ninja.
+- **Vitesse** : réponse à un geste en 300 ms, jamais plus de 400 ; une seule chose bouge à la fois.
+- **Manque le plus à ARZA** : une photo et un prénom. Ne rien inventer, le proposer à l'utilisateur.
