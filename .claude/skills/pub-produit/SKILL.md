@@ -171,6 +171,7 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - **Flou de mouvement : jamais de copies décalées** (dédoublent les lettres). Noyau continu et doux (cloche) sur l'objet qui bouge, ou 30 sous-images et plus, pondérées en cloche.
 - Un objet qui passe devant un lettrage posé au montage : masque tiré du rapport entre les deux rendus (avec et sans l'objet), jamais une limite droite.
 - Vue de téléphone en plusieurs écrans : une seule barre d'heure au-dessus de tout, et chaque réponse arrive **après** le message auquel elle répond.
+- **Ce que dit la voix doit se voir à la même seconde** : un zoom avait sorti la tache du plafond du cadre pendant « Ta voisine a une fuite ». Ancrer le zoom sur ce qu'on nomme, et rejouer le geste (deuxième goutte) sur la phrase.
 - Jours qui passent : trois bascules par seconde au plus, sinon ça pique les yeux.
 
 ## Version « coulisses » (27/12) — `pub-marteau/coulisses.py`
