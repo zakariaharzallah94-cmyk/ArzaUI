@@ -55,7 +55,7 @@ t = T['compris']; pose(k('impact-medium-firm', 1.0), t, .7, 0, .12); pose(k('cli
 # 9. trois métiers, trois déclics ; la dernière page attend ; le téléphone revient et on recharge
 for i, t in enumerate(T['metiers']): pose(k('mechanical-latch-heavy', 1. + .07 * i), t - .02, .9, (-.3, 0, .3)[i], .1); pose(site('electricien/son/clac', 1. + .05 * i), t, .7, (-.3, 0, .3)[i], .12); pose(k('impact-medium-firm', .95 + .06 * i), t, .55, 0, .1)
 t = T['ecris']
-for i in range(11): pose(k(('keyboard-letter-firm', 'keyboard-letter-medium')[i % 2], (1., 1.07, .95, 1.1, 1.02)[i % 5]), t + .035 * i, .55, -.25 + .05 * i, .05)
+for i in range(11): pose(k(('keyboard-letter-firm', 'keyboard-letter-medium')[i % 2], (1., 1.07, .95, 1.1, 1.02)[i % 5]), t + .10 + .035 * i, .40, -.25 + .05 * i, .05)
 pose(k('impact-medium-soft', 1.0), t + .27, .5, 0, .1)
 r = T['remonte']; pose(fondu(b('1521', .5, .7, .75, .4, 50, 3000), .05, .3), r - .02, .55, 0, .16); pose(k('foley-fabric-slide', 1.), r, .5, .1, .06); pose(k('foley-plastic-touch', .85), r + .26, .55, .1, .06); neon(r + .12, .5)
 # fonds : l'eau grave tout du long, les tubes tant qu'il reste des écrans allumés ; coupés net quand tout saute
