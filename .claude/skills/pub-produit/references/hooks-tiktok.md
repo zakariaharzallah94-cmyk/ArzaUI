@@ -15,6 +15,7 @@ Comptes qui vendent des sites, des logiciels ou des clients aux artisans et comm
 5. **Le résultat est promis tout de suite et montré à la fin**, jamais au début.
 6. **Pas de comparaison ni de leçon en ouverture** (« un site web, c'est comme une voiture » : 370 vues).
 7. Filmer pour de vrai aide à ne pas ressembler à une pub, mais ne suffit pas : beaucoup de ratées sont filmées aussi. Et le motion design sans visage peut marcher : tekiyo_, fond noir et un mot à la fois, 237 600 à 1 000 000 de vues, 9,6 à 20 % de j’aime, parce qu'une voix raconte dès l'image 0.
+8. **Le décor choisit le public, la phrase reste large** (vidéo d'ecomcoachsofian vue le 28/12, son avis, sans chiffres) : le client doit reconnaître son lieu ou son outil dès la première image (devanture, toit, camion), pendant que la voix parle d'un problème que tout le monde comprend. Test : couper le son et cacher le texte ; si on ne devine pas à qui la vidéo parle, changer le décor. Contrôle du 28/12 : vitrine, fuite et ardoise passent ; « Cogne » tient seulement par son texte « Artisan ? » ; « Coulisses » vise des curieux, c'est voulu.
 
 ## Exemples à revoir
 | Vues | Compte | Début |
