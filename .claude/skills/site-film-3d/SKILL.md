@@ -176,5 +176,9 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
   2. **Une vraie petite fenêtre à croisillons qui se reflète** sur le verre (2 × 3 carreaux ; une grande grille fait autocollant), le reflet de la pièce dans la table cirée, la lueur du four sur le mur et la table.
   3. Verre brûlant : la teinte s'efface au-dessus de 420 °C, la paroi fine rougit d'abord, le bord brille.
   4. Courbe du profil lissée (table de 160 points) : sans cela le reflet casse au ventre du vase.
+  5. **Pièce chaude fermée par une calotte prise à la canne** (`serre` dans `profil()`), ouverte seulement au refroidissement, comme dans un vrai atelier : une canne posée au milieu d'un vase ouvert flotte. Vérifier aussi la canne quand le rayon entre par le dessus de la boîte englobante (tranche manquante).
+  6. Reflet de fenêtre : bords flous, croisillons à moitié effacés, moitié moins fort, sinon autocollant. Four : lueur rouge sombre visible dès 650 °C et forme qui s'affaisse au même moment que le texte.
+  7. Chiffre animé derrière un objet lissé dans le temps : renouveler vite **seulement** les pixels du chiffre (marqués dans l'alpha), sinon tous les bords repassent en escalier à chaque changement.
+- Une animation à durée fixe se règle sur le temps réel (`reel`, plafond 0,3 s), pas sur le pas de calcul plafonné à 0,05 s : sinon elle dure une minute sur un appareil lent.
 - **Finesse réglée par essai** : essayer plus fin, garder si la cadence tient. Un réglage par seuil reste bloqué bas sur un écran à 60 Hz et s'effondre en économie de batterie (30 images/s imposées). Vérifier la règle avec un faux téléphone (`mesure()` rejouée avec un coût simulé).
 - Chiffre affiché deux fois (carte et mur) : le défilement marque des paliers, sinon les deux se contredisent. Mesures recalculées aussi pendant que la forme change.

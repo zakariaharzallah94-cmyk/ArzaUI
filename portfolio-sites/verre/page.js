@@ -57,14 +57,14 @@
   pr.addEventListener('contextmenu', e => e.preventDefault());
 
   /* ---------- forme, couleur, refroidir ---------- */
-  const MOTS = { vase: 'Un vase. Il s’ouvre au fer, pendant qu’il est encore mou.', carafe: 'Une carafe. On resserre le col avant qu’il ne fige.', gobelet: 'Un gobelet. Pas trop d’air, sinon c’est un saladier.', coupe: 'Une coupe. On la fait tourner vite et elle s’ouvre toute seule.', globe: 'Une boule. La plus simple à souffler, la plus dure à réussir ronde.' };
+  const MOTS = { vase: 'Un vase. Le haut reste pris à la canne, il s’ouvre à la fin.', carafe: 'Une carafe. On resserre le col avant qu’il ne fige.', gobelet: 'Un gobelet. Pas trop d’air, sinon c’est un saladier.', coupe: 'Une coupe. Fermée pour l’instant : elle s’ouvre d’un coup, à la fin.', globe: 'Une boule. La plus simple à souffler, la plus dure à réussir ronde.' };
   function forme(f) { P.forme = f; P.vm = 0; P.cible = 1; P.onde = 1.8; for (const b of document.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', b.dataset.f === f); cherche(); P.tasse = P.air > plaf; mesures(); etapes(); dit(MOTS[f]); reveille(); }
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => forme(b.dataset.f)));
   function vrille(o) { P.vrille = o; $('#vrille').setAttribute('aria-pressed', !!o); reveille(); }
   $('#vrille').addEventListener('click', () => { vrille(P.vrille ? 0 : 1); P.onde = 1.6; dit(P.vrille ? 'On le presse dans un moule à côtes et on tourne la canne. Au soleil, il va rayer toute la table.' : 'Lisse, alors.'); });
   function oxyde(i) { P.ox = i; document.querySelectorAll('.oxyde').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); if (P.etape === 'chaud') dit(`${OXYDES[i].nom[0].toUpperCase() + OXYDES[i].nom.slice(1)}. À cette chaleur tout est orange, la couleur se voit à froid.`); reveille(); }
   document.querySelectorAll('.oxyde').forEach((b, i) => b.addEventListener('click', () => oxyde(i)));
-  $('#froid').addEventListener('click', () => { if (P.etape !== 'chaud') return; appuyer(false); if (P.tasse) { P.air = plaf; P.tasse = false; V.change(); } P.etape = 'pose'; P.k = 0; P.T0 = P.T; dit('On coupe la canne, on pose, et on attend demain matin.'); $('#gestes').hidden = true; $('#atelier').classList.replace('grand', 'dort') || $('#atelier').classList.add('dort'); for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = true; son.pose(); reveille(); });
+  $('#froid').addEventListener('click', () => { if (P.etape !== 'chaud') return; appuyer(false); if (P.tasse) { P.air = plaf; P.tasse = false; V.change(); } P.etape = 'pose'; P.k = 0; P.T0 = P.T; dit('On pose, on coupe la canne, on ouvre, et on attend demain matin.'); $('#gestes').hidden = true; $('#atelier').classList.replace('grand', 'dort') || $('#atelier').classList.add('dort'); for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = true; son.pose(); reveille(); });
   function fini() {
     P.etape = 'froid'; const q = piece(), o = OXYDES[P.ox], f = FORMES[P.forme].nom.toLowerCase(), t = q.mm < 2.2 ? 'Paroi de coquille d’œuf : au lave-vaisselle, jamais.' : q.mm > 5 ? 'Solide. Il survivra à un déménagement.' : 'Bien réparti. On voit que vous avez soufflé sans forcer.';
     dit(({ vase: q.cl > 120 ? 'Un vase pour un vrai bouquet.' : q.cl > 45 ? 'Un vase pour trois tulipes.' : 'Un vase pour une seule fleur.', carafe: q.cl > 80 ? 'Une carafe pour toute la table.' : 'Une carafe pour deux.', gobelet: q.cl > 45 ? 'Un gobelet pour très grande soif.' : 'Un bon gobelet.', coupe: 'Une coupe, pour les clémentines ou les clés.', globe: 'Une boule presque ronde.' })[P.forme] + ' ' + t);
@@ -78,11 +78,11 @@
   /* ---------- la fiche ---------- */
   function plan() {
     $('#chapeau').textContent = P.etape === 'froid' || P.air > 16 ? 'Le plan de ce que vous avez soufflé en haut de la page. On vous dit si c’est faisable, en combien de temps et à quel prix.' : 'Un exemple, en attendant le vôtre : soufflez en haut de la page et votre plan se dessine ici.';
-    const p = P.etape === 'froid' || P.air > 16 ? { ...P } : { air: 235, forme: 'vase', ox: 1, touches: P.touches }, q = calcule(p), k = Math.min(420 / q.h, 210 / q.rx, 170), x = 285, y = 490, o = OXYDES[p.ox], f = a => `${(x + a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, gg = a => `${(x - a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, I = q.I.slice(0, -3), O = q.O.slice(0, -1);
-    const T = 'font-family="Hanken,Arial" font-size="19" fill="#13201c"', rx = q.rx * k, hh = q.h * k;
+    const p = P.etape === 'froid' || P.air > 16 ? { ...P } : { air: 235, forme: 'vase', ox: 1, touches: P.touches }, q = calcule(p), pt = innerWidth < 900, k = Math.min(420 / q.h, (pt ? 165 : 210) / q.rx, 170), x = pt ? 240 : 285, y = pt ? 478 : 490, o = OXYDES[p.ox], f = a => `${(x + a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, gg = a => `${(x - a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, I = q.I.slice(0, -3), O = q.O.slice(0, -1);
+    const T = 'font-family="Hanken,Arial" font-size="' + (pt ? 30 : 19) + '" fill="#13201c"', rx = q.rx * k, hh = q.h * k;
     $('#plan').innerHTML = `<path d="M${O.map(gg).join('L')}L${gg([0, q.h])}L${gg([0, 0])}Z" fill="${o.c}" fill-opacity=".16"/><path d="M${O.map(gg).join('L')}" fill="none" stroke="#13201c" stroke-width="2"/><path d="M${O.map(f).join('L')}L${[...I].reverse().map(f).join('L')}Z" fill="${o.c}" fill-opacity=".75" stroke="#13201c" stroke-width="2" stroke-linejoin="round"/>
 <path d="M${x} ${y + 20}V${y - hh - 26}" stroke="#13201c" stroke-width="1.2" stroke-dasharray="14 5 3 5"/><path d="M${x + rx + 46} ${y}V${y - hh}M${x + rx + 38} ${y}h16M${x + rx + 38} ${y - hh}h16M${x - rx} ${y + 44}H${x + rx}M${x - rx} ${y + 36}v16M${x + rx} ${y + 36}v16" stroke="#13201c" stroke-width="1.2" fill="none"/>
-<text x="${x + rx + 60}" y="${y - hh / 2 + 6}" ${T}>${nb(q.haut, 1)} cm</text><text x="${x}" y="${y + 66}" text-anchor="middle" ${T}>Ø ${nb(q.large, 1)} cm</text>`;
+<text x="${x + rx + 60}" y="${y - hh / 2 + (pt ? 10 : 6)}" ${T}>${nb(q.haut, 1)} cm</text><text x="${x}" y="${y + (pt ? 76 : 66)}" text-anchor="middle" ${T}>Ø ${nb(q.large, 1)} cm</text>`;
     $('#plan1').textContent = `${FORMES[p.forme].nom}, ${o.nom}${p.vrille ? ', torsadé' : ''}`; $('#plan2').textContent = `${cont(q.cl)}, ${nb(560)} g`; }
   plan();
   document.querySelectorAll('[data-stage]').forEach((b, i) => b.addEventListener('click', () => { $('#form').elements.choix.selectedIndex = i + 1; $('#fiche').scrollIntoView(); setTimeout(() => $('#form').elements.prenom.focus({ preventScroll: true }), lent ? 0 : 700); }));
@@ -107,15 +107,15 @@
   if (!V) { $('#chapeau').textContent = 'Un vase de la maison, pour l’exemple. Décrivez le vôtre : on vous dit si c’est faisable, en combien de temps et à quel prix.'; $('#direct').hidden = true; html.classList.add('nuit'); addEventListener('scroll', tete, { passive: true }); tete(); return; }
 
   /* ---------- le chiffre peint au mur : la température, plus grasse quand elle monte ---------- */
-  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 416; const cx = cv.getContext('2d'); let ecrit = '';
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 416; const cx = cv.getContext('2d'); let ecrit = '', change = 0;
   function chiffre(T, x, y, l) {
-    const t = nb(Math.max(20, Math.round(T))) + '°', w = Math.round(mix(440, 900, borne((T - 20) / 1080)) / 10) * 10, vu = Math.round(255 * dou((T - 24) / 130)), k = t + w; if (k !== ecrit) { ecrit = k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 1024, 416); cx.fillStyle = `rgb(${vu},${vu},${vu})`; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.font = `${w} 380px Anybody,Arial`; const m = cx.measureText(t).width; cx.save(); cx.translate(512, 350); const e = Math.min(1, 980 / m); cx.scale(e, 1); cx.fillText(t, 0, 0); cx.restore(); V.mot(cv, x, y, l, l * 416 / 1024); } else V.placeMot(x, y); }
+    const t = nb(Math.max(20, Math.round(T))) + '°', w = Math.round(mix(440, 900, borne((T - 20) / 1080)) / 10) * 10, vu = Math.round(255 * dou((T - 24) / 130)), k = t + w; if (k !== ecrit) { ecrit = k; change = 5; cx.fillStyle = '#000'; cx.fillRect(0, 0, 1024, 416); cx.fillStyle = `rgb(${vu},${vu},${vu})`; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.font = `${w} 380px Anybody,Arial`; const m = cx.measureText(t).width; cx.save(); cx.translate(512, 350); const e = Math.min(1, 980 / m); cx.scale(e, 1); cx.fillText(t, 0, 0); cx.restore(); V.mot(cv, x, y, l, l * 416 / 1024); } else V.placeMot(x, y); }
 
   /* ---------- cadrage et image ---------- */
-  let W = 0, H = 0, tel = false, q_ = +Q.get('q') || .7, actif = null, eveil = 0, dernier = 0, net = false;
+  let W = 0, H = 0, tel = false, q_ = +Q.get('q') || .7, actif = null, eveil = 0, dernier = 0, pose = 0, reel = 0;
   const vues = [...document.querySelectorAll('[data-vue]')];
   function taille() { const c = $('#verre'); W = c.clientWidth; H = c.clientHeight; tel = W / H < .8; appliqueTaille(q_); reveille(); }
-  function appliqueTaille(q) { const d = Math.min(devicePixelRatio || 1, 2) * q; V.taille(W * d, H * d); }
+  function appliqueTaille(q) { const r = devicePixelRatio || 1, d = Math.min(r, 2) * q, e = Math.min(r, tel ? 3 : 2); V.taille(W * d, H * d, W * e, H * e); }
   function cadre(v, p) {
     const K = V.E.cam, a = W / H; K.but = [0, 1.5, 0]; K.az = 0;
     if (tel) { K.fov = 31; K.d = 9.6; K.el = .10; K.cx = 0; K.cy = -.052; if (v === 'atelier' && P.etape !== 'chaud') { const k = P.etape === 'froid' ? 1 : dou((P.k - .5) / .5); K.d = mix(9.6, 11.1 * Math.max(1, V.piece.h / 2.3), k); K.cy = mix(-.052, H < 760 ? -.10 : -.082, k); } } else { K.fov = a > 1.2 ? 23 : 27; K.d = 9.8; K.el = .09; K.cx = a > 1.2 ? -.031 * a : -.03; K.cy = -.012; }
@@ -123,26 +123,33 @@
     if (v === 'soir') { K.but = [0, tel ? 1.7 : 1.75, 0]; K.cx = tel ? 0 : -.05 * a; K.cy = tel ? -.05 : 0; K.el = .06; K.d = tel ? 9.9 : 9.6; } }
   function monde(x, y) { const K = V.E.cam, f = Math.tan(K.fov * Math.PI / 360), px = (x / W * 2 - 1) * W / H * f + K.cx, py = (1 - y / H * 2) * f + K.cy, s = Math.sin(K.el), c = Math.cos(K.el), dy = py * c - s, dz = -py * s - c, oy = K.but[1] + s * K.d, oz = c * K.d, t = -oz / dz; return [px * t, oy + dy * t]; }
   function surVerre(x, y) { const w = monde(x, y), q = piece(); return Math.abs(w[0]) < q.rx + .25 && w[1] > V.E.y - .25 && w[1] < V.E.y + q.h + .2; }
-  const reveille = () => { eveil = performance.now(); net = false; }; window.addEventListener('scroll', () => reveille(), { passive: true });
+  const reveille = () => { eveil = performance.now(); }; window.addEventListener('scroll', () => reveille(), { passive: true });
 
-  const E = V.E; let avant = '', cadence = 16, compte = 0, dernierDit = 0;
+  const E = V.E; let avant = '', dernierDit = 0, camAv = 0;
   function image(t) {
     requestAnimationFrame(image); if (html.classList.contains('menu')) return;
-    const dt = Math.min(.05, Math.max(0, (t - dernier) / 1000)); const brut = t - dernier; dernier = t;
+    const dt = Math.min(.05, Math.max(0, (t - dernier) / 1000)); const brut = t - dernier; dernier = t; reel = Math.min(.3, Math.max(0, brut / 1000));
     // quelle fenêtre est ouverte sur l'atelier ?
     let v = null, best = 40; for (const s of vues) { const r = s.getBoundingClientRect(), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (h > best) { best = h; v = s; } }
     tete(); if (!v) { P.appuie && appuyer(false); return; }
-    const nom = v.dataset.vue, r = v.getBoundingClientRect(), p = borne(-r.top / Math.max(1, r.height - innerHeight)); if (nom !== actif) { actif = nom; net = false; V.change(); avant = ''; }
+    const nom = v.dataset.vue, r = v.getBoundingClientRect(), p = borne(-r.top / Math.max(1, r.height - innerHeight)); if (nom !== actif) { actif = nom; V.change(); avant = ''; }
     if (nom === 'atelier') atelier(dt, t); else if (nom === 'four') four(p); else soir(dt);
     cadre(nom, p); html.classList.toggle('nuit', E.nuit > .5); html.style.setProperty('--vis', dou((Math.abs(E.nuit - .5) - .14) / .26).toFixed(3));
     const Tm = E.T[0]; if (nom === 'soir') V.placeMot(0, -60); else chiffre(Tm, tel ? 0 : nom === 'four' ? 0 : .34, nom === 'four' ? (tel ? 1.75 : 1.42) : tel ? 2.02 : 1.98, tel ? 3.05 : nom === 'four' ? 4.7 : 4.9); if (nom === 'soir') ecrit = '';
-    const cle = [nom, W, H, E.air, E.m, E.T[0].toFixed(1), E.nuit.toFixed(3), E.y.toFixed(3), E.tour.toFixed(3), E.soleil[0].toFixed(3), E.ampoule.toFixed(3), E.fond.toFixed(3), E.teinte, E.canne.toFixed(2), E.cam.el.toFixed(3), E.cam.d.toFixed(2), P.onde.toFixed(3), P.vr.toFixed(3)].join();
-    if (cle !== avant) { avant = cle; net = false; if (V.toileQ !== q_) { appliqueTaille(q_); V.toileQ = q_; } V.dessine(); mesure(brut); }
-    else if (!net && t - eveil > 260) { net = true; const n = Q.has('q') ? q_ : Math.min(1, q_ * 1.7); appliqueTaille(n); V.toileQ = n; V.dessine(); }   // plus rien ne bouge : une image nette, puis repos
+    const cle = [nom, W, H, E.air, E.m, E.T[0].toFixed(1), E.nuit.toFixed(3), E.y.toFixed(3), E.tour.toFixed(3), E.soleil[0].toFixed(3), E.ampoule.toFixed(3), E.fond.toFixed(3), E.serre.toFixed(3), E.teinte, E.canne.toFixed(2), E.cam.el.toFixed(3), E.cam.d.toFixed(2), P.onde.toFixed(3), P.vr.toFixed(3)].join();
+    if (cle !== avant) { avant = cle; pose = 0; if (V.toileQ !== q_) { appliqueTaille(q_); V.toileQ = q_; } const cam = E.cam.d + E.cam.el * 9 + E.y * 3 + E.cam.but[1] * 3, dv = Math.abs(cam - camAv) * 6; camAv = cam; V.dessine('bouge', dv, change-- > 0 ? .36 : 0); mesure(brut); }
+    else if (pose < 44 && t - eveil > 90) pose = V.dessine('fixe');   // plus rien ne bouge : les images s'additionnent, puis repos
   }
-  function mesure(b) { if (Q.has('q') || b > 400) return; cadence = cadence * .9 + b * .1; if (++compte < 14) return; if (cadence > 25 && q_ > .3) { q_ = Math.max(.3, q_ * .84); compte = 0; } else if (cadence < 14.5 && q_ < 1) { q_ = Math.min(1, q_ * 1.07); compte = 0; } }
+  // la finesse suit la puce : on essaie plus fin, on garde si la cadence tient ; un téléphone bridé à 30 images/s n'est pas un téléphone lent
+  let cad = [], essai = null, haut = 1, bride = 0, calme = 0, rate = 0, q0 = q_;
+  function mesure(b) { if (Q.has('q') || b > 400 || b < 2) return; cad.push(b); if (cad.length < 18) return; const m = cad.slice(4).sort((x, y) => x - y)[7]; cad = [];
+    if (essai) { const e = essai; essai = null; if (e.s < 0) { if (m > e.m * .92) { if (++rate > 1) { bride = m; q_ = q0; rate = 0; return; } } else rate = 0; } else if (m > Math.max(16.9, e.m) * 1.22) { haut = q_ = e.q; return; } }
+    if (m > Math.max(21, bride * 1.2) && q_ > .34) { if (!rate) q0 = q_; essai = { s: -1, m, q: q_ }; q_ = Math.max(.34, q_ * .82); calme = 0; }
+    else if (q_ < haut && ++calme > 1) { essai = { s: 1, m, q: q_ }; q_ = Math.min(haut, q_ * 1.15); calme = 0; } }
 
-  const vif = () => { const k = borne(5.4 / V.piece.mm, 1, 2.5); return OXYDES[P.ox].t.map(x => P.ox ? x * k : x); };
+  const vif = () => { const k = borne(7 / V.piece.mm, 1, 3.2); return OXYDES[P.ox].t.map(x => P.ox ? x * k : x); };
+  const posee = () => mix(1.0, Math.max(.24, .62 - (V.piece.H - V.piece.h)), borne(P.m));
+  const calotte = s => { if (E.serre !== s) { E.serre = s; V.change(); } };
   function atelier(dt, t) {
     P.vr += (P.vrille - P.vr) * Math.min(1, dt * 3.2); if (Math.abs(P.vrille - P.vr) < .004) P.vr = P.vrille;
     Object.assign(E, { cotes: [.085 * P.vr, 3.2 * P.vr], lampe: 0, ampoule: 0, fond: 0, forme: P.forme, touches: P.touches, masse: 560 });
@@ -155,21 +162,21 @@
       if (a0 !== P.air) { mesures(); etapes(); if (t - dernierDit > 700 && P.appuie && P.m < .5) { dernierDit = t; dit(P.air < 16 ? 'Doucement, il est encore lourd.' : P.air < 70 ? 'Voilà, il prend l’air. Gardez le rythme.' : P.air < 160 ? 'Il s’amincit. Vous voyez clair au milieu ?' : P.air < plaf - 1 ? 'Encore un peu, pas beaucoup.' : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); } }
       if (P.air >= plaf && P.appuie) { appuyer(false); dit(P.m > .5 ? (P.forme === 'gobelet' ? 'Stop ! Au-delà, c’est un saladier.' : 'Stop ! Plus gros, il ne tient plus au bout de la canne.') : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); }
       bs.style.setProperty('--s', P.souffle.toFixed(3)); P.onde += (1 - P.onde) * Math.min(1, dt * 1.4); if (!lent) P.tour += dt * (.55 + P.souffle * .5); P.haut += (1 - P.haut) * Math.min(1, dt * 5);
-      Object.assign(E, { nuit: 1, four: 1, collee: true, y: mix(1.0, .62, borne(P.m)) * P.haut + (1 - P.haut) * 3, onde: P.onde, soleil: [P.az, -.62, -.36] }); E.T = [P.T, 42, 34]; if (g && g.tire) V.change();
+      piece(); calotte(1); Object.assign(E, { nuit: 1, four: 1, collee: true, y: posee() * P.haut + (1 - P.haut) * 3, onde: P.onde, soleil: [P.az, -.62, -.36] }); E.T = [P.T, 42, 34]; if (g && g.tire) V.change();
     } else if (P.etape === 'pose') {
-      P.k = Math.min(1, P.k + dt / (lent ? 1.2 : 5.2)); const k = P.k, y0 = mix(1.0, .62, borne(P.m)), d = dou(k / .26); P.T = mix(P.T0, 20, 1 - (1 - dou((k - .10) / .82)) ** 1.6); if (P.m !== 1) { P.m = 1; V.change(); }
-      Object.assign(E, { nuit: 1 - dou((k - .14) / .66), four: 1 - dou((k - .10) / .62), collee: k < .22, y: y0 * (1 - d), canne: y0 + V.piece.h - .1 + 4 * dou((k - .20) / .3), onde: 1 - .55 * k, soleil: [mix(P.az - .5, P.az, dou((k - .3) / .7)), mix(-.30, -.62, dou((k - .3) / .7)), -.36] }); E.T = [P.T, 42 * (1 - k), 34 * (1 - k)]; if (!lent) P.tour += dt * .55 * (1 - d);
-      if (k >= .26 && !P.toc) { P.toc = true; son.toc(); } if (k >= 1) { P.toc = false; fini(); }
-    } else { Object.assign(E, { nuit: 0, four: 0, collee: false, canne: 30, y: 0, onde: .45, soleil: [P.az, -.62, -.36] }); E.T = [20, 0, 0]; }
+      P.k = Math.min(1, P.k + reel / (lent ? 1.2 : 5.2)); const k = P.k, d = dou(k / .15); piece(); if (!P.k0) { P.k0 = true; P.y0 = E.y; P.h0 = V.piece.H; } calotte(k >= 1 ? 0 : 1 - dou((k - .15) / .13)); const y0 = P.y0; P.T = mix(P.T0, 20, 1 - (1 - dou((k - .10) / .82)) ** 1.6); if (P.m !== 1) { P.m = 1; V.change(); }
+      Object.assign(E, { nuit: 1 - dou((k - .14) / .66), four: 1 - dou((k - .10) / .62), collee: k < .15, y: y0 * (1 - d), canne: P.h0 - .1 + 4 * dou((k - .15) / .3), onde: 1 - .55 * k, soleil: [mix(P.az - .5, P.az, dou((k - .3) / .7)), mix(-.30, -.62, dou((k - .3) / .7)), -.36] }); E.T = [P.T, 42 * (1 - k), 34 * (1 - k)]; if (!lent) P.tour += dt * .55 * (1 - d);
+      if (k >= .15 && !P.toc) { P.toc = true; son.toc(); } if (k >= 1) { P.toc = P.k0 = false; fini(); }
+    } else { calotte(0); Object.assign(E, { nuit: 0, four: 0, collee: false, canne: 30, y: 0, onde: .45, soleil: [P.az, -.62, -.36] }); E.T = [20, 0, 0]; }
     E.air = P.air; E.m = P.m; E.tour = P.tour; E.teinte = vif(); }
 
   const paliers = [...document.querySelectorAll('.palier')]; let palier = -1;
   function four(p) {   // le défilement est le thermostat
     const B = [[0, 20], [.08, 20], [.24, 480], [.42, 480], [.57, 750], [.77, 750], [.93, 1100], [1, 1100]]; let i = 1; while (i < B.length - 1 && p > B[i][0]) i++; const T = mix(B[i - 1][1], B[i][1], borne((p - B[i - 1][0]) / (B[i][0] - B[i - 1][0]))), a = P.air > 16 ? P.air : 200;
     const n = T < 250 ? 0 : T < 620 ? 1 : T < 930 ? 2 : 3; if (n !== palier) { palier = n; paliers.forEach((x, i) => x.classList.toggle('vu', i === n)); }
-    const f = borne((T - 640) / 430); Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 430), four: 0, collee: false, canne: 30, y: 0, onde: .45 + f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 30 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } E.teinte = vif(); }
+    const f = T < 750 ? .43 * borne((T - 600) / 150) : .43 + .57 * borne((T - 750) / 330); if (E.serre) E.serre = 0; Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 318), four: 0, collee: false, canne: 30, y: 0, onde: .45 + .35 * f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 22 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } E.teinte = vif(); }
 
-  function soir(dt) { L.on += (L.but - L.on) * Math.min(1, dt * 11); if (Math.abs(L.but - L.on) < .004) L.on = L.but; if (!gl_) { const x = L.tire; L.vt = (L.vt || 0) + (-x * 260 - (L.vt || 0) * 13) * dt; L.tire += L.vt * dt; if (Math.abs(L.tire) < .2 && Math.abs(L.vt) < 2) L.tire = L.vt = 0; } L.v = L.tire; cordon();
+  function soir(dt) { if (E.serre) { E.serre = 0; V.change(); } L.on += (L.but - L.on) * Math.min(1, dt * 11); if (Math.abs(L.but - L.on) < .004) L.on = L.but; if (!gl_) { const x = L.tire; L.vt = (L.vt || 0) + (-x * 260 - (L.vt || 0) * 13) * dt; L.tire += L.vt * dt; if (Math.abs(L.tire) < .2 && Math.abs(L.vt) < 2) L.tire = L.vt = 0; } L.v = L.tire; cordon();
     Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, masse: 760, fond: 0, nuit: 1, four: .34 * (1 - L.on), collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; E.teinte = vif(); }
   const vide = new Float32Array(N + 1);
 
