@@ -19,6 +19,9 @@ def exr(n, l=None):
         l = J.mean(2, keepdims=True); f = cv2.GaussianBlur(J, (0, 0), 40); k = np.clip((.196 - np.arange(J.shape[0]) / J.shape[0]) / .01, 0, 1)[:, None, None]; J = J * (1 - k) + l * f / (f.mean(2, keepdims=True) + 1e-6) * k
     if n == 'enface-jour-tasse' and os.path.exists(f'{R}f/enface-jour-tasse2.exr'):   # la tasse refaite, inscription en gras
         P = np.nan_to_num(lis(f'{R}f/enface-jour-tasse2.exr')).astype(np.float32); h, w = J.shape[:2]; X, Y = w - P.shape[1], round(.50 * h); m = np.zeros(P.shape[:2], np.float32); m[14:-14, 14:] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; m[:, -20:] = m[:, -21:-20]; z = J[Y:Y + P.shape[0], X:]; z[:] = z * (1 - m) + P * m
+    c = {'enface-jour': 'enface-jour-toit', 'enface-jour-tasse': 'enface-jour-toitflou'}.get(n)
+    if c and os.path.exists(f'{R}f/{c}.exr'):   # le trou dans le toit refait : liteaux, ardoises glissées
+        P = np.nan_to_num(lis(f'{R}f/{c}.exr')).astype(np.float32); h, w = J.shape[:2]; X, Y = round(.40 * w), round(.14 * h); m = np.zeros(P.shape[:2], np.float32); m[12:-12, 12:-12] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; z = J[Y:Y + P.shape[0], X:X + P.shape[1]]; z[:] = z * (1 - m) + P * m
     CACHE[n] = J; return J
 def png(n): a = cv2.imread(f'{ICI}/public/{n}.png', -1).astype(np.float32) / 255; a = a if a.shape[2] == 4 else np.dstack([a, np.ones(a.shape[:2], np.float32)]); return a[..., [2, 1, 0, 3]]
 REP = {v: json.load(open(f'{R}f/reperes-{v}.json')) for v in ('salon', 'camion', 'camion-c2', 'enface', 'enface-tasse', 'flanc') if os.path.exists(f'{R}f/reperes-{v}.json')}
@@ -31,8 +34,23 @@ def vue(S, M): return cv2.warpAffine(S, M, (L, H), flags=cv2.INTER_CUBIC if M[0,
 # ---------- lettrages : encre posée sur la tôle, dans sa perspective, éclairée comme elle ----------
 TXF = {k: png('c-' + k) for k in ('f0', 'f1', 'f2', 'f3', 'f4', 'a', 'a1', 'a2', 'a3')}
 def quad(rep, cle, S, M, dx=0.): h, w = S.shape[:2]; return np.float32([[(x + dx) * w * M[0, 0] + M[0, 2], y * h * M[1, 1] + M[1, 2]] for x, y in rep[cle]])
-def poser(I, q, Q, alb, sombre, ombre=0.):
+def nettoie(I, Q, bornes=None, v=0.):   # efface les joints de porte et la baguette sous le lettrage : la tôle est reprise de part et d'autre du trait (u : 0-1 sur le lettrage, v : hauteur)
+    W = cv2.getPerspectiveTransform(np.float32([[0, 0], [1, 0], [1, 1], [0, 1]]), np.float32(Q)); px = abs(Q[1][0] - Q[0][0]); I = I.copy(); x0, y0, x1, y1 = [int(round(z)) for z in (bornes or (0, 0, L, H))]
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(L, x1), min(H, y1); P = lambda u, w: cv2.perspectiveTransform(np.float32([[[u, w]]]), W)[0, 0]
+    for a, b, e in (((-.060, 1.122), (.566, 1.122), .030), ((.540, .016), (1.040, .016), .014), ((.893, 1.260), (1.012, 1.260), .046), ((.5476, -.02), (.5476, 1.80), .014)):
+        p, q = P(*a), P(*b); d = max(3.5, e * px)
+        if a[0] == b[0]:
+            d += abs(v) * .6; ya, yb = int(max(y0, p[1] - 3)), int(min(y1, q[1] + 3)); xa, xb = int(min(p[0], q[0]) - d), int(max(p[0], q[0]) + d) + 1
+            if xa - 4 < x0 or xb + 4 > x1 or yb - ya < 4: continue
+            g, h = I[ya:yb, xa - 4:xa].mean(1), I[ya:yb, xb:xb + 4].mean(1); k = np.linspace(0, 1, xb - xa)[None, :, None]; I[ya:yb, xa:xb] = g[:, None] * (1 - k) + h[:, None] * k
+        else:
+            xa, xb = int(max(x0, p[0] - abs(v))), int(min(x1, q[0] + abs(v))); ya, yb = int(min(p[1], q[1]) - d), int(max(p[1], q[1]) + d) + 1
+            if xb - xa < 4 or ya - 4 < y0 or yb + 4 > y1: continue
+            g, h = I[ya - 4:ya, xa:xb].mean(0), I[yb:yb + 4, xa:xb].mean(0); k = np.linspace(0, 1, yb - ya)[:, None, None]; I[ya:yb, xa:xb] = g[None] * (1 - k) + h[None] * k
+    return I
+def poser(I, q, Q, alb, sombre, ombre=0., file=0.):   # file : longueur du flou de mouvement horizontal, en pixels de l'écran
     h, w = q.shape[:2]; W = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), Q); p = np.dstack([lin(q[..., :3]) * q[..., 3:], q[..., 3]]); ec = abs(Q[1][0] - Q[0][0]) / w
+    if file > 1: p = cv2.blur(p, (int(file / ec) | 1, 1))
     if ec < .75: g = max(.01, .42 / ec - .3); p = cv2.GaussianBlur(p, (0, 0), g)
     r = cv2.warpPerspective(p, W, (L, H), flags=cv2.INTER_LINEAR); a = np.clip(r[..., 3:], 0, 1)
     if sombre: lum = I / np.float32(alb);
@@ -98,7 +116,7 @@ def salon(t, plein=True):
         if f > 0: S = S * (1 + .2 * f) + cv2.resize(exr('salon-eclair'), S.shape[1::-1]) * f * .55
         mx, my = (mx + .5) * rz - .5, (my + .5) * rz - .5
     I = cv2.remap(S, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); zf = 3.2 / (3.2 - tz); C = lambda x, y: (fx((x * w - w / 2) * zf * k0 + L / 2), fy((y * h - h * .46) * zf * k0 + H * .46))
-    r = REP['salon']; z9 = 8.6 / (8.6 - tz); Q = np.float32([[fx((x * w - w / 2) * z9 * k0 + L / 2), fy((y * h - h * .46) * z9 * k0 + H * .46)] for x, y in r['flanc']]); a, b = C(*r['fenetre'][0]), C(*r['fenetre'][2]); J = poser(I, TXF['f0'], Q, .78, True); GX, GY = globals()['XX'], globals()['YY']; m = ((GX > a[0]) & (GX < b[0]) & (GY > a[1]) & (GY < b[1]))[..., None]; I = np.where(m, J, I); I = pluie(I, t, (*a, *b), 1.15 * ZO ** .7, 2.6)
+    r = REP['salon']; z9 = 8.6 / (8.6 - tz); Q = np.float32([[fx((x * w - w / 2) * z9 * k0 + L / 2), fy((y * h - h * .46) * z9 * k0 + H * .46)] for x, y in r['flanc']]); a, b = C(*r['fenetre'][0]), C(*r['fenetre'][2]); J = poser(nettoie(I, Q, (*a, *b)), TXF['f0'], Q, .78, True); GX, GY = globals()['XX'], globals()['YY']; m = ((GX > a[0]) & (GX < b[0]) & (GY > a[1]) & (GY < b[1]))[..., None]; I = np.where(m, J, I); I = pluie(I, t, (*a, *b), 1.15 * ZO ** .7, 2.6)
     ze = .98 / (.98 - tz); xe = fx((r['eau'][0][0] * w - w / 2) * ze * k0 + L / 2); ye = fy((r['eau'][0][1] * h - h * .46) * ze * k0 + H * .46)
     for p in T['ploc'] + [T['ploc'][0] + T['fin']]:   # la première goutte est au ralenti, déjà sous les yeux à l'image 0
         lent = p != T['ploc'][1]; x = (p - (t if p < T['fin'] else t + T['fin'])) if p < T['fin'] else 9
@@ -112,12 +130,14 @@ NIV = {'nuit': {'camion-rue': 1.15}, 'jour': {'camion-jour': .92}, 'soir': {'cam
 def camion(t):
     s = 1 + .05 * dou((t - T['camion']) / 2.4) + .9 * np.exp(-max(0, t - T['camion']) * 26); n = 'nuit'
     if t < T['matin'] - .4:
-        for i, a in enumerate(T['jours']): n = ['jour', 'soir', 'nuit', 'jour', 'nuit'][i] if t >= a else n
-    else: n = 'jour'; s = 1.04 - .04 * dou((t - T['matin']) / 1.2)
-    S = sum(exr(k) * v for k, v in NIV[n].items()); e = t - T['eclair']
+        m = 'nuit'; f = 1.
+        for i, a in enumerate(T['jours']):   # un seul tour : jour, soir, nuit (six bascules par seconde piquaient les yeux)
+            if t >= a: m, n, f = n, ['jour', 'soir', 'nuit'][i], dou((t - a) / .10)
+    else: m = n = 'jour'; f = 1.; n = 'jour'; s = 1.04 - .04 * dou((t - T['matin']) / 1.2)
+    C = lambda n: sum(exr(k) * v for k, v in NIV[n].items()); S = C(n) if f >= 1 else C(n) * f + C(m) * (1 - f); e = t - T['eclair']
     if t < T['matin'] - .4 and e < .5: S = S + exr('camion-eclair') * .50 * (1 if e < .05 else np.exp(-(e - .05) * 9)) if exr('camion-eclair') is not None else S * (1 + 3 * np.exp(-e * 12))
-    M = mat(S, s, .36, .42); I = vue(S, M); I = poser(I, TXF['f0'], quad(REP['camion'], 'flanc', S, M), .78, True)
-    if n == 'nuit': I = pluie(I, t, cadre(REP['camion'], S, M))
+    M = mat(S, s, .36, .42); I = vue(S, M); Q = quad(REP['camion'], 'flanc', S, M); I = poser(nettoie(I, Q), TXF['f0'], Q, .78, True); g = f if n == 'nuit' else 1 - f if m == 'nuit' else 0
+    if g > 0: I = pluie(I, t, cadre(REP['camion'], S, M), 1., g)
     return I
 ARR = R + 'arrive/'
 def rouge():   # au-dessus du toit du camion rouge, le ciel du plan sans lui : ses gouttes rouges sur la vitre faisaient sang
@@ -130,18 +150,18 @@ def arrivee(t):   # le camion rouge entre, freine, se balance, puis l'image fixe
     X = -7.2 * max(0., 1 - f / IPS) ** 2; q = f'{ARR}{min(77, int(f)):04d}.exr'; k = dou((f - 62) / 12); w2 = REP['camion-c2']['flanc2']; dx = X * (w2[1][0] - w2[0][0]) / 2.52
     M = mat(C2, s); M[1, 2] += dy; I = vue(C2, M)
     if k < 1 and os.path.exists(q): S = np.nan_to_num(lis(q)).astype(np.float32); Ma = mat(S, s); Ma[1, 2] += dy; I = I * k + vue(S, Ma) * (1 - k)
-    I = I * NIV['jour']['camion-jour']; n = 6 if X < -.02 else 1; v = (14.4 * max(0., 1 - f / IPS)) * (w2[1][0] - w2[0][0]) / 2.52 / IPS * .5; F = poser(I, TXF['f0'], quad(REP['camion'], 'flanc', C2, M), .78, True); x2 = (w2[1][0] + dx) * L; m = np.clip((XX - x2 - 2.1 / 2.52 * (w2[1][0] - w2[0][0]) * L * 1.0) / 30, 0, 1)[..., None] if X < -.02 else 0.; I = I * (1 - m) + F * m   # le lettrage de LORMEAU reste visible devant le nez du camion rouge
-    return sum(poser(I, TXF['f4'], quad(REP['camion-c2'], 'flanc2', C2, M, dx + v * (j / n - .4)), .42, False) for j in range(n)) / n
+    I = I * NIV['jour']['camion-jour']; v = (14.4 * max(0., 1 - f / IPS)) * (w2[1][0] - w2[0][0]) / 2.52 / IPS * .5; Q1 = quad(REP['camion'], 'flanc', C2, M); F = poser(nettoie(I, Q1), TXF['f0'], Q1, .78, True); x2 = (w2[1][0] + dx) * L; m = np.clip((XX - x2 - 2.1 / 2.52 * (w2[1][0] - w2[0][0]) * L * 1.0) / 30, 0, 1)[..., None] if X < -.02 else 0.; I = I * (1 - m) + F * m   # le lettrage de LORMEAU reste visible devant le nez du camion rouge
+    Q = quad(REP['camion-c2'], 'flanc2', C2, M, dx); return poser(nettoie(I, Q, None, v * L), TXF['f4'], Q, .42, False, 0., v * L)
 def adresse(t):
-    C2 = rouge(); u = t - T['adresse']; q = REP['camion-c2']['flanc2']; cx = (q[0][0] + q[1][0]) / 2; cy = q[0][1] + (q[3][1] - q[0][1]) * .80; s = 1.0 + .42 * sort(u / .22) + .05 * u; M = mat(C2, s, cx, cy, .5, .47); return poser(vue(C2, M) * .92, TXF['f4'], quad(REP['camion-c2'], 'flanc2', C2, M), .42, False)
+    C2 = rouge(); u = t - T['adresse']; q = REP['camion-c2']['flanc2']; cx = (q[0][0] + q[1][0]) / 2; cy = q[0][1] + (q[3][1] - q[0][1]) * .80; s = 1.0 + .42 * sort(u / .22) + .05 * u; M = mat(C2, s, cx, cy, .5, .47); Q = quad(REP['camion-c2'], 'flanc2', C2, M); return poser(nettoie(vue(C2, M) * .92, Q), TXF['f4'], Q, .42, False)
 # ---------- 3. ma fenêtre : lui sur l'échelle, ma tasse ----------
 def vapeur(I, x, y, t, s, k=1.):   # la vapeur du café : trois rubans mous qui montent
     h = int(440 * s); y0 = int(y) - h; v = 1 - (np.arange(h, dtype=np.float32) + .5) / h; X = np.arange(L, dtype=np.float32)[None]; a = np.zeros((h, L), np.float32)
     for j, (o, w, p) in enumerate(((-46, 1., 0.), (8, 1.25, 2.1), (54, .8, 4.4))): c = x + s * (o * (1 - .3 * v) + (10 + 46 * v) * np.sin(v * (4.2 + j) - t * (1.5 + .3 * j) + p) + 14 * v * np.sin(v * 11 - t * 2.3 + p)); g = s * (13 + 40 * v) * w; a += np.exp(-((X - c[:, None]) / g[:, None]) ** 2) * (np.minimum(v / .10, 1) * (1 - v) ** 1.15 * (.62 + .38 * np.sin(v * 7 - t * 2.6 + p)) * .27 * w)[:, None]
     I = I.copy(); b = max(0, y0); z = I[b:y0 + h]; q = np.clip(a[b - y0:], 0, .5)[..., None] * k; z[:] = z * (1 - q) + q * np.float32([1.02, 1.0, .96]) * .62; return I
-GRI = R + 'grimpe/'; GCA = (.13, .40, 1 - .80, 1 - .24)
+GRI = R + 'grimpe2/'; GCA = (.13, .40, 1 - .80, 1 - .24)
 def enface(t):
-    A, B = exr('enface-jour'), exr('enface-jour-tasse'); u = t - T['enface']; i = int(u * 30); S = A; p = f'{GRI}{min(107, i):04d}.exr'
+    A, B = exr('enface-jour'), exr('enface-jour-tasse'); u = t - T['enface']; i = int(u * 30); S = A; p = f'{GRI}{min(118, i):04d}.exr'
     if os.path.exists(p):
         P = np.nan_to_num(lis(p)).astype(np.float32); h, w = A.shape[:2]; X0, X1, Y0, Y1 = [int(round(z * d)) for z, d in zip(GCA, (w, w, h, h))]; P = cv2.resize(P, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC); m = np.zeros(P.shape[:2], np.float32); m[12:-12, 12:-12] = 1; m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]; S = A.copy(); z = S[Y0:Y1, X0:X1]; z[:] = z * (1 - m) + P * m
         k = dou((t - T['tasse']) / .30) * (1 - dou((t - T['retour']) / .24))
@@ -164,15 +184,16 @@ def flanc(t):
     q = TXF[n]
     if d < 1:   # la ligne du métier bascule comme un volet
         o = TXF[{'f1': 'f0', 'f2': 'f1', 'f3': 'f2'}[n]]; q = q.copy(); a = 0 if n == 'f3' else 262; h = 504 - a; z = (o if d < .5 else q)[a:]; e = max(.02, abs(1 - 2 * d)); r = cv2.resize(z, (z.shape[1], max(2, int(h * e))), interpolation=cv2.INTER_AREA); q[a:] = 0; y = a + (h - r.shape[0]) // 2; q[y:y + r.shape[0]] = r
-    I = poser(I, q, Q, .78, True); z = t - T['aimant']
+    I = poser(nettoie(I, Q), q, Q, .78, True); z = t - T['aimant']
     A = TXF[{'f0': 'a', 'f1': 'a1', 'f2': 'a2', 'f3': 'a3'}[n if d >= .5 else {'f1': 'f0', 'f2': 'f1', 'f3': 'f2'}[n]]]
     if d < 1: e = max(.02, abs(1 - 2 * d)); r = cv2.resize(A, (A.shape[1], max(2, int(A.shape[0] * e))), interpolation=cv2.INTER_AREA); A = np.zeros_like(A); y = (A.shape[0] - r.shape[0]) // 2; A[y:y + r.shape[0]] = r   # l'aimant se retourne avec le métier
     if z > -.12: k = 1 + 1.6 * ent(-z / .12) if z < 0 else 1 + .03 * np.exp(-z * 18) * np.cos(z * 60); c = sous_quad(Q, .155, 1.06, .845, 1.06 + .69 * .189 * 2.52 / .84); m = c.mean(0); c = (c - m) * k + m; I = poser(I, A, np.float32(c), .78, True, ent(-z / .12) if z < 0 else .02)
     return I
 # ---------- 5. le téléphone ----------
 PO = json.load(open(ICI + '/pouces.json')); TAB = {int(k): v for k, v in PO['table'].items()}; EC = R + 'ecran/'; MA = os.environ.get('MAINS', R + 'mains/'); RX, RY, RW, RH = 184.5, 372.5, 711, 1555
+def monte(t, a0, a1): return ress((t - a0) / 1.0, .9, 9) if t < a1 else 1 - ent((t - a1) / .24)
 def telephone(A, t, a0, a1):
-    u = ress((t - a0) / 1.0, .9, 9) if t < a1 else 1 - ent((t - a1) / .24)
+    u = monte(t, a0, a1)
     if t < a0 or t > a1 + .24: return A
     n = int(round(t * IPS)); E = next((cv2.imread(f'{EC}{i:04d}.jpg') for i in range(n, n - 20, -1) if os.path.exists(f'{EC}{i:04d}.jpg')), None); nd = next((i for i in range(n // 2, n // 2 - 10, -1) if i in TAB), -1); E = np.full((RH, RW, 3), 255, np.uint8) if E is None else E; q = MEMO.get(('m', TAB.get(nd)))
     if q is None and nd in TAB:
@@ -181,22 +202,22 @@ def telephone(A, t, a0, a1):
     K = np.zeros((H, L, 4), np.float32); ms = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - RX - RW / 2) - RW / 2 + 100, 0), np.maximum(np.abs(YY - RY - RH / 2) - RH / 2 + 100, 0)) - 100), 0, 1); e = cv2.warpAffine(E, np.float32([[1, 0, RX], [0, 1, RY]]), (L, H)).astype(np.float32)[..., ::-1] / 255; K[..., :3] = e * ms[..., None]; K[..., 3] = ms
     if q is not None: a = q[..., 3:].astype(np.float32) / 255; c = q[..., 2::-1].astype(np.float32) / 255; K = K * (1 - a) + np.dstack([c, np.ones((H, L), np.float32)]) * a
     else: m2 = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - 540) - 384 + 120, 0), np.maximum(np.abs(YY - 1150) - 806 + 120, 0)) - 120), 0, 1); K = np.dstack([K[..., :3], np.maximum(K[..., 3], m2)])
-    s = 1.022 + .008 * np.sin(t * .9); dy = (1 - u) * 1650 + 3 * np.sin(t * 1.7); ro = np.deg2rad((1 - u) * 7 + .25 * np.sin(t * 1.1)); c, z = np.cos(ro) * s, np.sin(ro) * s; M = np.float32([[c, -z, 540 - c * 540 + z * 1300], [z, c, 1300 - z * 540 - c * 1300 + dy]]); K = cv2.warpAffine(K, M, (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    s = 1.022 + .008 * np.sin(t * .9); dy = (1 - u) * 1650 + 44 + 3 * np.sin(t * 1.7); ro = np.deg2rad((1 - u) * 7 + .25 * np.sin(t * 1.1)); c, z = np.cos(ro) * s, np.sin(ro) * s; M = np.float32([[c, -z, 540 - c * 540 + z * 1300], [z, c, 1300 - z * 540 - c * 1300 + dy]]); K = cv2.warpAffine(K, M, (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     f = dou((t - a0) / .30) * (1 - dou((t - a1) / .22)); g = cv2.resize(A, (L // 6, H // 6), interpolation=cv2.INTER_AREA); g = cv2.resize(cv2.GaussianBlur(g, (0, 0), .4 + 6 * f), (L, H)); B = (A * (1 - f) + g * f) * (1 - .42 * f); o = cv2.resize(cv2.GaussianBlur(cv2.resize(K[..., 3], (L // 8, H // 8)), (0, 0), 7), (L, H))[..., None]; B = B * (1 - .45 * o)
     lu = E[60:1000:40, ::40].mean() / 255; B = B + cv2.resize(cv2.GaussianBlur(cv2.resize(K[..., 3], (L // 12, H // 12)), (0, 0), 16), (L, H))[..., None] * np.float32([.045, .055, .075]) * lu; return B * (1 - K[..., 3:]) + K[..., :3]
 MEMO = {}
 # ---------- titres ----------
 TI = {f't{i}': png(f'c-t{i}') for i in range(1, 16)}; TI['z'] = png('c-z'); TI['m'] = png('c-m'); Yt = 262
 F2, F4, F7 = V['F2'], V['F4'], V['F7']
-TITRES = [('t1', -1, T['eclair'] - .02, 300), ('t2', T['camion'] + .22, T['tel1'], 190), ('t3', T['tel1'] + .12, T['rien'], 200), ('t4', T['rien'] + .16, T['vides'][0] - .06, 206), ('t5', T['efface'] + .04, T['choix'], 200), ('t6', T['choix'] + .06, T['envoyer'] - .06, 134), ('t7', T['envoyer'] - .02, T['matin'], 134),
-          ('t8', T['matin'] + .06, T['arrive'] + .30, 230), ('t9', T['gare'] - .02, T['enface'], 170), ('t10', T['enface'], V['A1'] - .06, 150), ('t11', V['A1'] - .04, F7 - .05, 190), ('t12', F7 - .02, T['adresse'], 190), ('t13', T['adresse'], T['tel2'] + .05, 210), ('t14', T['tel2'] + .10, T['site1'], 134), ('t15', T['prix'], T['noir'], 226), ('m', T['prix'] + .12, T['arza'], 158), ('t1', T['noir'], 999, 300)]
+TITRES = [('t1', -1, T['eclair'] - .02, 300), ('t2', T['camion'] + .22, T['tel1'], 190), ('t3', T['tel1'] + .12, T['rien'], 200), ('t4', T['rien'] + .16, T['vides'][0] - .06, 206), ('t5', T['efface'] + .04, T['choix'], 200), ('t6', T['choix'] + .06, T['envoyer'] - .06, 124), ('t7', T['envoyer'] - .02, T['matin'], 124),
+          ('t8', T['matin'] + .06, T['arrive'] + .30, 230), ('t9', T['gare'] - .02, T['enface'], 170), ('t10', T['enface'], V['A1'] - .06, 150), ('t11', V['A1'] - .04, F7 - .05, 190), ('t12', F7 - .02, T['adresse'], 190), ('t13', T['adresse'], T['tel2'] + .05, 210), ('t14', T['tel2'] + .10, T['site1'], 124), ('t15', T['prix'], T['noir'], 226), ('m', T['prix'] + .12, T['arza'], 158), ('t1', T['noir'], 999, 300)]
 def coller(I, q, x, y, a=1., s=1., cx=None):
     h, w = q.shape[:2]; cx = w / 2 if cx is None else cx; M = np.float32([[s, 0, x - cx * s + 0], [0, s, y - h / 2 * (s - 1)]]); r = cv2.warpAffine(q * [1, 1, 1, 1] if 0 else np.dstack([q[..., :3] * q[..., 3:], q[..., 3]]), M, (L, H), flags=cv2.INTER_LINEAR); k = r[..., 3:] * a; return I * (1 - k) + np.clip(r[..., :3], 0, 1) * a
 def titres(I, t):
     for n, a, b, y in TITRES:
         if n == 't15': y += 40 * dou((t - T['fin3d'] - .04) / .30) - 84 * dou((t - T['arza'] + .10) / .42)
         if a <= t < b: x = t - a; k = 1. if a < 0 or n == 't1' else sort(x / .10); s = 1. if n == 't1' else 1 + .10 * np.exp(-x * 26) * (1 if n in ('t15', 't13', 't8') else .5); I = coller(I, TI[n], L / 2, y + (1 - k) * 22, k, s)
-    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = I * (1 - .55 * sort(x / .25) * np.clip((YY - 1120) / 130, 0, 1) * np.clip((1700 - YY) / 260, 0, 1))[..., None]; I = coller(I, TI['z'], L / 2, 1186 + (1 - sort(x / .16)) * 60, sort(x / .10))
+    if T['arza'] <= t < T['noir']: x = t - T['arza']; I = I * (1 - .55 * sort(x / .25) * np.clip((YY - 1120) / 130, 0, 1) * np.clip((1700 - YY) / 260, 0, 1))[..., None]; I = coller(I, TI['z'], L / 2, 1186 + (1 - sort(x / .16)) * 60, sort(x / .10), .88)
     return I
 # ---------- enchaînement ----------
 def brut(t):
@@ -221,10 +242,12 @@ def image(t):
     if T['tel2'] <= t <= T['fin3d'] + .24: A = telephone(A, t, T['tel2'], T['fin3d'])
     A = titres(A, t); g = np.random.default_rng(int(t * IPS) % 997).normal(0, .0075, (H // 2, L // 2)).astype(np.float32); return A + cv2.resize(g, (L, H))[..., None]
 FOND = {}
-VITES = [(T['zoom'], .17, 12), (T['plonge'], .20, 14), (T['poing'], .12, 6), (T['retour'], .20, 5), (T['camion'] - .001, .20, 14), (T['tel1'], .26, 8), (T['matin'], .26, 8), (T['tel2'], .26, 8), (T['fin3d'], .26, 8), (T['aimant'] - .12, .12, 8), (T['adresse'], .16, 10)]
+VITES = [(T['zoom'], .17, 18), (T['plonge'], .20, 20), (T['poing'], .12, 6), (T['retour'], .20, 5), (T['camion'] - .001, .20, 26), (T['aimant'] - .12, .12, 12), (T['adresse'], .16, 16)]
 def sous(f):
     t = f / IPS
     n = max([k for a, d, k in VITES if a <= t < a + d], default=1)
+    for a, b in ((T['tel1'], T['matin']), (T['tel2'], T['fin3d'])):   # le téléphone : une sous-image tous les quatre pixels
+        if a <= t <= b + .24: n = max(n, int(min(44, np.ceil(abs(monte(t + .55 / IPS, a, b) - monte(t, a, b)) * 1650 / 4))))
     return image(t) if n == 1 else (sum(lin(np.clip(image(t + k / n * .55 / IPS), 0, 1)) for k in range(n)) / n) ** (1 / 2.2)
 if __name__ == '__main__':
     d, q = sys.argv[1], sys.argv[2]; N = round(T['fin'] * IPS); F = range(*[int(x) for x in q.split(':')]) if ':' in q else [round(float(x) * IPS) for x in q.split(',')]; os.makedirs(d, exist_ok=True) if not d.endswith('.mp4') else os.makedirs(os.path.dirname(d), exist_ok=True); tube = None

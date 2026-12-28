@@ -3,7 +3,7 @@ import json, os, random
 D = os.path.dirname(os.path.abspath(__file__)) + '/'; V = json.load(open(D + 'voix.json')); r = lambda x: round(x, 3); d = lambda k: round(V[k]['d'], 2) if k == 'F1' else V[k]['d']; m = lambda k, i: V[k]['m'][i]; T = {}; v = {}
 v['F1'] = .22; T['zoom'] = r(v['F1'] + m('F1', 1) - .10); T['ploc'] = [.13, r(v['F1'] + m('F1', 2) - .20)]; T['plonge'] = r(T['ploc'][1] - .20)                                  # la goutte est à quelques centimètres de l'eau à l'image 0
 T['eclair'] = r(v['F1'] + d('F1') + .02); v['F2'] = T['eclair'] + .22                               # l'éclair montre le camion
-T['camion'] = T['eclair']; j = v['F2'] + 1.06; T['jours'] = [r(j + .16 * i) for i in range(5)]       # « tous les jours » : jour, soir, nuit, jour, soir, nuit
+T['camion'] = T['eclair']; j = v['F2'] + 1.06; T['jours'] = [r(j + .23 * i) for i in range(3)]       # « tous les jours » : jour, soir, nuit (un seul tour, sans clignoter)
 T['tel1'] = r(v['F2'] + m('F2', 2) - .12); T['frappe1'] = r(T['tel1'] + .36); T['cad'] = .070
 T['rien'] = r(T['frappe1'] + .070 * 16 + .16); v['C1'] = T['rien'] + .20
 v['F3'] = v['C1'] + d('C1') + .14; T['vides'] = [r(v['F3'] + m('F3', i) + .08) for i in (0, 1)]; T['efface'] = r(v['F3'] + m('F3', 2) - .06); T['liste'] = r(T['efface'] + .32); T['defile'] = r(T['liste'] + .22)

@@ -167,7 +167,18 @@ if VUE == 'enface':
     for o in S: o.hide_render = True
     cam2 = pose(fourgon('v2', (.42, .022, .018), False), (-.35, YV2, -.17), (0, 0, 0)); maison(3.44, 1, crepiB, ardo, mat('voletC', (.055, .13, .095), .5), xc=0., porte=-2.6, fen=(.0, 3.0), haut=(-2.6, .05, 3.0)); maison(3.2, 1, crepiA, tuile, voletA, xc=10.4); maison(3.2, 1, crepiA, tuile, voletA, xc=-10.2)
     # ardoises manquantes et bâche : la fuite
-    for x, y in ((-.35, 2.62), (-.02, 2.60), (-.18, 2.38), (.18, 2.36), (.02, 2.14)): t = boite('trou', (.30, .30, .02), mat('volige', (.012, .009, .007), .95), .002, 1); t.location = (x, y, 4.7 + 1.55 + (3.44 - 1.75 - y) * math.tan(math.radians(38)) + .0565); t.rotation_euler = (-math.radians(38), 0, 0)
+    PEN = math.radians(38); RT_ = Matrix.Rotation(-PEN, 3, 'X'); volige = mat('volige', (.020, .014, .010), .95); liteau = mat('liteau', (.30, .19, .10), .8); ARD = [mat(f'ardoise-libre{i}', c, .62) for i, c in enumerate(((.150, .150, .146), (.128, .130, .130), (.172, .170, .160)))]; rn = np.random.default_rng(4)
+    def surtoit(nom, dim, m, x, y, dx=0., dy=0., dz=0., tour_=0., lev=0.):   # posé sur la pente ; dy > 0 = vers la gouttière
+        o = boite(nom, dim, m, .0015, 1); o.location = Vector((x, y, 4.7 + 1.55 + (3.44 - 1.75 - y) * math.tan(PEN) + .0565)) + RT_ @ Vector((dx, dy, dz)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (RT_ @ Matrix.Rotation(tour_, 3, 'Z') @ Matrix.Rotation(lev, 3, 'X')).to_quaternion(); return o
+    TROUS = ((-.35, 2.62), (-.02, 2.60), (-.18, 2.38), (.18, 2.36), (.02, 2.14))
+    for x, y in TROUS:
+        surtoit('trou', (.30, .30, .012), volige, x, y)
+        for d in (-.085, .055): surtoit('liteau', (.31, .034, .020), liteau, x, y, dy=d, dz=.014)
+    for x, y in TROUS:   # les ardoises restées autour : une épaisseur et une ombre au bord du trou
+        for dx, dy in ((0, -.262), (-.262, -.02), (.262, .02), (-.13, .275), (.17, .27)):
+            if any(abs(x + dx - a) < .20 and abs(y + dy * math.cos(PEN) - b) < .15 for a, b in TROUS): continue
+            surtoit('ardl', (.235, .27, .010), ARD[int(rn.integers(3))], x, y, dx, dy, .020, float(rn.normal(0, .035)), -.03)
+    for x, y, a in ((.42, 2.86, .42), (-.52, 3.05, -.30), (.10, 3.02, .16)): surtoit('ardl', (.235, .30, .010), ARD[int(rn.integers(3))], x, y, dz=.022, tour_=a, lev=-.03)   # trois ardoises qui ont glissé
     # l'échelle et l'homme qui monte (Rocketbox, MIT) : pose calculée à la main, peau déplacée en numpy
     XL_ = 1.42; BAS = np.array([XL_, 5.05, -.12]); D_e = np.array([0, -1.18, 5.55]); LG = np.linalg.norm(D_e); D_e = D_e / LG; EC = .28; alu = mat('alu', (.70, .71, .72), .32, Metallic=1.)
     for q in (-1, 1): V, F = ruban(np.array([BAS + D_e * k + (q * .21, 0, 0) for k in np.linspace(0, LG, 8)]), rond(1, 12) * (.014, .034)); lisser(objet('montant', V, F, alu), 50)
@@ -186,7 +197,7 @@ if VUE == 'enface':
     def membre(H, A_, l1, l2, pole):  # hanche, cheville visée, longueurs, sens du genou
         d = A_ - H; n = np.linalg.norm(d); n = min(n, (l1 + l2) * .998); d = d / np.linalg.norm(d); x = (l1 * l1 - l2 * l2 + n * n) / (2 * n); h = math.sqrt(max(0, l1 * l1 - x * x)); p = pole - d * np.dot(pole, d); p /= np.linalg.norm(p); return H + d * x + p * h, H + d * n
     def grimpe(u):  # u = nombre de pas faits (1 pas = un pied qui monte de deux barreaux)
-        k = int(u); f = ss(.12, .88, u - k); sg = lambda c: 2 * EC * (((k + c) // 2) + (f if (k + c) % 2 else 0)); hG, hD = sg(0), sg(1) + EC - 0 * EC; s0 = EC * 2; sG, sD = s0 + hG, s0 + hD - EC * 0; lev = math.sin(PI * f); moy = (sG + sD) / 2
+        k = int(u); f = ss(.12, .88, u - k); sg = lambda c: 2 * EC * (((k + c) // 2) + (f if (k + c) % 2 else 0)); hG, hD = sg(0), sg(1) - EC; s0 = EC * 2; sG, sD = s0 + hG, s0 + hD - EC * 0; lev = math.sin(PI * f); moy = (sG + sD) / 2
         T = {}; pel = BAS + D_e * (moy + .80) + (.016 * math.sin(PI * u), .36, .0); rt = rx(9)
         def rig(n, tete, r): T[n] = (r, tete - r @ TE[n])
         rig('Pelvis', pel, rx(4)); sp = pel + rx(4) @ (TE['Spine'] - TE['Pelvis']); rig('Spine', sp, rt); 
@@ -200,7 +211,7 @@ if VUE == 'enface':
             if n in ('L Calf', 'R Calf'): rig(n, MG[0], entre(TE[n[0] + ' Foot'] - TE[n], MG[1] - MG[0]))
             if n in ('L Foot', 'R Foot'): rig(n, MG[1], rx(-6))
             if n in ('L UpperArm', 'R UpperArm'):
-                c = n[0]; q = 1 if c == 'L' else -1; H = r @ TE[n] + t_; sx = (sD if c == 'L' else sG) + 1.42 - (.10 if c == 'L' else 0); A_ = BAS + D_e * sx + np.array([q * .20, .055, 0]); l1 = np.linalg.norm(TE[c + ' Forearm'] - TE[n]); l2 = np.linalg.norm(TE[c + ' Hand'] - TE[c + ' Forearm']); G, A2 = membre(H, A_, l1, l2, np.array([q * 1., .5, -.9])); rig(n, H, entre(TE[c + ' Forearm'] - TE[n], G - H)); MB = (G, A2)
+                c = n[0]; q = 1 if c == 'L' else -1; H = r @ TE[n] + t_; sx = (sD if c == 'L' else sG) + float(K.get('main', 1.60)); A_ = BAS + D_e * sx + np.array([q * .205, .045, 0]); l1 = np.linalg.norm(TE[c + ' Forearm'] - TE[n]); l2 = np.linalg.norm(TE[c + ' Hand'] - TE[c + ' Forearm']); G, A2 = membre(H, A_, l1, l2, np.array([q * 1., .5, -.9])); rig(n, H, entre(TE[c + ' Forearm'] - TE[n], G - H)); MB = (G, A2)
             if n in ('L Forearm', 'R Forearm'): rig(n, MB[0], entre(TE[n[0] + ' Hand'] - TE[n], MB[1] - MB[0]))
         V = np.zeros_like(V0)
         for i, n in enumerate(ORD):
