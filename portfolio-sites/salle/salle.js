@@ -19,7 +19,7 @@ float feu(vec2 q,vec3 s,float g,float gr,float fin){
   float n1=fb(vec2(z.x*1.7,z.y*1.05+t*.34)),n2=fb(vec2(z.x*3.4+n1*1.7+9.,z.y*1.75+t*.78)),n3=fin>.5?fb(vec2(z.x*7.5+n2*2.2,z.y*3.1+t*1.35)+3.):.5;
   float I=0.,W=0.,H=.30+.95*n1;for(int i=0;i<5;i++){float k=float(i)/4.;float d=dist(q-vec2((n2-.5)*.62*k+(n3-.5)*.1*k,k*H)*1.6,s,g)*.52;float w=(1.-k)*(1.-k)+.05;I+=w*exp(-max(d,0.)*mix(15.,8.5,k));W+=w;}I/=W;
   float fil=smoothstep(.30,.72,n2)*.75+smoothstep(.42,.70,n3)*.55,cr=pow(1.-abs(2.*n2-1.),5.);float d=max(d0,0.)*.52;
-  return ((I*(.30+1.55*fil)+I*cr*.9)*1.35+exp(-d*2.6)*(.13+.16*n1)+exp(-d*1.3)*.045)*smoothstep(1.7,.9,d0);}
+  return ((I*(.30+1.55*fil)+I*cr*.9)*1.35+exp(-d*2.6)*(.13+.16*n1)+exp(-d*1.3)*.045)*smoothstep(1.7,.9,d0)*mix(1.,smoothstep(.0,.75,q.y),smoothstep(.0,.30,abs(q.x)-s.x*.5));}
 vec3 image(int i,vec2 u){if(i==0)return texture2D(v0,u).rgb;if(i==1)return texture2D(v1,u).rgb;if(i==2)return texture2D(v2,u).rgb;if(i==3)return texture2D(v3,u).rgb;return texture2D(v4,u).rgb;}
 float tu(vec2 u,vec2 k){return texture2D(uA,(clamp(u,vec2(.002),vec2(.998))+k)/vec2(2.,3.)).r;}
 vec3 voir(vec3 o,vec3 d,vec3 c,float fin){
@@ -27,12 +27,12 @@ vec3 voir(vec3 o,vec3 d,vec3 c,float fin){
     vec3 n=vec3(sin(Q.z),0.,-cos(Q.z)),r=vec3(cos(Q.z),0.,sin(Q.z)),ce=vec3(Q.x,0.,Q.y);float dn=dot(d,n);if(abs(dn)<.001)continue;float t=dot(ce-o,n)/dn;if(t<.03)continue;
     vec3 p=o+d*t;if(p.y<0.)continue;vec2 q=vec2(dot(p-ce,r),p.y);if(abs(q.x)>s.x*.5+1.8||q.y>s.y+2.6)continue;
     float loin=exp(-t*t*.0032),g=Q.w,proche=smoothstep(.05,.7,t);vec2 u=vec2(q.x/s.x+.5,1.-q.y/s.y);
-    c+=teinte(feu(q,s,g,s.z,fin))*loin*mix(.25,1.,proche)*(dn>0.?.6:1.);
+    c+=teinte(feu(q,s,g,s.z,fin))*loin*proche*proche*(dn>0.?.6:1.);
     if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)continue;
     if(g<1.5){int k=int(floor((g-1.)*10.+.5));vec3 m=image(k,vec2(dn>0.?u.x:u.x,u.y));m*=m;m*=1.55*(.25+.75*loin);vec2 b=min(u,1.-u)*s.xy;float bo=smoothstep(.0,.006+t*.0012,min(b.x,b.y));c=mix(c,m,bo);}
     else if(g<2.5){float al=tu(u,vec2(0.,2.));if(al<.004)continue;float f=tu(u,vec2(0.)),a=tu(u,vec2(1.,0.)),b=tu(u,vec2(0.,1.)),h=tu(u,vec2(1.,1.));f*=f;a*=a;b*=b;h*=h;
-      c=mix(c,(vec3(1.,.04,.028)*f*2.6+vec3(1.,.55,.42)*f*f*.6+vec3(.95,.018,.024)*(a*1.3+b*1.1)+vec3(.60,.50,.52)*h*.34+vec3(.55,.02,.03)*h*.3)*loin,al*proche);}
-    else{float al=texture2D(uP,u).r;c=mix(c,vec3(.93,.90,.88)*(.3+.7*loin)*1.6,al*proche);}
+      c=mix(c,(vec3(1.,.04,.028)*f*2.6+vec3(1.,.55,.42)*f*f*.6+vec3(.95,.018,.024)*(a*1.3+b*1.1)+vec3(.60,.50,.52)*h*.34+vec3(.55,.02,.03)*h*.3)*loin,al*sqrt(proche));}
+    else{float al=texture2D(uP,u).r;c=mix(c,vec3(.93,.90,.88)*(.3+.7*loin)*(1.25+.5*u.y),al*proche*proche);}
   }return c;}
 void main(){
   vec2 s=(gl_FragCoord.xy/uR*2.-1.)*uL;vec3 d=normalize(uX0*s.x+uX1*s.y+uX2),c=vec3(0.);
@@ -66,14 +66,16 @@ forme(0,x=>x.drawImage(atlas,0,atlas.height*2/3,atlas.width/2,atlas.height/3,0,0
 gl.activeTexture(gl.TEXTURE6);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE_ALPHA,W,H*2,0,gl.LUMINANCE_ALPHA,gl.UNSIGNED_BYTE,ch)}
 
 /* ---------- le lieu : le A, l'allée d'écrans, le prix, puis de nouveau le A ---------- */
+/* écran debout : le prix est plus petit pour tenir en entier */
+const debout=()=>innerWidth/innerHeight<.8,DEB=debout(),KP=DEB?.74:1;
 const PAS=2.35,Z0=3.4,X=1.28,films=ids.map((id,i)=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.src=`films/w-${id}.mp4`;const c=i%2?1:-1;return{id,v,x:c*X,z:Z0+PAS*(i+1),a:c*.50,s:[1.43,2.05]}});
 const ZP=Z0+PAS*(ids.length+1)+3.6,ZF=ZP+7,TROU=[-.02,1.02];/* le vide du « A », par où l'on passe */
-const objets=[{x:0,z:0,a:0,s:[2.74,2.05],g:2,gr:1},...films.map((f,i)=>({...f,f,g:1,gr:i+2})),{x:0,z:ZP,a:0,s:[4.05,1.35],g:3,gr:20},{x:0,z:ZF,a:0,s:[2.74,2.05],g:2,gr:1},{x:0,z:ZF+Z0+PAS,a:0,s:[0,0],g:0,gr:0}];
+const objets=[{x:0,z:0,a:0,s:[2.74,2.05],g:2,gr:1},...films.map((f,i)=>({...f,f,g:1,gr:i+2})),{x:0,z:ZP,a:0,s:[4.05*KP,1.35*KP],g:3,gr:20},{x:0,z:ZF,a:0,s:[2.74,2.05],g:2,gr:1},{x:0,z:ZF+Z0+PAS,a:0,s:[0,0],g:0,gr:0}];
 /* le chemin : [secondes, position, regard] */
 const c=[];let t=0;const p=(d,o,r)=>{t+=d;c.push([t,o,r])};
 p(0,[-.55,.62,-4.9],[0,1.02,0]);p(2.3,[.1,.78,-3.9],[0,1.0,0]);p(.85,[TROU[0],TROU[1],-.55],[TROU[0],TROU[1],3]);p(.25,[TROU[0],TROU[1],.35],[-.2,1.02,5]);
 films.forEach((f,i)=>p(i<1?.85:1.02,[f.x*.12,.98,f.z-2.15],[f.x*.74,1.0,f.z]));
-const O0=[-.255,.62];/* le trou du deuxième zéro du prix */
+const O0=[-.045*KP,.62*KP];/* le trou du zéro du milieu */
 p(1.3,[.12,.86,ZP-4.6],[0,.72,ZP]);p(2.2,[0,.72,ZP-3.7],[0,.7,ZP]);p(.8,[O0[0],O0[1],ZP-.5],[O0[0],O0[1],ZP+3]);p(.25,[O0[0],O0[1],ZP+.35],[O0[0]*.5,.8,ZP+5]);p(1.15,[-.55,.62,ZF-4.9],[0,1.02,ZF]);
 const DUREE=t,mel=(a,b,k)=>a+(b-a)*k;
 const cam=s=>{s=((s%DUREE)+DUREE)%DUREE;let i=0;while(i<c.length-2&&c[i+1][0]<=s)i++;const A=c[i],B=c[i+1],h=B[0]-A[0],k=(s-A[0])/h,pr=c[i-1]||c[c.length-2],su=c[i+2]||c[1];
@@ -92,7 +94,7 @@ const trace=(s,force)=>{const[o,l]=cam(s),av=nrm(l.map((v,i)=>v-o[i])),dr=nrm(cr
  for(const x of f){let i=cases.indexOf(x);if(i<0){i=cases.indexOf(null);cases[i]=x;x.neuf=1;if(!force)x.v.play().catch(()=>{})}if(x.v.readyState>1){gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,x.v);x.neuf=0}}
  const Q=new Float32Array(N*4),S=new Float32Array(N*3);vus.forEach((b,i)=>{const k=b.f?cases.indexOf(b.f):0;Q.set([b.x,b.z,b.a,b.g===1?(k<0||b.f.neuf?0:1+k/10):b.g],i*4);S.set([...b.s,b.gr],i*3)});
  gl.uniform2f(u.uR,toile.width,toile.height);gl.uniform2f(u.uL,tx,ty);gl.uniform1f(u.uT,s+4);gl.uniform1f(u.uN,1.15);gl.uniform3fv(u.uO,o);gl.uniform3fv(u.uX0,dr);gl.uniform3fv(u.uX1,ha);gl.uniform3fv(u.uX2,av);gl.uniform4fv(u['uQ[0]'],Q);gl.uniform3fv(u['uS[0]'],S);gl.drawArrays(gl.TRIANGLES,0,3)};
-taille();addEventListener('resize',taille);window.SALLE={trace,cam,DUREE,films,objets,c,taille};document.body.classList.add('pret');
+taille();addEventListener('resize',()=>debout()===DEB?taille():location.reload());window.SALLE={trace,cam,DUREE,films,objets,c,taille};document.body.classList.add('pret');
 if(location.hash==='#fixe')return;
 let d0=performance.now(),der=0,n=0,lent=0;const boucle=m=>{requestAnimationFrame(boucle);if(document.hidden){der=0;return}if(der){n++;if(m-der>27)lent++;if(n===70){if(lent>32&&q>.4){q*=.78;taille()}n=lent=0}}der=m;trace((m-d0)/1000)};requestAnimationFrame(boucle);
 /* plein écran d'une touche ; l'écran ne se met pas en veille pendant qu'on filme */
