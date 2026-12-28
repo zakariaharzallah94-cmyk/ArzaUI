@@ -68,12 +68,9 @@ Enregistrement d'écran d'iPhone = HDR, donc sombre : `eq=gamma=1.9` avant de re
 - Réglages Cycles sans carte graphique : 6 échantillons + débruitage, peu de rebonds, données persistantes, pas de diffusion sous la surface (invisible ici, 30 % plus rapide), un seul rendu à la fois.
 - Lettres élastiques (`Ligne`, police à largeur variable Anybody) : entrée en 0,2 s, jamais figées, arrêt net au même instant que la 3D pour le « temps qui s'arrête ».
 
-## Troisième modèle : `pub-mer/` (28/12, « des transitions entre les sites que j'ai faits, comme celui de mon pote »)
-- Une seule plongée sans coupe à travers six vrais sites : à la fin de chacun, **un objet de la page s'ouvre sur la page suivante** (miroir → lampe du « o » → tourbillon de chocolat → rubis de la montre → vitre cassée par le gant → plafond de néons hexagonal), puis la boucle revient à la mer.
-- `film.py` : pages filmées image par image (`scenes.cjs`, `film-mer.cjs`), passages calculés (`PA` : point de départ, rayon, point d'arrivée ; échelle continue de part et d'autre du bord), flou par sous-images. Tous les temps dans `temps.py`, partagés par l'image, les voix et les bruits.
-- Tenir jusqu'à la fin : une question posée tôt (« Devine le prix », dite et écrite en grand, puis rangée dans la barre d'adresse) et la réponse seulement à la fin.
-- Retours appliqués : la première image bouge déjà ; ne montrer ni menu ni boutons de démonstration ; couleur de bandeau jamais tirée d'une image qui s'allume ; étiquettes hors des textes des sites ; rien d'éteint et d'illisible sous le prix.
-- Rendu : `bash rendre.sh <mp4>` (~9 min, par morceaux ; déplacer un morceau de `/home/user/pub3d/mer/m4/` suffit à ne refaire que lui).
+## Troisième modèle : `pub-mer/` (« C'est pas la mer », 28/12)
+- Jugée « très bien faite » par l'utilisateur : elle a son propre skill, `pub-plongee` (recette, outil général, erreurs déjà faites).
+- Rendu de l'original : `bash pub-mer/rendre.sh <mp4>` (~9 min, par morceaux dans `/home/user/pub3d/mer/m4/`).
 
 ## Autre référence du même auteur : objet 3D qui tombe du ciel (26/12, 13 s, 29 900 vues et 1 998 j'aime le 26/12)
 - Bande horizontale blanche très fine au milieu d'un écran noir, avec un point au centre → la bande s'ouvre en plein cadre pendant que le point grossit et tourne (0 à 3,5 s) : c'est une voiture, avec un panneau tenu sur le toit.

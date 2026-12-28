@@ -171,4 +171,10 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
 - Sons : souffle = ballon qu'on gonfle (BigSoundBank CC0) mis en boucle, verre posé, interrupteur ; un seul bruit par geste.
 - Verre fin : la couleur pâlit trop ; densité × (5,4 / épaisseur en mm), entre 1 et 2,5. Refroidissement : lever le jour **avant** d'éteindre le four, sinon l'écran est noir au milieu.
 - Par-dessus une toile fixe, pas de bloc `sticky` plein écran : grand carré noir à l'entrée et à la sortie (navigateur de test) → section d'un écran, enfants en `absolute`. Un objet à tirer et sa consigne doivent tenir sur le même écran de téléphone.
+- **Image nette et réaliste (28/12, « améliore la qualité du site »)** : ce qui a compté le plus, dans l'ordre :
+  1. **À l'arrêt, additionner 44 images** décalées d'une fraction de pixel, à la définition de l'écran (jusqu'à 3 sur téléphone), puis ne plus rien calculer ; en mouvement, mélange avec l'image précédente (historique borné par la variance), part de l'image neuve plus forte quand la température ou la caméra change vite (sinon chiffres fantômes).
+  2. **Une vraie petite fenêtre à croisillons qui se reflète** sur le verre (2 × 3 carreaux ; une grande grille fait autocollant), le reflet de la pièce dans la table cirée, la lueur du four sur le mur et la table.
+  3. Verre brûlant : la teinte s'efface au-dessus de 420 °C, la paroi fine rougit d'abord, le bord brille.
+  4. Courbe du profil lissée (table de 160 points) : sans cela le reflet casse au ventre du vase.
+- **Finesse réglée par essai** : essayer plus fin, garder si la cadence tient. Un réglage par seuil reste bloqué bas sur un écran à 60 Hz et s'effondre en économie de batterie (30 images/s imposées). Vérifier la règle avec un faux téléphone (`mesure()` rejouée avec un coût simulé).
 - Chiffre affiché deux fois (carte et mur) : le défilement marque des paliers, sinon les deux se contredisent. Mesures recalculées aussi pendant que la forme change.
