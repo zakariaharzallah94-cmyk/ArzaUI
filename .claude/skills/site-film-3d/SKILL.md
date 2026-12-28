@@ -184,3 +184,10 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
 - Une animation à durée fixe se règle sur le temps réel (`reel`, plafond 0,3 s), pas sur le pas de calcul plafonné à 0,05 s : sinon elle dure une minute sur un appareil lent.
 - **Finesse réglée par essai** : essayer plus fin, garder si la cadence tient. Un réglage par seuil reste bloqué bas sur un écran à 60 Hz et s'effondre en économie de batterie (30 images/s imposées). Vérifier la règle avec un faux téléphone (`mesure()` rejouée avec un coût simulé).
 - Chiffre affiché deux fois (carte et mur) : le défilement marque des paliers, sinon les deux se contredisent. Mesures recalculées aussi pendant que la forme change.
+
+## Référence « galerie d'écrans » (TikTok @novaforvision, envoyé le 28/12 : 71 600 vues, 6 163 j'aime, 2 689 enregistrements en 5 jours) — pas encore construit
+- Site d'agence sombre en three.js, filmé sur un ordinateur portable dans le noir, titre fixe, 30 s, sans voix. Déroulé : des points forment le logo (étoile) → le logo devient une lampe néon dans la brume → **il s'ouvre et on passe
+  à travers** → long hangar de béton au sol mouillé, chaque projet joue sur un écran géant posé au sol, nom couché par terre, reflet dans l'eau, la salle prend la couleur de l'écran → liste des clients qui défile, une ligne allumée à la fois
+  → phrase géante en cascade de lumière → autre vue : les écrans en cercle, on fait tourner.
+- Ce qui fait l'effet : **un seul lieu** pour tout le site, très peu de texte, la lumière vient seulement du contenu, l'emblème sert de porte.
+- Chez nous : les vraies pages filmées de nos sites sur les écrans (gratuit), jamais de marque réelle ni de faux client. Téléphone : une seule vidéo jouée à la fois (l'écran le plus proche), les autres en image fixe.
