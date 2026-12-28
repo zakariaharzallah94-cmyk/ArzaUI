@@ -20,6 +20,7 @@ const P = [
   ['boite', 'Ardoises', 'ard', 'mai', 'toi', '#1d3557', 'Couvreur de père en fils'], ['vieux', 'Parquets', 'par', 'dec', 'ch', '#7a4b1f', 'Pose'],
   ['sombre', 'Zinguerie', 'zin', 'mai', 'ard', '#9ad0ec', 'Travail au pli, sur mesure'], ['simple', 'Terrasses bois', 'dec', 'ch', 'par', '#7d3c1a', 'Pin · Douglas · Mélèze'],
   ['boite', 'Atelier bois', 'rab', 'par', 'noy', '#a3541a', 'Le bois, tout simplement'], ['vieux', 'Toiture', 'mai', 'tui', 'zin', '#375a3c', 'Nos toits'],
+  ['simple', 'Fenêtres de toit', 'mai', 'zin', 'ard', '#3a3f58', 'Pose · Remplacement · Réparation'], ['sombre', 'Toits en tuiles', 'tui', 'toi', 'ard', '#ff9e6d', 'Rénovation et entretien'],
 ];
 const mort = `<body style="background:#0a0909;color:#bdb6b2;font:15px/1.45 Sofia"><div style="margin:14px;height:34px;border-radius:9px;background:#1d1a19;display:flex;align-items:center;padding:0 12px;font-size:14px;color:#8d8580">www.ton-metier.fr</div><div style="padding:74px 30px"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#d9101c" stroke-width="1.7" stroke-linecap="round"><path d="M9 15l6-6M10.5 6.5l1.2-1.2a4.5 4.5 0 016.4 6.4l-1.2 1.2M13.500 17.500l-1.200 1.200a4.500 4.500 0 01-6.400-6.400l1.200-1.200M4 4l16 16"/></svg><div style="font:900 47px/.98 Serree;color:#f5f1ee;margin:24px 0 14px">Ce site est introuvable</div>L’adresse n’existe plus.</div></body>`;
 (async () => {
