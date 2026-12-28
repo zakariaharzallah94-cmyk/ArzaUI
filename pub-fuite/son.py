@@ -10,7 +10,7 @@ def clac(t, i=0, g=1., pan=0.): pose(k('click-rocker-medium', .9 + .06 * i), t, 
 def tape(t, i, g=.42): pose(k(('click-tap-soft', 'click-tap-medium')[i % 2], (1.0, 1.09, .95, 1.14, 1.04)[i % 5]), t - .01, g, .05, .03)
 def appui(t, g=.85): pose(k('click-tap-firm', .85), t - .02, g, .05, .04); pose(k('foley-glass-touch', .8), t - .01, .34, .05, .04)
 # la nuit : deux gouttes, le tonnerre, le camion qu'elle voit tous les jours
-for i, t in enumerate(T['ploc']): ploc(t, i, .6 if i == 0 else 1.2)
+for i, t in enumerate(T['ploc']): ploc(t, i, (.6, .75, 1.2)[i])
 e = T['eclair'] - .03; pose(k('digital-static', 1.4)[:int(.07 * SR)], e, .20, .1, .1); pose(fondu(b('3113', 1.17, 1.75, 1.0, .8), .004, .9), e + .03, 1.05, .1, .2); pose(k('impact-deep-soft', .8), e + .05, .8)
 for i, t in enumerate(T['jours']): clac(t, i, 1.05, -.2 + .1 * i)
 # le téléphone, la nuit

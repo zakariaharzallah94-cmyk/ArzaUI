@@ -51,7 +51,7 @@ def nettoie(I, Q, bornes=None, v=0., soir=0, pg=(1.260, .046)):   # efface les j
 def noyau(d): w = np.hanning(max(1, int(round(d))) + 2)[1:-1]; return (w / w.sum()).astype(np.float32)   # obturateur doux : un flou carré dédouble les lettres
 def poser(I, q, Q, alb, sombre, ombre=0., file=0.):   # file : longueur du flou de mouvement horizontal, en pixels de l'écran
     h, w = q.shape[:2]; W = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), Q); p = np.dstack([lin(q[..., :3]) * q[..., 3:], q[..., 3]]); ec = abs(Q[1][0] - Q[0][0]) / w
-    if file > 1.5: p = cv2.filter2D(p, -1, noyau(1.5 * file / ec)[None], borderType=cv2.BORDER_CONSTANT)
+    if file > 1.5: p = cv2.filter2D(p, -1, noyau(1.1 * file / ec)[None], borderType=cv2.BORDER_CONSTANT)
     if ec < .75: g = max(.01, .42 / ec - .3); p = cv2.GaussianBlur(p, (0, 0), g)
     r = cv2.warpPerspective(p, W, (L, H), flags=cv2.INTER_LINEAR); a = np.clip(r[..., 3:], 0, 1)
     if sombre: lum = I / np.float32(alb);
@@ -77,7 +77,7 @@ def prof():
     return CACHE['D']
 def cam(t):   # large → la fenêtre (ton camion) → la casserole (la goutte) : zoom et centre visé, dans l'image large
     a = sort((t - T['zoom']) / .17); b = dou((t - T['plonge']) / .19); p = sort(t / .55) * (1 - a); z = 1 + p * (.13 + .03 * t) + a * (.86 + .10 * dou((t - T['zoom']) / 1.1)); z = z * (1 - b) + (1.72 + .10 * max(0, t - T['plonge'])) * b
-    return (z, 540 - 22 * p + (446 - 540) * a * (1 - b) + (492 - 540) * b, 960 + 70 * p + (690 - 960) * a * (1 - b) + (1392 - 960) * b) if 0 < t < T['camion'] + .1 else (1., 540., 960.)
+    return (z, 540 - 22 * p + (446 - 540) * a * (1 - b) + (492 - 540) * b, 960 / (1 + p * (.13 + .03 * t)) + (690 - 960) * a * (1 - b) + (1392 - 960) * b) if 0 < t < T['camion'] + .1 else (1., 540., 960.)
 def gros(x):   # le même décor, deux fois plus détaillé, pour les plans serrés
     if 'gsal' not in CACHE: a, b = [np.nan_to_num(lis(f'{R}gros/salon-{n}.exr')).astype(np.float32) for n in ('lampe', 'rue')]; CACHE['gsal'] = a + b
     S = CACHE['gsal']; i = x * IPS
@@ -120,11 +120,11 @@ def salon(t, plein=True):
     r = REP['salon']; z9 = 8.6 / (8.6 - tz); Q = np.float32([[fx((x * w - w / 2) * z9 * k0 + L / 2), fy((y * h - h * .46) * z9 * k0 + H * .46)] for x, y in r['flanc']]); a, b = C(*r['fenetre'][0]), C(*r['fenetre'][2]); J = poser(nettoie(I, Q, (*a, *b)), TXF['f0'], Q, .78, True); GX, GY = globals()['XX'], globals()['YY']; m = ((GX > a[0]) & (GX < b[0]) & (GY > a[1]) & (GY < b[1]))[..., None]; I = np.where(m, J, I); I = pluie(I, t, (*a, *b), 1.15 * ZO ** .7, 2.6)
     ze = .98 / (.98 - tz); xe = fx((r['eau'][0][0] * w - w / 2) * ze * k0 + L / 2); ye = fy((r['eau'][0][1] * h - h * .46) * ze * k0 + H * .46)
     for p in T['ploc'] + [T['ploc'][0] + T['fin']]:   # la première goutte est au ralenti, déjà sous les yeux à l'image 0
-        lent = p != T['ploc'][1]; x = (p - (t if p < T['fin'] else t + T['fin'])) if p < T['fin'] else 9
+        lent = p != T['ploc'][-1]; mil = p == T['ploc'][1]; x = (p - (t if p < T['fin'] else t + T['fin'])) if p < T['fin'] else 9
         if -.34 < x <= 0:   # éclaboussure : huit gouttelettes en cloche
             y = -x
             for j in range(8): vx, vh, rr = (-250, 190, -110, 330, 60, -330, 120, -40)[j], (560, 640, 820, 470, 930, 430, 700, 760)[j], (5.5, 6.5, 5, 4.5, 6, 4, 4.5, 7)[j]; vh *= 1.35 if lent else 1; vx *= 1.25 if lent else 1; dy = vh * y - 2600 * y * y; I = goutte(I, xe + vx * y * ZO, ye - (14 + dy) * ZO, rr * ZO * (1.9 if lent else 1.1), 500) if dy > -10 else I
-        if 0 < x < .9: vy = 1150 if lent else 4200; I = goutte(I, xe, ye - (vy * x + 10) * ZO, (41 if lent else 24) * ZO, vy * ZO)
+        if 0 < x < (.55 if mil else .9): vy = 2300 if mil else 1150 if lent else 4200; I = goutte(I, xe, ye - (vy * x + 10) * ZO, (36 * born((.55 - x) / .07 + .3) if mil else 41 if lent else 24) * ZO, vy * ZO)   # celle du milieu se détache de la tache du plafond
     return I
 # ---------- 2. le camion d'en face, vu à travers la vitre ----------
 NIV = {'nuit': {'camion-rue': 1.15}, 'jour': {'camion-jour': .92}, 'soir': {'camion-soir': 1.35}}
@@ -203,6 +203,8 @@ def telephone(A, t, a0, a1):
         f = f'{MA}{TAB[nd]:04d}.webp'; q = cv2.imread(f, -1) if os.path.exists(f) else None
         if q is not None: q = cv2.resize(q, (L, H), interpolation=cv2.INTER_CUBIC); MEMO.clear(); MEMO[('m', TAB[nd])] = q
     K = np.zeros((H, L, 4), np.float32); ms = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - RX - RW / 2) - RW / 2 + 100, 0), np.maximum(np.abs(YY - RY - RH / 2) - RH / 2 + 100, 0)) - 100), 0, 1); e = cv2.warpAffine(E, np.float32([[1, 0, RX], [0, 1, RY]]), (L, H)).astype(np.float32)[..., ::-1] / 255; K[..., :3] = e * ms[..., None]; K[..., 3] = ms
+    if q is not None and a0 == T['tel2'] and t > T['site1']:   # la page est là : les pouces se posent plus bas et découvrent le bouton (seuls les bords droits du téléphone s'étirent)
+        q = cv2.remap(q, XX.astype(np.float32), (YY - 96 * dou((t - T['site1']) / .35) * (lambda u: u * u * (3 - 2 * u))(np.clip((YY - 600) / 240, 0, 1))).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if q is not None: a = q[..., 3:].astype(np.float32) / 255; c = q[..., 2::-1].astype(np.float32) / 255; K = K * (1 - a) + np.dstack([c, np.ones((H, L), np.float32)]) * a
     else: m2 = np.clip(.5 - (np.hypot(np.maximum(np.abs(XX - 540) - 384 + 120, 0), np.maximum(np.abs(YY - 1150) - 806 + 120, 0)) - 120), 0, 1); K = np.dstack([K[..., :3], np.maximum(K[..., 3], m2)])
     s = 1.022 + .008 * np.sin(t * .9); dy = (1 - u) * 1650 + 44 + 3 * np.sin(t * 1.7); ro = np.deg2rad((1 - u) * 7 + .25 * np.sin(t * 1.1)); c, z = np.cos(ro) * s, np.sin(ro) * s; M = np.float32([[c, -z, 540 - c * 540 + z * 1300], [z, c, 1300 - z * 540 - c * 1300 + dy]]); K = cv2.warpAffine(K, M, (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); vd = abs(monte(t + .5 / IPS, a0, a1) - monte(t - .5 / IPS, a0, a1)) * 1650 * .85

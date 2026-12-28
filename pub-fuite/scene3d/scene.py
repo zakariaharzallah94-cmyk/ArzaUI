@@ -167,14 +167,13 @@ if VUE == 'enface':
     for o in S: o.hide_render = True
     cam2 = pose(fourgon('v2', (.42, .022, .018), False), (-.35, YV2, -.17), (0, 0, 0)); maison(3.44, 1, crepiB, ardo, mat('voletC', (.055, .13, .095), .5), xc=0., porte=-2.6, fen=(.0, 3.0), haut=(-2.6, .05, 3.0)); maison(3.2, 1, crepiA, tuile, voletA, xc=10.4); maison(3.2, 1, crepiA, tuile, voletA, xc=-10.2)
     # ardoises manquantes et bâche : la fuite
-    PEN = math.radians(38); RT_ = Matrix.Rotation(-PEN, 3, 'X'); volige = mat('volige', (.020, .014, .010), .95); liteau = mat('liteau', (.30, .19, .10), .8); ARD = [mat(f'ardoise-libre{i}', c, .62) for i, c in enumerate(((.150, .150, .146), (.128, .130, .130), (.172, .170, .160)))]; rn = np.random.default_rng(4)
+    PEN = math.radians(38); RT_ = Matrix.Rotation(-PEN, 3, 'X'); volige = mat('volige', (.020, .014, .010), .95); liteau = mat('liteau', (.30, .19, .10), .8); ARD = [mat(f'ardoise-libre{i}', c, .62) for i, c in enumerate(((.095, .096, .096), (.082, .084, .086), (.105, .105, .102)))]; rn = np.random.default_rng(4)
     def surtoit(nom, dim, m, x, y, dx=0., dy=0., dz=0., tour_=0., lev=0.):   # posé sur la pente ; dy > 0 = vers la gouttière
         o = boite(nom, dim, m, .0015, 1); o.location = Vector((x, y, 4.7 + 1.55 + (3.44 - 1.75 - y) * math.tan(PEN) + .0565)) + RT_ @ Vector((dx, dy, dz)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (RT_ @ Matrix.Rotation(tour_, 3, 'Z') @ Matrix.Rotation(lev, 3, 'X')).to_quaternion(); return o
-    TROUS = ((-.35, 2.62), (-.02, 2.60), (-.18, 2.38), (.18, 2.36), (.02, 2.14))
-    for x, y in TROUS:
-        surtoit('trou', (.30, .30, .012), volige, x, y)
-        for d in (-.085, .055): surtoit('liteau', (.31, .034, .020), liteau, x, y, dy=d, dz=.014)
-    for x, y, a in ((.30, 2.92, .24), (-.30, 2.98, -.10)): surtoit('ardl', (.235, .30, .010), ARD[int(rn.integers(3))], x, y, dz=.022, tour_=a, lev=-.03)   # deux ardoises qui ont glissé
+    for x, y, w in ((.02, 2.14, .47), (-.10, 2.38, .96), (-.22, 2.62, .60)):   # un seul trou, trois rangs d'ardoises parties, liteaux d'un bord à l'autre
+        surtoit('trou', (w, .312, .012), volige, x, y, dz=.013)
+        for d in (-.10, .055): surtoit('liteau', (w, .030, .016), liteau, x, y, dy=d, dz=.021)
+    for x, y, a in ((.36, 2.80, .20), (-.36, 2.92, -.12)): surtoit('ardl', (.235, .30, .010), ARD[int(rn.integers(3))], x, y, dz=.030, tour_=a, lev=-.03)   # deux ardoises qui ont glissé
     # l'échelle et l'homme qui monte (Rocketbox, MIT) : pose calculée à la main, peau déplacée en numpy
     XL_ = 1.42; BAS = np.array([XL_, 5.05, -.12]); D_e = np.array([0, -1.18, 5.55]); LG = np.linalg.norm(D_e); D_e = D_e / LG; EC = .28; alu = mat('alu', (.70, .71, .72), .32, Metallic=1.)
     for q in (-1, 1): V, F = ruban(np.array([BAS + D_e * k + (q * .21, 0, 0) for k in np.linspace(0, LG, 8)]), rond(1, 12) * (.014, .034)); lisser(objet('montant', V, F, alu), 50)
