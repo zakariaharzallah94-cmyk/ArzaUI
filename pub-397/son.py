@@ -18,7 +18,7 @@ def plouf(t, g=1., pan=0., v=1.):   # l'écran tape l'eau à plat
     for i in range(3): pose(b('0230', .3 + .37 * i, .16, .9 + .13 * i, .06, 200, 7000), t + .22 + .09 * i, .22 * g, float(np.clip(pan + rn.uniform(-.3, .3), -1, 1)), .2)
 # 1. le doigt recharge la page ; elle s'ouvre… et tout saute
 def recharge(t): tap(t, .55); pose(court(k('foley-glass-slide', 1.35), .22), t + .02, .34, .05, .05)
-recharge(0.); pose(k('data-tick', 1.0), .30, .30, .1, .05); pose(k('data-tick', 1.12), .46, .30, .1, .05)
+recharge(0.); pose(k('data-tick', 1.0), .14, .30, .1, .05); pose(k('data-tick', 1.12), .27, .30, .1, .05)
 m = T['mort']; coupe(m, 1.35); pose(k('impact-heavy-firm', .8), m + .01, .8, 0, .2); pose(b('2118', .3, .34, .7, .25, 80, 3000), m + .02, .30, 0, .1)
 # 2. le téléphone descend ; on recule entre les écrans : chacun passe avec son tube et sa page qui se pose
 d = T['descend']; pose(k('foley-fabric-slide', .9), d - .02, .55, .1, .06); pose(k('foley-plastic-touch', .75), d + .12, .5, .1, .06)
@@ -55,7 +55,7 @@ for i in range(2): pose(court(b('2118', .3, .24, 1.6, .05, 90, 900), .24), z + .
 # 8. le prix sort de l'eau
 p = T['prix']; pose(b('1533', .02, 1.0, .9, .4), p - .02, .85, .1, .12); pose(b('1521', .5, 1.2, .7, .5, 50, 5000), p, .75, -.1, .16); pose(k('impact-heavy-firm', .8), p + .22, 1.0, 0, .2); pose(b('1776', .05, .8, .5, .5, 90, 4000), p + .23, .5, 0, .25); boum(p + .22, 1.05, .66)
 for i in range(5): pose(b('0230', .3 + .37 * i, .16, .9 + .13 * (i % 4), .06, 200, 7000), p + .34 + .09 * i, .26, float(rn.uniform(-.6, .6)), .2)
-t = T['compris']; pose(k('impact-medium-firm', 1.0), t, .7, 0, .12); pose(k('click-latch-firm', 1.), t + .01, .6, 0, .08)
+t = T['compris']; pose(b('1533', .02, .6, 1.05, .3), t - .02, .5, .1, .12); pose(k('impact-medium-firm', 1.0), t, .7, 0, .12); pose(k('click-latch-firm', 1.), t + .01, .6, 0, .08)
 # 9. trois métiers, trois déclics ; la dernière page attend ; le téléphone revient et on recharge
 for i, t in enumerate(T['metiers']): pose(k('mechanical-latch-heavy', 1. + .07 * i), t - .02, .9, (-.3, 0, .3)[i], .1); pose(site('electricien/son/clac', 1. + .05 * i), t, .7, (-.3, 0, .3)[i], .12); pose(k('impact-medium-firm', .95 + .06 * i), t, .55, 0, .1)
 t = T['ecris']; pose(b('1533', .02, .7, .8, .35), t - .06, .55, 0, .14); pose(b('1521', .5, .7, .65, .4, 50, 4000), t - .02, .5, 0, .16); boum(t + .12, .7, .7)   # le prix replonge

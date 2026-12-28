@@ -4,7 +4,7 @@ const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserv
 const N = 14, NR = 5, V = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const F = `#version 300 es
 precision highp float;precision highp sampler2DArray;out vec4 sortie;
-uniform vec2 uR,uL;uniform float uT,uG;uniform vec3 uO,uX0,uX1,uX2;uniform vec4 uQ[${N}],uS[${N}],uV[${N}];uniform vec4 uW[${NR}];uniform sampler2DArray tP;uniform sampler2D tH,uA,uD,uP;
+uniform vec2 uR,uL;uniform float uT,uG,uC;uniform vec3 uO,uX0,uX1,uX2;uniform vec4 uQ[${N}],uS[${N}],uV[${N}];uniform vec4 uW[${NR}];uniform sampler2DArray tP;uniform sampler2D tH,uA,uD,uP;
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float br(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 const mat2 M=mat2(1.6,1.2,-1.2,1.6);
@@ -42,7 +42,7 @@ void main(){
   vec2 s=(gl_FragCoord.xy/uR*2.-1.)*uL;vec3 d=normalize(uX0*s.x+uX1*s.y+uX2),c=vec3(.012,.0009,.0016)*exp(-abs(d.y)*9.);
   if(d.y<-.0008){float t=-uO.y/d.y;vec2 w=uO.xz+d.xz*t;float l=exp(-t*.055);
     float a=br(w*vec2(1.5,1.9)+vec2(uT*.12,-uT*.35)),b=br(w*vec2(4.1,4.6)+vec2(-uT*.25,-uT*.6)+a*2.),g=br(w*vec2(11.,9.)+vec2(uT*.3,-uT*.8));
-    vec3 n=vec3((a-.5)*.075+(b-.5)*.052+(g-.5)*.02*l,1.,(a-.5)*.11+(b-.5)*.09+(g-.5)*.035*l);
+    vec3 n=vec3((a-.5)*.075+(b-.5)*.052+(g-.5)*.02*l,1.,(a-.5)*.11+(b-.5)*.09+(g-.5)*.035*l);n.xz*=uC;
     /* ronds dans l'eau : là où un écran tombe, là où une goutte tombe */
     for(int i=0;i<${NR};i++){vec4 z=uW[i];if(z.w<=0.||z.z<0.)continue;vec2 e=w-z.xy;float ra=length(e)+.001,f=z.z*1.9,x=ra-f;n.xz+=e/ra*z.w*sin(x*13.)*exp(-x*x*3.2)*exp(-z.z*1.25)/(1.+ra*.35);}
     n=normalize(n);vec3 r=reflect(d,n);r.y=max(r.y,.002);
@@ -84,7 +84,7 @@ return {
     for (let i = 0; i < n; i++) { const x = t + pose * (n > 1 ? (i + .5) / n - .5 : 0), e = etat(x), k = repere(e.cam), dedans = b => { const q = [b.x - k.o[0], 1 - k.o[1], b.z - k.o[2]], z = q[0] * k.av[0] + q[1] * k.av[1] + q[2] * k.av[2], h = q[0] * k.dr[0] + q[2] * k.dr[2]; return z > -1.6 && z < 34 && Math.abs(h) < Math.max(z, 0) * LX + 2.6 + b.s[0] * .5; };
       const O = e.objets.filter(b => b.g && dedans(b)).map(b => [b, (b.x - k.o[0]) * k.av[0] + (b.z - k.o[2]) * k.av[2]]).sort((a, b) => a[1] - b[1]).slice(0, N).reverse().map(b => b[0]), Q = new Float32Array(N * 4), Z = new Float32Array(N * 4), Y = new Float32Array(N * 4), W = new Float32Array(NR * 4);
       O.forEach((b, j) => { Q.set([b.x, b.z, b.a || 0, b.g], j * 4); Z.set([b.s[0], b.s[1], b.gr, b.tex ?? 0], j * 4); Y.set([b.chute || 0, b.vie ?? 1, b.lum ?? 1, b.y || 0], j * 4); }); (e.ronds || []).slice(0, NR).forEach((r, j) => W.set(r, j * 4));
-      gl.uniform2f(u.uR, L, H); gl.uniform2f(u.uL, LX, LY); gl.uniform1f(u.uT, x + 4); gl.uniform1f(u.uG, 1 / n); gl.uniform3fv(u.uO, k.o); gl.uniform3fv(u.uX0, k.dr); gl.uniform3fv(u.uX1, k.ha); gl.uniform3fv(u.uX2, k.av); gl.uniform4fv(u['uQ[0]'], Q); gl.uniform4fv(u['uS[0]'], Z); gl.uniform4fv(u['uV[0]'], Y); gl.uniform4fv(u['uW[0]'], W); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      gl.uniform2f(u.uR, L, H); gl.uniform2f(u.uL, LX, LY); gl.uniform1f(u.uT, x + 4); gl.uniform1f(u.uG, 1 / n); gl.uniform1f(u.uC, e.calme ?? 1); gl.uniform3fv(u.uO, k.o); gl.uniform3fv(u.uX0, k.dr); gl.uniform3fv(u.uX1, k.ha); gl.uniform3fv(u.uX2, k.av); gl.uniform4fv(u['uQ[0]'], Q); gl.uniform4fv(u['uS[0]'], Z); gl.uniform4fv(u['uV[0]'], Y); gl.uniform4fv(u['uW[0]'], W); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE5); gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(P2); gl.uniform2f(v.uR, L, H); gl.uniform1f(v.uT, t); gl.uniform1f(v.uN, 1.15); gl.drawArrays(gl.TRIANGLES, 0, 3); },
 };
 };

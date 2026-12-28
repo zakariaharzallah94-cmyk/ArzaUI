@@ -193,5 +193,7 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
   (l'écran essaie deux fois de repartir et crache des étincelles, elle appuie sur « Réessayer ») ; à la fin, le prix replonge et la page demande « Ton métier ? » ; dire **où** écrire (« en message ou en commentaire »).
 - **Pas plus de trois éclairs par seconde** (gêne et risque pour les personnes photosensibles) : un raté d'écran = un seul éclair qui retombe doucement. Contrôle : `signalstats` image par image, chercher les allers-retours de luminance.
 - Objet en feu posé devant une page = page teintée de rose : baisser sa `vie` (`PRIX`, .19) pour que ses flammes ne dépassent pas sa hauteur.
+- Version 2 : 9/10 (relecteur) et 7,3 (TikTok) ; dernières corrections : **la panne tombe dans le silence entre « Ton site, » et « il s'ouvre encore ? »** (0,44 s), petites lignes à 44 px au moins (34 pour une source), eau calmée sous le prix (`calme`),
+  écran blanc quand on appuie sur « Réessayer », flou de mouvement à 1,3 px par sous-image (à 2,6 les textes font des rayures), même adresse partout. Photos de chantier de maçon : `scene3d/macon.py` (maison en pierre, 4 vues, 12 s d'essai).
 - Compter les secondes mortes entre deux phrases : réduire les silences dans `prises.json` a fait gagner plus de deux secondes sans toucher aux voix.
 - **Post à faire défiler** : `node fiches.cjs [n°]` → `out/post/01…12.jpg`. Une question par image, le défaut montré en grand, un geste à faire ce soir, et un score à donner en commentaire.
