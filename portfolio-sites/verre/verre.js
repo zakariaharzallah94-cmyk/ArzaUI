@@ -24,7 +24,7 @@ const Verre = (() => {
     vase: { nom: 'Vase', h: 2.75, r: .86, p: courbe([[0, .50], [.10, .66], [.34, 1], [.58, .86], [.80, .46], [.90, .42], [1, .56]]) },
     carafe: { nom: 'Carafe', h: 2.85, r: .80, p: courbe([[0, .80], [.08, .95], [.20, 1], [.42, .78], [.64, .38], [.84, .33], [1, .44]]) },
     gobelet: { nom: 'Gobelet', h: 1.25, r: .52, p: courbe([[0, .72], [.10, .82], [.40, .90], [.75, .95], [1, 1]]) },
-    coupe: { nom: 'Coupe', h: 1.15, r: 1.28, p: courbe([[0, .30], [.08, .38], [.30, .74], [.62, .94], [1, 1]]) },
+    coupe: { nom: 'Coupe', h: 1.15, r: 1.28, p: courbe([[0, .36], [.05, .47], [.22, .74], [.52, .93], [.80, .99], [1, 1]]) },
     globe: { nom: 'Globe', h: 2.0, r: 1.02, p: courbe([[0, .24], [.07, .52], [.25, .86], [.48, 1], [.72, .84], [.90, .44], [1, .36]]) }
   };
 
@@ -34,7 +34,7 @@ const Verre = (() => {
     const ray = Math.cbrt((A + V) * 3 / (4 * Math.PI)), hb = ray * (2.12 + .5 * e.tire), rb = ray * (.94 - .10 * e.tire);
     const g = Math.cbrt((A + V) / f.vol), af = dou(e.fond), hf = f.h * g * (1 - .62 * af), rf = mix(f.r * g, .80 * g, af), h = mix(hb, hf, e.m), O = [], I = [];
     const base = mix(0, mix(f.p(0), FLAQUE(0), af) * rf, e.m), coin = Math.min(.13, base * .55);
-    if (base > .02) for (let i = 0; i <= 8; i++) O.push([(base - coin) * i / 8 + 1e-4, .028 * (1 - (i / 8) ** 2) * e.m * (1 - af)]);
+    if (base > .02) for (let i = 0; i <= 8; i++) O.push([(base - coin) * i / 8 + 1e-4, .028 * (1 - (i / 8) ** 2) * e.m * (1 - dou(af * 3))]);
     for (let k = 0; k <= N; k++) {
       const u = U[k], b = mix(COL * (1 - .1 * e.m), 1, col(u)) * bulle(u), rB = u < UC ? bulle(u) * rb : Math.max(COL, b * rb) * (1 - .24 * dou((u - .93) / .07)), rF = mix(f.p(u), FLAQUE(u), af) * rf;
       let r = mix(rB, rF, e.m) * (1 + e.touches[k] * (1 - af)), y = u * h;
@@ -43,9 +43,10 @@ const Verre = (() => {
     }
     const nP = O.length, serre = e.serre || 0, rt = O[nP - 1][0], hc = Math.min(.55, .95 * Math.max(0, rt - COL)) * serre;   // la calotte : tant qu'il est chaud, le haut reste pris à la canne
     if (hc > .01) { const rc = mix(rt, COL * .9, serre); for (let i = 1; i <= 16; i++) O.push([mix(rc, rt, col(UC + (1 - UC) * i / 16)), h + hc * i / 16]); if (serre > .98) O.push([rc, h + hc + .015]);
-      for (let q = 0; q < 8; q++) for (let k = nP - 5; k < nP + 4; k++) for (const c of [0, 1]) O[k][c] = O[k][c] * .5 + (O[k - 1][c] + O[k + 1][c]) * .25; }
+      const n = O.length, s = [0]; for (let k = 1; k < n; k++) s[k] = s[k - 1] + Math.hypot(O[k][0] - O[k - 1][0], O[k][1] - O[k - 1][1]); const s0 = s[nP - 1], Z = Math.min(.9, 1.5 * (rt - COL)), C = O.map(p => [...p]);
+      for (let k = 10; k < n - 1; k++) { const d = Math.min(Math.abs(s[k] - s0) / Z, 1); if (d >= 1) continue; const g = Math.min(.24 * Z * serre * (1 - d * d), (s[n - 1] - s[k]) / 2.6); if (g < .004) continue; let a = 0, b = 0, w = 0; for (let q = 9; q < n; q++) { const e = (s[q] - s[k]) / g; if (Math.abs(e) > 2.6) continue; const m = Math.exp(-e * e / 2) * (s[Math.min(n - 1, q + 1)] - s[q - 1]); a += C[q][0] * m; b += C[q][1] * m; w += m; } O[k] = [a / w, b / w]; } }
     // surface, puis épaisseur : même verre partout, un peu plus au fond et au col
-    let S = 0; const nr = normales(O, 1), poids = O.map(p => 1 + .9 * Math.exp(-p[1] / (.16 * h)) + .35 * e.m * Math.exp(-Math.abs(h - p[1]) / .10));
+    let S = 0; const nr = normales(O, 1), poids = O.map(p => 1 + .9 * Math.exp(-p[1] / (.16 * h)) + .35 * e.m * Math.exp(-Math.abs(h - p[1]) / .10) + (hc > .01 && serre <= .98 ? 1.1 * Math.exp(-(O[O.length - 1][1] - p[1]) / .06) : 0));
     for (let k = 1; k < nP; k++) { const l = Math.hypot(O[k][0] - O[k - 1][0], O[k][1] - O[k - 1][1]); S += Math.PI * (O[k][0] + O[k - 1][0]) * l * (poids[k] + poids[k - 1]) / 2; }
     const ep = borne(V / S, .012, .5), cy = h * .46;
     for (let k = 0; k < O.length; k++) {
@@ -139,11 +140,12 @@ in vec2 v; out vec4 sortie; uniform sampler2D uMur, uMot, uLum; uniform vec3 uCa
 vec3 feu(float T){ float x = clamp((T - 560.) / 590., 0., 1.15); return vec3(1.6, .40, .05) * pow(x, 1.9) * 1.75 + vec3(1., .10, .012) * smoothstep(590., 740., T) * (1. - smoothstep(780., 1010., T)) * .62 + vec3(1.1, .74, .24) * pow(max(0., x - .56), 1.7) * 3.1; }
 vec3 lueur(vec3 p, vec3 n){ vec3 c = vec3(0., uY + uB.y * .42, 0.), d = c - p; float l2 = dot(d, d), a = uB.x * uB.x; return feu(uT.x) * uB.x * uB.x * (.30 + .70 * clamp(dot(n, d) / sqrt(l2), 0., 1.)) / (l2 + a) * 1.25; }
 vec3 brasier(vec3 p, vec3 n){ vec3 d = vec3(3.5, .35, .5) - p; float l2 = dot(d, d); return vec3(1., .33, .075) * uFour * 3.1 * max(0., dot(n, d) / sqrt(l2)) / (l2 + 1.5); }
+vec3 gueule(vec3 d){ float f = max(0., dot(d, normalize(vec3(.82, .10, .56)))); return feu(1120.) * uFour * (pow(f, 46.) * 1.25 + .10 * pow(f, 6.)) * (1. - .4 * uCuit); }
 // le ciel de l'atelier : verrière à gauche, plafond sombre, gueule du four à droite
 vec3 ciel(vec3 d){
   vec3 c = mix(vec3(.17, .155, .14), vec3(.055, .05, .048), smoothstep(-.2, .8, d.y)) * uAmb * 2.2;
   vec3 g = normalize(-uL); vec2 q = vec2(dot(d, uLu), dot(d, uLv)); float f = dot(d, g); if (f > 0.) { vec2 w = q / f; vec2 a = abs(w - vec2(-.04, .02)), z = abs(fract(w * vec2(2.9, 2.35) + vec2(.12, .45)) - .5); float b = smoothstep(.39, .29, a.x) * smoothstep(.50, .38, a.y) * mix(.45, 1., smoothstep(.485, .40, z.x) * smoothstep(.485, .41, z.y)) * (1. - step(.5, uLampe)); c += uSol * (2.1 + 1.5 * w.y) * b; c += uSol * .22 * pow(f, 3.) * (1. - step(.5, uLampe)); }
-  vec3 h = normalize(vec3(.82, .10, .56)); f = dot(d, h); c += feu(1120.) * uFour * (smoothstep(.925, .992, f) * 1.5 + .10 * pow(max(f, 0.), 6.));
+  c += gueule(d);
   float b = smoothstep(.10, .0, abs(d.x + .72 - .1 * d.y)) * smoothstep(-.1, .25, d.z) * smoothstep(-.35, .1, d.y); c += uAmb * vec3(.9, .95, 1.) * b * 1.2; return c; }
 vec3 carte(vec2 p){ vec2 u = (p - uCarte.xy) / uCarte.zw * .5 + .5, b = abs(u - .5) * 2.; return textureLod(uLum, u, 0.).rgb * uPuis * (uLampe > .5 ? smoothstep(1., .84, max(b.x, b.y)) : 1.); }
 vec3 soleil(vec3 p, vec3 n){   // direct, ou à travers le verre
@@ -160,7 +162,7 @@ vec3 mur(vec3 p){ vec3 x = textureLod(uMur, p.xy * .115 + vec2(.31, .07), uLod).
   al = mix(al, vec3(.115, .10, .092) * (.7 + .6 * x.z), t); float oc = 1. - .45 * exp(-p.y * 2.6); return al * (uAmb * oc * (.72 + .28 * no(p.xy * .5)) + s + l + brasier(p, normalize(vec3(b * .8, 1.)))); }
 float cyl(vec3 o, vec3 d, float r2, float y0, float y1){ vec2 c = o.xz, e = d.xz; float a = dot(e, e), b = dot(c, e), k = b * b - a * (dot(c, c) - r2); if (k < 0.) return 1e5; float t = (-b - sqrt(k)) / a, y = o.y + d.y * t; return t > 0. && y > y0 && y < y1 ? t : 1e5; }
 int quoi; float canne(vec3 o, vec3 d){ float t = cyl(o, d, uRc, uLampe > .5 ? uC.y + .30 : uCanne, 1e3); quoi = 0;
-  if (uLampe > .5) { float u = cyl(o, d, .0056, uC.y + .05, uC.y + .33); if (u < t) { t = u; quoi = 1; } float yc = uCanne + .19, k2 = uCol + .035; u = cyl(o, d, k2 * k2, yc - .085, yc); if (u < t) { t = u; quoi = 3; } u = (yc - o.y) / d.y; if (u > 0. && u < t && length((o + d * u).xz) < k2) { t = u; quoi = 4; } vec3 m = o - uC; float b = dot(m, d), k = b * b - dot(m, m) + .0090; if (k > 0. && -b - sqrt(k) > 0. && -b - sqrt(k) < t) { t = -b - sqrt(k); quoi = 2; } }
+  if (uLampe > .5) { float u = cyl(o, d, .0056, uC.y + .05, uC.y + .33); if (u < t) { t = u; quoi = 1; } float yc = uCanne + .165, k2 = uCol + .012; u = cyl(o, d, k2 * k2, yc - .045, yc); if (u < t) { t = u; quoi = 3; } u = cyl(o, d, uCol * uCol * .30, yc, yc + .13); if (u < t) { t = u; quoi = 3; } u = cyl(o, d, .0022, yc + .13, yc + .24); if (u < t) { t = u; quoi = 3; } u = (yc - o.y) / d.y; if (u > 0. && u < t && length((o + d * u).xz) < k2) { t = u; quoi = 4; } vec3 m = o - uC; float b = dot(m, d), k = b * b - dot(m, m) + .0090; if (k > 0. && -b - sqrt(k) > 0. && -b - sqrt(k) < t) { t = -b - sqrt(k); quoi = 2; } }
   return t < 9e4 ? t : -1.; }
 vec3 acier(vec3 p, vec3 d){ vec3 n = normalize(vec3(p.x, 0., p.z));
   if (quoi == 2) { n = normalize(p - uC); float c = max(0., -dot(n, d)); return vec3(1., .74, .44) * uAmpoule * (7. + 16. * c * c) + ciel(reflect(d, n)) * .35 + vec3(.05, .045, .04) * uAmb * 6.; }
@@ -183,7 +185,7 @@ vec3 regarde(vec3 o, vec3 d, int nb){
     float r = verre ? 1. / uIor : uIor, F = fresnel(-dot(n, d), r); vec3 w = refract(d, n, 1. / r), q = reflect(d, n);
     if (k == 0 && uCuit > 0.) { float g = 1. + dot(n, d); c += feu(chaud(o)) * uCuit * (.05 * g + .34 * g * g * g) * (1. - .7 * smoothstep(.93, 1., g)); }
     if (dot(w, w) < .5) { d = q; o += n * .0036; }
-    else { if (k < 3) c += e * F * (verre ? feu(chaud(o)) * .25 + ciel(q) * .5 : (q.y < 0. && o.y < 3. ? monde(o + q * .02, q) * (k == 0 ? 1. : .0) + (k == 0 ? vec3(0.) : ciel(q)) : ciel(q))); e *= 1. - F; d = w; verre = !verre; o -= n * .0036; }
+    else { if (k < 3) c += e * F * (verre ? feu(chaud(o)) * .25 + ciel(q) * .5 : (q.y < 0. && o.y < 3. ? (k == 0 ? monde(o + q * .02, q) + gueule(q) * smoothstep(-.6, 0., q.y) : ciel(q)) : ciel(q))); e *= 1. - F; d = w; verre = !verre; o -= n * .0036; }
     reste = 6.; if (dot(e, vec3(1.)) < .02) return c;
   }
   return c + e * monde(o, d); }
