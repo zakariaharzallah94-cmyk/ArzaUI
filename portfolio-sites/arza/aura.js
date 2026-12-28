@@ -54,9 +54,11 @@ void main(){
     float prof=clamp(y/(uE.y-uH+1.),0.,1.);
     vec2 r=vec2(p.x+n.x*uU*(.030+.16*prof),uH-y*(1.05-.12*prof)+n.y*uU*(.05+.34*prof)-1.);r.y=min(r.y,uH-1.);
     vec3 s=scene(r,0.)*.5+scene(r+vec2(uU*.006,-uU*.02)*(1.+6.*prof),0.)*.25+scene(r+vec2(-uU*.008,uU*-.05)*(1.+6.*prof),0.)*.25;
-    float fr=mix(.90,.16,smoothstep(0.,.62,prof));c=s*fr+vec3(.0065,.0008,.0014)*(1.-prof*.6);
+    float fr=mix(.98,.16,smoothstep(0.,.62,prof));c=s*fr+vec3(.0065,.0008,.0014)*(1.-prof*.6)*smoothstep(0.,uU*.16,y);
     c+=teinte(texture2D(uC,vec2(r.x/uE.x,1.-(uH-uU*.06)/uE.y)).r)*pow(max(n.y+.18,0.),2.)*(.5-.42*prof);
-    c*=1.-.75*exp(-y/(uU*.012))*step(uA.x,p.x)*step(p.x,uA.x+uA.z)*.6;if(uW<1.)c=mix(scene(p,1.),c,uW);}
+    c*=1.-.75*exp(-y/(uU*.012))*step(uA.x,p.x)*step(p.x,uA.x+uA.z)*.6;
+    /* au loin, l'eau et l'air se fondent : pas de trait d'un bord à l'autre */
+    float cote=smoothstep(.0,.55,max(uA.x-p.x,p.x-uA.x-uA.z)/uU+.04);c=mix(c,scene(p,1.),cote*(1.-smoothstep(0.,uU*.13,y)));if(uW<1.)c=mix(scene(p,1.),c,uW);}
   /* braises */
   for(int k=0;k<2;k++){float s=k==0?74.:118.;vec2 g=vec2(p.x+sin(uT*.5+p.y*.012+float(k))*14.,p.y+uT*(k==0?38.:24.))/s,i=floor(g),f=fract(g)-.5;float h=h2(i+float(k)*31.);if(h>.80){vec2 o=vec2(h2(i+3.),h2(i+7.))-.5;float e=texture2D(uC,vec2(p.x/uE.x,1.-p.y/uE.y)).r,l=length((f-o*.7)*s),v=.5+.5*sin(uT*(2.+h*5.)+h*60.);c+=vec3(1.,.13,.06)*exp(-l*l/(k==0?1.5:.8))*e*2.4*v*(uW>0.?max(step(p.y,uH),1.-uW):1.);}}
   float vi=smoothstep(1.25,.35,length((p-uE*vec2(.5,.45))/uE*vec2(1.,.9)));c*=.55+.45*vi;
