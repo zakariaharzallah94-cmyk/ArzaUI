@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Onze Cents, verrerie soufflée à Autun</title>
+<meta name="claude:search" content="Site de démonstration d’une verrerie inventée, Onze Cents. On maintient un bouton pour souffler du verre en fusion, on choisit sa forme, ses côtes torsadées et sa couleur, puis il refroidit et le soleil le traverse. Verre 3D calculé en direct (WebGL), catalogue de pièces, stages, lampe à cordon, plan coté et formulaire de démonstration.">
 <meta name="description" content="Maintenez le bouton : le verre gonfle. Verrerie soufflée à la canne à Autun, pièces d’atelier, stages d’une heure à une journée.">
 <meta name="theme-color" content="#0f0c0a">
 <link rel="preload" href="polices/Anybody.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,7 +37,7 @@ header nav{display:flex;gap:30px}header nav a{text-decoration:none;font-weight:5
 .bt.clair{background:rgba(255,248,240,.12);color:#fff6ec;box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.42)}
 
 /* l'atelier */
-#atelier{height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--e)}.nuit #atelier{color:#fff5ea}.mot,#poste,.aide{opacity:var(--vis,1)}.froid #poste{background:var(--p);padding:20px 22px 22px;border-radius:3px;box-shadow:0 18px 40px -18px rgba(0,0,0,.4)}.froid #dit{min-height:0}
+#atelier{height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--e)}.nuit #atelier{color:#fff5ea}.mot,#poste,.aide{opacity:var(--vis,1)}.froid #poste{background:var(--p);padding:20px 22px 22px;border-radius:3px;box-shadow:0 18px 40px -18px rgba(0,0,0,.4)}.froid #dit{min-height:0}.mot,.aide{transition:opacity .4s}.dort .mot,.dort .aide{opacity:0}
 #prise{position:absolute;inset:70px 0 0;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#prise:active{cursor:grabbing}
 .mot{position:absolute;left:var(--m);top:calc(88px + env(safe-area-inset-top));max-width:min(23em,64vw);pointer-events:none}
 h1{font-size:clamp(35px,4.7vw,84px);line-height:.98;letter-spacing:-.012em;font-stretch:88%}
@@ -49,7 +50,7 @@ h1{font-size:clamp(35px,4.7vw,84px);line-height:.98;letter-spacing:-.012em;font-
 .forme[aria-pressed=true]{opacity:1;border-radius:20px;background:color-mix(in srgb,currentColor 16%,transparent)}
 .oxyde{flex:1;min-width:0;height:46px;position:relative;border-radius:6px}.oxyde i{position:absolute;inset:7px 0;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),inset 0 -9px 12px -6px rgba(255,255,255,.5);transition:inset .3s cubic-bezier(.3,1.6,.5,1),border-radius .3s}
 .oxyde[aria-pressed=true] i{inset:0;border-radius:15px;box-shadow:inset 0 0 0 2px #fff,inset 0 -9px 12px -6px rgba(255,255,255,.5)}
-.duo{display:flex;gap:10px}.duo .bt{flex:1;padding:0 14px}
+.duo{display:flex;gap:10px}.duo .bt{flex:1;padding:0 12px;white-space:nowrap}
 #souffle{flex:1.15;background:var(--chaud);color:#1b0d04;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transform:scale(1,calc(1 + .16*var(--s,0)));border-radius:calc(6px + 26px*var(--s,0));transition:none;position:relative;overflow:hidden}
 #souffle::before{content:"";position:absolute;inset:0;background:#ffc27a;transform-origin:0 50%;transform:scaleX(var(--v,0))}#souffle span{position:relative;transform:scale(1,calc(1/(1 + .16*var(--s,0))))}
 #resultat{display:grid;gap:14px}#resultat .cotes{display:flex;flex-wrap:wrap;gap:4px 22px;font-variant-numeric:tabular-nums}
@@ -96,14 +97,15 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
 
 .barre{display:none}
 @media(min-aspect-ratio:4/5){#verre{background-image:url(img/attente-large.webp)}}
-.sans #prise,.sans #poste,.sans .aide,.sans #soir{display:none}.sans #four{height:auto;padding:90px var(--m);display:grid;gap:26px}.sans .palier{position:static}
+.sans #prise,.sans #poste,.sans .aide,.sans #soir,.sans .refaire{display:none}.sans #four{height:auto;padding:90px var(--m);display:grid;gap:26px}.sans .paliers{display:grid;gap:26px}.sans .palier{position:static}
 
 @media(max-width:1239px){
  .bm{display:block}header nav{position:fixed;inset:0;height:100dvh;z-index:1;background:var(--p);color:var(--e);flex-direction:column;justify-content:center;gap:2px;padding:90px var(--m);visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}header nav a{font:560 clamp(38px,11vw,56px)/1.1 var(--ti);font-stretch:86%}
  .menu header{color:var(--e);background:var(--p);transform:none;transition:none}.menu header nav{visibility:visible;opacity:1;transition:opacity .25s}.menu{overflow:hidden}
 }
 @media(max-width:899px){
- .grand .mot{opacity:0}.mot{transition:opacity .4s}
+ html:not(.sans) .paliers{position:sticky;top:0;height:100vh;height:100svh}html:not(.sans) .palier.palier{top:auto!important;left:var(--m);right:var(--m);width:auto;bottom:calc(16px + env(safe-area-inset-bottom));min-height:178px;padding:16px 20px 18px;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.3,1)}html:not(.sans) .palier.vu{opacity:1;transform:none}.palier p{margin-top:6px}
+ .grand .mot{opacity:0}
  body{font-size:17px}
  .mot{max-width:calc(100% - var(--m)*2);top:calc(78px + env(safe-area-inset-top))}.mot p{margin-top:8px}h1{font-size:clamp(31px,9.2vw,46px)}
  #poste{bottom:calc(16px + env(safe-area-inset-bottom))}#dit{min-height:2.5em;font-size:20px;margin-bottom:10px}
@@ -151,12 +153,12 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
  <ul class="table" id="table"></ul>
 </section>
 
-<section class="vue" id="four" data-vue="four">
+<section class="vue" id="four" data-vue="four"><div class="paliers">
  <div class="palier" style="top:12%;--w:200"><b>20 °C</b><p>Froid, il casse. Tout le monde l’a vérifié au moins une fois.</p></div>
  <div class="palier" style="top:36%;--w:380"><b>480 °C</b><p>Il a l’air pareil, mais il se détend. Chaque pièce passe la nuit à cette température puis redescend doucement, sinon elle éclate toute seule le lendemain.</p></div>
  <div class="palier" style="top:60%;--w:620"><b>750 °C</b><p>Il rougit et commence à s’asseoir. Un vase laissé là finit en assiette.</p></div>
  <div class="palier" style="top:85%;--w:880"><b>1 100 °C</b><p>Il coule comme du miel. C’est là qu’on plonge la canne, et c’est de là que vient le nom de la maison.</p></div>
-</section>
+</div></section>
 
 <section class="plein" id="venir">
  <h2>Venir le faire en vrai</h2>
@@ -175,14 +177,14 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
 
 <section class="plein" id="fiche">
  <h2>Votre pièce, sur l’établi</h2>
- <p class="chapeau">Le plan de ce que vous avez soufflé en haut de la page. On vous dit si c’est faisable, en combien de temps et à quel prix.</p>
+ <p class="chapeau" id="chapeau">Le plan de ce que vous avez soufflé en haut de la page. On vous dit si c’est faisable, en combien de temps et à quel prix.</p>
  <div class="deux">
   <div class="plan"><svg id="plan" viewBox="0 0 600 560" role="img" aria-label="Plan coté de la pièce"></svg><p><span id="plan1"></span><span id="plan2"></span></p></div>
   <form id="form" novalidate>
-   <label>Votre prénom<input name="prenom" autocomplete="given-name" required></label>
-   <label>Où vous répondre<input name="mail" type="email" autocomplete="email" placeholder="nom@exemple.fr" required></label>
-   <label>Ce que vous voulez<select name="choix"><option>Que l’atelier la souffle</option><option>La souffler moi-même : une heure, un gobelet</option><option>La souffler moi-même : une demi-journée</option><option>La souffler moi-même : une journée, votre idée</option></select></label>
-   <label>Un détail à savoir<textarea name="mot" placeholder="Pour un bouquet de pivoines, à offrir en mai…"></textarea></label>
+   <label>Votre prénom<input id="c-prenom" name="prenom" autocomplete="given-name" required></label>
+   <label>Où vous répondre<input id="c-mail" name="mail" type="email" autocomplete="email" placeholder="nom@exemple.fr" required></label>
+   <label>Ce que vous voulez<select id="c-choix" name="choix"><option>Que l’atelier la souffle</option><option>La souffler moi-même : une heure, un gobelet</option><option>La souffler moi-même : une demi-journée</option><option>La souffler moi-même : une journée, votre idée</option></select></label>
+   <label>Un détail à savoir<textarea id="c-mot" name="mot" placeholder="Pour un bouquet de pivoines, à offrir en mai…"></textarea></label>
    <button class="bt">Envoyer le plan à l’atelier</button>
    <p id="merci" role="status" hidden></p>
   </form>
@@ -193,5 +195,6 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
 <footer><p>Site de démonstration : cette verrerie, son adresse, son numéro, ses pièces et ses prix sont inventés. Le verre est calculé en direct par votre appareil, sans vidéo.</p></footer>
 <script src="verre.js"></script>
 <script src="page.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

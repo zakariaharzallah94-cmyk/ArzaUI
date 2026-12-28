@@ -29,10 +29,10 @@
   $('#formes').innerHTML = Object.entries(FORMES).map(([k, f]) => `<button class="forme" data-f="${k}" aria-pressed="false" aria-label="${f.nom}"><svg viewBox="0 0 44 38" aria-hidden="true"><path d="${trait(calcule({ air: { gobelet: 30, coupe: 120, globe: 180, carafe: 118, vase: 235 }[k], forme: k }))}"/></svg></button>`).join('') + '<button class="forme" id="vrille" aria-pressed="false" aria-label="Côtes torsadées"><svg viewBox="0 0 44 38" aria-hidden="true"><path d="M12 3c-5 11 7 21 2 32M22 3c-5 11 7 21 2 32M32 3c-5 11 7 21 2 32"/></svg></button>';
   $('#oxydes').innerHTML = OXYDES.map((o, i) => `<button class="oxyde" data-o="${i}" style="--c:${o.c}" aria-pressed="${i === P.ox}" aria-label="${o.nom}"><i></i></button>`).join('');
 
-  const piece = () => V ? V.piece : calcule(P);
+  const piece = () => { if (!V) return calcule(P); if (V.E.air !== P.air || V.E.forme !== P.forme || V.E.m !== P.m) { Object.assign(V.E, { air: P.air, forme: P.forme, m: P.m }); V.change(); } return V.piece; };
   function mesures() { const q = piece(); $('#cl').textContent = cont(q.cl); $('#mm').textContent = nb(q.mm, 1) + ' mm'; $('#souffle').style.setProperty('--v', borne(P.air / plafond())); }
-  let plaf = 260; function plafond() { return plaf; }
-  function cherche() { let a = 10, b = 420; for (let i = 0; i < 12; i++) { const c = (a + b) / 2; if (calcule({ air: c, forme: P.forme, touches: P.touches }).mm > 1.75) a = c; else b = c; } plaf = a; }
+  const MAXI = { gobelet: 45, coupe: 170, globe: 260, carafe: 165, vase: 300 }; let plaf = 260; function plafond() { return plaf; }
+  function cherche() { let a = 10, b = 420; for (let i = 0; i < 12; i++) { const c = (a + b) / 2; if (calcule({ air: c, forme: P.forme, touches: P.touches }).mm > 1.75) a = c; else b = c; } plaf = P.cible && P.forme ? Math.min(a, MAXI[P.forme] || a) : a; }
   cherche();
 
   /* ---------- souffler ---------- */
@@ -58,25 +58,26 @@
 
   /* ---------- forme, couleur, refroidir ---------- */
   const MOTS = { vase: 'Un vase. Il s’ouvre au fer, pendant qu’il est encore mou.', carafe: 'Une carafe. On resserre le col avant qu’il ne fige.', gobelet: 'Un gobelet. Pas trop d’air, sinon c’est un saladier.', coupe: 'Une coupe. On la fait tourner vite et elle s’ouvre toute seule.', globe: 'Une boule. La plus simple à souffler, la plus dure à réussir ronde.' };
-  function forme(f) { P.forme = f; P.vm = 0; P.cible = 1; P.onde = 1.8; for (const b of document.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', b.dataset.f === f); cherche(); if (P.air > plaf) P.air = plaf; mesures(); etapes(); dit(MOTS[f]); reveille(); }
+  function forme(f) { P.forme = f; P.vm = 0; P.cible = 1; P.onde = 1.8; for (const b of document.querySelectorAll('[data-f]')) b.setAttribute('aria-pressed', b.dataset.f === f); cherche(); P.tasse = P.air > plaf; mesures(); etapes(); dit(MOTS[f]); reveille(); }
   document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => forme(b.dataset.f)));
   function vrille(o) { P.vrille = o; $('#vrille').setAttribute('aria-pressed', !!o); reveille(); }
   $('#vrille').addEventListener('click', () => { vrille(P.vrille ? 0 : 1); P.onde = 1.6; dit(P.vrille ? 'On le presse dans un moule à côtes et on tourne la canne. Au soleil, il va rayer toute la table.' : 'Lisse, alors.'); });
   function oxyde(i) { P.ox = i; document.querySelectorAll('.oxyde').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); if (P.etape === 'chaud') dit(`${OXYDES[i].nom[0].toUpperCase() + OXYDES[i].nom.slice(1)}. À cette chaleur tout est orange, la couleur se voit à froid.`); reveille(); }
   document.querySelectorAll('.oxyde').forEach((b, i) => b.addEventListener('click', () => oxyde(i)));
-  $('#froid').addEventListener('click', () => { if (P.etape !== 'chaud') return; appuyer(false); P.etape = 'pose'; P.k = 0; P.T0 = P.T; dit('On coupe la canne, on pose, et on attend demain matin.'); $('#gestes').hidden = true; $('#atelier').classList.remove('grand'); for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = true; son.pose(); reveille(); });
+  $('#froid').addEventListener('click', () => { if (P.etape !== 'chaud') return; appuyer(false); if (P.tasse) { P.air = plaf; P.tasse = false; V.change(); } P.etape = 'pose'; P.k = 0; P.T0 = P.T; dit('On coupe la canne, on pose, et on attend demain matin.'); $('#gestes').hidden = true; $('#atelier').classList.replace('grand', 'dort') || $('#atelier').classList.add('dort'); for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = true; son.pose(); reveille(); });
   function fini() {
     P.etape = 'froid'; const q = piece(), o = OXYDES[P.ox], f = FORMES[P.forme].nom.toLowerCase(), t = q.mm < 2.2 ? 'Paroi de coquille d’œuf : au lave-vaisselle, jamais.' : q.mm > 5 ? 'Solide. Il survivra à un déménagement.' : 'Bien réparti. On voit que vous avez soufflé sans forcer.';
-    dit(({ vase: q.cl > 120 ? 'Un vase pour un vrai bouquet.' : 'Un vase pour trois tulipes.', carafe: q.cl > 80 ? 'Une carafe pour toute la table.' : 'Une carafe pour deux.', gobelet: q.cl > 45 ? 'Un gobelet pour très grande soif.' : 'Un bon gobelet.', coupe: 'Une coupe, pour les clémentines ou les clés.', globe: 'Une boule presque ronde.' })[P.forme] + ' ' + t);
-    $('#cotes').innerHTML = `<span>${nb(q.haut, 1)} cm de haut</span><span>${cont(q.cl)}</span><span>paroi ${nb(q.mm, 1)} mm</span><span>${o.nom}${P.vrille ? ', torsadé' : ''}</span>`; $('#resultat').hidden = false; $('#aide').hidden = true; $('#atelier').classList.remove('grand'); $('#atelier').classList.add('froid'); html.style.setProperty('--a', o.a); $('h1').textContent = 'Le lendemain matin.'; $('#lieu').textContent = 'Il est froid. Faites glisser de côté : le soleil tourne et passe à travers.'; plan(); }
-  function refaire(p) { Object.assign(P, { air: p ? p.air : 3, T: p ? 1010 : 1130, m: 0, cible: p ? 1 : 0, vm: 0, etape: 'chaud', k: 0, onde: 1.6, haut: 1, vr: 0, touches: new Float32Array(N + 1) }); vrille(p && p.vrille ? 1 : 0); html.style.removeProperty('--a'); $('h1').textContent = 'Allez-y, soufflez.'; $('#lieu').textContent = LIEU; $('#resultat').hidden = true; $('#gestes').hidden = false; for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = false;
-    $('#aide').hidden = false; $('#atelier').classList.remove('froid'); if (p) { oxyde(p.ox); forme(p.forme); dit(`${p.nom}, prêt à refroidir. Vous pouvez encore souffler ou tirer les bords.`); } else { P.forme = 'vase'; cherche(); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', false)); dit('On retourne au four, 560 grammes tout neufs.'); } etapes(); reveille(); }
+    dit(({ vase: q.cl > 120 ? 'Un vase pour un vrai bouquet.' : q.cl > 45 ? 'Un vase pour trois tulipes.' : 'Un vase pour une seule fleur.', carafe: q.cl > 80 ? 'Une carafe pour toute la table.' : 'Une carafe pour deux.', gobelet: q.cl > 45 ? 'Un gobelet pour très grande soif.' : 'Un bon gobelet.', coupe: 'Une coupe, pour les clémentines ou les clés.', globe: 'Une boule presque ronde.' })[P.forme] + ' ' + t);
+    $('#cotes').innerHTML = `<span>${nb(q.haut, 1)} cm de haut</span><span>${cont(q.cl)}</span><span>paroi ${nb(q.mm, 1)} mm</span><span>${o.nom}${P.vrille ? ', torsadé' : ''}</span>`; $('#resultat').hidden = false; $('#aide').hidden = true; $('#atelier').classList.remove('grand', 'dort'); $('#atelier').classList.add('froid'); html.style.setProperty('--a', o.a); $('h1').textContent = 'Le lendemain matin.'; $('#lieu').textContent = 'Il est froid. Faites glisser : le soleil tourne.'; plan(); }
+  function refaire(p) { Object.assign(P, { air: p ? p.air : 3, T: p ? 1010 : 1130, m: 0, cible: p ? 1 : 0, vm: 0, tasse: false, etape: 'chaud', k: 0, onde: 1.6, haut: 1, vr: 0, touches: new Float32Array(N + 1) }); vrille(p && p.vrille ? 1 : 0); html.style.removeProperty('--a'); $('h1').textContent = 'Allez-y, soufflez.'; $('#lieu').textContent = LIEU; $('#resultat').hidden = true; $('#gestes').hidden = false; for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = false;
+    $('#aide').hidden = false; $('#atelier').classList.remove('froid', 'dort'); if (p) { oxyde(p.ox); forme(p.forme); dit(`${p.nom}, prêt à refroidir. Vous pouvez encore souffler ou tirer les bords.`); } else { P.forme = 'vase'; cherche(); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', false)); dit('On retourne au four, 560 grammes tout neufs.'); } etapes(); reveille(); }
   $('#encore').addEventListener('click', () => refaire());
   document.querySelectorAll('.refaire').forEach(b => b.addEventListener('click', () => { refaire(PIECES[b.dataset.i]); $('#atelier').scrollIntoView(); }));
   function etapes() { const o = P.air > 16; $('#formes').inert = !o; $('#oxydes').inert = !o; $('#froid').hidden = !(P.air > 16 && (P.cible || P.m > .5)); $('#atelier').classList.toggle('grand', P.etape === 'chaud' && P.air > 60); bs.firstElementChild.textContent = o ? 'Souffler encore' : 'Maintenir pour souffler'; }
 
   /* ---------- la fiche ---------- */
   function plan() {
+    $('#chapeau').textContent = P.etape === 'froid' || P.air > 16 ? 'Le plan de ce que vous avez soufflé en haut de la page. On vous dit si c’est faisable, en combien de temps et à quel prix.' : 'Un exemple, en attendant le vôtre : soufflez en haut de la page et votre plan se dessine ici.';
     const p = P.etape === 'froid' || P.air > 16 ? { ...P } : { air: 235, forme: 'vase', ox: 1, touches: P.touches }, q = calcule(p), k = Math.min(420 / q.h, 210 / q.rx, 170), x = 285, y = 490, o = OXYDES[p.ox], f = a => `${(x + a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, gg = a => `${(x - a[0] * k).toFixed(1)} ${(y - a[1] * k).toFixed(1)}`, I = q.I.slice(0, -3), O = q.O.slice(0, -1);
     const T = 'font-family="Hanken,Arial" font-size="19" fill="#13201c"', rx = q.rx * k, hh = q.h * k;
     $('#plan').innerHTML = `<path d="M${O.map(gg).join('L')}L${gg([0, q.h])}L${gg([0, 0])}Z" fill="${o.c}" fill-opacity=".16"/><path d="M${O.map(gg).join('L')}" fill="none" stroke="#13201c" stroke-width="2"/><path d="M${O.map(f).join('L')}L${[...I].reverse().map(f).join('L')}Z" fill="${o.c}" fill-opacity=".75" stroke="#13201c" stroke-width="2" stroke-linejoin="round"/>
@@ -100,22 +101,25 @@
   for (const t of ['pointerup', 'pointercancel']) co.addEventListener(t, () => { if (!gl_) return; if (!gl_.fait && gl_.max < 6 && t === 'pointerup') { L.tire = 40; bascule(); } gl_ = null; reveille(); });
   co.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); L.tire = 40; bascule(); } });
 
-  if (!V) { $('#dit').textContent = ''; return; }
+  const pleins = [...document.querySelectorAll('.plein')];
+  const tt = $('header'); let ya = 0; function tete() { const y = scrollY; if (Math.abs(y - ya) > 6) { tt.classList.toggle('cache', y > ya && y > innerHeight * .6); ya = y; } let s = false; for (const x of pleins) { const r = x.getBoundingClientRect(); if (r.top < 40 && r.bottom > 40) s = true; } tt.classList.toggle('pose', s); }
+
+  if (!V) { html.classList.add('nuit'); addEventListener('scroll', tete, { passive: true }); tete(); return; }
 
   /* ---------- le chiffre peint au mur : la température, plus grasse quand elle monte ---------- */
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 416; const cx = cv.getContext('2d'); let ecrit = '';
   function chiffre(T, x, y, l) {
-    const t = nb(Math.max(20, Math.round(T))) + '°', w = Math.round(mix(120, 900, borne((T - 20) / 1080)) / 10) * 10, k = t + w; if (k !== ecrit) { ecrit = k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 1024, 416); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.font = `${w} 380px Anybody,Arial`; const m = cx.measureText(t).width; cx.save(); cx.translate(512, 350); const e = Math.min(1, 980 / m); cx.scale(e, 1); cx.fillText(t, 0, 0); cx.restore(); V.mot(cv, x, y, l, l * 416 / 1024); } else V.placeMot(x, y); }
+    const t = nb(Math.max(20, Math.round(T))) + '°', w = Math.round(mix(440, 900, borne((T - 20) / 1080)) / 10) * 10, vu = Math.round(255 * dou((T - 24) / 130)), k = t + w; if (k !== ecrit) { ecrit = k; cx.fillStyle = '#000'; cx.fillRect(0, 0, 1024, 416); cx.fillStyle = `rgb(${vu},${vu},${vu})`; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; cx.font = `${w} 380px Anybody,Arial`; const m = cx.measureText(t).width; cx.save(); cx.translate(512, 350); const e = Math.min(1, 980 / m); cx.scale(e, 1); cx.fillText(t, 0, 0); cx.restore(); V.mot(cv, x, y, l, l * 416 / 1024); } else V.placeMot(x, y); }
 
   /* ---------- cadrage et image ---------- */
   let W = 0, H = 0, tel = false, q_ = +Q.get('q') || .7, actif = null, eveil = 0, dernier = 0, net = false;
-  const vues = [...document.querySelectorAll('[data-vue]')], pleins = [...document.querySelectorAll('.plein')];
+  const vues = [...document.querySelectorAll('[data-vue]')];
   function taille() { const c = $('#verre'); W = c.clientWidth; H = c.clientHeight; tel = W / H < .8; appliqueTaille(q_); reveille(); }
   function appliqueTaille(q) { const d = Math.min(devicePixelRatio || 1, 2) * q; V.taille(W * d, H * d); }
   function cadre(v, p) {
     const K = V.E.cam, a = W / H; K.but = [0, 1.5, 0]; K.az = 0;
-    if (tel) { K.fov = 31; K.d = 9.6; K.el = .10; K.cx = 0; K.cy = -.052; if (v === 'atelier' && P.etape !== 'chaud') { const k = P.etape === 'froid' ? 1 : dou((P.k - .5) / .5); K.d = mix(9.6, 10.7 * Math.max(1, V.piece.h / 2.35), k); K.cy = mix(-.052, H < 760 ? -.10 : -.082, k); } } else { K.fov = a > 1.2 ? 23 : 27; K.d = 9.8; K.el = .09; K.cx = a > 1.2 ? -.031 * a : -.03; K.cy = -.012; }
-    if (v === 'four') { K.el = mix(.10, .30, dou(p)); K.d = tel ? 9.2 : 9.2; K.but = [0, mix(1.35, .75, dou(p)), 0]; K.cx = 0; K.cy = tel ? .02 : 0; }
+    if (tel) { K.fov = 31; K.d = 9.6; K.el = .10; K.cx = 0; K.cy = -.052; if (v === 'atelier' && P.etape !== 'chaud') { const k = P.etape === 'froid' ? 1 : dou((P.k - .5) / .5); K.d = mix(9.6, 11.1 * Math.max(1, V.piece.h / 2.3), k); K.cy = mix(-.052, H < 760 ? -.10 : -.082, k); } } else { K.fov = a > 1.2 ? 23 : 27; K.d = 9.8; K.el = .09; K.cx = a > 1.2 ? -.031 * a : -.03; K.cy = -.012; }
+    if (v === 'four') { K.el = mix(.10, .30, dou(p)); K.d = tel ? mix(9.8 * Math.max(1, V.piece.h / 2.35), 10.4, dou(p)) : 9.2; K.but = [0, mix(1.35, .75, dou(p)), 0]; K.cx = 0; K.cy = tel ? -.075 : 0; }
     if (v === 'soir') { K.but = [0, tel ? 1.7 : 1.75, 0]; K.cx = tel ? 0 : -.05 * a; K.cy = tel ? -.05 : 0; K.el = .06; K.d = tel ? 9.9 : 9.6; } }
   function monde(x, y) { const K = V.E.cam, f = Math.tan(K.fov * Math.PI / 360), px = (x / W * 2 - 1) * W / H * f + K.cx, py = (1 - y / H * 2) * f + K.cy, s = Math.sin(K.el), c = Math.cos(K.el), dy = py * c - s, dz = -py * s - c, oy = K.but[1] + s * K.d, oz = c * K.d, t = -oz / dz; return [px * t, oy + dy * t]; }
   function surVerre(x, y) { const w = monde(x, y), q = piece(); return Math.abs(w[0]) < q.rx + .25 && w[1] > V.E.y - .25 && w[1] < V.E.y + q.h + .2; }
@@ -146,8 +150,9 @@
       if (P.souffle > .02 && P.air < plaf) { P.air = Math.min(plaf, P.air + (9 + P.air * .5) * P.souffle * dt); P.onde = Math.min(1.5, P.onde + dt * .5); V.change(); }
       P.T = Math.max(985, P.T - dt * (3 + (P.souffle > .1 ? 16 : 0))); if (P.cible && P.m < .999) { P.vm += ((1 - P.m) * 60 - P.vm * 13) * dt; P.m = borne(P.m + P.vm * dt, 0, 1.02); V.change(); if (Math.abs(1 - P.m) < .002 && Math.abs(P.vm) < .02) P.m = 1; }
       if (!P.cible && P.m) { P.m = 0; V.change(); }
+      if (P.tasse) { P.air += (plaf - P.air) * Math.min(1, dt * 6); if (P.air - plaf < .4) { P.air = plaf; P.tasse = false; } P.onde = Math.max(P.onde, 1.3); V.change(); }
       if (a0 !== P.air) { mesures(); etapes(); if (t - dernierDit > 700 && P.appuie && P.m < .5) { dernierDit = t; dit(P.air < 16 ? 'Doucement, il est encore lourd.' : P.air < 70 ? 'Voilà, il prend l’air. Gardez le rythme.' : P.air < 160 ? 'Il s’amincit. Vous voyez clair au milieu ?' : P.air < plaf - 1 ? 'Encore un peu, pas beaucoup.' : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); } }
-      if (P.air >= plaf && P.appuie) { appuyer(false); dit(P.m > .5 ? 'Stop ! Plus fin, il éclate.' : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); }
+      if (P.air >= plaf && P.appuie) { appuyer(false); dit(P.m > .5 ? (P.forme === 'gobelet' ? 'Stop ! Au-delà, c’est un saladier.' : 'Stop ! Plus gros, il ne tient plus au bout de la canne.') : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); }
       bs.style.setProperty('--s', P.souffle.toFixed(3)); P.onde += (1 - P.onde) * Math.min(1, dt * 1.4); if (!lent) P.tour += dt * (.55 + P.souffle * .5); P.haut += (1 - P.haut) * Math.min(1, dt * 5);
       Object.assign(E, { nuit: 1, four: 1, collee: true, y: mix(1.0, .62, borne(P.m)) * P.haut + (1 - P.haut) * 3, onde: P.onde, soleil: [P.az, -.62, -.36] }); E.T = [P.T, 42, 34]; if (g && g.tire) V.change();
     } else if (P.etape === 'pose') {
@@ -157,15 +162,16 @@
     } else { Object.assign(E, { nuit: 0, four: 0, collee: false, canne: 30, y: 0, onde: .45, soleil: [P.az, -.62, -.36] }); E.T = [20, 0, 0]; }
     E.air = P.air; E.m = P.m; E.tour = P.tour; }
 
+  const paliers = [...document.querySelectorAll('.palier')]; let palier = -1;
   function four(p) {   // le défilement est le thermostat
     const B = [[0, 20], [.10, 20], [.38, 480], [.66, 750], [.96, 1100], [1, 1100]]; let i = 1; while (i < 5 && p > B[i][0]) i++; const T = mix(B[i - 1][1], B[i][1], borne((p - B[i - 1][0]) / (B[i][0] - B[i - 1][0]))), a = P.air > 16 ? P.air : 200;
+    const n = T < 250 ? 0 : T < 620 ? 1 : T < 930 ? 2 : 3; if (n !== palier) { palier = n; paliers.forEach((x, i) => x.classList.toggle('vu', i === n)); }
     const f = borne((T - 640) / 430); Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, teinte: OXYDES[P.ox].t, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 430), four: 0, collee: false, canne: 30, y: 0, onde: .45 + f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 30 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } }
 
   function soir(dt) { L.on += (L.but - L.on) * Math.min(1, dt * 11); if (Math.abs(L.but - L.on) < .004) L.on = L.but; if (!gl_) { const x = L.tire; L.vt = (L.vt || 0) + (-x * 260 - (L.vt || 0) * 13) * dt; L.tire += L.vt * dt; if (Math.abs(L.tire) < .2 && Math.abs(L.vt) < 2) L.tire = L.vt = 0; } L.v = L.tire; cordon();
     Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, teinte: OXYDES[P.ox].t, masse: 760, fond: 0, nuit: 1, four: 0, collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; }
   const vide = new Float32Array(N + 1);
 
-  const tt = $('header'); let ya = 0; function tete() { const y = scrollY; if (Math.abs(y - ya) > 6) { tt.classList.toggle('cache', y > ya && y > innerHeight * .6); ya = y; } let s = false; for (const x of pleins) { const r = x.getBoundingClientRect(); if (r.top < 40 && r.bottom > 40) s = true; } tt.classList.toggle('pose', s); }
 
   /* ---------- de vrais bruits, seulement quand on fait un geste ---------- */
   function Sons() { let c = null; const B = {}, PERIODE = 1.05; let sf = null, gs = null; const pret = () => { if (c) { if (c.state === 'suspended') c.resume(); return true; } try { c = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; } for (const n of ['souffle', 'pose', 'clic']) fetch(`son/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => c.decodeAudioData(b)).then(b => { B[n] = b; if (n === 'souffle' && P.appuie) S.souffle(true); }).catch(() => {}); return true; };

@@ -35,7 +35,7 @@ def page(s, t):
     if y + h < H: I[y + h:] = P[-1:]
     while len(FCACHE) > 24: FCACHE.pop(next(iter(FCACHE)))
     if s == 'lagrive':   # le plafond de néons continue derrière la barre, dans l'ombre ; la voiture s'approche tout doucement
-        I[:y] = P[:y][::-1] * np.linspace(.10, .55, y, dtype=np.float32)[:, None, None]
+        I[:y] = cv2.copyMakeBorder(P[:52], y, 0, 0, 0, cv2.BORDER_REFLECT)[:y] * np.linspace(.10, .55, y, dtype=np.float32)[:, None, None]
         if zb: I = cv2.warpAffine(I, np.float32([[1 + zb, 0, -540 * zb], [0, 1 + zb, -1010 * zb]]), (L, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     FCACHE[k] = I; return I
 
@@ -57,8 +57,11 @@ def fin(t):
     if isinstance(S, int): S = np.zeros((2112, 1188, 3), np.float32)
     z = 1.0 + .045 * dou((t - TR[6][0]) / 5.0); w = S.shape[1]; e = L / w * .955 * z; I = cv2.warpAffine(S, np.float32([[e, 0, 514 - e * w / 2], [0, e, 1130 - e * S.shape[0] * .605]]), (L, H), flags=cv2.INTER_AREA if e < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     p = cv2.resize(I, (L // 4, H // 4), interpolation=cv2.INTER_AREA); b = np.minimum(np.maximum(p - .7, 0), 6); b = cv2.GaussianBlur(b, (0, 0), 4) * .10 + cv2.GaussianBlur(b, (0, 0), 20) * .13 + cv2.GaussianBlur(b, (0, 0), 60) * .07; I = I + cv2.resize(b, (L, H))
+    nuit = 1 - min(1., neon(t - T['prix'])); I = I * (1 - nuit * NOIR)
     I = (courbe(I * VIG) * 255).astype(np.uint8); FIN.clear() if len(FIN) > 3 else None; FIN[k] = I; return I
 VIG = (1 - .30 * np.clip(np.hypot((XX - L / 2) / 900, (YY - 1000) / 1250), 0, 1.4) ** 2.4)[..., None]
+
+NOIR = np.clip((YY - 800) / 190, 0, 1).astype(np.float32)[..., None] * .985   # avant le prix, tout ce qui est sous le plafond reste dans le noir
 
 # ---------- les passages ----------
 # A : centre du rond de départ (écran), r0 : son rayon, F : l'endroit de la page suivante où l'on arrive
@@ -219,7 +222,7 @@ def petit(s, taille, p='bri600'):
     k = (s, taille, p)
     if k not in PT: f = pol(p, taille); w = int(f.getlength(s)) + 12; J = Image.new('L', (w, int(taille * 1.7)), 0); ImageDraw.Draw(J).text((4, taille * 1.2), s, font=f, fill=255, anchor='ls'); PT[k] = np.asarray(J, np.float32) / 255
     return PT[k]
-YE = [(500, 1090, 1090), (506, 1392, 1392), (506, 1535, 1428), (506, 1500, 1500), (410, 1105, 1105), (506, 1238, 1400)]
+YE = [(500, 1090, 1090), (506, 862, 862), (506, 1535, 1428), (506, 1500, 1500), (410, 1105, 1105), (506, 1238, 1400)]
 ETQ = [('Salle de bains ?', 'Ça se pose.', (52, 92, 214), (255, 255, 255)), ('Électricien ?', 'Ça s’allume.', (255, 200, 44), (24, 20, 10)), ('Chocolatier ?', 'Ça fond.', (122, 58, 22), (255, 240, 222)), ('Horloger ?', 'Ça tourne.', (232, 158, 122), (30, 18, 14)), ('Boxe ?', 'Ça cogne.', (226, 40, 34), (255, 255, 255)), ('Carrossier ?', 'Et ça brille.', (244, 246, 250), (10, 12, 16))]
 def label(I, s, t0, t1, t, cx, cy, taille, fo, en, bord=44):
     if not t0 <= t < t1 + .12: return
@@ -250,7 +253,7 @@ def titre(I, t):   # « C'est pas la mer. » écrit dans le ciel, puis le site s
         g = petit(l, 178 if x < 0 else 158, 'bri800'); G = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR); xx = 540 - G.shape[1] / 2; yy = y + j * 176 - (G.shape[0] - g.shape[0]) / 2; o = cv2.GaussianBlur(cv2.copyMakeBorder(G, 40, 40, 40, 40, cv2.BORDER_CONSTANT), (0, 0), 14); encre(I, o, xx - 40, yy - 32, (0, 12, 34), .55 * al); encre(I, G, xx, yy, (255, 255, 255), al)
     return I
 def doigt(I, t):   # le rond du toucher
-    for tt, x, y in [(T['carreaux'][0], 190, 1510), (T['carreaux'][1], 700, 1510)] + [(d, 146 + 157 * i, 1100) for i, d in enumerate(T['disj'])] + [(T['plonge'], 540, 1752), (T['allume'], 540, 1500)]:
+    for tt, x, y in [(T['carreaux'][0], 150, 1822), (T['carreaux'][1], 683, 1822)] + [(d, 146 + 157 * i, 1100) for i, d in enumerate(T['disj'])] + [(T['plonge'], 540, 1752), (T['allume'], 540, 1500)]:
         u = (t - tt + .07) / .30
         if 0 < u < 1: r = 46 * (.75 + .45 * sort(u)); q = cadre_rond(2 * r, 2 * r, r, x - r, y - r); (y0, y1, x0, x1), m = q; m = m[..., None] * .55 * (1 - ent(u)); Z = I[y0:y1, x0:x1]; Z[:] = Z * (1 - m) + 255 * m
     return I

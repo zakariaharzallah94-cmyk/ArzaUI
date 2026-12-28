@@ -1,7 +1,7 @@
 // node catalogue.cjs [noms…] : les six pièces, calculées par le moteur du site → img/<nom>.webp
 const { chromium } = require('playwright'), fs = require('fs'), { execFileSync } = require('child_process'); const R = '/home/user/ArzaUI/portfolio-sites/verre/', N = +(process.env.N || 1200), S = process.env.S || '/home/user/pub3d/verre/e/cat-';
 const P = { // forme, teinte (indice), air, soleil, cadrage : fov, hauteur visée, décalage
-  vase: ['vase', 1, 235, [-.75, -.55, -.42], 18, 1.12, -.35, .13], carafe: ['carafe', 0, 118, [.62, -.62, -.30], 17, 1.05, .25, .12], gobelet: ['gobelet', 4, 30, [-.70, -.62, -.05], 9.5, .44, -.18, .26],
+  vase: ['vase', 1, 235, [-.75, -.55, -.42], 22.4, 1.10, -.30, .13], carafe: ['carafe', 0, 118, [.62, -.62, -.30], 17, 1.05, .25, .12], gobelet: ['gobelet', 4, 30, [-.70, -.62, -.05], 9.5, .44, -.18, .26],
   coupe: ['coupe', 5, 150, [.66, -.70, .10], 18.5, .42, .16, .34], globe: ['globe', 2, 180, [-.60, -.55, -.30], 15.5, .80, -.30, .16], petit: ['vase', 3, 42, [.80, -.62, -.28], 13.2, .74, .22, .15] };
 (async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: N, height: N } }); p.on('pageerror', e => console.log('ERR', e.message));
   await p.goto('http://127.0.0.1:8123/portfolio-sites/verre/verre.js'); await p.setContent('<body style="margin:0;background:#000"><canvas id=c style="display:block;width:100vw;height:100vh"></canvas>'); await p.addScriptTag({ content: fs.readFileSync(R + 'verre.js', 'utf8') });
