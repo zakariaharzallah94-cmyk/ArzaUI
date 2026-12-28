@@ -1,6 +1,6 @@
 // La mer du site « Renfort », pilotée image par image par sa propre fonction de dessin. node film-mer.cjs <début> <fin> [pas] [dossier] → …/renfort/####.jpg
 const { chromium } = require('playwright'), fs = require('fs'); const [, , d0, f0, pas = '1', D = '/home/user/pub3d/mer/seq/renfort'] = process.argv; fs.mkdirSync(D, { recursive: true });
-const K = [[0, .002], [22, .012], [38, .045], [51, .18], [68, .38], [90, .54], [124, .632]];   // image, profondeur de la plongée
+const K = [[0, .03], [20, .055], [38, .105], [51, .18], [68, .36], [92, .50], [126, .575], [162, .64]];   // image, profondeur de la plongée
 const p_ = f => { let i = 1; while (i < K.length - 1 && f > K[i][0]) i++; const n = K.length, x = K.map(k => k[0]), y = K.map(k => k[1]), s = j => { if (j <= 0 || j >= n - 1) return j <= 0 ? .0002 : (y[n - 1] - y[n - 2]) / (x[n - 1] - x[n - 2]); const a = (y[j] - y[j - 1]) / (x[j] - x[j - 1]), b = (y[j + 1] - y[j]) / (x[j + 1] - x[j]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
   const h = x[i] - x[i - 1], t = Math.max(0, Math.min(1, (f - x[i - 1]) / h)), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * y[i - 1] + (t3 - 2 * t2 + t) * h * s(i - 1) + (-2 * t3 + 3 * t2) * y[i] + (t3 - t2) * h * s(i); };
 (async () => {
@@ -8,7 +8,7 @@ const p_ = f => { let i = 1; while (i < K.length - 1 && f > K[i][0]) i++; const 
   await p.addInitScript(() => { window.__capture = true; let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; });
   await p.route(/tourbillon\.js/, async r => { const q = await r.fetch(); await r.fulfill({ response: q, body: (await q.text()).replace('Math.min(devicePixelRatio || 1, 2, Math.sqrt((mobile ? 1.8e6', 'Math.min(devicePixelRatio || 1, 3, Math.sqrt((mobile ? 2.2e6') }); });
   await p.goto('http://127.0.0.1:8123/portfolio-sites/agence/index.html'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(3500);
-  await p.addStyleTag({ content: '.accroche>*:not(.choix),.mots{opacity:0!important}html{scroll-behavior:auto!important}.tete{transform:translateY(calc(var(--u,0)*0px - (1 - var(--u,0))*60px))!important;opacity:var(--u,0)!important}.choix{translate:0 calc(-88px + (1 - var(--v,0))*260px);opacity:var(--w,1)!important}' });
+  await p.addStyleTag({ content: '.accroche>*,.mots,.tete{opacity:0!important}html{scroll-behavior:auto!important}' });
   console.log(await p.evaluate(() => { const T = Tourbillon; T.L = 1.1; T.trace = 1; T.pret = true; document.documentElement.classList.remove('attente'); document.documentElement.classList.add('mer-prete'); document.querySelector('.tete [data-nom]').textContent = 'Une agence'; document.querySelector('.tete .b2').textContent = 'Menu'; return JSON.stringify([!!T.dessine, T.plan, T.qui, [...document.querySelector('.accroche').children].map(e => e.className || e.tagName)]); }));
   for (let i = 40; i > 0; i--) await p.evaluate(([q, t]) => new Promise(r => requestAnimationFrame(() => { const T = Tourbillon; T.p = q; T.cible.p = q; T.dessine(t); if (T.apres) T.apres(q); r(); })), [p_(Math.max(0, +d0 - i / 4)), 6 + (+d0 - i) / 60]);   // reprise en route : on laisse l'eau s'installer
   const t0 = Date.now(); let n = 0;

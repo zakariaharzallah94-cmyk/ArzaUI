@@ -159,3 +159,13 @@ Aucun film ici : une image 3D fixe (ou un vrai objet 3D) que le visiteur transfo
 - **Défauts trouvés par le relecteur, à vérifier d'office** : en-tête transparent illisible quand on remonte (lui donner un fond dès qu'on quitte le haut) ; total qui ne tombe pas juste avec les lignes affichées ; mot rogné sur 390 px ;
   réglage oui/non = deux boutons, jamais un curseur ; libellé différent pour la même chose à deux endroits ; bande noire = élément opaque pleine largeur sur un canevas collé (fond `…fe`).
 - Vu dans les vidéos et études de cas regardées cette nuit : une idée visuelle par site et tout le reste au service de cette idée ; mouvement dans le canevas, texte en HTML ; une seule valeur 0→1 pour tout le jour/nuit ; qualité réglée par paliers et densité de pixels plafonnée.
+
+## Sixième modèle : la matière calculée en direct (28/12, « un site très impressionnant ») — `portfolio-sites/verre/` (verrerie inventée « Onze Cents »)
+- **Une seule action, tout le site en dépend** : le visiteur souffle son verre (maintenir), le déforme au doigt, choisit forme, torsade et oxyde, le laisse refroidir ; la pièce, sa couleur et ses cotes suivent dans toute la page (accent, plan coté, lampe du soir, formulaire).
+- `verre.js` : WebGL2 sans bibliothèque. Profil de révolution (volume conservé, paroi qui s'amincit) → deux champs de distance dans une texture 88×208 → rayons réfractés dans l'épaisseur ; **vraie lumière traversante** : grille de rayons partie du soleil
+  ou de l'ampoule, posée sur table et mur, intensité = rapport des surfaces, trois indices pour l'arc-en-ciel. Côtes torsadées = normale extérieure ondulée (`E.cotes` .085 au soleil, .12 pour la lampe) : c'est ce qui dessine les rayons au mur.
+- Le chiffre peint au mur est la vraie température, plus gras quand il fait chaud, vu à travers le verre : information et décor à la fois. Une section où le défilement est le thermostat, une autre avec un cordon à tirer.
+- Fluidité : tout en RGBA16F (lissage permis partout), finesse adaptée à la cadence, image nette recalculée quand plus rien ne bouge, aucun calcul si rien ne change, première image fixe pendant la compilation (`img/attente.webp`, aussi sans WebGL).
+- Catalogue calculé par le même moteur (`tools/catalogue.cjs`), donc mêmes verres que ceux du visiteur, 35 à 60 Ko l'image.
+- **Tester avec de vrais gestes** (`tools/geste.cjs`) : il a trouvé un bouton qui n'apparaissait jamais ; et une liste choisie par son texte échoue à cause des espaces insécables, la choisir par son rang. Texte pendant un passage nuit → jour : le masquer au milieu, sinon gris sur gris.
+- Sons : souffle = ballon qu'on gonfle (BigSoundBank CC0) mis en boucle, verre posé, interrupteur ; un seul bruit par geste.
