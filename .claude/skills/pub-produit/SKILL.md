@@ -164,6 +164,9 @@ Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-ma
 - Images 3D en EXR « DWAA » (dix fois plus légères) : ffmpeg les lit **toutes noires**, passer par le module Python `OpenEXR`.
 - Lettrages de camion, aimant : posés au montage dans la perspective de la tôle (`poser`), donc modifiables sans recalculer la 3D.
 - **Écouter le mot clé du hook à part** : « pas » durait 0,08 s, et une syllabe parasite mangeait le début. Transcrire chaque morceau seul, puis assembler deux prises avec un vrai temps avant le mot qui claque.
+- **Un mot qui s'entend seul mais pas dans le mixage** (« pas » lu « Ah ») : regarder l'énergie par tranches de 5 ms ; le « p » n'avait pas d'attaque. On greffe celle d'une autre prise de la même voix (28 ms), et aucun bruitage sur la consonne : le clic .13 s avant.
+- **Un événement toutes les secondes dès le début** : plan large → on fonce sur le camion (« Elle ») → on plonge sur la casserole, grosse goutte juste avant « pas ». Un seul rendu refait en double définition (`gros/`) suffit pour ces deux gros plans.
+- Changer un temps sans refaire les mains : décaler par trentièmes de seconde entiers, puis recopier les images sous leurs nouveaux numéros.
 - Avancée de caméra par la profondeur : profondeur très floutée et petite avance, sinon l'objet proche se dédouble. Gouttes sur une vitre : elles prennent la couleur de ce qui est derrière (rouge = sang), corriger au montage.
 
 ## Version « coulisses » (27/12) — `pub-marteau/coulisses.py`
