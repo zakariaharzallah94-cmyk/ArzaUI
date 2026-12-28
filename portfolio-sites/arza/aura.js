@@ -56,7 +56,7 @@ void main(){
     vec3 s=scene(r,0.)*.5+scene(r+vec2(uU*.006,-uU*.02)*(1.+6.*prof),0.)*.25+scene(r+vec2(-uU*.008,uU*-.05)*(1.+6.*prof),0.)*.25;
     float fr=mix(.98,.16,smoothstep(0.,.62,prof));c=s*fr+vec3(.0065,.0008,.0014)*(1.-prof*.6)*smoothstep(0.,uU*.16,y);
     c+=teinte(texture2D(uC,vec2(r.x/uE.x,1.-(uH-uU*.06)/uE.y)).r)*pow(max(n.y+.18,0.),2.)*(.5-.42*prof);
-    c*=1.-.75*exp(-y/(uU*.012))*step(uA.x,p.x)*step(p.x,uA.x+uA.z)*.6;
+    c*=1.-.75*exp(-y/(uU*.012))*smoothstep(uA.x-.03*uU,uA.x+.04*uU,p.x)*(1.-smoothstep(uA.x+uA.z-.04*uU,uA.x+uA.z+.03*uU,p.x))*.6;
     /* au loin, l'eau et l'air se fondent : pas de trait d'un bord à l'autre */
     float cote=smoothstep(.0,.55,max(uA.x-p.x,p.x-uA.x-uA.z)/uU+.04);c=mix(c,scene(p,1.),cote*(1.-smoothstep(0.,uU*.13,y)));if(uW<1.)c=mix(scene(p,1.),c,uW);}
   /* braises */
