@@ -30,15 +30,15 @@ const lire=(b,id)=>{if(calme||!b)return;const v=b.querySelector('video');if(!v)r
 const E=$('#ecran'),bande=$('#bande');let a=-1,touche=0,vusites=false;
 $('#metiers').innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}">${m.m}</button>`).join('');
 bande.innerHTML=M.map((m,i)=>`<button type="button" class="carte" data-i="${i}" aria-label="Entrer dans le site ${m.n}, ${m.l}">${film(m).replace('<img','<img loading="lazy"')}<div><b style="font:${m.f};line-height:1.05">${m.n}</b><small>${m.l}</small><em>Entrer</em></div></button>`).join('')+'<button type="button" class="carte votre" data-appel><b>Et le vôtre ?</b><em>Prendre rendez-vous</em></button>';
-const cartes=$$('.carte'),rac=$('#raccourcis');rac.innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}">${m.m}</button>`).join('');
-const puces=[...rac.children],puce=i=>puces.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);if(k===i)rac.scrollTo({left:b.offsetLeft-(rac.clientWidth-b.offsetWidth)/2,behavior:calme?'auto':'smooth'})});
+const cartes=$$('.carte'),rac=$('#raccourcis');rac.innerHTML='<i></i>'+M.map((m,i)=>`<button type="button" data-i="${i}">${m.m}</button>`).join('');
+const puces=[...rac.querySelectorAll('button')],lame=i=>{const b=puces[i];if(!b){rac.style.setProperty('--w','0px');rac.scrollTo({left:1e4,behavior:calme?'auto':'smooth'});return}rac.style.setProperty('--x',b.offsetLeft+'px');rac.style.setProperty('--w',b.offsetWidth+'px')},puce=i=>{lame(i);puces.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);if(k===i)rac.scrollTo({left:b.offsetLeft-(rac.clientWidth-b.offsetWidth)/2,behavior:calme?'auto':'smooth'})})};
 /* changement de site : une coupe en biais, l'aura fait un appel d'air */
 const biais=(e,s)=>{if(calme)return;const p=s>0?['polygon(100% 0,130% 0,130% 100%,112% 100%)','polygon(-14% 0,130% 0,130% 100%,-2% 100%)']:['polygon(-30% 0,-12% 0,0 100%,-30% 100%)','polygon(-30% 0,102% 0,114% 100%,-30% 100%)'];e.animate({clipPath:p},{duration:380,easing:'cubic-bezier(.5,0,.1,1)'})};
 function va(i){if(i===a)return;const s=i>a?1:-1,av=a,m=M[i];a=i;souffle=Math.max(souffle,.55);
- puce(i);if(etroit()){cartes.forEach((c,k)=>k===i&&vusites&&m?lire(c,m.id):taire(c));return}if(!m)return;
+ puce(i);cartes.forEach((c,k)=>c.classList.toggle('ici',k===i));if(etroit()){cartes.forEach((c,k)=>k===i&&vusites&&m?lire(c,m.id):taire(c));return}if(!m)return;
  const d=document.createElement('div');d.innerHTML=film(m);E.append(d);if(av>=0)biais(d,s);while(E.children.length>2)E.firstChild.remove();if(E.children.length>1)taire(E.children[0]);if(vusites)lire(d,m.id);
  $$('#metiers button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});const n=$('#nom');n.textContent=m.n;n.style.font=po(m,innerWidth<1100?36:52);n.style.lineHeight=1.05;$('#lieu').textContent=m.l;E.setAttribute('aria-label',`Entrer dans le site ${m.n}`)}
-let souffle=0;va(0);for(const m of M)document.fonts.load(po(m,20),m.n);
+let souffle=0;va(0);document.fonts.load('900 27px Serree','É').then(()=>lame(a));addEventListener('resize',()=>lame(a));for(const m of M)document.fonts.load(po(m,20),m.n);
 $$('#metiers button').forEach(b=>{const i=+b.dataset.i;b.onpointerenter=e=>{if(e.pointerType==='mouse'){touche=1;va(i)}};b.onfocus=()=>{touche=1;va(i)};b.onclick=()=>{touche=1;va(i);entre(M[i].id)}});
 $('#entrer').onclick=E.onclick=()=>entre(M[a].id);cartes.forEach(c=>c.dataset.i&&(c.onclick=()=>entre(M[+c.dataset.i].id)));
 let tk,saut=null;const ecart=()=>cartes[1].offsetLeft-cartes[0].offsetLeft;bande.addEventListener('scroll',()=>{cancelAnimationFrame(tk);tk=requestAnimationFrame(()=>{const k=Math.max(0,Math.min(cartes.length-1,Math.round(bande.scrollLeft/ecart())));if(saut!==null){if(k!==saut)return;saut=null}va(k)})},{passive:true});bande.addEventListener('pointerdown',()=>saut=null,{passive:true});

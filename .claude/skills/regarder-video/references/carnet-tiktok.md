@@ -1,4 +1,4 @@
-# Carnet des TikTok envoyés par l'utilisateur (67 liens, 24 au 28/12)
+# Carnet des TikTok envoyés par l'utilisateur (68 liens, 24 au 28/12)
 But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = fin du lien `vm.tiktok.com/`.
 
 ## Sites
@@ -16,7 +16,7 @@ But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = f
 - `ZGdVhVASa` (71 200 vues), `ZGdVhPbL6` (53 400 vues), `ZGdVh8K97` : le même créateur, pièce très sombre, une lumière, 60 images par seconde, un objet 3D. C'est la qualité d'image voulue.
 - `ZGdVhPWvb` (184 200 vues) un écran filmé dans le noir, une phrase forte. À refaire avec notre galerie de sites.
 - `ZGdVrdfN8`, `ZGdVrTp3H` les vrais bruitages changent tout. `ZGdVrpYE6` un petit détail après la transition.
-- `ZGdVACpHv` tester une idée de hook sur des vidéos simples avant la grosse production. `ZGdVrwBS6`, `ZGdVh4f5D` chercher les vidéos au-dessus de la moyenne d'un compte (notre outil gratuit).
+- `ZGdVACpHv` tester une idée de hook sur des vidéos simples avant la grosse production. `ZGdVrwBS6`, `ZGdVh4f5D`, `ZGdVDYG19` (melvynx.dev, « /outliers » pour Instagram) chercher les vidéos au-dessus de la moyenne d'un compte (notre outil gratuit).
 - `ZGdVAbRaE`, `ZGdVSbumH` : bonnes ouvertures (un chiffre précis, « X est officiellement mort »), à ne reprendre qu'avec des chiffres vrais.
 - `ZGdVS4sHt`, `ZGdVSqBEW` copier un style de montage, animer une explication : partir d'une vidéo de référence avec `regarder-video`.
 - `ZGdVBfXq5` fausse cliente générée par IA (payant) : seulement s'il dit « go IA », prix annoncé avant.

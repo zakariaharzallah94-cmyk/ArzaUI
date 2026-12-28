@@ -87,3 +87,8 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - **Galeries qui s'ouvrent aux outils automatiques**, comme Dribbble : recent.design, minimal.gallery, onepagelove.com, curated.design, cssdesignawards.com, thefwa.com. Fermées : Dribbble, Awwwards, Land-book, Siteinspire, Lapa Ninja.
 - **Vitesse** : réponse à un geste en 300 ms, jamais plus de 400 ; une seule chose bouge à la fois.
 - **Manque le plus à ARZA** : une photo et un prénom. Ne rien inventer, le proposer à l'utilisateur.
+
+## Boutons (28/12, capture entourée : « j'aime pas ça, change le type de boutons et rajoute des animations très simplistes »)
+- **Refusé** : la rangée de petits cadres fins et gris (étiquettes à contour) pour choisir un métier, un filtre ou un jour. À remplacer par les mots écrits en grand, sans cadre, et **un seul** repère plein qui glisse sous le choix (0,34 s).
+- Une seule petite animation pour tous les boutons d'un site : ici une lame claire en biais qui remplit le bouton de gauche à droite (0,3 s, dégradé à 105° dont on déplace la position) et un léger enfoncement (0,96). Sur téléphone, il n'y a pas de survol : la jouer au toucher, et sur la carte qui arrive au centre.
+- Modèle : `portfolio-sites/arza/style.css` (`.bt`, `.raccourcis i`, `.carte.ici em`).
