@@ -31,5 +31,7 @@ json.dump(M, open(ICI + 'voix.json', 'w'), indent=0); print(M)
 if 'pose' in sys.argv:
     T = json.load(open(ICI + 'temps.json')); p = np.zeros(int(T['fin'] * SR) + SR)
     for n, L in Y.items():
-        for i, (a, y) in enumerate(L): j = max(0, int((T['voix'][n] + a if n in T['voix'] else T['voix'][f'{n}{i}'] - (AV / SR if i else 0)) * SR)); p[j:j + len(y)] += y * (1.12 if n == '-' else 1)
+        for i, (a, y) in enumerate(L):
+            if n not in T['voix'] and f'{n}{i}' not in T['voix']: continue
+            j = max(0, int((T['voix'][n] + a if n in T['voix'] else T['voix'][f'{n}{i}'] - (AV / SR if i else 0)) * SR)); p[j:j + len(y)] += y * (1.12 if n == '-' else 1)
     os.makedirs(ICI + 'public', exist_ok=True); sf.write(ICI + 'public/voix.wav', p[:int(T['fin'] * SR)], SR); print('voix.wav', T['fin'])

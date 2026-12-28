@@ -10,28 +10,27 @@ def ress(x, f=1.5, a=8.): return 0. if x <= 0 else 1 - np.exp(-a * x) * np.cos(f
 YY, XX = np.mgrid[0:H, 0:L].astype(np.float32)
 
 # ---------- les pages ----------
-SITES = ['renfort', 'bains', 'elec', 'choco', 'tierce', 'boxe', 'lagrive', 'fin']; FCACHE = {}
+SITES = ['renfort', 'bains', 'elec', 'choco', 'tierce', 'boxe', 'lagrive', 'fin']; FCACHE = {}; DOS = {'renfort': 'renfort2'}
 def jpg(s, f):
     k = (s, f)
     if k not in FCACHE:
         while len(FCACHE) > 24: FCACHE.pop(next(iter(FCACHE)))
-        FCACHE[k] = cv2.imread(f'{R}seq/{s}/{f:04d}.jpg')
+        FCACHE[k] = cv2.imread(f'{R}seq/{'renfort3' if s == 'renfort' and f < 16 else DOS.get(s, s)}/{f:04d}.jpg')
     return FCACHE[k]
 def image_n(s, t):   # l'image filmée à montrer au temps t
     a = TR[SITES.index(s) - 1][0] if s != 'renfort' else 0; f = 60 * (t - a)
-    if s == 'renfort': return int(born(f, 0, 179))
+    if s == 'renfort': return int(born(f, 0, 121))
     if s == 'bains': return int(born(f, 0, 161))
     if s == 'elec': return int(born(f, 0, 167))
     if s == 'choco': return int(born(6 * born((t - a) / (T['plonge'] - a)) + max(0, t - T['plonge']) * 134, 0, 249))
     if s == 'tierce': return int(born(f, 0, 129))
     if s == 'boxe': return int(born(f, 0, 141))
-    return int(born(6 + (t - T['allume']) * 72 if t > T['allume'] else 6 - (T['allume'] - t) * 8, 0, 166))
-def slam(t): return BAR * ress(t - T['slam'], 2.1, 11)
+    return int(born(6 + (t - T['allume']) * 112 if t > T['allume'] else 6 - (T['allume'] - t) * 8, 0, 166))
 def page(s, t):
     if s == 'fin': return fin(t)
-    n = image_n(s, t); k = ('p', s, n, int(slam(t)) if s == 'renfort' else 0)
+    n = image_n(s, t); k = ('p', s, n)
     if k in FCACHE: return FCACHE[k]
-    P = jpg(s, n); I = np.empty((H, L, 3), np.uint8); y = int(round(slam(t))) if s == 'renfort' else BAR
+    P = jpg(s, n); I = np.empty((H, L, 3), np.uint8); y = BAR
     c = P[2:5, 6:60].mean((0, 1)); I[:max(0, y)] = c.astype(np.uint8); h = min(H - y, P.shape[0]); I[y:y + h] = P[:h]
     if y + h < H: I[y + h:] = P[-1:]
     while len(FCACHE) > 24: FCACHE.pop(next(iter(FCACHE)))
@@ -53,19 +52,19 @@ def fin(t):
     for n, p in g.items():
         if p > 0 and os.path.exists(f'{R}fin/{n}.exr'): S = S + exr(n) * np.float32(p)
     if isinstance(S, int): S = np.zeros((2112, 1188, 3), np.float32)
-    z = 1.0 + .045 * dou((t - 15.5) / 5.4); w = S.shape[1]; e = L / w * .955 * z; I = cv2.warpAffine(S, np.float32([[e, 0, 514 - e * w / 2], [0, e, 1130 - e * S.shape[0] * .605]]), (L, H), flags=cv2.INTER_AREA if e < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    z = 1.0 + .045 * dou((t - TR[6][0]) / 5.0); w = S.shape[1]; e = L / w * .955 * z; I = cv2.warpAffine(S, np.float32([[e, 0, 514 - e * w / 2], [0, e, 1130 - e * S.shape[0] * .605]]), (L, H), flags=cv2.INTER_AREA if e < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     p = cv2.resize(I, (L // 4, H // 4), interpolation=cv2.INTER_AREA); b = np.minimum(np.maximum(p - .7, 0), 6); b = cv2.GaussianBlur(b, (0, 0), 4) * .10 + cv2.GaussianBlur(b, (0, 0), 20) * .13 + cv2.GaussianBlur(b, (0, 0), 60) * .07; I = I + cv2.resize(b, (L, H))
     I = (courbe(I * VIG) * 255).astype(np.uint8); FIN.clear() if len(FIN) > 3 else None; FIN[k] = I; return I
 VIG = (1 - .30 * np.clip(np.hypot((XX - L / 2) / 900, (YY - 1000) / 1250), 0, 1.4) ** 2.4)[..., None]
 
 # ---------- les passages ----------
 # A : centre du rond de départ (écran), r0 : son rayon, F : l'endroit de la page suivante où l'on arrive
-PA = [dict(A=(540, 1196), r0=200, F=(540, 1010)), dict(A=(873, 668), r0=117, F=(540, 960)), dict(A=(180, 346), r0=23, F=(540, 880)), dict(A=(575, 1103), r0=46, F=(528, 1352)), dict(A=(471, 1160), r0=40, F=(620, 960)), dict(A=(905, 905), r0=1, F=(540, 1000)), dict(A=(540, 1010), r0=16, F=(540, 1060)), dict(A=(136, 0), r0=30, F=(540, 1060))]
+PA = [dict(A=(540, 1196), r0=200, F=(540, 1010)), dict(A=(873, 668), r0=117, F=(540, 960)), dict(A=(180, 346), r0=23, F=(540, 880)), dict(A=(575, 1103), r0=46, F=(528, 1352)), dict(A=(471, 1160), r0=40, F=(620, 960)), dict(A=(905, 905), r0=1, F=(540, 1000)), dict(A=(540, 1010), r0=16, F=(540, 1060)), dict(A=(136, 0), r0=30, F=(540, 1040))]
 def rayon_plein(F): return max(np.hypot(F[0] - x, F[1] - y) for x in (0, L) for y in (0, H)) + 30
 def allure(u): u = born(u); return u * u * u * (u * (6 * u - 15) + 10) * .55 + (1 - (1 - u) ** 2.2) * .45 * dou(u * 1.6) if u < 1 else 1.
 def etat(i, t):   # échelle dehors, rayon, centre, échelle dedans
     p = PA[i]; a, z = TR[i]; u = born((t - a) / (z - a)); e = allure(u); Rf = rayon_plein(p['F']) * 1.02; r = p['r0'] * (Rf / p['r0']) ** e; S = r / p['r0']; q = e ** 1.6
-    c = (p['A'][0] + (p['F'][0] - p['A'][0]) * q, p['A'][1] + (p['F'][1] - p['A'][1]) * q); R1 = 590.; s = (1 + (R1 / r) ** 4) ** -.25 / (1 + (R1 / Rf) ** 4) ** -.25; return u, e, S, r, c, s
+    c = (p['A'][0] + (p['F'][0] - p['A'][0]) * q, p['A'][1] + (p['F'][1] - p['A'][1]) * q); R1 = 590. if i != 7 else 235.; s = (1 + (R1 / r) ** 4) ** -.25 / (1 + (R1 / Rf) ** 4) ** -.25; return u, e, S, r, c, s
 def zoom(I, s, A, c, rot=0., flou=False):   # le point A de l'image va en c, à l'échelle s
     M = cv2.getRotationMatrix2D((float(A[0]), float(A[1])), rot, s); M[0, 2] += c[0] - A[0]; M[1, 2] += c[1] - A[1]
     if s < .55:
@@ -154,9 +153,11 @@ def pol(n, t): return ImageFont.truetype(POL + n + '.ttf', t)
 def pilon(I, c, taille):   # vignette ronde prise dans une image
     x, y, r = c; q = cv2.resize(I[y - r:y + r, x - r:x + r], (taille, taille), interpolation=cv2.INTER_AREA); return q
 def rond(q): h = q.shape[0]; yy, xx = np.mgrid[0:h, 0:h]; return np.clip(h / 2 - np.hypot(xx - h / 2 + .5, yy - h / 2 + .5) + .5, 0, 1).astype(np.float32)[..., None]
-NOMS = {'renfort': ('Renfort', 'agence'), 'bains': ('Cressane', 'salle de bains'), 'elec': ('Delombre', 'électricien'), 'choco': ('Vesprée', 'chocolatier'), 'tierce': ('Tierce', 'horloger'), 'boxe': ('Salle Bastide', 'boxe'), 'lagrive': ('Lagrive', 'carrossier'), 'fin': ('', '')}
+NOMS = {'renfort': ('ARZA Studio', 'on crée des sites'), 'bains': ('Cressane', 'salle de bains'), 'elec': ('Delombre', 'électricien'), 'choco': ('Vesprée', 'chocolatier'), 'tierce': ('Tierce', 'horloger'), 'boxe': ('Salle Bastide', 'boxe'), 'lagrive': ('Lagrive', 'carrossier'), 'fin': ('', '')}
 FAV = {'renfort': (40, (250, 960, 190)), 'bains': (150, (300, 420, 120)), 'elec': (160, (180, 112, 34)), 'choco': (245, (575, 868, 300)), 'tierce': (20, (528, 1080, 130)), 'boxe': (60, (930, 420, 90)), 'lagrive': (152, (540, 640, 300))}; TXC, FVC = {}, {}
+def LOGO(n): return cv2.resize(cv2.imread(ICI + '/../logo-profil/arza-studio-profil.png'), (n, n), interpolation=cv2.INTER_AREA).astype(np.float32)
 def favicon(s):
+    if s == 'renfort' and s not in FVC: FVC[s] = LOGO(60)
     if s not in FVC: f, c = FAV[s]; FVC[s] = pilon(jpg(s, f), c, 60).astype(np.float32)
     return FVC[s]
 def ligne(s):   # le texte de la barre pour un site : nom gras, métier gris
@@ -180,26 +181,26 @@ def encre(I, m, x, y, coul, a=1.):   # masque m posé en (x, y)
 def frappe(t):   # ce qui s'écrit à la fin : des métiers, vite
     x = t - T['tape'];
     if x < 0: return ''
-    for mot, a in (('fleuriste', 0.), ('plombier', .62), ('garage', 1.18)):
+    for mot, a in (('fleuriste', 0.), ('plombier', .60), ('garage', 1.14)):
         n = len(mot); y = x - a
         if y < 0: continue
         if a + n * .032 + .20 > x or mot == 'garage': return mot[:int(born(y / .032 + 1, 0, n))]
         if y < n * .032 + .20 + .14: return mot[:max(0, n - int((y - n * .032 - .20) / .14 * n) - 1)]
     return ''
 def posbarre(t):   # au repos en haut ; à la fin elle descend au milieu et grandit
-    k = ress(t - T['barre'], 1.05, 7.5) if t > T['barre'] else 0; b = -130 * (1 - ress(t - T['slam'], 2.1, 11)) if t < T['slam'] + 1 else 0; return 40 + 24 * k, 134 + b + 490 * k, 1000 - 48 * k, 88 + 40 * k, k
+    k = ress(t - T['barre'], 1.05, 7.5) if t > T['barre'] else 0; return 40 + 24 * k, 134 + 490 * k, 1000 - 48 * k, 88 + 40 * k, k
 def barre(I, t):
-    if t < T['slam'] or t >= T['fin']: return I
+    if t >= T['fin']: return I
     x, y, w, h, k = posbarre(t); ombre(I, x, y, w, h, h / 2, .20 + .3 * k, 14 + 14 * k); bloc(I, x - 1.5, y - 1.5, w + 3, h + 3, h / 2 + 1.5, (0, 0, 0), .13); bloc(I, x, y, w, h, h / 2, (255, 255, 255)); i = sum(t >= (a + z) / 2 for a, z in TR[:7]); tm = ([0] + [(a + z) / 2 for a, z in TR[:7]])[i]; v = sort((t - tm) / .20) if i else 1.; cy = y + h / 2
     def une(s, dy, a):
         if s == 'fin' or a <= 0: return
         q = favicon(s); m = rond(q) * a; Y0 = int(round(cy - 30 + dy)); X0 = int(x + 16); Z = I[Y0:Y0 + 60, X0:X0 + 60]; Z[:] = Z * (1 - m) + q * m; A, B = ligne(s); encre(I, A, x + 94, cy - 50 + dy, (16, 20, 28), a); encre(I, B, x + 94, cy - 50 + dy, (106, 112, 122), a)
     une(SITES[i], 44 * (1 - v), v); (une(SITES[i - 1], -44 * v, 1 - v) if i and v < 1 else None)
-    if 0 < i < 7: a = dou((t - 2.7) / .3) * (1 - dou((t - 15.6) / .2)); encre(I, petit('démo', 32), x + w - 118, cy - 26, (150, 155, 164), a)
+    if 0 < i < 7: a = dou((t - TR[0][1]) / .3) * (1 - dou((t - TR[6][0] - .05) / .2)); encre(I, petit('démo', 32), x + w - 118, cy - 26, (150, 155, 164), a)
     for a, z in TR[:7]:   # la page charge : un trait bleu court sous l'adresse
         if a <= t < z + .12: u = born((t - a) / (z - a)); bloc(I, x + 34, y + h - 6, max(6, (w - 68) * sort(u)), 5, 2.5, (38, 132, 255), 1 - born((t - z) / .12))
     if t > TR[6][1] - .1:   # la dernière barre : le rond de mer, puis ce qu'on y écrit
-        a = born((t - TR[6][1] + .1) / .15); r = 42; cx = x + 64; S = pilon(page('renfort', 0.), (540, 1010, 420), 2 * r).astype(np.float32); m = rond(S) * a; Y0, X0 = int(round(cy - r)), int(round(cx - r)); Z = I[Y0:Y0 + 2 * r, X0:X0 + 2 * r]; Z[:] = Z * (1 - m) + S * m
+        a = born((t - TR[6][1] + .1) / .15); r = 42; cx = x + 64; S = pilon(page('renfort', 0.), (540, 1040, 235), 2 * r).astype(np.float32); m = rond(S) * a; Y0, X0 = int(round(cy - r)), int(round(cx - r)); Z = I[Y0:Y0 + 2 * r, X0:X0 + 2 * r]; Z[:] = Z * (1 - m) + S * m
         s = frappe(t); g = petit(s or 'Ton métier ?', 62, 'bri800' if s else 'bri600'); encre(I, g, x + 132, cy - 52, (16, 20, 28) if s else (138, 144, 154), a); lw = pol('bri800', 62).getlength(s) if s else 0
         if (t * 1.9) % 1 < .55 or 0 < t - T['tape'] < 1.6: bloc(I, x + 134 + lw + (4 if s else -4), cy - 35, 5, 70, 2, (38, 132, 255), a)
     return I
@@ -215,7 +216,12 @@ def label(I, s, t0, t1, t, cx, cy, taille, fo, en, bord=44):
     x0 = t - t0; g = petit(s, taille, 'bri800'); k = ress(x0, 2.0, 13); sor = 1 - ent((t - t1) / .12); ec = (.62 + .38 * k) * (.7 + .3 * sor); h, w = g.shape; hb, wb = h - bord, w + 76; al = born(x0 / .05) * sor
     ombre(I, cx - wb * ec / 2, cy - hb * ec / 2, wb * ec, hb * ec, 0, .30 * al, 18, 12); bloc(I, cx - wb * ec / 2, cy - hb * ec / 2, wb * ec, hb * ec, 22 * ec, fo, al); G = cv2.resize(g, None, fx=ec, fy=ec, interpolation=cv2.INTER_AREA if ec < 1 else cv2.INTER_LINEAR); encre(I, G, cx - G.shape[1] / 2, cy - G.shape[0] / 2 - 4 * ec, en, al)
 def finale(I, t):
-    label(I, 'Et le tien ?', V['F0'], 16.92, t, 506, 1440, 96, (14, 17, 24), (255, 255, 255), 36); label(I, 'C’est quoi, ton métier ?', V['E'], TR[7][0] - .12, t, 506, 1470, 82, (255, 255, 255), (12, 16, 24), 30); x, y, w, h, k = posbarre(t); label(I, 'ARZA Studio', T['mot'] + .30, TR[7][0] - .12, t, x + 190, y - 52, 48, (14, 17, 24), (255, 255, 255), 14); return I
+    z = TR[7][0] - .12; label(I, 'Et le tien ?', V['F0'], T['prix'] - .06, t, 506, 1440, 96, (14, 17, 24), (255, 255, 255), 36); label(I, 'Ton site complet', T['prix'], z, t, 540, 818, 66, (14, 17, 24), (255, 255, 255), 22); label(I, 'Écris ton métier', V['E'], z, t, 506, 1452, 98, JAUNE, (16, 16, 16), 38); label(I, 'en commentaire', V['E'] + .10, z, t, 506, 1566, 98, JAUNE, (16, 16, 16), 38); enseigne(I, t, z); return I
+JAUNE = (255, 213, 32)
+def enseigne(I, t, z):   # qui signe : la pastille et le nom, en grand
+    x = t - T['barre'] - .22
+    if x < 0 or t > z + .12: return
+    k = ress(x, 1.9, 12); a = born(x / .05) * (1 - ent((t - z) / .12)); g = petit('ARZA Studio', 96, 'bri800'); w = 104 + 26 + g.shape[1]; X0, Y0 = 540 - w / 2, 474 - 60 * (1 - k); ombre(I, X0 - 22, Y0 - 18, w + 50, 140, 0, .4 * a, 20, 12); bloc(I, X0 - 22, Y0 - 18, w + 50, 140, 34, (14, 17, 24), a); q = cadre_rond(104, 104, 24, X0, Y0); (y0, y1, x0, x1), m = q; Q = cv2.warpAffine(LOGO(104), np.float32([[1, 0, X0 - x0], [0, 1, Y0 - y0]]), (x1 - x0, y1 - y0), borderMode=cv2.BORDER_REPLICATE); m = (m * a)[..., None]; Z = I[y0:y1, x0:x1]; Z[:] = Z * (1 - m) + Q * m; encre(I, g, X0 + 130, Y0 + 52 - 82, (255, 255, 255), a)
 def etiquette(I, t):
     if t > TR[6][1]: return finale(I, t)
     for i, (q, r, fo, en) in enumerate(ETQ):
@@ -226,14 +232,15 @@ def etiquette(I, t):
     return I
 def titre(I, t):   # « C'est pas la mer. » écrit dans le ciel, puis le site se referme dessus
     x = t - T['slam']
-    if x < 0: a = 1 - ent((x + .06) / .06); s, y = 'C’est pas\nla mer.', 236.; al = a
-    elif x < .92: s, y = 'C’est un site.', 300 + 236 - 190; al = born(x / .04) * (1 - ent((x - .78) / .14))
+    if x < 0: a = 1 - ent((x + .06) / .06); s, y = 'C’est pas\nla mer.', 372.; al = a
+    elif x < .74: s, y = 'C’est un site.', 420; al = born(x / .04) * (1 - ent((x - .60) / .14))
     else: return I
     k = 1 + .18 * (1 - ress(x, 2.0, 12)) if x >= 0 else 1 + .02 * (t / T['slam'])
     for j, l in enumerate(s.split('\n')):
         g = petit(l, 178 if x < 0 else 158, 'bri800'); G = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR); xx = 540 - G.shape[1] / 2; yy = y + j * 176 - (G.shape[0] - g.shape[0]) / 2; o = cv2.GaussianBlur(cv2.copyMakeBorder(G, 40, 40, 40, 40, cv2.BORDER_CONSTANT), (0, 0), 14); encre(I, o, xx - 40, yy - 32, (0, 12, 34), .55 * al); encre(I, G, xx, yy, (255, 255, 255), al)
     return I
 def doigt(I, t):   # le rond du toucher
+    if t < .46: u = t / .46; y = 1560 - 760 * dou(u * 1.15) ; q = cadre_rond(104, 104, 52, 768, y - 52); (y0, y1, x0, x1), m = q; m = m[..., None] * .62 * (1 - ent(max(0, u - .55) / .45)); Z = I[y0:y1, x0:x1]; Z[:] = Z * (1 - m) + 255 * m   # le doigt fait défiler, dès la première image
     for tt, x, y in [(T['carreaux'][0], 190, 1510), (T['carreaux'][1], 700, 1510)] + [(d, 146 + 157 * i, 1100) for i, d in enumerate(T['disj'])] + [(T['plonge'], 540, 1752), (T['allume'], 540, 1500)]:
         u = (t - tt + .07) / .30
         if 0 < u < 1: r = 46 * (.75 + .45 * sort(u)); q = cadre_rond(2 * r, 2 * r, r, x - r, y - r); (y0, y1, x0, x1), m = q; m = m[..., None] * .55 * (1 - ent(u)); Z = I[y0:y1, x0:x1]; Z[:] = Z * (1 - m) + 255 * m
@@ -241,12 +248,13 @@ def doigt(I, t):   # le rond du toucher
 
 # ---------- une image ----------
 def scene(t):
+    t = min(t, TR[7][1] - 1e-4)
     for i, (a, z) in enumerate(TR):
         if a <= t < z:
             if i == 5: return coup(t)
             if i == 6: return neon_hexa(t)
             if i == 7:
-                x, y, w, h, k = posbarre(t); PA[7]['A'] = (x + 64, y + h / 2); PA[7]['r0'] = 42; u, e, S, r, c, s = etat(7, t); O = barre(page('fin', a).astype(np.float32), a - .001); O = zoom(np.clip(O, 0, 255).astype(np.uint8), S, PA[7]['A'], c).astype(np.float32); N = zoom(titre(page('renfort', 0.).astype(np.float32), 0.).astype(np.uint8), s, PA[7]['F'], c).astype(np.float32); m = np.clip((r - np.hypot(XX - c[0], YY - c[1])) / (.02 * r + 1) + .5, 0, 1)[..., None]; return O * (1 - m) + N * m
+                x, y, w, h, k = posbarre(t); PA[7]['A'] = (x + 64, y + h / 2); PA[7]['r0'] = 42; u, e, S, r, c, s = etat(7, t); O = barre(page('fin', a).astype(np.float32), a - .001); O = zoom(np.clip(O, 0, 255).astype(np.uint8), S, PA[7]['A'], c).astype(np.float32); N = zoom(barre(titre(page('renfort', 0.).astype(np.float32), 0.), 0.).astype(np.uint8), s, PA[7]['F'], c).astype(np.float32); m = np.clip((r - np.hypot(XX - c[0], YY - c[1])) / (.02 * r + 1) + .5, 0, 1)[..., None]; return O * (1 - m) + N * m
             return passage(i, t)
     i = sum(t >= z for a, z in TR); s = SITES[min(i, 7)]; I = page(s, t).astype(np.float32)
     return GANTE(I, t) if s == 'boxe' else I

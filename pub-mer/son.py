@@ -3,7 +3,7 @@ Sons CC0 : wyzowl/sfx-kit ; BigSoundBank 0265 vagues, 1521 et 1533 éclaboussure
 import glob, json, os, re, subprocess
 os.chdir(os.path.dirname(os.path.abspath(__file__))); D = open('../pub-dix/son.py').read(); T_ = json.load(open('temps.json'))
 S = open('../pub-portfolio/son.py').read(); tete, reste = S.split("\ntic, clic, pop, cloche = "); fin = 'rv = Pedalboard(' + reste.split('rv = Pedalboard(')[1]
-tete = re.sub(r"C = open.*?\nT = .*?\n", '', tete, flags=re.S).replace("float(re.search(r\"DUREE = ([\\d.]+)\", C).group(1))", str(T_['fin'])); exec(tete); T = T_; exec(D[D.index('KIT = '):D.index('TIC = (')]); V, TR = T['voix'], T['T']
+tete = re.sub(r"C = open.*?\nT = .*?\n", '', tete, flags=re.S).replace("float(re.search(r\"DUREE = ([\\d.]+)\", C).group(1))", str(T_['fin'])); exec(tete); T = T_; exec(D[D.index('KIT = '):D.index('TIC = (')]); V, TR, S0 = T['voix'], T['T'], T['s']
 def site(p, v=1.): x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f'../portfolio-sites/{p}.mp3', '-af', f'asetrate=48000*{v},aresample=48000' if v != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', '48000', '-']), np.float32).copy(); return egal(x)
 rn = np.random.default_rng(4); court = lambda x, d: fondu(x[:int(d * SR)], .001, min(.09, d / 2)); tt = np.arange(N) / SR
 def boum(t, g=.8, v=.8): pose(k('impact-deep-soft', v), t, g)
@@ -11,10 +11,10 @@ def tap(t, g=.8, v=1.): pose(k('click-tap-firm', .85 * v), t - .02, g, .05, .04)
 def fond(x, courbe_, niveau, g=(1, 1)):   # nappe réelle, au niveau demandé, dessinée dans le temps
     x = np.resize(x, N); x = x * niveau / np.sqrt((x ** 2).mean()); return x * np.interp(tt, *zip(*courbe_))
 # 1. la mer, une vague dès la première image ; la barre du navigateur claque ; on plonge
-G0 = .26; mer = b('0265', 38.6, 12., 1., .3, 70, 12000); pose(fondu(b('0265', 39.7, 1.5, 1.0, .5), .004, .8), 0, .95, -.1, .1)
-s = T['slam']; pose(k('mechanical-latch-heavy', .85), s - .01, .95, 0, .10); pose(k('impact-medium-firm', .85), s, .85, 0, .12); pose(k('foley-plastic-slide', 1.3)[:int(.18 * SR)], s - .10, .5, 0, .05); boum(s, .7, .95)
-pose(b('1521', G0, 1.4, .92, .6), 1.40, 1.2, 0, .14); pose(b('1533', .02, 1.0, .9, .4), 1.47, .75, .2, .12); pose(fondu(b('1521', G0 + .1, 1.6, .5, .9, 40, 500), .05, .8), 1.50, 1.1, 0, .2); boum(1.47, .9, .62)
-for i in range(7): pose(b('0230', .3 + .37 * i, .16, .9 + .13 * (i % 4), .06, 200, 7000), 1.72 + .085 * i + .02 * rn.random(), .34, float(rn.uniform(-.6, .6)), .2)
+G0 = .26; mer = b('0265', 38.6, 12., 1., .3, 70, 12000); pose(fondu(b('0265', 39.7, 1.5, 1.0, .5), .004, .8), 0, .60, -.3, .1)
+pose(k('click-tap-firm', .9), .0, .5, .3, .04); pose(fondu(k('foley-glass-slide', .95)[:int(.36 * SR)], .02, .14), .03, .30, .4, .05)
+s = T['slam']; pose(b('1521', G0, 1.3, .95, .6), s - .10, 1.2, 0, .14); pose(b('1533', .02, 1.0, .9, .4), s - .03, .75, .2, .12); pose(fondu(b('1521', G0 + .1, 1.4, .5, .8, 40, 500), .05, .7), s, 1.1, 0, .2); pose(k('impact-medium-firm', .85), s, .85, 0, .12); boum(s, .9, .66)
+for i in range(6): pose(b('0230', .3 + .37 * i, .16, .9 + .13 * (i % 4), .06, 200, 7000), s + .16 + .07 * i + .02 * rn.random(), .34, float(rn.uniform(-.6, .6)), .2)
 a, z = TR[0]; pose(b('1533', .02, .7, 1.2, .3), z - .22, .62, 0, .12); pose(b('1529', .1, .5, 1.3, .25), z - .14, .45, .2, .12)
 # 2. les carreaux : deux cascades, du milieu vers les bords
 for j, c in enumerate(T['carreaux']):
@@ -34,9 +34,9 @@ for i in range(6): pose(b('0230', .3 + .41 * i, .2, .55 + .05 * (i % 3), .08, 60
 pose(b('1776', .05, .8, .48, .5, 90, 4000), p + .30, .42, 0, .25)
 a, z = TR[3]; pose(fondu(k('foley-fabric-slide', .42)[:int(.5 * SR)], .2, .1), a, .5, 0, .1); boum(z - .12, .7, .8)
 # 5. la montre : le balancier bat vite, les rouages cliquettent, le rubis tinte
-TICS = (8.70, 8.90, 9.10, 9.30, 9.50, 9.68, 9.86, 10.04, 10.22, 10.40)
+TICS = [q + S0 for q in (8.70, 8.90, 9.10, 9.30, 9.50, 9.68, 9.86, 10.04, 10.22, 10.40)]
 for i, t in enumerate(TICS): pose(k('data-tick', .8 + .12 * (i % 2)), t, .60, -.2 + .4 * (i % 2), .10); pose(k('click-snap-soft', 1.3 + .15 * (i % 2)), t, .40, -.2 + .4 * (i % 2), .08)
-pose(court(k('mechanical-ratchet-heavy', 1.15), .62), 9.60, .78, .1, .10); pose(court(k('mechanical-ratchet-light', 1.0), .5), 9.98, .55, -.2, .10); pose(k('mechanical-lock-light', 1.1), 9.24, .5, 0, .08)
+pose(court(k('mechanical-ratchet-heavy', 1.15), .62), 9.60 + S0, .78, .1, .10); pose(court(k('mechanical-ratchet-light', 1.0), .5), 9.98 + S0, .55, -.2, .10); pose(k('mechanical-lock-light', 1.1), 9.24 + S0, .5, 0, .08)
 a, z = TR[4]; pose(k('foley-glass-touch', 1.75), a + .03, .75, 0, .3); pose(k('foley-glass-touch', 1.17), a + .18, .6, 0, .3); boum(z - .14, .7, .7); pose(k('foley-plastic-touch', .6), z - .12, .5, 0, .1)
 # 6. la boxe : gant, cuir, chaîne ; au troisième coup la page est en verre
 for i, c in enumerate(T['coups']):
@@ -46,7 +46,7 @@ c = T['coups'][2]; pose(fondu(b('0387', .0, 1.4, .9, .6, 300, 15000), .002, .7),
 for i in range(9): pose(k('foley-glass-touch', 1.2 + .9 * rn.random()), c + .22 + .055 * i + .02 * rn.random(), .30 - .02 * i, float(rn.uniform(-.8, .8)), .22)
 # 7. l'atelier : bouton, une rafale d'images (obturateur), puis les néons
 p = T['allume']; tap(p, .95); pose(b('1092', .28, .30, .95, .15), p + .02, .55, 0, .14)
-for i in range(9): t = p + .16 + (.21, .20, .19, .19, .18, .18, .17, .16, .15)[i] * i; pose(k('mechanical-shutter-heavy' if i % 3 == 0 else 'mechanical-shutter-light', .92 + .05 * (i % 4)), t, .60, -.4 + .8 * (i % 2), .06); pose(k('impact-medium-soft', .85 + .05 * i), t, .34)
+for i in range(8): t = p + .10 + .135 * i; pose(k('mechanical-shutter-heavy' if i % 3 == 0 else 'mechanical-shutter-light', .92 + .05 * (i % 4)), t, .60, -.4 + .8 * (i % 2), .06); pose(k('impact-medium-soft', .85 + .05 * i), t, .34)
 def tubes(t, g=1., pan=0.):   # deux ratés puis plein, comme à l'image
     for i, d in enumerate((0, .075, .14)): pose(b('2145', .24, (.05, .05, .32)[i], 1.05 + .06 * i, .03 if i < 2 else .14), t + d, (.55, .5, .8)[i] * g, pan, .16); pose(k('click-snap-firm', 1. + .1 * i), t + d, .34 * g, pan, .08)
     pose(b('1092', .28, .3, .9, .15), t + .13, .62 * g, pan, .14); boum(t + .14, .6 * g, .85)
@@ -56,13 +56,13 @@ for i in range(3): pose(k('mechanical-shutter-heavy', 1. - .1 * i), a + .10 + .1
 # 8. la fin : la barre tombe, le plafond s'allume, le prix, « tout compris », on tape son métier, on replonge
 t = T['barre']; pose(k('foley-plastic-slide', 1.1), t - .02, .45, 0, .06); pose(k('mechanical-latch-heavy', 1.05), t + .16, .8, 0, .1); boum(t + .16, .5, .95)
 tubes(T['milieu'], .75, -.2); tubes(T['prix'], 1.15); pose(k('impact-heavy-firm', .85), T['prix'] + .01, .95, 0, .18); pose(b('1776', .05, .7, .55, .4), T['prix'] + .02, .55, 0, .22); boum(T['prix'], 1.0, .7)
-tubes(T['mot'], .7, .15); d = TR[7][0] - T['prix']; pose(fondu(np.tile(b('2118', .3, 4., 1., .1, 90, 5200), 3)[:int(d * SR)], .1, .15), T['prix'] + .15, .05, 0, .04)
-for a_, n, q in ((0., 9, 1), (.62, 8, 1), (1.18, 6, 0)):
+tubes(T['mot'], .7, .15); pose(k('impact-medium-firm', 1.05), T['barre'] + .24, .5, -.2, .1); pose(k('impact-medium-soft', 1.2), V['E'], .55, 0, .1); pose(k('impact-medium-soft', 1.1), V['E'] + .10, .5, 0, .1); d = TR[7][0] - T['prix']; pose(fondu(np.tile(b('2118', .3, 4., 1., .1, 90, 5200), 3)[:int(d * SR)], .1, .15), T['prix'] + .15, .05, 0, .04)
+for a_, n, q in ((0., 9, 1), (.60, 8, 1), (1.14, 6, 0)):
     for i in range(n): pose(k(('keyboard-letter-firm', 'keyboard-letter-medium')[i % 2], (1., 1.07, .95, 1.1, 1.02)[i % 5]), T['tape'] + a_ + .032 * i, .62, -.2 + .05 * i, .05)
     if q: pose(court(k('foley-plastic-slide', 1.6), .14), T['tape'] + a_ + n * .032 + .20, .34, 0, .04)
 a, z = TR[7]; tap(a, .9); pose(b('1521', G0, .9, 1.05, .4), z - .20, .85, 0, .14); boum(z - .16, .7, .65)
 # fonds : la mer au début et à la toute fin, l'atelier ensuite ; jamais de silence total
-sec += (fond(mer, [(0, 1), (1.42, 1), (1.52, .22), (2.5, .16), (2.8, 0), (20.55, 0), (20.95, 1.), (21, 1)], .020) + fond(b('0265', 38.6, 12., .55, .5, 40, 420), [(0, 0), (1.45, 0), (1.55, 1), (2.45, 1), (2.75, 0), (30, 0)], .012) + fond(b('2118', .3, 4., .8, .1, 60, 2500), [(0, 0), (2.7, .25), (4.6, .5), (8.4, .6), (10.9, .3), (12.2, 1), (20.5, 1), (20.9, 0), (30, 0)], .0036))[:, None]
+sec += (fond(mer, [(0, 1), (T['slam'] - .04, 1), (T['slam'] + .06, .22), (1.7, .16), (2.0, 0), (T['fin'] - .45, 0), (T['fin'] - .05, 1.), (T['fin'], 1)], .020) + fond(b('0265', 38.6, 12., .55, .5, 40, 420), [(0, 0), (T['slam'], 0), (T['slam'] + .1, 1), (1.65, 1), (1.95, 0), (30, 0)], .012) + fond(b('2118', .3, 4., .8, .1, 60, 2500), [(0, 0), (1.9, .25), (3.8, .5), (7.6, .6), (10.1, .3), (11.4, 1), (T['fin'] - .5, 1), (T['fin'] - .1, 0), (30, 0)], .0036))[:, None]
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); d = 1 - .52 * np.clip(e / .03, 0, 1); d = np.convolve(d, np.ones(4800) / 4800, 'same')
 for c, l in ((0., .07), (T['slam'] - .01, .10), (T['coups'][2], .25), (T['prix'], .10)): i = int(c * SR); d[i:i + int(l * SR)] = np.maximum(d[i:i + int(l * SR)], .92)
 d = np.convolve(d, np.ones(960) / 960, 'same'); sec *= d[:, None]; mouille *= d[:, None]; sec *= .8; sec += v[:, None] * 1.4
