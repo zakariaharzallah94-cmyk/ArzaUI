@@ -50,19 +50,19 @@ new IntersectionObserver(([e])=>{vusites=e.isIntersecting;const c=etroit()?carte
 
 /* ---------- l'aura : elle passe du A au film, puis au prix, puis revient ---------- */
 const blocs=$$('[data-bloc]'),somme=$('#somme'),doux=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},R=(e,m=0)=>{const r=e.getBoundingClientRect();return[r.left+m,r.top+m,r.width-2*m,r.height-2*m]};
-const MX=.12,MY=.6,fermes=[$('#etapes'),$('#questions')];let kf=1,choc=0;
+const fermes=[$('#etapes'),$('#questions')];let kf=1,choc=0;
 const avant=(e,t)=>{const h=innerHeight;e.U=Math.min(innerWidth,h)*(etroit()?1.02:.92);souffle*=.965;choc*=.95;
  let q=null;for(const b of blocs){const r=R(b);if(r[1]<h*1.1&&r[1]+r[3]>-h*.35)q=r}
  e.kA=q?1:0;if(q){e.A=q;e.H=q[1]+q[3]*.992;e.eau=doux(.02,.34,e.H/h)}else e.eau=0;
  const s=etroit()?(()=>{const c=cartes[Math.max(0,Math.min(a,cartes.length-1))],r=R(c,3);const d=Math.abs(r[0]+r[2]/2-innerWidth/2);r[0]=(innerWidth-r[2])/2+(r[0]+r[2]/2-innerWidth/2)*Math.max(0,1-d/90);return r})():R(E,3);
  e.B=s;e.kB=s[3]>10?doux(h*1.02,h*.55,s[1]+s[3]*.25)*doux(-h*.25,h*.12,s[1]+s[3]):0;
- const p=R(somme);e.P=[p[0]-p[2]*MX,p[1]-p[3]*MY,p[2]*(1+2*MX),p[3]*(1+2*MY)];e.kP=doux(h*1,h*.62,p[1]+p[3]*.3)*doux(-h*.12,h*.1,p[1]+p[3]);
+ const p=R(somme);e.P=p;e.kP=doux(h*1,h*.62,p[1]+p[3]*.3)*doux(-h*.12,h*.1,p[1]+p[3]);
  e.force=1+souffle*.9+choc*1.5;e.fente=1+choc*1.3;
  e.dort=fermes.some(f=>{const r=f.getBoundingClientRect();return r.top<=0&&r.bottom>=h})||!!dedans};
 const im=new Image();im.src='img/bloc.webp';let AU=null;
-const chiffre=()=>{if(!AU)return;const r=somme.getBoundingClientRect(),s=getComputedStyle(somme),f=parseFloat(s.fontSize);AU.forme(1,(x,w,h)=>{x.scale(w/r.width/(1+2*MX),h/r.height/(1+2*MY));x.translate(r.width*MX,r.height*MY);x.font=`900 ${f}px Serree`;x.textBaseline='alphabetic';const m=x.measureText('1');x.fillText(somme.textContent,0,r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)},r.width*(1+2*MX)/r.height/(1+2*MY))};
+const chiffre=()=>{if(!AU)return;const r=somme.getBoundingClientRect(),s=getComputedStyle(somme),f=parseFloat(s.fontSize);AU.forme(1,(x,w,h)=>{x.scale(w/r.width,h/r.height);x.font=`900 ${f}px Serree`;x.textBaseline='alphabetic';const m=x.measureText('1');x.fillText(somme.textContent,0,r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)},r.width/r.height,[.12,.6])};
 im.decode().then(()=>{AU=Aura($('#toile'),im,{avant});if(!AU){document.documentElement.classList.add('sansgl');return}
- AU.forme(0,(x,w,h)=>x.drawImage(im,0,im.height*2/3,im.width/2,im.height/3,0,0,w,h),1.337);document.fonts.load('900 100px Serree','1 000 €').then(chiffre);AU.part();window.AURA=AU;
+ AU.forme(0,(x,w,h)=>x.drawImage(im,0,im.height*2/3,im.width/2,im.height/3,0,0,w,h),1.337,[.4,.5]);document.fonts.load('900 100px Serree','1 000 €').then(chiffre);AU.part();window.AURA=AU;
  let l=innerWidth,h=innerHeight;addEventListener('resize',()=>{const pt=innerWidth===l&&Math.abs(innerHeight-h)<130;l=innerWidth;h=innerHeight;if(pt&&etroit())return;AU.taille();chiffre()});
  addEventListener('pointermove',e=>{AU.e.souris=[e.clientX,e.clientY]},{passive:true});
  for(const b of blocs)b.parentElement.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const y=AU.e.H;if(e.clientY>y)AU.goutte(e.clientX,e.clientY);else choc=1});
