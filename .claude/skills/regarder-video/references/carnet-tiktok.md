@@ -1,0 +1,31 @@
+# Carnet des TikTok envoyés par l'utilisateur (67 liens, 24 au 28/12)
+But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = fin du lien `vm.tiktok.com/`.
+
+## Sites
+- `ZGdV2eWh1` image → vidéo → défilement : notre méthode, sans l'IA payante. Dire dès le premier écran ce que c'est, où, combien.
+- `ZGdVAMmUa` (71 600 vues) agence avec un hangar sombre et des écrans géants : un seul lieu pour tout le site, la salle prend la couleur du projet.
+- `ZGdVkNCA5` (20 000 vues, 985 enregistrements) « Voici un SaaS à 4 000 € » : montrer le produit avec son prix. A donné la pub « L'ardoise ».
+- `ZGdVh19ST` les signes d'un site fait par une IA (dégradé violet, trois cartes, coins arrondis partout) : liste du relecteur. `ZGdVjUEX1` Unslop et Logo Design : idées gardées, rien installé.
+- `ZGdVMF8yL` 100/100 au contrôle de Google : méthode gardée.
+- `ZGdVA4UE2` animations de 300 ms, jamais 900 ; le fond avant le texte. `ZGdVhTP1d` dix petits gestes (faire grandir au lieu de remplacer, confirmer par une pulsation).
+- `ZGdVhkbFC` traduire chaque adjectif en mesure (« premium » = deux couleurs, une typo ; « dynamique » = entrées en quart de seconde).
+- `ZGdVrQj1H` Unlimited SVG : remettre au propre le logo flou d'un client. `ZGdVrE8HN` fiche Google Business : la meilleure aide gratuite pour un artisan.
+- `ZGdVkEkL6` vitesse d'une appli : images légères, attente visible, pas d'appels en double. `ZGdVkhkeB` créer un SaaS : il manque à Aplomb des entretiens avec de vrais artisans.
+
+## Vidéos et pubs
+- `ZGdVhVASa` (71 200 vues), `ZGdVhPbL6` (53 400 vues), `ZGdVh8K97` : le même créateur, pièce très sombre, une lumière, 60 images par seconde, un objet 3D. C'est la qualité d'image voulue.
+- `ZGdVhPWvb` (184 200 vues) un écran filmé dans le noir, une phrase forte. À refaire avec notre galerie de sites.
+- `ZGdVrdfN8`, `ZGdVrTp3H` les vrais bruitages changent tout. `ZGdVrpYE6` un petit détail après la transition.
+- `ZGdVACpHv` tester une idée de hook sur des vidéos simples avant la grosse production. `ZGdVrwBS6`, `ZGdVh4f5D` chercher les vidéos au-dessus de la moyenne d'un compte (notre outil gratuit).
+- `ZGdVAbRaE`, `ZGdVSbumH` : bonnes ouvertures (un chiffre précis, « X est officiellement mort »), à ne reprendre qu'avec des chiffres vrais.
+- `ZGdVS4sHt`, `ZGdVSqBEW` copier un style de montage, animer une explication : partir d'une vidéo de référence avec `regarder-video`.
+- `ZGdVBfXq5` fausse cliente générée par IA (payant) : seulement s'il dit « go IA », prix annoncé avant.
+- `ZGdVAnbqD` chaîne YouTube : reprendre nos pubs en Shorts.
+
+## Outils : pas installés, et pourquoi
+- `ZGdV24bQL` Colibri (trop lourd), `ZGdV2QR3o` NOCA (pour chercheurs), `ZGdVjq3sx` OpenClaude (code non autorisé), `ZGdVMFyJy` GODMOD3 (**refusé** : contourne les règles des IA), `ZGdVrXNhG` Graphify (projet trop petit),
+  `ZGdVAeh9W` Treg (payant à la recherche), `ZGdVAbRaE` fichier Karpathy (déjà couvert), `ZGdVhBWkw` 20 commandes « secrètes » (n'existent pas), `ZGdVBdnUb` cinq connecteurs (déjà là ; PostHog plus tard pour Aplomb).
+- `ZGdVhaxwF`, `ZGdVrXh95`, `ZGdVrt8Ty`, `ZGdVhQGVf`, `ZGdVh1QHu` listes de skills de design : nos méthodes les couvrent ; seul un contrôle de sécurité servirait à Aplomb (« go sécurité »).
+
+## Pas vues (bloquées par TikTok) : redemander le fichier
+`ZGdV2odPd`, `ZGdVMBbQM`, `ZGdVr9JSq`, `ZGdVhssaJ`, `ZGdVD1cj1`.
