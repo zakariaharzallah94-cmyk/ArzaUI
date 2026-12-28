@@ -212,7 +212,7 @@ void main(){   // lissage des bords, halo, couleurs
     const nm = a => { const l = Math.hypot(...a); return a.map(x => x / l); }, cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
     function moule() { P = profil(E); champ(P.O, 0); champ(P.I, 1); for (const [t, a] of [[tD, DI], [tN, NO]]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, GR, GY, 0, gl.RGBA, gl.FLOAT, a); } forme = false; return P; }
-    function commun() { return { uD: tD, uN: tN, uB: [P.rx, P.h, Math.hypot(P.h / 2, P.rx) + .12, E.onde], uT: E.T, uTeinte: E.teinte, uY: E.y, uCanne: E.lampe ? E.y + P.h - .12 : E.collee ? E.y + P.h - .10 : E.canne, uTour: E.tour, uCuit: dou((E.T[0] - 500) / 400), uPlie: E.plie, uCotes: E.cotes }; }
+    function commun() { return { uD: tD, uN: tN, uB: [P.rx, P.h, Math.hypot(P.h / 2, P.rx) + .12, E.onde], uT: E.T, uTeinte: E.teinte, uY: E.y, uCanne: E.lampe ? E.y + P.h - .12 : E.collee ? E.y + P.h - (E.forme === 'coupe' || E.forme === 'gobelet' ? .10 - .09 * borne(E.m) : .10) : E.canne, uTour: E.tour, uCuit: dou((E.T[0] - 500) / 400), uPlie: E.plie, uCotes: E.cotes }; }
     function lumiere() { const l = nm(E.soleil), u = nm(cr([0, 1, 0], l)), w = cr(l, u); return { uL: l, uLu: u, uLv: w, uC: [0, E.y + P.h * (E.lampe ? .54 : .5), 0], uCarte: E.lampe ? [0, -1.1 - D / 2, 5.6, 3.7 + D / 2] : [0, (CV[1] - D * 1 + CV[0] - .6) / 2 + .35, CX, (CV[1] - CV[0]) / 2 + .55] }; }
     let cle = '';
     function photons(C, L) {

@@ -80,7 +80,7 @@ h2{font-size:clamp(38px,6vw,104px);line-height:.95;letter-spacing:-.018em;font-s
 .stages h3{font-size:clamp(26px,2.7vw,44px);line-height:1;font-stretch:88%}.stages .prix{font:560 clamp(26px,2.2vw,36px)/1 var(--ti);font-variant-numeric:tabular-nums}
 
 /* le soir */
-#soir{height:150vh;height:150svh;color:#fff0df}
+#soir{height:135vh;height:135svh;color:#fff0df}#soir .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 #soir .texte::before{content:"";position:absolute;z-index:-1;left:calc(var(--m)*-1);bottom:calc(clamp(30px,9vh,96px)*-1);width:min(760px,100vw);height:calc(100% + 260px);background:radial-gradient(100% 100% at 0 100%,rgba(15,9,5,.9) 30%,rgba(15,9,5,.5) 60%,rgba(15,9,5,0));opacity:0;transition:opacity .4s}#soir.on .texte::before{opacity:1}
 #soir .texte{position:absolute;left:var(--m);bottom:clamp(30px,9vh,96px);max-width:min(25em,100% - var(--m)*2)}#soir h2{font-size:clamp(40px,5.4vw,92px)}#soir .texte p{margin-top:16px}
 #cordon{position:absolute;right:clamp(26px,13vw,230px);top:0;width:72px;height:64vh;height:64svh;touch-action:none;cursor:grab}
@@ -170,9 +170,9 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
  </ul>
 </section>
 
-<section class="vue" id="soir" data-vue="soir">
+<section class="vue" id="soir" data-vue="soir"><div class="scene">
  <button id="cordon" aria-pressed="false" aria-label="Tirer le cordon de la lampe"><svg aria-hidden="true"><path fill="none" stroke="#d9c3a2" stroke-width="2"/><g><path d="M-7 0h14l3 26a10 10 0 0 1-20 0Z" fill="#c8924a"/><path d="M-4 3h3l-1 22a5 5 0 0 1-5-1Z" fill="#f3d6a4" opacity=".7"/></g></svg></button>
- <div class="texte"><h2 id="tsoir">Tirez le cordon.</h2><p>Une suspension torsadée, dans la couleur que vous avez choisie en haut. Le verre est plus épais sur les côtes : c’est lui qui trace les rayons.</p></div>
+ <div class="texte"><h2 id="tsoir">Tirez le cordon.</h2><p>Une suspension torsadée, dans la couleur que vous avez choisie en haut. Le verre est plus épais sur les côtes : c’est lui qui trace les rayons.</p></div></div>
 </section>
 
 <section class="plein" id="fiche">
@@ -192,7 +192,7 @@ footer{background:var(--p);padding:0 var(--m) 40px;font-size:16px}
  <div class="infos"><div><h3>L’atelier</h3><p>12, rue des Fourneaux<br>71400 Autun</p></div><div><h3>Ouvert</h3><p>Du mardi au samedi, de 10 h à 18 h. Le four ne s’éteint jamais, nous si.</p></div><div><h3>Téléphone</h3><p><a href="tel:+33353011100">03 53 01 11 00</a></p></div></div>
 </section>
 </main>
-<footer><p>Site de démonstration : cette verrerie, son adresse, son numéro, ses pièces et ses prix sont inventés. Le verre est calculé en direct par votre appareil, sans vidéo.</p></footer>
+<footer><p>Site de démonstration : cette verrerie, son adresse, son numéro, ses pièces et ses prix sont inventés. <span id="direct">Le verre est calculé en direct par votre appareil, sans vidéo.</span></p></footer>
 <script src="verre.js"></script>
 <script src="page.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

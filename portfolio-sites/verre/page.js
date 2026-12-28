@@ -70,7 +70,7 @@
     dit(({ vase: q.cl > 120 ? 'Un vase pour un vrai bouquet.' : q.cl > 45 ? 'Un vase pour trois tulipes.' : 'Un vase pour une seule fleur.', carafe: q.cl > 80 ? 'Une carafe pour toute la table.' : 'Une carafe pour deux.', gobelet: q.cl > 45 ? 'Un gobelet pour très grande soif.' : 'Un bon gobelet.', coupe: 'Une coupe, pour les clémentines ou les clés.', globe: 'Une boule presque ronde.' })[P.forme] + ' ' + t);
     $('#cotes').innerHTML = `<span>${nb(q.haut, 1)} cm de haut</span><span>${cont(q.cl)}</span><span>paroi ${nb(q.mm, 1)} mm</span><span>${o.nom}${P.vrille ? ', torsadé' : ''}</span>`; $('#resultat').hidden = false; $('#aide').hidden = true; $('#atelier').classList.remove('grand', 'dort'); $('#atelier').classList.add('froid'); html.style.setProperty('--a', o.a); $('h1').textContent = 'Le lendemain matin.'; $('#lieu').textContent = 'Il est froid. Faites glisser : le soleil tourne.'; plan(); }
   function refaire(p) { Object.assign(P, { air: p ? p.air : 3, T: p ? 1010 : 1130, m: 0, cible: p ? 1 : 0, vm: 0, tasse: false, etape: 'chaud', k: 0, onde: 1.6, haut: 1, vr: 0, touches: new Float32Array(N + 1) }); vrille(p && p.vrille ? 1 : 0); html.style.removeProperty('--a'); $('h1').textContent = 'Allez-y, soufflez.'; $('#lieu').textContent = LIEU; $('#resultat').hidden = true; $('#gestes').hidden = false; for (const r of ['#formes', '#oxydes', '#jauge']) $(r).hidden = false;
-    $('#aide').hidden = false; $('#atelier').classList.remove('froid', 'dort'); if (p) { oxyde(p.ox); forme(p.forme); dit(`${p.nom}, prêt à refroidir. Vous pouvez encore souffler ou tirer les bords.`); } else { P.forme = 'vase'; cherche(); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', false)); dit('On retourne au four, 560 grammes tout neufs.'); } etapes(); reveille(); }
+    $('#aide').hidden = false; $('#atelier').classList.remove('froid', 'dort'); if (p) { oxyde(p.ox); forme(p.forme); dit(`${p.nom}, ${p.forme === 'carafe' || p.forme === 'coupe' ? 'prête' : 'prêt'} à refroidir. Vous pouvez encore souffler ou tirer les bords.`); } else { P.forme = 'vase'; cherche(); document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', false)); dit('On retourne au four, 560 grammes tout neufs.'); } etapes(); reveille(); }
   $('#encore').addEventListener('click', () => refaire());
   document.querySelectorAll('.refaire').forEach(b => b.addEventListener('click', () => { refaire(PIECES[b.dataset.i]); $('#atelier').scrollIntoView(); }));
   function etapes() { const o = P.air > 16; $('#formes').inert = !o; $('#oxydes').inert = !o; $('#froid').hidden = !(P.air > 16 && (P.cible || P.m > .5)); $('#atelier').classList.toggle('grand', P.etape === 'chaud' && P.air > 60); bs.firstElementChild.textContent = o ? 'Souffler encore' : 'Maintenir pour souffler'; }
@@ -104,7 +104,7 @@
   const pleins = [...document.querySelectorAll('.plein')];
   const tt = $('header'); let ya = 0; function tete() { const y = scrollY; if (Math.abs(y - ya) > 6) { tt.classList.toggle('cache', y > ya && y > innerHeight * .6); ya = y; } let s = false; for (const x of pleins) { const r = x.getBoundingClientRect(); if (r.top < 40 && r.bottom > 40) s = true; } tt.classList.toggle('pose', s); }
 
-  if (!V) { html.classList.add('nuit'); addEventListener('scroll', tete, { passive: true }); tete(); return; }
+  if (!V) { $('#chapeau').textContent = 'Un vase de la maison, pour l’exemple. Décrivez le vôtre : on vous dit si c’est faisable, en combien de temps et à quel prix.'; $('#direct').hidden = true; html.classList.add('nuit'); addEventListener('scroll', tete, { passive: true }); tete(); return; }
 
   /* ---------- le chiffre peint au mur : la température, plus grasse quand elle monte ---------- */
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 416; const cx = cv.getContext('2d'); let ecrit = '';
@@ -142,34 +142,35 @@
   }
   function mesure(b) { if (Q.has('q') || b > 400) return; cadence = cadence * .9 + b * .1; if (++compte < 14) return; if (cadence > 25 && q_ > .3) { q_ = Math.max(.3, q_ * .84); compte = 0; } else if (cadence < 14.5 && q_ < 1) { q_ = Math.min(1, q_ * 1.07); compte = 0; } }
 
+  const vif = () => { const k = borne(5.4 / V.piece.mm, 1, 2.5); return OXYDES[P.ox].t.map(x => P.ox ? x * k : x); };
   function atelier(dt, t) {
     P.vr += (P.vrille - P.vr) * Math.min(1, dt * 3.2); if (Math.abs(P.vrille - P.vr) < .004) P.vr = P.vrille;
-    Object.assign(E, { cotes: [.085 * P.vr, 3.2 * P.vr], lampe: 0, ampoule: 0, fond: 0, forme: P.forme, touches: P.touches, teinte: OXYDES[P.ox].t, masse: 560 });
+    Object.assign(E, { cotes: [.085 * P.vr, 3.2 * P.vr], lampe: 0, ampoule: 0, fond: 0, forme: P.forme, touches: P.touches, masse: 560 });
     if (P.etape === 'chaud') {
       P.souffle += ((P.appuie ? 1 : 0) - P.souffle) * Math.min(1, dt * 9); const a0 = P.air;
       if (P.souffle > .02 && P.air < plaf) { P.air = Math.min(plaf, P.air + (9 + P.air * .5) * P.souffle * dt); P.onde = Math.min(1.5, P.onde + dt * .5); V.change(); }
-      P.T = Math.max(985, P.T - dt * (3 + (P.souffle > .1 ? 16 : 0))); if (P.cible && P.m < .999) { P.vm += ((1 - P.m) * 60 - P.vm * 13) * dt; P.m = borne(P.m + P.vm * dt, 0, 1.02); V.change(); if (Math.abs(1 - P.m) < .002 && Math.abs(P.vm) < .02) P.m = 1; }
+      P.T = Math.max(985, P.T - dt * (3 + (P.souffle > .1 ? 16 : 0))); if (P.cible && P.m < .999) { P.vm += ((1 - P.m) * 60 - P.vm * 13) * dt; P.m = borne(P.m + P.vm * dt, 0, 1.02); V.change(); if (Math.abs(1 - P.m) < .002 && Math.abs(P.vm) < .02) P.m = 1; mesures(); }
       if (!P.cible && P.m) { P.m = 0; V.change(); }
-      if (P.tasse) { P.air += (plaf - P.air) * Math.min(1, dt * 6); if (P.air - plaf < .4) { P.air = plaf; P.tasse = false; } P.onde = Math.max(P.onde, 1.3); V.change(); }
+      if (P.tasse) { P.air += (plaf - P.air) * Math.min(1, dt * 6); if (P.air - plaf < .4) { P.air = plaf; P.tasse = false; } P.onde = Math.max(P.onde, 1.3); V.change(); mesures(); }
       if (a0 !== P.air) { mesures(); etapes(); if (t - dernierDit > 700 && P.appuie && P.m < .5) { dernierDit = t; dit(P.air < 16 ? 'Doucement, il est encore lourd.' : P.air < 70 ? 'Voilà, il prend l’air. Gardez le rythme.' : P.air < 160 ? 'Il s’amincit. Vous voyez clair au milieu ?' : P.air < plaf - 1 ? 'Encore un peu, pas beaucoup.' : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); } }
       if (P.air >= plaf && P.appuie) { appuyer(false); dit(P.m > .5 ? (P.forme === 'gobelet' ? 'Stop ! Au-delà, c’est un saladier.' : 'Stop ! Plus gros, il ne tient plus au bout de la canne.') : 'Stop ! Plus fin, il éclate. Choisissez une forme.'); }
       bs.style.setProperty('--s', P.souffle.toFixed(3)); P.onde += (1 - P.onde) * Math.min(1, dt * 1.4); if (!lent) P.tour += dt * (.55 + P.souffle * .5); P.haut += (1 - P.haut) * Math.min(1, dt * 5);
       Object.assign(E, { nuit: 1, four: 1, collee: true, y: mix(1.0, .62, borne(P.m)) * P.haut + (1 - P.haut) * 3, onde: P.onde, soleil: [P.az, -.62, -.36] }); E.T = [P.T, 42, 34]; if (g && g.tire) V.change();
     } else if (P.etape === 'pose') {
       P.k = Math.min(1, P.k + dt / (lent ? 1.2 : 5.2)); const k = P.k, y0 = mix(1.0, .62, borne(P.m)), d = dou(k / .26); P.T = mix(P.T0, 20, 1 - (1 - dou((k - .10) / .82)) ** 1.6); if (P.m !== 1) { P.m = 1; V.change(); }
-      Object.assign(E, { nuit: 1 - dou((k - .30) / .62), four: 1 - dou(k / .5), collee: k < .22, y: y0 * (1 - d), canne: y0 + V.piece.h - .1 + 4 * dou((k - .20) / .3), onde: 1 - .55 * k, soleil: [mix(P.az - .5, P.az, dou((k - .3) / .7)), mix(-.30, -.62, dou((k - .3) / .7)), -.36] }); E.T = [P.T, 42 * (1 - k), 34 * (1 - k)]; if (!lent) P.tour += dt * .55 * (1 - d);
+      Object.assign(E, { nuit: 1 - dou((k - .14) / .66), four: 1 - dou((k - .10) / .62), collee: k < .22, y: y0 * (1 - d), canne: y0 + V.piece.h - .1 + 4 * dou((k - .20) / .3), onde: 1 - .55 * k, soleil: [mix(P.az - .5, P.az, dou((k - .3) / .7)), mix(-.30, -.62, dou((k - .3) / .7)), -.36] }); E.T = [P.T, 42 * (1 - k), 34 * (1 - k)]; if (!lent) P.tour += dt * .55 * (1 - d);
       if (k >= .26 && !P.toc) { P.toc = true; son.toc(); } if (k >= 1) { P.toc = false; fini(); }
     } else { Object.assign(E, { nuit: 0, four: 0, collee: false, canne: 30, y: 0, onde: .45, soleil: [P.az, -.62, -.36] }); E.T = [20, 0, 0]; }
-    E.air = P.air; E.m = P.m; E.tour = P.tour; }
+    E.air = P.air; E.m = P.m; E.tour = P.tour; E.teinte = vif(); }
 
   const paliers = [...document.querySelectorAll('.palier')]; let palier = -1;
   function four(p) {   // le défilement est le thermostat
-    const B = [[0, 20], [.10, 20], [.38, 480], [.66, 750], [.96, 1100], [1, 1100]]; let i = 1; while (i < 5 && p > B[i][0]) i++; const T = mix(B[i - 1][1], B[i][1], borne((p - B[i - 1][0]) / (B[i][0] - B[i - 1][0]))), a = P.air > 16 ? P.air : 200;
+    const B = [[0, 20], [.08, 20], [.24, 480], [.42, 480], [.57, 750], [.77, 750], [.93, 1100], [1, 1100]]; let i = 1; while (i < B.length - 1 && p > B[i][0]) i++; const T = mix(B[i - 1][1], B[i][1], borne((p - B[i - 1][0]) / (B[i][0] - B[i - 1][0]))), a = P.air > 16 ? P.air : 200;
     const n = T < 250 ? 0 : T < 620 ? 1 : T < 930 ? 2 : 3; if (n !== palier) { palier = n; paliers.forEach((x, i) => x.classList.toggle('vu', i === n)); }
-    const f = borne((T - 640) / 430); Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, teinte: OXYDES[P.ox].t, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 430), four: 0, collee: false, canne: 30, y: 0, onde: .45 + f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 30 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } }
+    const f = borne((T - 640) / 430); Object.assign(E, { cotes: [.085 * P.vrille, 3.2], lampe: 0, ampoule: 0, air: a, m: 1, forme: P.air > 16 ? P.forme : 'vase', touches: P.touches, masse: 560, fond: Math.round(f * 160) / 160, nuit: dou((T - 470) / 430), four: 0, collee: false, canne: 30, y: 0, onde: .45 + f, tour: P.tour, soleil: [mix(P.az, .5, .6), -.62, -.36] }); E.T = [T, 30 * f, 0]; if (E.fond !== four.f) { four.f = E.fond; V.change(); } E.teinte = vif(); }
 
   function soir(dt) { L.on += (L.but - L.on) * Math.min(1, dt * 11); if (Math.abs(L.but - L.on) < .004) L.on = L.but; if (!gl_) { const x = L.tire; L.vt = (L.vt || 0) + (-x * 260 - (L.vt || 0) * 13) * dt; L.tire += L.vt * dt; if (Math.abs(L.tire) < .2 && Math.abs(L.vt) < 2) L.tire = L.vt = 0; } L.v = L.tire; cordon();
-    Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, teinte: OXYDES[P.ox].t, masse: 760, fond: 0, nuit: 1, four: 0, collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; }
+    Object.assign(E, { lampe: 1, ampoule: L.on, air: 210, m: 1, forme: 'globe', touches: vide, masse: 760, fond: 0, nuit: 1, four: .16 * (1 - L.on), collee: false, y: tel ? 1.05 : .95, onde: .6, cotes: [.12, 3.2], tour: .6 }); E.T = [20, 0, 0]; E.teinte = vif(); }
   const vide = new Float32Array(N + 1);
 
 
