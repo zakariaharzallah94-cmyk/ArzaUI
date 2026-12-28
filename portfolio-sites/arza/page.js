@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cal
 /* ---------- ce qui est ouvert se ferme aussi avec le bouton retour du téléphone ---------- */
 const pile=[];let rang=0;
 window.ouvre=ferme=>{const o={ferme,n:++rang,l:0};try{history.pushState({arza:o.n},'');o.l=history.length}catch{}pile.push(o);return o};
-window.recule=()=>{const o=pile[pile.length-1];if(!o)return;const f=()=>{if(pile.includes(o)){pile.splice(pile.indexOf(o),1);o.ferme()}};if(o.l&&history.length===o.l&&history.state?.arza===o.n){history.back();setTimeout(f,260)}else f()};
+window.recule=()=>{const o=pile[pile.length-1];if(!o||o.part)return;o.part=1;const f=()=>{if(pile.includes(o)){pile.splice(pile.indexOf(o),1);o.ferme()}};if(o.l&&history.length===o.l&&history.state?.arza===o.n){history.back();setTimeout(f,260)}else f()};
 addEventListener('popstate',e=>{const n=e.state?.arza||0;while(pile.length&&pile[pile.length-1].n>n)pile.pop().ferme()});
 
 /* ---------- les quinze sites : dossier, fond, texte, police, nom, lieu, métier ---------- */
@@ -77,7 +77,9 @@ if(ARZA.mail){const s=encodeURIComponent('Un site pour mon entreprise');$$('[dat
 const P=$('#porte');let dedans=null,retour;const cadre=()=>{const r=(etroit()?cartes[a]:E).getBoundingClientRect();for(const[k,v]of[['a',r.top],['d',innerWidth-r.right],['f',innerHeight-r.bottom],['g',r.left]])P.style.setProperty('--'+k,Math.max(0,v)+'px')};
 function entre(id){const m=M.find(m=>m.id===id);if(!m||dedans)return;va(M.indexOf(m));dedans=id;window.ouvre(sort);window.VU=m;retour=document.activeElement;P.style.setProperty('--c',m.c);P.style.setProperty('--t',m.t);$('#pn').textContent=`${m.n}, site de démonstration`;const at=$('#att');at.textContent=m.n;at.style.font=po(m,Math.min(110,innerWidth*.13));
  cadre();P.classList.add('vue');P.offsetWidth;P.classList.add('pleine');document.body.classList.add('visite');$('#sortir').focus({preventScroll:true});taire(E.lastElementChild);cartes.forEach(taire);
- setTimeout(()=>{if(dedans!==id)return;const f=document.createElement('iframe');f.title=`Site ${m.n}`;f.allow='autoplay';f.onload=()=>setTimeout(()=>P.classList.add('pret'),300);f.src=`sites/${id}/index.html`;P.append(f)},calme?0:440)}
+ setTimeout(()=>{if(dedans!==id)return;const f=document.createElement('iframe');f.title=`Site ${m.n}`;f.allow='autoplay';f.onload=()=>{setTimeout(()=>P.classList.add('pret'),300);
+  /* les ancres du site n'ajoutent pas de page à remonter */
+  try{f.contentWindow.addEventListener('click',e=>{const l=e.target.closest?.('a[href^="#"]');if(l&&!e.defaultPrevented&&l.getAttribute('href').length>1){e.preventDefault();f.contentWindow.location.replace(l.getAttribute('href'))}})}catch{}};f.src=`sites/${id}/index.html`;P.append(f)},calme?0:440)}
 function sort(){if(!dedans)return;dedans=null;P.classList.remove('pret');document.body.classList.remove('visite');cadre();P.classList.remove('pleine');setTimeout(()=>{P.classList.remove('vue');P.querySelector('iframe')?.remove()},calme?0:510);lire(etroit()?cartes[a]:E.lastElementChild,M[a].id);retour?.focus?.({preventScroll:true})}
 $('#sortir').onclick=window.recule;$('#lemien').onclick=()=>window.appel();addEventListener('keydown',e=>{if(e.key==='Escape'&&dedans&&!$('dialog[open]'))window.recule()});
 }
