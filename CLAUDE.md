@@ -180,7 +180,7 @@
 - **Thème ARZA = noir et rouge avec une aura** (« pro », pas de rideau, de hangar ni de personnage), pour le site, le portfolio, les pubs et le logo (`logo-profil/arza-aura.png`). Le jaune est abandonné.
 - https://claude.ai/artifact/JRsGHiogoZrNSjFUmN5UcB (privé) : le « A » de laque sur l'eau rouge, quinze sites à essayer, le prix, les paiements, le rendez-vous. Méthode et étude des agences : skill `site-premium`.
 - **La salle ARZA** (`portfolio-sites/salle/`) : quinze écrans géants en feu sur une eau noire, boucle de 24 s, à filmer en plein écran dans le noir. https://claude.ai/artifact/6cRdoLhFatscyCoTR7ZHBV (privé).
-- **Pub « Ton site, il s'ouvre encore ? »** (`pub-397/`, 397 sites ouverts, 28 n'existent plus) et **post à faire défiler « 10 choses à vérifier sur ton site ce soir »** (`fiches.cjs`) : même décor. Méthode : skill `pub-produit`. Carnet des pubs passé en noir et rouge, avec les textes YouTube Shorts.
+- **Pub « Ton site, il s'ouvre encore ? »** (`pub-397/`, 397 sites ouverts, 28 n'existent plus), définitive envoyée le 28/12 (17 s ; relecteur 9/10, TikTok 7,3, leurs remarques corrigées ensuite), à poster le 03/01, et **post à faire défiler « 10 choses à vérifier sur ton site ce soir »** (`fiches.cjs`) : même décor. Méthode : skill `pub-produit`. Carnet des pubs passé en noir et rouge, avec les textes YouTube Shorts.
 - Carnet des 67 TikTok envoyés : `.claude/skills/regarder-video/references/carnet-tiktok.md`, à lire avant d'en regarder un nouveau.
 
 ## Pub des deux sites de luxe (24/12, « fais une pub à la fin ») — `pub-luxe/`
