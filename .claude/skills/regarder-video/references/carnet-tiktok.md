@@ -28,4 +28,4 @@ But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = f
 - `ZGdVhaxwF`, `ZGdVrXh95`, `ZGdVrt8Ty`, `ZGdVhQGVf`, `ZGdVh1QHu` listes de skills de design : nos méthodes les couvrent ; seul un contrôle de sécurité servirait à Aplomb (« go sécurité »).
 
 ## Pas vues (bloquées par TikTok) : redemander le fichier
-`ZGdV2odPd`, `ZGdVMBbQM`, `ZGdVr9JSq`, `ZGdVhssaJ`, `ZGdVD1cj1`.
+`ZGdV2odPd`, `ZGdVMBbQM`, `ZGdVr9JSq`, `ZGdVhssaJ`, `ZGdVD1cj1`, `ZGdVUq5kG` (@unefille.ia, 29/12). Instagram demande une connexion : reel `DhdrqVchEFH` (29/12) non vu, demander un enregistrement d’écran.
