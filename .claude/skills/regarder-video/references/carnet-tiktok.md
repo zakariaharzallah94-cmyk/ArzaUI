@@ -1,4 +1,4 @@
-# Carnet des TikTok envoyés par l'utilisateur (68 liens, 24 au 28/12)
+# Carnet des TikTok envoyés par l'utilisateur (70 liens, 24 au 29/12)
 But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = fin du lien `vm.tiktok.com/`.
 
 ## Sites
@@ -26,6 +26,10 @@ But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = f
 - `ZGdV24bQL` Colibri (trop lourd), `ZGdV2QR3o` NOCA (pour chercheurs), `ZGdVjq3sx` OpenClaude (code non autorisé), `ZGdVMFyJy` GODMOD3 (**refusé** : contourne les règles des IA), `ZGdVrXNhG` Graphify (projet trop petit),
   `ZGdVAeh9W` Treg (payant à la recherche), `ZGdVAbRaE` fichier Karpathy (déjà couvert), `ZGdVhBWkw` 20 commandes « secrètes » (n'existent pas), `ZGdVBdnUb` cinq connecteurs (déjà là ; PostHog plus tard pour Aplomb).
 - `ZGdVhaxwF`, `ZGdVrXh95`, `ZGdVrt8Ty`, `ZGdVhQGVf`, `ZGdVh1QHu` listes de skills de design : nos méthodes les couvrent ; seul un contrôle de sécurité servirait à Aplomb (« go sécurité »).
+
+## Organisation avec Claude
+- `ZGdVUpeoA` (hippo_vlt, 9 min 30, 197 600 vues, 13 442 enregistrements, vu le 29/12) : mémoire en fichiers séparés (état, décisions, offre, priorités, questions déjà tranchées), agents spécialisés, skills écrits sur mesure
+  au lieu d'être copiés, et un « conseil » : propositions, avocat du diable, décision, contrôle. On a déjà l'équivalent (CLAUDE.md, skills, relecteur, ads-tiktok). À garder : l'avocat du diable sur l'offre. Écartés : le grand conseil d'agents (tokens) et l'agent qui imite une personnalité réelle.
 
 ## Pas vues (bloquées par TikTok) : redemander le fichier
 `ZGdV2odPd`, `ZGdVMBbQM`, `ZGdVr9JSq`, `ZGdVhssaJ`, `ZGdVD1cj1`, `ZGdVUq5kG` (@unefille.ia, 29/12). Instagram demande une connexion : reel `DhdrqVchEFH` (29/12) non vu, demander un enregistrement d’écran.
