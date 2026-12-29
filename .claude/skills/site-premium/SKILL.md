@@ -19,6 +19,10 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Chaîne `tools/prospection/` : `liste.py <dossier>` (API recherche-entreprises, CA) → `sites.py <dossier>` (téléphones RGE ADEME, état du site) → `verif.py` (4 formes de l'adresse) → `cap.cjs` (capture téléphone) ; puis une recherche web par nom avant d'écrire « pas de site ».
 - Suivi des appels (25/12) : `python3 tools/prospection/suivi.py out/projet-sites/choix.json out/projet-sites/Suivi-des-appels.xlsx`, puis `recalc.py` de la skill xlsx. Relances 3, 7 et 14 jours après le premier appel, au jour ouvré, puis on arrête ; messages et réponses dans l’onglet « Messages ». **Relancer le script écrase ce que l’utilisateur a rempli** : partir de son fichier s’il en renvoie un.
 - Règles CNIL entre professionnels : message en rapport avec le métier, dire qui on est, refus simple, garder la trace d’un refus 3 ans.
+- **Liste d'appels de la semaine (29/12, « 20 appels par jour… d'abord 10 clients qui ont un site, après 10 qui n'ont pas de site », sans maquette)** : par entreprise, seulement nom, patron, CA et année, métier, adresse, numéro, site ou non, problèmes, améliorations.
+  `semaine.py` (état des sites) → `defauts.py` (mesures) → `patrons.py` (dirigeants, avec un saut dans la holding) → `voir.cjs` puis `fond.cjs <dossier> <k> <n>` (captures téléphone, liens morts, largeur, poids) → regarder chaque capture et n'écrire que ce qu'elle prouve.
+  Avant d'écrire « pas de site » : `autre-adresse.py` (nom de famille + métier, contrôle par le téléphone) a retrouvé le site de 12 entreprises qu'on croyait sans site, puis une recherche web par nom. Écarter les dirigeants « liquidateur » et les procédures collectives du BODACC (API opendatasoft, sans clé).
+  Codes 403 / 503 ≠ site mort (blocage ou proxy). Page privée et tableau fabriqués dans `out/projet-sites/semaine/` (jamais dans git).
 - Dépôt public : ne jamais y mettre la liste des entreprises (elle est dans `out/projet-sites/`, ignoré par git). Ne contacter personne sans l'accord de l'utilisateur.
 
 ## Portfolio et sites de démonstration (24/12) — `portfolio-sites/`, `pub-portfolio/`
