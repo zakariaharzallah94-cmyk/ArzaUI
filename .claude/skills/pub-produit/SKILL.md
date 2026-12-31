@@ -41,6 +41,9 @@ Exemple complet : `references/organiseur-auto.md`.
 
 Payer, régler ou comprendre pourquoi une vidéo ne décolle pas : skill `ads-manager-tiktok`.
 
+## Débuts et fabrication
+- Quinze débuts prêts : skill `hooks-arza`. Ordre des étapes et contrôle avant l'envoi : skill `chaine-montage` (`python3 tools/controle-video.py <mp4>`).
+
 ## Accroche (vidéo TikTok envoyée par l'utilisateur le 25/12, sur la taille du marché)
 - Ouvrir large (un problème que tout le monde reconnaît), puis resserrer sur le métier visé : la première phrase ne doit pas nommer la niche, sinon la vidéo n'est montrée qu'à elle.
 - **Recherche du 26/12 (61 vidéos françaises comparées) : `references/hooks-tiktok.md`**, à lire avant toute pub. L'essentiel : voix à l'image 0, première phrase sur eux, un jugement avant 5 s, le résultat à la fin, plusieurs débuts à tester.

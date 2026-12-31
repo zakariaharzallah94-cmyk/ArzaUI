@@ -22,6 +22,7 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - **Liste d'appels de la semaine (29/12, « 20 appels par jour… d'abord 10 clients qui ont un site, après 10 qui n'ont pas de site », sans maquette)** : par entreprise, seulement nom, patron, CA et année, métier, adresse, numéro, site ou non, problèmes, améliorations.
   `semaine.py` (état des sites) → `defauts.py` (mesures) → `patrons.py` (dirigeants, avec un saut dans la holding) → `voir.cjs` puis `fond.cjs <dossier> <k> <n>` (captures téléphone, liens morts, largeur, poids) → regarder chaque capture et n'écrire que ce qu'elle prouve.
   Avant d'écrire « pas de site » : `autre-adresse.py` (nom de famille + métier, contrôle par le téléphone) a retrouvé le site de 12 entreprises qu'on croyait sans site, puis une recherche web par nom. Écarter les dirigeants « liquidateur » et les procédures collectives du BODACC (API opendatasoft, sans clé).
+  Ne jamais écrire « impossible d'appeler d'un doigt » : un iPhone rend souvent cliquable un numéro écrit en texte. Écrire « pas de bouton d'appel » (corrigé le 31/12 sur 29 fiches).
   Codes 403 / 503 ≠ site mort (blocage ou proxy). Page privée et tableau fabriqués dans `out/projet-sites/semaine/` (jamais dans git).
 - Dépôt public : ne jamais y mettre la liste des entreprises (elle est dans `out/projet-sites/`, ignoré par git). Ne contacter personne sans l'accord de l'utilisateur.
 

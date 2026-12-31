@@ -4,6 +4,8 @@
 - `videos-arza` : toute vidéo TikTok ARZA ou vidéo 3D à personnages (règles, rendu, leçons) ; `motion-design-2d` : showreel 2D ;
   `motion-lancement` : « lancement d'appli » sans coupe avec mur d'images 3D (modèle testé `motion-lancement/`, d'après la vidéo envoyée le 24/12).
 - `pub-plongee` : pub sans coupe où un objet de chaque scène ouvre la suivante (« C'est pas la mer », jugée « très bien faite » le 28/12) ; outil général `modele/plongee.py`.
+- `chaine-montage` : une vidéo de l'idée à l'envoi en neuf étapes, contrôle avant envoi `tools/controle-video.py` ; trois projets GitHub comparés (OpenMontage, HyperFrames, Video Shotcraft : lus, rien d'installé) (31/12).
+- `hooks-arza` : quinze débuts de vidéo tous différents, prêts pour ARZA, avec leurs preuves et ceux déjà utilisés (31/12).
 - `pub-produit` : pub vidéo d'un produit e-commerce ; `clip-live` : clips de live de l'utilisateur.
 - `ads-manager-tiktok` : algorithme TikTok, réglages de publication, Promouvoir et Ads Manager, budgets, plan pub ARZA (27/12, documentation officielle lue + étude de 1 596 vidéos françaises).
 - `film-narratif` : film 2D rétro ou 3D Blender ; `jeu-web-3d` : jeu three.js en Artifact ; `jeu-roblox` : code Roblox.
@@ -231,7 +233,7 @@
   Il a refusé avant elle « 4 tests » (`pub-quatre/`, téléphone 3D) et voulait le site du couvreur hors de la vidéo. Méthode : skill `pub-plongee`.
 - **« Onze Cents »** (`portfolio-sites/verre/`, 28/12, « un site très impressionnant ») : verrerie inventée à Autun, on souffle son propre verre, calculé en direct. https://claude.ai/artifact/PkTRUBqhb8oV4AyRK6FZcw (privé ; relecteur 8/10 à la première version). Image refaite le 28/12 (« améliore la qualité du site ») : 7,5 puis 8,8/10, ses six derniers détails corrigés ensuite. Dans le portfolio public depuis le 28/12 (dossier `sites/verre/`) : toute correction est à faire aux deux adresses. Méthode : skill `site-film-3d`, « Sixième modèle ».
 - **Carnet du premier client** (`carnet-client/`) : treize réponses à copier, la fiche, le devis, les étapes. https://claude.ai/artifact/DuYY3GEsvrXEpQVwm1tjyW (privé). L'essayage : https://claude.ai/artifact/H3gu2KuKAkN6u2ngw8SYAf (privé).
-- **« Cent appels »** (29/12) : 100 couvreurs et menuisiers, 20 par jour du 4 au 8 janvier, 10 avec un site à refaire puis 10 sans site. https://claude.ai/artifact/8BAPN2Ukvh9dTYAHnsy5Nu (privé, à ne pas partager : noms et numéros). Méthode : skill `site-premium` ; données hors git.
+- **« Cent appels »** (29/12) : 100 couvreurs et menuisiers, 20 par jour du 4 au 8 janvier, 10 avec un site à refaire puis 10 sans site. Page « Cent appels » (adresse à retrouver par `list_artifacts`, jamais ici : noms et numéros ; vue publique le 31/12, dit à l'utilisateur). Méthode : skill `site-premium` ; données hors git.
 - **Aplomb** : page `/devis-en-regle` (13 mentions à cocher) et taux horaire TTC sur le devis, sur `claude/premium-tous-metiers`, pas en ligne (accord à demander). Même branche (27/12) : serveur placé à Paris (`regions: cdg1`), il tournait à Washington alors que la base est à Paris.
 
 ## Rendre un Artifact public (13/12, demande : « rend le jeu public sans besoin de se connecter »)
