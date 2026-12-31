@@ -34,9 +34,9 @@ def trace(pts, ep): m = np.zeros((TH * 2, TW * 2), np.uint8); cv2.polylines(m, [
 BLC, RGE = np.float32([.86, .84, .80]), np.float32([1.05, .060, .045]); u = np.linspace(0, 1, 60)
 RAT = mots([('RATÉ !', 34, 254, 146, 1)]); BLOC = np.zeros((TH * 2, TW * 2), np.uint8); cv2.fillPoly(BLOC, [np.int32([[20, 176], [800, 160], [812, 548], [28, 560]])], 255, cv2.LINE_AA); BLOC = BLOC.astype(np.float32) / 255 * (1 - cv2.dilate(RAT, np.ones((9, 9), np.uint8)))
 TX = {'trouve': (craie(mots([('TROUVE', 24, 196, 118, 2), ('LE', 24, 328, 118, 2), ('NUMÉRO', 24, 460, 118, 2)])), BLC), 'trait': (craie(trace(np.stack([24 + 372 * u, 488 + 7 * np.sin(u * 5) - 10 * u], -1), 11), .75), RGE),
-      'bloc': (craie(BLOC, .80), RGE), 'rate': (craie(RAT, .78), BLC), 'client': (craie(mots([('TON CLIENT', 24, 378, 80, 2), ('AUSSI.', 24, 470, 80, 2)])), BLC), 'encore': (craie(mots([('ON', 24, 214, 108, 2), ('RECOMMENCE', 24, 324, 80, 1)])), BLC), 'mieux': (craie(mots([('0,8 s', 22, 330, 186, 1)]), .72), BLC),
+      'bloc': (craie(BLOC, .80), RGE), 'rate': (craie(RAT, .78), BLC), 'client': (craie(mots([('TON CLIENT', 24, 378, 80, 2), ('AUSSI.', 24, 470, 80, 2)])), BLC), 'encore': (craie(mots([('ON', 24, 214, 108, 2), ('RECOMMENCE', 24, 324, 80, 1)])), BLC), 'mieux': (craie(mots([('TROUVÉ EN', 24, 178, 84, 1), ('0,8 s', 20, 372, 172, 1)]), .74), BLC),
       'prix': (craie(mots([('SITE COMPLET', 24, 172, 70, 1), ('1 000 €', 20, 336, 138, 0), ('TOUT COMPRIS', 24, 432, 71, 1)]), .76), BLC), 'tien': (craie(mots([('ET LE', 24, 262, 156, 2), ('TIEN ?', 24, 440, 156, 2)]), .70), BLC)}
-LG_ = {'trouve': [(60, 215), (215, 340), (320, 475)], 'bloc': [(60, 300)], 'rate': [(90, 270)], 'client': [(300, 385), (390, 480)], 'encore': [(100, 222), (240, 335)], 'mieux': [(130, 345)], 'tien': [(100, 270), (285, 450)], 'prix': [(70, 178), (195, 342), (350, 440)], 'trait': [(440, 540)]}
+LG_ = {'trouve': [(60, 215), (215, 340), (320, 475)], 'bloc': [(60, 300)], 'rate': [(90, 270)], 'client': [(300, 385), (390, 480)], 'encore': [(100, 222), (240, 335)], 'mieux': [(80, 184), (200, 390)], 'tien': [(100, 270), (285, 450)], 'prix': [(70, 178), (195, 342), (350, 440)], 'trait': [(440, 540)]}
 def ordre(n):   # 0..1 : moment où chaque point est écrit
     L_ = LG_[n]; m = (TX[n][0].max(0) > .3).nonzero()[0]; x0, x1 = m[0] - 4, m[-1] + 4; o = np.ones((TH, TW), np.float32) * 9; xx = np.clip((np.arange(TW) - x0) / (x1 - x0), 0, 1).astype(np.float32); cu = [0] + [(L_[i][1] + L_[i + 1][0]) // 2 for i in range(len(L_) - 1)] + [TH]
     for i in range(len(L_)): o[cu[i]:cu[i + 1]] = (i + xx) / len(L_)
@@ -63,7 +63,7 @@ def fond_cadran():
 GRAD, CHI = fond_cadran(); CH = {}
 for c_ in '30': _i = Image.new('L', (CW, 240)); ImageDraw.Draw(_i).text((CW / 2, 120), c_, 255, ANT(178), anchor='mm'); CH[c_] = np.asarray(_i, np.float32) / 255
 def haut(t):   # le chiffre du haut bascule : 3 au départ, 0 quand le temps est fini
-    B = [(1.5, '0'), (T['remonte'] + .42, '3'), (T['voix']['E5'] + 1.0, '0'), (T['fin'] - .34, '3')]; c, k = '3', 1.
+    B = [(T['sonne'] - .04, '0'), (T['remonte'] + .42, '3'), (T['voix']['E5'] + 2.1, '0'), (T['fin'] - .34, '3')]; c, k = '3', 1.
     for a, n in B:
         p = (t - a) / .16
         if p >= .5: c = n
@@ -71,7 +71,7 @@ def haut(t):   # le chiffre du haut bascule : 3 au départ, 0 quand le temps est
     o = np.zeros((CW, CW), np.float32); y0 = int(CW / 2 - CW / 2 * .60 - 120); o[y0:y0 + 240] = cv2.warpAffine(CH[c], np.float32([[1, 0, 0], [0, k, 120 * (1 - k)]]), (CW, 240), flags=cv2.INTER_AREA); return o
 LIS = np.clip((1 - RAY) * CW / 4, 0, 1)
 def cadran(reste, flash, ch):   # reste : fraction qui reste (1 = trois secondes) → (peinture, lumière propre)
-    a = reste * 2 * np.pi; k = np.clip((a - ANG) * RAY * CW / 2 * .7 + .5, 0, 1) * np.clip((.985 - RAY) * CW / 3, 0, 1) if reste > .002 else np.zeros_like(RAY); k = np.maximum(k, flash * np.clip((.985 - RAY) * CW / 3, 0, 1)) if flash else k
+    a = reste * 2 * np.pi; k = np.clip((a - ANG) * RAY * CW / 2 * .7 + .5, 0, 1) * np.clip((.985 - RAY) * CW / 3, 0, 1) if reste > .002 else np.zeros_like(RAY); k = np.maximum(k, flash * np.clip((.985 - RAY) * CW / 3, 0, 1) * np.clip((RAY - .80) * CW / 6, 0, 1)) if flash else k
     T_ = np.float32([.012, .012, .014]) * (1 - k[..., None]) + np.float32([.80, .022, .018]) * k[..., None]; z = np.maximum(np.maximum(GRAD, CHI), ch)[..., None]; T_ = T_ * (1 - z) + np.float32([.88, .84, .76]) * z
     def barre(dx=0, dy=0, fl=0):
         im = np.zeros((CW, CW), np.uint8); c = CW / 2 - .5; s, co = np.sin(a), np.cos(a); p = lambda r, l: (c + dx + CW / 2 * (r * s + l * co), c + dy + CW / 2 * (-r * co + l * s)); cv2.fillPoly(im, [np.round(np.float32([p(-.20, -.028), p(-.20, .028), p(.90, .009), p(.90, -.009)]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); cv2.circle(im, (int((c + dx) * 16), int((c + dy) * 16)), int(CW * .043 * 16), 255, -1, cv2.LINE_AA, 4); m = im.astype(np.float32) / 255; return cv2.GaussianBlur(m, (0, 0), fl) if fl else m
@@ -79,14 +79,16 @@ def cadran(reste, flash, ch):   # reste : fraction qui reste (1 = trois secondes
     return T_ * LIS[..., None], (k * (1 - np.maximum(z[..., 0], b[..., 0])) * LIS)[..., None] * np.float32([1., .018, .012])
 # ---------- l'écran ----------
 EW, EH = 720, 1572; ME = cv2.getPerspectiveTransform(carre(EW, EH), q4('ecran')); png = lambda n: lin(cv2.imread(f'{PG}{n}.png').astype(np.float32)[..., ::-1] / 255)
-VX = cv2.imread(PG + 'vieux.png')[..., ::-1]; VX = np.vstack([VX, VX[-300:]]); VE = VX.shape[1] / 980; V1 = cv2.resize(VX, None, fx=EW / VX.shape[1], fy=EW / VX.shape[1], interpolation=cv2.INTER_AREA); NF = cv2.resize(png('neuf'), (EW, EH), interpolation=cv2.INTER_AREA); AP, A2, *VI = (cv2.resize(png(n), (EW, EH), interpolation=cv2.INTER_AREA) for n in ['appel', 'appel2'] + [f'vide{i}' for i in range(10)] + [f'ecris{i}' for i in range(10)]); ye, xe = np.mgrid[0:EH, 0:EW].astype(np.float32); ra = 92
+VX = cv2.imread(PG + 'vieux.png')[..., ::-1]; VX = np.vstack([VX, VX[-300:]]); VE = VX.shape[1] / 980; V1 = cv2.resize(VX, None, fx=EW / VX.shape[1], fy=EW / VX.shape[1], interpolation=cv2.INTER_AREA); NF = cv2.resize(png('neuf'), (EW, EH), interpolation=cv2.INTER_AREA); AP, A2, *VI = (cv2.resize(png(n), (EW, EH), interpolation=cv2.INTER_AREA) for n in ['appel', 'appel2'] + ['vide0', 'plein', 'ecrisF'] + [f'ecris{i}' for i in range(10)]); ye, xe = np.mgrid[0:EH, 0:EW].astype(np.float32); ra = 92
 _d = np.hypot(np.maximum(np.abs(xe - EW / 2 + .5) - (EW / 2 - ra), 0), np.maximum(np.abs(ye - EH / 2 + .5) - (EH / 2 - ra), 0)); ARR = np.clip(ra - _d + .5, 0, 1); ILE = np.clip(26 - np.hypot(np.maximum(np.abs(xe - EW / 2) - 78, 0), ye - 48) + .5, 0, 1)
 NOIR = np.float32([.010, .0035, .005]) * (1 + 2.2 * np.exp(-((xe - EW * .5) ** 2 / 9e4 + (ye - EH * .42) ** 2 / 3e5)))[..., None]
 BAR = 100; _b = Image.new('RGB', (EW, BAR), (226, 231, 238)); _d2 = ImageDraw.Draw(_b); _f = ImageFont.truetype('/home/user/ArzaUI/pub-fuite/public/Figtree.ttf', 38); _d2.text((92, 48), '21:47', (20, 24, 32), _f, anchor='lm'); _d2.rounded_rectangle((EW - 128, 36, EW - 76, 60), 7, outline=(20, 24, 32), width=3); _d2.rectangle((EW - 122, 42, EW - 100, 54), (20, 24, 32)); BARRE = lin(np.asarray(_b, np.float32) / 255)
-def vieux(y, z, cx, flou):   # page de 980 de large, haut y, agrandie z autour de cx
-    w = 980 / z; h = w * EH / EW; o = 0; n = 1 if flou < 6 else 9
-    for i in range(n): m = np.float32([[EW / w, 0, -(cx * 980 - w * cx) * EW / w], [0, EW / w, BAR - (y + (i / max(1, n - 1) - .5) * flou) * EW / w]]); I_, e_ = (V1, EW / 980) if z < 1.25 else (VX, VE); m[:, :2] /= e_; o = o + cv2.warpAffine(I_, m, (EW, EH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-    o = lin(o / n / 255); o[:BAR] = BARRE; return o
+def vieux(y, z, cx, flou):   # page de 980 de large, haut y, agrandie z autour de cx ; flou = chemin parcouru pendant la pose
+    w = 980 / z; I_, e_ = (V1, EW / 980) if z < 1.25 else (VX, VE); m = np.float32([[EW / w, 0, -(cx * 980 - w * cx) * EW / w], [0, EW / w, BAR - y * EW / w]]); m[:, :2] /= e_
+    if z < 1.05 and flou > 8:
+        k = int(min(flou, 620) * e_) | 1; a = int(round(y * e_)) - BAR; o = cv2.blur(V1[np.clip(np.arange(a - k, a + EH + k), 0, len(V1) - 1)], (1, k))[k:k + EH]
+    else: o = cv2.warpAffine(I_, m, (EW, EH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    o = lin(o.astype(np.float32) / 255); o[:BAR] = BARRE; return o
 def pvieux(t): return cles(t, T['page'])
 def pose_ecran(V, W, k, z=1., dy=0.): q = cv2.warpAffine(np.dstack([W * ARR[..., None], ARR]) * k, np.float32([[z, 0, EW * (1 - z) / 2], [0, z, EH * (1 - z) / 2 + dy]]), (EW, EH), flags=cv2.INTER_AREA); return V * (1 - .82 * k * (dy == 0)) * (1 - q[..., 3:]) + q[..., :3]
 def monte(V, W, p):   # une page glisse par-dessus, depuis le bas
@@ -96,22 +98,42 @@ def sonnerie(V, dt):   # ronds qui partent de l'icône pendant l'appel
     for a in (0, .42, .84, 1.26): u = (dt - a) / .9; o = o + (np.exp(-((d - 122 - 50 * sort(u)) / 6) ** 2) * (1 - u) ** 1.2 * .34 * (d > 124) if 0 < u < 1 else 0)
     return V + (o[..., None] * np.float32([1, 1, 1]) if np.ndim(o) else 0)
 def page(t):
-    y, z, cx = cles(t, T['page']); V = vieux(y, z, cx, (cles(t + .006, T['page'])[0] - cles(t - .006, T['page'])[0]) * .75) * .66; a = (t - T['cercle']) / .22
+    y, z, cx = cles(t, T['page']); V = vieux(y, z, cx, abs(cles(t + .006, T['page'])[0] - cles(t - .006, T['page'])[0]) * .75) * .66; a = (t - T['cercle']) / .22
     if 0 < a and t < T['remonte'] + .1:   # le numéro était là : on l'entoure au feutre rouge
-        w = 980 / z; e = EW / w; X0, Y0 = (T['num'][0] - (cx * 980 - w * cx)) * e, BAR + (T['num'][1] - y) * e; q = np.linspace(-2.2, -2.2 + 6.7 * sort(a), 80); m = np.zeros((EH, EW), np.uint8); pt = np.stack([X0 + (196 + 5 * np.sin(q * .5)) * np.cos(q) + 4, Y0 + (66 + 6 * np.cos(q * .5)) * np.sin(q)], -1); cv2.polylines(m, [np.round(pt * 16).astype(np.int32)], False, 255, 13, cv2.LINE_AA, 4); u_ = np.clip(1.15 - np.hypot((xe - X0) / 190, (ye - Y0) / 34) ** 4, 0, 1)[..., None] * born(a); V = np.maximum(V - (.66 - V) * 1.9 * u_, 0) * np.float32([1, 1, 1]); m = (cv2.GaussianBlur(m, (0, 0), .8).astype(np.float32) / 255)[..., None]; V = V * (1 - m) + np.float32([.86, .012, .010]) * m
+        w = 980 / z; e = EW / w; X0, Y0 = (T['num'][0] - (cx * 980 - w * cx)) * e, BAR + (T['num'][1] - y) * e; q = np.linspace(-2.2, -2.2 + 6.7 * sort(a), 80); m = np.zeros((EH, EW), np.uint8); pt = np.stack([X0 + T['zm'] / 2.7 * (184 + 5 * np.sin(q * .5)) * np.cos(q) + 4, Y0 + T['zm'] / 2.7 * (58 + 6 * np.cos(q * .5)) * np.sin(q)], -1); cv2.polylines(m, [np.round(pt * 16).astype(np.int32)], False, 255, 13, cv2.LINE_AA, 4); u_ = np.clip(1.15 - np.hypot((xe - X0) / 205, (ye - Y0) / 32) ** 4, 0, 1)[..., None] * born(a); V = np.maximum(V - (.66 - V) * 1.9 * u_, 0) * np.float32([1, 1, 1]); m = (cv2.GaussianBlur(m, (0, 0), .8).astype(np.float32) / 255)[..., None]; V = V * (1 - m) + np.float32([.86, .012, .010]) * m
     return V
+CWD, CHT = 336, 482; CARTES = [lin(cv2.resize(cv2.imread(f'/home/user/ArzaUI/portfolio-sites/portfolio/img/w-{n}.webp'), (CWD, CHT), interpolation=cv2.INTER_AREA).astype(np.float32)[..., ::-1] / 255) for n in ('boxe', 'piscine', 'horloger', 'cape', 'bains', 'restaurant', 'vauquelot', 'lunettes', 'altana', 'chocolatier', 'electricien', 'verre')]
+FNA = np.float32([.006, .0015, .002]); BANDE = np.ones((6 * 496 + EH, EW, 3), np.float32) * FNA; _y, _x = np.mgrid[0:CHT, 0:CWD]; _c = np.clip(16 - np.hypot(np.maximum(np.abs(_x - CWD / 2 + .5) - CWD / 2 + 16, 0), np.maximum(np.abs(_y - CHT / 2 + .5) - CHT / 2 + 16, 0)) + .5, 0, 1)[..., None]
+for i, c_ in enumerate(CARTES): x0, y0 = 17 + 350 * (i % 2), 496 * (i // 2); BANDE[y0:y0 + CHT, x0:x0 + CWD] = c_ * _c + FNA * (1 - _c)
+RES = lin(cv2.resize(cv2.imread('/home/user/ArzaUI/portfolio-sites/portfolio/img/w-restaurant.webp'), (1097, EH), interpolation=cv2.INTER_CUBIC).astype(np.float32)[..., ::-1] / 255); TETE = 176
+def arza(t):   # la page d'ARZA : cases vides, puis les sites défilent, un doigt en ouvre un, et on écrit son métier
+    VIDE, PLEIN, FINI, *EC = VI; d = t - T['v6']
+    if d >= -.02:
+        n = int(born(d / .72) * 9); u = .30 * dou(d / .7); W = EC[n] * (1 - u) + FINI * u; k = dou((d - .76) / .22)
+        if k > 0: s = (ye > EH * (1 - k))[..., None]; W = W * (1 - s) + FINI * s
+        V = monte(PLEIN, W, (d + .02) / .28); return V
+    sc = float(cles(t, T['grille'])[0]); mv = abs(float(cles(t + .006, T['grille'])[0]) - float(cles(t - .006, T['grille'])[0])) * .75; h0 = 830 - sc; V = np.roll(VIDE, -int(sc), 0) if 0 < sc < EH else VIDE.copy(); lum = .30 + .70 * born(sc / 500)
+    if sc: V[max(0, EH - int(sc)):] = FNA
+    a = int(round(-h0)); B_ = BANDE[np.clip(np.arange(a - 90, a + EH + 90), 0, len(BANDE) - 1)]; B_ = (cv2.blur(B_, (1, int(mv) | 1)) if mv > 4 else B_)[90:90 + EH]; m = (ye[:, 0] >= h0)[:, None, None]; V = V * (1 - m) + B_ * lum * m; V[:TETE] = VIDE[:TETE]
+    if sc >= 630: V[TETE:TETE + 24] *= np.linspace(.2, 1, 24)[:, None, None]
+    o = t - T['ouvre']
+    if o > 0:   # la carte touchée s'agrandit et devient le site
+        k = dou(o / .26); x0, y0, x1, y1 = [u + (v - u) * k for u, v in zip((367, 188, 703, 670), (0, 0, EW, EH))]; e = (y1 - y0) / EH; W = cv2.warpAffine(RES, np.float32([[e, 0, (x0 + x1) / 2 - 1097 * e / 2], [0, e, y0]]), (EW, EH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); m = (np.clip(xe - x0, 0, 1) * np.clip(x1 - xe, 0, 1) * np.clip(ye - y0, 0, 1) * np.clip(y1 - ye, 0, 1))[..., None]; u = dou((o - .22) / .16); V = V * (1 - m) * (1 - .6 * k) + (W * (1 - u) + PLEIN * u) * m
+        if o > .75: V = presse(V, PLEIN, o - .80)
+    return V
+def presse(V, N, dt):   # le bouton s'enfonce sous le doigt et s'éclaire
+    if not -.05 < dt < 1.2: return V
+    c = 1 - .055 * np.exp(-((dt - .04) / .05) ** 2); x0, y0, x1, y1 = [int(v * EW / 390) for v in (8, 258, 382, 412)]; b = N[y0:y1, x0:x1]; hh, ww = b.shape[:2]; b = cv2.warpAffine(b, np.float32([[c, 0, ww * (1 - c) / 2], [0, c, hh * (1 - c) / 2]]), (ww, hh), borderMode=cv2.BORDER_REPLICATE); V = V.copy(); V[y0:y1, x0:x1] = b * (1 + .55 * np.exp(-(max(dt, 0) / .16) ** 2) * (dt > 0) * np.clip((b[..., :1] - .35) * 6, 0, 1)); return V
 def ecran(t):
     if t < T['neuf'] + .5:
         V = page(t)
-        if T['appel'] <= t < T['remonte'] + .30: d = t - T['appel']; v = ent((t - T['remonte']) / .22); V = pose_ecran(V, sonnerie(AP, d), born(d / .08), .80 + .20 * ress(d / .30, .7, 6), -v * EH)
+        if T['appel'] <= t < T['remonte'] + .30: d = t - T['appel']; v = ent((t - T['remonte']) / .22); V = pose_ecran(V, sonnerie(AP, d), 1., 1., -v * EH) if v else monte(V, sonnerie(AP, d), d / .26)
         if t < T['neuf']: return V
     else: V = NF
-    N_ = NF; dt = t - T['tape']
-    if -.05 < dt < 1.2:
-        c = 1 - .055 * np.exp(-((dt - .04) / .05) ** 2); x0, y0, x1, y1 = [int(v * EW / 390) for v in (8, 258, 382, 412)]; b = NF[y0:y1, x0:x1]; hh, ww = b.shape[:2]; b = cv2.warpAffine(b, np.float32([[c, 0, ww * (1 - c) / 2], [0, c, hh * (1 - c) / 2]]), (ww, hh), borderMode=cv2.BORDER_REPLICATE); N_ = NF.copy(); N_[y0:y1, x0:x1] = b * (1 + .55 * np.exp(-(max(dt, 0) / .16) ** 2) * (dt > 0) * np.clip((b[..., :1] - .35) * 6, 0, 1))
+    N_ = presse(NF, NF, t - T['tape'])
     V = monte(V, N_, (t - T['neuf']) / .30) * .92
-    if t >= T['appel2']: d = t - T['appel2']; V = pose_ecran(V, sonnerie(A2, d), born(d / .08), .80 + .20 * ress(d / .30, .7, 6))
-    if t >= T['vide']: d = t - T['v6']; n = int(born((t - T['v7'] - .1) / 1.1) * 9) if d < 0 else 10 + int(born(d / .85) * 9); V = monte(V, VI[n], (t - T['vide']) / .32)
+    if t >= T['appel2']: d = t - T['appel2']; V = monte(V, sonnerie(A2, d), d / .26)
+    if t >= T['vide']: V = monte(V, arza(t), (t - T['vide']) / .30)
     if t >= T['reprise']: k = dou((t - T['reprise']) / .18); s = (ye < EH * k)[..., None]; V = V * (1 - s) + s * cv2.warpAffine(page(0.), np.float32([[1, 0, 0], [0, 1, -EH * (1 - k)]]), (EW, EH), borderMode=cv2.BORDER_REPLICATE)
     return V
 # ---------- le doigt : trois lumières rendues par doigt.py ----------
@@ -122,8 +144,8 @@ def doigt(S, t, w, Ve):   # posé dans le plan de l'écran ; ombre douce qui s'�
     if not DO or x > 1.3: return S
     e = np.linalg.norm(q4('ecran')[1] - q4('ecran')[0]) / .0665 / DO['ppm'] * (1 + .05 * h); p = cv2.perspectiveTransform(np.float32([[[x * EW, y * EH]]]), ME)[0, 0]; a = np.radians(-4 + 5 * (y - .5)); c, s = np.cos(a) * e, np.sin(a) * e; X0, Y0 = DO['x'], DO['y']; M = np.float32([[c, -s, p[0] - c * X0 + s * Y0], [s, c, p[1] - s * X0 - c * Y0]])
     om = lambda dx, dy, fl: cv2.GaussianBlur(cv2.warpAffine(DA, M + np.float32([[0, 0, dx * E], [0, 0, dy * E]]), (SW, SH), flags=cv2.INTER_AREA), (0, 0), fl * E)
-    S = S * (1 - (.52 - .16 * h) * om(-30 - 46 * h, 26 + 30 * h, 13 + 16 * h)[..., None]) * (1 - .55 * (1 - h) * om(-7, 7, 5)[..., None])
-    li = float(Ve.mean()) * 4; q = sum(k * cv2.warpAffine(DC[n], M, (SW, SH), flags=cv2.INTER_AREA) for n, k in (('lampe', w[0] * 1.25), ('rouge', min(w[1], 1.1) * .26), ('ecran', li))); al = cv2.warpAffine(DA, M, (SW, SH), flags=cv2.INTER_AREA)[..., None]; return S * (1 - al) + q[..., :3] * DOSE
+    S = S * (1 - (.60 - .20 * h) * om(-58 - 40 * h, 34 + 30 * h, 19 + 16 * h)[..., None]) * (1 - .55 * (1 - h) * om(-7, 7, 5)[..., None])
+    li = float(Ve.mean()) * 4; q = sum(k * cv2.warpAffine(DC[n], M, (SW, SH), flags=cv2.INTER_AREA) for n, k in (('lampe', w[0] * 1.25), ('rouge', min(w[1], 1.1) * .12), ('ecran', li))); al = cv2.warpAffine(DA, M, (SW, SH), flags=cv2.INTER_AREA)[..., None]; return S * (1 - al) + q[..., :3] * DOSE
 DOSE = np.float32([.74, .80, .84])
 MSK = cv2.warpPerspective(ARR, ME, (SW, SH), flags=cv2.INTER_AREA)[..., None]; AURA = {}
 def reste(t):   # l'aiguille avance par petits crans
@@ -144,7 +166,7 @@ def camera(t):   # matrice plaque → image
 def image(t):
     w = cles(t, T['lum']); s = t - T['sonne']; al = max(0., 1 - s / 1.6) * (.62 + .38 * np.cos(s * 2 * np.pi * 2.6)) if 0 <= s < 1.6 else 0.; w = w * [1 - .35 * al, 1, 1 - .4 * al]; w[1] += .55 * al
     S = sum(float(w[i]) * P[g] for i, g in enumerate(G)); Di = sum(float(w[i]) * D[g] for i, g in enumerate(G))
-    A, C = table_craie(t); C = cv2.warpPerspective(C, MT, (SW, SH), flags=cv2.INTER_AREA); S = S * (1 - .5 * cv2.warpPerspective(A, MT, (SW, SH), flags=cv2.INTER_AREA)[..., None]) + C * (Di + .06)
+    m_ = np.clip(Di.sum(-1, keepdims=True) * 6, 0, 1); S = S * (1 - m_ * np.float32([.02, .22, .20])); A, C = table_craie(t); C = cv2.warpPerspective(C, MT, (SW, SH), flags=cv2.INTER_AREA); S = S * (1 - .5 * cv2.warpPerspective(A, MT, (SW, SH), flags=cv2.INTER_AREA)[..., None]) + C * (Di * 1.12 + .06)
     tr = np.exp(-max(0, s) * 4) * np.sin(s * 210) * 2.6 if 0 <= s < .9 else 0.; r_ = reste(t); fl = (.5 + .5 * np.cos(s * 2 * np.pi * 2.6)) * .8 if 0 <= s < .96 else 0.; pe, lu = cadran(r_, fl, haut(t)); S += cv2.warpPerspective(pe, MC, (SW, SH), flags=cv2.INTER_AREA) * Di; LU = cv2.warpPerspective(lu, MC, (SW, SH), flags=cv2.INTER_AREA) * (.30 + .75 * fl); S += LU
     cx, cy = q4('cadran').mean(0); 
     if tr:   # le chronomètre vibre sur l'ardoise
