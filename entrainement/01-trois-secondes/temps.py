@@ -1,0 +1,10 @@
+"""Toutes les secondes de la vidéo, à partir des voix retenues (voix.json) → temps.json"""
+import json, os
+os.chdir(os.path.dirname(os.path.abspath(__file__))); V = json.load(open('voix.json')) if os.path.exists('voix.json') else dict(E1=[1.92, {}], E2=[1.6, {'ton': .62}], E3=[.8, {}], E4=[1.5, {}], E5=[1.8, {}])
+d = {k: v[0] for k, v in V.items()}; S = 3.0; v2 = S + .52; e2 = v2 + d['E2']; v3 = e2 + .16; rem = v3 + .05; dep = v3 + d['E3'] + .06; neuf = dep - .18; tape = dep + .8; v4 = tape + .16; v5 = v4 + d['E4'] + .20; fin = v5 + d['E5'] + .30
+T = dict(fin=round(fin, 3), voix=dict(E1=.04, E2=v2, E3=v3, E4=v4, E5=v5), sonne=S, ferme=S + .20, appel=v2 + V['E2'][1].get('ton', .62) - .02, remonte=rem, depart=dep, neuf=neuf, tape=tape, appel2=v4 + d['E4'] * .72, vide=v5 - .06, reprise=fin - .10,
+ page=[[0, [0, 1, 0]], [.30, [720, 1, 0]], [.50, [760, 1, 0]], [.82, [1900, 1, 0]], [1.0, [1950, 1, 0]], [1.30, [2650, 1, 0]], [1.45, [2650, 1, 0]], [1.80, [1240, 1, .2]], [1.95, [1240, 1, .2]], [2.30, [1900, 2.05, .56]], [3., [2010, 2.15, .62]]],
+ craie=[['trouve', -9, S + .02, .1], ['trait', .95, S + .02, .35], ['rate', v2 - .05, v3 - .02, .26], ['client', v2 + V['E2'][1].get('ton', .62), v3 - .02, .42], ['mieux', tape + .10, v5 - .14, .34], ['tien', v5 + .02, fin - .16, .46]],
+ lum=[[0, [1.05, .95, .40]], [2.2, [.80, 1.25, .30]], [S, [.55, 1.6, .22]], [e2, [.55, 1.15, .22]], [dep, [1.1, .70, .40]], [tape + .1, [1.6, .38, .60]], [v5 - .1, [1.5, .42, .55]], [v5 + .5, [.95, 1.1, .35]], [fin, [1.05, .95, .40]]],
+ cam=[[0, [682, 1120, 1.05, -.8, 0]], [S, [694, 1108, 1.10, .5, .02]], [S + .7, [676, 1140, 1.04, 0, 0]], [v3, [680, 1128, 1.08, -.6, .02]], [dep, [664, 1235, 1.07, .5, .04]], [tape, [668, 1190, 1.10, .8, .04]], [v5, [684, 1130, 1.06, 0, .01]], [fin, [682, 1120, 1.05, -.8, 0]]], chocs=[S, tape])
+json.dump(T, open('temps.json', 'w'), indent=0); print(T['fin'], {k: round(v, 2) for k, v in T['voix'].items()}, 'remonte', round(rem, 2), 'départ', round(dep, 2), 'tape', round(tape, 2))

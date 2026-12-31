@@ -1,0 +1,27 @@
+"""Bande-son : voix devant, un vrai bruit par geste, pas de musique. → public/son.wav, −14 LUFS. Sons CC0 : wyzowl/sfx-kit ; BigSoundBank 2138 chronomètre, 2657 réveil mécanique, 0541 craie au tableau, 1289 pluie."""
+import glob, json, os, re, subprocess
+os.chdir(os.path.dirname(os.path.abspath(__file__))); D = open('../../pub-dix/son.py').read(); T_ = json.load(open('temps.json'))
+S = open('../../pub-portfolio/son.py').read(); tete, reste = S.split("\ntic, clic, pop, cloche = "); fin = 'rv = Pedalboard(' + reste.split('rv = Pedalboard(')[1]
+tete = re.sub(r"C = open.*?\nT = .*?\n", '', tete, flags=re.S).replace("float(re.search(r\"DUREE = ([\\d.]+)\", C).group(1))", str(T_['fin'])); exec(tete); T = T_; exec(D[D.index('KIT = '):D.index('TIC = (')]); V = T['voix']
+TK = (.09, .67); PC = (9.05, 9.50, 10.70, 11.15, 11.70, 12.30, .10, 4.55, 5.50)
+def tic(t, i, g=.55): pose(b('2138', TK[i % 2], .085, 1. + .02 * (i % 3), .03), t - .004, g, .28, .06)
+def trait(t, i, d=.10, g=.62): pose(b('0541', PC[i % 9] - .02, d, 1. + .05 * (i % 4), .03), t - .015, g, -.35, .12)
+def ecrit(t, d, n, g=.62): [trait(t + d * j / n, j + n, d / n * .95, g) for j in range(n)]
+def efface(t): pose(k('foley-fabric-slide', 1.25), t, .60, -.3, .06); pose(k('foley-paper-slide', .9), t + .02, .26, -.3, .06)
+for i in range(29): tic(i * .1, i, .50 + .22 * (i / 29) ** 2)
+for a, b_ in ((0, .30), (.50, .82), (1.0, 1.30), (1.45, 1.80)): pose(k('foley-glass-slide', 1.3)[:int(.2 * SR)], a + .02, .26, .05, .04)   # le doigt qui fait défiler
+pose(k('foley-glass-touch', 1.1), 1.98, .30, .05, .04); ecrit(T['craie'][1][1], .30, 2, .55)
+q = T['sonne']; pose(fondu(b('2657', .16, .95, 1.12, .3), .002, .35), q, 1.05, .28, .22); pose(k('impact-deep-soft', .85), q, .75, 0, .1); pose(k('foley-glass-touch', .7), q + .01, .45, .28, .1)
+pose(k('swipe-fast-soft'), T['ferme'], .34, .05, .05); efface(T['craie'][0][2] + .16)
+r = T['craie'][2]; ecrit(r[1], r[3], 4, .80); c = T['craie'][3]; ecrit(c[1], c[3], 7, .50)
+pose(k('click-tap-firm', .9), T['appel'] - .02, .50, .05, .04); a_ = np.sin(2 * np.pi * 440 * np.arange(int(.42 * SR)) / SR); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel'] + .32, .16, .05, .1)
+efface(T['craie'][2][2]); pose(k('swipe-fast-soft', 1.1), T['remonte'], .30, .05, .05)
+n = 9; m = T['remonte'] + .02; d = T['depart'] - .10 - m; [pose(k('mechanical-ratchet-light', 1.0 + .05 * j)[:int(.07 * SR)], m + d * j / n, .50, .28, .05) for j in range(n)]
+pose(k('click-latch-firm', 1.1), T['depart'] - .02, .60, .28, .06); pose(k('foley-card-slide', 1.1), T['neuf'], .42, .05, .06)
+for i in range(1, 8): tic(T['depart'] + i * .1, i, .62)
+z = T['tape']; pose(k('click-tap-firm', .85), z - .02, .80, .05, .05); pose(k('mechanical-switch-heavy', 1.15), z + .02, .62, .28, .08); pose(k('tone-ding-mid', 1.0), z + .05, .30, .1, .25)
+pose(k('click-tap-firm', .95), T['appel2'], .46, .05, .04); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel2'] + .22, .16, .05, .1); pose(k('foley-card-slide', 1.0), T['vide'], .44, .05, .06); x = T['craie'][4]; ecrit(x[1], x[3], 4, .66); efface(x[2]); y = T['craie'][5]; ecrit(y[1], y[3], 7, .62); efface(y[2]); trait(T['fin'] - .55, 3, .10, .35)
+tt = np.arange(N) / SR; pl = np.tile(b('1289', 2., 9., 1., .4, 160, 7500), 3)[:N]; pl *= .0062 / np.sqrt((pl ** 2).mean()); sec += pl[:, None]
+v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e_ = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); du = 1 - .45 * np.clip(e_ / .03, 0, 1); du = np.convolve(du, np.ones(4800) / 4800, 'same')
+sec *= du[:, None]; mouille *= du[:, None]; sec *= .85; sec += v[:, None] * 1.45
+exec(fin)
