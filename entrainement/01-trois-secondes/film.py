@@ -139,7 +139,7 @@ def courbe(x): x = np.maximum(x, 0); x = x * (2.51 * x + .03) / (x * (2.43 * x +
 VIG = 1 - .42 * np.clip(np.hypot((np.mgrid[0:H, 0:L][1] - L / 2) / L * 1.05, (np.mgrid[0:H, 0:L][0] - H * .46) / H) - .38, 0, 1)[..., None].astype(np.float32) * 1.6
 def camera(t):   # matrice plaque → image
     x, y, z, ro, inc = cles(t, T['cam']); s = t - T['sonne']; tr = np.exp(-max(0, s) * 4.5) if 0 <= s < .75 else 0; x += 5 * np.sin(t * 1.7) + 9 * tr * np.sin(s * 170); y += 4 * np.sin(t * 1.3 + 1) + 7 * tr * np.cos(s * 143); ro += .12 * np.sin(t * 1.1) + .45 * tr * np.sin(s * 120)
-    for a in T['chocs']: z += .022 * np.exp(-max(0, t - a) * 9) * (t >= a)
+    for a in T['chocs']: z += .022 * np.exp(-max(0, t - a) * 9) * born((t - a) / .05)
     e = 1080 / 1350 * z / E; a = np.radians(ro); c, si = np.cos(a) * e, np.sin(a) * e; A = np.float64([[c, -si, 540 - c * x * E + si * y * E], [si, c, 960 - si * x * E - c * y * E], [0, 0, 1]]); pe = np.eye(3); pe[2, 1] = inc / 1920; pe[2, 2] = 1 - inc / 2; return pe @ A
 def image(t):
     w = cles(t, T['lum']); s = t - T['sonne']; al = max(0., 1 - s / 1.6) * (.62 + .38 * np.cos(s * 2 * np.pi * 2.6)) if 0 <= s < 1.6 else 0.; w = w * [1 - .35 * al, 1, 1 - .4 * al]; w[1] += .55 * al
