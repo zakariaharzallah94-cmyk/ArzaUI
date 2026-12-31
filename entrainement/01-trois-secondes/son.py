@@ -20,7 +20,7 @@ n = 9; m = T['remonte'] + .02; d = T['depart'] - .10 - m; [pose(k('mechanical-ra
 pose(k('click-latch-firm', 1.1), T['depart'] - .02, .60, .28, .06); pose(k('foley-card-slide', 1.1), T['neuf'], .42, .05, .06)
 for i in range(1, 8): tic(T['depart'] + i * .1, i, .62)
 z = T['tape']; pose(k('click-tap-firm', .85), z - .02, .80, .05, .05); pose(k('mechanical-switch-heavy', 1.15), z + .02, .62, .28, .08); pose(k('tone-ding-mid', 1.0), z + .05, .30, .1, .25)
-pose(k('click-tap-firm', .95), T['appel2'], .46, .05, .04); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel2'] + .22, .16, .05, .1); pose(k('foley-card-slide', 1.0), T['vide'], .44, .05, .06); x = T['craie'][5]; ecrit(x[1], x[3], 4, .66); efface(x[2]); y = T['craie'][6]; ecrit(y[1], y[3], 7, .62); efface(y[2]); y = T['craie'][7]; ecrit(y[1], y[3], 6, .62); efface(y[2]); y = T['craie'][8]; ecrit(y[1], y[3], 3, .5)
+pose(k('click-tap-firm', .95), T['appel2'], .46, .05, .04); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel2'] + .22, .16, .05, .1); pose(k('foley-card-slide', 1.0), T['vide'], .44, .05, .06); x = T['craie'][5]; ecrit(x[1], x[3], 4, .66); efface(x[2]); y = T['craie'][6]; ecrit(y[1], y[3], 7, .62); efface(y[2]); y = T['craie'][7]; ecrit(y[1], y[3], 6, .62); efface(y[2]); y = T['craie'][9]; ecrit(y[1], y[3], 7, .55); efface(y[2]); y = T['craie'][8]; ecrit(y[1], y[3], 3, .5)
 n = 1
 while V['E5'] + n * .1 < min(T['fin'] - .56, V['E5'] + 2.3): tic(V['E5'] + n * .1, n, .50); n += 1
 for j in range(7): pose(k('mechanical-ratchet-light', 1.05 + .05 * j)[:int(.07 * SR)], T['fin'] - .52 + .46 * j / 7, .42, .28, .05)
