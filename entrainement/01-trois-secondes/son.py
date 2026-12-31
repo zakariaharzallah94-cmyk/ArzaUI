@@ -8,7 +8,8 @@ def tic(t, i, g=.55): pose(b('2138', TK[i % 2], .085, 1. + .02 * (i % 3), .03), 
 def trait(t, i, d=.10, g=.62): pose(b('0541', PC[i % 9] - .02, d, 1. + .05 * (i % 4), .03), t - .015, g, -.35, .12)
 def ecrit(t, d, n, g=.62): [trait(t + d * j / n, j + n, d / n * .95, g) for j in range(n)]
 def efface(t): pose(k('foley-fabric-slide', 1.25), t, .60, -.3, .06); pose(k('foley-paper-slide', .9), t + .02, .26, -.3, .06)
-for i in range(29): tic(i * .1, i, .50 + .22 * (i / 29) ** 2)
+for i in range(29): tic(i * .1, i, .55 + .95 * (i / 29) ** 1.6)
+for i in range(9): tic(2.05 + i * .1, i + 1, .55 + .5 * i / 9)   # deux fois plus serré dans la dernière seconde
 for a in (.24, .68, 1.12, 1.60, 1.92, 2.22, 2.46, 2.70): pose(k('foley-glass-slide', 1.3 + .1 * (a > 1.5))[:int(.16 * SR)], a - .03, .34, .05, .04); pose(k('foley-glass-touch', 1.3)[:int(.1 * SR)], a - .05, .16, .05, .03)   # le doigt qui fait défiler
 ecrit(T['craie'][1][1], .30, 2, .55)
 q = T['sonne']; pose(fondu(b('2657', .16, .95, 1.12, .3), .002, .35), q, 1.05, .28, .22); pose(k('impact-deep-soft', .85), q, .75, 0, .1); pose(k('foley-glass-touch', .7), q + .01, .45, .28, .1)
@@ -20,13 +21,14 @@ n = 9; m = T['remonte'] + .02; d = T['depart'] - .10 - m; [pose(k('mechanical-ra
 pose(k('click-latch-firm', 1.1), T['depart'] - .02, .60, .28, .06); pose(k('foley-card-slide', 1.1), T['neuf'], .42, .05, .06)
 for i in range(1, 8): tic(T['depart'] + i * .1, i, .62)
 z = T['tape']; pose(k('click-tap-firm', .85), z - .02, .80, .05, .05); pose(k('mechanical-switch-heavy', 1.15), z + .02, .62, .28, .08); pose(k('tone-ding-mid', 1.0), z + .05, .30, .1, .25)
-pose(k('click-tap-firm', .95), T['appel2'], .46, .05, .04); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel2'] + .22, .16, .05, .1); pose(k('foley-card-slide', 1.0), T['vide'], .44, .05, .06); x = T['craie'][5]; ecrit(x[1], x[3], 4, .66); efface(x[2]); y = T['craie'][6]; ecrit(y[1], y[3], 7, .62); efface(y[2]); y = T['craie'][7]; ecrit(y[1], y[3], 6, .62); efface(y[2]); y = T['craie'][9]; ecrit(y[1], y[3], 7, .55); efface(y[2]); y = T['craie'][8]; ecrit(y[1], y[3], 3, .5)
+pose(k('click-tap-firm', .95), T['appel2'], .46, .05, .04); pose(fondu(filtre(a_ * .2, 300, 3000), .01, .03), T['appel2'] + .22, .16, .05, .1); pose(k('foley-card-slide', 1.0), T['vide'], .44, .05, .06); x = T['craie'][5]; ecrit(x[1], x[3], 4, .66); efface(x[2]); y = T['craie'][6]; ecrit(y[1], y[3], 7, .62); efface(y[2]); y = T['craie'][7]; ecrit(y[1], y[3], 11, .60); efface(y[2]); y = T['craie'][9]; ecrit(y[1], y[3], 7, .55); efface(y[2]); y = T['craie'][8]; ecrit(y[1], y[3], 3, .5)
 n = 1
-while V['E5'] + n * .1 < min(T['fin'] - .56, V['E5'] + 2.3): tic(V['E5'] + n * .1, n, .50); n += 1
+while V['E5'] + n * .1 < V['E5'] + 2.25: tic(V['E5'] + n * .1, n, .62); n += 1
+for j in range(9): pose(k('click-tap-firm', 1.35 + .05 * (j % 4))[:int(.05 * SR)], T['v7'] + .1 + 1.1 * (j + 1) / 9, .22, .05, .03)
 for j in range(7): pose(k('mechanical-ratchet-light', 1.05 + .05 * j)[:int(.07 * SR)], T['fin'] - .52 + .46 * j / 7, .42, .28, .05)
 for j in range(9): pose(k('click-tap-firm', 1.5 + .06 * (j % 3))[:int(.05 * SR)], T['v6'] + .85 * (j + 1) / 9, .20, .05, .03)
 for q_ in (1.5, T['remonte'] + .42, V['E5'] + 1.0): pose(k('click-latch-firm', 1.5), q_ + .06, .24, .28, .05)
-tt = np.arange(N) / SR; pl = np.tile(b('1289', 2., 9., 1., .4, 160, 7500), 3)[:N]; pl *= .0085 / np.sqrt((pl ** 2).mean()); sec += pl[:, None]
+tt = np.arange(N) / SR; pl = np.tile(b('1289', 2., 9., 1., .4, 160, 7500), 3)[:N]; pl *= .0085 / np.sqrt((pl ** 2).mean()); pl *= 1 + 4.5 * np.clip((tt - T['neuf']) / .15, 0, 1) * np.clip((T['vide'] + .1 - tt) / .3, 0, 1); sec += pl[:, None]
 v, vsr = sf.read('public/voix.wav'); v = np.pad(v, (0, max(0, N - len(v))))[:N]; e_ = np.sqrt(np.convolve(v ** 2, np.ones(3600) / 3600, 'same')); du = 1 - .45 * np.clip(e_ / .03, 0, 1); du = np.convolve(du, np.ones(4800) / 4800, 'same')
 sec *= du[:, None]; mouille *= du[:, None]; sec *= .85; sec += v[:, None] * 1.45
 exec(fin.replace('-3.4 / 20', '-4.8 / 20'))

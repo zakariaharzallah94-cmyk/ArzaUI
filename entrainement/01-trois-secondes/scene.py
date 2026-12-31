@@ -5,7 +5,7 @@ D_ = '/home/user/ArzaUI/portfolio-sites/tools/'; exec(open(D_ + 'atelier.py').re
 CIRC = {}; g = np.random.default_rng(5)
 def allume(c, o): CIRC.setdefault(c, []).append(o); return o
 # ---------- l'ardoise : feuillets clivés, éclats, poussière de craie ----------
-AR = mat('ardoise', (.03, .033, .038), .5); N, Lk, b = nl(AR); v = vmul(N, Lk, coord(N), 5.2); im = image_(N, Lk, v, ph('slate_floor_03', 'Displacement', '2k'), True)
+AR = mat('ardoise', (.022, .026, .032), .5); N, Lk, b = nl(AR); v = vmul(N, Lk, coord(N), 5.2); im = image_(N, Lk, v, ph('slate_floor_03', 'Displacement', '2k'), True)
 f1 = bruit(N, Lk, vmul(N, Lk, coord(N), (9, 5, 1)), 1.6, 9, .62, .6); pal = N.new('ShaderNodeMath'); pal.operation = 'SNAP'; Lk.new(f1, pal.inputs[0]); pal.inputs[1].default_value = .055   # marches des feuillets
 q = relief(N, Lk, b, f1, .75, .0036); q = relief(N, Lk, b, pal.outputs[0], .30, .0011, q); q = relief(N, Lk, b, im, .35, .0009, q); relief(N, Lk, b, bruit(N, Lk, coord(N), 900, 4, .6), .22, .00012, q)
 Lk.new(rampe(N, Lk, bruit(N, Lk, vmul(N, Lk, coord(N), (14, 7, 1)), 1.4, 8, .66), [(.30, (.016, .018, .022)), (.52, (.034, .037, .044)), (.72, (.060, .063, .070))]), b.inputs['Base Color']); Lk.new(plage(N, Lk, bruit(N, Lk, coord(N), 38, 7, .6), .3, .7, .30, .62), b.inputs['Roughness'])
@@ -31,8 +31,8 @@ def bras(ang, r0, r1, ray, m, crans=0):
 bras(62, .0225, .0285, .0022, brosse); bras(62, .0282, .0345, .0044, chrome, 34); bras(20, .0228, .0278, .0018, brosse); bras(20, .0274, .0302, .0030, lq); bras(104, .0228, .0278, .0018, brosse); bras(104, .0274, .0302, .0030, chrome, 0)
 t = np.linspace(0, 2 * PI, 90); 
 # ---------- un bâton de craie, un crayon de charpentier rouge, deux clous de cuivre, des miettes ----------
-cr = matiere('craie', 'white_plaster_02', 22., .5, .0004, ru=(.8, .95), val=1.25); V, F = tour([(.0001, 0), (.0040, .0002), (.0046, .0012), (.0047, .02), (.0046, .0372), (.0036, .0386), (.0020, .0394), (.0001, .0396)], 64); V = np.array(V); V += (V[:, 2:] > .0375) * g.normal(0, .00035, V.shape); o = objet('craie', V, F, cr); o.location = (.0490, .0165, .0047); o.rotation_euler = (PI / 2, 0, math.radians(-11)); o.rotation_mode = 'XYZ'
-for i in range(70): a = g.uniform(0, 6.3); d = abs(g.normal(0, .0045)); s = .00008 + abs(g.normal(0, .00012)); o = sphere('miette', s, cr, 8, (.0490 + d * math.cos(a), .0185 + d * math.sin(a), s * .5)); o.scale = (1, g.uniform(.5, 1), .5)
+# (retiré : sans rôle) cr = matiere('craie', 'white_plaster_02', 22., .5, .0004, ru=(.8, .95), val=1.25); V, F = tour([(.0001, 0), (.0040, .0002), (.0046, .0012), (.0047, .02), (.0046, .0372), (.0036, .0386), (.0020, .0394), (.0001, .0396)], 64); V = np.array(V); V += (V[:, 2:] > .0375) * g.normal(0, .00035, V.shape); o = objet('craie', V, F, cr); o.location = (.0490, .0165, .0047); o.rotation_euler = (PI / 2, 0, math.radians(-11)); o.rotation_mode = 'XYZ'
+# (retiré : sans rôle) for i in range(70): a = g.uniform(0, 6.3); d = abs(g.normal(0, .0045)); s = .00008 + abs(g.normal(0, .00012)); o = sphere('miette', s, cr, 8, (.0490 + d * math.cos(a), .0185 + d * math.sin(a), s * .5)); o.scale = (1, g.uniform(.5, 1), .5)
 bo = matiere('boisC', 'oak_veneer_01', 9., .4, .0003, ru=(.5, .7), teinte=(1., .80, .55), val=1.1)
 cuivre = mat('cuivre', (.72, .30, .17), .24, Metallic=1.)
 for x, y, a in ((-.0440, .0505 + .036, 2.35), (-.0500, .0862, 2.05)): 
