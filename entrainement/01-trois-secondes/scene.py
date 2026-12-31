@@ -31,8 +31,8 @@ def bras(ang, r0, r1, ray, m, crans=0):
 bras(62, .0225, .0285, .0022, brosse); bras(62, .0282, .0345, .0044, chrome, 34); bras(20, .0228, .0278, .0018, brosse); bras(20, .0274, .0302, .0030, lq); bras(104, .0228, .0278, .0018, brosse); bras(104, .0274, .0302, .0030, chrome, 0)
 t = np.linspace(0, 2 * PI, 90); 
 # ---------- un bâton de craie, un crayon de charpentier rouge, deux clous de cuivre, des miettes ----------
-cr = matiere('craie', 'white_plaster_02', 22., .5, .0004, ru=(.8, .95), val=1.25); V, F = tour([(.0001, 0), (.0040, .0002), (.0046, .0012), (.0047, .02), (.0046, .0372), (.0036, .0386), (.0020, .0394), (.0001, .0396)], 64); V = np.array(V); V += (V[:, 2:] > .0375) * g.normal(0, .00035, V.shape); o = objet('craie', V, F, cr); o.location = (-.0475, .0300, .0047); o.rotation_euler = (PI / 2, 0, math.radians(-58)); o.rotation_mode = 'XYZ'
-for i in range(150): a = g.uniform(0, 6.3); d = abs(g.normal(0, .012)); s = .00016 + abs(g.normal(0, .00030)); o = sphere('miette', s, cr, 8, (-.0360 + d * math.cos(a) * 1.4, .0275 + d * math.sin(a), s * .7)); o.scale = (1, g.uniform(.5, 1), .7)
+cr = matiere('craie', 'white_plaster_02', 22., .5, .0004, ru=(.8, .95), val=1.25); V, F = tour([(.0001, 0), (.0040, .0002), (.0046, .0012), (.0047, .02), (.0046, .0372), (.0036, .0386), (.0020, .0394), (.0001, .0396)], 64); V = np.array(V); V += (V[:, 2:] > .0375) * g.normal(0, .00035, V.shape); o = objet('craie', V, F, cr); o.location = (.0490, .0165, .0047); o.rotation_euler = (PI / 2, 0, math.radians(-11)); o.rotation_mode = 'XYZ'
+for i in range(70): a = g.uniform(0, 6.3); d = abs(g.normal(0, .0045)); s = .00008 + abs(g.normal(0, .00012)); o = sphere('miette', s, cr, 8, (.0490 + d * math.cos(a), .0185 + d * math.sin(a), s * .5)); o.scale = (1, g.uniform(.5, 1), .5)
 bo = matiere('boisC', 'oak_veneer_01', 9., .4, .0003, ru=(.5, .7), teinte=(1., .80, .55), val=1.1)
 cuivre = mat('cuivre', (.72, .30, .17), .24, Metallic=1.)
 for x, y, a in ((-.0440, .0505 + .036, 2.35), (-.0500, .0862, 2.05)): 
