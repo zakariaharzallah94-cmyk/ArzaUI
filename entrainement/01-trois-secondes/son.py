@@ -25,13 +25,11 @@ pose(k('foley-card-slide', 1.15), T['appel2'], .46, .05, .05); pose(fondu(filtre
 for a, g in ((T['craie'][8][1], .62), (T['craie'][9][1], .55)): pose(k('impact-deep-soft', 1.1), a + .04, g, 0, .08)
 for j in range(7): pose(k('mechanical-ratchet-light', 1.0 + .06 * j)[:int(.07 * SR)], T['recharge'] + .34 * j / 7, .66, .28, .05)
 pose(k('click-latch-firm', 1.0), T['recharge'] + .34, .62, .28, .06)
-n = 0
-while T['recharge'] + .44 + n * .1 < T['fin'] - .54: tic(T['recharge'] + .44 + n * .1, n, .74); n += 1
 n = 1
 while V['E5'] + n * .1 < V['E5'] + 2.25: tic(V['E5'] + n * .1, n, .62); n += 1
 for j, a in enumerate((T['v7'] - .02, T['v7'] + .54, T['v7'] + 1.02)): pose(k('foley-glass-slide', 1.25 + .08 * j)[:int(.18 * SR)], a, .46, .05, .05); pose(k('click-latch-firm', 1.2 + .1 * j), a + .12, .36, .05, .05)
 pose(k('click-tap-firm', .85), T['ouvre'] - .03, .80, .05, .05); pose(k('foley-card-slide', .9), T['ouvre'] + .02, .50, .05, .08); pose(k('tone-ding-mid', 1.12), T['ouvre'] + .22, .26, .05, .25); pose(k('mechanical-switch-heavy', 1.2), T['ouvre'] + .80, .42, .05, .08); pose(k('foley-card-slide', 1.1), T['v6'], .44, .05, .06); pose(k('foley-paper-slide', 1.2)[:int(.25 * SR)], T['v6'] + 1.08, .44, .05, .06)
-for j in range(7): pose(k('mechanical-ratchet-light', 1.05 + .05 * j)[:int(.07 * SR)], T['fin'] - .52 + .46 * j / 7, .42, .28, .05)
+pose(fondu(b('2657', .16, .30, 1.12, .2), .002, .15), T['compris'], .40, .28, .15)
 for j in range(9): pose(k('click-tap-firm', 1.5 + .06 * (j % 3))[:int(.05 * SR)], T['v6'] + .05 + 1.0 * (j + 1) / 9, .34, .05, .03)
 pose(k('foley-glass-slide', 1.2)[:int(.2 * SR)], T['v7'] + .40, .40, .05, .05); pose(k('foley-glass-touch', 1.1), T['tape'] - .16, .40, .05, .05)
 for j, q_ in enumerate(T['quoi']): pose(k('click-tap-firm', 1.15 + .1 * j), q_ - .02, .62, .05, .05); pose(k('mechanical-switch-light', 1.1), q_, .34, .05, .05)

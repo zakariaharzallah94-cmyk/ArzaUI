@@ -42,3 +42,6 @@ Installer l'un d'eux demande son accord explicite.
 - Avant le rendu : si plus de la moitié de la vidéo est une image fixe ou un texte qui apparaît, c'est un diaporama. Refaire le plan.
 - Un mouvement remarquable n'est vedette qu'une fois par vidéo. Une information importante reste posée assez longtemps pour être lue.
 - L'habillage vient du sujet montré (couleurs, lettres, matières du site), pas d'une peau de « pub » ajoutée par-dessus.
+
+## Carnet d'entraînement
+- `references/entrainement.md` : vidéos fabriquées pour progresser (jamais envoyées), technique « deux images 3D par lumière », et les erreurs trouvées par le relecteur. À lire avant toute vidéo avec un téléphone, un doigt, de la craie ou un chronomètre.
