@@ -1,4 +1,4 @@
-# Carnet des TikTok envoyés par l'utilisateur (72 liens, du 24/12 au 02/01)
+# Carnet des TikTok envoyés par l'utilisateur (73 liens, du 24/12 au 02/01)
 But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = fin du lien `vm.tiktok.com/`.
 
 ## Sites
@@ -27,6 +27,7 @@ But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = f
 - `ZGdVAnbqD` chaîne YouTube : reprendre nos pubs en Shorts.
 
 ## Outils : pas installés, et pourquoi
+- `YG78SA2HS` (saas_builders, 76 100 vues, 02/01) Stop Slop, Memory, UI/UX Pro Max : déjà couverts ; **Task Observer** (réécrit les skills en arrière-plan) et **Find Skills** (installe sans lecture) : à éviter.
 - `ZGdV24bQL` Colibri (trop lourd), `ZGdV2QR3o` NOCA (pour chercheurs), `ZGdVjq3sx` OpenClaude (code non autorisé), `ZGdVMFyJy` GODMOD3 (**refusé** : contourne les règles des IA), `ZGdVrXNhG` Graphify (projet trop petit),
   `ZGdVAeh9W` Treg (payant à la recherche), `ZGdVAbRaE` fichier Karpathy (déjà couvert), `ZGdVhBWkw` 20 commandes « secrètes » (n'existent pas), `ZGdVBdnUb` cinq connecteurs (déjà là ; PostHog plus tard pour Aplomb).
 - `ZGdVhaxwF`, `ZGdVrXh95`, `ZGdVrt8Ty`, `ZGdVhQGVf`, `ZGdVh1QHu` listes de skills de design : nos méthodes les couvrent ; seul un contrôle de sécurité servirait à Aplomb (« go sécurité »).

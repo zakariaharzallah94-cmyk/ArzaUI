@@ -1,0 +1,23 @@
+# Maquettes pour les entreprises à appeler (02/01, « créer les maquettes ou démo des sites que j'appelle »)
+
+Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son numéro et les communes autour de chez elle. L'utilisateur envoie une image et une vidéo de 18 s pendant l'appel.
+
+## Règles
+- **Jamais en ligne** : une page au nom d'une vraie entreprise ne se publie pas (ni Artifact, ni Vercel, ni dépôt). Seulement des fichiers envoyés à l'utilisateur, avec le bandeau « Maquette pour …, par ARZA Studio » toujours visible.
+- Uniquement des faits vérifiés (site de l'entreprise, annuaire public, liste RGE de l'ADEME). Ni avis, ni chiffres, ni prix, ni « gratuit » s'ils ne le disent pas. Photos marquées « Photo d'exemple ». Le numéro tapé dans la vidéo est un numéro de fiction (06 39 98 …).
+- Les notes au patron (zone, photos, teintes) portent toutes le même petit point rouge : il distingue la page de nos remarques.
+- Données, photos, rendus et vidéos dans `out/maquettes/` (jamais dans git) ; seul le code est dans `portfolio-sites/maquettes/`.
+
+## Chaîne
+1. `scenes.py` (Blender) : une ouverture 3D par métier, rendue une fois et reprise pour toutes : `volet`, `ardoise`, `tuile`, `zinc`, `parquet`, `ossature`, `etanche`. Finale en 1080 px / 22 échantillons (1 à 2 min),
+   mouvement de 48 images en 576 px / 9 échantillons (~10 s l'image, 28 s pour le volet). `--masque 1` = le cadre de la fenêtre seul, pour le reteinter ; `--jusqua t` = les pièces parties avant t sont posées, les autres absentes (étapes de chantier).
+2. `out/maquettes/donnees.py` : une ligne par entreprise (titre, services, outil, couleur, photo dans la vitre) → `donnees.js`. `out/maquettes/geo/carte.py` : contours des vraies communes (geo.api.gouv.fr, licence ouverte).
+3. `prep.py photos scenes volet-<teinte>…` : recadrages, teintes de menuiserie, images prêtes.
+4. `node filme.cjs page <dossier> <ids>` (signale tout débordement), `ouv` (premier écran), `t=0,1.5,…` (images de la vidéo), `film` (mp4). Planche : coller les images côte à côte et regarder.
+
+## Ce qui marche
+- Trois familles de dessin (toit, fenêtre, bois) + jardin : lettrage, matière et disposition des services différents ; l'outil change selon le métier (teinte de la fenêtre, ardoise / tuile / zinc, étapes de la maison, couches du toit-terrasse, essences, saisons).
+- La première image de la vidéo est la page finie : c'est elle qu'on voit dans WhatsApp avant d'appuyer.
+- Titre court, concret et vrai (une vérité du lieu ou de l'entreprise : la pluie en Bretagne, le nombre de compagnons, l'année de création).
+- Texte sur une scène qui s'éclaire : le passer du clair au sombre d'un coup, jamais en gris moyen.
+- Adresse du site de l'entreprise et adresse du registre parfois différentes : suivre le site, et recentrer la carte.

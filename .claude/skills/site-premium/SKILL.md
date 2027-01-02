@@ -98,3 +98,4 @@ description: Site vitrine premium pour un commerce ou un client à démarcher (r
 - Une seule petite animation pour tous les boutons d'un site : ici une lame claire en biais qui remplit le bouton de gauche à droite (0,3 s, dégradé à 105° dont on déplace la position) et un léger enfoncement (0,96). Sur téléphone, il n'y a pas de survol : la jouer au toucher, et sur la carte qui arrive au centre.
 - Modèle : `portfolio-sites/arza/style.css` (`.bt`, `.raccourcis i`, `.carte.ici em`).
 - **Prospection par e-mail et deuxième rendez-vous** (02/01) : méthode, règles et réponses prêtes dans `references/prospection-mail.md`. À lire avant tout envoi.
+- **Maquette au nom d'une entreprise à appeler** (image + vidéo, jamais en ligne) : `references/maquettes.md`, code `portfolio-sites/maquettes/`.

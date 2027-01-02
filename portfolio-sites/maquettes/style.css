@@ -1,0 +1,168 @@
+@font-face{font-family:SofiaC;src:url(/out/maquettes/f/sofiac.woff2);font-weight:600 900}
+@font-face{font-family:Sofia;src:url(/out/maquettes/f/sofia.woff2);font-weight:400 800}
+@font-face{font-family:Young;src:url(/out/maquettes/f/young.woff2)}
+@font-face{font-family:Hanken;src:url(/out/maquettes/f/hanken.woff2);font-weight:400 800}
+@font-face{font-family:RHD;src:url(/out/maquettes/f/rhd.woff2);font-weight:500 900}
+@font-face{font-family:RHT;src:url(/out/maquettes/f/rht.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--encre);font:400 16px/1.45 var(--texte);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+img,canvas{display:block}
+h1,h2,h3{font-family:var(--titre);text-wrap:balance}
+p{text-wrap:pretty}
+
+/* trois peaux : toit (ciel et matière), fenetre (mur clair), bois (papier d'atelier), jardin */
+.toit{--fond:#12171d;--encre:#f3f1ec;--doux:#a9b2bb;--clair:#1c242c;--titre:SofiaC;--texte:Sofia;--ray:3px}
+.fenetre{--fond:#f4efe7;--encre:#231f1b;--doux:#6f665c;--clair:#fffdf9;--titre:RHD;--texte:RHT;--ray:16px}
+.bois{--fond:#ece3d4;--encre:#2a1f17;--doux:#75644f;--clair:#f7f1e6;--titre:Young;--texte:Hanken;--ray:0px}
+.jardin{--fond:#16241a;--encre:#f2f3e6;--doux:#a8b89f;--clair:#203327;--titre:SofiaC;--texte:Sofia;--ray:3px}
+
+.bande{position:fixed;inset:0 0 auto;height:24px;background:#0b0a0a;color:#cfc8c4;font:500 11px/24px Hanken;text-align:center;z-index:50;letter-spacing:.01em;white-space:nowrap}
+.bande i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e01f26;margin-right:7px;vertical-align:1px;box-shadow:0 0 8px #e01f26}
+
+/* ---- ouverture ---- */
+.ouv{position:relative;height:640px;overflow:hidden;background:#2a3038}
+.ouv .fd,.ouv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vue{position:absolute;left:12%;top:30%;width:76%;height:50%;background-size:cover}
+.ouv .txt{position:absolute;left:20px;right:20px;top:44px}
+.marque{font-family:var(--titre);line-height:1}
+.marque b{display:block;font-weight:800;font-size:23px;letter-spacing:-.005em}
+.lie{white-space:nowrap}
+.marque span{display:block;font:500 13px/1.3 var(--texte);margin-top:3px;opacity:.86}
+.ouv h1{margin-top:22px}
+.ouv .sous{text-wrap:balance;margin-top:12px;font-weight:500;font-size:16px;line-height:1.4;max-width:300px}
+.toit .ouv,.jardin .ouv{color:#fff}
+.toit h1,.jardin h1{font-weight:850;font-size:51px;line-height:.9;letter-spacing:-.012em}
+.toit .marque b,.jardin .marque b{font-size:28px}
+.toit .ouv::after,.jardin .ouv::after{content:"";position:absolute;inset:0 0 52%;background:linear-gradient(#20406aa8,#20406a00)}
+.jardin .ouv::after{background:linear-gradient(#0d1f12d0,#0d1f1200);inset:0 0 38%}
+.toit .txt,.jardin .txt{z-index:2;text-shadow:0 1px 10px #0d203866}
+.toit .ouv .sous{max-width:212px}
+.toit.s-ossature .ouv .sous,.toit.s-etanche .ouv .sous{max-width:300px}
+.fenetre h1{font-weight:800;font-size:30px;line-height:1.06;letter-spacing:-.022em;margin-top:14px}
+.fenetre .ouv{background:#cfc6bb}
+.fenetre .ouv canvas,.fenetre .ouv .vue{transform:scale(1.07) translateY(6px);transform-origin:50% 0}
+.fenetre .ouv .vue{transform-origin:50% -66.7%}
+.fenetre .ouv .sous{font-size:14.5px;margin-top:6px;max-width:320px;line-height:1.34}
+.fenetre .ouv .txt{top:38px}
+.bois h1{font-weight:400;font-size:33px;line-height:1.08;letter-spacing:-.012em}
+.bois .marque b{font-weight:400;font-size:22px}
+.bois .ouv.photo{background:var(--fond);height:640px}
+.bois .ouv.photo .fd{inset:auto 0 0 44px;width:316px;height:330px;transform-origin:60% 40%}
+.bois .ouv .txt{top:46px}
+.ouv .avant{filter:saturate(.38) sepia(.35) brightness(.72) contrast(.9)}
+.lame{position:absolute;top:0;bottom:0;left:-1px;width:3px;background:var(--acc);opacity:0;box-shadow:0 0 24px var(--acc)}
+.cote{position:absolute;background:var(--encre);opacity:.55}
+.cote.v{width:1px;left:22px;bottom:78px;height:252px;transform-origin:50% 0}
+.cote.v::before,.cote.v::after{content:"";position:absolute;left:-5px;width:11px;height:1px;background:var(--encre);transform:rotate(-45deg)}
+.cote.v::before{top:0}.cote.v::after{bottom:0}
+
+/* ---- barre du bas ---- */
+.barre{position:fixed;left:10px;right:10px;bottom:10px;height:60px;display:flex;gap:8px;z-index:40}
+.bt{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-radius:max(var(--ray),4px);padding:0 16px;isolation:isolate;font:700 17px/1.15 var(--texte)}
+.bt::before{content:"";position:absolute;inset:0;background:var(--sur,#0000);transform:translateY(101%);transition:transform .3s cubic-bezier(.3,.7,.2,1);z-index:-1}
+.bt.on::before,.bt:hover::before{transform:none}
+.bt small{font:500 13.5px/1.2 var(--texte);font-variant-numeric:tabular-nums;opacity:.92}
+.bt.un{flex:1.25;background:var(--acc);color:var(--surAcc);--sur:#0000002e;box-shadow:0 8px 24px #0005}
+.bt.deux{flex:1;background:#fff;color:#1c1a18;--sur:#00000014;box-shadow:0 8px 24px #0004}
+
+/* ---- sections ---- */
+section{padding:54px 20px 20px;position:relative}
+h2{font-size:31px;line-height:1.05;font-weight:800;letter-spacing:-.018em}
+.toit h2,.jardin h2{font-size:42px;line-height:.92;font-weight:850;letter-spacing:-.01em}
+.bois h2{font-weight:400;font-size:29px;line-height:1.1}
+.note{color:var(--doux);font:500 14px/1.42 Hanken;margin-top:10px}
+.note i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e01f26;margin-right:7px;vertical-align:2px}
+
+/* services, toit : de grandes lignes qui s'ouvrent */
+.lignes{margin:22px -20px 0}
+.ligne{display:block;width:100%;padding:13px 20px 14px;border-top:1px solid #ffffff1f;position:relative}
+.lignes>:last-child{border-bottom:1px solid #ffffff1f}
+.ligne h3{font-weight:800;font-size:29px;line-height:1;letter-spacing:-.005em;padding-right:34px}
+.ligne p{color:var(--doux);font-size:15px;margin-top:3px}
+.ligne::after{content:"";position:absolute;right:22px;top:21px;width:10px;height:10px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .35s}
+.ligne.o::after{transform:translateY(5px) rotate(-135deg)}
+.ligne .ph{height:0;overflow:hidden;margin:0 -20px;transition:height .45s cubic-bezier(.3,.7,.15,1),margin .45s}
+.ligne.o .ph{height:196px;margin:12px -20px 0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ligne .ph img{height:196px}
+
+/* services, fenêtre : une grande photo, puis les autres autour */
+.pavage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pave{position:relative;overflow:hidden;border-radius:var(--ray);height:188px;color:#fff}
+.pave.g{grid-column:1/-1;height:232px}
+.pave img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.pave::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(#14100d00,#14100dd0)}
+.pave div{position:absolute;left:14px;right:10px;bottom:12px;z-index:2}
+.pave h3{font-weight:750;font-size:18px;line-height:1.1;letter-spacing:-.01em}
+.pave.g h3{font-size:25px}
+.pave p{font-size:13.5px;line-height:1.3;opacity:.92;margin-top:3px}
+
+/* services, bois : photo décalée, trait de cote, texte à côté */
+.planches{margin:20px -20px 0}
+.planche{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:end;padding:0 20px 0 0;margin-bottom:22px}
+.planche:nth-child(even){grid-template-columns:1fr 150px;padding:0 0 0 20px}
+.planche:nth-child(even) .im{order:2}
+.planche .im{height:172px;overflow:hidden;position:relative}
+.planche .im img{width:100%;height:114%;object-fit:cover}
+.planche h3{font-size:21px;line-height:1.12;font-weight:400}
+.planche p{color:var(--doux);font-size:14.5px;margin-top:5px;line-height:1.38}
+.planche .t{padding-bottom:4px;border-bottom:1px solid #2a1f1755;position:relative}
+.planche .t::before,.planche .t::after{content:"";position:absolute;bottom:-5px;width:1px;height:10px;background:var(--encre);transform:rotate(45deg)}
+.planche .t::before{left:0}.planche .t::after{right:0}
+
+/* l'outil : on touche, l'image change */
+.outil .scene{position:relative;overflow:hidden;margin:20px -20px 0;height:330px;background:#0003}
+.fenetre .outil .scene{margin:20px 0 0;border-radius:var(--ray)}
+.outil .scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.outil .scene .nv{transition:clip-path .55s cubic-bezier(.45,.05,.15,1)}
+.choix{display:flex;gap:22px;margin-top:16px;position:relative;flex-wrap:wrap;row-gap:6px}
+.choix button{font:700 21px/1.1 var(--titre);padding:8px 0;opacity:.45;transition:opacity .25s;min-height:44px}
+.toit .choix button,.jardin .choix button{font-size:27px;font-weight:800}
+.bois .choix button{font-weight:400}
+.choix button.o{opacity:1}
+.choix .trait{position:absolute;height:3px;background:var(--acc);left:0;top:0;transition:transform .4s cubic-bezier(.3,.7,.15,1),width .4s cubic-bezier(.3,.7,.15,1)}
+.teintes{display:flex;gap:9px;margin-top:14px}
+.teinte{flex:1;height:58px;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px #0000001f,0 2px 5px #0002;transition:transform .3s;background-size:cover}
+.teinte.o{transform:translateY(-7px);box-shadow:inset 0 0 0 1px #0000001f,0 9px 16px #0004}
+.dit{min-height:48px;margin-top:12px;font-size:16px}
+.fenetre .dit{min-height:0;font-size:18px;margin-top:14px}.fenetre .dit+.note{margin-top:2px}
+.dit b{font-weight:700}
+
+/* la carte */
+.zone svg{display:block;width:360px;margin:18px -20px 0;overflow:visible}
+.zone path{stroke:var(--fond);stroke-width:1.1}
+.zone text{font:600 12px var(--texte);fill:var(--encre);text-anchor:middle;paint-order:stroke;stroke:var(--fond);stroke-width:3.5px;stroke-linejoin:round}
+.zone .moi{font:800 15px var(--titre)}
+.toit .zone .moi,.jardin .zone .moi{font-size:19px}
+
+/* les chantiers */
+.chant .bandeau{display:flex;gap:10px;margin:18px -20px 0;padding:0 20px;overflow:hidden}
+.chant figure{flex:0 0 226px;height:282px;position:relative;overflow:hidden;border-radius:var(--ray)}
+.chant figure img{width:100%;height:100%;object-fit:cover}
+.chant figcaption{position:absolute;left:10px;bottom:10px;background:#0c0b0bd8;color:#fff;font-size:12.5px;line-height:1;padding:7px 9px;border-radius:min(var(--ray),8px)}
+
+/* le devis en trois questions */
+.devis{background:var(--clair);margin-top:44px;padding-bottom:30px}
+.devis h3{font:700 17px/1.2 var(--texte);margin-top:22px}
+.rep{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.rep button{position:relative;padding:11px 0 11px 34px;font-weight:500;font-size:16.5px;min-height:46px}
+.rep button::before{content:"";position:absolute;left:0;top:12px;width:21px;height:21px;border-radius:max(min(var(--ray),7px),2px);box-shadow:inset 0 0 0 2px var(--doux)}
+.rep button::after{content:"";position:absolute;left:0;top:12px;width:21px;height:21px;border-radius:max(min(var(--ray),7px),2px);background:var(--acc) no-repeat center/13px;transform:scale(0);transition:transform .28s cubic-bezier(.3,1.5,.5,1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2 7l3 3 6-7' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E")}
+.rep button.o::after{transform:none}
+.rep button.o{font-weight:700}
+.champ{display:flex;align-items:center;height:54px;border-bottom:2px solid var(--encre);font-size:19px;color:var(--doux);margin-top:4px;font-variant-numeric:tabular-nums}
+.devis .bt{width:100%;height:58px;margin-top:18px;font-size:18px;align-items:center;box-shadow:none}
+footer{padding:30px 20px 100px;font-size:14px;line-height:1.5;color:var(--doux)}
+footer .marque{color:var(--encre);margin-bottom:12px}
+footer u{text-underline-offset:3px}
+footer .mq{margin-top:16px;padding-top:14px;border-top:1px solid #8886;font-size:13px}
+
+/* pour la vidéo : le doigt et l'image de fin */
+.doigt{position:fixed;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffffffb0;box-shadow:0 0 0 1.5px #0000003d,0 5px 18px #0006;z-index:60;opacity:0;pointer-events:none;left:0;top:0}
+.fin{position:fixed;inset:0;background:#0b0a0a;color:#f4efec;z-index:70;display:flex;flex-direction:column;justify-content:center;padding:0 28px;visibility:hidden}
+.fin p{font:700 30px/1.12 RHD;letter-spacing:-.015em;text-wrap:balance}
+.fin p+p{margin-top:16px;color:#ff3b3f}
+.fin small{position:absolute;left:28px;bottom:44px;font:600 15px/1.4 Hanken;color:#b9b0ac}
+.fin small b{display:block;color:#f4efec;font-size:19px}
