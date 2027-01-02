@@ -32,3 +32,9 @@ Phrase de prix, toujours complète : « 1 000 € tout compris : cinq pages, les
 - **Relance à J+3** (même fil) : « Bonjour, je reviens une seule fois sur mon message à propos de votre site. Si ce n'est pas le moment, dites-le-moi et je n'insiste pas. Sinon, le site complet est à 1 000 € tout compris, et la page d'accueil, je vous la montre avant que vous décidiez. Je vous la prépare ? » Pas de troisième message.
 - Toute réponse est préparée puis envoyée après le « ok » de l'utilisateur ; les « non » sont traités tout de suite.
 - Relecteur (02/01) : 7/10 au premier jet, corrigé ensuite. À retenir : ne jamais écrire « on n'y voit pas… » d'une page qui ne s'ouvre pas ; demander le numéro de téléphone dès le « oui » ; nommer précisément le lien cassé, sinon le reproche paraît gonflé.
+## Envoi (premier lot de 14 parti le samedi 02/01, aucun retour en erreur)
+- Connecteur `mcp__Gmail__*` (celui de claude.ai ; les liens Composio étaient restés en attente). Vérifier d'abord l'adresse de la boîte (`search_threads` `in:sent`).
+- **Ne jamais écrire une adresse de site dans le texte** : l'outil la remplace par `https://www.google.com/url?q=…`, visible par le client (arrivé au premier envoi). Écrire « votre site » ; l'objet, lui, n'est pas modifié. Même précaution pour un lien de portfolio : `htmlBody` avec un vrai lien, le texte affiché reste propre.
+- Envoyer un seul message, le relire avec `get_thread`, puis les autres par 6 ; chercher les retours (`from:mailer-daemon`) entre deux lots.
+- Données hors git : `mails.json`, `lot.py <n>` (les prochains), `lot.py ok <adresse> <fil>` (marquer envoyé), `suivi-page.py` (page). Copie de secours : `donnees.json` dans la page privée de suivi.
+- Début janvier, beaucoup d'entreprises sont fermées : préférer un premier envoi le jour de la réouverture.
