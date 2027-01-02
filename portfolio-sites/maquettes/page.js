@@ -63,7 +63,7 @@ $('#envoi').onclick = e => { e.currentTarget.classList.add('on'); $('#envoi span
 $('.barre .deux').onclick = () => $('.devis').scrollIntoView({ behavior: FILM ? 'auto' : 'smooth' });
 const chemins = $$('.zone path'), textes = $$('.zone text,.zone circle');
 function carte(u) { chemins.forEach(p => { const k = p.dataset.k / R; p.style.opacity = Math.max(0, Math.min(1, (u * 1.5 - k) * 5)); }); textes.forEach((t, i) => t.style.opacity = Math.max(0, Math.min(1, (u * 1.6 - .25 - i * .035) * 6))); }
-function parallaxe() { $$('[data-par]').forEach(i => { const r = i.parentElement.getBoundingClientRect(); i.style.transform = `translateY(${-10.5 * Math.min(1, Math.max(0, (664 - r.top) / 850))}%)`; }); const b = $('.bandeau').getBoundingClientRect(), u = Math.min(1, Math.max(0, (560 - b.top) / 620)); $$('.chant figure').forEach(f => f.style.transform = `translateX(${-250 * u * u * (3 - 2 * u)}px)`); }
+function parallaxe() { { const k = Math.min(1, Math.max(0, (innerHeight * .68 - $('.devis').getBoundingClientRect().top) / 130)); $('.barre').style.transform = `translateY(${k * k * (3 - 2 * k) * 84}px)`; } $$('[data-par]').forEach(i => { const r = i.parentElement.getBoundingClientRect(); i.style.transform = `translateY(${-10.5 * Math.min(1, Math.max(0, (664 - r.top) / 850))}%)`; }); const b = $('.bandeau').getBoundingClientRect(), u = Math.min(1, Math.max(0, (560 - b.top) / 620)); $$('.chant figure').forEach(f => f.style.transform = `translateX(${-250 * u * u * (3 - 2 * u)}px)`); }
 
 // ---- l'ouverture, dessinée image par image
 const cv = $('.ouv canvas'), cx = cv && cv.getContext('2d'), F = []; let fini;
