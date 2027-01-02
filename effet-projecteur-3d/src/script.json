@@ -1,0 +1,8 @@
+[
+  { "id": "c1", "kind": "top", "anchor": 6, "tol": 10, "spoken": "Et si personne ne te regardait vraiment ?", "display": "ET SI PERSONNE NE TE *REGARDAIT* VRAIMENT ?" },
+  { "id": "c2", "kind": "top", "anchor": 158, "tol": 20, "spoken": "Tu crois que tout le monde te juge.", "display": "TU CROIS QUE *TOUT LE MONDE* TE JUGE." },
+  { "id": "c3", "kind": "top", "anchor": 304, "tol": 14, "spoken": "C'est l'effet projecteur.", "display": "C'EST L'*EFFET PROJECTEUR.*" },
+  { "id": "c4", "kind": "top", "after": "c3", "anchor": 352, "tol": 24, "spoken": "Ton cerveau croit être le centre du monde.", "display": "TON CERVEAU CROIT ÊTRE LE *CENTRE DU MONDE.*" },
+  { "id": "c5", "kind": "top", "anchor": 492, "tol": 20, "spoken": "Ils sont trop occupés à flipper sur leur propre tache.", "display": "ILS SONT TROP OCCUPÉS À FLIPPER SUR LEUR *PROPRE TACHE.*" },
+  { "id": "c6", "kind": "cta", "anchor": 612, "tol": 16, "spoken": "Tape un si tu as déjà eu peur du regard des autres.", "display": "TAPE *1* SI TU AS DÉJÀ EU PEUR DU REGARD DES AUTRES 👇" }
+]

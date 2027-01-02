@@ -1,0 +1,3 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--ignore-gpu-blocklist']});const L=process.argv.slice(2);
+await Promise.all([0,1].map(async n=>{for(let i=n;i<L.length;i+=2){const [s,d='0']=L[i].split(':');const p=await b.newPage({viewport:{width:390,height:693},deviceScaleFactor:1.6,isMobile:true,hasTouch:true});try{await p.goto(`http://localhost:8123/${s}/index.html`,{waitUntil:'load',timeout:20000});await p.waitForTimeout(3500);if(+d){await p.evaluate(y=>scrollTo(0,y),+d);await p.waitForTimeout(1500)}await p.screenshot({path:`sites/${s}.png`})}catch(e){console.log(s,e.message.slice(0,90))}await p.close()}}));await b.close()})()

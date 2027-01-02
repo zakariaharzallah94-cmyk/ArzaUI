@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Pourquoi les nuls sont toujours sûrs d'eux ?", "display": "POURQUOI LES *NULS* SONT TOUJOURS *SÛRS D'EUX ?*"},
+ {"id": "c2", "kind": "top", "spoken": "Au début, tu ne sais presque rien… et tu te crois expert.", "display": "AU DÉBUT, TU NE SAIS PRESQUE *RIEN…* ET TU TE CROIS *EXPERT.*"},
+ {"id": "c3", "kind": "top", "spoken": "Puis tu apprends, et tu tombes de haut.", "display": "PUIS TU APPRENDS, ET TU *TOMBES DE HAUT.*"},
+ {"id": "c4", "kind": "top", "spoken": "Plus tu sais, plus tu doutes.", "display": "PLUS TU *SAIS,* PLUS TU *DOUTES.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'effet Dunning-Kruger.", "display": "C'EST L'*EFFET DUNNING-KRUGER.*"},
+ {"id": "c6", "kind": "top", "spoken": "Les moins compétents surestiment souvent leur niveau.", "display": "LES MOINS COMPÉTENTS *SURESTIMENT* SOUVENT LEUR *NIVEAU.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si tu t'es déjà cru expert trop vite, deux si tu doutes de tout.", "display": "ET TOI ? TAPE *1* SI TU T'ES DÉJÀ CRU EXPERT TROP VITE, *2* SI TU DOUTES DE TOUT."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]

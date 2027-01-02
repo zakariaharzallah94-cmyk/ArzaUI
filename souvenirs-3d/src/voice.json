@@ -1,0 +1,131 @@
+{
+ "chunks": [
+  {
+   "from": 2,
+   "to": 16,
+   "text": "Et si je",
+   "sentence": "s0"
+  },
+  {
+   "from": 15,
+   "to": 34,
+   "text": "te disais que",
+   "sentence": "s0"
+  },
+  {
+   "from": 33,
+   "to": 51,
+   "text": "tes souvenirs",
+   "sentence": "s0"
+  },
+  {
+   "from": 50,
+   "to": 63,
+   "text": "les plus",
+   "sentence": "s0"
+  },
+  {
+   "from": 62,
+   "to": 73,
+   "text": "précieux",
+   "sentence": "s0"
+  },
+  {
+   "from": 72,
+   "to": 85,
+   "text": "n'existent",
+   "sentence": "s0"
+  },
+  {
+   "from": 84,
+   "to": 94,
+   "text": "pas ?",
+   "sentence": "s0"
+  },
+  {
+   "from": 93,
+   "to": 122,
+   "text": "À chaque fois",
+   "sentence": "s1"
+  },
+  {
+   "from": 121,
+   "to": 142,
+   "text": "que tu te",
+   "sentence": "s1"
+  },
+  {
+   "from": 141,
+   "to": 158,
+   "text": "souviens...",
+   "sentence": "s1"
+  },
+  {
+   "from": 157,
+   "to": 195,
+   "text": "tu le modifies.",
+   "sentence": "s1"
+  },
+  {
+   "from": 213,
+   "to": 230,
+   "text": "C'est la",
+   "sentence": "s2a"
+  },
+  {
+   "from": 229,
+   "to": 258,
+   "text": "reconsolidation",
+   "sentence": "s2a"
+  },
+  {
+   "from": 257,
+   "to": 293,
+   "text": "de la mémoire.",
+   "sentence": "s2a"
+  },
+  {
+   "from": 292,
+   "to": 315,
+   "text": "Ton cerveau",
+   "sentence": "s2b"
+  },
+  {
+   "from": 314,
+   "to": 338,
+   "text": "réécrit ton",
+   "sentence": "s2b"
+  },
+  {
+   "from": 337,
+   "to": 356,
+   "text": "passé.",
+   "sentence": "s2b"
+  },
+  {
+   "from": 393,
+   "to": 420,
+   "text": "Ne crois pas",
+   "sentence": "s3a"
+  },
+  {
+   "from": 419,
+   "to": 450,
+   "text": "ton cerveau sur",
+   "sentence": "s3a"
+  },
+  {
+   "from": 449,
+   "to": 471,
+   "text": "parole.",
+   "sentence": "s3a"
+  },
+  {
+   "from": 470,
+   "to": 496,
+   "text": "Abonne-toi.",
+   "sentence": "s3b"
+  }
+ ],
+ "parts": []
+}

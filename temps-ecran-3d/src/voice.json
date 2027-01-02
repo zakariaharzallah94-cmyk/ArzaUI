@@ -1,0 +1,1016 @@
+{
+ "duration": 651,
+ "lines": [
+  {
+   "id": "n1",
+   "who": "N",
+   "shot": "E1",
+   "from": 3,
+   "to": 79,
+   "words": [
+    {
+     "w": "IMAGINE…",
+     "key": false,
+     "from": 3,
+     "to": 13
+    },
+    {
+     "w": "TON",
+     "key": false,
+     "from": 13,
+     "to": 21
+    },
+    {
+     "w": "TEMPS",
+     "key": true,
+     "from": 21,
+     "to": 26
+    },
+    {
+     "w": "D'ÉCRAN",
+     "key": true,
+     "from": 26,
+     "to": 36
+    },
+    {
+     "w": "S'AFFICHE",
+     "key": false,
+     "from": 36,
+     "to": 50
+    },
+    {
+     "w": "AU-DESSUS",
+     "key": false,
+     "from": 50,
+     "to": 61
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "from": 61,
+     "to": 65
+    },
+    {
+     "w": "TA",
+     "key": false,
+     "from": 65,
+     "to": 68
+    },
+    {
+     "w": "TÊTE.",
+     "key": true,
+     "from": 68,
+     "to": 74
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "who": "N",
+   "shot": "E3",
+   "from": 82,
+   "to": 122,
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "from": 82,
+     "to": 86
+    },
+    {
+     "w": "TOUT",
+     "key": false,
+     "from": 86,
+     "to": 92
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 92,
+     "to": 94
+    },
+    {
+     "w": "MONDE",
+     "key": false,
+     "from": 94,
+     "to": 99
+    },
+    {
+     "w": "PEUT",
+     "key": false,
+     "from": 99,
+     "to": 106
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 106,
+     "to": 110
+    },
+    {
+     "w": "VOIR.",
+     "key": true,
+     "from": 110,
+     "to": 115
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "who": "F",
+   "shot": "E4",
+   "from": 129,
+   "to": 165,
+   "words": [
+    {
+     "w": "« MOI ?",
+     "key": false,
+     "from": 129,
+     "to": 137
+    },
+    {
+     "w": "JE",
+     "key": false,
+     "from": 145,
+     "to": 149
+    },
+    {
+     "w": "LIS",
+     "key": true,
+     "from": 149,
+     "to": 153
+    },
+    {
+     "w": "BEAUCOUP. »",
+     "key": false,
+     "from": 153,
+     "to": 161
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "who": "B",
+   "shot": "E5",
+   "from": 184,
+   "to": 210,
+   "words": [
+    {
+     "w": "« ON",
+     "key": false,
+     "from": 184,
+     "to": 189
+    },
+    {
+     "w": "VOUS",
+     "key": false,
+     "from": 189,
+     "to": 193
+    },
+    {
+     "w": "RAPPELLERA. »",
+     "key": true,
+     "from": 193,
+     "to": 208
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "who": "Gm",
+   "shot": "E6",
+   "from": 226,
+   "to": 253,
+   "words": [
+    {
+     "w": "« QUELQU'UN",
+     "key": false,
+     "from": 226,
+     "to": 237
+    },
+    {
+     "w": "M'ÉCOUTE ? »",
+     "key": true,
+     "from": 237,
+     "to": 249
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "who": "N",
+   "shot": "E7",
+   "from": 262,
+   "to": 324,
+   "words": [
+    {
+     "w": "KÉVIN,",
+     "key": true,
+     "from": 262,
+     "to": 272
+    },
+    {
+     "w": "LUI,",
+     "key": false,
+     "from": 276,
+     "to": 284
+    },
+    {
+     "w": "SE",
+     "key": false,
+     "from": 295,
+     "to": 298
+    },
+    {
+     "w": "MOQUAIT",
+     "key": true,
+     "from": 298,
+     "to": 306
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "from": 306,
+     "to": 310
+    },
+    {
+     "w": "TOUT",
+     "key": false,
+     "from": 310,
+     "to": 315
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 315,
+     "to": 317
+    },
+    {
+     "w": "MONDE.",
+     "key": false,
+     "from": 317,
+     "to": 321
+    }
+   ]
+  },
+  {
+   "id": "k1",
+   "who": "K",
+   "shot": "E8",
+   "from": 334,
+   "to": 374,
+   "words": [
+    {
+     "w": "« NEUF",
+     "key": true,
+     "from": 334,
+     "to": 342
+    },
+    {
+     "w": "HEURES ?",
+     "key": true,
+     "from": 342,
+     "to": 352
+    },
+    {
+     "w": "MAIS",
+     "key": false,
+     "from": 352,
+     "to": 359
+    },
+    {
+     "w": "T'ES",
+     "key": false,
+     "from": 359,
+     "to": 364
+    },
+    {
+     "w": "MALADE ! »",
+     "key": true,
+     "from": 364,
+     "to": 374
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "who": "N",
+   "shot": "E9",
+   "from": 380,
+   "to": 441,
+   "words": [
+    {
+     "w": "MAIS",
+     "key": false,
+     "from": 380,
+     "to": 384
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 384,
+     "to": 388
+    },
+    {
+     "w": "SOIR,",
+     "key": false,
+     "from": 388,
+     "to": 396
+    },
+    {
+     "w": "LÉA",
+     "key": true,
+     "from": 405,
+     "to": 410
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 410,
+     "to": 413
+    },
+    {
+     "w": "REGARDAIT",
+     "key": false,
+     "from": 413,
+     "to": 427
+    },
+    {
+     "w": "BIZARREMENT.",
+     "key": true,
+     "from": 427,
+     "to": 440
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "who": "K",
+   "shot": "E10",
+   "from": 447,
+   "to": 456,
+   "words": [
+    {
+     "w": "« QUOI ? »",
+     "key": false,
+     "from": 447,
+     "to": 453
+    }
+   ]
+  },
+  {
+   "id": "l1",
+   "who": "L",
+   "shot": "E11",
+   "from": 469,
+   "to": 479,
+   "words": [
+    {
+     "w": "« RIEN. »",
+     "key": false,
+     "from": 469,
+     "to": 477
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "who": "N",
+   "shot": "E12",
+   "from": 496,
+   "to": 545,
+   "words": [
+    {
+     "w": "PARCE",
+     "key": false,
+     "from": 496,
+     "to": 501
+    },
+    {
+     "w": "QUE",
+     "key": false,
+     "from": 501,
+     "to": 507
+    },
+    {
+     "w": "LE",
+     "key": true,
+     "from": 507,
+     "to": 510
+    },
+    {
+     "w": "SIEN…",
+     "key": true,
+     "from": 510,
+     "to": 518
+    },
+    {
+     "w": "IL",
+     "key": false,
+     "from": 519,
+     "to": 522
+    },
+    {
+     "w": "NE",
+     "key": false,
+     "from": 522,
+     "to": 526
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 526,
+     "to": 531
+    },
+    {
+     "w": "VOYAIT",
+     "key": false,
+     "from": 531,
+     "to": 539
+    },
+    {
+     "w": "JAMAIS.",
+     "key": true,
+     "from": 539,
+     "to": 543
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "who": "N",
+   "shot": "E13",
+   "from": 561,
+   "to": 611,
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "from": 561,
+     "to": 565
+    },
+    {
+     "w": "TOI…",
+     "key": false,
+     "from": 565,
+     "to": 569
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "from": 569,
+     "to": 574
+    },
+    {
+     "w": "TIEN,",
+     "key": false,
+     "from": 574,
+     "to": 584
+    },
+    {
+     "w": "IL",
+     "key": false,
+     "from": 587,
+     "to": 590
+    },
+    {
+     "w": "AFFICHE",
+     "key": false,
+     "from": 590,
+     "to": 600
+    },
+    {
+     "w": "COMBIEN ?",
+     "key": true,
+     "from": 600,
+     "to": 611
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "from": 2,
+   "to": 12,
+   "line": "n1",
+   "who": "N",
+   "words": [
+    {
+     "w": "IMAGINE…",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "to": 35,
+   "line": "n1",
+   "who": "N",
+   "words": [
+    {
+     "w": "TON",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TEMPS",
+     "key": true,
+     "at": 9
+    },
+    {
+     "w": "D'ÉCRAN",
+     "key": true,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 35,
+   "to": 64,
+   "line": "n1",
+   "who": "N",
+   "words": [
+    {
+     "w": "S'AFFICHE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "AU-DESSUS",
+     "key": false,
+     "at": 15
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "at": 26
+    }
+   ]
+  },
+  {
+   "from": 64,
+   "to": 80,
+   "line": "n1",
+   "who": "N",
+   "words": [
+    {
+     "w": "TA",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TÊTE.",
+     "key": true,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "from": 81,
+   "to": 93,
+   "line": "n2",
+   "who": "N",
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TOUT",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 11
+    }
+   ]
+  },
+  {
+   "from": 93,
+   "to": 109,
+   "line": "n2",
+   "who": "N",
+   "words": [
+    {
+     "w": "MONDE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "PEUT",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 13
+    }
+   ]
+  },
+  {
+   "from": 109,
+   "to": 124,
+   "line": "n2",
+   "who": "N",
+   "words": [
+    {
+     "w": "VOIR.",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 128,
+   "to": 170,
+   "line": "f1",
+   "who": "F",
+   "words": [
+    {
+     "w": "« MOI ?",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "JE",
+     "key": false,
+     "at": 17
+    },
+    {
+     "w": "LIS",
+     "key": true,
+     "at": 21
+    },
+    {
+     "w": "BEAUCOUP. »",
+     "key": false,
+     "at": 25
+    }
+   ]
+  },
+  {
+   "from": 183,
+   "to": 217,
+   "line": "b1",
+   "who": "B",
+   "words": [
+    {
+     "w": "« ON",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "VOUS",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "RAPPELLERA. »",
+     "key": true,
+     "at": 10
+    }
+   ]
+  },
+  {
+   "from": 225,
+   "to": 258,
+   "line": "g1",
+   "who": "Gm",
+   "words": [
+    {
+     "w": "« QUELQU'UN",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "M'ÉCOUTE ? »",
+     "key": true,
+     "at": 12
+    }
+   ]
+  },
+  {
+   "from": 261,
+   "to": 275,
+   "line": "n3",
+   "who": "N",
+   "words": [
+    {
+     "w": "KÉVIN,",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 275,
+   "to": 309,
+   "line": "n3",
+   "who": "N",
+   "words": [
+    {
+     "w": "LUI,",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "SE",
+     "key": false,
+     "at": 20
+    },
+    {
+     "w": "MOQUAIT",
+     "key": true,
+     "at": 23
+    },
+    {
+     "w": "DE",
+     "key": false,
+     "at": 31
+    }
+   ]
+  },
+  {
+   "from": 309,
+   "to": 330,
+   "line": "n3",
+   "who": "N",
+   "words": [
+    {
+     "w": "TOUT",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "MONDE.",
+     "key": false,
+     "at": 8
+    }
+   ]
+  },
+  {
+   "from": 333,
+   "to": 351,
+   "line": "k1",
+   "who": "K",
+   "words": [
+    {
+     "w": "« NEUF",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "HEURES ?",
+     "key": true,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 351,
+   "to": 378,
+   "line": "k1",
+   "who": "K",
+   "words": [
+    {
+     "w": "MAIS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "T'ES",
+     "key": false,
+     "at": 8
+    },
+    {
+     "w": "MALADE ! »",
+     "key": true,
+     "at": 13
+    }
+   ]
+  },
+  {
+   "from": 379,
+   "to": 404,
+   "line": "n4",
+   "who": "N",
+   "words": [
+    {
+     "w": "MAIS",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "SOIR,",
+     "key": false,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 404,
+   "to": 426,
+   "line": "n4",
+   "who": "N",
+   "words": [
+    {
+     "w": "LÉA",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 6
+    },
+    {
+     "w": "REGARDAIT",
+     "key": false,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 426,
+   "to": 445,
+   "line": "n4",
+   "who": "N",
+   "words": [
+    {
+     "w": "BIZARREMENT.",
+     "key": true,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 446,
+   "to": 462,
+   "line": "k2",
+   "who": "K",
+   "words": [
+    {
+     "w": "« QUOI ? »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 468,
+   "to": 486,
+   "line": "l1",
+   "who": "L",
+   "words": [
+    {
+     "w": "« RIEN. »",
+     "key": false,
+     "at": 1
+    }
+   ]
+  },
+  {
+   "from": 495,
+   "to": 506,
+   "line": "n5",
+   "who": "N",
+   "words": [
+    {
+     "w": "PARCE",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "QUE",
+     "key": false,
+     "at": 6
+    }
+   ]
+  },
+  {
+   "from": 506,
+   "to": 518,
+   "line": "n5",
+   "who": "N",
+   "words": [
+    {
+     "w": "LE",
+     "key": true,
+     "at": 1
+    },
+    {
+     "w": "SIEN…",
+     "key": true,
+     "at": 4
+    }
+   ]
+  },
+  {
+   "from": 518,
+   "to": 530,
+   "line": "n5",
+   "who": "N",
+   "words": [
+    {
+     "w": "IL",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "NE",
+     "key": false,
+     "at": 4
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 8
+    }
+   ]
+  },
+  {
+   "from": 530,
+   "to": 552,
+   "line": "n5",
+   "who": "N",
+   "words": [
+    {
+     "w": "VOYAIT",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "JAMAIS.",
+     "key": true,
+     "at": 9
+    }
+   ]
+  },
+  {
+   "from": 560,
+   "to": 586,
+   "line": "n6",
+   "who": "N",
+   "words": [
+    {
+     "w": "ET",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "TOI…",
+     "key": false,
+     "at": 5
+    },
+    {
+     "w": "LE",
+     "key": false,
+     "at": 9
+    },
+    {
+     "w": "TIEN,",
+     "key": false,
+     "at": 14
+    }
+   ]
+  },
+  {
+   "from": 586,
+   "to": 620,
+   "line": "n6",
+   "who": "N",
+   "words": [
+    {
+     "w": "IL",
+     "key": false,
+     "at": 1
+    },
+    {
+     "w": "AFFICHE",
+     "key": false,
+     "at": 4
+    },
+    {
+     "w": "COMBIEN ?",
+     "key": true,
+     "at": 14
+    }
+   ]
+  }
+ ]
+}

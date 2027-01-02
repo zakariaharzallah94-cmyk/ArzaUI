@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Pourquoi une seule critique ruine ta journée ?", "display": "POURQUOI UNE *SEULE CRITIQUE* RUINE TA *JOURNÉE ?*"},
+ {"id": "c2", "kind": "top", "spoken": "Dix compliments. Et une seule critique.", "display": "*DIX* COMPLIMENTS. ET UNE SEULE *CRITIQUE.*"},
+ {"id": "c3", "kind": "top", "spoken": "Tu ne vois plus qu'elle. Ton cerveau ignore les compliments.", "display": "TU NE VOIS PLUS QU'*ELLE.* TON CERVEAU *IGNORE* LES COMPLIMENTS."},
+ {"id": "c4", "kind": "top", "spoken": "Elle grossit, jusqu'à t'écraser.", "display": "ELLE *GROSSIT,* JUSQU'À T'*ÉCRASER.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est le biais de négativité.", "display": "C'EST LE *BIAIS DE NÉGATIVITÉ.*"},
+ {"id": "c6", "kind": "top", "spoken": "Le négatif pèse cinq fois plus lourd.", "display": "LE NÉGATIF PÈSE *5 FOIS* PLUS LOURD."},
+ {"id": "c7", "kind": "top", "spoken": "Pour ton cerveau, un danger compte plus qu'un plaisir.", "display": "POUR TON CERVEAU, UN *DANGER* COMPTE PLUS QU'UN *PLAISIR.*"},
+ {"id": "c8", "kind": "top", "spoken": "Et toi ? Tape un si tu rumines encore, deux si tu as appris à lâcher.", "display": "ET TOI ? TAPE *1* SI TU RUMINES ENCORE, *2* SI TU AS APPRIS À LÂCHER."}
+]

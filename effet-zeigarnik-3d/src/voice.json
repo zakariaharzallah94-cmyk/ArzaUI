@@ -1,0 +1,419 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 120
+  },
+  "c2": {
+   "from": 125,
+   "to": 189
+  },
+  "c3": {
+   "from": 194,
+   "to": 304
+  },
+  "c4": {
+   "from": 309,
+   "to": 425
+  },
+  "c5": {
+   "from": 430,
+   "to": 530
+  },
+  "c6": {
+   "from": 535,
+   "to": 621
+  },
+  "c7": {
+   "from": 626,
+   "to": 698
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 33,
+   "text": "*DEUX* *CAFÉS,*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 33,
+   "to": 52,
+   "text": "UN CROISSANT,",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 52,
+   "to": 65,
+   "text": "UN JUS :",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 65,
+   "to": 92,
+   "text": "IL RETIENT TOUT,",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 92,
+   "to": 125,
+   "text": "SANS *RIEN* *NOTER.*",
+   "kind": "word",
+   "sentence": "c1",
+   "kw": 98
+  },
+  {
+   "from": 125,
+   "to": 148,
+   "text": "LE CLIENT PAIE…",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 148,
+   "to": 163,
+   "text": "ET *POUF* :",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 163,
+   "to": 194,
+   "text": "IL A *TOUT* *OUBLIÉ.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 194,
+   "to": 235,
+   "text": "C'EST *L'EFFET* *ZEIGARNIK* :",
+   "kind": "word",
+   "sentence": "c3",
+   "kw": 203
+  },
+  {
+   "from": 235,
+   "to": 251,
+   "text": "CE QUI N'EST",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 251,
+   "to": 262,
+   "text": "PAS FINI",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 262,
+   "to": 281,
+   "text": "*RESTE* *OUVERT*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 281,
+   "to": 309,
+   "text": "DANS TA TÊTE.",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 309,
+   "to": 334,
+   "text": "VOILÀ POURQUOI,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 334,
+   "to": 346,
+   "text": "*LA* *NUIT,*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 346,
+   "to": 368,
+   "text": "TES RÉVISIONS,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 368,
+   "to": 385,
+   "text": "CE MESSAGE,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 385,
+   "to": 395,
+   "text": "CE DOSSIER…",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 395,
+   "to": 406,
+   "text": "TOURNENT",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 406,
+   "to": 430,
+   "text": "*EN* *BOUCLE.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 430,
+   "to": 447,
+   "text": "L'ASTUCE :",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 447,
+   "to": 461,
+   "text": "NOTE JUSTE",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 461,
+   "to": 501,
+   "text": "LA *PROCHAINE* *ÉTAPE.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 501,
+   "to": 512,
+   "text": "QUOI,",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 512,
+   "to": 535,
+   "text": "ET *QUAND.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 535,
+   "to": 562,
+   "text": "POUR TON CERVEAU,",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 562,
+   "to": 581,
+   "text": "C'EST *PRÉVU* :",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 581,
+   "to": 595,
+   "text": "IL TE LAISSE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 595,
+   "to": 626,
+   "text": "ENFIN *DORMIR.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 626,
+   "to": 748,
+   "text": "ET TOI ? TU *NOTES,* OU TU GARDES TOUT *EN TÊTE ?* 👇",
+   "kind": "cta",
+   "sentence": "c7"
+  }
+ ],
+ "duration": 748,
+ "punches": [
+  4,
+  100,
+  150,
+  165,
+  205,
+  264,
+  336,
+  408,
+  463,
+  514,
+  564,
+  597
+ ],
+ "cuts": [
+  0,
+  33,
+  65,
+  92,
+  125,
+  148,
+  194,
+  235,
+  262,
+  309,
+  334,
+  368,
+  395,
+  430,
+  461,
+  501,
+  535,
+  562,
+  595,
+  626,
+  674,
+  722
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   38,
+   22
+  ],
+  [
+   57,
+   38
+  ],
+  [
+   71,
+   48
+  ],
+  [
+   106,
+   62
+  ],
+  [
+   120,
+   92
+  ],
+  [
+   125,
+   96
+  ],
+  [
+   140,
+   108
+  ],
+  [
+   149,
+   150
+  ],
+  [
+   173,
+   172
+  ],
+  [
+   189,
+   200
+  ],
+  [
+   194,
+   205
+  ],
+  [
+   213,
+   214
+  ],
+  [
+   256,
+   248
+  ],
+  [
+   271,
+   266
+  ],
+  [
+   304,
+   300
+  ],
+  [
+   309,
+   305
+  ],
+  [
+   356,
+   326
+  ],
+  [
+   372,
+   346
+  ],
+  [
+   389,
+   364
+  ],
+  [
+   396,
+   388
+  ],
+  [
+   425,
+   430
+  ],
+  [
+   430,
+   436
+  ],
+  [
+   448,
+   452
+  ],
+  [
+   502,
+   486
+  ],
+  [
+   521,
+   502
+  ],
+  [
+   530,
+   520
+  ],
+  [
+   535,
+   526
+  ],
+  [
+   566,
+   552
+  ],
+  [
+   606,
+   578
+  ],
+  [
+   621,
+   600
+  ],
+  [
+   626,
+   606
+  ],
+  [
+   748,
+   750
+  ]
+ ]
+}

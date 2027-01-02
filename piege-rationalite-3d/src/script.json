@@ -1,0 +1,14 @@
+[
+  { "id": "c1", "kind": "top", "anchor": 4, "tol": 4, "spoken": "Ton cerveau va te faire prendre la pire décision de ta vie.", "display": "TON CERVEAU VA TE FAIRE PRENDRE LA *PIRE DÉCISION* DE TA VIE." },
+  { "id": "c2", "kind": "top", "anchor": 62, "tol": 16, "spoken": "Prêt à tester ta logique ?", "display": "PRÊT À TESTER TA *LOGIQUE* ?" },
+  { "id": "c3", "kind": "top", "anchor": 104, "tol": 14, "spoken": "Un train arrive.", "display": "UN *TRAIN* ARRIVE." },
+  { "id": "c4", "kind": "top", "anchor": 140, "tol": 14, "spoken": "Tu peux tirer le levier pour le dévier.", "display": "TU PEUX TIRER LE *LEVIER* POUR LE DÉVIER." },
+  { "id": "c5", "kind": "top", "anchor": 203, "tol": 8, "spoken": "Gauche : cinq inconnus.", "display": "GAUCHE : *5 INCONNUS.*" },
+  { "id": "c6", "kind": "top", "anchor": 243, "tol": 8, "spoken": "Droite : une personne qui compte beaucoup pour toi.", "display": "DROITE : *1 PERSONNE* QUI COMPTE BEAUCOUP POUR TOI." },
+  { "id": "c7", "kind": "top", "anchor": 304, "tol": 12, "spoken": "Peu importe ton choix, ton émotion a déjà voté.", "display": "PEU IMPORTE TON CHOIX, TON *ÉMOTION* A DÉJÀ VOTÉ." },
+  { "id": "c8", "kind": "top", "anchor": 364, "tol": 14, "spoken": "C'est l'effet de la victime identifiable :", "display": "C'EST L'EFFET DE LA *VICTIME IDENTIFIABLE* :" },
+  { "id": "c9", "kind": "top", "after": "c8", "anchor": 400, "tol": 16, "spoken": "une personne qu'on connaît pèse plus lourd que cinq inconnus.", "display": "UNE PERSONNE QU'ON CONNAÎT PÈSE PLUS LOURD QUE *5 INCONNUS.*" },
+  { "id": "c10", "kind": "choice1", "anchor": 456, "tol": 12, "spoken": "Tape un : tu tires le levier.", "display": "TAPE *1* → TU TIRES LE LEVIER" },
+  { "id": "c11", "kind": "choice2", "anchor": 500, "tol": 14, "spoken": "Tape deux : tu ne fais rien.", "display": "TAPE *2* → TU NE FAIS RIEN" },
+  { "id": "c12", "kind": "bottom", "anchor": 543, "tol": 12, "spoken": "Je révèle le vrai piège demain à dix-huit heures.", "display": "JE RÉVÈLE LE *VRAI PIÈGE* DEMAIN À 18H." }
+]

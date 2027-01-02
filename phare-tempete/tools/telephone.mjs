@@ -1,0 +1,14 @@
+// Contrôle sur téléphone : réglage automatique, menu, netteté. node tools/telephone.mjs <dossier-images> [dist]
+import { createRequire } from 'node:module'; import { readFileSync, existsSync, mkdirSync } from 'node:fs'; import { join, extname } from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright'), out = process.argv[2], root = join(new URL('..', import.meta.url).pathname, process.argv[3] || 'dist'); mkdirSync(out, { recursive: true });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp' }, err = []; let ko = 0; const ok = (v, t) => { console.log((v ? 'ok     ' : 'ÉCHEC  ') + t); if (!v) ko++; };
+const nav = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), cx = await nav.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true }), p = await cx.newPage();
+p.on('pageerror', (e) => err.push(e.message)); p.on('console', (m) => m.type() === 'error' && err.push(m.text()));
+await p.route('http://phare.test/**', (r) => { const f = join(root, new URL(r.request().url()).pathname.slice(1) || 'index.html'); if (!existsSync(f)) return r.fulfill({ status: 404, body: '' }); const b = readFileSync(f); r.fulfill({ body: f.endsWith('.html') ? `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${b}</body></html>` : b, headers: { 'content-type': T[extname(f)] || 'application/octet-stream' } }); });
+await p.goto('http://phare.test/index.html'); await p.waitForFunction(() => window.__phare?.ready, null, { timeout: 60000 }); await p.evaluate(() => __phare.pause(true));
+const bouton = () => p.evaluate(() => document.querySelector('.pill[data-q][aria-pressed=true]').dataset.q), toile = () => p.evaluate(() => { const c = document.querySelector('canvas'); return c.width + '×' + c.height; });
+ok(await bouton() === 'auto', 'premier lancement : Auto'); console.log('       mémoire', await p.evaluate(() => JSON.stringify({ ...localStorage })), 'toile', await toile());
+const image = async (n) => { await p.evaluate(() => { __phare.advance(1, 15); __phare.render(); __phare.render(); }); await p.screenshot({ path: `${out}/${n}.png` }); };
+await image('titre'); await p.locator('#title .pill[data-q=medium], .screen .pill[data-q=medium]').first().click(); ok(await bouton() === 'medium', 'choix à la main : Moyen'); console.log('       toile', await toile());
+await p.locator('.pill[data-q=auto]').first().click(); ok(await bouton() === 'auto', 'retour à Auto');
+await p.locator('#btnPlay').click(); await p.evaluate(() => __phare.pause(true)); await image('jeu'); ok(!err.length, 'aucune erreur ' + err.slice(0, 3).join(' | ').slice(0, 300)); await nav.close(); console.log(ko ? ko + ' ÉCHEC(S)' : 'TÉLÉPHONE RÉUSSI'); process.exit(ko ? 1 : 0);

@@ -1,0 +1,2 @@
+- Corps, visage et animations : Microsoft Rocketbox Avatar Library (Male_Adult_10), licence MIT, © 2020 Microsoft. Tenue, yeux et effets : originaux.
+- Voix : synthèse locale (VoxCPM2, Apache-2.0).

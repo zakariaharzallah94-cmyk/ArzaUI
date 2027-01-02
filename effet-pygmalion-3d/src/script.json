@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Et si le regard des autres modifiait ton cerveau ?", "display": "ET SI LE *REGARD* DES AUTRES MODIFIAIT TON *CERVEAU ?*"},
+ {"id": "c2", "kind": "top", "spoken": "On te dit que tu es nul.", "display": "ON TE DIT QUE TU ES *NUL.*"},
+ {"id": "c3", "kind": "top", "spoken": "Tu finis par y croire. Et tu échoues.", "display": "TU FINIS PAR Y *CROIRE.* ET TU *ÉCHOUES.*"},
+ {"id": "c4", "kind": "top", "spoken": "Puis quelqu'un croit en toi.", "display": "PUIS QUELQU'UN *CROIT EN TOI.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est l'effet Pygmalion.", "display": "C'EST L'*EFFET PYGMALION.*"},
+ {"id": "c6", "kind": "top", "spoken": "Les attentes des autres deviennent ta réalité.", "display": "LES *ATTENTES* DES AUTRES DEVIENNENT TA *RÉALITÉ.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si on t'a rabaissé, deux si on t'a encouragé.", "display": "ET TOI ? TAPE *1* SI ON T'A RABAISSÉ, *2* SI ON T'A ENCOURAGÉ."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]

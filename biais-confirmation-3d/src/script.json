@@ -1,0 +1,10 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Pourquoi ton cerveau te déteste quand tu as tort ?", "display": "POURQUOI TON CERVEAU TE *DÉTESTE* QUAND TU AS *TORT ?*"},
+ {"id": "c2", "kind": "top", "spoken": "Autour de toi, des dizaines de faits.", "display": "AUTOUR DE TOI, DES *DIZAINES* DE *FAITS.*"},
+ {"id": "c3", "kind": "top", "spoken": "Ceux qui te donnent tort ? Tu les repousses.", "display": "CEUX QUI TE DONNENT *TORT ?* TU LES *REPOUSSES.*"},
+ {"id": "c4", "kind": "top", "spoken": "Ton cerveau ignore tout ce qui te contredit.", "display": "TON CERVEAU *IGNORE* TOUT CE QUI TE *CONTREDIT.*"},
+ {"id": "c5", "kind": "top", "spoken": "C'est le biais de confirmation.", "display": "C'EST LE *BIAIS DE CONFIRMATION.*"},
+ {"id": "c6", "kind": "top", "spoken": "Tu filtres la réalité pour ne pas avoir à changer d'avis.", "display": "TU *FILTRES* LA RÉALITÉ POUR NE PAS AVOIR À *CHANGER D'AVIS.*"},
+ {"id": "c7", "kind": "top", "spoken": "Et toi ? Tape un si tu as déjà fait ça, deux si tu es objectif.", "display": "ET TOI ? TAPE *1* SI TU AS DÉJÀ FAIT ÇA, *2* SI TU ES OBJECTIF."},
+ {"id": "c8", "kind": "top", "spoken": "Et abonne-toi pour pirater ton cerveau.", "display": "ET *ABONNE-TOI* POUR *PIRATER* TON CERVEAU."}
+]

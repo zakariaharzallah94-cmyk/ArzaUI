@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><title>écran</title>
+<style>
+@font-face{font-family:Bri;src:url(public/Bricolage.ttf);font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:Fig;src:url(public/Figtree.ttf);font-weight:300 900}
+*{box-sizing:border-box;margin:0}body{width:711px;height:1555px;overflow:hidden;font-family:Fig;color:#15171b;background:#fff}
+.v{position:absolute;inset:0;overflow:hidden;background:#fff}
+.st{position:absolute;z-index:9;left:0;right:0;top:0;height:64px;padding:18px 46px 0;display:flex;justify-content:space-between;font:600 28px Fig}
+.st i{width:46px;height:22px;border:2.5px solid currentColor;border-radius:7px;margin-top:5px;position:relative}.st i:after{content:"";position:absolute;inset:3px 12px 3px 3px;background:currentColor;border-radius:2px}
+#barre{position:absolute;left:28px;right:28px;top:84px;height:112px;border-radius:26px;background:#eef0f2;display:flex;align-items:center;padding:0 28px;font:600 50px Fig;letter-spacing:-.02em;white-space:pre}
+#barre svg{width:44px;height:44px;margin-right:20px;flex:none}
+#cu{width:4px;height:56px;background:#1c62e8;margin-left:3px}
+#clav{position:absolute;left:0;right:0;top:1004px;height:551px;background:#d3d6dc}
+#clav b{position:absolute;height:92px;border-radius:12px;background:#fff;font:400 42px Fig;display:grid;place-items:center;box-shadow:0 2px 0 #9b9fa8}
+#clav b.on{background:#aeb4bf;transform:translateY(2px)}
+#rien{position:absolute;left:44px;right:44px;top:276px}
+#rien h1{font:800 88px/1 Fig;letter-spacing:-.04em}#rien p{font:500 40px/1.2 Fig;color:#5d636d;margin-top:18px}
+.vide{position:absolute;left:44px;right:44px;height:128px;border:3px dashed #b9bec7;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font:700 44px Fig}
+.vide em{font:700 44px Fig;color:#c62f1f}
+#liste{position:absolute;left:0;right:0;top:236px;height:1400px}
+.li{position:absolute;left:28px;right:28px;height:216px;border-bottom:2px solid #e6e8eb;padding:26px 8px}
+.li u{display:block;height:34px;border-radius:9px;background:#dfe2e6;margin-bottom:18px}
+.li span{font:500 34px Fig;color:#858b95}
+.li.bon{height:330px;border:0}.li.bon h2{font:800 54px/1 Bri;letter-spacing:-.02em}.li.bon div{display:flex;gap:14px;margin-top:20px}.li.bon div img{width:206px;height:170px;object-fit:cover;border-radius:16px}
+.li .ap{position:absolute;inset:0 -14px;background:#1c62e8;opacity:0;border-radius:24px}
+#s2 .page{position:absolute;left:0;right:0;top:150px}
+#s2 header{height:150px;padding:74px 36px 0;font:800 46px/1 Bri;letter-spacing:-.02em;color:#a51f18;display:flex;justify-content:space-between;background:#fff;position:relative;z-index:8;border-bottom:2px solid #ece9e4}
+#s2 header small{font:600 27px/44px Fig;color:#fff;background:#13202e;border-radius:8px;padding:0 16px;letter-spacing:0;height:44px;align-self:flex-start}.v .st{visibility:hidden}
+#s2 .hero{height:640px;background:url(public/img/tuile.jpg) 50% 62%/cover;position:relative}
+#s2 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000a)}
+#s2 .hero h1{position:absolute;z-index:2;left:36px;bottom:36px;right:30px;color:#fff;font:800 78px/.98 Bri;letter-spacing:-.03em}
+#s2 h3{font:800 56px/1 Bri;letter-spacing:-.02em;padding:44px 36px 26px}
+#s2 .g{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 28px}#s2 .g img{width:100%;height:290px;object-fit:cover;border-radius:12px}#s2 .g img:first-child,#s2 .g .w{grid-column:1/3;height:380px}
+#cta{position:absolute;left:24px;right:24px;top:870px;height:124px;border-radius:18px;background:#a51f18;color:#fff;font:800 50px Bri;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 14px 34px #0005}
+#cta svg{width:52px}
+#msg{background:#f3f1ec}
+#msg header{position:absolute;left:0;right:0;top:0;height:178px;padding:82px 36px 0;background:#fff;font:800 48px/1 Bri;color:#a51f18;border-bottom:2px solid #e4e1da}
+#ph{position:absolute;right:28px;top:222px;width:520px;height:560px;border-radius:34px 34px 10px 34px;overflow:hidden;background:#a51f18;padding:10px;transform-origin:100% 100%}
+#ph img{width:100%;height:100%;object-fit:cover;border-radius:26px 26px 4px 26px}
+#mo{position:absolute;right:28px;top:800px;padding:22px 32px;border-radius:30px 10px 30px 30px;background:#a51f18;color:#fff;font:600 46px/1.1 Fig;transform-origin:100% 0}
+#re{position:absolute;left:28px;top:910px;padding:26px 36px;border-radius:34px 34px 34px 10px;background:#fff;font:700 54px/1.1 Fig;transform-origin:0 100%;box-shadow:0 6px 20px #0001}
+#s1{background:#13202e}#s1 img{position:absolute;left:0;top:64px;width:711px;height:1066px;object-fit:cover;object-position:0 0}
+#s1 .d{position:absolute;z-index:5;left:0;right:0;top:0;height:64px;background:#f4f6f8}
+#s1 .ex{position:absolute;z-index:6;left:268px;top:104px;padding:8px 16px;border-radius:8px;background:#13202e;color:#fff;font:600 25px Fig;white-space:nowrap}
+#s1 .c{position:absolute;left:0;right:0;top:0}
+.co{position:absolute;z-index:7;left:30px;padding:0 26px 0 18px;height:74px;border-radius:14px;background:#fff;font:700 42px/74px Fig;letter-spacing:-.02em;display:flex;gap:14px;box-shadow:0 8px 24px #0004;transform-origin:0 50%}
+.co svg{width:40px}
+#oui{position:absolute;left:28px;right:28px;top:240px;height:640px;border-radius:28px;overflow:hidden;box-shadow:0 10px 40px #0002;border:2px solid #e3e6ea}
+#oui img{width:100%;height:400px;object-fit:cover;object-position:0 22%}#oui h2{font:800 60px/1 Bri;letter-spacing:-.02em;padding:34px 32px 12px}#oui p{font:500 36px Fig;color:#5d636d;padding:0 32px}
+</style>
+<div class="st"><span id="h">21:47</span><i></i></div><div class="v" id="r"><div id="barre"><svg viewBox="0 0 24 24" fill="none" stroke="#5d636d" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span id="q"></span><span id="cu"></span></div>
+<div id="rien"><h1>Aucun<br>résultat</h1><p>pour « lormeau couvreur »</p></div><div class="vide" id="v0" style="top:600px">Site internet<em>aucun</em></div><div class="vide" id="v1" style="top:750px">Photos<em>aucune</em></div>
+<div id="liste"><div class="li" style="top:0"><u style="width:62%"></u><u style="width:38%"></u><span>pas de photo</span></div><div class="li" style="top:216px"><u style="width:48%"></u><u style="width:56%"></u><span>pas de site</span></div>
+<div class="li bon" style="top:440px"><i class="ap"></i><h2>Toit &amp; Abri</h2><div><img src="public/img/tuile.jpg"><img src="public/img/zinc.jpg"><img src="public/img/ardoise.jpg"></div></div><div class="li" style="top:800px"><u style="width:55%"></u><u style="width:34%"></u></div><div class="li" style="top:1016px"><u style="width:44%"></u><u style="width:50%"></u></div></div>
+<div id="oui"><img src="public/img/lormeau.jpg"><h2>Lormeau</h2><p>Couvreur. Fuites, ardoises, toits complets.</p></div><div id="clav"></div></div>
+<div class="v" id="s2"><header>Toit &amp; Abri<small>site de démonstration</small></header><div class="page"><div class="hero"><h1>Votre toit fuit&nbsp;? Montrez-le-nous.</h1></div><h3>Nos chantiers</h3><div class="g"><img src="public/img/zinc.jpg"><img src="public/img/ardoise.jpg"><img src="public/img/tuile.jpg"><img class="w" src="public/img/ardoise.jpg" style="object-position:30% 90%"><img src="public/img/tuile.jpg" style="object-position:0 100%"><img src="public/img/zinc.jpg" style="object-position:100% 0"></div></div><div class="st"><span>21:48</span><i></i></div><div id="cta"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Envoyer une photo</div></div>
+<div class="v" id="msg"><header>Toit &amp; Abri</header><div class="st"><span>21:48</span><i></i></div><div id="ph"><img src="public/img/fuite.jpg"></div><div id="mo">Ça fuit dans le salon&nbsp;!</div><div id="re">Je passe demain, 8&nbsp;h.</div></div>
+<div class="v" id="s1"><div class="d"></div><div class="st" style="color:#13202e"><span>8:12</span><i></i></div><img id="lo" src=""><div class="ex">site de démonstration</div><div id="coches"></div></div>
+<script>
+let T;const $=i=>document.getElementById(i),b=(x,a=0,c=1)=>Math.min(c,Math.max(a,x)),s=x=>{x=b(x);return x*x*(3-2*x)},o=x=>1-(1-b(x))**3,re=x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(9*x);
+const EL=69,P=10.3,R=['azertyuiop','qsdfghjklm',"wxcvbn'"],YR=[-29.6,-40.2,-50.8,-61.2],K={};
+R.forEach((l,j)=>[...l].forEach((c,i)=>{const w=(EL-2)/10,x=-EL/2+1+(i+.5)*w+(j==2?w*1.5:0);K[c]=[x,YR[j],w]}));K[' ']=[3,YR[3],34];
+for(const c in K){const[x,y,w]=K[c],e=document.createElement('b');e.textContent=c==' '?'':c;e.style.cssText=`left:${355.5+(x-w/2)*P+4}px;width:${w*P-8}px;top:${777.5-y*P-46-1004}px`;$('clav').append(e);K[c].e=e}
+const CO=['5 pages','10 fiches','Les images','Ton adresse web, 1 an','L’hébergement, 1 an'];CO.forEach((c,i)=>{const e=document.createElement('div');e.className='co';e.style.top=500+i*84+'px';e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#1d8a4a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg>'+c;$('coches').append(e)});
+const N='lormeau couvreur';
+window.init=async t=>{T=t;await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>{})))};
+window.rendre=async(t,lo)=>{
+ const deux=t>=T.tel2-.3,S=(i,v)=>$(i).style.display=v?'block':'none';
+ S('r',deux?t<T.site1+.30:t<T.site2+.30);S('s2',!deux&&t>=T.site2&&t<T.msg+.28);S('msg',!deux&&t>=T.msg);S('s1',deux&&t>=T.site1);
+ let n,q,ta=null;const f0=deux?T.frappe2:T.frappe1;
+ n=b(Math.floor((t-f0)/T.cad)+1,0,16);q=N.slice(0,n);const x=(t-f0)/T.cad;if(x>=0&&x<16&&x%1<.62)ta=N[Math.floor(x)];
+ if(!deux&&t>T.efface)q=N.slice(b(Math.floor((t-T.efface)/.036),0,8));
+ $('q').textContent=q;$('h').textContent=deux?'8:12':t<T.msg+.12?'21:47':'21:48';$('cu').style.opacity=(t*2.2%1<.6||x>=0&&x<16)?1:0;for(const c in K)K[c].e.className=c==ta?'on':'';
+ const L=t>=T.liste&&!deux,ri=!deux&&t>=T.rien&&t<T.efface+.28;$('clav').style.transform=`translateY(${(deux?s((t-T.oui)/.2):s((t-T.rien)/.22))*560}px)`;
+ $('rien').style.opacity=ri?b((t-T.rien)/.05)*(1-b((t-T.efface)/.24)):0;[0,1].forEach(i=>{const u=t-T.vides[i],e=$('v'+i);e.style.opacity=!deux&&u>0?1-b((t-T.efface)/.24):0;e.style.transform=`translateY(${(1-re(u))*60}px)`});
+ $('liste').style.display=L?'block':'none';if(L){const d=s((t-T.defile)/.42)*130;$('liste').style.transform=`translateY(${-d}px)`;$('liste').style.clipPath=`inset(${d}px 0 0 0)`;document.querySelectorAll('.li').forEach((e,i)=>{const u=o((t-T.liste-.04*i)/.2);e.style.opacity=u;e.style.transform=`translateY(${(1-u)*70}px)`});document.querySelector('.ap').style.opacity=t>=T.choix-.02?.16*(1-b((t-T.choix-.12)/.15)):0}
+ $('oui').style.display=deux&&t>=T.oui?'block':'none';$('oui').style.transform=`scale(${.92+.08*re(t-T.oui+.03)})`;
+ const g=s((t-T.site2)/.26);$('s2').style.transform=`translateX(${(1-g)*711}px)`;document.querySelector('#s2 .page').style.transform=`translateY(${-Math.round(s((t-T.photos)/.62)*640)}px)`;const ap=Math.exp(-(((t-T.envoyer)/.07)**2));$('cta').style.transform=`scale(${1-.05*ap})`;$('cta').style.filter=`brightness(${1-.25*ap})`;
+ $('msg').style.transform=`translateX(${(1-s((t-T.msg)/.24))*711}px)`;const h=re(t-T.photo);$('ph').style.transform=`translateY(${(1-h)*380}px) scale(${.5+.5*h})`;$('ph').style.opacity=t>T.photo?1:0;const mo=re(t-T.photo-.08);$('mo').style.transform=`scale(${mo})`;const k=re(t-T.reponse);$('re').style.transform=`scale(${k>0?.72+.28*k:0})`;
+ if(deux){const u=s((t-T.site1)/.28);$('s1').style.clipPath=`inset(${240*(1-u)}px ${28*(1-u)}px ${675*(1-u)}px ${28*(1-u)}px round ${28+62*u}px)`;if(lo&&$('lo').getAttribute('src')!=lo){$('lo').src=lo;await $('lo').decode()}document.querySelectorAll('.co').forEach((e,i)=>{const v=re(t-T.coches[i]);e.style.transform=`scale(${.55+.45*v})`;e.style.opacity=b((t-T.coches[i])/.05)})}
+}
+</script>

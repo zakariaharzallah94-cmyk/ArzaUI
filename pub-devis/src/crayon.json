@@ -1,0 +1,83 @@
+{
+ "duree": 2729,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Bon… mille huit cents.",
+   "a": 30,
+   "b": 137
+  },
+  {
+   "qui": "A",
+   "texte": "Non… elle va trouver ça cher.",
+   "a": 170,
+   "b": 279
+  },
+  {
+   "qui": "A",
+   "texte": "Mille six cents.",
+   "a": 312,
+   "b": 371
+  },
+  {
+   "qui": "A",
+   "texte": "Et si elle a déjà un autre devis ?",
+   "a": 401,
+   "b": 540
+  },
+  {
+   "qui": "A",
+   "texte": "Allez, mille quatre cents.",
+   "a": 573,
+   "b": 647
+  },
+  {
+   "qui": "A",
+   "texte": "Bon, mille deux cents. Comme ça, c'est sûr.",
+   "a": 680,
+   "b": 811
+  },
+  {
+   "qui": "A",
+   "texte": "Deux mille ? Mais quel idiot…",
+   "a": 1003,
+   "b": 1145
+  },
+  {
+   "qui": "B",
+   "texte": "Elle n'avait encore rien dit. T'as négocié tout seul.",
+   "a": 1193,
+   "b": 1351
+  },
+  {
+   "qui": "B",
+   "texte": "Avec Aplomb, tu dis juste le chantier.",
+   "a": 1393,
+   "b": 1492
+  },
+  {
+   "qui": "A",
+   "texte": "Dépose de l'ancien carrelage, ragréage, dix-huit mètres carrés en soixante par soixante, et les plinthes.",
+   "a": 1519,
+   "b": 1811
+  },
+  {
+   "qui": "B",
+   "texte": "Il estime chaque ligne au prix du marché. Tu vérifies, tu envoies.",
+   "a": 1901,
+   "b": 2092
+  },
+  {
+   "qui": "A",
+   "texte": "Mille huit cents… Voilà. Et là… je touche plus à rien.",
+   "a": 2176,
+   "b": 2388
+  },
+  {
+   "qui": "B",
+   "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
+   "a": 2490,
+   "b": 2672
+  }
+ ]
+}

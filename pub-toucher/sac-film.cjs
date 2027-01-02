@@ -1,0 +1,8 @@
+// node sac-film.cjs [de:pas | f,f,f] : le sac image par image (sac.json) → $SEQ/sac/<image>-t.png (tout) et -d.png (sorti de l'écran), et le point de contact du gant dans sac-main.json
+const{chromium}=require('playwright'),fs=require('fs'),D='/home/user/pub3d/toucher/seq/sac';fs.mkdirSync(D,{recursive:true});const F=JSON.parse(fs.readFileSync(__dirname+'/sac.json')),T=JSON.parse(fs.readFileSync(__dirname+'/temps.json'));
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://127.0.0.1:8124/pub-toucher/sac.html');console.log('sac',await p.evaluate(()=>pret()));const q=process.argv[2]||'0:1';let K=Object.keys(F).map(Number);
+if(q==='0:1'){const M={};for(const f of K)M[f]=(await p.evaluate(q=>ou(q,.16,-.14),F[f][0])).map(x=>+x.toFixed(4));fs.writeFileSync('/home/user/pub3d/toucher/sac-main.json',JSON.stringify(M))}
+K=q.includes(':')?K.filter((_,i)=>i%+q.split(':')[1]===+q.split(':')[0]):q.split(',').map(Number);const t0=Date.now();let n=0;
+for(const f of K){const o=`${D}/${String(f).padStart(4,'0')}`;if(q.includes(':')&&fs.existsSync(o+'-d.png'))continue;const r=await p.evaluate(L=>pose(L),F[f]);fs.writeFileSync(o+'-t.png',Buffer.from(r.tout,'base64'));fs.writeFileSync(o+'-d.png',Buffer.from(r.devant,'base64'));n++}
+console.log(n,'images',((Date.now()-t0)/Math.max(1,n)).toFixed(0),'ms/image');await b.close()})().catch(e=>{console.log(e);process.exit(1)});

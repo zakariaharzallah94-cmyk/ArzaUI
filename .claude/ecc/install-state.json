@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "ecc.install.v1",
+  "installedAt": "2026-12-22T18:43:38.757Z",
+  "target": {
+    "id": "claude-project",
+    "target": "claude-project",
+    "kind": "project",
+    "root": "/home/user/ArzaUI/.claude",
+    "installStatePath": "/home/user/ArzaUI/.claude/ecc/install-state.json"
+  },
+  "request": {
+    "profile": null,
+    "modules": [],
+    "includeComponents": [
+      "skill:video-editing",
+      "skill:taste",
+      "skill:short-video-distribution",
+      "skill:blender-motion-state-inspection",
+      "skill:make-interfaces-feel-better",
+      "skill:frontend-design-direction",
+      "skill:production-audit",
+      "skill:browser-qa",
+      "skill:seo",
+      "skill:marketing-campaign"
+    ],
+    "excludeComponents": [],
+    "legacyLanguages": [],
+    "legacyMode": false,
+    "hookConsent": "declined",
+    "trust": false,
+    "consentMcp": []
+  },
+  "resolution": {
+    "selectedModules": [
+      "skill-blender-motion-state-inspection",
+      "skill-browser-qa",
+      "skill-frontend-design-direction",
+      "skill-make-interfaces-feel-better",
+      "skill-marketing-campaign",
+      "skill-production-audit",
+      "skill-seo",
+      "skill-short-video-distribution",
+      "skill-taste",
+      "skill-video-editing"
+    ],
+    "skippedModules": []
+  },
+  "source": {
+    "repoVersion": "2.2.3",
+    "repoUrl": null,
+    "repoCommit": "40de59afeb0e345d880c9847ee7e4abaf77a918e",
+    "manifestVersion": 1
+  },
+  "operations": [
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-blender-motion-state-inspection",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/blender-motion-state-inspection/SKILL.md",
+      "sourceRelativePath": "skills/blender-motion-state-inspection/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/blender-motion-state-inspection/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "85f6ad9b0a54de1e4f6ff93ae0d681da25ffcdfe1fc67b9e3261fe1b6da11ee5"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-browser-qa",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/browser-qa/SKILL.md",
+      "sourceRelativePath": "skills/browser-qa/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/browser-qa/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "6226f5fb711aca989a3c7fec9e0eeab15049741b54dc5bbe4165fc95a1e1d967"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-frontend-design-direction",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/frontend-design-direction/SKILL.md",
+      "sourceRelativePath": "skills/frontend-design-direction/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/frontend-design-direction/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "71a40f7bc4a28da01b54527fe5590f6055c93adc630e6ceee8c892b35c980893"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-frontend-design-direction",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/frontend-design-direction/scripts/check-evidence.js",
+      "sourceRelativePath": "skills/frontend-design-direction/scripts/check-evidence.js",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/frontend-design-direction/scripts/check-evidence.js",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "f1cefbb0c2e15ea42b82f1b11d063c54cf949acc12b5574046025c62549b6db6"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-make-interfaces-feel-better",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/make-interfaces-feel-better/SKILL.md",
+      "sourceRelativePath": "skills/make-interfaces-feel-better/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/make-interfaces-feel-better/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "aff91aef917cba9c65681ae77197cee93ce9b697ee8916ea684ef8537c99fb52"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-marketing-campaign",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/marketing-campaign/SKILL.md",
+      "sourceRelativePath": "skills/marketing-campaign/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/marketing-campaign/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "f4d2501b1abb19f7ef5f73b21afa5a7ea51c5dc3d766e8dbd239ec548899213f"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-production-audit",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/production-audit/SKILL.md",
+      "sourceRelativePath": "skills/production-audit/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/production-audit/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "3ab3dd8a364ee17566e9361f0ebed2aec3b3146ede44e1db0a72c5ceae1ca0a4"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-seo",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/seo/SKILL.md",
+      "sourceRelativePath": "skills/seo/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/seo/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "4b744d2ff5c9313e903e4e5139322cc98adb9f9778a7231d4826216ab0f6873a"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-short-video-distribution",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/short-video-distribution/SKILL.md",
+      "sourceRelativePath": "skills/short-video-distribution/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/short-video-distribution/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "269ab67ee4314be16660bfa2ddf643eb1992bee972ba5a7479419cf4bd16ffc1"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-taste",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/taste/SKILL.md",
+      "sourceRelativePath": "skills/taste/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/taste/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "c0aa611b4d150d2d8356fb29d0cc437e48a4e5ceeb870c609229b9afa78bb9cf"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-taste",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/taste/references/genre-taxonomy.md",
+      "sourceRelativePath": "skills/taste/references/genre-taxonomy.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/taste/references/genre-taxonomy.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "56b0a37d643c79b0b18f67053e4733ffc383f82c7c9e1134f3c6e21e295d8c77"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/SKILL.md",
+      "sourceRelativePath": "skills/video-editing/SKILL.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/SKILL.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "4ab8c9ef5a511e8a0de9ed375b9edbbfa74f23a0881519d2aceea67e7252b197"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_HighlightBloom.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_HighlightBloom.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_HighlightBloom.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "859f20d4c3e29a91367cc0c1e4472be5f85919d7953957549a0afde5bac74ba1"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_LumaHalo.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_LumaHalo.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_LumaHalo.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "fa767774ef6a20d52422f8dfea7f1577a1308261212d730cdba39a4df2169186"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_RGBFringe.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_RGBFringe.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/ITO_PROD_RGBFringe.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "81aa1cde3412782d6ec4e0ca815ba52f1eaca1065df96d813a0885f72a9add9b"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/README.md",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/README.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/README.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "fbae2d79d7f0ac1bdf0ac5c8b2ffb969f7737321e3e8f87faa5d7d12b9e3181e"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/install_ito_production_v1.lua",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/install_ito_production_v1.lua",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/install_ito_production_v1.lua",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "fcde297435ac97ae7b9f01b65615ed7b0cd6622774a9952b1a041d642808d2b8"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-production-v1/provenance.json",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-production-v1/provenance.json",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-production-v1/provenance.json",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "04f255db2e35f3bf062faf183a0ac1cfadede5c5a8b9fbcb1b813b7f600c06c6"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/ITO_V28_FlashEtherealBloom.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/ITO_V28_FlashEtherealBloom.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/ITO_V28_FlashEtherealBloom.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "6bc178e29cc1a39458f58d53d397357eb8ecb4510780d5993fb25cef30b26d47"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/ITO_V28_RGBDisplacement.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/ITO_V28_RGBDisplacement.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/ITO_V28_RGBDisplacement.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "66598d0c60e8551e1704932ef014691fc8cd684d50f1bf0646b39e3d2f4ccf36"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/ITO_V28_SubjectHalo.setting",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/ITO_V28_SubjectHalo.setting",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/ITO_V28_SubjectHalo.setting",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "ac70fca7f622da29ad34963a737f668c73b526a7852c2504f66b719d2c14b638"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/README.md",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/README.md",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/README.md",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentTransform": "claude-manual-plugin-namespace",
+      "contentSha256": "b24ba1f873aa5f4bb178719995b0f06af6c6d5a46c5e48daaa79e4d562fff2f1"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/install_ito_v28.lua",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/install_ito_v28.lua",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/install_ito_v28.lua",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "b111d9ed0773e29682a8e426fa9f65099022cfac3de4330db187e9303d4a0dd4"
+    },
+    {
+      "kind": "copy-file",
+      "moduleId": "skill-video-editing",
+      "sourcePath": "/home/user/affaan-m/ecc/skills/video-editing/assets/fusion/ito-v28/provenance.json",
+      "sourceRelativePath": "skills/video-editing/assets/fusion/ito-v28/provenance.json",
+      "destinationPath": "/home/user/ArzaUI/.claude/skills/video-editing/assets/fusion/ito-v28/provenance.json",
+      "strategy": "preserve-relative-path",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "contentSha256": "9306a1b61b1c4b1b4c28b2e2a223894558e3dfa8da53b5f884c6e0fcf81c7594"
+    }
+  ]
+}

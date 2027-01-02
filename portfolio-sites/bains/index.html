@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cressane, salles de bains à Annecy</title>
+<meta name="description" content="Changez les carreaux d’une vraie salle de bains, et écrivez votre prénom dedans. Cressane, salles de bains à Annecy.">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:ELGR,ELSH,wght@1,2,300..800&family=Albert+Sans:wght@400..750&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#fbfaf6;--e:#1c1f1e;--k:#1f4a3a;--ki:#fbfaf6;--a:var(--k);--fb:#fbfaf6;--m:clamp(18px,3.6vw,60px);--ti:Handjet,'Courier New',monospace;--t:450 18px/1.5 'Albert Sans',Arial,sans-serif}
+h1,h2,h3{font-weight:560;line-height:.86;letter-spacing:.002em}h2{font-size:clamp(56px,7.8vw,138px)}
+header{color:var(--e);background:#fbfaf6fe;padding-block:10px;min-height:68px}header nav a{font-weight:620}
+.logo{font:640 39px/1 var(--ti);padding:4px 0}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:680;text-decoration:none;background:var(--k);color:var(--ki);transition:background-color .4s,color .4s,transform .12s}.bt:active{transform:scale(.97)}header .bt{min-height:46px;padding:0 18px}
+
+#essai{padding-top:68px;height:100svh;min-height:760px;display:grid;grid-template-columns:clamp(372px,30vw,520px) minmax(0,1fr)}
+.piece{position:relative;grid-area:1/2;min-height:0;background:#d8d5cc}.piece canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.jn{position:absolute;right:18px;top:18px;display:flex;background:#fbfaf6fe}.jn button{min-height:46px;padding:0 18px;font-weight:650}.jn button[aria-pressed=true]{background:var(--e);color:var(--f)}
+.mot{position:absolute;left:18px;top:18px;display:flex;align-items:center;background:#fbfaf6fe;min-height:46px;padding-left:14px;gap:8px}.mot label{font-weight:650;white-space:nowrap}.mot label span+span{display:none}.mot input{width:8.4em;min-height:46px;border:0;background:#1c1f1e12;padding:2px 10px 0;font:600 28px/1 var(--ti);text-transform:uppercase;outline-offset:-3px;border-radius:0}
+.bacs{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(14px,2.4vh,30px) clamp(18px,2vw,34px) clamp(16px,2.6vh,32px) var(--m)}
+.bacs h1{font-size:clamp(44px,min(4.2vw,7.4vh),84px)}.res{font-size:17px;line-height:1.4;min-height:4.2em}
+.onglets{display:flex;gap:22px;margin-bottom:10px}.onglets button{min-height:40px;font-weight:700;border-bottom:4px solid #0000}.onglets button[aria-pressed=true]{border-color:var(--e)}
+.fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 9px}.fmt button{display:block;font-weight:600;font-size:15px;line-height:1.2}.fmt i{display:block;height:clamp(40px,6.4vh,62px);margin-bottom:6px;background-color:var(--kz);background-image:var(--g);background-size:var(--s,18px 18px);background-position:center;box-shadow:0 0 0 1px #0002 inset;transition:background-color .4s}.fmt button[aria-pressed=true] i{outline:3px solid var(--e);outline-offset:3px}
+.cou{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cou button{height:clamp(40px,5vh,50px);background:var(--c);box-shadow:0 0 0 1px #0002 inset;position:relative}.cou button[aria-pressed=true]{outline:3px solid var(--e);outline-offset:3px}.cou button::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff4a,transparent 42%,#0000001c)}
+.duo{display:flex;flex-direction:column;gap:9px;margin-top:14px}.duo>div{display:flex;gap:8px;align-items:center}.duo b{font-weight:650;margin-right:2px}.jo button{width:40px;height:40px;background:var(--c);box-shadow:0 0 0 1px #0004 inset}.jo button[aria-pressed=true]{outline:3px solid var(--e);outline-offset:3px}.po{min-height:42px}.po button{min-height:42px;padding:0 12px;background:#1c1f1e12;font-weight:620;font-size:16px}.po button[aria-pressed=true]{background:var(--e);color:var(--f)}.po button:disabled{display:none}
+
+section.s{padding:clamp(76px,9vw,150px) var(--m)}
+#calcul{background:var(--k);color:var(--ki);transition:background-color .5s,color .5s}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,6vw,110px);margin-top:clamp(26px,3.4vw,56px);align-items:end}.calc input{--a:var(--ki);--f:var(--k)}.calc label{display:flex;justify-content:space-between;font-weight:650;font-size:19px;margin-top:14px}.calc output{font-variant-numeric:tabular-nums}.qui{margin-top:20px;display:flex;gap:8px;align-items:center}.qui b{margin-right:12px;font-weight:650;font-size:19px}.qui button{min-height:50px;padding:0 20px;font-weight:650;box-shadow:0 0 0 2px var(--ki) inset}.qui button[aria-pressed=true]{background:var(--ki);color:var(--k)}
+.som dl{display:grid}.som dl div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid currentColor;padding:13px 0;font-weight:560}.som dd{font-variant-numeric:tabular-nums;white-space:nowrap}.tot{font:600 clamp(76px,10.4vw,186px)/.8 var(--ti);letter-spacing:-.01em;border-top:4px solid;padding-top:18px;font-variant-numeric:tabular-nums;white-space:nowrap}.som p{margin-top:12px;max-width:34em}
+.idees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(26px,3.4vw,56px)}.idees button{display:block}.idees canvas,.idees i{display:block;width:100%;aspect-ratio:4/5;background:#e4e1d8;object-fit:cover}.idees b{display:block;font:560 clamp(32px,2.9vw,50px)/.95 var(--ti);margin-top:12px}.idees span{display:block;margin-top:4px;max-width:26em}
+#jours{padding-top:0}.dj_{margin-top:clamp(24px,3vw,48px)}.dj_ li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:20px clamp(20px,4vw,70px);padding:16px 0 18px;border-top:2px solid var(--e);align-items:baseline}.dj_ b{font:560 clamp(38px,4.4vw,76px)/.9 var(--ti)}.dj_ p{font-size:clamp(18px,1.5vw,23px);max-width:34em}
+#venir{background:#e9e4d8}.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,110px);margin-top:clamp(26px,3vw,48px)}.tel{font:600 clamp(48px,5.4vw,92px)/.9 var(--ti);text-decoration:none;white-space:nowrap;display:inline-block;margin-bottom:16px}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;font-size:19px;margin-bottom:12px;padding:0}.ju{display:flex;gap:6px;flex-wrap:wrap}.ju label{position:relative;cursor:pointer}.ju input{position:absolute;inset:0;opacity:0;cursor:pointer}.ju span{display:grid;place-items:center;min-height:52px;padding:0 17px;background:var(--f);font-weight:620}.ju input:checked+span{background:var(--e);color:var(--f)}.ju input:focus-visible+span{outline:3px solid var(--e);outline-offset:3px}#venir form p{margin:18px 0 0}#venir form .bt{width:100%;min-height:62px;margin-top:18px;font-size:19px}.ok{font-weight:650}
+footer{padding:28px var(--m) 34px;font-size:16px}footer p{max-width:76ch}
+
+@media(max-width:899px){
+ #essai{height:auto;min-height:0;display:block}.piece{height:calc(54svh - 20px);min-height:330px;position:sticky;top:0;z-index:4}.mot{left:0;top:auto;bottom:0;min-height:46px;padding-left:0}.mot input{width:4.9em}.jn{right:0;top:auto;bottom:0}.jn button{padding:0 13px}.mot{padding-left:14px;gap:6px}.mot label span{display:none}.mot label span+span{display:inline}
+ .bacs{gap:18px;padding:18px 0 20px}.bacs h1{font-size:clamp(42px,12vw,60px)}.bacs h1,.onglets,.cou,.duo,.res{margin-inline:16px}.res{font-size:18px;min-height:0}
+ .fmt{display:flex;overflow-x:auto;gap:10px;padding:4px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.fmt::-webkit-scrollbar{display:none}.fmt button{flex:0 0 88px;scroll-snap-align:center;font-size:16px}.fmt i{height:66px}
+ .cou button{height:52px}.duo{gap:12px}.jo button{width:48px;height:48px}.po button{min-height:48px;padding:0 15px}
+ .barre a{background:var(--k);color:var(--ki);font-weight:680;transition:background-color .4s,color .4s}.barre a+a{background:#1c1f1e14;color:var(--e)}
+ .calc{grid-template-columns:minmax(0,1fr)}.idees{grid-template-columns:minmax(0,1fr);gap:26px}.idees canvas,.idees i{aspect-ratio:1}.dj_ li{grid-template-columns:minmax(0,1fr);gap:8px}.deux{grid-template-columns:minmax(0,1fr)}.tot{font-size:27vw}
+}
+@media(max-height:500px) and (min-aspect-ratio:5/4){.barre{display:none!important}body{padding-bottom:0!important}header{min-height:52px;padding-block:3px}#essai{padding-top:52px;height:auto;min-height:0;display:block}.piece{position:relative;height:calc(100svh - 52px);min-height:0}.bacs{padding:16px 0}}
+</style>
+</head>
+<body>
+<a class="ev" href="#calcul">Aller au contenu</a>
+<header>
+ <a class="logo" href="#essai" aria-label="Cressane, accueil">Cressane</a>
+ <nav id="nav" aria-label="Menu"><a href="#essai">Essayer</a><a href="#calcul">Combien ?</a><a href="#jours">Les travaux</a><a href="#venir">Le magasin</a></nav>
+ <a class="bt" href="tel:+33465710491">04&nbsp;65&nbsp;71&nbsp;04&nbsp;91</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="essai">
+ <div class="piece"><canvas role="img" aria-label="Une salle de bains en 3D dont le mur et le sol se carrellent en direct"></canvas>
+  <form class="mot" onsubmit="return false"><label for="mt"><span>Écrivez sur le mur</span><span>Votre mot</span></label><input id="mt" type="text" maxlength="14" value="Bonjour" autocomplete="off" spellcheck="false" aria-label="Un mot à écrire en carreaux"></form>
+  <div class="jn" role="group" aria-label="Lumière"><button type="button" aria-pressed="true">Le matin</button><button type="button" aria-pressed="false">Le soir</button></div></div>
+ <div class="bacs">
+  <h1>Essayez le carrelage avant de le&nbsp;coller.</h1>
+  <div><div class="onglets" role="group" aria-label="Quoi carreler"><button type="button" aria-pressed="true">Le mur</button><button type="button" aria-pressed="false">Le sol</button></div><div class="fmt" role="group" aria-label="Format"></div></div>
+  <div><div class="cou" role="group" aria-label="Couleur"></div><div class="duo"><div class="jo" role="group" aria-label="Couleur du joint"><b>Joint</b></div><div class="po" role="group" aria-label="Pose"></div></div></div>
+  <p class="res" aria-live="polite"></p>
+ </div>
+</section>
+
+<section class="s" id="calcul">
+ <h2>Ça fait combien, chez&nbsp;vous&nbsp;?</h2>
+ <div class="calc"><div><label for="c1">Murs à carreler<output for="c1"></output></label><input id="c1" type="range" min="4" max="40" value="18"><label for="c2">Sol<output for="c2"></output></label><input id="c2" type="range" min="2" max="16" value="6"><div class="qui" role="group" aria-label="Qui pose"><b>Qui pose&nbsp;?</b><button type="button" aria-pressed="true">Vous</button><button type="button" aria-pressed="false">Moi-même</button></div></div>
+  <div class="som" aria-live="polite"><dl></dl><p class="tot"></p><p>Carreaux, colle et joints compris, avec 10&nbsp;% de casse. Le devis définitif se fait chez vous, avec un mètre.</p></div></div>
+</section>
+
+<section class="s" id="idees">
+ <h2>Pas d’idée&nbsp;? Prenez les&nbsp;nôtres.</h2>
+ <div class="idees"></div>
+</section>
+
+<section class="s" id="jours">
+ <h2>Douze jours sans douche.</h2>
+ <ol class="dj_"><li><b>Jour 1</b><p>On enlève tout, on protège le couloir. C’est la seule journée vraiment bruyante, prévenez le chat.</p></li><li><b>Jours 2 à 4</b><p>Plomberie, électricité, étanchéité. Rien de joli, tout ce qui compte.</p></li><li><b>Jours 5 à 9</b><p>Le carrelage. On démarre du rang que l’on voit en entrant, et les coupes finissent derrière la porte.</p></li><li><b>Jours 10 et 11</b><p>Joints, meubles, robinets, miroir.</p></li><li><b>Jour 12</b><p>On fait couler le premier bain pour vérifier. On vous le laisse.</p></li></ol>
+</section>
+
+<section class="s" id="venir">
+ <h2>Venez toucher.</h2>
+ <div class="deux"><div><a class="tel" href="tel:+33465710491">04&nbsp;65&nbsp;71&nbsp;04&nbsp;91</a><p>22, chemin des Lavoirs, 74000 Annecy<br>Du mardi au samedi, de 9&nbsp;h 30 à 18&nbsp;h 30.<br>240 carreaux accrochés au mur. Ceux du sol, marchez dessus.</p></div>
+  <form data-demo=""><fieldset><legend>On vient mesurer chez vous</legend><div class="ju"></div></fieldset><p class="rap"></p><button class="bt" type="submit">Réserver ce créneau</button></form></div>
+</section>
+</main>
+<footer><p>Site de démonstration : ce magasin, son adresse, son numéro et ses prix sont inventés. Salle de bains modelée en 3D pour ce site, plante et tabouret Poly Haven (domaine public) ; les carreaux sont calculés en direct par votre appareil.</p></footer>
+<div class="barre"><a href="#essai">Essayer</a><a href="#calcul">Combien ?</a></div>
+<script src="../commun/page.js"></script>
+<script src="carreaux.js"></script>
+<script>
+{const {$,$$,born,calme,sons,jours}=Page,R=document.documentElement;sons.charge({carreau:'son/carreau.mp3'});
+/* format : largeur, hauteur, joint (m) ; m = brillance, flou, variation, matière ; prix au m² ; poses permises */
+const FO=[{n:'Zellige 10×10',f:[.1,.1,.0018],m:[1.35,.4,.15,0],p:98,po:[0,1]},{n:'Métro biseauté',f:[.15,.075,.002],m:[1.15,.3,.03,1],p:39,po:[1,0,4]},{n:'Bâton émaillé',f:[.025,.145,.002],m:[1.2,.6,.10,6],p:84,po:[0,1,4]},{n:'Mosaïque 5×5',f:[.05,.05,.0022],m:[.55,2.2,.07,4],p:62,po:[0]},{n:'Hexagone 12',f:[.12,.12,.0026],m:[.35,3.2,.07,5],p:58,po:[3]},{n:'Pierre veinée',f:[1.2,.6,.0016],m:[1.0,.9,.03,2],p:72,po:[1,0]},{n:'Terrazzo 60×60',f:[.6,.6,.0016],m:[.8,1.2,.02,3],p:69,po:[0,1]}],
+CO=[['Blanc de lait','#f0ede4'],['Rose craie','#e2bba8'],['Terre cuite','#b55e38'],['Moutarde','#d29a2c'],['Olive','#7b7f45'],['Vert bouteille','#1f4b3b'],['Lagon','#3c9095'],['Bleu nuit','#1f3259'],['Aubergine','#532a41'],['Noir de four','#232325']],JO=[['blanc','#e9e6de'],['gris','#8e8b85'],['noir','#222224'],['brique','#a5583a']],PO=['Droite','Décalée','','','Chevrons'],
+gr=(w,h)=>[`linear-gradient(90deg,var(--gz) 1.5px,transparent 1.5px),linear-gradient(var(--gz) 1.5px,transparent 1.5px)`,`${w}px ${h}px`],GR=[gr(18,18),gr(30,14),gr(7,34),gr(9,9),[`radial-gradient(circle at 50% 50%,transparent 6.4px,var(--gz) 6.6px 7.2px,transparent 7.4px)`,'14px 13px'],[`linear-gradient(104deg,transparent 40%,var(--gz) 41% 42%,transparent 43% 70%,#fff5 71% 71.6%,transparent 73%)`,'100% 100%'],[`radial-gradient(circle at 20% 30%,#fffb 3px,transparent 3.4px),radial-gradient(circle at 70% 60%,#e0a27cdd 3.6px,transparent 4px),radial-gradient(circle at 45% 80%,#fff9 2px,transparent 2.4px),radial-gradient(circle at 85% 15%,#0007 2.4px,transparent 2.8px)`,'32px 30px']];
+let zone=0,M=null,nuit=0;const E=[{fo:3,c:5,j:0,p:0},{fo:5,c:0,j:1,p:1}],SURF=[11.4,9.6];
+const spec=e=>{const F=FO[e.fo],f=[...F.f];let po=e.p;if(po===4){const L=Math.max(f[0],f[1]),l=Math.min(f[0],f[1]);f[0]=l*Math.round(L/l);f[1]=l}return{f:[...f,po===3?3:po],m:F.m,k:CO[e.c][1],j:JO[e.j][1]}};
+const lum=h=>[.3,.59,.11].reduce((a,w,i)=>a+w*parseInt(h.slice(1+i*2,3+i*2),16)/255,0),nbr=x=>Math.round(x).toLocaleString('fr-FR').replace(/\s/g,'&nbsp;'),pieces=(e,s)=>{const f=FO[e.fo].f;return s*1.1/(e.fo===4?f[0]*f[0]*.866:f[0]*f[1])},desc=e=>`${FO[e.fo].n.toLowerCase()} ${CO[e.c][0].toLowerCase()}`;
+const bF=$('.fmt'),bC=$('.cou'),bJ=$('.jo'),bP=$('.po');
+bF.innerHTML=FO.map((f,i)=>`<button type="button" style="--g:${GR[i][0]};--s:${GR[i][1]}"><i></i>${f.n}</button>`).join('');bC.innerHTML=CO.map(c=>`<button type="button" style="--c:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');bJ.insertAdjacentHTML('beforeend',JO.map(c=>`<button type="button" style="--c:${c[1]}" aria-label="Joint ${c[0]}" title="Joint ${c[0]}"></button>`).join(''));bP.innerHTML=[0,1,4].map(i=>`<button type="button" data-p="${i}">${PO[i]}</button>`).join('');
+const vu=()=>{const e=E[zone],k=CO[E[0].c][1];$$('button',bF).forEach((b,i)=>b.setAttribute('aria-pressed',i===e.fo));$$('button',bC).forEach((b,i)=>b.setAttribute('aria-pressed',i===e.c));$$('button',bJ).forEach((b,i)=>b.setAttribute('aria-pressed',i===e.j));$$('button',bP).forEach(b=>{b.disabled=!FO[e.fo].po.includes(+b.dataset.p)||FO[e.fo].po.length<2;b.setAttribute('aria-pressed',+b.dataset.p===e.p)});$$('.onglets button').forEach((b,i)=>b.setAttribute('aria-pressed',i===zone));
+ const c=lum(k)>.8?'#1c1f1e':k;R.style.setProperty('--k',c);R.style.setProperty('--kz',CO[e.c][1]);R.style.setProperty('--gz',lum(CO[e.c][1])>.6?'#0005':'#fff9');R.style.setProperty('--ki',lum(c)>.52?'#1c1f1e':'#fbfaf6');$('.res').innerHTML=`Sur ce mur, ${nbr(pieces(E[0],SURF[0]))} carreaux de ${desc(E[0])}. Au sol, ${desc(E[1])}.`;calc()};
+const applique=(z,ou)=>{if(M)M.met(z,spec(E[z]),ou);vu()},change=(q,v,ou)=>{E[zone][q]=v;if(q==='fo'&&!FO[v].po.includes(E[zone].p))E[zone].p=FO[v].po[0];applique(zone,ou);let i=0;const t=setInterval(()=>{sons.joue('carreau',.30-.03*i,.85+Math.random()*.4);if(++i>6)clearInterval(t)},105)};
+$$('button',bF).forEach((b,i)=>b.onclick=()=>change('fo',i));$$('button',bC).forEach((b,i)=>b.onclick=()=>change('c',i));$$('button',bJ).forEach((b,i)=>b.onclick=()=>change('j',i));$$('button',bP).forEach(b=>b.onclick=()=>change('p',+b.dataset.p));$$('.onglets button').forEach((b,i)=>b.onclick=()=>{zone=i;vu()});
+const jn=$$('.jn button');jn.forEach((b,i)=>b.onclick=()=>{jn.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));nuit=i;M&&M.nuit(i,calme)});
+const mt=$('#mt'),ecrit=()=>M&&M.mot(Carreaux.lettres(mt.value));mt.oninput=()=>{ecrit();if(E[0].fo!==3){E[0].fo=3;E[0].p=0;applique(0)}sons.joue('carreau',.25,1+Math.random()*.4)};
+/* on touche la pièce : le mur ou le sol prend la couleur suivante, à partir du doigt ; on glisse : la pièce défile (téléphone) */
+const cv=$('.piece canvas');let ap=null;cv.addEventListener('pointerdown',e=>ap=[e.clientX,e.clientY,M?M.cx:0,0]);cv.addEventListener('pointermove',e=>{if(!ap||!M)return;const d=e.clientX-ap[0];if(Math.abs(d)>8)ap[3]=1;const r=cv.getBoundingClientRect(),w=r.width/r.height/(16/9);if(w<1&&ap[3])M.cadre(born(ap[2]-d/r.width*w,w/2,1-w/2),1)});cv.addEventListener('pointerup',e=>{if(ap&&M&&!ap[3]){const p=M.point(e.clientX,e.clientY);zone=p[0];change('c',(E[zone].c+1)%CO.length,[p[1],p[2]])}ap=null});cv.addEventListener('pointercancel',()=>ap=null);
+/* prix */
+const c1=$('#c1'),c2=$('#c2'),qi=$$('.qui button');let pose=1;function calc(){const a=+c1.value,b=+c2.value,p=pose,A=a*1.1*FO[E[0].fo].p,B=b*1.1*FO[E[1].fo].p,co=(a+b)*14,po=p?a*62+b*58+(E[0].fo===2||E[0].p===4?a*18:0):0;$('output[for=c1]').innerHTML=a+'&nbsp;m²';$('output[for=c2]').innerHTML=b+'&nbsp;m²';$('.som dl').innerHTML=[[desc(E[0])+', au mur',A],[desc(E[1])+', au sol',B],['colle et joints',co],...(p?[['pose',po]]:[])].map(x=>`<div><dt>${x[0][0].toUpperCase()+x[0].slice(1)}</dt><dd>${nbr(x[1])}&nbsp;€</dd></div>`).join('');$('.tot').innerHTML=nbr(Math.round(A)+Math.round(B)+co+po)+'&nbsp;€';$('.rap').innerHTML=`On apporte vos deux échantillons&nbsp;: ${desc(E[0])} et ${desc(E[1])}.`}
+[c1,c2].forEach(c=>c.oninput=calc);qi.forEach((b,i)=>b.onclick=()=>{pose=1-i;qi.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));calc()});$('.ju').innerHTML=jours(5,[0,1]).map((j,i)=>`<label><input type="radio" name="j" value="${j}"${i?'':' checked'}><span>${j}</span></label>`).join('');$('#venir form').message=()=>`C’est noté pour ${$('.ju input:checked').value}. (Démonstration : personne ne viendra mesurer.)`;
+/* trois idées, dessinées par le même moteur */
+const ID=[['Le bain de minuit','Bâtons bleu nuit posés droits, pierre noire au sol. Se regarde lampe allumée.',{fo:2,c:7,j:2,p:0},{fo:5,c:9,j:2,p:1},1,.70],['L’été dernier','Zellige terre cuite, joint clair, terrazzo rose. Sent le Sud, même en janvier.',{fo:0,c:2,j:0,p:0},{fo:6,c:1,j:0,p:0},0,.40],['Chez ma grand-mère','Métro blanc en chevrons, hexagones olive. On n’a rien inventé.',{fo:1,c:0,j:1,p:4},{fo:4,c:4,j:0,p:3},0,.68]],zi=$('.idees');zi.innerHTML=ID.map(d=>`<button type="button"><i></i><b>${d[0]}</b><span>${d[1]}</span></button>`).join('');
+$$('button',zi).forEach((b,i)=>b.onclick=()=>{const d=ID[i];E[0]={...d[2]};E[1]={...d[3]};applique(0);applique(1);jn[d[4]].click();$('#essai').scrollIntoView({behavior:calme?'auto':'smooth'})});
+const cad=()=>{const r=cv.getBoundingClientRect();return Math.min(.5,.13+r.width/r.height/3.556)};addEventListener('resize',()=>M&&M.cadre(cad(),1));
+const pret=()=>{ecrit();applique(0,0);applique(1,0);if(!calme&&innerWidth<900){M.cadre(.62,1);setTimeout(()=>M.cadre(cad()),500)}new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();$$('button',zi).forEach((b,i)=>setTimeout(()=>{const d=ID[i];M.mot(null);b.firstChild.replaceWith(M.vignette(640,innerWidth<900?640:800,spec(d[2]),spec(d[3]),d[4],d[5]));ecrit()},i*90))},{rootMargin:'600px'}).observe(zi)};
+fetch('camera.json').then(r=>r.json()).then(cam=>{M=Carreaux(cv,{cam,pret,cadre:cad(),haut:.5});if(!M)throw 0;applique(0,0);applique(1,0);window.M=M;window.spec=spec}).catch(()=>{cv.replaceWith(Object.assign(new Image,{src:'img/fixe.webp',alt:'Une salle de bains carrelée de vert bouteille',style:'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'}))});vu()}
+</script>
+</body>
+</html>

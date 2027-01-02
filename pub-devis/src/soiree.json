@@ -1,0 +1,77 @@
+{
+ "duree": 2403,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Et voilà… encore un client perdu.",
+   "a": 57,
+   "b": 177
+  },
+  {
+   "qui": "B",
+   "texte": "Ah bon ? Pourquoi ?",
+   "a": 204,
+   "b": 267
+  },
+  {
+   "qui": "A",
+   "texte": "Il attendait son devis depuis lundi. Il a choisi quelqu'un d'autre.",
+   "a": 279,
+   "b": 517
+  },
+  {
+   "qui": "B",
+   "texte": "Attends, tu fais encore tes devis à la main ?",
+   "a": 553,
+   "b": 669
+  },
+  {
+   "qui": "A",
+   "texte": "Tous les soirs, après le chantier. Quand je finis, les enfants dorment déjà.",
+   "a": 681,
+   "b": 882
+  },
+  {
+   "qui": "B",
+   "texte": "Moi, j'utilise Aplomb. Tu lui dis ton chantier, il s'occupe du reste.",
+   "a": 936,
+   "b": 1114
+  },
+  {
+   "qui": "A",
+   "texte": "Euh… changer un chauffe-eau de deux cents litres.",
+   "a": 1138,
+   "b": 1287
+  },
+  {
+   "qui": "A",
+   "texte": "Attends… c'est déjà fait ?",
+   "a": 1389,
+   "b": 1494
+  },
+  {
+   "qui": "B",
+   "texte": "Avec tes prix. Et ton client signe avec le doigt.",
+   "a": 1512,
+   "b": 1654
+  },
+  {
+   "qui": "A",
+   "texte": "Deux minutes… et moi, j'y passais mes soirées.",
+   "a": 1786,
+   "b": 1909
+  },
+  {
+   "qui": "B",
+   "texte": "Allez, va te coucher.",
+   "a": 1933,
+   "b": 2019
+  },
+  {
+   "qui": "B",
+   "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
+   "a": 2079,
+   "b": 2271
+  }
+ ]
+}

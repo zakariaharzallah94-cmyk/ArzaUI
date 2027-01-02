@@ -1,0 +1,18 @@
+{
+ "nom": "habitacle", "sortie": "habitacle",
+ "vitesse": {"A": 0.98, "B": 1.03}, "pause": 0.2, "debut": 1.25, "fin": 2.0,
+ "lignes": [
+  ["A", "Ah non… mon téléphone !", 0.35],
+  ["B", "Il est encore tombé à côté du siège ?", 0.1],
+  ["A", "Dès que je freine, il disparaît.", 0.35],
+  ["B", "Attends, je regarde. Des pièces, un stylo… et une vieille frite ?", 0.3],
+  ["A", "Arrête, j'ai honte.", 0.7],
+  ["B", "Tiens, pose ça entre les sièges. Ça bouche le trou.", 0.7],
+  ["A", "Et mon café, il va où ?", 0.25],
+  ["B", "Là. Ton téléphone ici, et les mouchoirs derrière.", 0.8],
+  ["A", "Ah ouais… ça change tout.", 0.3],
+  ["B", "Vas-y, freine pour voir.", 1.5],
+  ["A", "Rien n'est tombé !", 0.7],
+  ["B", "Et voilà, un habitacle enfin rangé. Le lien est en bio."]
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "duree": 1990,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Ah non… mon téléphone !",
+   "a": 75,
+   "b": 149
+  },
+  {
+   "qui": "B",
+   "texte": "Il est encore tombé à côté du siège ?",
+   "a": 182,
+   "b": 266
+  },
+  {
+   "qui": "A",
+   "texte": "Dès que je freine, il disparaît.",
+   "a": 284,
+   "b": 352
+  },
+  {
+   "qui": "B",
+   "texte": "Attends, je regarde. Des pièces, un stylo… et une vieille frite ?",
+   "a": 385,
+   "b": 594
+  },
+  {
+   "qui": "A",
+   "texte": "Arrête, j'ai honte.",
+   "a": 624,
+   "b": 691
+  },
+  {
+   "qui": "B",
+   "texte": "Tiens, pose ça entre les sièges. Ça bouche le trou.",
+   "a": 745,
+   "b": 892
+  },
+  {
+   "qui": "A",
+   "texte": "Et mon café, il va où ?",
+   "a": 946,
+   "b": 1012
+  },
+  {
+   "qui": "B",
+   "texte": "Là. Ton téléphone ici, et les mouchoirs derrière.",
+   "a": 1039,
+   "b": 1213
+  },
+  {
+   "qui": "A",
+   "texte": "Ah ouais… ça change tout.",
+   "a": 1273,
+   "b": 1354
+  },
+  {
+   "qui": "B",
+   "texte": "Vas-y, freine pour voir.",
+   "a": 1384,
+   "b": 1456
+  },
+  {
+   "qui": "A",
+   "texte": "Rien n'est tombé !",
+   "a": 1558,
+   "b": 1617
+  },
+  {
+   "qui": "B",
+   "texte": "Et voilà, un habitacle enfin rangé. Le lien est en bio.",
+   "a": 1671,
+   "b": 1858
+  }
+ ]
+}

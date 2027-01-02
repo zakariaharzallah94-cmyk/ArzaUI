@@ -1,0 +1,9 @@
+#installer{position:absolute;z-index:1;top:calc(14px + var(--h));right:calc(16px + var(--d));min-height:48px;padding:0 20px;border:1px solid rgba(233,220,195,.55);border-radius:24px;background:rgba(6,7,15,.45);color:var(--papier);font-size:17px}
+#installer:active{background:var(--sang)}
+#aideAppli{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(6,7,15,.93)}
+#aideAppli>div{display:grid;gap:22px;justify-items:center;padding:24px}
+#aideAppli img{border-radius:22px;box-shadow:0 0 44px rgba(216,53,42,.5)}
+#aideAppli ol{margin:0;padding:0 0 0 1.3em;font-size:20px;line-height:2.1}
+#aideAppli b{color:#fff;font-weight:400}
+#aideAppli svg{width:24px;height:24px;vertical-align:-4px;fill:none;stroke:var(--lanterne);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:480px){#aideAppli>div{grid-template-columns:auto auto;align-items:center}#aideAppli img{grid-row:span 2}#aideAppli ol{line-height:1.7}}

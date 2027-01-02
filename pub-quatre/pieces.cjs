@@ -1,0 +1,4 @@
+// node pieces.cjs → /home/user/pub3d/quatre/pieces/<id>.png (écrans et faces des objets), transparents
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const d='/home/user/pub3d/quatre/pieces/';fs.mkdirSync(d,{recursive:true});const b=await chromium.launch({args:['--allow-file-access-from-files']});
+for(const [s,l] of [[2.5,['s0','s1','s4','s5']],[1.5,['vp']],[1.4,['barre','c0','c1','c2','toi','adr','tel','o0','o1','o2','o3','o4','l0','l1','l2','l3']]]){const p=await b.newPage({viewport:{width:1500,height:900},deviceScaleFactor:s});await p.goto('file://'+__dirname+'/pieces.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);for(const i of l)await p.locator('#'+i).screenshot({path:d+i+'.png',omitBackground:true});await p.close()}
+await b.close();console.log('PIECES')})()

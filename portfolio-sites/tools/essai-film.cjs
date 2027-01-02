@@ -1,0 +1,10 @@
+// node tools/essai-film.cjs <site> <dossier> <LxH> <images du film ou suite de sections, séparées par des virgules> : planche du site-film à des moments précis du défilement
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const [,,site,out,vp='1440x810',liste='0,14,40,75,96,120,170,230']=process.argv,racine=path.join(__dirname,'..'),T={html:'text/html',webp:'image/webp',json:'application/json',mp4:'video/mp4'};
+const srv=http.createServer((q,r)=>{const f=path.join(racine,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});r.end(b)})}).listen(0,'127.0.0.1',async()=>{
+ fs.mkdirSync(out,{recursive:true});const [w,h]=vp.split('x').map(Number),b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'127.0.0.1,localhost'}}:{}),p=await b.newPage({viewport:{width:w,height:h},hasTouch:w<800});
+ p.on('pageerror',e=>console.log('ERREUR',e.message));p.on('response',r=>r.status()>399&&console.log(r.status(),r.url()));p.on('console',m=>m.type()==='error'&&console.log('console',m.text().slice(0,200)));
+ await p.goto(`http://127.0.0.1:${srv.address().port}/${site}/index.html`,{waitUntil:'load'});await p.waitForTimeout(900);await p.addStyleTag({content:'html{scroll-behavior:auto!important}'});
+ for(const x of liste.split(',')){if(isNaN(x))await p.evaluate(s=>{const[a,d]=s.split('+');scrollTo(0,document.querySelector(a).getBoundingClientRect().top+scrollY+(+d||0))},x);else await p.evaluate(f=>{const e=document.querySelector('#film');scrollTo(0,f/231*(e.offsetHeight-innerHeight))},+x);
+  await p.waitForFunction(()=>{const e=__film.etat();return Math.abs(e.cur-e.cible)<.05},null,{timeout:9000}).catch(()=>console.log('lent',x));await p.waitForTimeout(700);await p.screenshot({path:`${out}/${w}-${x.replace(/\W/g,'_')}.png`})}
+ console.log(vp,JSON.stringify(await p.evaluate(()=>__film.etat())));await b.close();srv.close()});

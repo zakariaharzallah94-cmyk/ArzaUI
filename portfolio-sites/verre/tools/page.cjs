@@ -1,0 +1,6 @@
+// node page.cjs <sortie> <LxH> <q> '<js>|attente' …  : ouvre la page, joue chaque étape, une image par étape
+const { chromium } = require('playwright'); const [, , out, taille, q, ...pas] = process.argv, [w, h] = taille.split('x').map(Number);
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), tel = w < 600, c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: tel, hasTouch: tel }), p = await c.newPage(); p.on('console', m => /GPU stall|too many errors/.test(m.text()) || console.log(m.text().slice(0, 300))); p.on('pageerror', e => console.log('ERR', e.message)); p.on('requestfailed', r => console.log('RATE', r.url()));
+  await p.goto(`http://127.0.0.1:8123/portfolio-sites/verre/index.html?test&q=${q}`); await p.waitForTimeout(1800); let k = 0;
+  for (const s of pas) { const [js, att] = s.split('|'); await p.evaluate(js); await p.waitForTimeout(+(att || 900)); await p.screenshot({ path: `${out}-${k++}.jpg`, type: 'jpeg', quality: 88 }); }
+  console.log(await p.evaluate(() => JSON.stringify({ debord: document.documentElement.scrollWidth - innerWidth, air: __v.P.air, etape: __v.P.etape }))); await b.close(); })().catch(e => { console.log(e.message.slice(0, 600)); process.exit(1); });

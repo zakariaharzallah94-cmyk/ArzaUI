@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La salle ARZA : quinze sites à traverser</title>
+<meta name="claude:search" content="Page à filmer pour ARZA Studio : une caméra traverse le « A » en feu, une allée de quinze écrans géants posés sur l'eau, puis le prix, en boucle.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:Serree;src:url(polices/sofia-serree.woff2) format('woff2');font-weight:800 900}
+@font-face{font-family:Sofia;src:url(polices/sofia.woff2) format('woff2');font-weight:400 800}
+*{margin:0;box-sizing:border-box}html,body{height:100%;background:#050202;overflow:hidden;color:#f5f1ee;font:600 17px/1.4 Sofia,system-ui,sans-serif}
+#toile{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s;cursor:pointer}.pret #toile{opacity:1}
+p{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));padding:0 20px;text-align:center;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 12px #000}.film p{opacity:0}.film #toile{cursor:none}
+.sans p{bottom:45%}
+</style>
+</head>
+<body>
+<canvas id="toile" aria-label="Une caméra traverse quinze écrans géants posés sur l'eau"></canvas>
+<p>Touchez l’écran pour passer en plein écran, puis filmez.</p>
+<script src="salle.js"></script>
+</body>
+</html>

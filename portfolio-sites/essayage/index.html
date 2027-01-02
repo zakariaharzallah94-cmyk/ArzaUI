@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tape le nom de ta boîte, vois ton site</title>
+<meta name="claude:search" content="Essayage de site pour artisans et commerçants, par ARZA Studio. On tape le nom de sa boîte sur une plaque émaillée, un marteau cloue les lettres une par une, la vieille planche « site en construction » tombe et un site complet à ce nom apparaît, sur téléphone et ordinateur. Dix-huit métiers, trois styles, message prêt à copier.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tape le nom de ta boîte, choisis ton métier : ton futur site se monte sous tes yeux. ARZA Studio, 1 000 € tout compris.">
+<meta name="theme-color" content="#0d2a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Barlow+Condensed:wght@800&family=Rammetto+One&family=Schibsted+Grotesk:wght@500;600;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="essayage.css">
+</head>
+<body>
+<button type="button" id="son" aria-pressed="true" aria-label="Son des outils"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="o" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="n" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+<main>
+<section id="panneau">
+  <h1><img src="img/titre.webp" alt="Tape le nom de ta boîte" width="1188" height="545"></h1>
+  <div id="barre"><img src="img/barre.webp" alt="" width="1200" height="390"><div id="lettres" aria-hidden="true"></div><input id="nom" type="text" maxlength="36" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Le nom de ta boîte"><i id="curseur" aria-hidden="true"></i><img id="marteau" src="img/marteau.webp" alt=""></div>
+  <div id="plaques">
+    <label class="plaque creme"><img src="img/plaque-creme.webp" alt="" width="897" height="273"><span class="t" id="mt">Couvreur</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1a1712" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5.5 5 5 5-5"/></svg><select id="metier" aria-label="Ton métier"></select></label>
+    <label class="plaque bleue"><img src="img/plaque-bleue.webp" alt="" width="897" height="273"><input id="ville" type="text" maxlength="22" placeholder="Ta ville" autocomplete="address-level2" spellcheck="false" enterkeyhint="done" aria-label="Ta ville"></label>
+    <label class="plaque creme" id="autre" hidden><img src="img/plaque-creme.webp" alt="" width="897" height="273"><input id="libre" type="text" maxlength="24" placeholder="Ton métier ?" spellcheck="false" enterkeyhint="done" aria-label="Écris ton métier"></label>
+  </div>
+</section>
+<section id="etabli" aria-label="Ton site">
+  <div id="scene">
+    <img id="planche" src="img/planche.webp" alt="Une vieille planche : « Ta boîte, site en construction, dernière mise à jour : 2014 »" width="840" height="1080">
+    <div id="ecran" class="cadre" hidden><div class="vue"></div></div>
+    <div id="tel" class="cadre" hidden><div class="vue"></div></div>
+    <img id="pose" src="img/rabot.webp" alt="">
+    <img id="rabot" src="img/rabot.webp" alt="" hidden>
+  </div>
+  <div id="rail" aria-hidden="true"></div>
+  <div id="gestes">
+    <button type="button" class="plaque creme" id="style"><img src="img/plaque-creme.webp" alt="" width="897" height="273"><span class="t">Un autre style</span></button>
+    <button type="button" class="plaque creme" id="grand"><img src="img/plaque-creme.webp" alt="" width="897" height="273"><span class="t">Voir en entier</span></button>
+    <button type="button" class="plaque jaune" id="veux"><img src="img/plaque-jaune.webp" alt="" width="897" height="273"><span class="t">Je veux ce site</span></button>
+  </div>
+</section>
+</main>
+<footer><p>Cet essai se monte tout seul avec des photos d’exemple. Le vrai, on le fait avec toi : tes photos, tes mots, tes prix.</p><p>ARZA Studio, 1 000 € tout compris : cinq pages, dix fiches, les textes, les images, l’adresse et l’hébergement la première année.</p></footer>
+
+<dialog id="entier" aria-label="Ton site en entier"><div class="barre-haut"><button type="button" data-ferme>Retour</button><p id="adresse"></p><button type="button" id="style2">Autre style</button></div><div class="vue" tabindex="0"></div></dialog>
+<dialog id="demande" aria-labelledby="dt"><h2 id="dt">On le fait pour de vrai ?</h2><p>300 € pour commencer, 700 € quand il te plaît.</p><blockquote id="message"></blockquote><div class="ligne"><button type="button" id="copie">Copier ce message</button><a id="mail" hidden>L’envoyer par e-mail</a><button type="button" data-ferme class="simple">Fermer</button></div><p id="ou">Colle-le ensuite en message privé, là où tu nous as trouvés.</p></dialog>
+<script src="donnees.js"></script>
+<script src="essayage.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+ "duration": 323,
+ "captions": [
+  {
+   "from": 21,
+   "to": 55,
+   "text": "BAH VOILÀ, J'ME DIS"
+  },
+  {
+   "from": 55,
+   "to": 77,
+   "text": "T'ES EN TRAIN DE JOUER"
+  },
+  {
+   "from": 78,
+   "to": 100,
+   "text": "À UN JEU OÙ FAUT *PÉTER*"
+  },
+  {
+   "from": 100,
+   "to": 122,
+   "text": "MAIS T'ES FOU OU QUOI ?!"
+  },
+  {
+   "from": 124,
+   "to": 153,
+   "text": "IL EST DRÔLE"
+  },
+  {
+   "from": 154,
+   "to": 183,
+   "text": "OH NON"
+  },
+  {
+   "from": 190,
+   "to": 213,
+   "text": "OUAIS JE TE CASSE"
+  },
+  {
+   "from": 213,
+   "to": 240,
+   "text": "LES C•UILLES"
+  },
+  {
+   "from": 293,
+   "to": 323,
+   "text": "ALLEZ !"
+  }
+ ],
+ "cuts": [
+  122,
+  153,
+  183,
+  280
+ ],
+ "zooms": [
+  {
+   "from": 25,
+   "to": 53
+  },
+  {
+   "from": 109,
+   "to": 122
+  },
+  {
+   "from": 154,
+   "to": 183
+  },
+  {
+   "from": 213,
+   "to": 240
+  }
+ ]
+}

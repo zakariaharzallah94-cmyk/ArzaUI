@@ -1,0 +1,15 @@
+/* navigation ajoutée aux deux sites de luxe : chapitres du film, menu en feuille et deux gros boutons sous le pouce */
+.bm{display:none;position:relative;z-index:2;min-height:48px;padding:0 0 0 16px}
+.pas{position:absolute;display:flex;z-index:4;gap:10px;left:var(--m);bottom:calc(100lvh - 100svh + 20px)}
+.pas button{flex:1;position:relative;min-height:48px;padding-top:12px;text-align:left;white-space:nowrap;display:block}
+.pas i,.pas button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:currentColor}.pas button::before{opacity:.3}.pas i{transform-origin:0 50%;transform:scaleX(0)}
+.barre{display:none}
+@media(max-width:899px){
+ .bm{display:block}header>.bt{display:none}
+ header nav{display:flex!important;opacity:1!important;position:fixed;inset:0;height:100svh;flex-direction:column;justify-content:center;gap:4px;padding:90px var(--m) 110px;background:var(--fm);color:var(--em);visibility:hidden!important;opacity:0!important;transition:opacity .25s,visibility 0s .25s!important}
+ header nav a{font:400 clamp(34px,10vw,54px)/1.2 var(--tim)!important;padding:10px 0!important}
+ body.menu{overflow:hidden}body.menu header{color:var(--em)!important;transform:none}body.menu header nav{visibility:visible!important;opacity:1!important;transition-delay:0s!important}
+ .barre{position:fixed;inset:auto 0 0;z-index:25;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:var(--fm)}.barre a{display:flex;align-items:center;justify-content:center;min-height:52px;text-decoration:none;text-align:center}
+ .pas{right:var(--m);width:auto;bottom:calc(100lvh - 100svh + 78px + env(safe-area-inset-bottom));gap:8px}
+ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+}

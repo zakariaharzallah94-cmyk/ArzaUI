@@ -1,0 +1,3 @@
+// Les textes et le faux téléphone, en images à fond transparent : node calques.cjs
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1400, height: 1000 } }); await p.goto('file://' + __dirname + '/calques.html', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
+  for (const i of ['t0', 't1', 'barre-on', 'barre-off', 't2', 't3', 't4', 't5', 't6', 't7', 't71', 't72', 't73', 't74', 't75', 'barre-a', 'barre-b', 'barre-c', 't8', 't9', 'craie', 'tete', 'bouton', 'bouton2', 'suite', 'demo', 'arza']) await p.locator('#' + i).screenshot({ path: `${__dirname}/public/${i}.png`, omitBackground: true }); await b.close() })();

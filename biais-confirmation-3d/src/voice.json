@@ -1,0 +1,363 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 65
+  },
+  "c2": {
+   "from": 70,
+   "to": 132
+  },
+  "c3": {
+   "from": 137,
+   "to": 192
+  },
+  "c4": {
+   "from": 197,
+   "to": 258
+  },
+  "c5": {
+   "from": 263,
+   "to": 298
+  },
+  "c6": {
+   "from": 303,
+   "to": 383
+  },
+  "c7": {
+   "from": 388,
+   "to": 500
+  },
+  "c8": {
+   "from": 505,
+   "to": 556
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 16,
+   "text": "POURQUOI TON",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 16,
+   "to": 30,
+   "text": "CERVEAU TE",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 30,
+   "to": 52,
+   "text": "*DÉTESTE* QUAND TU",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 52,
+   "to": 70,
+   "text": "AS *TORT* ?",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 70,
+   "to": 87,
+   "text": "AUTOUR DE TOI,",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 87,
+   "to": 114,
+   "text": "DES *DIZAINES* DE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 114,
+   "to": 137,
+   "text": "*FAITS.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 137,
+   "to": 146,
+   "text": "CEUX QUI TE",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 146,
+   "to": 171,
+   "text": "DONNENT *TORT* ?",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 171,
+   "to": 175,
+   "text": "TU LES",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 175,
+   "to": 197,
+   "text": "*REPOUSSES.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 197,
+   "to": 213,
+   "text": "TON CERVEAU",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 213,
+   "to": 235,
+   "text": "*IGNORE* TOUT CE",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 235,
+   "to": 242,
+   "text": "QUI TE",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 242,
+   "to": 263,
+   "text": "*CONTREDIT.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 263,
+   "to": 280,
+   "text": "C'EST LE *BIAIS*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 280,
+   "to": 282,
+   "text": "*DE*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 282,
+   "to": 303,
+   "text": "*CONFIRMATION.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 303,
+   "to": 322,
+   "text": "TU *FILTRES* LA",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 322,
+   "to": 345,
+   "text": "RÉALITÉ POUR NE",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 345,
+   "to": 364,
+   "text": "PAS AVOIR À",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 364,
+   "to": 369,
+   "text": "*CHANGER*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 369,
+   "to": 388,
+   "text": "*D'AVIS.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 388,
+   "to": 403,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 415,
+   "to": 428,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 428,
+   "to": 441,
+   "text": "TU AS DÉJÀ",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 441,
+   "to": 468,
+   "text": "FAIT ÇA,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 468,
+   "to": 475,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 475,
+   "to": 505,
+   "text": "ES OBJECTIF.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 505,
+   "to": 522,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 522,
+   "to": 541,
+   "text": "POUR *PIRATER* TON",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 541,
+   "to": 560,
+   "text": "CERVEAU.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 601,
+ "punches": [
+  32,
+  54,
+  89,
+  116,
+  148,
+  177,
+  215,
+  244,
+  265,
+  282,
+  284,
+  305,
+  366,
+  371,
+  417,
+  470,
+  507,
+  524
+ ],
+ "cuts": [
+  0,
+  30,
+  52,
+  87,
+  114,
+  137,
+  171,
+  197,
+  235,
+  263,
+  303,
+  345,
+  369,
+  415,
+  441,
+  468,
+  505,
+  541,
+  545,
+  585
+ ],
+ "anchors": [
+  [
+   0,
+   6
+  ],
+  [
+   65,
+   112
+  ],
+  [
+   70,
+   122
+  ],
+  [
+   132,
+   160
+  ],
+  [
+   137,
+   166
+  ],
+  [
+   175,
+   186
+  ],
+  [
+   192,
+   214
+  ],
+  [
+   197,
+   220
+  ],
+  [
+   258,
+   296
+  ],
+  [
+   263,
+   302
+  ],
+  [
+   383,
+   446
+  ],
+  [
+   388,
+   452
+  ],
+  [
+   505,
+   520
+  ],
+  [
+   601,
+   600
+  ]
+ ]
+}

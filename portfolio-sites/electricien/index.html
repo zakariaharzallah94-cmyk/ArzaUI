@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Delombre, électricien à Limoges</title>
+<meta name="description" content="La page est éteinte. Enclenchez les disjoncteurs, chaque lampe s’allume pour de vrai. Delombre, électricien à Limoges.">
+<meta name="theme-color" content="#0a0d13">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Familjen+Grotesk:wght@400..700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../commun/base.css">
+<style>
+:root{--f:#0a0d13;--e:#efe6d4;--a:#ffc83d;--creme:#efe5d0;--jaune:#ffc531;--petrole:#173540;--brique:#c94f1f;--n:#12151b;--fb:#0a0d13;--m:clamp(20px,4.4vw,76px);--ti:Anybody,Arial,sans-serif;--t:450 18px/1.5 'Familjen Grotesk',Arial,sans-serif;--ma:'Reenie Beanie',cursive}
+h1,h2,h3{font-weight:640;font-stretch:88%;line-height:.98;letter-spacing:-.02em}
+header{color:var(--e)}body:not(.haut) header{background:#0a0d13f2}header nav a{font-weight:600}
+.logo{font:760 25px/1 var(--ti);font-stretch:96%;letter-spacing:-.02em;padding:12px 0;display:flex;align-items:center}
+.logo i{width:.62em;height:.62em;border-radius:50%;margin:.1em .04em 0;border:.13em solid currentColor;transition:background .2s,box-shadow .3s,border-color .2s}.vit .logo i{background:#ffe9b0;border-color:#ffe9b0;box-shadow:0 0 14px 4px #ffc53199}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;font-weight:700;font-size:18px;text-decoration:none;background:var(--jaune);color:var(--n);border-radius:5px;transition:background-color .15s,transform .15s}.bt:active{transform:scale(.97)}@media(hover:hover){.bt:hover{background:#ffd76b}}
+header .bt{min-height:46px;padding:0 18px;font-size:17px}
+
+/* la pièce */
+#piece{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#05070b}
+#piece canvas,#piece>.fixe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#piece::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(5,7,11,.72));pointer-events:none}
+#piece h1{position:absolute;z-index:2;left:var(--m);top:clamp(74px,11.4vh,118px);font-size:min(7.6vw,15vh);line-height:.9;white-space:nowrap;color:#f6ecd8;font-variation-settings:'wght' var(--po,190),'wdth' var(--la,72);letter-spacing:-.025em;font-stretch:normal;font-weight:400;text-shadow:0 2px 40px rgba(5,7,11,.55)}
+.bas{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:clamp(18px,3.4vh,38px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.coffret{padding:12px 14px 9px;border-radius:9px;background:linear-gradient(#e9e6de,#cfcbc0);box-shadow:0 1px 0 #fff inset,0 -2px 0 #a7a295 inset,0 26px 50px -14px #000c}
+.rail{display:flex;gap:2px;padding:7px 6px;background:linear-gradient(#3b3c3e,#55575a 46%,#2b2c2e);border-radius:4px}
+.dj{position:relative;width:62px;height:112px;border-radius:3px;background:linear-gradient(90deg,#dedbd2,#fbfaf6 14%,#f3f1ea 84%,#c9c5ba);box-shadow:0 0 0 1px #0002;touch-action:manipulation}
+.dj::before{content:"";position:absolute;left:50%;top:27px;width:30px;height:58px;margin-left:-15px;border-radius:3px;background:linear-gradient(#1c1d1f,#3a3b3e 50%,#1a1b1d);box-shadow:0 1px 0 #fff}
+.dj::after{content:attr(data-a);position:absolute;left:0;right:0;top:6px;text-align:center;font:600 12px/1 'Familjen Grotesk';color:#5a574f}
+.dj i{position:absolute;left:50%;top:55px;width:24px;height:27px;margin-left:-12px;border-radius:3px;background:linear-gradient(#55585d,#17181a 70%);box-shadow:0 2px 3px #000a,0 1px 0 #ffffff50 inset;transition:transform .07s cubic-bezier(.5,0,1,.6)}
+.dj b{position:absolute;left:50%;bottom:8px;width:16px;height:8px;margin-left:-8px;border-radius:1px;background:#1f8f4c;box-shadow:0 0 0 1px #0003 inset;transition:background .07s}
+.dj[aria-checked=true] i{transform:translateY(-25px);background:linear-gradient(#ffb95a,#e2711d 65%)}.dj[aria-checked=true] b{background:#d33124}
+.dj.appel i{animation:appel 1.5s 1s 4 cubic-bezier(.3,0,.3,1)}@keyframes appel{0%,55%,100%{transform:none}22%{transform:translateY(-9px)}}
+.etq{display:flex;gap:2px;padding:5px 6px 0}.etq span{width:62px;text-align:center;font:400 21px/1 var(--ma);color:#1b2f6b;white-space:nowrap}
+.cote{width:min(430px,34vw);text-shadow:0 1px 18px #05070b}.cote p{min-height:3em;font-size:19px;line-height:1.42;font-weight:500;color:#f6ecd8}
+.cote .conso{display:flex;gap:10px;align-items:baseline;min-height:0;margin-top:12px;font-variant-numeric:tabular-nums}.conso b{font:600 34px/1 var(--ti);font-stretch:80%}
+.cote label{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-top:6px}.cote input{height:38px;color:#f6ecd8}
+.amb{display:flex;gap:8px;flex-wrap:wrap}.amb button{text-align:center;min-height:44px;padding:0 15px;border-radius:5px;background:#f6ecd81f;color:#f6ecd8;font-weight:600;backdrop-filter:blur(6px);transition:background-color .15s}@media(hover:hover){.amb button:hover{background:#f6ecd83d}}
+
+/* chaque partie a son interrupteur */
+.sal{position:relative;isolation:isolate;padding:clamp(76px,8.4vw,140px) var(--m);color:var(--tx);transition:color .3s}
+.sal::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg)}
+.js .sal:not(.on){color:#5c6470}.js .sal::before{opacity:0}.js .sal.on::before{opacity:1;animation:allume .62s linear}
+@keyframes allume{0%{opacity:0}5%{opacity:.75}11%{opacity:.06}17%{opacity:.85}25%{opacity:.35}34%,100%{opacity:1}}
+.sal>*{transition:filter .4s,opacity .4s}.js .sal:not(.on)>:not(.tete){filter:brightness(.16) saturate(.4);pointer-events:none}
+.tete{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}.tete h2{font-size:clamp(42px,6.3vw,112px);max-width:9.5em}
+.int{flex:none;width:84px;height:84px;border-radius:9px;background:linear-gradient(#fdfcf9,#e4e0d6);box-shadow:0 10px 22px -8px #0007,0 1px 0 #fff inset;display:grid;place-items:center}.int i{width:42px;height:58px;border-radius:4px;background:linear-gradient(#d8d4c9,#fbfaf6 46%,#fff 54%,#efece4);box-shadow:0 0 0 1px #0001,0 -3px 4px -2px #0004}.int[aria-checked=true] i{background:linear-gradient(#efece4,#fff 46%,#fbfaf6 54%,#d8d4c9);box-shadow:0 0 0 1px #0001,0 3px 4px -2px #0004}
+.sous{font-size:clamp(19px,1.5vw,23px);max-width:34em;margin-top:20px}
+
+#tableau{--bg:var(--creme);--tx:#1a1712}
+.trois{display:flex;gap:10px;margin-top:clamp(34px,4vw,64px);height:min(660px,74vh)}
+.trois button{position:relative;flex:1;border-radius:6px;overflow:hidden;background:#241d14;transition:flex-grow .55s cubic-bezier(.3,.9,.2,1);color:#fff}
+.trois img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.3,.9,.2,1)}
+.trois button::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#120d07e6)}
+.trois span{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font:620 clamp(21px,1.75vw,29px)/1.08 var(--ti);font-stretch:86%;text-wrap:balance}
+.trois button[aria-pressed=true]{flex-grow:2.1}.trois button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:2;border:5px solid var(--brique);border-radius:6px}
+.verdict{display:grid;grid-template-columns:auto 1fr auto;gap:12px 40px;align-items:center;margin-top:24px}.verdict b{font:680 clamp(38px,4vw,68px)/1 var(--ti);font-stretch:80%;white-space:nowrap;font-variant-numeric:tabular-nums}.verdict p{max-width:44em;font-size:20px}
+
+#panne{--bg:var(--jaune);--tx:#171307}
+.jeu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.4vw,76px);align-items:center;margin-top:clamp(34px,4vw,60px)}
+.jeu .rail{gap:2px}.jeu .coffret{padding:14px 16px 11px}.gros{width:126px!important}.gros::before{width:62px;margin-left:-31px}.gros i{width:54px;margin-left:-27px}.gros b{width:40px;margin-left:-20px}
+.etq .g{width:126px}.saute{animation:saute .22s}@keyframes saute{25%{transform:translate(-5px,2px)}55%{transform:translate(4px,-1px)}}
+.dit{font:600 clamp(26px,2.7vw,46px)/1.1 var(--ti);font-stretch:84%;text-wrap:balance;min-height:4.4em;display:flex;align-items:center}
+.jeu .bt{background:var(--n);color:#fff}@media(hover:hover){.jeu .bt:hover{background:#34302a}}
+.gare{margin-top:clamp(30px,3.4vw,52px);padding-top:18px;border-top:2px solid #17130726;max-width:none;font-weight:600}
+
+#prix{--bg:var(--petrole);--tx:#f3ead9}
+#prix ul{margin-top:clamp(30px,4vw,60px)}#prix li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:clamp(14px,1.5vw,24px) 0;border-top:1px solid #f3ead930}#prix li:last-child{border-bottom:1px solid #f3ead930}
+#prix li span{font:560 clamp(22px,2.8vw,48px)/1.08 var(--ti);font-stretch:84%}#prix li small{display:block;font:450 17px/1.4 'Familjen Grotesk';opacity:.78;margin-top:7px;letter-spacing:0}
+#prix li b{font:600 clamp(24px,3vw,52px)/1 var(--ti);font-stretch:78%;white-space:nowrap;color:var(--jaune);font-variant-numeric:tabular-nums}
+
+#venir{--bg:var(--brique);--tx:#fff6ea}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(34px,6vw,110px);margin-top:clamp(30px,4vw,56px)}
+.tel{display:inline-block;font:680 clamp(34px,4.4vw,74px)/1.05 var(--ti);font-stretch:76%;text-decoration:none;white-space:nowrap;border-bottom:4px solid var(--jaune)}.deux p{margin-top:18px;max-width:30em;font-size:19px}
+fieldset{border:0;padding:0;min-width:0}legend{font-weight:700;font-size:20px;margin-bottom:12px;padding:0}fieldset+fieldset{margin-top:26px}
+.ju{display:flex;gap:8px;flex-wrap:wrap}.ju label{position:relative;cursor:pointer}.ju input{position:absolute;inset:0;opacity:0;cursor:pointer}.ju span{display:grid;place-items:center;min-height:52px;padding:0 18px;background:#7d2c0c;border-radius:5px;font-weight:650;transition:background-color .15s,color .15s}.ju input:checked+span{background:#fff6ea;color:#7d2c0c}.ju input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+#venir form .bt{margin-top:28px;min-height:60px;width:100%}.ok{margin-top:16px;font-weight:650;font-size:19px}
+footer{padding:30px var(--m) 34px;font-size:16px;color:#a5abb5;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}footer p{max-width:70ch}footer button{text-decoration:underline;min-height:44px}
+
+@media(max-width:899px){
+ #piece{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ #piece::before{content:"";position:absolute;inset:0 0 auto;height:30svh;z-index:1;pointer-events:none;background:linear-gradient(#0a0d13d0,#0a0d138c 55%,#0a0d1300)}
+ #piece canvas,#piece>.fixe{position:relative;inset:auto;height:auto;flex:1 1 auto;min-height:300px}#piece>.fixe{position:absolute;height:56svh}#piece::after{display:none}
+ #piece h1{top:78px;font-size:min(16.6vw,11.4svh);white-space:normal;max-width:5.4em;line-height:.88}
+ .bas{position:relative;left:auto;right:auto;bottom:auto;margin:-26px 12px 0;padding-bottom:16px;flex-direction:column;align-items:stretch;gap:12px}
+ .coffret{padding:10px 10px 7px}.rail .dj,.etq span{flex:1;width:auto;min-width:0}.bas .etq span{font-size:19px}.dj{height:104px}.dj::before{top:25px}.dj i{top:53px}
+ .cote{width:auto;padding:0 8px}.cote p{font-size:17px;min-height:2.84em}.cote .conso{margin-top:6px;font-size:16px}.conso b{font-size:28px}.cote label{margin-top:2px}.amb button{flex:1;padding:0 8px;font-size:16px;white-space:nowrap}
+ .barre a{font-weight:700;font-size:18px;background:var(--jaune);color:var(--n);border-radius:5px}.barre a+a{background:#f6ecd8}
+ .tete{gap:16px}.tete h2{font-size:clamp(38px,11.4vw,64px)}.int{width:66px;height:66px}.int i{width:32px;height:46px}
+ .trois{flex-direction:column;height:640px}.trois button[aria-pressed=true]{flex-grow:3.4}.trois span{left:18px;bottom:15px}
+ .verdict{grid-template-columns:minmax(0,1fr);gap:8px}.verdict p{font-size:18px}.verdict .bt{margin-top:8px}
+ .jeu{grid-template-columns:minmax(0,1fr);gap:22px}.jeu>div:last-child{display:contents}.jeu .dit{order:-1}.jeu .coffret{padding:10px 8px 8px;margin:0 -10px}.jeu .rail{flex-wrap:wrap;gap:8px 2px;padding:7px 5px}.jeu .dj{flex:1 0 22%;height:104px}.jeu .dj.gros{flex:1 0 100%;width:100%!important;height:92px}.jeu .gros i{top:47px}.jeu .gros::before{top:20px}.jeu .gros[aria-checked=true] i{transform:translateY(-24px)}.jeu .etq{display:none}.jeu .dj em{display:block}
+ .dit{order:-1;min-height:4.6em;align-items:flex-end}
+ #prix li{gap:14px}.deux{grid-template-columns:minmax(0,1fr)}
+}
+.dj em{display:none;position:absolute;left:0;right:0;top:4px;font:400 20px/1 var(--ma);text-align:center;color:#1b2f6b;white-space:nowrap}
+@media(max-width:899px){.jeu .dj::after{display:none}.jeu .dj i{top:55px}.jeu .dj::before{top:28px}}
+@media(max-width:359px){.bas .etq span{font-size:17px}.dj::before{width:26px;margin-left:-13px}.dj i{width:20px;margin-left:-10px}}
+@media(min-width:900px) and (max-width:1180px){.dj,.etq span{width:52px}.gros{width:106px!important}.etq .g{width:106px}.etq span{font-size:19px}.cote p{font-size:17px}}
+@media(min-width:900px) and (max-height:720px){.cote p{min-height:0;font-size:17px}.dj{height:100px}.dj::before{top:23px}.dj i{top:51px}#piece{min-height:540px}}
+</style>
+<style id="paysage">/* téléphone tenu en largeur */
+@media(max-height:500px) and (min-aspect-ratio:5/4){.barre{display:none!important}body{padding-bottom:0!important}#piece{display:block;height:100svh;min-height:0}#piece canvas,#piece>.fixe{position:absolute;inset:0;height:100%;min-height:0}#piece h1{white-space:nowrap;max-width:none;font-size:11vh;top:52px}.bas{position:absolute;left:var(--m);right:var(--m);bottom:10px;margin:0;padding:0;flex-direction:row;align-items:flex-end;gap:20px}.coffret{flex:none}.rail .dj,.bas .etq span{flex:none;width:48px}.dj{height:86px}.dj::before{top:20px;height:50px}.dj i{top:44px;height:23px}.dj[aria-checked=true] i{transform:translateY(-21px)}.dj b{bottom:4px}.cote{flex:1;padding:0}.cote p:first-child{display:none}.amb button{min-height:40px}.trois{flex-direction:row;height:88vh}}
+</style>
+</head>
+<body>
+<a class="ev" href="#tableau">Aller au contenu</a>
+<header>
+ <a class="logo" href="#piece" aria-label="Delombre, accueil">Del<i></i>mbre</a>
+ <nav id="nav" aria-label="Menu"><a href="#tableau">Votre tableau</a><a href="#panne">Ça a sauté ?</a><a href="#prix">Les prix</a><a href="#venir">Nous joindre</a></nav>
+ <a class="bt" href="tel:+33536490142">05&nbsp;36&nbsp;49&nbsp;01&nbsp;42</a>
+ <button class="bm" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section id="piece" aria-label="Un salon, la nuit : enclenchez les disjoncteurs">
+ <canvas aria-hidden="true"></canvas>
+ <h1 aria-live="polite">Il fait noir chez&nbsp;vous&nbsp;?</h1>
+ <div class="bas">
+  <div class="coffret"><div class="rail" role="group" aria-label="Le tableau électrique du salon"></div><div class="etq" aria-hidden="true"></div></div>
+  <div class="cote"><p class="mot" aria-live="polite">Delombre, électricien à Limoges. Le tableau est juste là, allez-y.</p>
+   <p class="conso"><b>0&nbsp;W</b><span>rien ne tourne</span></p>
+   <label for="kel">Lumière<output for="kel">chaude, 2&nbsp;700&nbsp;K</output></label><input id="kel" type="range" min="0" max="100" value="12">
+   <div class="amb" role="group" aria-label="Ambiances"><button type="button" data-l="0,0,0,1,0,1">Un film</button><button type="button" data-l="1,1,0,1,1,1">On reçoit</button><button type="button" data-l="0,0,0,0,0,0">Bonne nuit</button></div></div>
+ </div>
+</section>
+
+<section class="sal" id="tableau">
+ <div class="tete"><h2>Il ressemble à quoi, votre tableau&nbsp;?</h2></div>
+ <p class="sous">Allez voir dans l’entrée ou le garage, on attend. Puis touchez la photo qui lui ressemble.</p>
+ <div class="trois" role="group" aria-label="Trois tableaux électriques">
+  <button type="button"><img src="img/tableau-1.webp" alt="" loading="lazy" width="900" height="1100"><span>Des fusibles en porcelaine</span></button>
+  <button type="button"><img src="img/tableau-2.webp" alt="" loading="lazy" width="900" height="1100"><span>Des disjoncteurs, aucun bouton «&nbsp;Test&nbsp;»</span></button>
+  <button type="button"><img src="img/tableau-3.webp" alt="" loading="lazy" width="900" height="1100"><span>Une rangée propre et un bouton «&nbsp;Test&nbsp;»</span></button>
+ </div>
+ <div class="verdict" aria-live="polite"><b></b><p></p><a class="bt" href="#venir"></a></div>
+</section>
+
+<section class="sal" id="panne">
+ <div class="tete"><h2>Ça a sauté&nbsp;? Trouvez le coupable.</h2></div>
+ <p class="sous">C’est exactement ce qu’on fait en arrivant. Apprenez-le ici, vous nous appellerez moins souvent.</p>
+ <div class="jeu"><div class="coffret"><div class="rail" role="group" aria-label="Un tableau en panne"></div><div class="etq" aria-hidden="true"></div></div>
+  <div><p class="dit" aria-live="polite"></p><button class="bt" type="button"></button></div></div>
+ <p class="gare">Odeur de brûlé, prise noircie, eau au sol&nbsp;: ne cherchez pas. Coupez le disjoncteur de branchement et appelez-nous, même à trois heures du matin.</p>
+</section>
+
+<section class="sal" id="prix">
+ <div class="tete"><h2>Le prix, avant qu’on arrive.</h2></div>
+ <ul>
+  <li><span>Une prise de plus<small>Encastrée, reliée au tableau, plâtre rebouché.</small></span><b>78&nbsp;€</b></li>
+  <li><span>Un point lumineux<small>Avec son interrupteur, là où votre main le cherche.</small></span><b>95&nbsp;€</b></li>
+  <li><span>La borne de la voiture<small>7,4 kW, posée au garage. Pleine pour le lendemain matin.</small></span><b>1&nbsp;290&nbsp;€</b></li>
+  <li><span>Un tableau neuf<small>Posé en une journée, étiqueté à la main, expliqué.</small></span><b>1&nbsp;450&nbsp;€</b></li>
+  <li><span>Une maison entière, 100&nbsp;m²<small>Trois semaines, et on dort chez soi à partir de la deuxième.</small></span><b>9&nbsp;800&nbsp;€</b></li>
+ </ul>
+</section>
+
+<section class="sal" id="venir">
+ <div class="tete"><h2>On passe quand&nbsp;?</h2></div>
+ <div class="deux"><div><a class="tel" href="tel:+33536490142">05&nbsp;36&nbsp;49&nbsp;01&nbsp;42</a><p>Limoges et trente kilomètres autour. La nuit et le dimanche, seulement si ça ne peut pas attendre&nbsp;: 60&nbsp;€ de plus, dits au téléphone.</p><p>18, rue des Émailleurs, 87000 Limoges</p></div>
+  <form data-demo=""><fieldset><legend>Le jour</legend><div class="ju" id="jo"></div></fieldset><fieldset><legend>Le moment</legend><div class="ju" id="he"></div></fieldset><button class="bt" type="submit"></button></form></div>
+</section>
+</main>
+<footer><p>Site de démonstration : cet électricien, son adresse, son numéro et ses prix sont inventés. Salon en 3D fait pour ce site, meubles Poly Haven (domaine public). Consommations calculées à 0,20&nbsp;€ le kWh.</p><button class="muet" type="button" aria-pressed="false">Couper le son</button></footer>
+<div class="barre"><a href="tel:+33536490142">Appeler</a><a href="#panne">Ça a sauté</a></div>
+<script src="../commun/page.js"></script>
+<script>
+{const {$,$$,born,calme,sons,jours}=Page,R=document.documentElement;R.classList.add('js');sons.charge({clac:'son/clac.mp3',clic:'son/clic.mp3',boum:'son/boum.mp3'});
+/* ---------- la pièce : sept images de lumière additionnées en direct ---------- */
+const C=[['entree','Entrée',9,.17,'L’entrée s’allume toute seule quand vous rentrez les bras chargés.'],['spots','Salon',15,.44,'Trois spots au ras du mur. C’est le mur qui éclaire, pas le plafond.'],['lecture','Lecture',7,.1,'La lampe se coupe aussi depuis la porte. On a tiré le fil, personne ne le voit.'],['niche','Livres',22,.71,'Un ruban sous chaque tablette. Le transformateur est derrière les livres.'],['table','Repas',18,.86,'Deux suspensions à 75&nbsp;cm de la table. Plus haut, elles éblouissent.'],['terrasse','Terrasse',12,.88,'Une prise étanche dehors. La guirlande passe l’hiver sans vous.']];
+const s=$('#piece'),cv=$('canvas',s),h1=$('h1',s),mot=$('.mot'),N=C.length,ni=new Float32Array(N+1),but=new Float32Array(N+1),t0=new Float32Array(N+1).fill(-9);ni[0]=but[0]=1;
+const dj=(a,nom)=>{const b=document.createElement('button');b.type='button';b.className='dj';b.setAttribute('role','switch');b.setAttribute('aria-checked','false');b.setAttribute('aria-label',nom);b.dataset.a=a;b.innerHTML='<i></i><b></b>'+(nom?`<em>${nom}</em>`:'');return b},etat=(b,v)=>b.setAttribute('aria-checked',v),lu=b=>b.getAttribute('aria-checked')==='true';
+const D=C.map((c,i)=>{const b=dj('10 A',c[1]);$('.rail',s).append(b);b.onclick=()=>{met(i,!lu(b));dire(i)};return b});$('.etq',s).innerHTML=C.map(c=>`<span>${c[1]}</span>`).join('');D[1].classList.add('appel');
+let cible=.44,cx=.44,tch=0,bal=0;
+const met=(i,v,muet)=>{if(lu(D[i])===v)return;etat(D[i],v);but[i+1]=v?1:0;t0[i+1]=performance.now()/1000;D.forEach(d=>d.classList.remove('appel'));if(!muet)sons.joue('clac',.8,v?1.04:.9);maj()};
+const dire=i=>{const v=lu(D[i]);if(v){mot.innerHTML=C[i][4];cible=C[i][3]}else if(D.some(lu))mot.innerHTML='Éteint. C’est aussi à ça que ça sert.'};
+const maj=()=>{const n=D.filter(lu).length,w=C.reduce((a,c,i)=>a+(lu(D[i])?c[2]:0),0),ct=w*.02;s.classList.toggle('vit',n>0);document.body.classList.toggle('vit',n>0);
+ h1.innerHTML=n===0?(tch?'Bonne nuit, alors.':'Il fait noir chez&nbsp;vous&nbsp;?'):n<N?'Voilà, c’est déjà&nbsp;mieux.':'Là, on y voit&nbsp;clair.';h1.style.setProperty('--po',190+n*108);h1.style.setProperty('--la',72+n*4);tch=tch||n;
+ $('.conso').innerHTML=`<b>${w}&nbsp;W</b><span>${w?`soit ${ct.toFixed(1).replace('.',',')}&nbsp;centime${ct>=2?'s':''} de l’heure`:'rien ne tourne'}</span>`;reveille()};
+h1.style.transition=calme?'':'font-variation-settings .5s cubic-bezier(.2,1.3,.4,1)';
+$$('.amb button').forEach(b=>b.onclick=()=>{const l=b.dataset.l.split(',').map(Number);let k=0;l.forEach((v,i)=>{if(lu(D[i])!==!!v)setTimeout(()=>met(i,!!v),k++*110)});const t=b.textContent;mot.innerHTML=t==='Un film'?'Juste derrière l’écran et dehors. Les yeux se reposent.':t==='On reçoit'?'Tout sauf la lampe de lecture. Personne ne lit quand il y a du monde.':'Un seul bouton près du lit éteint toute la maison. Ça existe, on le pose.';if(!l.some(Boolean))tch=1;else if(W/H<1.4&&!calme){clearTimeout(bal);cible=.16;bal=setTimeout(()=>{cible=.84;bal=setTimeout(()=>cible=.44,1700)},900)}});
+const ke=$('#kel'),kt=u=>[1.3-.34*u,.9+.1*u,.5+.6*u];ke.oninput=()=>{const k=2700+ke.value*13;$('.cote output').innerHTML=`${k<3050?'chaude':k<3600?'douce':'de cuisine'}, ${String(Math.round(k/50)*50).replace(/(\d)(\d{3})/,'$1&nbsp;$2')}&nbsp;K`;reveille()};
+/* WebGL sans bibliothèque */
+const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});let pret=0,tourne=0,U={},mx=0,my=0,px=0,py=0,ex=2.6,W=0,H=0;
+const petit=Math.min(innerWidth,innerHeight)<600,noms=['lune',...C.map(c=>c[0])];
+if(gl){const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}'));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t0,t1,t2,t3,t4,t5,t6,pr;uniform float n[7];uniform vec3 k;uniform vec4 c;uniform vec2 d;uniform float e,g;
+ vec3 l(sampler2D t,vec2 u){vec3 x=texture2D(t,u).rgb;return pow(x,vec3(2.4))*4.;}
+ float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+ void main(){vec2 u=c.xy+v*c.zw;u.y=1.-u.y;float z=texture2D(pr,u).r;u+=d*(z-.45);u=clamp(u,.001,.999);
+ vec3 a=l(t0,u)*n[0]*.05;vec3 b=l(t1,u)*n[1]+l(t2,u)*n[2]+l(t3,u)*n[3]+l(t4,u)*n[4]+l(t5,u)*n[5]+l(t6,u)*n[6];
+ vec3 x=(a+b*k)*e;x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(.4545));
+ gl_FragColor=vec4(x+(h(gl_FragCoord.xy+g)-.5)/128.,1.);}`));
+ gl.linkProgram(P);gl.useProgram(P);const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ for(const k of['n','k','c','d','e','g'])U[k]=gl.getUniformLocation(P,k);
+ const tex=(i,nom,src)=>{gl.uniform1i(gl.getUniformLocation(P,nom),i);const t=gl.createTexture(),pose=im=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);if(im){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);}else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array(i===7?[115,115,115]:[0,0,0]));for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b)};pose();
+  const im=new Image;im.onload=()=>{pose(im);pret++;reveille()};im.src=src};
+ noms.forEach((n,i)=>tex(i,'t'+i,`img/${n}${petit?'-m':''}.webp`));tex(7,'pr','img/profondeur.webp')
+}else{cv.hidden=true;const f=new Image;f.className='fixe';f.src='img/fixe.webp';f.alt='';s.prepend(f)}
+const taille=()=>{const r=cv.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,petit?2:1.5);W=r.width;H=r.height;const w=Math.round(W*q),h=Math.round(H*q);if(gl&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}reveille()};
+/* allumage d’une LED : un éclat, un creux, puis elle monte */
+const montee=(t,on)=>on?(t<.045?t/.045*.7:t<.1?.7-.55*(t-.045)/.055:t<.15?.15:born(.15+.85*(1-Math.exp(-(t-.15)*9)))):Math.max(0,1-t*9);
+let av=0;const image=ms=>{tourne=0;const t=ms/1000,dt=Math.min(.05,t-av);av=t;let bouge=0;const L=[];L[0]=1;let som=0;
+ for(let i=1;i<=N;i++){const x=t-t0[i];const v=calme?but[i]:x<0?ni[i]:montee(x,but[i]);if(x<1.2)bouge=1;ni[i]=v;L[i]=v;som+=v*(i===2||i===5?1:.6)}
+ const eb=1.08+3.4*Math.exp(-som*2.4);ex+=(eb-ex)*(1-Math.exp(-dt*(eb<ex?5:1.6)));if(Math.abs(eb-ex)>.004)bouge=1;
+ px+=(mx-px)*(1-Math.exp(-dt*5));py+=(my-py)*(1-Math.exp(-dt*5));cx+=(cible-cx)*(1-Math.exp(-dt*4));if(Math.abs(mx-px)+Math.abs(my-py)>.002||Math.abs(cible-cx)>.0008)bouge=1;
+ const ri=16/9,rc=W/H;let w=1,h=1,x=0,y=0;if(rc<ri){w=rc/ri;x=born(cx-w/2,0,1-w)}else{h=ri/rc;y=(1-h)*.46}
+ if(gl){gl.uniform1fv(U.n,L);gl.uniform3fv(U.k,kt(ke.value/100));gl.uniform4f(U.c,x,y,w,h);gl.uniform2f(U.d,px*.012,py*.008);gl.uniform1f(U.e,ex);gl.uniform1f(U.g,0);gl.drawArrays(gl.TRIANGLES,0,3)}
+ if(bouge)reveille()};
+function reveille(){if(!tourne&&vue){tourne=1;requestAnimationFrame(image)}}
+let vue=true;new IntersectionObserver(e=>{vue=e[0].isIntersecting;reveille()}).observe(s);new ResizeObserver(taille).observe(cv);taille();maj();
+if(!calme){s.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;reveille()}});
+ let ax=null;cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')ax=[e.clientX,cible]});cv.addEventListener('pointermove',e=>{if(ax){cible=born(ax[1]-(e.clientX-ax[0])/(H*16/9),.12,.88);cx=cible;reveille()}});['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>ax=null))}cv.style.touchAction='pan-y';
+/* ---------- un interrupteur par partie ---------- */
+$$('.sal').forEach(q=>{const b=document.createElement('button');b.type='button';b.className='int';b.setAttribute('role','switch');b.setAttribute('aria-checked','false');b.setAttribute('aria-label','Lumière de cette partie');b.innerHTML='<i></i>';$('.tete',q).append(b);let main=false;const m=(v,k)=>{q.classList.toggle('on',v);b.setAttribute('aria-checked',v);if(k)sons.joue('clic',.7,v?1:.88)};b.onclick=()=>{main=true;m(!q.classList.contains('on'),1)};
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&!main&&!q.classList.contains('on'))m(true,1)},{rootMargin:'0px 0px -38% 0px'}).observe(q)});
+/* ---------- trois tableaux ---------- */
+const V=[['1&nbsp;450&nbsp;€','Il a plus de cinquante ans. Un fusible protège le fil, pas la main posée dessus. On le remplace dans la journée, le courant revient pour le dîner.','Le remplacer'],['480&nbsp;€','Il manque l’interrupteur différentiel de 30&nbsp;mA, celui qui coupe avant que ça fasse mal. On l’ajoute à côté, le reste ne bouge pas.','L’ajouter'],['0&nbsp;€','Rien à faire. Appuyez sur «&nbsp;Test&nbsp;» une fois par mois&nbsp;: s’il saute, il marche. Gardez votre argent.','Nous écrire quand même']],T=$$('.trois button'),vd=$('.verdict');
+const tab=i=>{T.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));vd.children[0].innerHTML=V[i][0];vd.children[1].innerHTML=V[i][1];vd.children[2].textContent=V[i][2]};T.forEach((b,i)=>b.onclick=()=>{tab(i);sons.joue('clic',.6)});tab(0);
+/* ---------- la panne ---------- */
+{const A=['Four','Vaisselle','Cuisine','Ballon','Lampes','Chambres','Linge','Garage'],DIT=['du four','du lave-vaisselle','des prises de la cuisine','du chauffe-eau','des lumières','des prises des chambres','du lave-linge','du garage'],z=$('.jeu'),ra=$('.rail',z),dit=$('.dit',z),bt=$('.bt',z),G=dj('30 mA','Général'),B=A.map((a,i)=>dj(i%3?'20 A':'16 A',a));G.classList.add('gros');ra.append(G,...B);$('.etq',z).innerHTML=`<span class="g">Général</span>`+A.map(a=>`<span>${a}</span>`).join('');let co=0,trouve=false;
+ const saute=()=>{setTimeout(()=>{etat(G,false);sons.joue('boum',.9);ra.classList.remove('saute');ra.offsetWidth;ra.classList.add('saute')},170)},neuf=()=>{let n;do n=Math.floor(Math.random()*8);while(n===co);co=n;trouve=false;B.forEach(b=>etat(b,true));etat(G,false);dit.innerHTML='Clac. Tout s’éteint. Le général refuse de remonter&nbsp;: essayez.';bt.textContent='Baisser tous les petits'};
+ bt.onclick=()=>{if(bt.textContent==='Rejouer')return neuf();B.forEach((b,i)=>setTimeout(()=>{if(lu(b)){etat(b,false);sons.joue('clac',.5,.9+.02*i)}},i*55));dit.innerHTML=lu(G)?'Remontez-les un par un. L’un d’eux va tout faire sauter.':'Bien. Maintenant, remontez le général.'};
+ G.onclick=()=>{const v=!lu(G);etat(G,v);sons.joue('clac',.9,.75);if(!v){dit.innerHTML='Vous venez de tout couper. Remontez-le.';return}if(lu(B[co])){saute();dit.innerHTML='Il retombe. Le coupable est encore branché. Baissez tous les petits.'}else dit.innerHTML=trouve?(B.every((q,j)=>j===co||lu(q))?'Voilà. La maison remarche.':'Il tient. Remontez les autres.'):B.some(lu)?'Il tient. Continuez, un par un.':'Il tient&nbsp;! Remontez les petits, un par un.'};
+ B.forEach((b,i)=>b.onclick=()=>{const v=!lu(b);etat(b,v);sons.joue('clac',.7,1+.02*i);if(v&&i===co&&lu(G)){saute();trouve=true;setTimeout(()=>{etat(b,false);sons.joue('clac',.4,.9)},650);dit.innerHTML=`Trouvé&nbsp;: c’est la ligne ${DIT[co]}. Laissez-la en bas et remontez le général.`}
+  else if(trouve&&lu(G)&&B.every((q,j)=>j===co||lu(q))){dit.innerHTML=`La maison remarche. On passe demain pour la ligne ${DIT[co]}, au tarif de jour.`;bt.textContent='Rejouer'}
+  else if(!v&&!lu(G)&&!B.some(lu))dit.innerHTML='Bien. Maintenant, remontez le général.';else if(v&&lu(G)&&!trouve)dit.innerHTML=['Pas lui. Suivant.','Lui non plus.','Innocent. Suivant.'][i%3];else if(v&&!lu(G))dit.innerHTML='Le général est en bas, rien ne peut marcher. Remontez-le d’abord.'});neuf()}
+/* ---------- rendez-vous ---------- */
+const p=(n,q,i,k)=>`<label><input type="radio" name="${n}" value="${q}"${i===k?' checked':''}><span>${q}</span></label>`;$('#jo').innerHTML=jours(5).map((q,i)=>p('j',q,i,0)).join('');$('#he').innerHTML=['à 8 h','avant midi','après 14 h','après le travail'].map((q,i)=>p('h',q,i,1)).join('');
+const f=$('#venir form'),lit=()=>Object.fromEntries(new FormData(f)),dr=()=>{const r=lit();$('.bt',f).textContent=`Passez ${r.j}, ${r.h}`;const k=$('.ok',f);if(k)k.textContent=''};f.onchange=dr;dr();f.message=()=>{const r=lit();return`C’est noté : ${r.j}, ${r.h}. (Démonstration : personne ne viendra vraiment.)`}}
+</script>
+</body>
+</html>

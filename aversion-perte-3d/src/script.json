@@ -1,0 +1,44 @@
+[
+ {
+  "id": "c1",
+  "kind": "top",
+  "spoken": "Pile, tu gagnes quinze euros. Face, tu en perds dix. Tu joues ?",
+  "display": "PILE,| TU GAGNES~ *15 EUROS.* FACE,| TU EN~ PERDS| *10.* TU JOUES ?"
+ },
+ {
+  "id": "c2",
+  "kind": "top",
+  "spoken": "La plupart refusent… alors que le pari est gagnant.",
+  "display": "LA PLUPART~ *REFUSENT…*| ALORS QUE LE PARI| EST *GAGNANT.*"
+ },
+ {
+  "id": "c3",
+  "kind": "top",
+  "spoken": "Parce qu'une perte pèse deux fois plus lourd qu'un gain.",
+  "display": "PARCE QU'UNE *PERTE*| PÈSE *DEUX FOIS*| PLUS LOURD| QU'UN GAIN."
+ },
+ {
+  "id": "c4",
+  "kind": "top",
+  "spoken": "C'est l'aversion à la perte.",
+  "display": "C'EST L'*AVERSION À LA PERTE.*"
+ },
+ {
+  "id": "c5",
+  "kind": "top",
+  "spoken": "Kahnémane et Tversky l'ont mesuré : pour risquer dix euros, on en veut vingt.",
+  "display": "*KAHNEMAN ET TVERSKY* L'ONT MESURÉ : POUR RISQUER~ *10 EUROS,*| ON EN VEUT~ *20.*"
+ },
+ {
+  "id": "c6",
+  "kind": "top",
+  "spoken": "Avant de refuser, demande-toi : c'est mauvais… ou j'ai juste peur de perdre ?",
+  "display": "AVANT DE REFUSER, DEMANDE-TOI : C'EST *MAUVAIS…* OU J'AI JUSTE| *PEUR DE PERDRE ?*"
+ },
+ {
+  "id": "c7",
+  "kind": "cta",
+  "spoken": "Et toi ? Tu joues ou pas ?",
+  "display": "ET TOI ? TU JOUES OU *PAS ?* 👇"
+ }
+]

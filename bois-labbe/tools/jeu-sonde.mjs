@@ -1,0 +1,9 @@
+// Sonde : souris capturée ou non, et temps de calcul de chaque module par image. node tools/jeu-sonde.mjs <dist> [q]
+import { lancer } from './jeu-commun.mjs';
+const { ouvrir, nav } = await lancer(process.argv[2]), S = await ouvrir({ q: process.argv[3] || 'bas' }), { page } = S; await S.attendre();
+await page.waitForFunction(() => document.querySelector('#titre')?.classList.contains('pret'), null, { timeout: 15000 }); await page.waitForTimeout(300);
+const b = await page.locator('#entrer').boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(400);
+const et = () => page.evaluate(() => { __bl.avancer(3, .02); const J = __bl.mods.joueur; return { cap: J.entrees.captive, l: +J.lacet.toFixed(3), t: +J.tangage.toFixed(3), e: J.etat }; });
+console.log('entrée', await et()); await page.mouse.move(600, 270); console.log('souris vers 600,270', await et()); await page.mouse.move(700, 270); console.log('+100 px', await et()); await page.mouse.move(800, 270); console.log('+100 px', await et()); await page.mouse.down(); await page.mouse.move(700, 270); console.log('bouton tenu, −100 px', await et()); await page.mouse.up();
+console.log(await page.evaluate(() => { const B = __bl, r = {}; for (const [n, m] of Object.entries(B.mods)) { if (!m?.maj) continue; const a = m.maj, o = { t: 0 }; r[n] = o; m.maj = function (...x) { const d = performance.now(); a.apply(this, x); o.t += performance.now() - d; }; } const d = performance.now(); B.avancer(60, .033); const tot = performance.now() - d; return JSON.stringify({ total_ms_par_image: +(tot / 60).toFixed(2), ...Object.fromEntries(Object.entries(r).map(([k, o]) => [k, +(o.t / 60).toFixed(2)])) }); }));
+console.log(S.logs.filter((l) => !/module|Driver/.test(l)).slice(0, 8).join('\n')); await nav.close();

@@ -1,0 +1,20 @@
+{
+ "nom": "devis-artisans",
+ "vitesse": 1.08,
+ "pause": 0.25,
+ "fin": 2.2,
+ "lignes": [
+  ["A", "Bientôt vingt-trois heures… et j'ai encore trois devis à faire."],
+  ["B", "T'as fini le chantier à quelle heure ?"],
+  ["A", "Sept heures. Et le client de lundi… il a signé chez un autre.", 0.45],
+  ["B", "Moi, je fais mes devis sur mon téléphone. Ça s'appelle Devis Express."],
+  ["A", "Ouais… encore une arnaque, ça.", 0.3],
+  ["B", "Mais non, regarde. Je lui dis ce que j'ai fait…", 0.2],
+  ["B", "Et hop, il me fait le devis, avec mes prix."],
+  ["B", "Le client, il signe avec le doigt. Direct.", 0.5],
+  ["A", "D'accord, mais si le client répond pas ?"],
+  ["B", "L'appli, elle le relance toute seule, par mail. Moi, je touche à rien."],
+  ["A", "Attends… sérieux ? Tout ça dans une seule appli ?"],
+  ["B", "Essaie, c'est gratuit quatorze jours. Même pas besoin de carte."]
+ ]
+}

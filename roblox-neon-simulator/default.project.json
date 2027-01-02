@@ -1,0 +1,19 @@
+{
+  "name": "NeonSimulator",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "GameConfig": { "$path": "ReplicatedStorage/GameConfig.luau" }
+    },
+    "ServerScriptService": {
+      "DataManager": { "$path": "ServerScriptService/DataManager.luau" },
+      "MapBuilder": { "$path": "ServerScriptService/MapBuilder.luau" },
+      "GameServer": { "$path": "ServerScriptService/GameServer.server.luau" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "ClientUI": { "$path": "StarterPlayer/StarterPlayerScripts/ClientUI.client.luau" }
+      }
+    }
+  }
+}

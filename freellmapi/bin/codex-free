@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Lance Codex CLI sur la réserve gratuite FreeLLMAPI, pour cette session
+# uniquement. À utiliser quand ta limite OpenAI est atteinte. Ta config Codex
+# habituelle n'est pas modifiée et aucune clé n'y est ajoutée.
+set -euo pipefail
+DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+PORT="$(grep -E '^PORT=' "$DIR/.env" 2>/dev/null | cut -d= -f2 | tr -d ' ')"
+KEY="$(cat "$DIR/.unified-key" 2>/dev/null)" || { echo "Lance d'abord ./install.sh" >&2; exit 1; }
+exec npx -y freellmapi launch-codex --url "http://localhost:${PORT:-3001}" --api-key "$KEY" --model "${FREELLMAPI_MODEL:-auto}"

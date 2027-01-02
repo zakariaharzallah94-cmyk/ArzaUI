@@ -1,0 +1,1638 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 77
+  },
+  "c2": {
+   "from": 82,
+   "to": 207
+  },
+  "c3": {
+   "from": 212,
+   "to": 292
+  },
+  "c4": {
+   "from": 297,
+   "to": 420
+  },
+  "c5": {
+   "from": 425,
+   "to": 526
+  },
+  "c6": {
+   "from": 531,
+   "to": 626
+  },
+  "c7": {
+   "from": 631,
+   "to": 702
+  },
+  "c8": {
+   "from": 707,
+   "to": 814
+  },
+  "c9": {
+   "from": 819,
+   "to": 979
+  },
+  "c10": {
+   "from": 984,
+   "to": 1131
+  },
+  "c11": {
+   "from": 1136,
+   "to": 1186
+  },
+  "c12": {
+   "from": 1191,
+   "to": 1344
+  },
+  "c13": {
+   "from": 1349,
+   "to": 1479
+  },
+  "c14": {
+   "from": 1484,
+   "to": 1639
+  },
+  "c15": {
+   "from": 1644,
+   "to": 1750
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 30,
+   "text": "*BLINDEZ* LES AVIONS…",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 30,
+   "to": 57,
+   "text": "LÀ OÙ IL N'Y A",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 57,
+   "to": 82,
+   "text": "*AUCUN* *TROU.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 82,
+   "to": 117,
+   "text": "EN *1943,*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 117,
+   "to": 142,
+   "text": "UN MATHÉMATICIEN",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 142,
+   "to": 164,
+   "text": "DONNE CE CONSEIL",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 164,
+   "to": 183,
+   "text": "À L'ARMÉE.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 183,
+   "to": 212,
+   "text": "ET IL A *RAISON.*",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 212,
+   "to": 225,
+   "text": "LES AVIONS",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 225,
+   "to": 261,
+   "text": "RENTRENT DE MISSION,",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 261,
+   "to": 297,
+   "text": "*CRIBLÉS* *D'IMPACTS.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 297,
+   "to": 318,
+   "text": "ON LES *COMPTE* :",
+   "kind": "word",
+   "sentence": "c4",
+   "kw": 302
+  },
+  {
+   "from": 318,
+   "to": 336,
+   "text": "LES AILES,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 336,
+   "to": 351,
+   "text": "LA QUEUE,",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 351,
+   "to": 365,
+   "text": "LE FUSELAGE…",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 365,
+   "to": 394,
+   "text": "MAIS PRESQUE RIEN",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 394,
+   "to": 425,
+   "text": "SUR *LES* *MOTEURS.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 425,
+   "to": 444,
+   "text": "LES GÉNÉRAUX",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 444,
+   "to": 468,
+   "text": "SONT FORMELS :",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 468,
+   "to": 500,
+   "text": "ON RENFORCE LÀ OÙ",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 500,
+   "to": 531,
+   "text": "ILS SONT *TOUCHÉS* !",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 531,
+   "to": 556,
+   "text": "*ABRAHAM* *WALD*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 556,
+   "to": 583,
+   "text": "SECOUE LA TÊTE :",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 583,
+   "to": 605,
+   "text": "NON. RENFORCEZ",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 605,
+   "to": 631,
+   "text": "*LES* *MOTEURS.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 631,
+   "to": 654,
+   "text": "LES GÉNÉRAUX",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 654,
+   "to": 672,
+   "text": "LE REGARDENT",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 672,
+   "to": 693,
+   "text": "COMME S'IL ÉTAIT",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 693,
+   "to": 707,
+   "text": "*FOU.*",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 707,
+   "to": 734,
+   "text": "PARCE QUE LES AVIONS",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 734,
+   "to": 763,
+   "text": "TOUCHÉS AUX MOTEURS…",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 763,
+   "to": 789,
+   "text": "*NE* *SONT* *JAMAIS* *RENTRÉS*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 789,
+   "to": 819,
+   "text": "POUR QU'ON LES COMPTE.",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 819,
+   "to": 851,
+   "text": "LES TROUS NE MONTRENT PAS",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 851,
+   "to": 888,
+   "text": "OÙ L'AVION EST *FRAGILE.*",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 888,
+   "to": 908,
+   "text": "ILS MONTRENT",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 908,
+   "to": 927,
+   "text": "OÙ IL PEUT",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 927,
+   "to": 949,
+   "text": "ÊTRE TOUCHÉ…",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 949,
+   "to": 984,
+   "text": "ET *RENTRER* *QUAND* *MÊME.*",
+   "kind": "word",
+   "sentence": "c9"
+  },
+  {
+   "from": 984,
+   "to": 996,
+   "text": "C'EST LE",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 996,
+   "to": 1031,
+   "text": "*BIAIS* *DU* *SURVIVANT* :",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 1031,
+   "to": 1054,
+   "text": "ON TIRE DES LEÇONS",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 1054,
+   "to": 1082,
+   "text": "DE CEUX QUI SONT RESTÉS…",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 1082,
+   "to": 1097,
+   "text": "ET ON OUBLIE",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 1097,
+   "to": 1136,
+   "text": "*CEUX* *QUI* *ONT* *DISPARU.*",
+   "kind": "word",
+   "sentence": "c10"
+  },
+  {
+   "from": 1136,
+   "to": 1152,
+   "text": "ET TOI,",
+   "kind": "word",
+   "sentence": "c11"
+  },
+  {
+   "from": 1152,
+   "to": 1162,
+   "text": "TU LE FAIS",
+   "kind": "word",
+   "sentence": "c11"
+  },
+  {
+   "from": 1162,
+   "to": 1191,
+   "text": "*TOUS* *LES* *JOURS.*",
+   "kind": "word",
+   "sentence": "c11"
+  },
+  {
+   "from": 1191,
+   "to": 1205,
+   "text": "CE MEC",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1205,
+   "to": 1234,
+   "text": "QUI A LÂCHÉ L'ÉCOLE",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1234,
+   "to": 1257,
+   "text": "À *16* *ANS*",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1257,
+   "to": 1284,
+   "text": "ET QUI EST DEVENU",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1284,
+   "to": 1300,
+   "text": "*MILLIONNAIRE* ?",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1300,
+   "to": 1327,
+   "text": "TU LE VOIS",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1327,
+   "to": 1349,
+   "text": "*PARTOUT.*",
+   "kind": "word",
+   "sentence": "c12"
+  },
+  {
+   "from": 1349,
+   "to": 1376,
+   "text": "LES *MILLIERS* D'AUTRES",
+   "kind": "word",
+   "sentence": "c13"
+  },
+  {
+   "from": 1376,
+   "to": 1412,
+   "text": "QUI ONT LÂCHÉ L'ÉCOLE",
+   "kind": "word",
+   "sentence": "c13"
+  },
+  {
+   "from": 1412,
+   "to": 1444,
+   "text": "ET QUI GALÈRENT ?",
+   "kind": "word",
+   "sentence": "c13"
+  },
+  {
+   "from": 1444,
+   "to": 1484,
+   "text": "*PERSONNE* *NE* *LES* *FILME.*",
+   "kind": "word",
+   "sentence": "c13"
+  },
+  {
+   "from": 1484,
+   "to": 1504,
+   "text": "ALORS AVANT",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1504,
+   "to": 1522,
+   "text": "DE COPIER",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1522,
+   "to": 1549,
+   "text": "UNE *RÉUSSITE,*",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1549,
+   "to": 1560,
+   "text": "POSE LA",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1560,
+   "to": 1582,
+   "text": "*QUESTION* *DE* *WALD* :",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1582,
+   "to": 1607,
+   "text": "OÙ SONT CEUX QUI",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1607,
+   "to": 1644,
+   "text": "*NE* *SONT* *PAS* *REVENUS* ?",
+   "kind": "word",
+   "sentence": "c14"
+  },
+  {
+   "from": 1644,
+   "to": 1800,
+   "text": "ET TOI ? TU COPIES LES GAGNANTS, OU TU CHERCHES *CEUX QUI ONT DISPARU ?* 👇",
+   "kind": "cta",
+   "sentence": "c15"
+  }
+ ],
+ "duration": 1800,
+ "punches": [
+  4,
+  59,
+  84,
+  185,
+  263,
+  304,
+  396,
+  502,
+  533,
+  607,
+  695,
+  765,
+  853,
+  951,
+  998,
+  1099,
+  1164,
+  1236,
+  1286,
+  1329,
+  1351,
+  1446,
+  1524,
+  1562,
+  1609
+ ],
+ "cuts": [
+  0,
+  30,
+  57,
+  82,
+  117,
+  142,
+  164,
+  212,
+  261,
+  297,
+  336,
+  365,
+  394,
+  425,
+  468,
+  500,
+  531,
+  556,
+  583,
+  605,
+  631,
+  654,
+  693,
+  707,
+  734,
+  763,
+  789,
+  819,
+  851,
+  888,
+  927,
+  949,
+  984,
+  1031,
+  1054,
+  1082,
+  1136,
+  1162,
+  1191,
+  1234,
+  1257,
+  1284,
+  1327,
+  1349,
+  1376,
+  1412,
+  1444,
+  1484,
+  1522,
+  1549,
+  1582,
+  1607,
+  1644,
+  1692,
+  1740
+ ],
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   1800,
+   1800
+  ]
+ ],
+ "words": [
+  {
+   "s": "c1",
+   "t": "*BLINDEZ*",
+   "f": 3
+  },
+  {
+   "s": "c1",
+   "t": "LES",
+   "f": 19
+  },
+  {
+   "s": "c1",
+   "t": "AVIONS…",
+   "f": 23
+  },
+  {
+   "s": "c1",
+   "t": "LÀ",
+   "f": 31
+  },
+  {
+   "s": "c1",
+   "t": "OÙ",
+   "f": 37
+  },
+  {
+   "s": "c1",
+   "t": "IL",
+   "f": 44
+  },
+  {
+   "s": "c1",
+   "t": "N'Y",
+   "f": 48
+  },
+  {
+   "s": "c1",
+   "t": "A",
+   "f": 53
+  },
+  {
+   "s": "c1",
+   "t": "*AUCUN*",
+   "f": 58
+  },
+  {
+   "s": "c1",
+   "t": "*TROU.*",
+   "f": 66
+  },
+  {
+   "s": "c2",
+   "t": "EN",
+   "f": 83
+  },
+  {
+   "s": "c2",
+   "t": "*1943,*",
+   "f": 90
+  },
+  {
+   "s": "c2",
+   "t": "UN",
+   "f": 118
+  },
+  {
+   "s": "c2",
+   "t": "MATHÉMATICIEN",
+   "f": 121
+  },
+  {
+   "s": "c2",
+   "t": "DONNE",
+   "f": 143
+  },
+  {
+   "s": "c2",
+   "t": "CE",
+   "f": 148
+  },
+  {
+   "s": "c2",
+   "t": "CONSEIL",
+   "f": 155
+  },
+  {
+   "s": "c2",
+   "t": "À",
+   "f": 165
+  },
+  {
+   "s": "c2",
+   "t": "L'ARMÉE.",
+   "f": 170
+  },
+  {
+   "s": "c2",
+   "t": "ET",
+   "f": 184
+  },
+  {
+   "s": "c2",
+   "t": "IL",
+   "f": 187
+  },
+  {
+   "s": "c2",
+   "t": "A",
+   "f": 191
+  },
+  {
+   "s": "c2",
+   "t": "*RAISON.*",
+   "f": 196
+  },
+  {
+   "s": "c3",
+   "t": "LES",
+   "f": 213
+  },
+  {
+   "s": "c3",
+   "t": "AVIONS",
+   "f": 215
+  },
+  {
+   "s": "c3",
+   "t": "RENTRENT",
+   "f": 226
+  },
+  {
+   "s": "c3",
+   "t": "DE",
+   "f": 239
+  },
+  {
+   "s": "c3",
+   "t": "MISSION,",
+   "f": 248
+  },
+  {
+   "s": "c3",
+   "t": "*CRIBLÉS*",
+   "f": 262
+  },
+  {
+   "s": "c3",
+   "t": "*D'IMPACTS.*",
+   "f": 274
+  },
+  {
+   "s": "c4",
+   "t": "ON",
+   "f": 298
+  },
+  {
+   "s": "c4",
+   "t": "LES",
+   "f": 303
+  },
+  {
+   "s": "c4",
+   "t": "*COMPTE* :",
+   "f": 307
+  },
+  {
+   "s": "c4",
+   "t": "LES",
+   "f": 319
+  },
+  {
+   "s": "c4",
+   "t": "AILES,",
+   "f": 322
+  },
+  {
+   "s": "c4",
+   "t": "LA",
+   "f": 337
+  },
+  {
+   "s": "c4",
+   "t": "QUEUE,",
+   "f": 338
+  },
+  {
+   "s": "c4",
+   "t": "LE",
+   "f": 352
+  },
+  {
+   "s": "c4",
+   "t": "FUSELAGE…",
+   "f": 358
+  },
+  {
+   "s": "c4",
+   "t": "MAIS",
+   "f": 366
+  },
+  {
+   "s": "c4",
+   "t": "PRESQUE",
+   "f": 374
+  },
+  {
+   "s": "c4",
+   "t": "RIEN",
+   "f": 384
+  },
+  {
+   "s": "c4",
+   "t": "SUR",
+   "f": 395
+  },
+  {
+   "s": "c4",
+   "t": "*LES*",
+   "f": 401
+  },
+  {
+   "s": "c4",
+   "t": "*MOTEURS.*",
+   "f": 405
+  },
+  {
+   "s": "c5",
+   "t": "LES",
+   "f": 426
+  },
+  {
+   "s": "c5",
+   "t": "GÉNÉRAUX",
+   "f": 431
+  },
+  {
+   "s": "c5",
+   "t": "SONT",
+   "f": 445
+  },
+  {
+   "s": "c5",
+   "t": "FORMELS :",
+   "f": 451
+  },
+  {
+   "s": "c5",
+   "t": "ON",
+   "f": 469
+  },
+  {
+   "s": "c5",
+   "t": "RENFORCE",
+   "f": 472
+  },
+  {
+   "s": "c5",
+   "t": "LÀ",
+   "f": 483
+  },
+  {
+   "s": "c5",
+   "t": "OÙ",
+   "f": 494
+  },
+  {
+   "s": "c5",
+   "t": "ILS",
+   "f": 501
+  },
+  {
+   "s": "c5",
+   "t": "SONT",
+   "f": 505
+  },
+  {
+   "s": "c5",
+   "t": "*TOUCHÉS* !",
+   "f": 512
+  },
+  {
+   "s": "c6",
+   "t": "*ABRAHAM*",
+   "f": 532
+  },
+  {
+   "s": "c6",
+   "t": "*WALD*",
+   "f": 540
+  },
+  {
+   "s": "c6",
+   "t": "SECOUE",
+   "f": 557
+  },
+  {
+   "s": "c6",
+   "t": "LA",
+   "f": 569
+  },
+  {
+   "s": "c6",
+   "t": "TÊTE :",
+   "f": 574
+  },
+  {
+   "s": "c6",
+   "t": "NON.",
+   "f": 584
+  },
+  {
+   "s": "c6",
+   "t": "RENFORCEZ",
+   "f": 592
+  },
+  {
+   "s": "c6",
+   "t": "*LES*",
+   "f": 606
+  },
+  {
+   "s": "c6",
+   "t": "*MOTEURS.*",
+   "f": 612
+  },
+  {
+   "s": "c7",
+   "t": "LES",
+   "f": 632
+  },
+  {
+   "s": "c7",
+   "t": "GÉNÉRAUX",
+   "f": 639
+  },
+  {
+   "s": "c7",
+   "t": "LE",
+   "f": 655
+  },
+  {
+   "s": "c7",
+   "t": "REGARDENT",
+   "f": 658
+  },
+  {
+   "s": "c7",
+   "t": "COMME",
+   "f": 673
+  },
+  {
+   "s": "c7",
+   "t": "S'IL",
+   "f": 681
+  },
+  {
+   "s": "c7",
+   "t": "ÉTAIT",
+   "f": 687
+  },
+  {
+   "s": "c7",
+   "t": "*FOU.*",
+   "f": 694
+  },
+  {
+   "s": "c8",
+   "t": "PARCE",
+   "f": 708
+  },
+  {
+   "s": "c8",
+   "t": "QUE",
+   "f": 719
+  },
+  {
+   "s": "c8",
+   "t": "LES",
+   "f": 724
+  },
+  {
+   "s": "c8",
+   "t": "AVIONS",
+   "f": 728
+  },
+  {
+   "s": "c8",
+   "t": "TOUCHÉS",
+   "f": 735
+  },
+  {
+   "s": "c8",
+   "t": "AUX",
+   "f": 749
+  },
+  {
+   "s": "c8",
+   "t": "MOTEURS…",
+   "f": 757
+  },
+  {
+   "s": "c8",
+   "t": "*NE*",
+   "f": 764
+  },
+  {
+   "s": "c8",
+   "t": "*SONT*",
+   "f": 768
+  },
+  {
+   "s": "c8",
+   "t": "*JAMAIS*",
+   "f": 773
+  },
+  {
+   "s": "c8",
+   "t": "*RENTRÉS*",
+   "f": 780
+  },
+  {
+   "s": "c8",
+   "t": "POUR",
+   "f": 790
+  },
+  {
+   "s": "c8",
+   "t": "QU'ON",
+   "f": 797
+  },
+  {
+   "s": "c8",
+   "t": "LES",
+   "f": 800
+  },
+  {
+   "s": "c8",
+   "t": "COMPTE.",
+   "f": 805
+  },
+  {
+   "s": "c9",
+   "t": "LES",
+   "f": 820
+  },
+  {
+   "s": "c9",
+   "t": "TROUS",
+   "f": 824
+  },
+  {
+   "s": "c9",
+   "t": "NE",
+   "f": 829
+  },
+  {
+   "s": "c9",
+   "t": "MONTRENT",
+   "f": 835
+  },
+  {
+   "s": "c9",
+   "t": "PAS",
+   "f": 845
+  },
+  {
+   "s": "c9",
+   "t": "OÙ",
+   "f": 852
+  },
+  {
+   "s": "c9",
+   "t": "L'AVION",
+   "f": 859
+  },
+  {
+   "s": "c9",
+   "t": "EST",
+   "f": 869
+  },
+  {
+   "s": "c9",
+   "t": "*FRAGILE.*",
+   "f": 874
+  },
+  {
+   "s": "c9",
+   "t": "ILS",
+   "f": 889
+  },
+  {
+   "s": "c9",
+   "t": "MONTRENT",
+   "f": 896
+  },
+  {
+   "s": "c9",
+   "t": "OÙ",
+   "f": 909
+  },
+  {
+   "s": "c9",
+   "t": "IL",
+   "f": 916
+  },
+  {
+   "s": "c9",
+   "t": "PEUT",
+   "f": 922
+  },
+  {
+   "s": "c9",
+   "t": "ÊTRE",
+   "f": 928
+  },
+  {
+   "s": "c9",
+   "t": "TOUCHÉ…",
+   "f": 936
+  },
+  {
+   "s": "c9",
+   "t": "ET",
+   "f": 950
+  },
+  {
+   "s": "c9",
+   "t": "*RENTRER*",
+   "f": 953
+  },
+  {
+   "s": "c9",
+   "t": "*QUAND*",
+   "f": 962
+  },
+  {
+   "s": "c9",
+   "t": "*MÊME.*",
+   "f": 967
+  },
+  {
+   "s": "c10",
+   "t": "C'EST",
+   "f": 985
+  },
+  {
+   "s": "c10",
+   "t": "LE",
+   "f": 993
+  },
+  {
+   "s": "c10",
+   "t": "*BIAIS*",
+   "f": 997
+  },
+  {
+   "s": "c10",
+   "t": "*DU*",
+   "f": 1004
+  },
+  {
+   "s": "c10",
+   "t": "*SURVIVANT* :",
+   "f": 1008
+  },
+  {
+   "s": "c10",
+   "t": "ON",
+   "f": 1032
+  },
+  {
+   "s": "c10",
+   "t": "TIRE",
+   "f": 1036
+  },
+  {
+   "s": "c10",
+   "t": "DES",
+   "f": 1043
+  },
+  {
+   "s": "c10",
+   "t": "LEÇONS",
+   "f": 1047
+  },
+  {
+   "s": "c10",
+   "t": "DE",
+   "f": 1055
+  },
+  {
+   "s": "c10",
+   "t": "CEUX",
+   "f": 1060
+  },
+  {
+   "s": "c10",
+   "t": "QUI",
+   "f": 1064
+  },
+  {
+   "s": "c10",
+   "t": "SONT",
+   "f": 1069
+  },
+  {
+   "s": "c10",
+   "t": "RESTÉS…",
+   "f": 1073
+  },
+  {
+   "s": "c10",
+   "t": "ET",
+   "f": 1083
+  },
+  {
+   "s": "c10",
+   "t": "ON",
+   "f": 1086
+  },
+  {
+   "s": "c10",
+   "t": "OUBLIE",
+   "f": 1088
+  },
+  {
+   "s": "c10",
+   "t": "*CEUX*",
+   "f": 1098
+  },
+  {
+   "s": "c10",
+   "t": "*QUI*",
+   "f": 1103
+  },
+  {
+   "s": "c10",
+   "t": "*ONT*",
+   "f": 1107
+  },
+  {
+   "s": "c10",
+   "t": "*DISPARU.*",
+   "f": 1112
+  },
+  {
+   "s": "c11",
+   "t": "ET",
+   "f": 1137
+  },
+  {
+   "s": "c11",
+   "t": "TOI,",
+   "f": 1141
+  },
+  {
+   "s": "c11",
+   "t": "TU",
+   "f": 1153
+  },
+  {
+   "s": "c11",
+   "t": "LE",
+   "f": 1155
+  },
+  {
+   "s": "c11",
+   "t": "FAIS",
+   "f": 1159
+  },
+  {
+   "s": "c11",
+   "t": "*TOUS*",
+   "f": 1163
+  },
+  {
+   "s": "c11",
+   "t": "*LES*",
+   "f": 1168
+  },
+  {
+   "s": "c11",
+   "t": "*JOURS.*",
+   "f": 1172
+  },
+  {
+   "s": "c12",
+   "t": "CE",
+   "f": 1192
+  },
+  {
+   "s": "c12",
+   "t": "MEC",
+   "f": 1200
+  },
+  {
+   "s": "c12",
+   "t": "QUI",
+   "f": 1206
+  },
+  {
+   "s": "c12",
+   "t": "A",
+   "f": 1212
+  },
+  {
+   "s": "c12",
+   "t": "LÂCHÉ",
+   "f": 1217
+  },
+  {
+   "s": "c12",
+   "t": "L'ÉCOLE",
+   "f": 1226
+  },
+  {
+   "s": "c12",
+   "t": "À",
+   "f": 1235
+  },
+  {
+   "s": "c12",
+   "t": "*16*",
+   "f": 1244
+  },
+  {
+   "s": "c12",
+   "t": "*ANS*",
+   "f": 1250
+  },
+  {
+   "s": "c12",
+   "t": "ET",
+   "f": 1258
+  },
+  {
+   "s": "c12",
+   "t": "QUI",
+   "f": 1265
+  },
+  {
+   "s": "c12",
+   "t": "EST",
+   "f": 1272
+  },
+  {
+   "s": "c12",
+   "t": "DEVENU",
+   "f": 1273
+  },
+  {
+   "s": "c12",
+   "t": "*MILLIONNAIRE* ?",
+   "f": 1285
+  },
+  {
+   "s": "c12",
+   "t": "TU",
+   "f": 1301
+  },
+  {
+   "s": "c12",
+   "t": "LE",
+   "f": 1319
+  },
+  {
+   "s": "c12",
+   "t": "VOIS",
+   "f": 1324
+  },
+  {
+   "s": "c12",
+   "t": "*PARTOUT.*",
+   "f": 1328
+  },
+  {
+   "s": "c13",
+   "t": "LES",
+   "f": 1350
+  },
+  {
+   "s": "c13",
+   "t": "*MILLIERS*",
+   "f": 1357
+  },
+  {
+   "s": "c13",
+   "t": "D'AUTRES",
+   "f": 1368
+  },
+  {
+   "s": "c13",
+   "t": "QUI",
+   "f": 1377
+  },
+  {
+   "s": "c13",
+   "t": "ONT",
+   "f": 1384
+  },
+  {
+   "s": "c13",
+   "t": "LÂCHÉ",
+   "f": 1389
+  },
+  {
+   "s": "c13",
+   "t": "L'ÉCOLE",
+   "f": 1400
+  },
+  {
+   "s": "c13",
+   "t": "ET",
+   "f": 1413
+  },
+  {
+   "s": "c13",
+   "t": "QUI",
+   "f": 1418
+  },
+  {
+   "s": "c13",
+   "t": "GALÈRENT ?",
+   "f": 1423
+  },
+  {
+   "s": "c13",
+   "t": "*PERSONNE*",
+   "f": 1445
+  },
+  {
+   "s": "c13",
+   "t": "*NE*",
+   "f": 1458
+  },
+  {
+   "s": "c13",
+   "t": "*LES*",
+   "f": 1461
+  },
+  {
+   "s": "c13",
+   "t": "*FILME.*",
+   "f": 1465
+  },
+  {
+   "s": "c14",
+   "t": "ALORS",
+   "f": 1485
+  },
+  {
+   "s": "c14",
+   "t": "AVANT",
+   "f": 1493
+  },
+  {
+   "s": "c14",
+   "t": "DE",
+   "f": 1505
+  },
+  {
+   "s": "c14",
+   "t": "COPIER",
+   "f": 1511
+  },
+  {
+   "s": "c14",
+   "t": "UNE",
+   "f": 1523
+  },
+  {
+   "s": "c14",
+   "t": "*RÉUSSITE,*",
+   "f": 1528
+  },
+  {
+   "s": "c14",
+   "t": "POSE",
+   "f": 1550
+  },
+  {
+   "s": "c14",
+   "t": "LA",
+   "f": 1555
+  },
+  {
+   "s": "c14",
+   "t": "*QUESTION*",
+   "f": 1561
+  },
+  {
+   "s": "c14",
+   "t": "*DE*",
+   "f": 1571
+  },
+  {
+   "s": "c14",
+   "t": "*WALD* :",
+   "f": 1576
+  },
+  {
+   "s": "c14",
+   "t": "OÙ",
+   "f": 1583
+  },
+  {
+   "s": "c14",
+   "t": "SONT",
+   "f": 1593
+  },
+  {
+   "s": "c14",
+   "t": "CEUX",
+   "f": 1597
+  },
+  {
+   "s": "c14",
+   "t": "QUI",
+   "f": 1604
+  },
+  {
+   "s": "c14",
+   "t": "*NE*",
+   "f": 1608
+  },
+  {
+   "s": "c14",
+   "t": "*SONT*",
+   "f": 1611
+  },
+  {
+   "s": "c14",
+   "t": "*PAS*",
+   "f": 1616
+  },
+  {
+   "s": "c14",
+   "t": "*REVENUS* ?",
+   "f": 1621
+  },
+  {
+   "s": "c15",
+   "t": "ET",
+   "f": 1645
+  },
+  {
+   "s": "c15",
+   "t": "TOI ?",
+   "f": 1647
+  },
+  {
+   "s": "c15",
+   "t": "TU",
+   "f": 1659
+  },
+  {
+   "s": "c15",
+   "t": "COPIES",
+   "f": 1664
+  },
+  {
+   "s": "c15",
+   "t": "LES",
+   "f": 1674
+  },
+  {
+   "s": "c15",
+   "t": "GAGNANTS,",
+   "f": 1678
+  },
+  {
+   "s": "c15",
+   "t": "OU",
+   "f": 1695
+  },
+  {
+   "s": "c15",
+   "t": "TU",
+   "f": 1700
+  },
+  {
+   "s": "c15",
+   "t": "CHERCHES",
+   "f": 1705
+  },
+  {
+   "s": "c15",
+   "t": "*CEUX*",
+   "f": 1716
+  },
+  {
+   "s": "c15",
+   "t": "*QUI*",
+   "f": 1722
+  },
+  {
+   "s": "c15",
+   "t": "*ONT*",
+   "f": 1727
+  },
+  {
+   "s": "c15",
+   "t": "*DISPARU* ?",
+   "f": 1731
+  }
+ ]
+}

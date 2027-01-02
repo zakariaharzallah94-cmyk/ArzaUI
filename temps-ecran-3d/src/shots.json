@@ -1,0 +1,71 @@
+{
+ "fps": 30,
+ "tail": 15,
+ "shots": [
+  {
+   "id": "E1",
+   "dur": 42,
+   "label": "Rue : un passant, le compteur au-dessus de sa tête"
+  },
+  {
+   "id": "E2",
+   "dur": 39,
+   "label": "Contre-plongée sur le compteur qui tourne"
+  },
+  {
+   "id": "E3",
+   "dur": 45,
+   "label": "Rue large : des compteurs partout"
+  },
+  {
+   "id": "E4",
+   "dur": 51,
+   "label": "Café : « Moi ? Je lis beaucoup. » 11 h 20"
+  },
+  {
+   "id": "E5",
+   "dur": 39,
+   "label": "Entretien : le patron lève les yeux : 14 h 05"
+  },
+  {
+   "id": "E6",
+   "dur": 45,
+   "label": "Dîner : tous sur leur téléphone, mamie à 0 h"
+  },
+  {
+   "id": "E7",
+   "dur": 72,
+   "label": "Kévin se moque du compteur de son pote"
+  },
+  {
+   "id": "E8",
+   "dur": 45,
+   "label": "« Neuf heures ? Mais t'es malade ! »"
+  },
+  {
+   "id": "E9",
+   "dur": 66,
+   "label": "Le soir, au lit : Léa regarde au-dessus de sa tête"
+  },
+  {
+   "id": "E10",
+   "dur": 21,
+   "label": "« Quoi ? »"
+  },
+  {
+   "id": "E11",
+   "dur": 24,
+   "label": "« Rien. »"
+  },
+  {
+   "id": "E12",
+   "dur": 69,
+   "label": "La caméra monte : son compteur, 17 h 32"
+  },
+  {
+   "id": "E13",
+   "dur": 78,
+   "label": "Et toi… le tien ? Compteur du spectateur"
+  }
+ ]
+}

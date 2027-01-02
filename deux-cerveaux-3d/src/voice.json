@@ -1,0 +1,607 @@
+{
+ "sentences": {
+  "hook1": {
+   "from": 4,
+   "to": 62,
+   "text": "La métacognition, ce n'est pas un mot compliqué."
+  },
+  "hook2": {
+   "from": 71,
+   "to": 128,
+   "text": "C'est juste la différence entre ces deux cerveaux."
+  },
+  "hook3": {
+   "from": 135,
+   "to": 175,
+   "text": "Trois situations. Regarde bien."
+  },
+  "s1a": {
+   "from": 192,
+   "to": 261,
+   "text": "Situation une. Une info choquante tombe sur ton écran."
+  },
+  "s1b": {
+   "from": 270,
+   "to": 292,
+   "text": "Le premier réagit."
+  },
+  "s1c": {
+   "from": 301,
+   "to": 387,
+   "text": "Il s'énerve, il s'emballe, et il partage direct, sans réfléchir."
+  },
+  "s1d": {
+   "from": 396,
+   "to": 430,
+   "text": "Le second, lui, s'arrête."
+  },
+  "s1e": {
+   "from": 438,
+   "to": 477,
+   "text": "Il se demande : est-ce que c'est vrai ?"
+  },
+  "s1f": {
+   "from": 488,
+   "to": 567,
+   "text": "Il cherche la source. Verdict : info non vérifiée."
+  },
+  "s1g": {
+   "from": 574,
+   "to": 608,
+   "text": "Sa colère retombe aussitôt."
+  },
+  "s2a": {
+   "from": 626,
+   "to": 670,
+   "text": "Situation deux. Les révisions."
+  },
+  "s2b": {
+   "from": 680,
+   "to": 711,
+   "text": "Le premier relit bêtement."
+  },
+  "s2c": {
+   "from": 719,
+   "to": 800,
+   "text": "Il surligne tout le livre, et sa mémoire reste bloquée à dix pour cent."
+  },
+  "s2d": {
+   "from": 800,
+   "to": 840,
+   "text": "Le second ferme le livre."
+  },
+  "s2e": {
+   "from": 847,
+   "to": 898,
+   "text": "Il se teste, pour voir ce qu'il a vraiment retenu."
+  },
+  "s2f": {
+   "from": 905,
+   "to": 1003,
+   "text": "C'est dur, ça fait transpirer. Mais sa mémoire grimpe à quatre-vingts pour cent."
+  },
+  "s3a": {
+   "from": 1014,
+   "to": 1073,
+   "text": "Situation trois. Quelqu'un t'accuse."
+  },
+  "s3b": {
+   "from": 1079,
+   "to": 1113,
+   "text": "Le premier défend son ego."
+  },
+  "s3c": {
+   "from": 1120,
+   "to": 1183,
+   "text": "Il crie plus fort, croise les bras, et se ferme."
+  },
+  "s3d": {
+   "from": 1190,
+   "to": 1230,
+   "text": "Le second prend une grande inspiration."
+  },
+  "s3e": {
+   "from": 1241,
+   "to": 1279,
+   "text": "Il doute de sa propre réalité."
+  },
+  "s3f": {
+   "from": 1291,
+   "to": 1324,
+   "text": "Et si c'était moi qui avais tort ?"
+  },
+  "o1": {
+   "from": 1342,
+   "to": 1368,
+   "text": "C'est ça, l'éveil."
+  },
+  "o2": {
+   "from": 1377,
+   "to": 1405,
+   "text": "Alors, t'es lequel ?"
+  },
+  "o3": {
+   "from": 1405,
+   "to": 1442,
+   "text": "Abonne-toi pour enlever ta bâche."
+  }
+ },
+ "chunks": [
+  {
+   "from": 3,
+   "to": 35,
+   "text": "La métacognition,",
+   "sentence": "hook1"
+  },
+  {
+   "from": 34,
+   "to": 49,
+   "text": "ce n'est pas un",
+   "sentence": "hook1"
+  },
+  {
+   "from": 48,
+   "to": 71,
+   "text": "mot compliqué.",
+   "sentence": "hook1"
+  },
+  {
+   "from": 70,
+   "to": 84,
+   "text": "C'est juste la",
+   "sentence": "hook2"
+  },
+  {
+   "from": 83,
+   "to": 104,
+   "text": "différence entre",
+   "sentence": "hook2"
+  },
+  {
+   "from": 103,
+   "to": 135,
+   "text": "ces deux cerveaux.",
+   "sentence": "hook2"
+  },
+  {
+   "from": 134,
+   "to": 162,
+   "text": "Trois situations.",
+   "sentence": "hook3"
+  },
+  {
+   "from": 161,
+   "to": 192,
+   "text": "Regarde bien.",
+   "sentence": "hook3"
+  },
+  {
+   "from": 191,
+   "to": 218,
+   "text": "Situation une.",
+   "sentence": "s1a"
+  },
+  {
+   "from": 217,
+   "to": 237,
+   "text": "Une info choquante",
+   "sentence": "s1a"
+  },
+  {
+   "from": 236,
+   "to": 252,
+   "text": "tombe sur ton",
+   "sentence": "s1a"
+  },
+  {
+   "from": 251,
+   "to": 270,
+   "text": "écran.",
+   "sentence": "s1a"
+  },
+  {
+   "from": 269,
+   "to": 301,
+   "text": "Le premier réagit.",
+   "sentence": "s1b"
+  },
+  {
+   "from": 300,
+   "to": 323,
+   "text": "Il s'énerve,",
+   "sentence": "s1c"
+  },
+  {
+   "from": 322,
+   "to": 339,
+   "text": "il s'emballe,",
+   "sentence": "s1c"
+  },
+  {
+   "from": 338,
+   "to": 356,
+   "text": "et il partage",
+   "sentence": "s1c"
+  },
+  {
+   "from": 355,
+   "to": 374,
+   "text": "direct, sans",
+   "sentence": "s1c"
+  },
+  {
+   "from": 373,
+   "to": 396,
+   "text": "réfléchir.",
+   "sentence": "s1c"
+  },
+  {
+   "from": 395,
+   "to": 409,
+   "text": "Le second,",
+   "sentence": "s1d"
+  },
+  {
+   "from": 408,
+   "to": 438,
+   "text": "lui, s'arrête.",
+   "sentence": "s1d"
+  },
+  {
+   "from": 437,
+   "to": 461,
+   "text": "Il se demande :",
+   "sentence": "s1e"
+  },
+  {
+   "from": 460,
+   "to": 472,
+   "text": "est-ce que c'est",
+   "sentence": "s1e"
+  },
+  {
+   "from": 471,
+   "to": 488,
+   "text": "vrai ?",
+   "sentence": "s1e"
+  },
+  {
+   "from": 487,
+   "to": 502,
+   "text": "Il cherche la",
+   "sentence": "s1f"
+  },
+  {
+   "from": 501,
+   "to": 520,
+   "text": "source.",
+   "sentence": "s1f"
+  },
+  {
+   "from": 519,
+   "to": 541,
+   "text": "Verdict :",
+   "sentence": "s1f"
+  },
+  {
+   "from": 540,
+   "to": 574,
+   "text": "info non vérifiée.",
+   "sentence": "s1f"
+  },
+  {
+   "from": 573,
+   "to": 595,
+   "text": "Sa colère retombe",
+   "sentence": "s1g"
+  },
+  {
+   "from": 594,
+   "to": 626,
+   "text": "aussitôt.",
+   "sentence": "s1g"
+  },
+  {
+   "from": 625,
+   "to": 657,
+   "text": "Situation deux.",
+   "sentence": "s2a"
+  },
+  {
+   "from": 656,
+   "to": 680,
+   "text": "Les révisions.",
+   "sentence": "s2a"
+  },
+  {
+   "from": 679,
+   "to": 698,
+   "text": "Le premier relit",
+   "sentence": "s2b"
+  },
+  {
+   "from": 697,
+   "to": 719,
+   "text": "bêtement.",
+   "sentence": "s2b"
+  },
+  {
+   "from": 718,
+   "to": 738,
+   "text": "Il surligne tout",
+   "sentence": "s2c"
+  },
+  {
+   "from": 737,
+   "to": 747,
+   "text": "le livre,",
+   "sentence": "s2c"
+  },
+  {
+   "from": 746,
+   "to": 766,
+   "text": "et sa mémoire",
+   "sentence": "s2c"
+  },
+  {
+   "from": 765,
+   "to": 786,
+   "text": "reste bloquée à",
+   "sentence": "s2c"
+  },
+  {
+   "from": 785,
+   "to": 800,
+   "text": "dix pour cent.",
+   "sentence": "s2c"
+  },
+  {
+   "from": 799,
+   "to": 833,
+   "text": "Le second ferme le",
+   "sentence": "s2d"
+  },
+  {
+   "from": 832,
+   "to": 847,
+   "text": "livre.",
+   "sentence": "s2d"
+  },
+  {
+   "from": 846,
+   "to": 861,
+   "text": "Il se teste,",
+   "sentence": "s2e"
+  },
+  {
+   "from": 860,
+   "to": 879,
+   "text": "pour voir ce qu'il",
+   "sentence": "s2e"
+  },
+  {
+   "from": 878,
+   "to": 905,
+   "text": "a vraiment retenu.",
+   "sentence": "s2e"
+  },
+  {
+   "from": 904,
+   "to": 923,
+   "text": "C'est dur,",
+   "sentence": "s2f"
+  },
+  {
+   "from": 922,
+   "to": 930,
+   "text": "ça fait",
+   "sentence": "s2f"
+  },
+  {
+   "from": 929,
+   "to": 951,
+   "text": "transpirer.",
+   "sentence": "s2f"
+  },
+  {
+   "from": 950,
+   "to": 966,
+   "text": "Mais sa mémoire",
+   "sentence": "s2f"
+  },
+  {
+   "from": 965,
+   "to": 978,
+   "text": "grimpe à",
+   "sentence": "s2f"
+  },
+  {
+   "from": 977,
+   "to": 998,
+   "text": "quatre-vingts pour",
+   "sentence": "s2f"
+  },
+  {
+   "from": 997,
+   "to": 1014,
+   "text": "cent.",
+   "sentence": "s2f"
+  },
+  {
+   "from": 1013,
+   "to": 1040,
+   "text": "Situation trois.",
+   "sentence": "s3a"
+  },
+  {
+   "from": 1039,
+   "to": 1057,
+   "text": "Quelqu'un",
+   "sentence": "s3a"
+  },
+  {
+   "from": 1056,
+   "to": 1079,
+   "text": "t'accuse.",
+   "sentence": "s3a"
+  },
+  {
+   "from": 1078,
+   "to": 1102,
+   "text": "Le premier défend",
+   "sentence": "s3b"
+  },
+  {
+   "from": 1101,
+   "to": 1120,
+   "text": "son ego.",
+   "sentence": "s3b"
+  },
+  {
+   "from": 1119,
+   "to": 1146,
+   "text": "Il crie plus fort,",
+   "sentence": "s3c"
+  },
+  {
+   "from": 1145,
+   "to": 1161,
+   "text": "croise les bras,",
+   "sentence": "s3c"
+  },
+  {
+   "from": 1160,
+   "to": 1190,
+   "text": "et se ferme.",
+   "sentence": "s3c"
+  },
+  {
+   "from": 1189,
+   "to": 1207,
+   "text": "Le second prend",
+   "sentence": "s3d"
+  },
+  {
+   "from": 1206,
+   "to": 1217,
+   "text": "une grande",
+   "sentence": "s3d"
+  },
+  {
+   "from": 1216,
+   "to": 1241,
+   "text": "inspiration.",
+   "sentence": "s3d"
+  },
+  {
+   "from": 1240,
+   "to": 1260,
+   "text": "Il doute de sa",
+   "sentence": "s3e"
+  },
+  {
+   "from": 1259,
+   "to": 1291,
+   "text": "propre réalité.",
+   "sentence": "s3e"
+  },
+  {
+   "from": 1290,
+   "to": 1309,
+   "text": "Et si c'était moi",
+   "sentence": "s3f"
+  },
+  {
+   "from": 1308,
+   "to": 1342,
+   "text": "qui avais tort ?",
+   "sentence": "s3f"
+  },
+  {
+   "from": 1341,
+   "to": 1359,
+   "text": "C'est ça,",
+   "sentence": "o1"
+  },
+  {
+   "from": 1358,
+   "to": 1377,
+   "text": "l'éveil.",
+   "sentence": "o1"
+  },
+  {
+   "from": 1376,
+   "to": 1395,
+   "text": "Alors, t'es",
+   "sentence": "o2"
+  },
+  {
+   "from": 1394,
+   "to": 1405,
+   "text": "lequel ?",
+   "sentence": "o2"
+  },
+  {
+   "from": 1404,
+   "to": 1426,
+   "text": "Abonne-toi pour",
+   "sentence": "o3"
+  },
+  {
+   "from": 1425,
+   "to": 1450,
+   "text": "enlever ta bâche.",
+   "sentence": "o3"
+  }
+ ],
+ "parts": [
+  {
+   "file": "voix/part0.mp3",
+   "from": 4,
+   "frames": 177
+  },
+  {
+   "file": "voix/part1.mp3",
+   "from": 190,
+   "frames": 425
+  },
+  {
+   "file": "voix/part2.mp3",
+   "from": 624,
+   "frames": 379
+  },
+  {
+   "file": "voix/part3.mp3",
+   "from": 1012,
+   "frames": 319
+  },
+  {
+   "file": "voix/part4.mp3",
+   "from": 1340,
+   "frames": 108
+  }
+ ],
+ "sections": [
+  {
+   "from": 0,
+   "to": 181
+  },
+  {
+   "from": 181,
+   "to": 615
+  },
+  {
+   "from": 615,
+   "to": 1003
+  },
+  {
+   "from": 1003,
+   "to": 1331
+  },
+  {
+   "from": 1331,
+   "to": 1503
+  }
+ ],
+ "duration": 1503
+}

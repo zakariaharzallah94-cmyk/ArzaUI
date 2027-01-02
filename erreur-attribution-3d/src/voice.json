@@ -1,0 +1,371 @@
+{
+ "sentences": {
+  "c1": {
+   "from": 3,
+   "to": 51
+  },
+  "c2": {
+   "from": 56,
+   "to": 83
+  },
+  "c3": {
+   "from": 88,
+   "to": 155
+  },
+  "c4": {
+   "from": 160,
+   "to": 217
+  },
+  "c5": {
+   "from": 222,
+   "to": 330
+  },
+  "c6": {
+   "from": 335,
+   "to": 386
+  },
+  "c7": {
+   "from": 391,
+   "to": 496
+  },
+  "c8": {
+   "from": 501,
+   "to": 552
+  }
+ },
+ "chunks": [
+  {
+   "from": 2,
+   "to": 25,
+   "text": "TON CERVEAU EST",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 25,
+   "to": 56,
+   "text": "UN *HYPOCRITE.*",
+   "kind": "word",
+   "sentence": "c1"
+  },
+  {
+   "from": 56,
+   "to": 65,
+   "text": "ET IL TE",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 65,
+   "to": 88,
+   "text": "LE *CACHE* BIEN.",
+   "kind": "word",
+   "sentence": "c2"
+  },
+  {
+   "from": 88,
+   "to": 103,
+   "text": "TOI,",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 103,
+   "to": 115,
+   "text": "COINCÉ DANS LES",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 115,
+   "to": 138,
+   "text": "*BOUCHONS* ?",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 138,
+   "to": 143,
+   "text": "C'EST PAS TA",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 143,
+   "to": 160,
+   "text": "*FAUTE.*",
+   "kind": "word",
+   "sentence": "c3"
+  },
+  {
+   "from": 160,
+   "to": 173,
+   "text": "TON POTE EN",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 173,
+   "to": 193,
+   "text": "*RETARD* ?",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 193,
+   "to": 199,
+   "text": "IL EST *MAL*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 199,
+   "to": 222,
+   "text": "*ORGANISÉ.*",
+   "kind": "word",
+   "sentence": "c4"
+  },
+  {
+   "from": 222,
+   "to": 241,
+   "text": "POUR TOI,",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 241,
+   "to": 251,
+   "text": "CE SONT LES",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 251,
+   "to": 278,
+   "text": "*CIRCONSTANCES.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 278,
+   "to": 302,
+   "text": "POUR LES AUTRES,",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 302,
+   "to": 308,
+   "text": "C'EST LEUR",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 308,
+   "to": 335,
+   "text": "*PERSONNALITÉ.*",
+   "kind": "word",
+   "sentence": "c5"
+  },
+  {
+   "from": 335,
+   "to": 351,
+   "text": "C'EST *L'ERREUR*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 351,
+   "to": 370,
+   "text": "*FONDAMENTALE*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 370,
+   "to": 391,
+   "text": "*D'ATTRIBUTION.*",
+   "kind": "word",
+   "sentence": "c6"
+  },
+  {
+   "from": 391,
+   "to": 416,
+   "text": "ET TOI ?",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 416,
+   "to": 432,
+   "text": "TAPE *1* SI",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 432,
+   "to": 470,
+   "text": "TU ES HYPOCRITE,",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 470,
+   "to": 476,
+   "text": "*2* SI TU",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 476,
+   "to": 501,
+   "text": "ES PARFAIT.",
+   "kind": "word",
+   "sentence": "c7"
+  },
+  {
+   "from": 501,
+   "to": 518,
+   "text": "ET *ABONNE-TOI*",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 518,
+   "to": 537,
+   "text": "POUR *PIRATER* TON",
+   "kind": "word",
+   "sentence": "c8"
+  },
+  {
+   "from": 537,
+   "to": 557,
+   "text": "CERVEAU.",
+   "kind": "word",
+   "sentence": "c8"
+  }
+ ],
+ "duration": 600,
+ "punches": [
+  27,
+  67,
+  117,
+  145,
+  175,
+  195,
+  201,
+  253,
+  310,
+  337,
+  353,
+  372,
+  418,
+  472,
+  503,
+  520
+ ],
+ "cuts": [
+  0,
+  25,
+  56,
+  88,
+  115,
+  138,
+  160,
+  193,
+  222,
+  251,
+  278,
+  302,
+  335,
+  370,
+  416,
+  470,
+  501,
+  537,
+  541,
+  581
+ ],
+ "anchors": [
+  [
+   0,
+   6
+  ],
+  [
+   51,
+   60
+  ],
+  [
+   56,
+   64
+  ],
+  [
+   83,
+   112
+  ],
+  [
+   88,
+   122
+  ],
+  [
+   143,
+   170
+  ],
+  [
+   155,
+   200
+  ],
+  [
+   160,
+   206
+  ],
+  [
+   160,
+   214
+  ],
+  [
+   193,
+   250
+  ],
+  [
+   217,
+   296
+  ],
+  [
+   222,
+   302
+  ],
+  [
+   251,
+   330
+  ],
+  [
+   308,
+   372
+  ],
+  [
+   330,
+   396
+  ],
+  [
+   335,
+   402
+  ],
+  [
+   386,
+   446
+  ],
+  [
+   391,
+   452
+  ],
+  [
+   501,
+   520
+  ],
+  [
+   600,
+   600
+  ]
+ ]
+}

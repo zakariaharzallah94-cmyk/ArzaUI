@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altana, hôtel dans les Dolomites</title>
+<meta name="claude:search" content="Site vitrine d'un hôtel de montagne en Italie. On fait glisser l'heure et la lumière change sur les Dolomites : aube, plein jour, soir rose, nuit étoilée avec l'hôtel allumé. Journée type, chambres, calendrier et prix du séjour. Site de démonstration, hôtel inventé.">
+<meta name="description" content="Altana, hôtel de 22 chambres à 1 950 m face aux Dolomites : bassin chaud, sauna, table du soir. Choisissez vos dates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nuit:#0c2233;--neige:#f3f7f9;--pin:#14342f;--rose:#f3a48d;--f:246 221 214;--e:20 52 47}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:var(--nuit);color:var(--neige);font:18px/1.5 Karla,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+h1,h2,h3,.logo,.horloge,.chiffres,.prix{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,88px)}
+a{color:inherit}img,canvas{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--neige);color:var(--pin);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s}
+.bt:hover{background:var(--rose)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;height:74px;padding:0 max(20px,3.4vw);color:#fff;transition:color .4s}
+header.jour{color:var(--pin)}header{transition:color .3s}
+.logo{font-size:29px;text-decoration:none;display:flex;align-items:center;min-height:44px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-weight:600;border-radius:22px;transition:background .3s}
+nav a:hover{background:rgb(255 255 255/.2)}
+
+#lumiere{position:relative;height:230vh}
+.fixe{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;--w:max(100vw,123vh);background:#0c2233}
+.ciel,.fixe canvas{position:absolute;inset:0;width:100%;height:100%}
+.c0{background:linear-gradient(#7d9cc8,#dcb9cc 45%,#fbdccb 78%)}
+.c1{background:linear-gradient(#2a78bf,#7fbce8 55%,#cfe8f6 85%)}
+.c2{background:linear-gradient(#56659b,#9f8bb6 38%,#f0ab98 76%)}
+.c3{background:linear-gradient(#040c1a,#0b2239 50%,#1b4159 85%)}
+#astre{position:absolute;left:0;top:0;width:8vmax;height:8vmax;margin:-4vmax;border-radius:50%;will-change:transform}
+#astre:before{content:"";position:absolute;inset:-260%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 244 220/.75),rgb(255 226 190/.28) 32%,transparent 70%);opacity:var(--g,1)}
+#astre:after{content:"";position:absolute;inset:18%;border-radius:50%;background:#fffaf0}
+.horloge{position:absolute;left:0;right:0;top:11vh;display:flex;justify-content:center;font-size:min(27.5vw,50vh);line-height:.8;color:#fff;will-change:transform;pointer-events:none;user-select:none}
+.horloge span{width:.71em;display:flex;justify-content:center}.horloge span:nth-child(3){width:.24em}
+.mt{position:absolute;left:50%;top:calc(31vh - var(--w)*.09);width:var(--w);max-width:none;height:auto;aspect-ratio:2200/1467;transform:translateX(-50%);will-change:opacity}
+.voile{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgb(5 16 26/.5) 55%,rgb(5 16 26/.86))}
+.bas{position:absolute;left:max(20px,3.4vw);right:max(20px,3.4vw);bottom:max(18px,2.6vh);display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end}
+.bas h1{font-size:clamp(36px,4vw,64px);max-width:11.5em}
+.moment{max-width:17em;text-align:right;font-size:20px;min-height:3em;display:flex;align-items:flex-end;justify-content:flex-end}
+.moment p{transition:opacity .35s}
+.cadran{grid-column:1/-1;position:relative;height:62px}
+.cadran svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cadran input{position:absolute;inset:0;width:100%;height:62px;margin:0;opacity:0;cursor:grab}.cadran input:active{cursor:grabbing}
+.cadran .bouton{position:absolute;left:0;top:9px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--neige);color:var(--pin);display:grid;place-items:center;pointer-events:none;box-shadow:0 0 0 7px rgb(255 255 255/.2),0 8px 30px rgb(0 0 0/.35);will-change:transform}
+.cadran input:focus-visible~.bouton{outline:2px solid #fff;outline-offset:10px}
+
+#journee{background:rgb(var(--f));color:rgb(var(--e));display:grid;grid-template-columns:1fr 1fr;position:relative}
+.colle{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 3vw 40px max(20px,3.4vw)}
+.chiffres{font-size:13.6vw;line-height:.9;display:flex;margin-left:-.02em}
+.chiffres span{width:.72em;display:flex;justify-content:center}.chiffres span:nth-child(3){width:.25em}
+.textes{position:relative;height:210px;margin-top:3vh}
+.textes div{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.textes .la{opacity:1;transform:none}
+.textes h2{font-size:clamp(38px,4.2vw,66px)}.textes p{margin-top:12px;font-size:20px;max-width:21em}
+.scenes{display:grid;gap:12vh;padding:12vh max(20px,3.4vw) 12vh 0}
+.scenes figure{margin:0;height:76vh;border-radius:14px;overflow:clip;position:relative}
+.scenes img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.scenes canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+#chambres{background:rgb(16 38 54);padding:clamp(80px,10vw,150px) 0 clamp(70px,8vw,120px)}
+#chambres h2{padding:0 max(20px,3.4vw);max-width:11.500em}
+.bande{display:flex;gap:26px;margin-top:clamp(34px,4vw,60px);padding:0 max(20px,3.4vw) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(20px,3.4vw);scrollbar-color:var(--rose) transparent}
+.bande li{flex:0 0 min(1000px,76vw);scroll-snap-align:start}
+.bande .ph{border-radius:14px;overflow:clip;aspect-ratio:16/9.6}.bande img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.bande li:hover img{transform:scale(1.04)}
+.bande .l{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;margin-top:20px}
+.bande h3{font-size:clamp(34px,3.2vw,50px)}.bande p{color:#c3d3dd;grid-column:1}
+.bande .bt{grid-row:1/3;grid-column:2}
+
+#sejour{background:rgb(16 38 54);padding:clamp(50px,5vw,80px) max(20px,3.4vw) clamp(80px,9vw,130px)}
+.carte{background:var(--neige);color:var(--pin);border-radius:20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.cal{padding:clamp(20px,3.4vw,54px)}
+.cal .mois{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cal h3{font-size:36px}
+.fl{width:48px;height:48px;border:0;border-radius:50%;background:#dfe9ec;display:grid;place-items:center;cursor:pointer}.fl:hover{background:var(--rose)}.fl:disabled{opacity:.35;cursor:default;background:#dfe9ec}
+.grille{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center}
+.grille span{font-size:15px;font-weight:600;color:#4d6963;padding-bottom:8px}
+.grille button{height:52px;border:0;background:none;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;position:relative;z-index:0}
+.grille button:before{content:"";position:absolute;inset:3px 0;z-index:-1}
+.grille button:after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;max-width:100%;margin:-23px 0 0 -23px;border-radius:50%;z-index:-1;transition:background .2s}
+.grille button:hover:after{background:#dfe9ec}.grille .entre:before{background:#fbdcd2}
+.grille .a:before{background:linear-gradient(90deg,transparent 50%,#fbdcd2 50%)}.grille .b:before{background:linear-gradient(90deg,#fbdcd2 50%,transparent 50%)}.grille .seul:before{background:none}
+.grille .a:after,.grille .b:after{background:var(--pin)!important}.grille .a,.grille .b{color:#fff}
+.grille button:disabled{color:#a5b8b5;cursor:default}.grille button:disabled:after{background:none}
+.resa{padding:clamp(24px,3.4vw,54px);background:#e4edef;border-radius:0 20px 20px 0;display:flex;flex-direction:column;gap:22px}
+legend{font-weight:700;margin-bottom:8px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}.choix label{position:relative}.choix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.choix span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#fff;font-weight:600}.choix :checked+span{background:var(--pin);color:#fff}.choix :focus-visible+span{outline:2px solid var(--pin);outline-offset:3px}
+.pas{display:flex;align-items:center;gap:16px;font-weight:600}.pas .fl{background:#fff}.pas output{min-width:7.500em;text-align:center}
+.prix{font-size:clamp(66px,7vw,112px);margin-top:auto;font-variant-numeric:tabular-nums}
+.resa .bt{background:var(--pin);color:#fff}.resa .bt:hover{background:var(--rose);color:var(--pin)}
+.note{font-size:15px;color:#4d6963}.recu h3{font-size:46px;margin-bottom:12px}[hidden]{display:none!important}
+.acces{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px}.acces h3{font-size:30px;margin-bottom:8px}.acces p{color:#c3d3dd;max-width:24em}
+footer{background:rgb(16 38 54);padding:0 max(20px,3.4vw) 40px;color:#a9bfcb;font-size:15px}footer p{border-top:1px solid rgb(255 255 255/.16);padding-top:22px;max-width:64em}
+
+@media(max-width:900px){
+ nav a:not(:last-child){display:none}
+ #journee{grid-template-columns:1fr}
+ .colle{height:auto;top:0;z-index:2;padding:78px 20px 14px;background:linear-gradient(rgb(var(--f)) 88%,transparent)}
+ .chiffres{font-size:27.5vw}.textes{height:112px;margin-top:8px}.textes h2{font-size:32px}.textes p{font-size:18px;margin-top:4px}
+ .scenes{padding:10px 20px 80px;gap:20px}.scenes figure{height:62svh}
+ .bande li{flex-basis:84vw}.bande .ph{aspect-ratio:4/4.6}.bande .l{grid-template-columns:1fr}.bande .bt{grid-row:auto;grid-column:1;margin-top:12px;justify-self:start}
+ .carte{grid-template-columns:1fr}.resa{border-radius:0 0 20px 20px}.acces{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .bas{grid-template-columns:1fr;gap:12px}.moment{text-align:left;justify-content:flex-start;min-height:0;font-size:18px;grid-row:2}
+ .fixe{--w:max(100vw,134vh)}.mt{top:calc(22vh - var(--w)*.09)}.cal h3{font-size:29px;white-space:nowrap}
+ .horloge{font-size:30vw;top:92px}.bas h1{font-size:38px}
+ .cadran .t2{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="tete"><a class="logo" href="#lumiere">Altana</a><nav aria-label="Menu"><a href="#journee">La journée</a><a href="#chambres">Chambres</a><a href="#sejour">Réserver</a></nav></header>
+<main>
+<section id="lumiere"><div class="fixe">
+ <div class="ciel c0"></div><div class="ciel c1"></div><div class="ciel c2"></div><div class="ciel c3"></div>
+ <canvas id="etoiles" aria-hidden="true"></canvas>
+ <div class="horloge" id="horloge" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div id="astre"></div>
+ <img class="mt" src="img/aube.webp" alt=""><img class="mt" src="img/jour.webp" alt=""><img class="mt" src="img/rose.webp" alt="Les parois des Dolomites au-dessus d’une forêt enneigée"><img class="mt" src="img/nuit.webp" alt="">
+ <div class="voile" id="voile"></div>
+ <div class="bas"><div><h1>Un hôtel à 1 950 m, face aux Dolomites</h1></div><div class="moment" aria-live="polite"><p id="moment"></p></div>
+  <div class="cadran"><svg id="traits" aria-hidden="true"></svg><input type="range" id="h" min="6.5" max="23" step="0.05" value="16.87" aria-label="Heure de la journée"><div class="bouton" id="bouton"><svg width="22" height="14" viewBox="0 0 22 14" style="position:static;width:22px;height:14px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 1 7l5 5M16 2l5 5-5 5"/></svg></div></div></div>
+</div></section>
+
+<section id="journee"><div class="colle"><div class="chiffres" id="chiffres" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+ <div class="textes" id="textes"><div><h2>Le balcon</h2><p>Café, pain noir, beurre du val. Il fait froid, il y a des plaids.</p></div><div><h2>Le bassin</h2><p>L’eau est à 34 degrés, l’air à moins 6.</p></div><div><h2>Le sauna</h2><p>Du mélèze brûlant, et la vallée entre les lattes.</p></div><div><h2>La table</h2><p>Osso buco, polenta au feu de bois. Le dîner est compris.</p></div></div></div>
+ <div class="scenes" id="scenes"><figure><img src="img/balcon.webp" alt="Balcon en bois ouvert sur la vallée" loading="lazy" width="1600" height="1067"></figure><figure><img src="img/piscine.webp" alt="Bassin extérieur fumant sous le soleil" loading="lazy" width="1600" height="1067"><canvas id="vapeur"></canvas></figure><figure><img src="img/sauna.webp" alt="Sauna en bois avec vue sur les prés" loading="lazy" width="1600" height="1067"></figure><figure><img src="img/table.webp" alt="Osso buco servi sur de la polenta" loading="lazy" width="1300" height="1625"></figure></div>
+</section>
+
+<section id="chambres"><h2>22 chambres, toutes face à la roche</h2><ul class="bande" id="bande" tabindex="0" aria-label="Les chambres"></ul></section>
+
+<section id="sejour"><h2 style="margin-bottom:clamp(30px,4vw,56px)">Quand venez-vous ?</h2>
+ <div class="carte"><div class="cal"><div class="mois"><button class="fl" id="moins" type="button" aria-label="Mois précédent"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg></button><h3 id="mois" aria-live="polite"></h3><button class="fl" id="plus" type="button" aria-label="Mois suivant"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8-8 8"/></svg></button></div><div class="grille" id="grille"></div></div>
+ <form class="resa" id="f"><fieldset><legend>Chambre</legend><div class="choix" id="choix"></div></fieldset>
+  <fieldset><legend>Voyageurs</legend><div class="pas"><button class="fl" type="button" id="qm" aria-label="Un de moins"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M2 8h12"/></svg></button><output id="qui"></output><button class="fl" type="button" id="qp" aria-label="Un de plus"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M2 8h12M8 2v12"/></svg></button></div></fieldset>
+  <div style="margin-top:auto" aria-live="polite"><p id="quand"></p><p class="prix" id="prix"></p><p class="note" id="detail"></p></div><button class="bt" id="va">Demander ces dates</button></form>
+ <div class="resa recu" id="recu" tabindex="-1" hidden><h3>C’est noté</h3><p id="r1"></p><p class="note">Site de démonstration : aucune demande n’est envoyée.</p><button class="bt" type="button" id="refaire">Changer les dates</button></div></div>
+ <div class="acces"><div><h3>En train</h3><p>Gare de Bolzano, puis notre navette. Elle est comprise, prévenez-nous la veille.</p></div><div><h3>En voiture</h3><p>La route est déneigée jusqu’à la porte. Garage chauffé, deux bornes de recharge.</p></div><div><h3>Une question</h3><p>On répond en français de 8 h à 21 h au <a href="tel:+33465712819" style="white-space:nowrap">04 65 71 28 19</a>.</p></div></div>
+</section>
+</main>
+<footer><p>Site de démonstration : cet hôtel, ses prix, ses services et son numéro sont inventés. Photos libres de droits (Unsplash).</p></footer>
+<script>
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,borne=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,lisse=x=>x*x*(3-2*x);
+const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},ecris=(e,t)=>{if(e.t===t)return;e.t=t;[...t].forEach((c,i)=>{if(e.children[i].textContent!==c)e.children[i].textContent=c})};
+/* la lumière : aube, jour, rose, nuit. Une couche se fond toujours sur la précédente, restée pleine. */
+const mt=[...document.querySelectorAll('.mt')],ci=[...document.querySelectorAll('.ciel')],MOM=[[7.2,'Une lampe s’allume en cuisine.'],[9,'Le café est servi sur le balcon.'],[15.6,'Les pistes partent de la porte.'],[17.7,'La roche devient rose. Dix minutes.'],[20,'Le bassin fume, la cheminée aussi.'],[99,'Plus un bruit. On compte les étoiles.']];
+function parts(h){const o=[0,0,0,0],f=(a,b)=>lisse(borne((h-a)/(b-a)));if(h<7.6){o[0]=1;o[3]=1-f(6.5,7.6)}else if(h<10){o[0]=1;o[1]=f(8.2,10)}else if(h<16.7){o[1]=1;o[2]=f(14.6,16.7)}else{o[2]=1;o[3]=f(17.2,19)}for(let i=0;i<3;i++)if(o[i+1]>=1)o[i]=0;if(o[3]>=1)o[0]=0;return o}
+const et=$('etoiles'),ex=et.getContext('2d');let W=0,H=0,E=[],h=16.87,hu=16.87,mot='';
+function ciel(){const r=Math.min(devicePixelRatio||1,2);W=et.clientWidth;H=et.clientHeight;et.width=W*r;et.height=H*r;ex.scale(r,r);let s=7;const a=()=>(s=(s*16807)%2147483647)/2147483647;E=Array.from({length:Math.round(W*H/3200)},()=>[a()*W,a()*H*.72,a()**3*1.35+.35,a()]);for(const[x,y,t,o]of E){ex.globalAlpha=.35+o*.65;ex.fillStyle=o>.8?'#ffe9d2':'#e6f2ff';ex.beginPath();ex.arc(x,y,t,0,7);ex.fill()}
+ const L=$('cadran')||document.querySelector('.cadran'),w=L.clientWidth;let g='';for(let t=7;t<=23;t++){const x=(t-6.5)/16.5*w,p=t%(w<560?4:2)===0;g+=`<line x1="${x}" x2="${x}" y1="${p?22:27}" y2="${p?40:35}" stroke="#fff" stroke-width="${p?2:1.5}" stroke-linecap="round" opacity="${p?.95:.55}"/>`+(p?`<text x="${x}" y="59" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">${t} h</text>`:'')}$('traits').innerHTML=g}
+function eclaire(t){const o=parts(t);for(let i=0;i<4;i++){for(const e of[mt[i],ci[i]]){e.style.opacity=o[i];e.style.visibility=o[i]?'visible':'hidden'}}et.style.opacity=o[3]**2;$('voile').style.opacity=1-o[3]*.55;
+ ecris($('horloge'),hm(t));const s=(t-7)/10,lune=t>17.9||t<6.9,a=$('astre');
+ if(!lune){a.style.transform=`translate(${mix(W*.03,W*.97,s)}px,${H*.66-Math.sin(Math.PI*borne(s))*H*.52}px)`;a.style.opacity=borne((17-t)*1.6);a.style.setProperty('--g',1)}
+ else{const q=t<7?1:borne((t-17.9)/5.1);a.style.transform=`translate(${mix(W*.70,W*.945,q)}px,${mix(H*.42,H*.17,lisse(q))}px) scale(.6)`;a.style.opacity=t<7?borne((6.9-t)*3):borne((t-18)*1.4);a.style.setProperty('--g',.45)}
+ const m=MOM.find(x=>t<x[0])[1];if(m!==mot){const p=$('moment');if(mot&&!calme){p.style.opacity=0;setTimeout(()=>{p.textContent=mot;p.style.opacity=1},240)}else p.textContent=m;mot=m}
+ $('bouton').style.transform=`translateX(${(t-6.5)/16.5*document.querySelector('.cadran').clientWidth}px)`;if(document.activeElement!==$('h')||!glisse)$('h').value=t;$('h').setAttribute('aria-valuetext',hm(t))}
+let glisse=false,p0=0,auto=null;
+const vise=()=>mix(hu,22.2,lisse(borne(p0/.78)));
+let enCours=false;function tourne(){const c=auto??vise(),d=c-h;h=calme||Math.abs(d)<.004?c:h+d*(auto===null?.14:1);eclaire(h);if(Math.abs(c-h)>.003)requestAnimationFrame(tourne);else enCours=false}
+const va=()=>{if(!enCours){enCours=true;requestAnimationFrame(tourne)}};
+$('h').oninput=e=>{auto=null;const v=+e.target.value;hu=v;p0>.02?(()=>{const k=lisse(borne(p0/.78));hu=k<.95?borne((v-22.2*k)/(1-k),6.5,23):v})():0;h=v;eclaire(v);garde()};
+$('h').onpointerdown=()=>{glisse=true;auto=null};addEventListener('pointerup',()=>glisse=false);
+
+/* la journée : l'heure et la couleur suivent les images */
+const T=[7.25,11,17.5,20],FD=[[246,221,214],[214,232,243],[243,178,158],[16,38,54]],EN=[[20,52,47],[20,52,47],[42,26,34],[243,247,249]],fg=[...document.querySelectorAll('#scenes figure')],jr=$('journee');
+let etape=-1;function suit(){const y=scrollY,b=$('lumiere').getBoundingClientRect();p0=borne(-b.top/(b.height-innerHeight));if(b.bottom>0)va();
+ const jb=jr.getBoundingClientRect(),mil=innerHeight*(innerWidth<900?.7:.5);let k=0;fg.forEach((f,i)=>{const r=f.getBoundingClientRect();if(i<3){const n=fg[i+1].getBoundingClientRect(),a=r.top+r.height*.62,z=n.top+n.height*.38;k+=borne((mil-a)/(z-a))}const im=f.firstElementChild;if(r.bottom>-80&&r.top<innerHeight+80&&!calme)im.style.transform=`translateY(${borne((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1)*-7.500}%)`});
+ const i=Math.min(2,Math.floor(k)),q=lisse(k-i),t=mix(T[i],T[i+1],q),c=j=>FD[i].map((v,n)=>Math.round(mix(v,FD[i+1][n],q)));jr.style.setProperty('--f',c().join(' '));const s=Math.round(k);jr.style.setProperty('--e',EN[s].join(' '));ecris($('chiffres'),hm(t));
+ if(s!==etape){etape=s;[...$('textes').children].forEach((d,n)=>{d.classList.toggle('la',n===s);d.setAttribute('aria-hidden',n!==s)})}
+ const te=$('tete'),dans=jb.top<50&&jb.bottom>50;te.classList.toggle('jour',dans&&s<3);te.style.background=dans?`rgb(${c().join(' ')})`:jb.bottom<=50?'rgb(16 38 54)':'none'}
+addEventListener('scroll',suit,{passive:true});let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;ciel();eclaire(h)}suit()});
+
+/* vapeur au-dessus du bassin */
+{const v=$('vapeur'),x=v.getContext('2d'),B=Array.from({length:26},(_,i)=>({x:Math.random(),t:i/26,r:.10+Math.random()*.13,d:Math.random()*.1-.05}));let on=false,l=0;
+ const s=document.createElement('canvas');s.width=s.height=128;{const c=s.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(235,244,250,.5)');g.addColorStop(.5,'rgba(235,244,250,.17)');g.addColorStop(1,'rgba(235,244,250,0)');c.fillStyle=g;c.fillRect(0,0,128,128)}
+ const f=t=>{if(!on)return;const d=Math.min(60,t-l)/1000;l=t;const w=v.width,h=v.height;x.clearRect(0,0,w,h);for(const b of B){b.t+=d*.085;if(b.t>1){b.t-=1;b.x=Math.random()}const r=(b.r+b.t*.16)*w,y=h*(.86-b.t*.52);x.globalAlpha=Math.sin(Math.PI*b.t)*.55;x.drawImage(s,(b.x+b.d*b.t+Math.sin(b.t*7+b.x*9)*.02)*w-r,y-r*.7,r*2,r*1.4)}requestAnimationFrame(f)};
+ new IntersectionObserver(e=>{const w=e[0].isIntersecting;if(w&&!on&&!calme){v.width=v.clientWidth/2;v.height=v.clientHeight/2;on=true;l=performance.now();requestAnimationFrame(f)}else if(!w)on=false}).observe(v)}
+
+/* chambres, calendrier, prix */
+const CH=[['Larice','28 m², lit face à la fenêtre','chambre2',210,'Lit en bois devant une grande fenêtre sur les prés'],['Cirmolo','36 m², salon et balcon','salon',265,'Canapé gris devant un balcon et des sommets enneigés'],['Altana','54 m² sous les toits, terrasse','chambre',390,'Chambre lambrissée avec terrasse et vue sur la roche']];
+$('bande').innerHTML=CH.map((c,i)=>`<li><div class="ph"><img src="img/${c[2]}.webp" alt="${c[4]}" loading="lazy" width="1600" height="1067"></div><div class="l"><h3>${c[0]}</h3><p>${c[1]}. ${c[3]} € la nuit, dîner compris.</p><a class="bt" href="#sejour" data-c="${i}">Choisir ${c[0]}</a></div></li>`).join('');
+$('choix').innerHTML=CH.map((c,i)=>`<label><input type="radio" name="ch" value="${i}"${i===2?' checked':''}><span>${c[0]}</span></label>`).join('');
+const f=$('f'),J=864e5,fr=(d,o)=>new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',...o}).format(d),eu=n=>n.toLocaleString('fr-FR')+' €';
+const auj=(()=>{const[a,m,j]=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date()).split('-').map(Number);return Date.UTC(a,m-1,j)})();let vm=0,a0=0,b0=0,q=2;
+const moisDe=n=>{const d=new Date(auj);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1))};
+function cal(){const m=moisDe(vm),dec=(m.getUTCDay()+6)%7,nb=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,0)).getUTCDate();const t=fr(m,{month:'long',year:'numeric'});$('mois').textContent=t[0].toUpperCase()+t.slice(1);$('moins').disabled=vm<=0;$('plus').disabled=vm>=11;
+ let g=['lu','ma','me','je','ve','sa','di'].map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(dec);for(let j=0;j<nb;j++){const d=+m+j*J,c=d===a0?(b0?'a':'a seul'):d===b0?'b':a0&&b0&&d>a0&&d<b0?'entre':'';g+=`<button type="button" data-d="${d}" class="${c}" aria-label="${fr(d,{weekday:'long',day:'numeric',month:'long'})}"${d===a0||d===b0?' aria-pressed="true"':''}${d<auj?' disabled':''}>${j+1}</button>`}$('grille').innerHTML=g;total()}
+$('grille').onclick=e=>{const d=+e.target.dataset?.d;if(!d)return;if(!a0||b0||d<=a0){a0=d;b0=0}else b0=d;cal();$('grille').querySelector(`[data-d="${d}"]`)?.focus();garde()};
+const somme=()=>{const n=(b0-a0)/J,c=CH[+f.ch.value];return[n,c,n*(c[3]+Math.max(0,q-2)*60)]};
+function total(){$('qui').textContent=q+(q>1?' voyageurs':' voyageur');$('qm').disabled=q<2;$('qp').disabled=q>3;$('va').disabled=!b0;$('va').style.opacity=b0?1:.45;if(!b0){$('quand').textContent=a0?'Et le départ ?':'Choisissez l’arrivée, puis le départ.';$('prix').textContent=eu(CH[+f.ch.value][3]);$('detail').textContent='la nuit, dîner et bassin compris';return}
+ const[n,c,s]=somme();$('quand').textContent=`Du ${fr(a0,{day:'numeric',month:'long'})} au ${fr(b0,{day:'numeric',month:'long'})}`;$('prix').textContent=eu(s);$('detail').textContent=`${n} nuit${n>1?'s':''} en ${c[0]}, dîner et bassin compris`}
+$('moins').onclick=()=>{vm--;cal();garde()};$('plus').onclick=()=>{vm++;cal();garde()};$('qm').onclick=()=>{q--;total();garde()};$('qp').onclick=()=>{q++;total();garde()};f.onchange=()=>{total();garde()};
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{f.ch.value=b.dataset.c;total();garde()}));
+const recu=(foc=true)=>{const[n,c,s]=somme();$('r1').textContent=`${c[0]}, ${q} ${q>1?'voyageurs':'voyageur'}, ${$('quand').textContent.toLowerCase()} : ${eu(s)}.`;f.hidden=true;$('recu').hidden=false;if(foc)$('recu').focus({preventScroll:true});garde()};
+f.onsubmit=e=>{e.preventDefault();if(b0)recu()};$('refaire').onclick=()=>{f.hidden=false;$('recu').hidden=true;garde()};
+let pret=false;const garde=()=>pret&&window.claude?.hot?.snapshot?.(()=>({hu,vm,a0,b0,q,c:f.ch.value,r:!$('recu').hidden}));
+let parti=false;async function demarre(d){if(parti)return;parti=true;lw=innerWidth;if(d){hu=d.hu??hu;vm=d.vm||0;a0=d.a0||0;b0=d.b0||0;q=d.q||2;f.ch.value=d.c??2}else if(moisDe(1)-auj<8*J)vm=1;
+ ciel();cal();if(d?.r&&b0)recu(false);pret=true;suit();if(d||calme||p0>.02){h=vise();eclaire(h);return}
+ h=auto=6.5;eclaire(6.5);await Promise.race([Promise.all(mt.map(i=>i.decode?.().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]);
+ const t0=performance.now()+350,pas=t=>{if(auto===null)return;const k=borne((t-t0)/4600);auto=mix(6.5,hu,k<.5?2*k*k:1-(2-2*k)**2/2);if(k<1){va();requestAnimationFrame(pas)}else{auto=null;va()}};requestAnimationFrame(pas)}
+window.claude?.hot?.ready?window.claude.hot.ready(demarre):demarre(window.claude?.hot?.data);
+</script>
+</body>
+</html>

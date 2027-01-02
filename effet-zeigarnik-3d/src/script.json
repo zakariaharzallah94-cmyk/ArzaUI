@@ -1,0 +1,9 @@
+[
+ {"id": "c1", "kind": "top", "spoken": "Deux cafés, un croissant, un jus : il retient tout, sans rien noter.", "display": "*DEUX CAFÉS,* UN CROISSANT, UN JUS : IL RETIENT TOUT, SANS *RIEN NOTER.*"},
+ {"id": "c2", "kind": "top", "spoken": "Le client paie… et pouf : il a tout oublié.", "display": "LE CLIENT PAIE… ET *POUF :* IL A *TOUT OUBLIÉ.*"},
+ {"id": "c3", "kind": "top", "spoken": "C'est l'effet Zeïgarnik : ce qui n'est pas fini reste ouvert dans ta tête.", "display": "C'EST L'*EFFET ZEIGARNIK :* CE QUI N'EST PAS FINI *RESTE OUVERT* DANS TA TÊTE."},
+ {"id": "c4", "kind": "top", "spoken": "Voilà pourquoi, la nuit, tes révisions, ce message, ce dossier… tournent en boucle.", "display": "VOILÀ POURQUOI, *LA NUIT,* TES RÉVISIONS, CE MESSAGE, CE DOSSIER… TOURNENT *EN BOUCLE.*"},
+ {"id": "c5", "kind": "top", "spoken": "L'astuce : note juste la prochaine étape. Quoi, et quand.", "display": "L'ASTUCE : NOTE JUSTE LA *PROCHAINE ÉTAPE.* QUOI, ET *QUAND.*"},
+ {"id": "c6", "kind": "top", "spoken": "Pour ton cerveau, c'est prévu : il te laisse enfin dormir.", "display": "POUR TON CERVEAU, C'EST *PRÉVU :* IL TE LAISSE ENFIN *DORMIR.*"},
+ {"id": "c7", "kind": "cta", "spoken": "Et toi ? Tu notes, ou tu gardes tout en tête ?", "display": "ET TOI ? TU *NOTES,* OU TU GARDES TOUT *EN TÊTE ?* 👇"}
+]

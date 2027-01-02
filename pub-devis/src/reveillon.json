@@ -1,0 +1,77 @@
+{
+ "duree": 2603,
+ "lignes": [
+  {
+   "qui": "A",
+   "texte": "Non, je suis encore à l'atelier.",
+   "a": 30,
+   "b": 83
+  },
+  {
+   "qui": "B",
+   "texte": "Quoi ? Mais c'est Noël, ce soir !",
+   "a": 110,
+   "b": 170
+  },
+  {
+   "qui": "A",
+   "texte": "Je sais… Ils sont tous à table. Ils m'attendent.",
+   "a": 197,
+   "b": 351
+  },
+  {
+   "qui": "B",
+   "texte": "Et toi, tu fais quoi, là ?",
+   "a": 387,
+   "b": 452
+  },
+  {
+   "qui": "A",
+   "texte": "Un devis. J'ai promis de l'envoyer ce soir… et je recompte tout, encore.",
+   "a": 479,
+   "b": 758
+  },
+  {
+   "qui": "B",
+   "texte": "Attends. Ouvre Aplomb. Tu lui dis ton chantier, il te fait le devis.",
+   "a": 806,
+   "b": 1132
+  },
+  {
+   "qui": "A",
+   "texte": "Euh… un placard sur mesure, en chêne, trois portes coulissantes, avec la pose.",
+   "a": 1156,
+   "b": 1359
+  },
+  {
+   "qui": "A",
+   "texte": "Attends… il est déjà fait, là ?",
+   "a": 1461,
+   "b": 1568
+  },
+  {
+   "qui": "B",
+   "texte": "Avec tes prix. Tu l'envoies tout de suite, et ton client signe avec le doigt.",
+   "a": 1598,
+   "b": 1792
+  },
+  {
+   "qui": "A",
+   "texte": "Bon, ben… j'y vais, moi. Ils m'ont gardé une place.",
+   "a": 1900,
+   "b": 2077
+  },
+  {
+   "qui": "B",
+   "texte": "Allez, file. Et joyeux Noël !",
+   "a": 2107,
+   "b": 2229
+  },
+  {
+   "qui": "B",
+   "texte": "Aplomb. Quatorze jours gratuits, sans carte bancaire.",
+   "a": 2289,
+   "b": 2471
+  }
+ ]
+}
