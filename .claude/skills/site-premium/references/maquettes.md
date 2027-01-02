@@ -12,7 +12,7 @@ Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son num�
 1. `scenes.py` (Blender) : une ouverture 3D par métier, rendue une fois et reprise pour toutes : `volet`, `ardoise`, `tuile`, `zinc`, `parquet`, `ossature`, `etanche`. Finale en 1080 px / 22 échantillons (1 à 2 min),
    mouvement de 48 images en 576 px / 9 échantillons (~10 s l'image, 28 s pour le volet). `--masque 1` = le cadre de la fenêtre seul, pour le reteinter ; `--jusqua t` = les pièces parties avant t sont posées, les autres absentes (étapes de chantier).
 2. `out/maquettes/donnees.py` : une ligne par entreprise (titre, services, outil, couleur, photo dans la vitre) → `donnees.js`. `out/maquettes/geo/carte.py` : contours des vraies communes (geo.api.gouv.fr, licence ouverte).
-3. `prep.py photos scenes volet-<teinte>…` : recadrages, teintes de menuiserie, images prêtes.
+3. `prep.py photos scenes volet-<teinte>…` : recadrages, teintes de menuiserie, images prêtes. `paysage.py` pose la charpente et le toit-terrasse (rendus sur fond transparent, sol = capteur d'ombre) devant une vraie photo.
 4. `node filme.cjs page <dossier> <ids>` (signale tout débordement), `ouv` (premier écran), `t=0,1.5,…` (images de la vidéo), `film` (mp4). Planche : coller les images côte à côte et regarder.
 
 ## Ce qui marche
@@ -21,3 +21,7 @@ Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son num�
 - Titre court, concret et vrai (une vérité du lieu ou de l'entreprise : la pluie en Bretagne, le nombre de compagnons, l'année de création).
 - Texte sur une scène qui s'éclaire : le passer du clair au sombre d'un coup, jamais en gris moyen.
 - Adresse du site de l'entreprise et adresse du registre parfois différentes : suivre le site, et recentrer la carte.
+- Herbe et horizon en 3D simple = tout de suite faux : rendre l'objet seul et le poser sur une photo, horizon calé à la même hauteur, ciel prolongé avec les couleurs de la photo, brins d'herbe devant le bas de la dalle, ombre au contact.
+- Images intermédiaires calculées (RIFE) : correctes sur un plan calme, mauvaises dès que des pièces volent ou que des lamelles fines bougent (le fond ondule). Les rendre vraiment.
+- Cadre reteinté : il faut le masque de **chaque** image, sinon un liseré clair apparaît (48 masques = 3 min).
+- Un film entier : ~40 s de calcul, 5 à 9 Mo. Tout refaire pour 33 entreprises prend une quinzaine de minutes, deux à la fois.

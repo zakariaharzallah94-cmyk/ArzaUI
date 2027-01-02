@@ -111,7 +111,7 @@ if S == 'parquet':
 # ---------- l'ossature : la maison se monte pièce par pièce ----------
 if S == 'ossature':
     EP = bois('epicea', 'white_maple_veneer', .9, val=.95, sat=1.35, teinte=(1, .80, .52), hasard=.12); EP.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .6; BE = matiere('beton', 'concrete_floor_02', .6, .3, .004, val=1.1); HB = matiere('pre', 'leafy_grass', .9, .6, .05, res='1k', val=.42, teinte=(.70, .95, .40)); PA = matiere('osb', 'wood_table_001', .7, .3, .004, val=1.15, sat=1.1, teinte=(1, .82, .55))
-    LX, LY, HZ, FA = 4.2, 6.0, 2.6, 2.1; s_ = boite('dalle', (LX + .35, LY + .35, .22), BE, .01, 2, pos=(0, 0, -.11)); bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, -.20)); bpy.context.object.data.materials.append(HB)
+    LX, LY, HZ, FA = 4.2, 6.0, 2.6, 2.1; s_ = boite('dalle', (LX + .35, LY + .35, .22), BE, .01, 2, pos=(0, 0, -.11)); bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, -.20)); bpy.context.object.data.materials.append(HB); bpy.context.object.is_shadow_catcher = True; sc.render.film_transparent = True; r.image_settings.color_mode = 'RGBA'   # le pré et les arbres sont une photo, posée par prep.py
     def barre(a, b, s1=.10, s2=.10, t0=0, dt=9, de=(0, 0, 2.2), rot=(0, 0, 0), m=EP):
         a, b = Vector(a), Vector(b); d = b - a; o = boite('b', (s1, s2, d.length), m, .004, 2); o.location = (a + b) / 2; o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler() if abs(d.normalized().z) < .999 else (0, 0, 0); arrive(o, t0, dt, de, rot); return o
     for y in (-LY / 2 + .05, LY / 2 - .05): barre((-LX / 2, y, .04), (LX / 2, y, .04), .10, .08, .2)
@@ -140,7 +140,7 @@ if S == 'ossature':
 # ---------- la toiture-terrasse : les couches, l'une sur l'autre, en escalier ----------
 if S == 'etanche':
     BE = matiere('beton', 'concrete_wall_004', .5, .4, .006, val=1.0); PV = mat('parevapeur', (.018, .02, .024), .32); IS = mat('isolant', (.72, .58, .34), .85); N, Lk, b = nl(IS); relief(N, Lk, b, bruit(N, Lk, coord(N), 160, 4), .5, .002); GR = mat('membrane', (.11, .125, .14), .88); N, Lk, b = nl(GR); w = bruit(N, Lk, coord(N), 420, 2); Lk.new(rampe(N, Lk, w, [(.35, (.06, .07, .082)), (.65, (.20, .22, .24))]), b.inputs['Base Color']); relief(N, Lk, b, w, .8, .003); DA = mat('dalle', (.5, .48, .45), .75); N, Lk, b = nl(DA); w = bruit(N, Lk, vadd(N, Lk, coord(N), alea(N)), 7, 7, .6); Lk.new(rampe(N, Lk, ma(N, Lk, 'ADD', ma(N, Lk, 'MULTIPLY', w, .6), ma(N, Lk, 'MULTIPLY', alea(N), .4)), [(.25, (.36, .345, .32)), (.75, (.56, .54, .505))]), b.inputs['Base Color']); AL = mat('alu', (.7, .71, .73), .3, Metallic=1.)
-    W_, D_ = 3.0, 4.6; s_ = boite('dalleb', (W_, D_, .30), BE, .01, 2, pos=(0, 0, -.15)); boite('facade', (W_ - .1, D_ - .1, 7), mat('facade', (.72, .69, .63), .85), .01, 2, pos=(0, 0, -3.75)); bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, -6)); bpy.context.object.data.materials.append(matiere('pre', 'leafy_grass', .5, .6, .05, res='1k', val=.40, teinte=(.66, .95, .42))); y0 = -D_ / 2
+    W_, D_ = 3.0, 4.6; s_ = boite('dalleb', (W_, D_, .30), BE, .01, 2, pos=(0, 0, -.15)); boite('facade', (W_ - .1, D_ - .1, 7), mat('facade', (.72, .69, .63), .85), .01, 2, pos=(0, 0, -3.75)); sc.render.film_transparent = True; r.image_settings.color_mode = 'RGBA'; y0 = -D_ / 2
     def bande(nom, m, z, ep, recul, larg, n, t0, lo=None, jeu=.004):
         for i in range(n):
             l = W_ / n if lo is None else lo; L_ = D_ - recul

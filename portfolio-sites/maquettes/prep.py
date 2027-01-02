@@ -1,6 +1,7 @@
 # Prépare les images des maquettes : photos redimensionnées, ouvertures étalonnées, cadres de fenêtre recolorés.
 import sys, os, glob, numpy as np
 from PIL import Image, ImageFilter
+from paysage import pose
 M='/home/user/ArzaUI/out/maquettes/'; R='/home/user/pub3d/maq/'; S='/home/user/ArzaUI/portfolio-sites/'
 os.makedirs(M+'img',exist_ok=True)
 AL=dict(volet='volets1',portebois='n_vau_porte',cuisine='n_vau_cuisine',rabot='n_vau_rabot',chassis='chassisD')
@@ -40,7 +41,7 @@ def scenes():
     for s in('ardoise','tuile','zinc','parquet','ossature','etanche'):
         d=f'{M}sc/{s}/'; os.makedirs(d,exist_ok=True)
         for a,n in [(f'{R}fin-{s}/haut_0048.webp','fin')]+[(f'{R}et-{s}-{n}/haut_0048.webp',f'etape{n}') for n in(1,2,3)]+[(f'{R}seq-{s}/haut_{n:04d}.webp',f'{n:02d}') for n in range(48)]:
-            if os.path.exists(a) and not(os.path.exists(d+n+'.jpg') and os.path.getmtime(d+n+'.jpg')>os.path.getmtime(a)): Image.open(a).convert('RGB').save(d+n+'.jpg',quality=90,subsampling=0)
+            if os.path.exists(a) and not(os.path.exists(d+n+'.jpg') and os.path.getmtime(d+n+'.jpg')>os.path.getmtime(a)): (pose(s,Image.open(a),48 if n[0] in 'fe' else int(n)) if s in('ossature','etanche') else Image.open(a).convert('RGB')).save(d+n+'.jpg',quality=90,subsampling=0)
     for k,(src,b) in SUP.items():
         p=f'{M}sc/{src[4:]}/fin.jpg' if src.startswith('fin-') else f'{M}sc/etanche/{src}.jpg'
         if os.path.exists(p): im=Image.open(p).resize((1080,1920),3); im.crop(b).save(f'{M}img/{k}.jpg',quality=88)
