@@ -19,7 +19,7 @@ Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son num�
 - Trois familles de dessin (toit, fenêtre, bois) + jardin : lettrage, matière et disposition des services différents ; l'outil change selon le métier (teinte de la fenêtre, ardoise / tuile / zinc, étapes de la maison, couches du toit-terrasse, essences, saisons).
 - La première image de la vidéo est la page finie : c'est elle qu'on voit dans WhatsApp avant d'appuyer.
 - Titre court, concret et vrai (une vérité du lieu ou de l'entreprise : la pluie en Bretagne, le nombre de compagnons, l'année de création).
-- Texte sur une scène qui s'assombrit : ne jamais aller jusqu'au noir (le volet s'arrête aux trois quarts, le mur est éclairci de 55 % au plus bas). Le titre reste sombre et lisible tout du long ; changer sa couleur en route le fait disparaître une image sur deux.
+- Texte sur une scène qui s'assombrit : le volet s'arrête à mi-fenêtre (`bas = 27`), sans aucun filtre. Plus bas, le mur s'éteint et l'éclaircir brûle les taches de soleil : elles ressemblent à un défaut. Changer la couleur du titre en route le fait disparaître une image sur deux.
 - Pièces qui volent près du titre : redessiner le ciel vide par-dessus, sous le texte (`voile()`), pour qu'elles sortent de sous les mots.
 - Adresse du site de l'entreprise et adresse du registre parfois différentes : suivre le site, et recentrer la carte.
 - Herbe et horizon en 3D simple = tout de suite faux : rendre l'objet seul et le poser sur une photo, horizon calé à la même hauteur, ciel prolongé avec les couleurs de la photo, brins d'herbe devant le bas de la dalle, ombre au contact.
@@ -31,3 +31,9 @@ Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son num�
 - « Photos d'exemple, en attendant les vôtres » sous le titre des services **et** sur l'écran de fin : le pied de page n'est jamais vu dans la vidéo.
 - Entreprise sans site : ses vraies spécialités sont dans la liste RGE de l'ADEME (`data.ademe.fr`, jeu `liste-des-entreprises-rge-2`, recherche `siret:<siren>*`, champs `domaine` et `nom_qualification`). « Menuisier » au registre peut cacher un couvreur.
 - Une création au 1er janvier dans le registre est souvent approximative : ne pas écrire « depuis … » dans ce cas.
+- Le formulaire reprend **tous** les services affichés plus haut (un métier absent = le patron se dit que sa page est fausse). Essences, teintes, photos : toujours écrire « d'exemple ».
+- Isolation = montrer de l'isolant (laine entre montants, laine en façade), jamais une charpente. Terrasse bois = du bois, portail = un portail, store = un store.
+- Une pièce vide fait inachevé : un buffet, une plante et un tabouret posés à la fin du parquet suffisent, et le meuble est le métier de l'agenceur.
+- Cercle du doigt : 38 px, sur la case à cocher et non sur le mot, disparu 0,2 s après le geste. Écran de fin tenu 3 s.
+- Salle d'exposition, agence, dépôt : vérifier dans quelle commune ils sont avant de les citer.
+- Envoi pendant l'appel : vidéo par WhatsApp ; par SMS, l'image seule (une vidéo de 7 Mo peut être refusée).

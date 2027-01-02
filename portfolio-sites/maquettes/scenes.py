@@ -104,6 +104,17 @@ if S == 'parquet':
             if abs(x) > 2.7 or y > oy + .3 or y < -2.6: continue
             o = boite('lame', (LL - .0012, LW - .0012, .016), OA, .0012, 1); o.location = (x, y, g.normal(0, .0002)); o.rotation_euler = (g.normal(0, .0015), 0, PI / 4 + (0 if m_ == 0 else PI / 2)); t0 = (oy - y) / 5.5 * 36 + x * 1.3 - 5
             if t0 > -2: arrive(o, max(t0, .5) + g.uniform(0, 1), 9, (g.normal(0, .05), -.25, .55), (g.normal(0, .3), g.normal(0, .3), g.normal(0, .25)))
+    def charge(nom, p, rz, h, t0, dt, de, D='/home/user/pub3d/chantier/ph'):   # modèle Poly Haven (CC0) posé au sol, à la hauteur voulue
+        bpy.ops.import_scene.gltf(filepath=f'{D}/{nom}/{nom}.gltf'); l = [o for o in bpy.context.selected_objects if o.type == 'MESH']; bpy.context.view_layer.update(); bb = np.array([o.matrix_world @ Vector(c) for o in l for c in o.bound_box]); e = h / (bb[:, 2].max() - bb[:, 2].min()); v = vide(nom)
+        for o in l: w = o.matrix_world.copy(); o.parent = v; o.matrix_world = Matrix.Scale(e, 4) @ Matrix.Translation(-Vector((bb[:, 0].mean(), bb[:, 1].mean(), bb[:, 2].min()))) @ w
+        v.location = p; v.rotation_mode = 'XYZ'; v.rotation_euler = (0, 0, rz); v['enf'] = 1; arrive(v, t0, dt, de, (0, 0, .5))
+    charge('painted_wooden_stool', (.70, .95, .009), .5, .46, 27, 13, (0, 0, 1.5))
+    MB = bois('meuble', 'oak_veneer_01', .9, val=.9, sat=1.05, teinte=(1, .82, .62), ru=(.35, .55)); cf = vide('buffet', (.72, 2.60, .009)); cf['enf'] = 1; l_, h_, p_ = 1.5, .46, .42
+    for d_, q_ in (((l_, p_, .024), (0, 0, .14)), ((l_, p_, .024), (0, 0, .14 + h_)), ((.024, p_, h_), (-l_ / 2 + .012, 0, .14 + h_ / 2)), ((.024, p_, h_), (l_ / 2 - .012, 0, .14 + h_ / 2)), ((l_ - .05, .012, h_), (0, p_ / 2 - .01, .14 + h_ / 2))): o = boite('bu', d_, MB, .002, 2, pos=q_); o.parent = cf
+    for k_ in range(3): o = boite('porteb', ((l_ - .066) / 3, .02, h_ - .034), MB, .002, 2, pos=((k_ - 1) * (l_ - .054) / 3, -p_ / 2 + .012, .14 + h_ / 2)); o.parent = cf
+    for x_ in (-.62, .62):
+        for y_ in (-.14, .14): o = cyl('pied', .014, .14, mat('pied', (.03, .03, .032), .4), 16, pos=(x_, y_, .07)); o.parent = cf
+    arrive(cf, 16, 13, (0, -.1, 1.9)); charge('potted_plant_04', (.34, 2.58, .635), .6, .34, 29, 12, (0, 0, .9), '/home/user/pub3d/modeles')
     for z_, h_ in ((.35, .7), (3.3, 1.5)): boite('ext', (.05, 9, h_), PL, 0, pos=(3.4, 0, z_))
     for y0 in np.arange(-3.3, 3.6, 2.2): boite('ext', (.05, .7, 4), PL, 0, pos=(3.4, y0, 2)); boite('men', (.05, .06, 4), PL, 0, pos=(3.4, y0 + 1.1, 2))
     for z_ in (1.3, 1.95): boite('trav', (.05, 9, .05), PL, 0, pos=(3.4, 0, z_))
