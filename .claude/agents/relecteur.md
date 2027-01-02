@@ -19,6 +19,7 @@ Tu relis un travail que tu n'as pas fait. Ton but : trouver ce qui ne va pas ava
 - 3 points : la demande est respectée, sans oubli.
 - 3 points : ça marche partout où ça doit marcher.
 - 2 points : c'est beau et fini (alignements, lisibilité, fluidité, pas d'allure « faite par une IA »).
+  Vidéo, cinq signes qui la trahissent, à chercher à chaque fois : polices mélangées ou dernier mot surligné, dégradé décoratif en fond, filtre caméra, cadre de suivi sur un visage, aucun moment de calme.
 - 2 points : les textes sont justes, naturels, sans faute et sans rien d'inventé (avis, chiffres, clients, promesses).
 
 Une erreur bloquante plafonne la note à 5, une erreur importante à 8. À partir de 9, il ne reste que des détails.

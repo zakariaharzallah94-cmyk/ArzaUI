@@ -21,6 +21,8 @@ Règle d'or : **on ne passe pas à l'étape suivante tant que le contrôle de l'
 | 9 | Avis puis envoi | notes, corrections, fichier, légende, hashtags, commentaire épinglé, date | `ads-tiktok` mode « note », puis `relecteur` (3 passages au plus), `SendUserFile`, carnet des pubs | déclarations TikTok : « Votre marque » et « Contenu généré par IA » |
 
 ## Pour aller vite
+- **Une vidéo ne doit pas se voir « montée par une IA »** (TikTok de Melvynx, 02/01) : une seule police pour tous les sous-titres, sans dernier mot surligné ni en italique ; pas de dégradé décoratif en fond (papier, matière ou couleur unie) ;
+  pas de filtre caméra (VHS, faux grain daté) ; pas de cadre de suivi sur un visage ; au moins un ou deux moments où il ne se passe qu'une chose, pour laisser la phrase porter.
 - Partir d'un projet qui a déjà le bon décor et ne changer que ce qu'il faut (`temps.json`, voix, calques). Décors prêts : la rue la nuit (`pub-vitrine`), le téléphone devant un mur (`pub-toucher`), les deux mains et le téléphone (`pub-397`, `pub-message`),
   l'établi et le marteau (`pub-marteau`), le toit (`pub-ardoise`), la cuisine sous la pluie (`pub-fuite`), la plongée de site en site (`pub-mer`, outil général `plongee.py`).
 - Voix, essais d'images et bruitages avancent en même temps ; les rendus longs en arrière-plan, reprise par morceaux, jamais plus de deux gros calculs à la fois (16 Go de mémoire).

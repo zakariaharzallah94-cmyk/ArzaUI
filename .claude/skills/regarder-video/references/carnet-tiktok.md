@@ -1,4 +1,4 @@
-# Carnet des TikTok envoyés par l'utilisateur (70 liens, 24 au 29/12)
+# Carnet des TikTok envoyés par l'utilisateur (72 liens, du 24/12 au 02/01)
 But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = fin du lien `vm.tiktok.com/`.
 
 ## Sites
@@ -12,7 +12,11 @@ But : ne pas revoir une vidéo déjà vue, et retrouver l'idée utile. Codes = f
 - `ZGdVrQj1H` Unlimited SVG : remettre au propre le logo flou d'un client. `ZGdVrE8HN` fiche Google Business : la meilleure aide gratuite pour un artisan.
 - `ZGdVkEkL6` vitesse d'une appli : images légères, attente visible, pas d'appels en double. `ZGdVkhkeB` créer un SaaS : il manque à Aplomb des entretiens avec de vrais artisans.
 
+- `YGWsm3wM4` (pierrick.ia, 92 600 vues, 6 296 enregistrements, 02/01) « Claude Code vient de tuer les sites à 10 000 € » : Framer Motion, un skill de design, une banque de composants. Rien à installer (déjà couvert, et les composants
+  tout faits se ressemblent). Un patron a pu la voir : réponse = lui montrer sa page à lui. Idée gardée : l'étiquette de prix qui se barre à 2 s.
+
 ## Vidéos et pubs
+- `YGv8K5DJP` (melvynx.dev, 69 s, 02/01) cinq signes d'une vidéo montée par une IA : ajoutés au relecteur et à `chaine-montage`. Son skill de montage gratuit : pas pris (le lien demande de s'inscrire, et on a le nôtre).
 - `ZGdVhVASa` (71 200 vues), `ZGdVhPbL6` (53 400 vues), `ZGdVh8K97` : le même créateur, pièce très sombre, une lumière, 60 images par seconde, un objet 3D. C'est la qualité d'image voulue.
 - `ZGdVhPWvb` (184 200 vues) un écran filmé dans le noir, une phrase forte. À refaire avec notre galerie de sites.
 - `ZGdVrdfN8`, `ZGdVrTp3H` les vrais bruitages changent tout. `ZGdVrpYE6` un petit détail après la transition.
