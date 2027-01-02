@@ -5,6 +5,9 @@ Demande du 31/12 : « fais des fausses vidéos, tu me les envoies pas, tu t'entr
 ## 01 « Trois secondes » (hook n° 1, le défi chronométré)
 Ardoise de couvreur vue du dessus, chronomètre chromé, téléphone : on a trois secondes pour trouver le numéro sur un vieux site, puis sur un site d'ARZA.
 
+**Notes du relecteur, version par version : 6 → 7 → 7,8 → 8 → 5 (numéro coupé) → 8,8 → 9/10 (validé le 02/01).** Hook 9,1 ; image 9 ; rythme 8,8 ; son 8,8 (mesuré, pas écouté) ; compréhension 9.
+Ce qui a fait monter : la fin remplie et vivante (7,8 → 8), puis l'ancien site déchiré, le numéro net et les glissements propres (8 → 9).
+
 ### Technique à reprendre : deux images 3D par lumière
 - `scene.py` calcule chaque lumière deux fois : matières réelles (« noir »), puis table et cadran blancs (« blanc »). La différence divisée par 0,8 = la lumière reçue par la surface.
 - `film.py` peint ensuite ce qu'on veut dessus (craie, cadran, aiguille) : `image = noir + couleur × lumière`. Ombres et reflets justes, tout se change sans recalculer la 3D. Six images 3D suffisent pour toute la vidéo (8 à 10 min), caméra comprise.
@@ -31,3 +34,7 @@ Ardoise de couvreur vue du dessus, chronomètre chromé, téléphone : on a troi
 - **Mettre en valeur un mot dans une page** : refaire la capture de la page avec tout le texte transparent sauf ce mot, et la fondre dans le cercle. Un cache posé à la main a coupé le haut du numéro : note tombée de 8 à 5.
 - **Un réglage changé après le contrôle se recontrôle en plein format**, à l'endroit changé, avant le rendu de dix minutes.
 - **Glissement de page** : le haut du téléphone (heure, en-tête) ne bouge pas, seul le contenu glisse ; sinon deux en-têtes se superposent.
+- **Transitions jugées sur pause** : chaque image intermédiaire doit être belle. Glissement plein écran, jamais de coin arrondi ni d'aplat vide ; choisir le sens (haut, bas, côté) qui laisse de la photo visible.
+- **Un accessoire s'arrête quand il a fini son rôle** : le chronomètre reste plein et immobile sur le prix. Il tournait encore de 8,4 à 11,5 s : à faire taire dès « 0,8 s » la prochaine fois, et l'assombrir pendant le prix.
+- **Une photo avec de la pluie, de l'eau ou du feu bouge** : gouttes et éclaboussures dessinées (`pluie`), sinon on entend la pluie sur une image figée. Elles font encore un peu « plaquées » : suivre la perspective du toit.
+- **Aucun numéro complet sous le nom ARZA** : « 02 ?? ?? ?? ?? » puis « Ton numéro ».

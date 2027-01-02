@@ -5,6 +5,7 @@
   `motion-lancement` : « lancement d'appli » sans coupe avec mur d'images 3D (modèle testé `motion-lancement/`, d'après la vidéo envoyée le 24/12).
 - `pub-plongee` : pub sans coupe où un objet de chaque scène ouvre la suivante (« C'est pas la mer », jugée « très bien faite » le 28/12) ; outil général `modele/plongee.py`.
 - `chaine-montage` : une vidéo de l'idée à l'envoi en neuf étapes, contrôle avant envoi `tools/controle-video.py` ; trois projets GitHub comparés (OpenMontage, HyperFrames, Video Shotcraft : lus, rien d'installé) (31/12).
+  **Entraînement** (31/12, « fais des fausses vidéos, tu me les envoies pas… tu dois viser 9 minimum ») : `entrainement/`, notées par `relecteur` jusqu'à 9/10, jamais envoyées ; n° 1 « Trois secondes » 9/10 le 02/01. Leçons : `references/entrainement.md` du skill.
 - `hooks-arza` : quinze débuts de vidéo tous différents, prêts pour ARZA, avec leurs preuves et ceux déjà utilisés (31/12).
 - `pub-produit` : pub vidéo d'un produit e-commerce ; `clip-live` : clips de live de l'utilisateur.
 - `ads-manager-tiktok` : algorithme TikTok, réglages de publication, Promouvoir et Ads Manager, budgets, plan pub ARZA (27/12, documentation officielle lue + étude de 1 596 vidéos françaises).
