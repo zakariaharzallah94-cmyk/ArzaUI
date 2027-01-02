@@ -167,4 +167,5 @@ footer .mq{margin-top:16px;padding-top:14px;border-top:1px solid #8886;font-size
 .fin p{font:700 30px/1.12 RHD;letter-spacing:-.015em;text-wrap:balance}
 .fin p+p{margin-top:16px;color:#ff3b3f}
 .fin small{position:absolute;left:28px;bottom:44px;font:600 15px/1.4 Hanken;color:#b9b0ac}
+.fin small i{display:block;font-style:normal;margin-bottom:12px;color:#f4efec}
 .fin small b{display:block;color:#f4efec;font-size:19px}

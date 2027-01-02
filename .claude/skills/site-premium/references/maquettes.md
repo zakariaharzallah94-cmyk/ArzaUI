@@ -19,9 +19,15 @@ Une page d'accueil par entreprise, à son nom, avec ses vrais métiers, son num�
 - Trois familles de dessin (toit, fenêtre, bois) + jardin : lettrage, matière et disposition des services différents ; l'outil change selon le métier (teinte de la fenêtre, ardoise / tuile / zinc, étapes de la maison, couches du toit-terrasse, essences, saisons).
 - La première image de la vidéo est la page finie : c'est elle qu'on voit dans WhatsApp avant d'appuyer.
 - Titre court, concret et vrai (une vérité du lieu ou de l'entreprise : la pluie en Bretagne, le nombre de compagnons, l'année de création).
-- Texte sur une scène qui s'éclaire : le passer du clair au sombre d'un coup, jamais en gris moyen.
+- Texte sur une scène qui s'assombrit : ne jamais aller jusqu'au noir (le volet s'arrête aux trois quarts, le mur est éclairci de 55 % au plus bas). Le titre reste sombre et lisible tout du long ; changer sa couleur en route le fait disparaître une image sur deux.
+- Pièces qui volent près du titre : redessiner le ciel vide par-dessus, sous le texte (`voile()`), pour qu'elles sortent de sous les mots.
 - Adresse du site de l'entreprise et adresse du registre parfois différentes : suivre le site, et recentrer la carte.
 - Herbe et horizon en 3D simple = tout de suite faux : rendre l'objet seul et le poser sur une photo, horizon calé à la même hauteur, ciel prolongé avec les couleurs de la photo, brins d'herbe devant le bas de la dalle, ombre au contact.
 - Images intermédiaires calculées (RIFE) : correctes sur un plan calme, mauvaises dès que des pièces volent ou que des lamelles fines bougent (le fond ondule). Les rendre vraiment.
 - Cadre reteinté : il faut le masque de **chaque** image, sinon un liseré clair apparaît (48 masques = 3 min).
 - Un film entier : ~40 s de calcul, 5 à 9 Mo. Tout refaire pour 33 entreprises prend une quinzaine de minutes, deux à la fois.
+- **Chaque photo doit montrer exactement ce que dit sa légende** (premier avis du relecteur, 7,4/10) : un volet roulant n'est pas un volet battant, une porte blindée n'est pas une porte de maison anglaise. Un poseur le voit en une seconde.
+- Paysage dans la vitre = celui du coin (plaine en Artois, monts en Savoie).
+- « Photos d'exemple, en attendant les vôtres » sous le titre des services **et** sur l'écran de fin : le pied de page n'est jamais vu dans la vidéo.
+- Entreprise sans site : ses vraies spécialités sont dans la liste RGE de l'ADEME (`data.ademe.fr`, jeu `liste-des-entreprises-rge-2`, recherche `siret:<siren>*`, champs `domaine` et `nom_qualification`). « Menuisier » au registre peut cacher un couvreur.
+- Une création au 1er janvier dans le registre est souvent approximative : ne pas écrire « depuis … » dans ce cas.

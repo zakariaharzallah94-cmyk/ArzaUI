@@ -4,7 +4,7 @@ from PIL import Image, ImageFilter
 from paysage import pose
 M='/home/user/ArzaUI/out/maquettes/'; R='/home/user/pub3d/maq/'; S='/home/user/ArzaUI/portfolio-sites/'
 os.makedirs(M+'img',exist_ok=True)
-AL=dict(volet='volets1',portebois='n_vau_porte',cuisine='n_vau_cuisine',rabot='n_vau_rabot',chassis='chassisD')
+AL=dict(porte='porteA',volet='volets1',portebois='n_vau_porte',cuisine='n_vau_cuisine',rabot='n_vau_rabot',chassis='chassisD')
 CR=dict(couvreur=('couvreur',(0,.06,.59,1)),chassis2=('chassisB',(0,.05,.66,.62)),carrelage=('carrelage',(.02,.0,1,.47)),panneaux=('panneaux',(.2,.08,1,.52)),chassis=('chassisD',(.12,.12,1,1)))
 SUP=dict(zinc=('fin-zinc',(0,900,1080,1620)),ardoisepres=('fin-ardoise',(0,1000,1080,1720)),isolant=('etape2',(0,760,1080,1480)),membrane=('etape3',(0,760,1080,1480)))
 def photos():
@@ -13,6 +13,9 @@ def photos():
     for a,b in AL.items():
         im=Image.open(f'{M}ph/{b}.jpg').convert('RGB'); im.thumbnail((1400,1400),3); im.save(f'{M}img/{a}.jpg',quality=86)
     for k,(b,c) in CR.items(): im=Image.open(f'{M}ph/{b}.jpg').convert('RGB'); w,h=im.size; im.crop((int(c[0]*w),int(c[1]*h),int(c[2]*w),int(c[3]*h))).save(f'{M}img/{k}.jpg',quality=88)
+    r=R+'roulant/haut_0023.webp'   # le volet roulant à moitié baissé, pris dans notre propre scène
+    if os.path.exists(r):
+        v=Image.open(r).convert('RGBA'); f=Image.open(M+'ph/pre.jpg').convert('RGBA'); f=f.resize((int(f.width*v.height*.62/f.height),int(v.height*.62)),3); b=Image.new('RGBA',v.size,(188,212,232,255)); b.paste(f,(-int(f.width*.3),int(v.height*.22))); b.alpha_composite(v); w,h=v.size; b.convert('RGB').crop((int(.08*w),int(.33*h),int(.97*w),int(.81*h))).save(M+'img/roulant.jpg',quality=88)
     for b in('chene','erable','noyer'): im=Image.open(f'{S}vauquelot/img/{b}.webp').convert('RGB'); im.thumbnail((1200,1200),3); im.save(f'{M}img/{b}.jpg',quality=86)
 T=dict(blanc=None,anthracite=(.205,.235,.26),noir=(.075,.075,.082),rouge=(.42,.075,.06),vert=(.12,.25,.175))
 def grain():

@@ -4,7 +4,7 @@ const Q = new URLSearchParams(location.search), D = TOUT.find(d => d.id === Q.ge
 const IMG = '/out/maquettes/img/', SC = '/out/maquettes/sc/', ph = n => `${IMG}${n}.jpg`, lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 document.body.className = `${D.peau} s-${D.scene.split(':')[0]}`; document.title = D.court; document.body.style.setProperty('--acc', D.acc); document.body.style.setProperty('--surAcc', lum(D.acc) > .27 ? '#16120f' : '#fff');
 $('#bande').textContent = `Maquette pour ${D.court}, par ARZA Studio`;
-const lie = t => t.replace(/[\wÀ-ÿ’]+(?:-[\wÀ-ÿ’]+)+/g, m => `<span class="lie">${m}</span>`);
+const lie = t => t.replace(/(^|[\s’])([àÀ]) /g, '$1$2\u00a0').replace(/[\wÀ-ÿ’]+(?:-[\wÀ-ÿ’]+)+/g, m => `<span class="lie">${m}</span>`);
 const volet = D.scene === 'volet', photo = D.scene.startsWith('photo:'), dos = volet ? `volet-${D.teinte}` : D.scene, ext = volet ? 'webp' : 'jpg';
 const vue = `<div class="vue" style="background-image:url(${ph(D.fond)})"></div>`, marque = `<div class="marque"><b>${D.logo[0]}</b><span>${D.logo[1]}</span></div>`;
 
@@ -45,9 +45,9 @@ const POOL = { toit: ['tuiles', 'couvreur', 'lucarne', 'tuilepres', 'chassis2'],
 const pris = D.serv.map(s => s[2]), exemples = (POOL[D.scene] || POOL[D.peau]).filter(x => !pris.includes(x)).concat(pris).slice(0, 3), chant = `<section class="chant"><h2>Vos chantiers, ici</h2>${note('Vos photos, avec le nom de la commune.')}<div class="bandeau">${exemples.map(e => `<figure><img src="${ph(e)}"><figcaption>Photo d’exemple</figcaption></figure>`).join('')}</div></section>`;
 const devis = `<section class="devis"><h2>Votre devis en trois questions</h2><h3>C’est pour quoi ?</h3><div class="rep q1">${(D.quoi || D.serv.slice(0, 3).map(s => s[0])).map(s => `<button>${s}</button>`).join('')}</div><h3>C’est pressé ?</h3><div class="rep q2"><button>Cette semaine</button><button>Dans les deux mois</button><button>Je me renseigne</button></div><h3>On vous rappelle à quel numéro ?</h3><div class="champ">Votre numéro</div><button class="bt un" id="envoi"><span>Être rappelé</span></button></section>`;
 const pied = `<footer>${marque}${lie(D.adr)}<br><b>${D.tel}</b>${D.pour ? `<br>${D.pour}` : ''}<br><u>Mentions légales</u><p class="mq">Maquette préparée par ARZA Studio pour ${D.court}. Photos d’exemple : vos chantiers prendront leur place. Les textes sont à valider avec vous.</p></footer>`;
-$('#page').innerHTML = ouv + `<section class="serv"><h2>${titreServ}</h2>${serv[D.peau]()}</section>` + outil + zone + chant + devis + pied;
+$('#page').innerHTML = ouv + `<section class="serv"><h2>${titreServ}</h2>${note('Photos d’exemple, en attendant les vôtres.')}${serv[D.peau]()}</section>` + outil + zone + chant + devis + pied;
 $('#barre').innerHTML = `<button class="bt un"><span>Appeler</span><small>${D.tel}</small></button><button class="bt deux"><span>Un devis</span><small>en 3 questions</small></button>`;
-$('#fin').innerHTML = `<p>Voilà votre page d’accueil.</p><p>Il manque vos photos.</p><small>Maquette préparée pour ${D.court}<b>ARZA Studio</b></small>`;
+$('#fin').innerHTML = `<p>Voilà votre page d’accueil.</p><p>Il manque vos photos.</p><small><i>Photos d’exemple, textes à valider avec vous.</i>Maquette préparée pour ${D.court}<b>ARZA Studio</b></small>`;
 
 // ---- gestes
 const nv = $$('.outil .nv'), bt = $$('.outil .choix button,.outil .teinte'), dit = $('.dit'); let actuel = -1, z = 1;
@@ -66,14 +66,22 @@ function carte(u) { chemins.forEach(p => { const k = p.dataset.k / R; p.style.op
 function parallaxe() { { const k = Math.min(1, Math.max(0, (innerHeight * .68 - $('.devis').getBoundingClientRect().top) / 130)); $('.barre').style.transform = `translateY(${k * k * (3 - 2 * k) * 84}px)`; } $$('[data-par]').forEach(i => { const r = i.parentElement.getBoundingClientRect(); i.style.transform = `translateY(${-10.5 * Math.min(1, Math.max(0, (664 - r.top) / 850))}%)`; }); const b = $('.bandeau').getBoundingClientRect(), u = Math.min(1, Math.max(0, (560 - b.top) / 620)); $$('.chant figure').forEach(f => f.style.transform = `translateX(${-250 * u * u * (3 - 2 * u)}px)`); }
 
 // ---- l'ouverture, dessinée image par image
+const bas = volet ? 12 : 0;   // le volet ne se ferme jamais tout à fait : pas d'écran noir, le titre reste lisible
 const cv = $('.ouv canvas'), cx = cv && cv.getContext('2d'), F = []; let fini;
 const charge = u => new Promise((ok, non) => { const i = new Image; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => non(new Error('image ' + u)); i.src = u; });
 async function prepare() {
   await document.fonts.ready; await Promise.all(['800 20px SofiaC', '500 16px Sofia', '400 20px Young', '500 16px Hanken', '800 20px RHD', '500 16px RHT'].map(f => document.fonts.load(f)));
-  { const h = $('.outil h2').offsetHeight; $('.outil .scene').style.height = (D.peau === 'fenetre' ? 358 : 372) - h + 'px'; } choisir(0, true); if (cv) { fini = await charge(`${SC}${dos}/fin.${ext}`); if (FILM) for (let n = 0; n < 48; n++) F[n] = await charge(`${SC}${dos}/${String(n).padStart(2, '0')}.${ext}`).catch(e => { if (!Q.has('brouillon')) throw e; return F[n - 1]; }); dessine(99); }
+  { const h = $('.outil h2').offsetHeight; $('.outil .scene').style.height = (D.peau === 'fenetre' ? 358 : 372) - h + 'px'; } choisir(0, true); if (cv) { fini = await charge(`${SC}${dos}/fin.${ext}`); if (FILM) for (let n = 0; n < 48; n++) F[n] = await charge(`${SC}${dos}/${String(n).padStart(2, '0')}.${ext}`).catch(e => { if (!Q.has('brouillon')) throw e; return F[n - 1]; }); if (FILM && D.scene === 'ossature') voile(); dessine(99); }
   await Promise.all($$('img').map(i => i.complete ? i.decode().catch(() => { throw new Error('image ' + i.src); }) : charge(i.src))); parallaxe(); carte(1);
 }
-function dessine(v) { if (!cv) return; const n = Math.round(Math.max(0, Math.min(48, v))), net = FILM && v > 47 && v < 56 ? (v - 47) / 9 : 0, i = net ? F[47] : n === 48 ? fini : F[n] || fini; cx.clearRect(0, 0, 1080, 1920); cx.imageSmoothingQuality = 'high'; const d = { ardoise: 110, tuile: 110, zinc: 150 }[D.scene] || 0; if (d) cx.drawImage(i, 0, 0, i.width, 2, 0, 0, 1080, d + 2); cx.drawImage(i, 0, d, 1080, 1920); if (net) { cx.globalAlpha = net; if (d) cx.drawImage(fini, 0, 0, fini.width, 2, 0, 0, 1080, d + 2); cx.drawImage(fini, 0, d, 1080, 1920); cx.globalAlpha = 1; } if (volet && FILM) { const q = cx.getImageData(60, 150, 500, 380).data; let l = 0, k = 0; for (let j = 0; j < q.length; j += 4 * 97) { l += q[j] + q[j + 1] + q[j + 2]; k += 765; } $('.txt').style.color = mix('#f6efe4', '#231f1b', Math.min(1, Math.max(0, (l / k - .40) / .05))); } }
+// la charpente : les pièces qui volent sortent de sous le texte, elles ne passent pas dessus
+let ciel; function voile() {
+  const toile = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; return c; }, m = toile(), x = m.getContext('2d'), deg = (c, x0, y0, x1, y1, a, b) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(a, '#000'); g.addColorStop(b, '#0000'); return g; };
+  x.fillStyle = deg(x, 0, 0, 1080, 0, .59, .66); x.fillRect(0, 0, 1080, 1920); x.globalCompositeOperation = 'destination-in'; x.fillStyle = deg(x, 0, 0, 0, 1920, .452, .478); x.fillRect(0, 0, 1080, 1920);
+  x.globalCompositeOperation = 'source-over'; x.fillStyle = deg(x, 0, 0, 0, 1920, .40, .435); x.fillRect(0, 0, 1080, 1920);
+  ciel = toile(); const c = ciel.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(F[0], 0, 0, 1080, 1920); c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
+}
+function dessine(v) { if (!cv) return; const n = Math.round(Math.max(0, Math.min(48, v))), net = FILM && v > 47 && v < 56 ? (v - 47) / 9 : 0, i = net ? F[47] : n === 48 ? fini : F[n] || fini; cx.clearRect(0, 0, 1080, 1920); cx.imageSmoothingQuality = 'high'; const d = { ardoise: 110, tuile: 110, zinc: 150 }[D.scene] || 0; if (d) cx.drawImage(i, 0, 0, i.width, 2, 0, 0, 1080, d + 2); cx.drawImage(i, 0, d, 1080, 1920); if (ciel && n < 48) cx.drawImage(ciel, 0, 0); if (net) { cx.globalAlpha = net; if (d) cx.drawImage(fini, 0, 0, fini.width, 2, 0, 0, 1080, d + 2); cx.drawImage(fini, 0, d, 1080, 1920); cx.globalAlpha = 1; } if (volet && FILM) { const b = 1 + .55 * Math.min(1, Math.max(0, (28 - n) / 16)); cv.style.filter = b > 1 ? `brightness(${b})` : ''; } }
 addEventListener('scroll', parallaxe, { passive: true });
 
 // ---- le film : 30 images par seconde, chaque geste à sa seconde
@@ -83,7 +91,7 @@ const GESTES = [...(D.peau === 'toit' || D.peau === 'jardin' ? [[4.95, () => $$(
 const DUREE = 18.6; let faits = 0, sc = DEF.map(d => ({ a: d[0], b: d[1], f: d[2] })), pos = 0; const doigt = $('#doigt'), vies = new Map();
 function avance(t) {
   // le toit se défait, puis se refait : la première image est la page finie, c'est elle qu'on voit avant de lancer la vidéo
-  if (cv) dessine(t < .75 ? 99 : t < 1.4 ? 48 * (1 - ease((t - .75) / .65)) : t < 1.5 ? 0 : (t - 1.5) * 30);
+  if (cv) dessine(t < .75 ? 99 : t < 1.4 ? 48 - (48 - bas) * ease((t - .75) / .65) : t < 1.5 ? bas : bas + (t - 1.5) * 30);
   if (photo) {   // bois : le trait de cote se tire, puis la photo monte ; jardin : la bande tondue avance
     const v = $('.ouv .vif'), o = t < .75 ? 1 : t < 1.25 ? 1 - ease((t - .75) / .5) : 0;
     if (D.peau === 'bois') { const l = Math.max(o, ease(Math.min(1, Math.max(0, (t - 1.3) / .5)))), u = Math.max(o, ease(Math.min(1, Math.max(0, (t - 1.65) / .8)))); $('.cote').style.transform = `scaleY(${l})`; v.style.clipPath = `inset(${100 * (1 - u)}% 0 0 0)`; v.style.transform = `scale(${1.12 - .1 * Math.min(1, t / 4.5)})`; }
